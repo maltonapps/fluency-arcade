@@ -86,12 +86,12 @@ export function Row({
           <span className={w.base} title={baseWord}>
             <LangSpan t={langText(base, baseWord)} />
           </span>
-          <span className={w.metaLine}>
-            <span className={meta.tone ? TONE_CLASS[meta.tone] : ""}>
-              {meta.main}
-            </span>{" "}
-            · {meta.sub}
-          </span>
+        </span>
+        <span className={w.metaLine}>
+          <span className={meta.tone ? TONE_CLASS[meta.tone] : ""}>
+            {meta.main}
+          </span>{" "}
+          · {meta.sub}
         </span>
         <RowMeta {...meta} />
         {chevron}

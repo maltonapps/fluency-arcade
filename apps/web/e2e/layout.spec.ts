@@ -48,12 +48,14 @@ import {
   seedHistory,
   sixWays,
   WORDS,
+  wrong,
 } from "./fixtures/history";
 import { expectHydrated } from "./fixtures/hydration";
 import { choosePractice, seedPractice } from "./fixtures/practice";
 import { allGood, hitBand, liveTile, onBoard, tiles } from "./fixtures/redPen";
 import { test as signedIn, testDb } from "./fixtures/signedIn";
 import { textIn } from "./fixtures/text";
+import { openRow, openWordbook, wordRow } from "./fixtures/wordbook";
 
 const messages: InterfaceText = en;
 const t = createTranslator({ locale: "en", messages });
@@ -1412,6 +1414,43 @@ const textLines = (page: Page, selector: string) =>
     return new Set([...range.getClientRects()].map((r) => Math.round(r.top)))
       .size;
   });
+
+for (const width of [320, 390]) {
+  signedIn(
+    `a Wordbook row's arrow turns in place at ${String(width)}px (#1394)`,
+    async ({ page, signedIn: player }) => {
+      const word = WORDS[0];
+
+      await page.setViewportSize({ width, height: 844 });
+      // The history is seeded in the signed-in player's own pack, not this file's.
+      await page.context().addCookies([
+        {
+          name: PACK_COOKIE,
+          value: PRACTICE_PACK,
+          domain: "localhost",
+          path: "/",
+        },
+      ]);
+      await seedHistory(player.id, [{ daysAgo: 1, rounds: [wrong(word)] }]);
+      await openWordbook(page);
+
+      const row = wordRow(page, word.target);
+      const arrow = row.locator("svg");
+      // From the row's top, so the page scrolling to the row doesn't count.
+      const place = async () => {
+        const [box, top] = [await arrow.boundingBox(), await row.boundingBox()];
+
+        return box && top && { x: box.x, y: box.y - top.y };
+      };
+      const closed = await place();
+
+      expect(closed).not.toBeNull();
+      await openRow(page, word.target);
+      await expect(row).toHaveAttribute("aria-expanded", "true");
+      expect(await place()).toEqual(closed);
+    },
+  );
+}
 
 // The longest minigame name, Sentence building's, is played from practice.
 signedIn(
