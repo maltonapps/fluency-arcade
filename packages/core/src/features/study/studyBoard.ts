@@ -123,7 +123,12 @@ export function openingSet(
 }
 
 /** A deck with nothing to deal. */
-const NO_WORDS: DeckCounts = { words: 0, sentences: {}, first: {} };
+const NO_WORDS: DeckCounts = {
+  words: 0,
+  wordDrills: { words: 0 },
+  sentences: {},
+  first: {},
+};
 
 /** LAST GAME before the account's first game: nothing to deal. */
 const NO_GAME: StudyDeck = { ...NO_WORDS, topics: {} };
