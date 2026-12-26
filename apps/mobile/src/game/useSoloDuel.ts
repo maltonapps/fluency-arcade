@@ -1,20 +1,15 @@
-import {
-  dailyDraw,
-  dailyItems,
-} from "@fluency-arcade/core/features/daily/dailySet";
+import { dailyDraw } from "@fluency-arcade/core/features/daily/dailySet";
 import type { DuelSoundPicker } from "@fluency-arcade/core/features/sound/arcadeDuelSounds";
-import { youLines } from "@fluency-arcade/core/features/story/scenes";
 import {
   startStoryDraw,
   type StoryDifficulty,
-  storyRound,
 } from "@fluency-arcade/core/features/story/storyRounds";
 import { keepOnly } from "@fluency-arcade/core/features/wordbook/wordbookFilter";
 import { answered } from "@fluency-arcade/core/game/answer";
 import {
+  afterRounds,
   dealtFuse,
   duelReducer,
-  initialDuel,
 } from "@fluency-arcade/core/game/duel";
 import type {
   MinigameOptions,
@@ -26,6 +21,7 @@ import { useEffect, useEffectEvent, useReducer, useRef } from "react";
 
 import { useSoloDuelSounds } from "@/features/sound/useSoloDuelSounds";
 
+import { openSoloDuel } from "./openSoloDuel";
 import { useRoundClock } from "./useRoundClock";
 
 /**
@@ -37,7 +33,7 @@ import { useRoundClock } from "./useRoundClock";
  * duel of exactly those items (FOCUS TODAY's), any tier, keeping no best
  * score: all of them the first time, then on START AGAIN those not answered
  * right since, until every one has been, then all again (as the web's).
- * `account` is what the account's duel of the whole pool reads, each
+ * `account` is what the account's duel reads, each
  * undefined until (or unless) it is read: `due`, the due
  * items the draw works in early (ADR 0027), and `missed`, the items last
  * missed, which a right answer turns into a comeback. `story` makes it a
@@ -67,21 +63,15 @@ export function useSoloDuel(
 ) {
   const { due, missed } = account;
   // Opens on the ready screen; START runs the countdown, then the first round.
-  // A practice duel counts its items as missed until each is answered right.
-  const [state, dispatch] = useReducer(duelReducer, undefined, () => ({
-    ...initialDuel(
-      story
-        ? storyRound(pack, story.scene, 0, story.difficulty)
-        : rules.sampleRound(pack, opts),
-      {
-        minigame: rules.id,
-        dailyTotal: daily && dailyItems(pack, daily.day).length,
-        storyLines: story && youLines(story.scene).length,
-        practice: practice != null,
-      },
-    ),
-    lastMissed: practice && [...practice],
-  }));
+  const [state, dispatch] = useReducer(duelReducer, undefined, () =>
+    openSoloDuel(pack, rules, opts, {
+      practice: practice != null,
+      daily,
+      story,
+    }),
+  );
+  // A practice duel's items not answered right yet, as of the last START.
+  const leftRef = useRef<readonly string[]>(practice ?? []);
   // The duel's draw order; each duel, START AGAIN included, starts a fresh one.
   const drawRef = useRef<RoundDraw | null>(null);
 
@@ -119,7 +109,7 @@ export function useSoloDuel(
 
   /** A practice duel's draw: its items still missed, or all of them again. */
   const practiceDraw = (items: readonly string[]) => {
-    const left = keepOnly(items, state.lastMissed ?? []);
+    const left = keepOnly(items, leftRef.current);
 
     return rules.startPracticeDraw?.(pack, opts, left.length ? left : items);
   };
@@ -169,7 +159,10 @@ export function useSoloDuel(
   useSoloDuelSounds(state, fuseLit, sounds);
 
   /** START on the ready screen, or START AGAIN after game over. */
-  const start = () => dispatch({ type: "countdown" });
+  const start = () => {
+    leftRef.current = afterRounds(leftRef.current, state.rounds);
+    dispatch({ type: "countdown" });
+  };
 
   /** BACK to the ready screen (#1175); the screen sends the duel first, as leaving does. */
   const ready = () => dispatch({ type: "ready" });

@@ -7,6 +7,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import {
+  afterRounds,
   duelReducer,
   type DuelState,
   initialDuel,
@@ -384,5 +385,29 @@ describe("reviewAsked", () => {
 
     assert.equal(reviewAsked(gap)?.text, "The dog eats.");
     assert.equal(reviewAsked(shown)?.text, "dog");
+  });
+});
+
+describe("afterRounds, a practice duel's items still to be answered right", () => {
+  const round = (itemId: string, reason: "correct" | "wrong") => ({
+    round: { ...dealt, itemId },
+    reason,
+    answerMs: 1,
+    atMs: 1,
+    stage: 1,
+  });
+
+  it("leaves out an item answered right, and keeps those missed or not asked yet", () => {
+    assert.deepEqual(
+      afterRounds(
+        ["a", "b", "c"],
+        [round("a", "correct"), round("b", "wrong")],
+      ),
+      ["b", "c"],
+    );
+  });
+
+  it("brings back an item missed after it was answered right", () => {
+    assert.deepEqual(afterRounds(["c"], [round("a", "wrong")]), ["c", "a"]);
   });
 });

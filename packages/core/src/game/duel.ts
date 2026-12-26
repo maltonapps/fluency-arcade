@@ -145,9 +145,13 @@ export function isDailyDone(state: DuelState): boolean {
 /**
  * The items last missed once these rounds are played, oldest first: a miss
  * adds its item, a right answer takes it out. Lets play again carry on
- * without reloading word history.
+ * without reloading word history, and tells the app which of a practice
+ * duel's items are still to be answered right.
  */
-function afterRounds(lastMissed: string[], rounds: PlayedRound[]): string[] {
+export function afterRounds(
+  lastMissed: readonly string[],
+  rounds: readonly PlayedRound[],
+): string[] {
   const missed = new Set(lastMissed);
 
   for (const r of rounds) {
