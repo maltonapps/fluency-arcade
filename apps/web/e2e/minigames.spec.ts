@@ -490,17 +490,21 @@ test.describe("Ticket office in Korean", () => {
 signedIn("Sentence building", async ({ page, signedIn: player }) => {
   const tiles = page.getByRole("group", { name: en.sentence.tileRow });
 
-  /** Places the round's tiles in the sentence's order, or back to front, checks it, and returns its translation. */
+  // The tiles still to place: CHECK ends their row (#1305), so it is left out.
+  const left = tiles
+    .getByRole("button")
+    .filter({ hasNotText: en.sentence.check });
+
+  /**
+   * Places the round's tiles in the sentence's order, or back to front, and
+   * checks it. A built sentence leaves no tile, so a tile to place is the next
+   * round's, even when two sentences share a translation ("The house is big.").
+   */
   const build = async (order: "right" | "reversed") => {
-    await expect(tiles.getByRole("button").first()).toBeEnabled();
-    const translation = await prompt(page).innerText();
-    // CHECK ends the tile row (#1305), so it is left out of the tiles.
+    await expect(left.first()).toBeEnabled();
     const words = sentenceWords(
-      translation,
-      await tiles
-        .getByRole("button")
-        .filter({ hasNotText: en.sentence.check })
-        .allTextContents(),
+      await prompt(page).innerText(),
+      await left.allTextContents(),
     );
 
     for (const word of order === "right" ? words : words.reverse()) {
@@ -511,18 +515,13 @@ signedIn("Sentence building", async ({ page, signedIn: player }) => {
     }
 
     await page.getByRole("button", { name: en.sentence.check }).click();
-
-    return translation;
   };
 
   await startPractice(page, player.id, "sentence-building");
-  const first = await build("right");
+  await build("right");
 
   // Every item a practice duel asks was missed: a right answer is a comeback.
   await expect(band(page, en.comeback)).toBeVisible();
-
-  // The next round's sentence.
-  await expect(prompt(page)).not.toHaveText(first);
   await build("reversed");
   await expect(band(page, en.wrong)).toBeVisible();
   await finish(page);
