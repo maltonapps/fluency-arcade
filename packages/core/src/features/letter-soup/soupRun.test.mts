@@ -241,18 +241,21 @@ describe("a bowl cleared", () => {
 
 describe("bowlTime", () => {
   it("is the difficulty's time for bowl 1", () => {
-    assert.equal(bowlTime("easy", 0), 100_000);
-    assert.equal(bowlTime("normal", 0), 75_000);
+    assert.equal(bowlTime("easy", 0), 50_000);
+    assert.equal(bowlTime("normal", 0), 60_000);
     assert.equal(bowlTime("hard", 0), 75_000);
   });
 
-  it("loses 5 s a bowl cleared, down to 45 s, or EASY's 60 s", () => {
-    assert.equal(bowlTime("normal", 1), 70_000);
-    assert.equal(bowlTime("normal", 6), 45_000);
-    assert.equal(bowlTime("normal", 7), 45_000);
-    assert.equal(bowlTime("hard", 20), 45_000);
-    assert.equal(bowlTime("easy", 8), 60_000);
-    assert.equal(bowlTime("easy", 9), 60_000);
+  it("loses 5 s a bowl cleared, down to 15 s on EASY, 20 s on NORMAL and 25 s on HARD", () => {
+    assert.equal(bowlTime("easy", 1), 45_000);
+    assert.equal(bowlTime("easy", 7), 15_000);
+    assert.equal(bowlTime("easy", 8), 15_000);
+    assert.equal(bowlTime("normal", 1), 55_000);
+    assert.equal(bowlTime("normal", 8), 20_000);
+    assert.equal(bowlTime("normal", 9), 20_000);
+    assert.equal(bowlTime("hard", 1), 70_000);
+    assert.equal(bowlTime("hard", 10), 25_000);
+    assert.equal(bowlTime("hard", 11), 25_000);
   });
 });
 
@@ -401,6 +404,27 @@ describe("flamesLit", () => {
     assert.equal(lit(1000 + NORMAL_MS / LETTER_SOUP.flames), 14);
     assert.equal(lit(1000 + NORMAL_MS - 1), 1);
     assert.equal(lit(1000 + NORMAL_MS), 0);
+  });
+
+  it("goes out evenly over the whole bowl, at every difficulty's first and shortest time", () => {
+    for (const difficulty of ["easy", "normal", "hard"] as const) {
+      for (const timeMs of [
+        bowlTime(difficulty, 0),
+        bowlTime(difficulty, 99),
+      ]) {
+        const bowl = { ...started(), dealtAt: 0, timeMs };
+
+        for (let out = 0; out <= LETTER_SOUP.flames; out++) {
+          const clockAt = Math.ceil((out * timeMs) / LETTER_SOUP.flames);
+
+          assert.equal(
+            flamesLit({ ...bowl, clockAt }),
+            LETTER_SOUP.flames - out,
+            `${difficulty}, ${String(timeMs)} ms, ${String(out)} out`,
+          );
+        }
+      }
+    }
   });
 
   it("is every flame before a run", () => {

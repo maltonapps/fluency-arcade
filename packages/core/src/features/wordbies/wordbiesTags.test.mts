@@ -74,8 +74,8 @@ describe("tag levels", () => {
     const s = play(
       ...started,
       spawn("night", 0),
-      spawn("moon", 2_800),
-      spawn("grave", 5_600),
+      spawn("moon", WORDBIES.spawnGapMs),
+      spawn("grave", 2 * WORDBIES.spawnGapMs),
     );
 
     assert.deepEqual(

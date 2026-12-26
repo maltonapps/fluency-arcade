@@ -58,17 +58,17 @@ describe("initialRedPen", () => {
 });
 
 describe("the time for a round", () => {
-  it("is 14 s at stage 1, a second less each stage, never under 7 s", () => {
-    assert.equal(playing(wrongRound("normal")).fuseMs, 14_000);
-    assert.equal(fuseForStage("red-pen", 2), 13_000);
-    assert.equal(fuseForStage("red-pen", 8), 7_000);
-    assert.equal(fuseForStage("red-pen", 30), 7_000);
+  it("is 18 s at stage 1, a second less each stage, never under 10 s", () => {
+    assert.equal(playing(wrongRound("normal")).fuseMs, 18_000);
+    assert.equal(fuseForStage("red-pen", 2), 17_000);
+    assert.equal(fuseForStage("red-pen", 9), 10_000);
+    assert.equal(fuseForStage("red-pen", 30), 10_000);
   });
 
-  it("is EASY's 19 s down to 9.5 s, and HARD's is NORMAL's", () => {
-    assert.equal(playing(wrongRound("easy")).fuseMs, 18_900);
-    assert.equal(fuseForStage("red-pen", 30, "easy"), 9_450);
-    assert.equal(playing(wrongRound("hard")).fuseMs, 14_000);
+  it("is EASY's 24.3 s down to 13.5 s, and HARD's is NORMAL's", () => {
+    assert.equal(playing(wrongRound("easy")).fuseMs, 24_300);
+    assert.equal(fuseForStage("red-pen", 30, "easy"), 13_500);
+    assert.equal(playing(wrongRound("hard")).fuseMs, 18_000);
   });
 });
 
@@ -340,7 +340,7 @@ describe("the run", () => {
     assert.equal(state.outcome?.stageCleared, true);
     state = next(state, 9000);
     assert.equal(state.stage, 2);
-    assert.equal(state.fuseMs, 13_000);
+    assert.equal(state.fuseMs, 17_000);
   });
 
   it("is over when the last heart breaks, with a new best for an account that beat its own", () => {

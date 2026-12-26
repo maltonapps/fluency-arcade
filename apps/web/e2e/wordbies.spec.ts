@@ -166,8 +166,8 @@ test("Wordbies on HARD: no letters ever, so a late knockout scores 1, and one th
   await fastForwardTo(page, first);
   const answer = targetFor(await promptOf(first));
 
-  // Past half its 14 s walk (NORMAL's pace), where NORMAL's tag fills in letters, it still shows only its word.
-  await page.clock.fastForward(8000);
+  // Past half its walk (NORMAL's pace), where NORMAL's tag fills in letters, it still shows only its word.
+  await page.clock.fastForward(WORDBIES.walkMs * WORDBIES.hintFrom + 1000);
   await expect(scene(page).getByText(/_/)).toHaveCount(0);
 
   const input = page.getByRole("textbox", { name: en.inputLabel });

@@ -19,7 +19,7 @@ import { t } from "./fixtures/text";
  * as a guest.
  */
 
-/** Longer than any bowl's time, then one beat of the run clock: TIME UP. */
+/** Longer than any NORMAL bowl's time, then one beat of the run clock: TIME UP. */
 const BOWL_MS = LETTER_SOUP.pots.normal.timeMs + 200;
 
 /** The pot's letters once a bowl is dealt, in rows. */

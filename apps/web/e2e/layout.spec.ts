@@ -1140,7 +1140,7 @@ test("on a tablet held upright, game over stacks its header: Dance-off's result 
 /**
  * Every arcade game's page: `tip` where PACK's one-time keyboard tip comes
  * first, and `stepMs` the jumps of the clock that lose its run with no
- * answer (a bowl of Letter soup takes over a minute).
+ * answer (a bowl of Letter soup takes a minute).
  */
 const ARCADE_PAGES = [
   { path: "/arcade/wordbies", tip: true, stepMs: 1000 },

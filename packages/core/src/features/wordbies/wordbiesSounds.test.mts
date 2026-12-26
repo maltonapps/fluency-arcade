@@ -30,6 +30,9 @@ const round = (id: string): Round => ({
   answerLang: { code: "en", dir: "ltr", script: "latin", name: "English" },
 });
 
+/** Wave 1's walk and spawn gap on NORMAL with TYPE. */
+const { walkMs: WALK, spawnGapMs: GAP } = WORDBIES;
+
 const play = (...actions: WordbiesAction[]): WordbiesState =>
   actions.reduce(
     wordbiesReducer,
@@ -82,7 +85,7 @@ describe("wordbiesSounds", () => {
     );
   });
 
-  /** A run showing a knockout of Wordbie `id`, `walked` ms into its 14 s walk, at `combo`. */
+  /** A run showing a knockout of Wordbie `id`, `walked` ms into its walk, at `combo`. */
   const knockedOut = (id: number, walked: number, combo: number) => ({
     ...playing,
     combo,
@@ -92,7 +95,7 @@ describe("wordbiesSounds", () => {
           id,
           round: round("night"),
           spawnAt: 0,
-          walkMs: 14_000,
+          walkMs: WALK,
           tagLevel: 0,
           showsAnswer: true,
           fillsIn: true,
@@ -114,19 +117,22 @@ describe("wordbiesSounds", () => {
 
   it("plays a coin for the knockout the reducer combos", () => {
     assert.deepEqual(
-      heard(spawn("a", 0), spawn("b", 2_800), ko(1, 3_000), ko(2, 3_500)).slice(
-        2,
-      ),
+      heard(
+        spawn("a", 0),
+        spawn("b", GAP),
+        ko(1, GAP + 200),
+        ko(2, GAP + 700),
+      ).slice(2),
       [["right"], ["rightX2"]],
     );
   });
 
   it("plays a duller coin on a +0 knockout, though the score stays the same", () => {
-    // A first letter shows 7 s into a 14 s walk.
-    assert.deepEqual(wordbiesSounds(playing, knockedOut(1, 7_000, 0)), [
+    // A first letter shows halfway through the walk.
+    assert.deepEqual(wordbiesSounds(playing, knockedOut(1, WALK / 2, 0)), [
       "rightLate",
     ]);
-    assert.deepEqual(heard(spawn("night", 0), ko(1, 7_000)).at(-1), [
+    assert.deepEqual(heard(spawn("night", 0), ko(1, WALK / 2)).at(-1), [
       "rightLate",
     ]);
   });
@@ -177,7 +183,7 @@ describe("wordbiesSounds", () => {
   });
 
   it("groans once as a Wordbie gets close to Stik, then breaks the heart as it arrives", () => {
-    const close = 14_000 * WORDBIES.dangerFrom;
+    const close = WALK * WORDBIES.dangerFrom;
 
     assert.deepEqual(
       heard(
@@ -185,19 +191,19 @@ describe("wordbiesSounds", () => {
         { type: "clock", at: close - 1 },
         { type: "clock", at: close },
         { type: "clock", at: close + 50 },
-        { type: "clock", at: 14_000 },
+        { type: "clock", at: WALK },
       ).slice(1),
       [[], ["groan"], [], ["heartBreak"]],
     );
   });
 
   it("groans once when two get close on the same beat", () => {
-    const close = 14_000 * WORDBIES.dangerFrom;
+    const close = WALK * WORDBIES.dangerFrom;
     const walker = (id: number, spawnAt: number) => ({
       id,
       round: round("night"),
       spawnAt,
-      walkMs: 14_000,
+      walkMs: WALK,
       tagLevel: 0,
       showsAnswer: true,
       fillsIn: true,
@@ -210,7 +216,7 @@ describe("wordbiesSounds", () => {
   });
 
   it("doesn't groan again for a close Wordbie when the run comes back from a pause", () => {
-    const close = 14_000 * WORDBIES.dangerFrom;
+    const close = WALK * WORDBIES.dangerFrom;
 
     assert.deepEqual(
       heard(

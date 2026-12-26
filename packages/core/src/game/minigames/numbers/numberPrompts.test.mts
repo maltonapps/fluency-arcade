@@ -7,7 +7,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { RULES } from "../../../config/game.ts";
+import { fuseForStage, RULES } from "../../../config/game.ts";
 import { seededRandom } from "../../../lib/random.ts";
 import { loadPack } from "../../../packs/index.ts";
 import { isRightAnswer } from "../../answer.ts";
@@ -545,6 +545,22 @@ describe("Numbers rounds' fuse", () => {
       of: "numbers-type",
       difficulty: "normal",
     });
+  });
+
+  it("starts EASY at 10.8s down to 4.05s, and NORMAL and HARD at 16s down to 8s (#1376)", () => {
+    const times = (difficulty: "easy" | "normal" | "hard") => {
+      const fuse = fuseAt(difficulty);
+
+      assert.ok(fuse);
+
+      return [1, 2, 99].map((stage) =>
+        fuseForStage(fuse.of, stage, fuse.difficulty),
+      );
+    };
+
+    assert.deepEqual(times("easy"), [10_800, 9_450, 4_050]);
+    assert.deepEqual(times("normal"), [16_000, 15_000, 8_000]);
+    assert.deepEqual(times("hard"), [16_000, 15_000, 8_000]);
   });
 
   it("gives the ready screen's round the time the first round will have", () => {

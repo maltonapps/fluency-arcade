@@ -28,6 +28,9 @@ const round = (id: string, answer = `${id}!`): Round => ({
   answerLang: { code: "ko", dir: "ltr", script: "hangul", name: "Korean" },
 });
 
+/** Wave 1's walk and spawn gap on NORMAL with TYPE. */
+const { walkMs: WALK, spawnGapMs: GAP } = WORDBIES;
+
 const play = (...actions: WordbiesAction[]) =>
   actions.reduce(
     wordbiesReducer,
@@ -53,7 +56,7 @@ describe("nextVisibleAt", () => {
       { type: "spawn", round: round("a"), at: 0 },
     );
 
-    assert.equal(nextVisibleAt(state), 2_800);
+    assert.equal(nextVisibleAt(state), GAP);
   });
 
   it("waits for the last Wordbie to walk clear of the scene's edge", () => {
@@ -64,7 +67,7 @@ describe("nextVisibleAt", () => {
 
     assert.equal(
       nextVisibleAt({ ...state, room: { gapShare: 0.5, tagShare: 0.1 } }),
-      7_000,
+      WALK / 2,
     );
   });
 
@@ -76,10 +79,10 @@ describe("nextVisibleAt", () => {
 
     assert.equal(
       nextVisibleAt({
-        ...wordbiesReducer(state, { type: "clock", at: 12_000 }),
+        ...wordbiesReducer(state, { type: "clock", at: WALK * 0.9 }),
         sent: 5,
       }),
-      14_000,
+      WALK,
     );
   });
 
@@ -91,17 +94,17 @@ describe("nextVisibleAt", () => {
       ),
       sent: 5,
     };
-    // 4 letters show 3 at even steps over the second half of its 14 s walk.
-    const step = 7_000 / 3;
+    // 4 letters show 3 at even steps over the second half of its walk.
+    const step = WALK / 2 / 3;
 
-    assert.equal(nextVisibleAt(sent), 7_000);
+    assert.equal(nextVisibleAt(sent), WALK / 2);
     assert.equal(
-      nextVisibleAt(wordbiesReducer(sent, { type: "clock", at: 7_000 })),
-      7_000 + step,
+      nextVisibleAt(wordbiesReducer(sent, { type: "clock", at: WALK / 2 })),
+      WALK / 2 + step,
     );
     assert.equal(
-      nextVisibleAt(wordbiesReducer(sent, { type: "clock", at: 12_000 })),
-      14_000,
+      nextVisibleAt(wordbiesReducer(sent, { type: "clock", at: WALK * 0.9 })),
+      WALK,
     );
   });
 
@@ -113,15 +116,15 @@ describe("nextVisibleAt", () => {
       ),
       sent: 5,
     };
-    const closeFrom = 14_000 * WORDBIES.dangerFrom;
+    const closeFrom = WALK * WORDBIES.dangerFrom;
 
     assert.equal(
-      nextVisibleAt(wordbiesReducer(sent, { type: "clock", at: 7_000 })),
+      nextVisibleAt(wordbiesReducer(sent, { type: "clock", at: WALK / 2 })),
       closeFrom,
     );
     assert.equal(
       nextVisibleAt(wordbiesReducer(sent, { type: "clock", at: closeFrom })),
-      14_000,
+      WALK,
     );
   });
 
@@ -133,7 +136,7 @@ describe("nextVisibleAt", () => {
 
     assert.equal(
       nextVisibleAt({ ...state, sent: 5 }),
-      14_000 * WORDBIES.dangerFrom,
+      WALK * WORDBIES.dangerFrom,
     );
   });
 
@@ -173,12 +176,12 @@ describe("nextVisibleAt", () => {
     const state = play(
       { type: "start", at: 0 },
       { type: "spawn", round: round("a", "x"), at: 0 },
-      { type: "clock", at: 14_000 },
+      { type: "clock", at: WALK },
     );
 
     assert.equal(
       nextVisibleAt({ ...state, sent: 5 }),
-      14_000 + WORDBIES.missTagMs,
+      WALK + WORDBIES.missTagMs,
     );
   });
 

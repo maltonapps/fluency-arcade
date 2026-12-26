@@ -9,7 +9,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import { WORDBIES } from "../../config/game.ts";
-import type { Round } from "../../game/types.ts";
+import type { Difficulty, Round } from "../../game/types.ts";
 import {
   initialWordbies,
   spawnDue,
@@ -36,6 +36,9 @@ const round = (id: string): Round => ({
   answerLang: { code: "ko", dir: "ltr", script: "hangul", name: "Korean" },
 });
 
+/** Wave 1's walk and spawn gap on NORMAL with TYPE. */
+const { walkMs: WALK, spawnGapMs: GAP } = WORDBIES;
+
 const play = (...actions: WordbiesAction[]): WordbiesState =>
   actions.reduce(wordbiesReducer, initialWordbies());
 
@@ -46,59 +49,83 @@ const started: WordbiesAction[] = [
 ];
 
 describe("waveOf", () => {
-  it("starts with 5 Wordbies walking 14 s, 2.8 s apart, on NORMAL with TYPE", () => {
+  it("starts with 5 Wordbies walking 18 s, 4 s apart, on NORMAL with TYPE", () => {
     assert.deepEqual(waveOf(1, "normal", "type"), {
       size: 5,
-      walkMs: 14_000,
-      spawnGapMs: 2_800,
+      walkMs: 18_000,
+      spawnGapMs: 4_000,
     });
   });
 
   it("sends 2 more each wave, walking 1 s faster and 0.2 s closer together", () => {
     assert.deepEqual(waveOf(3, "normal", "type"), {
       size: 9,
-      walkMs: 12_000,
-      spawnGapMs: 2_400,
+      walkMs: 16_000,
+      spawnGapMs: 3_600,
     });
   });
 
-  it("never walks faster than 6 s or arrives closer than 1.2 s apart", () => {
+  it("never walks faster than 8 s or arrives closer than 1.6 s apart", () => {
     assert.deepEqual(waveOf(20, "normal", "type"), {
       size: 43,
-      walkMs: 6_000,
-      spawnGapMs: 1_200,
+      walkMs: 8_000,
+      spawnGapMs: 1_600,
     });
   });
 
   it("walks at 0.75 of TYPE's with PICK, floors too", () => {
     assert.deepEqual(waveOf(1, "normal", "pick"), {
       size: 5,
-      walkMs: 10_500,
-      spawnGapMs: 2_100,
+      walkMs: 13_500,
+      spawnGapMs: 3_000,
     });
     assert.deepEqual(waveOf(20, "normal", "pick"), {
       size: 43,
-      walkMs: 4_500,
-      spawnGapMs: 900,
+      walkMs: 6_000,
+      spawnGapMs: 1_200,
     });
   });
 
   it("gives EASY 1.35 and HARD 0.75 of NORMAL's walk, gap and floors, the same wave sizes", () => {
     assert.deepEqual(waveOf(1, "easy", "type"), {
       size: 5,
-      walkMs: 18_900,
-      spawnGapMs: 3_780,
+      walkMs: 24_300,
+      spawnGapMs: 5_400,
     });
     assert.deepEqual(waveOf(3, "hard", "type"), {
       size: 9,
-      walkMs: 9_000,
-      spawnGapMs: 1_800,
+      walkMs: 12_000,
+      spawnGapMs: 2_700,
     });
     assert.deepEqual(waveOf(20, "easy", "pick"), {
       size: 43,
-      walkMs: 6_075,
-      spawnGapMs: 1_215,
+      walkMs: 8_100,
+      spawnGapMs: 1_620,
     });
+  });
+
+  it("starts and bottoms out at each difficulty's own times, as the ready screen plays it", () => {
+    const times = (difficulty: Difficulty) => {
+      const { pace, answerBy } = wordbiesMode(difficulty);
+
+      return [1, 99].map((n) => {
+        const { walkMs, spawnGapMs } = waveOf(n, pace, answerBy);
+
+        return [walkMs, spawnGapMs];
+      });
+    };
+    const typed = [
+      [18_000, 4_000],
+      [8_000, 1_600],
+    ];
+
+    assert.deepEqual(times("easy"), [
+      [18_225, 4_050],
+      [8_100, 1_620],
+    ]);
+    assert.deepEqual(times("normal"), typed);
+    // HARD keeps NORMAL's pace and takes the letters away (#1252).
+    assert.deepEqual(times("hard"), typed);
   });
 });
 
@@ -108,15 +135,15 @@ describe("a run's difficulty and ANSWER BY", () => {
       { type: "countdown", mode: wordbiesMode("easy") },
       { type: "start", at: 0 },
       { type: "spawn", round: round("night"), at: 0 },
-      // Not yet due: wave 1's gap is 2.835 s on EASY with PICK.
-      { type: "spawn", round: round("rain"), at: 2_834 },
+      // Not yet due: wave 1's gap is 4.05 s on EASY with PICK.
+      { type: "spawn", round: round("rain"), at: 4_049 },
     );
 
     assert.deepEqual(
       s.walking.map((w) => w.walkMs),
-      [14_175],
+      [18_225],
     );
-    assert.equal(s.nextSpawnAt, 2_835);
+    assert.equal(s.nextSpawnAt, 4_050);
   });
 });
 
@@ -125,7 +152,7 @@ describe("Wordbies reaching Stik", () => {
     const s = play(
       ...started,
       { type: "spawn", round: round("night"), at: 0 },
-      { type: "clock", at: 14_000 },
+      { type: "clock", at: WALK },
     );
 
     assert.equal(s.hearts, WORDBIES.hearts - 1);
@@ -134,26 +161,28 @@ describe("Wordbies reaching Stik", () => {
     assert.equal(s.rounds[0]?.reason, "timeout");
     assert.equal(s.rounds[0]?.round.itemId, "night");
     assert.equal(s.rounds[0]?.answerMs, null);
-    assert.equal(s.rounds[0]?.atMs, 14_000);
+    assert.equal(s.rounds[0]?.atMs, WALK);
   });
 
   it("holds it where it reached Stik while its miss tag shows, then clears it", () => {
     const reached = [
       ...started,
       { type: "spawn", round: round("night"), at: 0 },
-      { type: "clock", at: 14_050 },
+      { type: "clock", at: WALK + 50 },
     ] satisfies WordbiesAction[];
 
     assert.deepEqual(
       play(...reached).reached.map((r) => [r.wordbie.round.itemId, r.at]),
-      [["night", 14_000]],
+      [["night", WALK]],
     );
     assert.equal(
-      play(...reached, { type: "clock", at: 15_499 }).reached.length,
+      play(...reached, { type: "clock", at: WALK + WORDBIES.missTagMs - 1 })
+        .reached.length,
       1,
     );
     assert.equal(
-      play(...reached, { type: "clock", at: 15_500 }).reached.length,
+      play(...reached, { type: "clock", at: WALK + WORDBIES.missTagMs }).reached
+        .length,
       0,
     );
   });
@@ -162,7 +191,7 @@ describe("Wordbies reaching Stik", () => {
     const s = play(
       ...started,
       { type: "spawn", round: round("night"), at: 0 },
-      { type: "clock", at: 13_999 },
+      { type: "clock", at: WALK - 1 },
     );
 
     assert.equal(s.hearts, WORDBIES.hearts);
@@ -193,7 +222,7 @@ describe("answering", () => {
   const two: WordbiesAction[] = [
     ...started,
     { type: "spawn", round: round("night"), at: 0 },
-    { type: "spawn", round: round("moon"), at: 3_000 },
+    { type: "spawn", round: round("moon"), at: GAP },
   ];
 
   it("knocks out the Wordbie it hits, scoring 1 and recording a right answer", () => {
@@ -215,7 +244,7 @@ describe("answering", () => {
     );
     assert.equal(s.rounds[0]?.reason, "correct");
     assert.equal(s.rounds[0]?.given, "moon!");
-    assert.equal(s.rounds[0]?.answerMs, 2_000);
+    assert.equal(s.rounds[0]?.answerMs, 5_000 - GAP);
     assert.equal(s.rounds[0]?.atMs, 5_000);
   });
 
@@ -279,11 +308,11 @@ describe("answering", () => {
   });
 
   it("scores 0 for a knockout once its tag shows a letter, still saving the heart", () => {
-    // night is halfway through its 14 s walk at 7 s: its first letter shows.
+    // night is halfway through its walk: its first letter shows.
     const s = play(
       ...two,
-      { type: "answer", hit: 1, given: "night!", at: 7_000 },
-      { type: "clock", at: 14_000 },
+      { type: "answer", hit: 1, given: "night!", at: WALK / 2 },
+      { type: "clock", at: WALK },
     );
 
     assert.equal(s.score, 0);
@@ -297,7 +326,7 @@ describe("answering", () => {
       type: "answer",
       hit: 1,
       given: "night!",
-      at: 6_999,
+      at: WALK / 2 - 1,
     });
 
     assert.equal(s.score, 1);
@@ -310,15 +339,15 @@ describe("typing on HARD (#1252)", () => {
     { type: "start", at: 0 },
     { type: "spawn", round: round("night"), at: 0 },
   ];
-  // night walks 14 s at NORMAL's pace: past half its walk at 10 s, when NORMAL's tag would show letters.
-  const late = 10_000;
+  // night walks at NORMAL's pace: this is past half its walk, when NORMAL's tag would show letters.
+  const late = WALK * 0.7;
 
   it("walks at NORMAL's pace, its tag never filling in, so a late knockout still scores 1", () => {
     const s = play(...hard, { type: "clock", at: late });
 
     assert.deepEqual(
       s.walking.map((w) => [w.walkMs, hintLetters(w, late)]),
-      [[14_000, 0]],
+      [[WALK, 0]],
     );
     assert.equal(
       play(...hard, { type: "answer", hit: 1, given: "night!", at: late })
@@ -328,7 +357,7 @@ describe("typing on HARD (#1252)", () => {
   });
 
   it("still shows the answer on the red tag at Stik", () => {
-    const s = play(...hard, { type: "clock", at: 14_000 });
+    const s = play(...hard, { type: "clock", at: WALK });
 
     assert.deepEqual(
       s.reached.map((r) => heldTag(r.wordbie).text),
@@ -345,10 +374,10 @@ describe("answering by PICK (#977)", () => {
     },
     { type: "start", at: 0 },
     { type: "spawn", round: round("night"), at: 0 },
-    { type: "spawn", round: round("moon"), at: 2_100 },
+    { type: "spawn", round: round("moon"), at: GAP * WORDBIES.pickShare },
   ];
-  // night walks 10.5 s with PICK: past half its walk at 9 s, when a typed run's tag would show letters.
-  const late = 9_000;
+  // Past half of both walks with PICK, when a typed run's tag would show letters.
+  const late = 10_000;
 
   it("shows no answer on any Wordbie's tag, so a late knockout still scores 1", () => {
     const s = play(...picking, { type: "clock", at: late });
@@ -448,10 +477,10 @@ describe("answering by PICK (#977)", () => {
   it("ends the run when a wrong pick takes the last heart", () => {
     const s = play(
       ...picking,
-      { type: "spawn", round: round("rain"), at: 4_200 },
-      { type: "answer", hit: null, given: "x", at: 5_000 },
-      { type: "answer", hit: null, given: "y", at: 6_000 },
-      { type: "answer", hit: null, given: "z", at: 7_000 },
+      { type: "spawn", round: round("rain"), at: 2 * GAP * WORDBIES.pickShare },
+      { type: "answer", hit: null, given: "x", at: 7_000 },
+      { type: "answer", hit: null, given: "y", at: 8_000 },
+      { type: "answer", hit: null, given: "z", at: 9_000 },
     );
 
     assert.equal(s.hearts, 0);
@@ -593,12 +622,12 @@ describe("waves", () => {
 });
 
 describe("a combo", () => {
-  // Three Wordbies 2.8 s apart on a 14 s walk: each scores until 7 s into its walk.
+  // Three Wordbies a spawn gap apart: each scores until halfway through its walk, so all three do just after the last sets off.
   const three: WordbiesAction[] = [
     ...started,
     { type: "spawn", round: round("night"), at: 0 },
-    { type: "spawn", round: round("moon"), at: 2_800 },
-    { type: "spawn", round: round("star"), at: 5_600 },
+    { type: "spawn", round: round("moon"), at: GAP },
+    { type: "spawn", round: round("star"), at: 2 * GAP },
   ];
   const ko = (hit: number, at: number): WordbiesAction => ({
     type: "answer",
@@ -608,14 +637,14 @@ describe("a combo", () => {
   });
 
   it("counts scoring knockouts in a row, each within the combo time of the last", () => {
-    assert.equal(play(...three, ko(1, 5_700)).combo, 1);
-    assert.equal(play(...three, ko(1, 5_700), ko(2, 6_000)).combo, 2);
+    assert.equal(play(...three, ko(1, 8_100)).combo, 1);
+    assert.equal(play(...three, ko(1, 8_100), ko(2, 8_400)).combo, 2);
     assert.equal(
       play(
         ...three,
-        ko(1, 5_700),
-        ko(2, 6_000),
-        ko(3, 6_000 + WORDBIES.comboMs - 1),
+        ko(1, 8_100),
+        ko(2, 8_400),
+        ko(3, 8_400 + WORDBIES.comboMs - 1),
       ).combo,
       3,
     );
@@ -623,30 +652,30 @@ describe("a combo", () => {
 
   it("starts again at 1 after a slower knockout", () => {
     assert.equal(
-      play(...three, ko(2, 5_700), ko(3, 5_700 + WORDBIES.comboMs)).combo,
+      play(...three, ko(2, 8_100), ko(3, 8_100 + WORDBIES.comboMs)).combo,
       1,
     );
   });
 
   it("ends on a wrong answer, a +0 knockout or a heart lost", () => {
-    const two = [...three, ko(2, 5_700), ko(3, 6_000)];
+    const two = [...three, ko(2, 8_100), ko(3, 8_400)];
 
     assert.equal(
-      play(...two, { type: "answer", hit: null, given: "x", at: 6_100 }).combo,
+      play(...two, { type: "answer", hit: null, given: "x", at: 8_500 }).combo,
       0,
     );
-    // night's first letter shows 7 s into its walk.
-    assert.equal(play(...two, ko(1, 7_000)).combo, 0);
-    assert.equal(play(...two, { type: "clock", at: 14_000 }).combo, 0);
+    // night's first letter shows halfway through its walk.
+    assert.equal(play(...two, ko(1, WALK / 2)).combo, 0);
+    assert.equal(play(...two, { type: "clock", at: WALK }).combo, 0);
   });
 
   it("carries on over a pause, the pause taken off its time", () => {
     const s = play(
       ...three,
-      ko(1, 5_700),
-      { type: "pause", at: 6_000 },
-      { type: "resume", at: 36_000 },
-      ko(2, 36_200),
+      ko(1, 8_100),
+      { type: "pause", at: 8_400 },
+      { type: "resume", at: 38_400 },
+      ko(2, 38_600),
     );
 
     assert.equal(s.combo, 2);
@@ -658,7 +687,7 @@ describe("a Wordbie close to Stik", () => {
     ...started,
     { type: "spawn", round: round("night"), at: 0 },
   ];
-  const close = 14_000 * WORDBIES.dangerFrom;
+  const close = WALK * WORDBIES.dangerFrom;
 
   it("puts Stik in danger once it has walked the danger share of its walk", () => {
     assert.equal(
@@ -683,7 +712,7 @@ describe("pausing while the tab is hidden", () => {
   const paused: WordbiesAction[] = [
     ...started,
     { type: "spawn", round: round("night"), at: 0 },
-    { type: "pause", at: 5_000 },
+    { type: "pause", at: 3_000 },
   ];
 
   it("stops the clock: nothing arrives and nothing sets off", () => {
@@ -706,39 +735,43 @@ describe("pausing while the tab is hidden", () => {
   it("carries on where it stopped, the pause taken off every time", () => {
     const resumed = [
       ...paused,
-      { type: "resume", at: 9_000 },
+      { type: "resume", at: 7_000 },
     ] satisfies WordbiesAction[];
 
     assert.equal(
-      play(...resumed, { type: "clock", at: 17_999 }).hearts,
+      play(...resumed, { type: "clock", at: WALK + 4_000 - 1 }).hearts,
       WORDBIES.hearts,
     );
 
-    const s = play(...resumed, { type: "clock", at: 18_000 });
+    const s = play(...resumed, { type: "clock", at: WALK + 4_000 });
 
     assert.equal(s.hearts, WORDBIES.hearts - 1);
-    assert.equal(s.rounds[0]?.atMs, 14_000);
-    assert.equal(spawnDue(play(...resumed), 2_800 + 4_000 - 1), false);
-    assert.equal(spawnDue(play(...resumed), 2_800 + 4_000), true);
+    assert.equal(s.rounds[0]?.atMs, WALK);
+    assert.equal(spawnDue(play(...resumed), GAP + 4_000 - 1), false);
+    assert.equal(spawnDue(play(...resumed), GAP + 4_000), true);
   });
 
   it("holds a miss tag through the pause, clearing it once its time is up after", () => {
     const reached = [
       ...started,
       { type: "spawn", round: round("night"), at: 0 },
-      { type: "clock", at: 14_000 },
-      { type: "pause", at: 14_500 },
+      { type: "clock", at: WALK },
+      { type: "pause", at: WALK + 500 },
       { type: "clock", at: 30_000 },
-      { type: "resume", at: 20_500 },
+      { type: "resume", at: WALK + 6_500 },
     ] satisfies WordbiesAction[];
 
     assert.equal(play(...reached).reached.length, 1);
     assert.equal(
-      play(...reached, { type: "clock", at: 21_499 }).reached.length,
+      play(...reached, {
+        type: "clock",
+        at: WALK + 6_000 + WORDBIES.missTagMs - 1,
+      }).reached.length,
       1,
     );
     assert.equal(
-      play(...reached, { type: "clock", at: 21_500 }).reached.length,
+      play(...reached, { type: "clock", at: WALK + 6_000 + WORDBIES.missTagMs })
+        .reached.length,
       0,
     );
   });
@@ -810,23 +843,23 @@ describe("walkedAt (#1114)", () => {
   it("puts a Wordbie drawn late where the run clock says, a spawn gap from the one before", () => {
     const s = play(
       ...walking,
-      { type: "spawn", round: round("day"), at: 2_800 },
+      { type: "spawn", round: round("day"), at: GAP },
       { type: "clock", at: 9_000 },
     );
 
     assert.deepEqual(
       s.walking.map((w) => walkedAt(s, w)),
-      [9_000, 6_200],
+      [9_000, 9_000 - GAP],
     );
   });
 
   it("is never more than the whole walk, nor less than none", () => {
-    const s = play(...walking, { type: "clock", at: 13_999 });
+    const s = play(...walking, { type: "clock", at: WALK - 1 });
     const [walker] = s.walking;
 
     assert.ok(walker);
-    assert.equal(walkedAt(s, { ...walker, spawnAt: -5_000 }), 14_000);
-    assert.equal(walkedAt(s, { ...walker, spawnAt: 20_000 }), 0);
+    assert.equal(walkedAt(s, { ...walker, spawnAt: -5_000 }), WALK);
+    assert.equal(walkedAt(s, { ...walker, spawnAt: WALK }), 0);
   });
 });
 

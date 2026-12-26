@@ -87,7 +87,7 @@ describe("Dance-off's round time", () => {
 });
 
 describe("Ticket office's round time", () => {
-  it("is set by ANSWER BY, at NORMAL: typed 16s down to 8s, picked 12s down to 6s", () => {
+  it("is set by ANSWER BY, before the difficulty: typed 16s down to 8s, picked 8s down to 3s", () => {
     const times = (fuse: NumbersFuse) => [
       fuseForStage(fuse, 1),
       fuseForStage(fuse, 2),
@@ -95,7 +95,7 @@ describe("Ticket office's round time", () => {
     ];
 
     assert.deepEqual(times("numbers-type"), [16_000, 15_000, 8_000]);
-    assert.deepEqual(times("numbers-pick"), [12_000, 11_000, 6_000]);
+    assert.deepEqual(times("numbers-pick"), [8_000, 7_000, 3_000]);
   });
 
   it("is scaled by the difficulty: EASY + TYPE starts at 21.6s, HARD + TYPE at 12s", () => {

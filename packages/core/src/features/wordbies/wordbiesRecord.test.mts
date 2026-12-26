@@ -7,6 +7,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
+import { WORDBIES } from "../../config/game.ts";
 import type { Round } from "../../game/types.ts";
 import {
   initialWordbies,
@@ -43,13 +44,16 @@ const play = (...actions: WordbiesAction[]): WordbiesState =>
     }),
   );
 
+/** Wave 1's walk and spawn gap on NORMAL with TYPE. */
+const { walkMs: WALK, spawnGapMs: GAP } = WORDBIES;
+
 /** Started at 1 000 ms: a knockout of "moon" and "night" reaching Stik. */
 const run = play(
   { type: "start", at: 1_000 },
   { type: "spawn", round: round("night"), at: 1_000 },
-  { type: "spawn", round: round("moon"), at: 4_000 },
+  { type: "spawn", round: round("moon"), at: 1_000 + GAP },
   { type: "answer", hit: 2, given: "moon!", at: 6_500 },
-  { type: "clock", at: 15_000 },
+  { type: "clock", at: 1_000 + WALK },
 );
 
 describe("wordbiesRecord", () => {
@@ -93,8 +97,8 @@ describe("wordbiesRecord", () => {
         r.atMs,
       ]),
       [
-        ["moon", "toBase", "correct", "moon!", 2_500, 5_500],
-        ["night", "toBase", "timeout", null, null, 14_000],
+        ["moon", "toBase", "correct", "moon!", 5_500 - GAP, 5_500],
+        ["night", "toBase", "timeout", null, null, WALK],
       ],
     );
   });
@@ -133,13 +137,13 @@ describe("knockedOut", () => {
     const more = wordbiesReducer(run, {
       type: "spawn",
       round: round("grave"),
-      at: 15_000,
+      at: 1_000 + WALK,
     });
     const both = wordbiesReducer(more, {
       type: "answer",
       hit: 3,
       given: "grave!",
-      at: 16_000,
+      at: 2_000 + WALK,
     });
 
     assert.deepEqual(

@@ -298,8 +298,8 @@ test("Wordbies on EASY: PICK shows no letters, and a wrong pick costs a heart an
     (await walker.innerText()).split("\n")[0] ?? "";
   const prompt = await promptOf(first);
 
-  // Past half its 14.2 s walk (EASY's pace for PICK), where a typed run's tag fills in letters, it still shows only its word (#977).
-  await page.clock.fastForward(8000);
+  // Past half its walk (EASY's pace for PICK, a little longer than NORMAL's), where a typed run's tag fills in letters, it still shows only its word (#977).
+  await page.clock.fastForward(WORDBIES.walkMs * WORDBIES.hintFrom + 1000);
   await expect(scene.getByText(/_/)).toHaveCount(0);
 
   // A wrong pick breaks a heart and clears that Wordbie, its pick struck while the row locks.
