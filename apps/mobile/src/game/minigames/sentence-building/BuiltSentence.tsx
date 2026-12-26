@@ -14,7 +14,9 @@ import { colors, fonts } from "@/theme/theme";
  * The sentence as built so far, in a box of fixed height; a word taps back
  * out. The sentence's opening and final punctuation sit fixed around the
  * words (the final one greyed until every word is placed), and the word
- * placed first shows a capital, as core's `builtSentence` checks it.
+ * placed first shows a capital, as core's `builtSentence` checks it. The
+ * cursor and the final punctuation share the last word's slot, so they
+ * wrap with it, never alone.
  * Sparks burst off it on a comeback, as off a prompt.
  */
 export function BuiltSentence({
@@ -45,31 +47,40 @@ export function BuiltSentence({
       : styles.wrong
     : null;
 
-  return (
-    <View
-      accessibilityLabel={t("sentence.answerRow")}
-      style={[styles.built, { direction: dir }, round.joined && styles.joined]}
-    >
-      {start !== "" && <Text style={[styles.text, mark]}>{start}</Text>}
-      {boardWords(round, placed).map((word, k) => (
-        <Pressable
-          key={placed[k]}
-          accessibilityRole="button"
-          accessibilityLanguage={code}
-          accessibilityState={{ disabled: !live }}
-          disabled={!live}
-          onPress={() => onTakeBack(placed[k])}
-          style={[styles.word, mark && styles.settled]}
-        >
-          <Text style={[styles.text, mark]}>{word}</Text>
-        </Pressable>
-      ))}
+  const joined = round.joined && styles.joined;
+  const tail = (
+    <>
       {!outcome && !complete && <View style={styles.cursor} />}
       {end !== "" && (
         <Text style={[styles.text, mark, !complete && styles.waiting]}>
           {end}
         </Text>
       )}
+    </>
+  );
+
+  return (
+    <View
+      accessibilityLabel={t("sentence.answerRow")}
+      style={[styles.built, { direction: dir }, joined]}
+    >
+      {start !== "" && <Text style={[styles.text, mark]}>{start}</Text>}
+      {boardWords(round, placed).map((word, k) => (
+        <View key={placed[k]} style={[styles.slot, joined]}>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLanguage={code}
+            accessibilityState={{ disabled: !live }}
+            disabled={!live}
+            onPress={() => onTakeBack(placed[k])}
+            style={[styles.word, mark && styles.settled]}
+          >
+            <Text style={[styles.text, mark]}>{word}</Text>
+          </Pressable>
+          {k === placed.length - 1 && tail}
+        </View>
+      ))}
+      {placed.length === 0 && tail}
       {outcome?.comeback && !reduceMotion && (
         <ComebackSparks em={styles.text.fontSize} />
       )}
@@ -93,7 +104,15 @@ const styles = StyleSheet.create({
   },
   // A sentence written without spaces: its tiles touch.
   joined: { columnGap: 0 },
+  // A placed word, and what follows the last one.
+  slot: {
+    flexDirection: "row",
+    alignItems: "center",
+    columnGap: 8,
+    maxWidth: "100%",
+  },
   word: {
+    flexShrink: 1,
     minHeight: 40,
     justifyContent: "center",
     borderBottomWidth: 4,

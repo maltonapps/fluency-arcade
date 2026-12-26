@@ -47,6 +47,14 @@
   padding-inline: 0;
 }
 
+/* A placed word, and what follows the last one: they wrap together. */
+.slot {
+  display: flex;
+  column-gap: inherit;
+  align-items: center;
+  max-width: 100%;
+}
+
 .word,
 .cursor,
 .edge {
