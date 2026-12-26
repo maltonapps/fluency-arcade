@@ -233,8 +233,15 @@
     margin-block-end: 4px;
   }
 
+  /* A title too wide for the board (French PARTIE TERMINÉE at 320) wraps
+     between words. The taller line keeps the second line's accents clear of
+     the first; the margins take it back, so one line's room stays 34px, and
+     let a title that almost fits (Spanish FIN DEL JUEGO) use the padding. */
   .header .title {
+    margin: -0.1em -10px;
     font-size: 34px;
+    line-height: 1.2;
+    white-space: normal;
   }
 
   .score {

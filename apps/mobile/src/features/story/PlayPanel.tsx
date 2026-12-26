@@ -1,12 +1,19 @@
 import { STORY_DIFFICULTIES } from "@fluency-arcade/core/config/game";
 import { useRouter } from "expo-router";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, useWindowDimensions, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { PixelButton } from "@/components/ui/PixelButton";
 import { ToggleRow } from "@/components/ui/ToggleRow";
+import { SCREEN_SIDES } from "@/features/script/lessonStyles";
 import { useSettings } from "@/features/settings/SettingsProvider";
-import { colors, fonts } from "@/theme/theme";
+import { BORDER, colors, fonts } from "@/theme/theme";
+
+import { difficultyType } from "./difficultyType";
+import { SCENE_BOARD } from "./sceneBoard";
+
+/** The panel's padding at the sides. */
+const PLAY_PAD = 16;
 
 /**
  * The last step, PLAY THE SCENE (board St57BStart): the difficulty, the
@@ -23,7 +30,12 @@ export function PlayPanel({
 }) {
   const t = useTranslations();
   const router = useRouter();
+  const { width, fontScale } = useWindowDimensions();
   const { storyDifficulty, setStoryDifficulty } = useSettings();
+  const options = STORY_DIFFICULTIES.map((d) => ({
+    value: d,
+    label: t(`story.difficulties.${d}`),
+  }));
 
   return (
     <View style={styles.play}>
@@ -35,12 +47,17 @@ export function PlayPanel({
       </View>
       <ToggleRow
         label={t("story.difficultyLabel")}
-        options={STORY_DIFFICULTIES.map((d) => ({
-          value: d,
-          label: t(`story.difficulties.${d}`),
-        }))}
+        options={options}
         value={storyDifficulty}
         onChange={setStoryDifficulty}
+        labelStyle={difficultyType(
+          options.map((option) => option.label),
+          width -
+            SCREEN_SIDES -
+            SCENE_BOARD.shadow -
+            2 * (BORDER + SCENE_BOARD.pad + PLAY_PAD + BORDER),
+          fontScale,
+        )}
       />
       <Text style={styles.hint}>
         {t(`story.hints.${storyDifficulty}`, { language })}
@@ -56,7 +73,7 @@ export function PlayPanel({
 const styles = StyleSheet.create({
   play: {
     gap: 12,
-    paddingHorizontal: 16,
+    paddingHorizontal: PLAY_PAD,
     paddingVertical: 16,
     backgroundColor: colors.ink,
   },

@@ -12,6 +12,7 @@ import { Screen } from "@/components/Screen";
 import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 
 import { PlayPanel } from "./PlayPanel";
+import { SCENE_BOARD } from "./sceneBoard";
 import { SceneChip } from "./SceneChip";
 import { SceneSteps } from "./SceneSteps";
 import { SceneIcon } from "./StoryGlyphs";
@@ -88,15 +89,15 @@ export function SceneScreen({
 }
 
 const styles = StyleSheet.create({
-  body: { paddingTop: 22, paddingRight: 8, paddingBottom: 16 },
+  body: { paddingTop: 22, paddingRight: SCENE_BOARD.shadow, paddingBottom: 16 },
   board: {
     gap: 18,
-    paddingHorizontal: 16,
+    paddingHorizontal: SCENE_BOARD.pad,
     paddingVertical: 16,
     backgroundColor: colors.board,
     borderWidth: BORDER,
     borderColor: colors.ink,
-    boxShadow: pixelShadow(8),
+    boxShadow: pixelShadow(SCENE_BOARD.shadow),
   },
   head: { flexDirection: "row", alignItems: "center", gap: 14 },
   art: {
