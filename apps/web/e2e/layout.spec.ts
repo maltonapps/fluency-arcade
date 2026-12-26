@@ -2,6 +2,7 @@ import {
   RULES,
   SCRIPT_LESSON,
   SETTING_KEYS,
+  STORY_DIFFICULTIES,
 } from "@fluency-arcade/core/config/game";
 import { LETTER_SOUP } from "@fluency-arcade/core/config/letterSoup";
 import {
@@ -13,10 +14,14 @@ import { redPenGaps } from "@fluency-arcade/core/features/red-pen/redPenRounds";
 import { offeredGrammar } from "@fluency-arcade/core/game/minigames/shared/grammarGaps";
 import { en, type InterfaceText } from "@fluency-arcade/core/i18n/en";
 import { es } from "@fluency-arcade/core/i18n/es";
-import type { InterfaceLang } from "@fluency-arcade/core/i18n/interfaceLangs";
+import {
+  INTERFACE_LANG_CODES,
+  type InterfaceLang,
+} from "@fluency-arcade/core/i18n/interfaceLangs";
 import {
   askableGaps,
   askableWords,
+  coursesFor,
   listPacks,
   loadPack,
 } from "@fluency-arcade/core/packs/index";
@@ -1818,6 +1823,64 @@ signedIn(
     );
   },
 );
+
+// DIFFICILE ran 69px past the card at 320, and むずかしい broke between its letters (#1393).
+for (const lang of INTERFACE_LANG_CODES) {
+  test(`a scene's difficulty switch stays inside its card, no option broken, at 320, 360 and 390 in ${lang}`, async ({
+    page,
+  }) => {
+    const text = textIn(lang);
+
+    await openInPack(page, coursesFor(lang)[0].id, "/story/cafe");
+    const options = page
+      .getByRole("region", { name: text("story.steps.play") })
+      .getByRole("radio");
+
+    await expect(options).toHaveCount(STORY_DIFFICULTIES.length);
+    await page.evaluate(() => document.fonts.ready);
+
+    for (const width of [320, 360, 390]) {
+      await page.setViewportSize({ width, height: 844 });
+
+      const measured = await options.evaluateAll((buttons) =>
+        buttons.map((button) => {
+          const card = button.closest("section");
+
+          if (!card) {
+            throw new Error("No card around the switch");
+          }
+
+          const label = document.createRange();
+
+          label.selectNodeContents(button);
+
+          const box = button.getBoundingClientRect();
+          const words = label.getBoundingClientRect();
+          const edge =
+            card.getBoundingClientRect().right -
+            parseFloat(getComputedStyle(card).paddingRight);
+
+          return {
+            width: words.width,
+            pastCard: box.right - edge,
+            pastOption: Math.max(
+              words.right - box.right,
+              box.left - words.left,
+            ),
+            lines: new Set([...label.getClientRects()].map((r) => r.top)).size,
+          };
+        }),
+      );
+
+      for (const option of measured) {
+        expect(option.width).toBeGreaterThan(0);
+        expect(option.pastCard, `at ${String(width)}`).toBeLessThanOrEqual(0.5);
+        expect(option.pastOption, `at ${String(width)}`).toBeLessThanOrEqual(0);
+        expect(option.lines, `at ${String(width)}`).toBe(1);
+      }
+    }
+  });
+}
 
 // VERPASSTE WÖRTER ÜBEN ran off the right of the screen (#1389).
 signedIn(

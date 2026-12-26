@@ -1,13 +1,12 @@
 import { createContext, type ReactNode, use, useState } from "react";
 
-/** A scene's steps that show a tick once opened: LISTEN and WORDS. */
-type SceneStep = "listen" | "words";
+import { isOpened, type SceneStep, withOpened } from "./openedSteps";
 
 interface StorySteps {
-  /** Whether the scene's step was opened since the app opened. */
-  seen: (sceneId: string, step: SceneStep) => boolean;
-  /** Marks the scene's step as opened. */
-  mark: (sceneId: string, step: SceneStep) => void;
+  /** Whether the pack's scene's step was opened since the app opened. */
+  seen: (packId: string, sceneId: string, step: SceneStep) => boolean;
+  /** Marks the pack's scene's step as opened. */
+  mark: (packId: string, sceneId: string, step: SceneStep) => void;
 }
 
 const StoryStepsContext = createContext<StorySteps | null>(null);
@@ -18,17 +17,15 @@ const StoryStepsContext = createContext<StorySteps | null>(null);
  * WORDS on the scene's page.
  */
 export function StoryStepsProvider({ children }: { children: ReactNode }) {
-  // "scene:step" for each step opened.
   const [opened, setOpened] = useState<readonly string[]>([]);
 
   return (
     <StoryStepsContext
       value={{
-        seen: (sceneId, step) => opened.includes(`${sceneId}:${step}`),
-        mark: (sceneId, step) =>
-          setOpened((o) =>
-            o.includes(`${sceneId}:${step}`) ? o : [...o, `${sceneId}:${step}`],
-          ),
+        seen: (packId, sceneId, step) =>
+          isOpened(opened, packId, sceneId, step),
+        mark: (packId, sceneId, step) =>
+          setOpened((o) => withOpened(o, packId, sceneId, step)),
       }}
     >
       {children}

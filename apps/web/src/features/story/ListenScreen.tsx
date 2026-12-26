@@ -42,13 +42,13 @@ export function ListenScreen({
 }) {
   const t = useTranslations();
   const shell = useChosenPack();
-  const { target } = shell.meta;
+  const { id: packId, target } = shell.meta;
   const listen = useSceneListen(scene, target);
   const back = `/story/${scene.id}`;
 
   useEffect(() => {
-    markStep(scene.id, "listen");
-  }, [scene.id]);
+    markStep(packId, scene.id, "listen");
+  }, [packId, scene.id]);
 
   return (
     <PortalRoot className={game.page} style={packVars(shell)}>
