@@ -46,15 +46,16 @@ export function openingWay(
  * on BOTH, so the board holds the cards due either way, as the button
  * counts them, not only those due the way the latest misses were in; and
  * that way as the single direction, which a drill (it has no BOTH) plays
- * in. Null for a pick that isn't one direction, which leaves DIRECTION as
- * it was. Both apps remember the result as their settings.
+ * in: null for a pick that isn't one direction (gap sentences, Matching
+ * pairs), which leaves the single direction as it was (#1394). Both apps
+ * remember the result as their settings.
  */
 export const dueHandOff = (
   kind: FocusKind,
-): { direction: Direction; both: "both" } | null =>
-  kind === "toBase" || kind === "toTarget"
-    ? { direction: kind, both: "both" }
-    : null;
+): { direction: Direction | null; both: "both" } => ({
+  direction: kind === "toBase" || kind === "toTarget" ? kind : null,
+  both: "both",
+});
 
 /** SIZE's least value: a drill's practice duel needs `PRACTICE_MIN_MISSED` words (fewer when the deck has fewer). */
 export const sizeMin = (type: StudyExercise, count: number): number =>

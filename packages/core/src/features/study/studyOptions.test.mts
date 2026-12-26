@@ -122,17 +122,14 @@ describe("openingWay", () => {
 
 describe("dueHandOff", () => {
   it("hands study mode BOTH, and the direction PRACTISE N DUE picked for a drill to fall back to", () => {
-    assert.deepEqual(dueHandOff("toBase"), {
-      direction: "toBase",
-      both: "both",
-    });
-    assert.deepEqual(dueHandOff("toTarget"), {
-      direction: "toTarget",
-      both: "both",
-    });
+    for (const kind of ["toBase", "toTarget"] as const) {
+      assert.deepEqual(dueHandOff(kind), { direction: kind, both: "both" });
+    }
   });
 
-  it("leaves DIRECTION as it was for a pick that isn't one direction", () => {
-    assert.equal(dueHandOff("gap"), null);
+  it("hands BOTH for Gap Guard's and Matching pairs' misses too, leaving the single direction as it was", () => {
+    for (const kind of ["gap", "matching"] as const) {
+      assert.deepEqual(dueHandOff(kind), { direction: null, both: "both" });
+    }
   });
 });

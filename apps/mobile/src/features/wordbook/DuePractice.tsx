@@ -116,10 +116,11 @@ function Practise({
         // DUE's deck in study mode opens on BOTH, a drill in the way counted here.
         const handOff = dueHandOff(pick.kind);
 
-        if (handOff) {
+        if (handOff.direction) {
           setStudyDirection(handOff.direction);
-          setStudyBoth(handOff.both);
         }
+
+        setStudyBoth(handOff.both);
 
         router.push({ pathname: "/study/session", params: { deck: "due" } });
       }}
