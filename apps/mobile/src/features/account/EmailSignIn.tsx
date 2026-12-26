@@ -1,4 +1,5 @@
 import {
+  emailFormProblem,
   type EmailPanel,
   isProblem,
 } from "@fluency-arcade/core/features/account/emailPanel";
@@ -81,14 +82,17 @@ function ModeLinks({
 /**
  * The sign-in screen's EMAIL and PASSWORD form, under the providers, as on
  * the web's sign-in panel: SIGN IN, with CREATE ACCOUNT and FORGOT PASSWORD?
- * switching it to those states, and the line its last request left.
+ * switching it to those states, and the line its last request left, or what stopped it before it was sent
+ * (`emailFormProblem`). The screen holds `panel`, as its title names the state.
  */
-export function EmailSignIn() {
+export function EmailSignIn({
+  panel,
+  onPanel,
+}: {
+  panel: EmailPanel;
+  onPanel: (panel: EmailPanel) => void;
+}) {
   const t = useTranslations();
-  const [panel, setPanel] = useState<EmailPanel>({
-    mode: "signIn",
-    notice: null,
-  });
   const [fields, setFields] = useState({ email: "", password: "" });
   const [busy, setBusy] = useState(false);
 
@@ -99,8 +103,16 @@ export function EmailSignIn() {
       return;
     }
 
+    const notice = emailFormProblem(mode, fields.email, fields.password);
+
+    if (notice) {
+      onPanel({ mode, notice });
+
+      return;
+    }
+
     setBusy(true);
-    setPanel(await emailRequest(mode, fields.email, fields.password));
+    onPanel(await emailRequest(mode, fields.email, fields.password));
     setBusy(false);
   };
 
@@ -145,7 +157,7 @@ export function EmailSignIn() {
       />
       <ModeLinks
         mode={mode}
-        onSwitch={(to) => setPanel({ mode: to, notice: null })}
+        onSwitch={(to) => onPanel({ mode: to, notice: null })}
       />
     </View>
   );

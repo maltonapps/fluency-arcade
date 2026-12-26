@@ -694,6 +694,7 @@ export const zh = {
         tooShort: "至少使用 8 个字符。",
         tooLong: "密码太长了。",
         badEmail: "这不是有效的邮箱地址。",
+        noPassword: "请输入密码。",
         linkExpired: "链接已过期。请重新发送一个。",
         failed: "没有成功。请再试一次。",
       },

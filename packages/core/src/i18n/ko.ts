@@ -707,6 +707,7 @@ export const ko = {
         tooShort: "8자 이상 쓰세요.",
         tooLong: "비밀번호가 너무 길어요.",
         badEmail: "이메일 주소가 아니에요.",
+        noPassword: "비밀번호를 입력하세요.",
         linkExpired: "링크가 만료됐어요. 새 링크를 보내세요.",
         failed: "잘 안 됐어요. 다시 해 보세요.",
       },
