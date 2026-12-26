@@ -56,6 +56,15 @@ test("A guest plays the first scene at Easy: a line right, a line wrong, then SC
   }
 
   await expect(page.getByText(en.story.over.cleared)).toBeVisible();
+
+  // The score keeps its zeros, as in play (#1393).
+  const score = t("story.over.score", {
+    difficulty: en.story.difficulties.easy,
+  });
+
+  await expect(page.getByText(score, { exact: true }).locator("..")).toHaveText(
+    new RegExp(`${score}\\d{4}$`),
+  );
   await expect(
     page.getByText(
       t("story.over.right", { n: lines.length - 1, total: lines.length }),

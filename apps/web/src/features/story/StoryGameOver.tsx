@@ -5,7 +5,11 @@ import {
   youLineNumber,
 } from "@fluency-arcade/core/features/story/scenes";
 import type { StoryDifficulty } from "@fluency-arcade/core/features/story/storyRounds";
-import { type DuelState, missesOf } from "@fluency-arcade/core/game/duel";
+import {
+  type DuelState,
+  missesOf,
+  padScore,
+} from "@fluency-arcade/core/game/duel";
 import { progressSquares } from "@fluency-arcade/core/game/progressSquares";
 import { langText } from "@fluency-arcade/core/game/types";
 import type { LanguagePack, Scene } from "@fluency-arcade/core/packs/types";
@@ -67,7 +71,7 @@ export function StoryGameOver({
               difficulty: t(`story.difficulties.${difficulty}`),
             })}
           </span>
-          <span className={o.score}>{state.score}</span>
+          <span className={o.score}>{padScore(state.score)}</span>
         </div>
         <OverActions
           cleared={cleared}
