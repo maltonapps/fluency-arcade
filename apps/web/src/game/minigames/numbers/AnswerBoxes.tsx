@@ -6,9 +6,11 @@ import {
   NUMBER_DIGITS,
   NUMBER_SEPARATOR,
   numberKindOf,
-  OPEN_BOX_DIGITS,
-  typedDigits,
 } from "@fluency-arcade/core/game/minigames/numbers/numberPrompts";
+import {
+  answeredDigits,
+  typedDigits,
+} from "@fluency-arcade/core/game/minigames/numbers/typedDigits";
 import type { NumberKind } from "@fluency-arcade/core/game/types";
 import type { Outcome, Phase, Round } from "@fluency-arcade/core/game/types";
 import { useTranslations } from "next-intl";
@@ -56,7 +58,6 @@ export function AnswerBoxes({
   const [typed, setTyped] = useState({ roundNo, digits: "" });
   const digits = typed.roundNo === roundNo ? typed.digits : "";
   const kind = numberKindOf(round);
-  const most = isOpenBox(kind) ? OPEN_BOX_DIGITS : NUMBER_DIGITS;
   const live = phase === "playing";
   const result =
     outcome && !live
@@ -78,7 +79,7 @@ export function AnswerBoxes({
       return;
     }
 
-    const clean = typedDigits(field.value, most);
+    const clean = typedDigits(field.value, kind);
 
     field.value = clean;
     // Digits always go in at the end, where the outlined box is.
@@ -104,7 +105,10 @@ export function AnswerBoxes({
 
   const submit = () => {
     if (live && digits) {
-      onSubmit(digits);
+      const answered = answeredDigits(digits, kind);
+
+      setTyped({ roundNo, digits: answered });
+      onSubmit(answered);
     }
   };
 
@@ -126,7 +130,6 @@ export function AnswerBoxes({
           className={styles.input}
           lang={round.answerLang.code}
           inputMode="numeric"
-          maxLength={most}
         />
         <Cells kind={kind} shown={digits} next={live ? digits.length : null} />
       </span>

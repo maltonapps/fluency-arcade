@@ -1,6 +1,6 @@
 import { isUnsaved } from "@fluency-arcade/core/features/duel/gameSave";
 import type { StoryDifficulty } from "@fluency-arcade/core/features/story/storyRounds";
-import type { DuelState } from "@fluency-arcade/core/game/duel";
+import { type DuelState, padScore } from "@fluency-arcade/core/game/duel";
 import { progressSquares } from "@fluency-arcade/core/game/progressSquares";
 import { langText } from "@fluency-arcade/core/game/types";
 import type { LanguagePack, Scene } from "@fluency-arcade/core/packs/types";
@@ -78,7 +78,7 @@ export function StoryGameOver({
             difficulty: t(`story.difficulties.${difficulty}`),
           })}
         </Text>
-        <Text style={styles.score}>{state.score}</Text>
+        <Text style={styles.score}>{padScore(state.score)}</Text>
         <NotSaved save={state.save} onRetry={onRetrySave} />
       </View>
       <OverActions

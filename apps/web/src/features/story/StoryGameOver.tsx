@@ -1,24 +1,19 @@
 "use client";
 
-import {
-  lineOfPrompt,
-  youLineNumber,
-} from "@fluency-arcade/core/features/story/scenes";
 import type { StoryDifficulty } from "@fluency-arcade/core/features/story/storyRounds";
-import { type DuelState, missesOf } from "@fluency-arcade/core/game/duel";
+import { type DuelState, padScore } from "@fluency-arcade/core/game/duel";
 import { progressSquares } from "@fluency-arcade/core/game/progressSquares";
-import { langText } from "@fluency-arcade/core/game/types";
 import type { LanguagePack, Scene } from "@fluency-arcade/core/packs/types";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { type RefObject, useRef } from "react";
 
-import { LangSpan } from "../../components/LangSpan";
 import { Button, buttonClass } from "../../components/ui/Button";
 import { NotSaved } from "../duel/NotSaved";
 import { useFocusAfterSave } from "../duel/useFocusAfterSave";
 import { LineSquares } from "./LineSquares";
 import { ArrowIcon } from "./StoryGlyphs";
+import { StoryReview } from "./StoryReview";
 
 import game from "../duel/game.module.css";
 import o from "./over.module.css";
@@ -76,7 +71,7 @@ export function StoryGameOver({
               difficulty: t(`story.difficulties.${difficulty}`),
             })}
           </span>
-          <span className={o.score}>{state.score}</span>
+          <span className={o.score}>{padScore(state.score)}</span>
         </div>
         <OverActions
           cleared={cleared}
@@ -164,65 +159,5 @@ function OverActions({
         </Link>
       )}
     </div>
-  );
-}
-
-/** TO REVIEW: each line missed, in the target language and English, with the answer given struck through. */
-function StoryReview({
-  state,
-  scene,
-  pack,
-}: {
-  state: DuelState;
-  scene: Scene;
-  pack: LanguagePack;
-}) {
-  const t = useTranslations();
-  const misses = missesOf(state.rounds);
-
-  if (misses.length === 0) {
-    return null;
-  }
-
-  return (
-    <section className={o.review} aria-labelledby="story-review">
-      <h3 id="story-review" className={o.label}>
-        {t("story.over.toReview")}
-      </h3>
-      <ol className={o.rows}>
-        {misses.map((miss) => {
-          const line = scene.lines[lineOfPrompt(miss.round.promptId)];
-
-          return (
-            <li key={miss.round.promptId} className={o.row}>
-              <span className={`${o.label} ${o.lineNumber}`}>
-                {t("story.over.line", {
-                  n: youLineNumber(scene, miss.round.promptId),
-                })}
-              </span>
-              <span className={o.said}>
-                <LangSpan
-                  t={langText(pack.meta.target, line.target)}
-                  className={o.target}
-                />
-                <span className={o.base}>{line.base}</span>
-              </span>
-              {miss.reason === "timeout" ? (
-                <span className={o.given}>{t("story.over.timedOut")}</span>
-              ) : (
-                miss.given && (
-                  <span className={o.given}>
-                    <span className={game.srOnly}>
-                      {t("story.over.youSaid")}
-                    </span>
-                    <s lang={pack.meta.target.code}>{miss.given}</s>
-                  </span>
-                )
-              )}
-            </li>
-          );
-        })}
-      </ol>
-    </section>
   );
 }
