@@ -6,7 +6,11 @@ import { useState } from "react";
 
 import type { DuelRecord } from "@/server/duelSchema";
 
-import { type OfferedBest, offeredBest } from "../account/progress";
+import {
+  type OfferedBest,
+  offeredBest,
+  playingAccount,
+} from "../account/progress";
 import { sendGame } from "./history";
 
 /**
@@ -31,12 +35,14 @@ export function useGameSave(dispatch: (action: SaveAction) => void) {
     /** What to read again once the send has ended, whether it got through or not. */
     after: () => Promise<void>;
   }) => {
+    // Read here, not in `send`: TRY AGAIN runs that again, when another account may have signed in.
+    const account = playingAccount();
     const offered = best && offeredBest(best);
 
     void saver.save({
       startedAt,
       best: offered?.score ?? null,
-      send: () => sendGame(record, offered),
+      send: () => sendGame(account, record, offered),
       after,
     });
   };

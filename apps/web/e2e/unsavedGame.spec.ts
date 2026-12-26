@@ -1,13 +1,13 @@
 import { WORDBIES_ID } from "@fluency-arcade/core/config/game";
 import { en } from "@fluency-arcade/core/i18n/en";
 import { expect, type Page } from "@playwright/test";
-import { eq } from "drizzle-orm";
+import { eq, inArray } from "drizzle-orm";
 
 import { bestScore, duel } from "../src/server/schema";
 import { targetFor } from "./fixtures/answers";
 import { fastForwardTo, gameOver } from "./fixtures/duel";
 import { expectHydrated } from "./fixtures/hydration";
-import { test, testDb } from "./fixtures/signedIn";
+import { signInNewPlayer, test, testDb } from "./fixtures/signedIn";
 import { t } from "./fixtures/text";
 
 /** What happens to the game's saves: they never leave, their reply is lost once the server has them, or they get through. */
@@ -36,23 +36,14 @@ async function connection(page: Page) {
   };
 }
 
-test("a Wordbies best that couldn't be saved says so, and TRY AGAIN saves it once (#1396)", async ({
-  page,
-  signedIn: player,
-}) => {
-  const setLine = await connection(page);
-  const duels = () =>
-    testDb.select().from(duel).where(eq(duel.userId, player.id));
-  const bests = () =>
-    testDb.select().from(bestScore).where(eq(bestScore.userId, player.id));
-
+/** Plays Wordbies until one Wordbie is knocked out: a best for a new account. The rest get through. */
+async function scoreOne(page: Page) {
   await page.goto("/arcade/wordbies");
   const start = page.getByRole("button", { name: en.start });
 
   await expectHydrated(start);
   await start.click();
 
-  // One Wordbie knocked out is a best for a new account; the rest get through.
   const walker = page
     .getByRole("list", { name: en.wordbies.sceneAria })
     .getByRole("listitem")
@@ -64,6 +55,19 @@ test("a Wordbies best that couldn't be saved says so, and TRY AGAIN saves it onc
   await input.fill(targetFor((await walker.innerText()).split("\n")[0] ?? ""));
   await input.press("Enter");
   await expect(page.getByRole("img", { name: `${en.score} 1` })).toBeVisible();
+}
+
+test("a Wordbies best that couldn't be saved says so, and TRY AGAIN saves it once (#1396)", async ({
+  page,
+  signedIn: player,
+}) => {
+  const setLine = await connection(page);
+  const duels = () =>
+    testDb.select().from(duel).where(eq(duel.userId, player.id));
+  const bests = () =>
+    testDb.select().from(bestScore).where(eq(bestScore.userId, player.id));
+
+  await scoreOne(page);
 
   setLine("cut");
   await fastForwardTo(page, gameOver(page));
@@ -101,4 +105,50 @@ test("a Wordbies best that couldn't be saved says so, and TRY AGAIN saves it onc
   expect((await bests()).map((b) => [b.minigameId, b.score])).toEqual([
     [WORDBIES_ID, 1],
   ]);
+});
+
+test("TRY AGAIN never saves a game to another account that signed in meanwhile (#1396)", async ({
+  page,
+  context,
+  baseURL,
+  signedIn: player,
+}) => {
+  const setLine = await connection(page);
+
+  await scoreOne(page);
+  setLine("cut");
+  await fastForwardTo(page, gameOver(page));
+
+  const notSaved = gameOver(page).getByText(en.gameNotSaved);
+  const retry = gameOver(page).getByRole("button", {
+    name: en.wordbook.retry,
+  });
+
+  await expect(notSaved).toBeVisible();
+
+  // Another tab signs in as someone else; this page can't tell.
+  const other = await signInNewPlayer(context, baseURL ?? "");
+
+  setLine("up");
+  const answered = page.waitForResponse(
+    (r) => r.request().method() === "POST" && r.url().includes("/wordbies"),
+  );
+
+  await retry.press("Enter");
+  await answered;
+  await expect(retry).toBeEnabled();
+  await expect(notSaved).toBeVisible();
+  await expect(gameOver(page).getByText(en.newBest)).toHaveCount(0);
+
+  const both = [player.id, other.id];
+
+  expect(
+    await testDb.select().from(duel).where(inArray(duel.userId, both)),
+  ).toHaveLength(0);
+  expect(
+    await testDb
+      .select()
+      .from(bestScore)
+      .where(inArray(bestScore.userId, both)),
+  ).toHaveLength(0);
 });

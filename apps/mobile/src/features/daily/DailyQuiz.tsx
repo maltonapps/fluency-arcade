@@ -64,7 +64,7 @@ export function DailyQuiz({
     state,
     onSaveStep,
   );
-  // Read again once the run is in (`saveDuel`), so this is the streak after it.
+  // Read again once the run is in (`duelToSave`), so this is the streak after it.
   const { data, isError } = useQuery(dailyQuery(packId));
   const load =
     state.save === null

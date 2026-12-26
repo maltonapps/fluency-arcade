@@ -1,11 +1,11 @@
 import { saveAccountBest } from "@/features/account/server/progress";
 
 import {
+  accountOf,
   type AccountProgress,
   bestIn,
   GUEST,
   sendsBest,
-  sendsDuel,
   signedIn,
   withBest,
   withBests,
@@ -24,10 +24,13 @@ export function setGuestProgress() {
   progress = GUEST;
 }
 
-/** The session has a signed-in account: its duels and bests are recorded from now on. */
-export function setSignedInProgress() {
-  progress = signedIn(progress);
+/** The session has this account signed in: its duels and bests are recorded from now on. */
+export function setSignedInProgress(account: string) {
+  progress = signedIn(progress, account);
 }
+
+/** The account a game is played as, null for a guest. Read once per game: TRY AGAIN may send it after another account signed in. */
+export const playingAccount = (): string | null => accountOf(progress);
 
 export function setAccountProgress(
   packId: string,
@@ -48,18 +51,22 @@ export type OfferedBest = { packId: string; minigameId: string; score: number };
 export const offeredBest = (best: OfferedBest): OfferedBest | null =>
   sendsBest(progress, best.packId, best.minigameId, best.score) ? best : null;
 
-/** Sends an offered best, and raises the one held here once it is saved. False when no account took it; rejects offline. */
-export async function saveBest(best: OfferedBest): Promise<boolean> {
-  const saved = await saveAccountBest(best);
+/** Sends an offered best to the account it was played as, and raises the one held here once it is saved. False when the account didn't take it; rejects offline. */
+export async function saveBest(
+  account: string,
+  best: OfferedBest,
+): Promise<boolean> {
+  const saved = await saveAccountBest(account, best);
 
   if (saved) {
-    progress = withBest(progress, best.packId, best.minigameId, best.score);
+    progress = withBest(
+      progress,
+      account,
+      best.packId,
+      best.minigameId,
+      best.score,
+    );
   }
 
   return saved;
-}
-
-/** Whether a duel with this many rounds goes to word history: signed in, and at least one round. */
-export function recordsDuel(rounds: number): boolean {
-  return sendsDuel(progress, rounds);
 }

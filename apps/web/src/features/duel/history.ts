@@ -7,7 +7,12 @@ import type { DuelRecord } from "@/server/duelSchema";
 import { recordDuel } from "@/server/history";
 import { loadDaily, loadDueCards, loadMissedLists } from "@/server/reads";
 
-import { type OfferedBest, recordsDuel, saveBest } from "../account/progress";
+import { sendsDuel } from "../account/accountProgress";
+import {
+  type OfferedBest,
+  playingAccount,
+  saveBest,
+} from "../account/progress";
 
 /** A random v4 uuid; crypto.randomUUID needs a secure context, which a LAN address isn't. */
 export function newDuelId(): string {
@@ -92,26 +97,31 @@ export async function loadDailyStatus(
  * Send a duel already shaped as word history keeps it (ADR 0008). A guest
  * sends nothing, and a duel with no rounds isn't kept. Never rejects.
  */
-export const sendRecord = (record: DuelRecord) => sendGame(record, null);
+export const sendRecord = (record: DuelRecord) =>
+  sendGame(playingAccount(), record, null);
 
 /**
  * Send a finished or abandoned game to the account: its duel for word history
  * (ADR 0008; null for a game that keeps none, and not sent for a guest or
  * with no rounds), then its score as the account's best (null when it can't
- * be one). Sent again after a failure, the duel's id keeps it to one. Never
- * rejects: false when some of it wasn't saved.
+ * be one). `account` is the one it was played as (null for a guest, who sends
+ * nothing): the server refuses it for any other. Sent again after a failure,
+ * the duel's id keeps it to one. Never rejects: false when some of it wasn't
+ * saved.
  */
 export function sendGame(
+  account: string | null,
   record: DuelRecord | null,
   best: OfferedBest | null,
 ): Promise<boolean> {
-  const duel = record && recordsDuel(record.rounds.length) ? record : null;
+  const duel =
+    record && sendsDuel(account, record.rounds.length) ? record : null;
 
-  if (!duel && !best) {
+  if (account === null || (!duel && !best)) {
     return Promise.resolve(true);
   }
 
-  const sent = deliver(duel, best);
+  const sent = deliver(account, duel, best);
 
   void track(sent);
 
@@ -119,12 +129,14 @@ export function sendGame(
 }
 
 async function deliver(
+  account: string,
   duel: DuelRecord | null,
   best: OfferedBest | null,
 ): Promise<boolean> {
   try {
     return (
-      (!duel || (await recordDuel(duel))) && (!best || (await saveBest(best)))
+      (!duel || (await recordDuel(account, duel))) &&
+      (!best || (await saveBest(account, best)))
     );
   } catch {
     // Offline: game over says the game wasn't saved, with TRY AGAIN.

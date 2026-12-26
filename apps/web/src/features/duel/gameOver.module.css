@@ -81,6 +81,7 @@
 .retry {
   min-height: 44px;
   padding: 0 calc(16px * var(--s));
+  font-family: var(--font-pixel), sans-serif;
   font-size: calc(16px * var(--s));
   color: var(--ink);
   letter-spacing: 1px;
