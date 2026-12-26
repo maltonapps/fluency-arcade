@@ -21,10 +21,12 @@ import s from "./story.module.css";
  * button. Opening them ticks the scene's WORDS step for the session.
  */
 export function SceneWordCards({
+  packId,
   sceneId,
   target,
   words,
 }: {
+  packId: string;
   sceneId: string;
   target: LanguageInfo;
   words: SceneWord[];
@@ -33,8 +35,8 @@ export function SceneWordCards({
   const voices = useVoices();
 
   useEffect(() => {
-    markStep(sceneId, "words");
-  }, [sceneId]);
+    markStep(packId, sceneId, "words");
+  }, [packId, sceneId]);
 
   return (
     <ul className={s.wordCards}>

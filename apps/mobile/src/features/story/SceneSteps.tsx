@@ -65,9 +65,11 @@ function Step({
  * STUDY, which opens study mode on the scene's `words` (#780).
  */
 export function SceneSteps({
+  packId,
   sceneId,
   words,
 }: {
+  packId: string;
   sceneId: string;
   words: number;
 }) {
@@ -80,13 +82,13 @@ export function SceneSteps({
       <Step
         n={1}
         name={t("story.steps.listen")}
-        mark={seen(sceneId, "listen") ? "done" : null}
+        mark={seen(packId, sceneId, "listen") ? "done" : null}
         onPress={() => router.push(`/story/${sceneId}/listen`)}
       />
       <Step
         n={2}
         name={t("story.steps.words")}
-        mark={seen(sceneId, "words") ? "done" : null}
+        mark={seen(packId, sceneId, "words") ? "done" : null}
         onPress={() => router.push(`/story/${sceneId}/words`)}
       />
       <Step

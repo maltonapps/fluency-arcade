@@ -222,6 +222,7 @@ test.describe("fr-en, on a narrow phone", () => {
     const tiles = bandWords(page, 2).getByRole("button");
 
     await expect(tiles).toHaveCount(15);
+    await page.evaluate(() => document.fonts.ready);
 
     const texts = (await tiles.allTextContents()).sort(
       (a, b) => a.length - b.length,
@@ -514,7 +515,7 @@ test("A Typing race all right after the check asks TOO EASY?, and MOVE UP sets t
     .locator("[lang='ko']");
   const input = page.getByRole("textbox", { name: en.race.inputLabel });
 
-  await expect(text).toBeVisible();
+  await expect(text.locator(":scope > span").first()).toBeVisible();
   await expectHydrated(input);
   // Enough sentences right for the nudge to judge the game: a run deals
   // sentences only (#1218), each one round, ended by its . ? or !. A piece

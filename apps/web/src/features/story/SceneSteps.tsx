@@ -68,15 +68,17 @@ function StepLink({
  * locked board asks for the sign-in (#1255).
  */
 export function SceneSteps({
+  packId,
   sceneId,
   words,
 }: {
+  packId: string;
   sceneId: string;
   words: number;
 }) {
   const t = useTranslations();
-  const listened = useStepSeen(sceneId, "listen");
-  const read = useStepSeen(sceneId, "words");
+  const listened = useStepSeen(packId, sceneId, "listen");
+  const read = useStepSeen(packId, sceneId, "words");
   const { user } = useScreenAccount();
 
   return (

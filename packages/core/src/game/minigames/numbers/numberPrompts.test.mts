@@ -23,7 +23,6 @@ import {
   sampleNumberRound,
   shownAnswer,
   startNumberDraw,
-  typedDigits,
 } from "./numberPrompts.ts";
 
 const korean = await loadPack("ko-en");
@@ -761,22 +760,5 @@ describe("startNumberDraw at EASY, picked from four", () => {
         undefined,
       );
     }
-  });
-});
-
-describe("typedDigits", () => {
-  it("counts full-width digits (a Japanese keyboard's) as their ASCII ones", () => {
-    assert.equal(typedDigits("１５４５", 4), "1545");
-  });
-
-  it("drops commas, spaces and anything else that is not a digit", () => {
-    assert.equal(typedDigits("１,２3", 7), "123");
-    assert.equal(typedDigits("1 2.3", 7), "123");
-    assert.equal(typedDigits("abc", 4), "");
-  });
-
-  it("keeps only as many digits as the boxes take", () => {
-    assert.equal(typedDigits("12345", 4), "1234");
-    assert.equal(typedDigits("１２３４５６７８", 7), "1234567");
   });
 });

@@ -4,9 +4,11 @@ import {
   NUMBER_DIGITS,
   NUMBER_SEPARATOR,
   numberKindOf,
-  OPEN_BOX_DIGITS,
-  typedDigits,
 } from "@fluency-arcade/core/game/minigames/numbers/numberPrompts";
+import {
+  answeredDigits,
+  typedDigits,
+} from "@fluency-arcade/core/game/minigames/numbers/typedDigits";
 import type {
   NumberKind,
   Outcome,
@@ -63,7 +65,6 @@ export function AnswerBoxes({
   const [typed, setTyped] = useState({ roundNo, digits: "" });
   const digits = typed.roundNo === roundNo ? typed.digits : "";
   const kind = numberKindOf(round);
-  const most = isOpenBox(kind) ? OPEN_BOX_DIGITS : NUMBER_DIGITS;
   const live = phase === "playing";
   const boxes: BoxState =
     live || !outcome
@@ -76,7 +77,10 @@ export function AnswerBoxes({
 
   const answer = () => {
     if (live && digits) {
-      onSubmit(digits);
+      const answered = answeredDigits(digits, kind);
+
+      setTyped({ roundNo, digits: answered });
+      onSubmit(answered);
     }
   };
 
@@ -86,7 +90,7 @@ export function AnswerBoxes({
       return;
     }
 
-    const clean = typedDigits(value, most);
+    const clean = typedDigits(value, kind);
     const sound = printSound(digits, clean);
 
     if (sound) {
@@ -114,7 +118,6 @@ export function AnswerBoxes({
         submitBehavior="submit"
         keyboardType="number-pad"
         returnKeyType="done"
-        maxLength={most}
         autoFocus
         caretHidden
         contextMenuHidden

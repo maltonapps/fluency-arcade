@@ -222,6 +222,51 @@ test("Ticket office: the ready ticket follows the difficulty, and EASY picks wha
   await expect(page.getByText(en.numbers.void)).toBeVisible();
 });
 
+/** A round's four digits as a player types them: no 0 in front, the separator between (#1392). */
+const TYPED = [
+  {
+    as: "a time with its colon",
+    pick: 0.1,
+    keys: (a: number, b: string) => `${String(a)}:${b}`,
+  },
+  {
+    as: "a date, day first",
+    pick: 0.3,
+    keys: (a: number, b: string) => `${String(a)}/${String(Number(b))}`,
+  },
+  {
+    as: "a date, month first",
+    pick: 0.3,
+    keys: (a: number, b: string) => `${String(Number(b))}/${String(a)}`,
+  },
+] as const;
+
+for (const { as, pick: dealt, keys } of TYPED) {
+  test(`Ticket office: ${as}, typed with its separator, is right (#1392)`, async ({
+    page,
+  }) => {
+    // Every random pick the same: 0.1 deals 2:00, 0.3 deals 10 April.
+    await page.addInitScript((p) => {
+      Math.random = () => p;
+    }, dealt);
+    await openGame(page, en.modes.numbers);
+    await setChip(page, en.difficulty.label, en.difficulty.names.normal);
+    await page.getByRole("button", { name: en.start }).click();
+
+    const boxes = page.getByRole("main").getByRole("textbox");
+
+    await expect(boxes).toBeEditable();
+    await expect.poll(() => lastSaid(page)).not.toBe("");
+    const digits = await numberDigits(page);
+
+    await boxes.pressSequentially(
+      keys(Number(digits.slice(0, 2)), digits.slice(2)),
+    );
+    await boxes.press("Enter");
+    await expect(page.getByText(en.numbers.paid)).toBeVisible();
+  });
+}
+
 test("Ticket office: HOW TO PLAY follows the difficulty (#1248)", async ({
   page,
 }) => {
