@@ -173,6 +173,11 @@ const styles = StyleSheet.create({
   notice: { fontFamily: fonts.words, fontSize: 16, color: colors.player },
   error: { fontFamily: fonts.words, fontSize: 16, color: colors.accent },
   submitLabel: { fontSize: 18, letterSpacing: 1 },
-  links: { flexDirection: "row", justifyContent: "space-between" },
+  // Where the two don't fit side by side, the second goes under the first.
+  links: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    justifyContent: "space-between",
+  },
   link: { fontFamily: fonts.pixel, fontSize: 14, color: colors.board },
 });
