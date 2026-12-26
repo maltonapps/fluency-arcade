@@ -353,6 +353,7 @@ export const es = {
   studyMissed: "ESTUDIAR FALLADAS ({n})",
   finalScore: "PUNTOS {score}",
   newBest: "¡NUEVO RÉCORD!",
+  gameNotSaved: "No se guardó esta partida.",
   toReview: "PARA REPASAR",
   youAnswered: "Respondiste",
   tooSlowShort: "MUY LENTO",

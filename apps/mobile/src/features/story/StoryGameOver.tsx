@@ -1,3 +1,4 @@
+import { isUnsaved } from "@fluency-arcade/core/features/duel/gameSave";
 import type { StoryDifficulty } from "@fluency-arcade/core/features/story/storyRounds";
 import { type DuelState, padScore } from "@fluency-arcade/core/game/duel";
 import { progressSquares } from "@fluency-arcade/core/game/progressSquares";
@@ -8,6 +9,7 @@ import { useTranslations } from "use-intl";
 
 import { LangText } from "@/components/LangText";
 import { PixelButton } from "@/components/ui/PixelButton";
+import { NotSaved } from "@/features/duel/NotSaved";
 import { useAnnounce } from "@/lib/useAnnounce";
 import { colors, fonts } from "@/theme/theme";
 
@@ -29,6 +31,7 @@ export function StoryGameOver({
   difficulty,
   nextSceneId,
   onStart,
+  onRetrySave,
   onScene,
 }: {
   state: DuelState;
@@ -37,6 +40,8 @@ export function StoryGameOver({
   difficulty: StoryDifficulty;
   nextSceneId: string | null;
   onStart: () => void;
+  /** TRY AGAIN, when the game wasn't saved. */
+  onRetrySave: () => void;
   onScene: (sceneId: string) => void;
 }) {
   const t = useTranslations();
@@ -47,7 +52,7 @@ export function StoryGameOver({
   const title = cleared ? t("story.over.cleared") : t("story.over.lost");
 
   useAnnounce(
-    `${title}. ${t("story.over.linesAria", { n: right, total: squares.length })}`,
+    `${title}. ${t("story.over.linesAria", { n: right, total: squares.length })}${isUnsaved(state) ? `. ${t("gameNotSaved")}` : ""}`,
   );
 
   return (
@@ -74,6 +79,7 @@ export function StoryGameOver({
           })}
         </Text>
         <Text style={styles.score}>{padScore(state.score)}</Text>
+        <NotSaved save={state.save} onRetry={onRetrySave} />
       </View>
       <OverActions
         cleared={cleared}

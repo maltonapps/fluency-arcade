@@ -57,7 +57,7 @@ export function StoryGame({
   onBack: () => void;
 }) {
   const minigame = MINIGAME_OF[difficulty];
-  const { state, fuseLit, start, submit, spoken } = useDuel(
+  const { state, fuseLit, start, retrySave, submit, spoken } = useDuel(
     pack,
     minigame,
     { direction: "toTarget", difficulty: DEFAULT_DIFFICULTY },
@@ -101,6 +101,7 @@ export function StoryGame({
             difficulty={difficulty}
             nextSceneId={nextSceneId}
             onStart={tip.onStart}
+            onRetrySave={retrySave}
           />
         ) : (
           <StoryRound

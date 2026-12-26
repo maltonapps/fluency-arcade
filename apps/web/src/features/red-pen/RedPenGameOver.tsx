@@ -1,4 +1,5 @@
 import { RED_PEN_ID } from "@fluency-arcade/core/config/game";
+import { isUnsaved } from "@fluency-arcade/core/features/duel/gameSave";
 import {
   ALL_GOOD,
   correctedParts,
@@ -16,6 +17,7 @@ import { LangSpan, wordBreakStyle } from "../../components/LangSpan";
 import { GameOverCoach } from "../coach/GameOverCoach";
 import { duelCoachGame } from "../duel/duelCoachGame";
 import { GameOverPanel } from "../duel/GameOverPanel";
+import { NewBest } from "../duel/NewBest";
 import { MissLine } from "../duel/ReviewList";
 import { LevelNudge } from "../level-check/LevelNudge";
 
@@ -100,12 +102,15 @@ export function RedPenGameOver({
   pack,
   signedIn,
   onStart,
+  onRetrySave,
   onOpenSignIn,
 }: {
   state: RedPenState;
   pack: LanguagePack;
   signedIn: boolean;
   onStart: () => void;
+  /** TRY AGAIN, when the run wasn't saved. */
+  onRetrySave: () => void;
   /** Opens the sign-in dialog for a guest's coach tip. */
   onOpenSignIn: () => void;
 }) {
@@ -117,6 +122,7 @@ export function RedPenGameOver({
       state={state}
       pack={pack}
       onStart={onStart}
+      onRetrySave={onRetrySave}
       missed={{
         itemIds: missedStudyIds(
           pack,
@@ -130,7 +136,7 @@ export function RedPenGameOver({
             score: padScore(state.score),
             stage: state.stage,
           })}
-          {state.newBest && <span className={o.newBest}>{t("newBest")}</span>}
+          <NewBest state={state} />
         </>
       }
       nudge={
@@ -141,13 +147,15 @@ export function RedPenGameOver({
         />
       }
       coach={
-        <GameOverCoach
-          game={duelCoachGame(state)}
-          pack={pack}
-          signedIn={signedIn}
-          daily={null}
-          onOpenSignIn={onOpenSignIn}
-        />
+        !isUnsaved(state) && (
+          <GameOverCoach
+            game={duelCoachGame(state)}
+            pack={pack}
+            signedIn={signedIn}
+            daily={null}
+            onOpenSignIn={onOpenSignIn}
+          />
+        )
       }
       review={misses.length > 0 && <Review misses={misses} />}
     />

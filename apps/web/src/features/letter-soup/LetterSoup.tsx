@@ -45,7 +45,7 @@ export function LetterSoup({
   /** Its row under START on the ready screen (`SoupChips`). */
   settings: ReactNode;
 }) {
-  const { state, start, toReady, press, release } = useLetterSoup(
+  const { state, start, retrySave, toReady, press, release } = useLetterSoup(
     pack,
     difficulty,
     arcade,
@@ -77,7 +77,12 @@ export function LetterSoup({
           <SoupBand state={state} pack={pack} />
         </SoupScene>
         {phase === "gameOver" ? (
-          <SoupGameOver state={state} pack={pack} onStart={start} />
+          <SoupGameOver
+            state={state}
+            pack={pack}
+            onStart={start}
+            onRetrySave={retrySave}
+          />
         ) : (
           <SoupTable
             state={state}

@@ -29,12 +29,15 @@ export function RaceGameOver({
   seconds,
   pack,
   onStart,
+  onRetrySave,
 }: {
   state: RaceState;
   /** Whole seconds the run lasted before the snow caught Stik. */
   seconds: number;
   pack: LanguagePack;
   onStart: () => void;
+  /** TRY AGAIN, when the run wasn't saved. */
+  onRetrySave: () => void;
 }) {
   const t = useTranslations();
   const { wpm, accuracy, finished } = raceScore(state);
@@ -58,10 +61,13 @@ export function RaceGameOver({
           rounds: [],
           score: wpm,
           practice: false,
+          beatsBest: state.beatsBest,
           newBest: state.newBest,
+          save: state.save,
         }}
         pack={pack}
         onStart={onStart}
+        onRetrySave={onRetrySave}
         result={t("race.result", { wpm, accuracy })}
         verdict={t("race.caught")}
         detail={`${t("race.lasted", { time: clockText(seconds) })} · ${words}${best}`}

@@ -356,7 +356,16 @@ describe("the run", () => {
     assert.equal(state.outcome?.gameOver, true);
     state = run(state, { type: "gameOver" });
     assert.equal(state.phase, "gameOver");
-    assert.equal(state.newBest, true);
+    assert.equal(state.beatsBest, true);
+    assert.equal(
+      run(state, {
+        type: "save",
+        step: "done",
+        game: state.startedAt,
+        best: state.score,
+      }).newBest,
+      true,
+    );
     assert.equal(state.rounds.length, RULES.startHearts + 1);
   });
 

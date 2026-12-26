@@ -1,7 +1,7 @@
 "use client";
 
 import { missedIds } from "@fluency-arcade/core/features/coach/gameOverTip";
-import { missesOf } from "@fluency-arcade/core/game/duel";
+import { type DuelState, missesOf } from "@fluency-arcade/core/game/duel";
 import { danceAnswerBy } from "@fluency-arcade/core/game/minigames/listening/danceOffRounds";
 import { modeName } from "@fluency-arcade/core/game/modeName";
 import type {
@@ -64,6 +64,17 @@ function duelOptions(
     : dealt;
 }
 
+/** Reads game over's tip while the last answer's band plays. */
+function usePrefetchTip(packId: string, state: DuelState) {
+  const lastBand = state.phase === "resolving" && state.outcome?.gameOver;
+
+  usePrefetchGameOverReads(
+    packId,
+    lastBand ? missedIds(duelCoachGame(state).rounds) : null,
+    state.startedAt,
+  );
+}
+
 /**
  * One duel: the ready screen, the rounds and game over; Escape is BACK
  * outside a live round. A daily challenge is the day's fixed set, under the
@@ -87,25 +98,13 @@ export function Duel({
 
   const dealt = { direction, difficulty, arcade: book };
   const opts = duelOptions(minigame, pack, dealt);
-  const { state, fuseLit, settled, start, toReady, submit, spoken } = useDuel(
-    pack,
-    minigame,
-    opts,
-    practice,
-    daily,
-  );
+  const { state, fuseLit, settled, start, retrySave, toReady, submit, spoken } =
+    useDuel(pack, minigame, opts, practice, daily);
 
   const tip = useKeyboardTip(minigame, state.round.answerLang, start);
 
   useSoloDuelSounds(state, fuseLit, minigame.arcade?.sounds);
-  // Game over's tip is read while the last answer's band plays.
-  const lastBand = state.phase === "resolving" && state.outcome?.gameOver;
-
-  usePrefetchGameOverReads(
-    pack.meta.id,
-    lastBand ? missedIds(duelCoachGame(state).rounds) : null,
-    state.startedAt,
-  );
+  usePrefetchTip(pack.meta.id, state);
   const nav = useGameBack(state.phase, { settings, onMenu, toReady });
   const lost = state.hurtKey > 0;
   const { arcade } = minigame;
@@ -145,6 +144,7 @@ export function Duel({
           daily={daily != null}
           dailyLoad={dailyLoad}
           onStart={tip.onStart}
+          onRetrySave={retrySave}
           onSubmit={submit}
           onSpoken={spoken}
           settings={settings}

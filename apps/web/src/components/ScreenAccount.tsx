@@ -39,7 +39,7 @@ export function ScreenProvider({
     }
 
     // Signed in: duels and bests are recorded whether or not the bests loaded.
-    setSignedInProgress();
+    setSignedInProgress(userId);
   }, [userId]);
 
   return (
@@ -47,7 +47,11 @@ export function ScreenProvider({
       <ScreenAccountContext value={account}>{children}</ScreenAccountContext>
       {userId && (
         <Suspense fallback={null}>
-          <AccountBests stats={account.stats} packId={shownPackId(packId)} />
+          <AccountBests
+            userId={userId}
+            stats={account.stats}
+            packId={shownPackId(packId)}
+          />
         </Suspense>
       )}
     </ChosenPackProvider>
@@ -56,9 +60,11 @@ export function ScreenProvider({
 
 /** Hands the account's best scores to `progress` once they stream in; draws nothing. */
 function AccountBests({
+  userId,
   stats,
   packId,
 }: {
+  userId: string;
   stats: Promise<AccountStats | null>;
   packId: string;
 }) {
@@ -67,10 +73,10 @@ function AccountBests({
   useEffect(() => {
     if (loaded) {
       // A child's effect runs before its parent's, so this marks the session signed in too.
-      setSignedInProgress();
+      setSignedInProgress(userId);
       setAccountProgress(packId, loaded.bests);
     }
-  }, [packId, loaded]);
+  }, [userId, packId, loaded]);
 
   return null;
 }

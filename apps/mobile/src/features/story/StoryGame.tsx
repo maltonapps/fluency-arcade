@@ -59,7 +59,7 @@ export function StoryGame({
 }) {
   const t = useTranslations();
   const minigameId = MINIGAME_OF[difficulty];
-  const { state, fuseLit, start, submit, spoken } = useSoloDuel(
+  const { state, fuseLit, start, submit, spoken, onSaveStep } = useSoloDuel(
     pack,
     MINIGAME_RULES[minigameId],
     { direction: "toTarget", difficulty: DEFAULT_DIFFICULTY },
@@ -67,7 +67,11 @@ export function StoryGame({
     { story: { scene, difficulty } },
   );
 
-  useSaveStory({ packId: pack.meta.id, sceneId: scene.id, difficulty }, state);
+  const { retry } = useSaveStory(
+    { packId: pack.meta.id, sceneId: scene.id, difficulty },
+    state,
+    onSaveStep,
+  );
 
   const begin = useEffectEvent(start);
 
@@ -95,6 +99,7 @@ export function StoryGame({
               difficulty={difficulty}
               nextSceneId={nextSceneId}
               onStart={start}
+              onRetrySave={retry}
               onScene={onScene}
             />
           </>

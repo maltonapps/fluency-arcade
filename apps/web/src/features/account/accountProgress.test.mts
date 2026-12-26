@@ -8,6 +8,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import {
+  accountOf,
   bestIn,
   GUEST,
   sendsBest,
@@ -17,20 +18,20 @@ import {
   withBests,
 } from "./accountProgress.ts";
 
-const fresh = signedIn(GUEST);
+const fresh = signedIn(GUEST, "ana");
 const loaded = withBests(fresh, "ko", { "word-strike": 12 });
 
 describe("sendsDuel", () => {
   it("sends nothing for a guest", () => {
-    assert.equal(sendsDuel(GUEST, 3), false);
+    assert.equal(sendsDuel(accountOf(GUEST), 3), false);
   });
 
   it("sends a signed-in account's duel before its bests load (or if they never do)", () => {
-    assert.equal(sendsDuel(fresh, 3), true);
+    assert.equal(sendsDuel(accountOf(fresh), 3), true);
   });
 
   it("keeps no duel with no rounds", () => {
-    assert.equal(sendsDuel(loaded, 0), false);
+    assert.equal(sendsDuel(accountOf(loaded), 0), false);
   });
 });
 
@@ -73,24 +74,43 @@ describe("bestIn", () => {
 
 describe("signedIn", () => {
   it("keeps bests already loaded", () => {
-    assert.equal(bestIn(signedIn(loaded), "ko", "word-strike"), 12);
+    assert.equal(bestIn(signedIn(loaded, "ana"), "ko", "word-strike"), 12);
+  });
+
+  it("drops another account's bests", () => {
+    const switched = signedIn(loaded, "ben");
+
+    assert.equal(accountOf(switched), "ben");
+    assert.equal(bestIn(switched, "ko", "word-strike"), null);
   });
 });
 
 describe("withBest", () => {
+  it("leaves another account's bests alone (switched while it was sent)", () => {
+    assert.equal(withBest(loaded, "ben", "ko", "word-strike", 20), loaded);
+  });
+
   it("raises the loaded best, never lowers it", () => {
     assert.equal(
-      bestIn(withBest(loaded, "ko", "word-strike", 20), "ko", "word-strike"),
+      bestIn(
+        withBest(loaded, "ana", "ko", "word-strike", 20),
+        "ko",
+        "word-strike",
+      ),
       20,
     );
     assert.equal(
-      bestIn(withBest(loaded, "ko", "word-strike", 3), "ko", "word-strike"),
+      bestIn(
+        withBest(loaded, "ana", "ko", "word-strike", 3),
+        "ko",
+        "word-strike",
+      ),
       12,
     );
   });
 
   it("leaves a guest a guest", () => {
-    assert.equal(withBest(GUEST, "ko", "word-strike", 20), GUEST);
+    assert.equal(withBest(GUEST, "ana", "ko", "word-strike", 20), GUEST);
   });
 });
 

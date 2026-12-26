@@ -111,12 +111,8 @@ function RoadSignsRun({
   /** Its row under START on the ready screen (`SignChips`). */
   settings: ReactNode;
 }) {
-  const { state, showing, fuseLit, start, toReady, pick } = useRoadSigns(
-    pack,
-    difficulty,
-    arcade,
-    best,
-  );
+  const { state, showing, fuseLit, start, retrySave, toReady, pick } =
+    useRoadSigns(pack, difficulty, arcade, best);
   const { phase, hurtKey, outcome } = state;
   const nav = useGameBack(phase, { settings, onMenu, toReady });
   // Game over's tip is read while the last answer's band plays.
@@ -145,6 +141,7 @@ function RoadSignsRun({
               pack={pack}
               signedIn={signedIn}
               onStart={start}
+              onRetrySave={retrySave}
               onOpenSignIn={onOpenSignIn}
             />
           </>

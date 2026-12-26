@@ -6,6 +6,7 @@
 import { FUSE_TICK_FROM } from "../../config/game.ts";
 import type { DuelState } from "../../game/duel.ts";
 import type { Outcome, Phase } from "../../game/types.ts";
+import { gameOverSound, type SavedGame } from "../duel/gameSave.ts";
 import type { SoundName } from "./soundBank.ts";
 
 /** The slice of a duel that sounds follow. */
@@ -18,7 +19,7 @@ export interface SoundView {
   /**
    * How the duel ended, set only at game over: a NEW BEST! wins, and a
    * daily challenge always reaches
-   * DAILY DONE. Null while the duel is on.
+   * DAILY DONE. Null while the duel is on, and while a new best is being saved.
    */
   result: "win" | "lose" | "dailyDone" | null;
 }
@@ -29,7 +30,7 @@ export interface SoundView {
  * a new best, so it ends on lose.
  */
 export function soloResult(
-  state: Pick<DuelState, "phase" | "newBest" | "dailyTotal">,
+  state: Pick<DuelState, "phase" | "dailyTotal"> & SavedGame,
 ): SoundView["result"] {
   if (state.phase !== "gameOver") {
     return null;
@@ -39,7 +40,7 @@ export function soloResult(
     return "dailyDone";
   }
 
-  return state.newBest ? "win" : "lose";
+  return gameOverSound(state);
 }
 
 /** The sound for an outcome as the band shows it: STAGE over COMEBACK over CORRECT. */
@@ -94,7 +95,7 @@ export function duelSounds(
     sounds.push("tick");
   }
 
-  if (next.phase === "gameOver" && prev.phase !== "gameOver" && next.result) {
+  if (next.result && next.result !== prev.result) {
     sounds.push(next.result);
   }
 

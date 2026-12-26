@@ -1,4 +1,8 @@
 import { WORDBIES_ID } from "@fluency-arcade/core/config/game";
+import {
+  isUnsaved,
+  toldBest,
+} from "@fluency-arcade/core/features/duel/gameSave";
 import { missedStudyIds } from "@fluency-arcade/core/features/study/studySets";
 import type { WordbiesState } from "@fluency-arcade/core/features/wordbies/wordbies";
 import { missesOf, padScore } from "@fluency-arcade/core/game/duel";
@@ -10,6 +14,7 @@ import { useTranslations } from "use-intl";
 import { LangText } from "@/components/LangText";
 import { Stik } from "@/features/coach/Stik";
 import { GameOverStart } from "@/features/duel/GameOverStart";
+import { NotSaved } from "@/features/duel/NotSaved";
 import { ScoreRow } from "@/features/duel/ScoreRow";
 import { LevelNudge } from "@/features/level-check/LevelNudge";
 import { ART } from "@/lib/pixelSteps";
@@ -35,10 +40,13 @@ export function WordbiesGameOver({
   state,
   pack,
   onStart,
+  onRetrySave,
 }: {
   state: WordbiesState;
   pack: LanguagePack;
   onStart: () => void;
+  /** TRY AGAIN, when the run wasn't saved. */
+  onRetrySave: () => void;
 }) {
   const t = useTranslations();
   const reduceMotion = useReduceMotion();
@@ -50,7 +58,7 @@ export function WordbiesGameOver({
   });
 
   useAnnounce(
-    `${t("gameOver")}. ${score}${state.newBest ? `. ${t("newBest")}` : ""}`,
+    `${t("gameOver")}. ${score}${state.newBest ? `. ${t("newBest")}` : ""}${isUnsaved(state) ? `. ${t("gameNotSaved")}` : ""}`,
   );
 
   return (
@@ -75,7 +83,8 @@ export function WordbiesGameOver({
           <Text accessibilityRole="header" style={styles.title}>
             {t("gameOver")}
           </Text>
-          <ScoreRow score={score} newBest={state.newBest} />
+          <ScoreRow score={score} newBest={toldBest(state)} />
+          <NotSaved save={state.save} onRetry={onRetrySave} />
           {phrase != null && (
             <LangText
               t={langText(pack.meta.target, phrase)}

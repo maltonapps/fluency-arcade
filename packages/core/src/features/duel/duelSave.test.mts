@@ -38,7 +38,7 @@ const ROUNDS = [
 const over = {
   phase: "gameOver",
   score: 20,
-  newBest: false,
+  beatsBest: false,
   best: 500,
   dailyTotal: null,
   practice: false,
@@ -65,7 +65,7 @@ describe("duelSave", () => {
 
   it("offers a finished duel's score as a best when it is a new best", () => {
     assert.equal(
-      duelSave({ ...over, newBest: true, score: 510, rounds: ROUNDS })
+      duelSave({ ...over, beatsBest: true, score: 510, rounds: ROUNDS })
         .offerBest,
       true,
     );
@@ -85,7 +85,7 @@ describe("duelSave", () => {
       false,
     );
     assert.equal(
-      duelSave({ ...over, phase: "resolving", newBest: true, rounds: ROUNDS })
+      duelSave({ ...over, phase: "resolving", beatsBest: true, rounds: ROUNDS })
         .offerBest,
       false,
     );

@@ -17,7 +17,7 @@ export function duelSave(
     DuelState,
     | "phase"
     | "score"
-    | "newBest"
+    | "beatsBest"
     | "best"
     | "rounds"
     | "dailyTotal"
@@ -38,6 +38,6 @@ export function duelSave(
     offerBest:
       !state.practice &&
       state.score > 0 &&
-      (state.newBest || state.best == null),
+      (state.beatsBest || state.best == null),
   };
 }

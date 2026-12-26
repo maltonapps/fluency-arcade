@@ -245,6 +245,20 @@ describe("wordbiesSounds", () => {
     assert.deepEqual(wordbiesSounds(playing, over), ["lose"]);
   });
 
+  it("waits for the save of a new best at game over, then wins", () => {
+    const over = {
+      ...playing,
+      phase: "gameOver" as const,
+      hearts: 0,
+      beatsBest: true,
+    };
+    const saved = { ...over, save: "done" as const, newBest: true };
+
+    assert.deepEqual(wordbiesSounds(playing, over), []);
+    assert.deepEqual(wordbiesSounds(over, saved), ["win"]);
+    assert.deepEqual(wordbiesSounds(saved, saved), []);
+  });
+
   it("plays nothing on a first view or when nothing changed", () => {
     assert.deepEqual(wordbiesSounds(null, playing), []);
     assert.deepEqual(wordbiesSounds(playing, playing), []);
