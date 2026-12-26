@@ -1344,6 +1344,7 @@ for (const size of [
     // The countdown: the strip is there, with no words yet.
     await expect(strip).toBeVisible();
     await expect(text).toHaveText("");
+    await page.evaluate(() => document.fonts.ready);
     const before = [await boxOf(scene), await boxOf(strip)];
 
     expect(before[0].height).toBeGreaterThan(0);
@@ -1371,6 +1372,8 @@ test("Dance-off: tapping a tile moves no other at 390 wide (#1392)", async ({
   const left = bank.getByRole("button");
 
   await expect(left.first()).toBeVisible();
+  // The words' font sets the tiles' widths.
+  await page.evaluate(() => document.fonts.ready);
   // Every tile and space in the row, in order.
   const places = () =>
     bank.evaluate((row) =>
@@ -1415,6 +1418,7 @@ for (const { width, height, visible } of [
 
     await expect(box).toBeEditable();
     await expect(box).toBeFocused();
+    await page.evaluate(() => document.fonts.ready);
 
     if (visible < height) {
       await moveViewport(page, { top: 0, height: visible });
