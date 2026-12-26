@@ -14,7 +14,7 @@ import type {
   PhraseItem,
   WordItem,
 } from "@fluency-arcade/core/packs/types";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { LangText } from "@/components/LangText";
@@ -22,7 +22,7 @@ import { PixelButton } from "@/components/ui/PixelButton";
 import { DottedRule } from "@/features/wordbook/DottedRule";
 import { colors, fonts, pixelShadow } from "@/theme/theme";
 
-import { Ratings, RatingsRoom } from "./Ratings";
+import { CARD_SHADOW, Ratings, RatingsRoom } from "./Ratings";
 
 /** A prompt this long or longer shows smaller, so a base meaning fits the card. */
 const LONG_PROMPT = 8;
@@ -73,7 +73,8 @@ export function Flashcard({
     <View style={styles.stage}>
       <View style={[styles.card, styles.back]}>
         <Text style={styles.corner}>{t("study.answer")}</Text>
-        <View style={styles.middle}>
+        {/* On a short phone a long note scrolls inside the card, which keeps its size. */}
+        <ScrollView contentContainerStyle={[styles.middle, styles.scrolled]}>
           <LangText t={targetText(target, item)} style={styles.answer} />
           <DottedRule color={colors.line} style={styles.rule} />
           <LangText
@@ -89,7 +90,7 @@ export function Flashcard({
           {card.note != null && (
             <LangText t={langText(base, card.note)} style={styles.note} />
           )}
-        </View>
+        </ScrollView>
       </View>
       <Ratings
         card={card}
@@ -127,7 +128,7 @@ function Front({
           <Text style={styles.corner}>{lang.name.toUpperCase()}</Text>
           <Text style={styles.corner}>{setName}</Text>
         </View>
-        <View style={styles.middle}>
+        <View style={[styles.middle, styles.fill]}>
           <LangText
             t={prompt}
             style={[
@@ -146,10 +147,10 @@ function Front({
 }
 
 const styles = StyleSheet.create({
-  stage: { flex: 1, gap: 22, paddingRight: 8, paddingBottom: 8 },
+  stage: { flex: 1, gap: 22, paddingRight: CARD_SHADOW, paddingBottom: 8 },
   card: { flex: 1, padding: 18, backgroundColor: colors.board },
-  front: { boxShadow: pixelShadow(8) },
-  back: { boxShadow: pixelShadow(8, colors.player) },
+  front: { boxShadow: pixelShadow(CARD_SHADOW) },
+  back: { boxShadow: pixelShadow(CARD_SHADOW, colors.player) },
   corners: { flexDirection: "row", justifyContent: "space-between" },
   corner: {
     fontFamily: fonts.pixel,
@@ -157,7 +158,10 @@ const styles = StyleSheet.create({
     letterSpacing: 2,
     color: colors.muted,
   },
-  middle: { flex: 1, alignItems: "center", justifyContent: "center", gap: 10 },
+  middle: { alignItems: "center", justifyContent: "center", gap: 10 },
+  fill: { flex: 1 },
+  // As tall as its text, and at least the card's room.
+  scrolled: { flexGrow: 1 },
   prompt: {
     fontSize: 52,
     lineHeight: 64,
