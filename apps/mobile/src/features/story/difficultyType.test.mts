@@ -41,6 +41,8 @@ describe("difficultyType", () => {
       assert.deepEqual(on(360, lang), today, lang);
     }
 
+    // DIFFICILE is 96.3 wide today, in a 97 option.
+    assert.deepEqual(on(411, "fr"), today);
     assert.deepEqual(on(320, "ko"), today);
     assert.deepEqual(on(320, "zh"), today);
   });

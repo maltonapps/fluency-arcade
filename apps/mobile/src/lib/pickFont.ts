@@ -13,11 +13,11 @@ const pixelEms = (grapheme: string) =>
   grapheme === " "
     ? 0.2
     : /[IÍ]/.test(grapheme)
-      ? 0.43
+      ? 0.427
       : /[MW]/.test(grapheme)
         ? 0.78
         : /\p{Script=Latin}/u.test(grapheme)
-          ? 0.61
+          ? 0.604
           : 1;
 
 /** How a text is set: each character's width in ems, and whether a word stays whole in a script with no spaces too. */
