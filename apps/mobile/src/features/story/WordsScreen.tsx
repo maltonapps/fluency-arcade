@@ -3,8 +3,7 @@ import { langText } from "@fluency-arcade/core/game/types";
 import { withoutClarifier } from "@fluency-arcade/core/lib/matching";
 import type { LanguagePack, Scene } from "@fluency-arcade/core/packs/types";
 import { useQuery } from "@tanstack/react-query";
-import { useRouter } from "expo-router";
-import { useEffect } from "react";
+import { useFocusEffect, useRouter } from "expo-router";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
@@ -35,8 +34,8 @@ export function WordsScreen({
 }) {
   const t = useTranslations();
   const router = useRouter();
-  const { target } = pack.meta;
-  const { data } = useQuery(storyQuery(pack.meta.id));
+  const { id: packId, target } = pack.meta;
+  const { data } = useQuery(storyQuery(packId));
   const { staff } = useSceneVoices(target);
   const { mark } = useStorySteps();
   const words = sceneWords(
@@ -45,9 +44,10 @@ export function WordsScreen({
     data?.notes ?? {},
   );
 
-  useEffect(() => {
-    mark(scene.id, "words");
-  }, [mark, scene.id]);
+  // Only while it is in view: left open under another screen, it would tick the step of a course chosen there.
+  useFocusEffect(() => {
+    mark(packId, scene.id, "words");
+  });
 
   return (
     <Screen>
