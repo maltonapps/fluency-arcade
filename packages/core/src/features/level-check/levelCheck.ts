@@ -338,6 +338,10 @@ export function levelCheck(
     case "readsScript":
       return state.step === "script" ? { step: "where" } : state;
     case "begin":
+      if (state.step !== "where") {
+        return state;
+      }
+
       return {
         step: "band",
         start: action.band,

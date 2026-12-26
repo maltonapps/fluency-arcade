@@ -56,6 +56,7 @@ export function LevelCheck({
           difficulty={state.difficulty}
           busy={leaving}
           onLeave={check.leave}
+          onBack={() => dispatch("back")}
         />
       ) : (
         <ScrollView
@@ -70,7 +71,12 @@ export function LevelCheck({
             />
           )}
           {state.step === "where" && (
-            <WhereStep pack={pack} onContinue={check.begin} />
+            <WhereStep
+              pack={pack}
+              where={check.where}
+              onPick={check.setWhere}
+              onContinue={check.begin}
+            />
           )}
           {state.step === "band" && (
             <BandStep
