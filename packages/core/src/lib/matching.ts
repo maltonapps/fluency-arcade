@@ -139,6 +139,16 @@ export function withoutClarifier(text: string): string {
   return text.replace(CLARIFIER, "").trim();
 }
 
+/** A meaning parted from the clarifier it ends with, for a screen that sets the two apart: "ticket (for a flight)" is "ticket" and "(for a flight)". */
+export function splitTrailingClarifier(text: string): {
+  meaning: string;
+  clarifier: string;
+} {
+  const [, meaning, clarifier] = /^(.*\S)\s*(\([^)]*\))$/.exec(text) ?? [];
+
+  return clarifier ? { meaning, clarifier } : { meaning: text, clarifier: "" };
+}
+
 /**
  * A form as it is said on its own, in lower case: its clarifier, a leading
  * word the pack ignores ("el agua") and an elided one ("l'été") dropped,

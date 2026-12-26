@@ -20,7 +20,11 @@ import { matchingSettingsSchema } from "../packs/schema.ts";
 import type { MatchingSettings } from "../packs/types.ts";
 import zhEn from "../packs/zh-en/matching.json" with { type: "json" };
 import zhWords from "../packs/zh-en/words.json" with { type: "json" };
-import { isAcceptedAnswer, normalizeAnswer } from "./matching.ts";
+import {
+  isAcceptedAnswer,
+  normalizeAnswer,
+  splitTrailingClarifier,
+} from "./matching.ts";
 
 const fr = matchingSettingsSchema.parse(frEn);
 const es = matchingSettingsSchema.parse(esEn);
@@ -457,5 +461,35 @@ describe("case without the locale", () => {
         assert.equal(differs, undefined, `${meta.id} in ${lang}`);
       }
     }
+  });
+});
+
+describe("splitTrailingClarifier", () => {
+  it("parts a meaning from the clarifier after it", () => {
+    assert.deepEqual(splitTrailingClarifier("ticket (for a flight)"), {
+      meaning: "ticket",
+      clarifier: "(for a flight)",
+    });
+  });
+
+  it("keeps a meaning with no clarifier whole", () => {
+    assert.deepEqual(splitTrailingClarifier("to push"), {
+      meaning: "to push",
+      clarifier: "",
+    });
+  });
+
+  it("leaves a bracket that isn't at the end in the meaning, so no word of it is taken for the note", () => {
+    assert.deepEqual(splitTrailingClarifier("a (small) room"), {
+      meaning: "a (small) room",
+      clarifier: "",
+    });
+  });
+
+  it("keeps a text that is only a bracket as the meaning", () => {
+    assert.deepEqual(splitTrailingClarifier("(plural)"), {
+      meaning: "(plural)",
+      clarifier: "",
+    });
   });
 });

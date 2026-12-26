@@ -9,12 +9,13 @@ import { ArcadeCountdown } from "@/features/duel/ArcadeCountdown";
 
 import { SoupClues } from "./SoupClues";
 import { SoupPot } from "./SoupPot";
+import { tableProps } from "./tableProps";
 
 import s from "./letterSoup.module.css";
 
 /**
  * Under the stall: the pot and its clues, side by side on a desktop and a
- * tablet held sideways, the clues under the pot in two columns otherwise.
+ * tablet held sideways, the clues on an order slip under the pot otherwise.
  * 3 · 2 · 1 · GO! counts down over the pot's lid.
  */
 export function SoupTable({
@@ -33,7 +34,7 @@ export function SoupTable({
   const { side, words } = LETTER_SOUP.pots[difficulty];
 
   return (
-    <div className={s.table}>
+    <div {...tableProps(difficulty)}>
       <div className={s.tableIn}>
         <div className={s.potSlot}>
           <SoupPot state={state} pack={pack} side={side} onPress={onPress} />

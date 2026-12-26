@@ -3,11 +3,15 @@
 import { LETTER_SOUP } from "@fluency-arcade/core/config/letterSoup";
 import type { SoupState } from "@fluency-arcade/core/features/letter-soup/soupRun";
 import type { Round } from "@fluency-arcade/core/game/types";
-import { withoutClarifier } from "@fluency-arcade/core/lib/matching";
+import {
+  splitTrailingClarifier,
+  withoutClarifier,
+} from "@fluency-arcade/core/lib/matching";
 import { useTranslations } from "next-intl";
 
 import { CrossIcon, TickIcon } from "../../components/icons/MarkIcons";
-import { LangSpan } from "../../components/LangSpan";
+import { WordWithReading } from "../../components/LangSpan";
+import { useFitClue } from "./useFitClue";
 
 import styles from "../duel/game.module.css";
 import s from "./letterSoup.module.css";
@@ -16,9 +20,10 @@ import s from "./letterSoup.module.css";
 type ClueState = "open" | "found" | "left";
 
 /**
- * One clue: the word's meaning, then the word's own line, which stays empty
+ * One clue: the word's meaning, then the word's own place, which stays empty
  * until the word is found or TIME UP shows it (or from the start where the
- * difficulty's clue shows the word), so nothing moves when it fills.
+ * difficulty's clue shows the word), so nothing moves when it fills. The
+ * bracket after a meaning is a note, set smaller on the order slip.
  */
 function Clue({
   round,
@@ -31,14 +36,31 @@ function Clue({
   shown: boolean;
 }) {
   const t = useTranslations();
-  const { reveal } = round;
+  const { prompt, reveal } = round;
+  const { meaning, clarifier } = splitTrailingClarifier(prompt.text);
+  const { meaningRef, wordRef } = useFitClue([prompt.text, status]);
 
   return (
     <li
       className={`${s.clue} ${status === "found" ? s.clueFound : status === "left" ? s.clueLeft : ""}`}
     >
-      <LangSpan t={round.prompt} className={s.meaning} />
-      <span className={s.wordLine}>
+      <span
+        ref={meaningRef}
+        className={s.meaning}
+        lang={prompt.lang}
+        dir={prompt.dir}
+      >
+        <span className={s.main}>
+          <WordWithReading text={meaning} reading={prompt.reading} />
+        </span>
+        {clarifier && (
+          <>
+            {" "}
+            <span className={s.note}>{clarifier}</span>
+          </>
+        )}
+      </span>
+      <span ref={wordRef} className={s.wordLine}>
         {status === "found" && (
           <>
             <TickIcon className={s.mark} />
@@ -62,9 +84,6 @@ function Clue({
   );
 }
 
-/** The most clues that sit in two rows of two: a short phone then gives each the height of a full clue, where more get two lines each. */
-const TWO_ROWS = 4;
-
 /**
  * A bowl's clues, one per hidden word in the pot's order. Before a bowl is
  * dealt they are grey blocks, as many as the difficulty's bowl has words.
@@ -79,11 +98,10 @@ export function SoupClues({
 }) {
   const t = useTranslations();
   const { dealt, found, band } = state;
-  const list = `${s.clues} ${words <= TWO_ROWS ? s.cluesFew : ""}`;
 
   if (!dealt) {
     return (
-      <ol className={list} aria-hidden="true">
+      <ol className={s.clues} aria-hidden="true">
         {Array.from({ length: words }, (_, i) => (
           <li key={i} className={`${s.clue} ${s.clueBlank}`} />
         ))}
@@ -92,7 +110,7 @@ export function SoupClues({
   }
 
   return (
-    <ol className={list} aria-label={t("letterSoup.cluesLabel")}>
+    <ol className={s.clues} aria-label={t("letterSoup.cluesLabel")}>
       {/* Index keys: a bowl's clues keep their order. */}
       {dealt.rounds.map((round, i) => (
         <Clue

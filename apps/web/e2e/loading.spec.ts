@@ -1,8 +1,11 @@
 import {
   DAILY_ITEMS,
+  DIFFICULTIES,
+  SETTING_KEYS,
   STUDY,
   WORD_LESSON,
 } from "@fluency-arcade/core/config/game";
+import { gameSettingKey } from "@fluency-arcade/core/features/arcade/arcadeGames";
 import { en } from "@fluency-arcade/core/i18n/en";
 import {
   DEFAULT_INTERFACE_LANG,
@@ -23,6 +26,7 @@ import {
 } from "@playwright/test";
 
 import { PACK_COOKIE } from "../src/features/language/packCookie";
+import { chip, chipName } from "./fixtures/chips";
 import { test as guest } from "./fixtures/guest";
 import {
   LONGEST,
@@ -222,6 +226,37 @@ guest("Study hub: the cards don't move", async ({ page, browser }) => {
 });
 
 const ALL_SIDES = ["x", "y", "width", "height"] as const;
+
+// The skeleton can't know the difficulty saved in the browser (#1377). On a phone the agreed looks differ, so the pot may settle there.
+for (const difficulty of DIFFICULTIES) {
+  const name = en.difficulty.names[difficulty];
+
+  guest(
+    `Letter soup on a tablet held upright: the pot and the clues don't move with ${name} saved`,
+    async ({ page, browser }) => {
+      await page.setViewportSize({ width: 768, height: 1024 });
+      await page.addInitScript(
+        ([key, value]) => {
+          localStorage.setItem(key, value);
+        },
+        [gameSettingKey(SETTING_KEYS.difficulty, "letter-soup"), difficulty],
+      );
+      await page.goto("/arcade/letter-soup");
+      await expect(chip(page, en.difficulty.label)).toHaveAccessibleName(
+        chipName(en.difficulty.label, name),
+      );
+      await expect(page.locator("[inert]")).toHaveCount(0);
+
+      const clues = page.getByRole("main").locator("ol");
+
+      await expectNoShift(page, browser, "/arcade/letter-soup", [
+        { at: clues, sides: ALL_SIDES },
+        // The pot, beside its clues.
+        { at: clues.locator("xpath=preceding-sibling::*"), sides: ALL_SIDES },
+      ]);
+    },
+  );
+}
 
 guest(
   "Word lessons: the topics' tiles don't move",

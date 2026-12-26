@@ -11,6 +11,7 @@
   --wood: #b5743a;
   --wood-line: #8a5326;
   --wall: #ffe08a;
+  --found-pale: #e9faf7;
 
   /* The pot's parts: its outline, its red rim, the ink edge round the broth, and the broth between two tiles. */
   --pot-line: 2px;
@@ -25,11 +26,8 @@
   /* The band's words along that rim, where a screen has no stall for it. */
   --rim-text: 13px;
 
-  /* The smallest pot: HARD's seven letters a side, each 40px, the least a finger needs. */
-  --pot-min: calc(
-    7 * 40px + 8 * var(--tile-gap) + 2 *
-      (var(--pot-line) + var(--pot-rim) + var(--pot-edge))
-  );
+  /* The least a letter's side takes under a thumb. */
+  --cell-min: 44px;
 
   /* A letter never grows past this, on a tablet held upright. */
   --pot-max: 520px;
@@ -38,21 +36,14 @@
   --pad: 8px;
   --gap: 8px;
 
-  /* A clue: two lines of meaning over the word's line, under the pot in two columns of three. */
-  --meaning: 13px;
-  --meaning-line: 15px;
-  --word: 17px;
-  --word-line: 22px;
-  --clue-pad: 3px;
-  --clue-gap: 4px;
-  --clue-h: calc(
-    2 * var(--meaning-line) + var(--word-line) + 2 * var(--clue-pad) + 4px
-  );
-  --clues-h: calc(3 * var(--clue-h) + 2 * var(--clue-gap));
-  --table-min: calc(
-    var(--pot-min) + var(--pot-top) + var(--gap) + var(--clues-h) + 2 *
-      var(--pad)
-  );
+  /* The order slip under the pot: as tall as this, or as short as its rows can be where the pot needs the room. */
+  --slip-h: 184px;
+  --row-min: 24px;
+  --slip-pad: 10px;
+  --slip-gap: 8px;
+  --meaning: 20px;
+  --word: 20px;
+  --mark: 12px;
 }
 
 /* With the pot on it, as tall as what it holds at least: a short screen
@@ -308,9 +299,20 @@
 
 /* ---------- The table: the pot and its clues ---------- */
 
-/* A size container: the pot is as wide as the height left over lets it be. */
+/* A size container: the pot is as wide as the height left over lets it be.
+   Its element sets --side, the pot's letters a side, and --words, the clues. */
 .table {
-  flex: 1 0 var(--table-min);
+  --pot-min: calc(
+    var(--side) * var(--cell-min) + (var(--side) + 1) * var(--tile-gap) + 2 *
+      (var(--pot-line) + var(--pot-rim) + var(--pot-edge))
+  );
+
+  /* What the pot and its clues leave of the height. */
+  --around: calc(var(--pot-top) + var(--gap) + 2 * var(--pad));
+  --slip-min: min(var(--slip-h), var(--words) * var(--row-min));
+  --table-min: calc(var(--pot-min) + var(--around) + var(--slip-min));
+
+  flex: 3 0 var(--table-min);
   min-height: var(--table-min);
   container: soup / size;
 }
@@ -325,10 +327,17 @@
   height: 100%;
   padding: var(--pad) 0;
 
+  /* The slip gives way first, down to its shortest rows, so no letter goes under --cell-min. */
+  --clues-h: clamp(
+    var(--slip-min),
+    100cqh - var(--pot-min) - var(--around),
+    var(--slip-h)
+  );
+
   /* As wide as the screen, or as the height left after the clues: never under the smallest pot. */
   --pot-w: clamp(
     var(--pot-min),
-    100cqh - var(--pot-top) - var(--gap) - var(--clues-h) - 2 * var(--pad),
+    100cqh - var(--around) - var(--clues-h),
     min(100cqw, var(--pot-max))
   );
 }
@@ -580,82 +589,181 @@
   box-sizing: border-box;
   display: grid;
   flex: none;
-  grid-template-columns: 1fr 1fr;
-  grid-auto-rows: var(--clue-h);
-  gap: var(--clue-gap);
-  align-content: start;
-  width: min(100cqw, max(var(--pot-w), 680px));
-  height: var(--clues-h);
-  padding: 0 var(--clue-gap);
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: minmax(0, 1fr);
+  padding: 0;
   margin: 0;
   list-style: none;
 }
 
-/* A white row with a lilac edge: the meaning, then the word's line, empty until it is found or shown. */
 .clue {
   box-sizing: border-box;
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  align-items: center;
   min-width: 0;
-  padding: var(--clue-pad) 6px;
-  background: #fff;
-  border: 2px solid var(--line);
 }
 
-.clueBlank {
+.clue.clueBlank {
   background: var(--track);
 }
 
 .meaning {
-  display: -webkit-box;
-  overflow: hidden;
-  -webkit-line-clamp: 2;
   font-family: var(--font-words);
-  font-size: var(--meaning);
-  line-height: var(--meaning-line);
-  overflow-wrap: anywhere;
-  -webkit-box-orient: vertical;
+  overflow-wrap: break-word;
 }
 
 .wordLine {
   display: flex;
-  flex: none;
   gap: 5px;
   align-items: center;
   min-width: 0;
-  height: var(--word-line);
 }
 
 .mark {
   flex: none;
-  width: 12px;
-  height: 12px;
+  width: var(--mark);
+  height: var(--mark);
 }
 
 .word {
-  overflow: hidden;
-  text-overflow: ellipsis;
   font-family: var(--font-words);
-  font-size: var(--word);
-  line-height: var(--word-line);
   white-space: nowrap;
-}
-
-.clueFound {
-  border-color: var(--player);
 }
 
 .clueFound .word {
   color: var(--player-ink);
 }
 
-.clueLeft {
-  border-color: var(--rival);
-}
-
 .clueLeft .word {
   color: var(--wrong-ink);
+}
+
+/* A phone and a tablet held upright: one white order slip under the pot, a
+   row a clue. The meaning is on the left, and a dotted line leads to where
+   its word goes on the right (round 78). */
+@media (width < 600px), (orientation: portrait) {
+  /* Most of the room goes to the table, so the slip has its full height before the whole awning shows. */
+  .scene {
+    flex-grow: 1;
+  }
+
+  .clues {
+    width: min(100cqw - 8px, max(var(--pot-w), 680px));
+    height: var(--clues-h);
+    background: #fff;
+    border: 2px solid var(--line);
+  }
+
+  /* A size container: a row too short for two lines sets its clue in one. */
+  .clue {
+    gap: var(--slip-gap);
+    padding-inline-start: var(--slip-pad);
+    container: clue / size;
+  }
+
+  .clue + .clue {
+    border-top: 2px solid var(--track);
+  }
+
+  .clueBlank + .clueBlank {
+    border-color: var(--line);
+  }
+
+  .clueFound {
+    background: var(--found-pale);
+  }
+
+  .clueLeft {
+    background: var(--wrong-pale);
+  }
+
+  /* The dotted line. */
+  .clue:not(.clueBlank)::after {
+    flex: 1 1 0;
+    order: 1;
+    min-width: 8px;
+    height: 2px;
+    margin-top: 0.5em;
+    content: "";
+    background: repeating-linear-gradient(
+      90deg,
+      var(--track-edge) 0 2px,
+      transparent 2px 6px
+    );
+  }
+
+  /* As tall as its row, so `useFitClue` sees when its text is too tall. Never wider than this, found or not: the word has the rest. */
+  .meaning {
+    flex: none;
+    align-content: safe center;
+    align-self: stretch;
+    max-width: 58%;
+    font-size: calc(var(--meaning) * var(--fit, 1) * 0.72);
+    line-height: 1.05;
+  }
+
+  /* The meaning keeps 16px where its note goes on shrinking. */
+  .main {
+    display: inline-block;
+    font-size: max(16px, var(--meaning) * var(--fit, 1));
+  }
+
+  .note {
+    display: inline-block;
+    color: var(--muted);
+  }
+
+  .wordLine {
+    flex: none;
+    order: 2;
+    padding-inline-end: var(--slip-pad);
+    font-size: calc(var(--word) * var(--fit, 1));
+    line-height: 1.05;
+  }
+
+  /* A meaning is measured as if its word weren't there, so it is the same size before and after. */
+  .meaning[data-fitting] ~ .wordLine > * {
+    display: none;
+  }
+
+  /* No gap after the dotted line while there is no word. */
+  .wordLine:empty,
+  .meaning[data-fitting] ~ .wordLine {
+    margin-inline-start: calc(-1 * var(--slip-gap));
+  }
+}
+
+/* One line: the note is cut short where the word needs its room, the meaning never. */
+@container clue (height < 32px) {
+  .meaning {
+    display: flex;
+    flex: 0 1 auto;
+    gap: 0.3em;
+    align-items: baseline;
+    align-self: center;
+    min-width: 0;
+    max-width: none;
+    white-space: nowrap;
+  }
+
+  .main {
+    flex: none;
+  }
+
+  .note {
+    min-width: 1.2em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.25;
+  }
+
+  .meaning[data-fitting] > .note {
+    flex: none;
+  }
+
+  .clue:not(.clueBlank)::after {
+    margin-top: 0;
+  }
 }
 
 /* ---------- The skeleton ---------- */
@@ -745,43 +853,21 @@
     --rim-text: 18px;
     --pad: calc(12px * var(--s));
     --gap: calc(12px * var(--s));
-    --meaning: calc(15px * var(--s));
-    --meaning-line: calc(17px * var(--s));
-    --word: calc(20px * var(--s));
-    --word-line: calc(26px * var(--s));
-    --clue-pad: calc(4px * var(--s));
-    --clue-gap: calc(6px * var(--s));
-
-    /* A clue is one row here: two lines of meaning, then the word beside them. */
-    --clue-h: calc(2 * var(--meaning-line) + 2 * var(--clue-pad) + 4px);
-  }
-
-  .clue {
-    flex-direction: row;
-    gap: calc(10px * var(--s));
-    align-items: center;
-    padding-inline: calc(10px * var(--s));
-  }
-
-  .meaning {
-    flex: 1;
-  }
-
-  .wordLine {
-    flex: 0 1 auto;
-    max-width: 55%;
-  }
-
-  .mark {
-    width: calc(14px * var(--s));
-    height: calc(14px * var(--s));
+    --mark: calc(14px * var(--s));
   }
 }
 
-/* A tall screen, with room for a taller stall over the pot and six clues: three screen pixels an art pixel. */
+/* A tall screen, with room for a taller stall over the pot and six clues:
+   three screen pixels an art pixel, and the order slip scaled up. */
 @media (width >= 600px) and (height >= 900px) {
   .screen {
     --art: 3px;
+    --slip-h: calc(256px * var(--s));
+    --row-min: calc(26px * var(--s));
+    --slip-pad: calc(12px * var(--s));
+    --slip-gap: calc(9px * var(--s));
+    --meaning: calc(23.5px * var(--s));
+    --word: calc(23.5px * var(--s));
   }
 }
 
@@ -791,15 +877,49 @@
   }
 }
 
+/* A tablet held upright: the least room for the pot and for the slip is
+   HARD's (seven letters a side, six rows) at every difficulty, so the slip
+   gives way before the pot does, and neither the page's loading nor the
+   difficulty chip moves them. */
+@media (width >= 600px) and (orientation: portrait) {
+  .table {
+    --pot-min: calc(
+      7 * var(--cell-min) + 8 * var(--tile-gap) + 2 *
+        (var(--pot-line) + var(--pot-rim) + var(--pot-edge))
+    );
+    --slip-min: min(var(--slip-h), 6 * var(--row-min));
+  }
+}
+
 /* A desktop and a tablet held sideways: the pot on the left, its clues in
    one column on its right. */
 @media (width >= 600px) and (orientation: landscape) {
   .screen {
-    --clues-h: calc(6 * var(--clue-h) + 5 * var(--clue-gap));
+    --meaning: calc(15px * var(--s));
+    --meaning-line: calc(17px * var(--s));
+    --word: calc(20px * var(--s));
+    --word-line: calc(26px * var(--s));
+    --clue-pad: calc(4px * var(--s));
+    --clue-gap: calc(6px * var(--s));
     --clues-w: calc(420px * var(--s));
-    --table-min: calc(
-      max(var(--pot-min) + var(--pot-top), var(--clues-h)) + 2 * var(--pad)
+  }
+
+  /* The smallest pot is HARD's, a side of seven letters of 40px, at every difficulty. */
+  .table {
+    --pot-min: calc(
+      7 * 40px + 8 * var(--tile-gap) + 2 *
+        (var(--pot-line) + var(--pot-rim) + var(--pot-edge))
     );
+
+    /* A clue is two lines of meaning, then the word beside them. */
+    --clue-h: calc(2 * var(--meaning-line) + 2 * var(--clue-pad) + 4px);
+    --clues-min: calc(6 * var(--clue-h) + 5 * var(--clue-gap));
+    --table-min: calc(
+      max(var(--pot-min) + var(--pot-top), var(--clues-min)) + 2 * var(--pad)
+    );
+
+    flex: 1 0 var(--table-min);
+    min-height: var(--table-min);
   }
 
   /* One row, as tall as the pot or six clues, whichever is taller: the clues
@@ -823,11 +943,54 @@
   /* Six places always, never shorter than six clues. */
   .clues {
     grid-template-rows: repeat(6, minmax(0, 1fr));
-    grid-template-columns: 1fr;
-    width: auto;
-    height: auto;
-    min-height: var(--clues-h);
-    padding: 0;
+    gap: var(--clue-gap);
+    min-height: var(--clues-min);
+  }
+
+  /* A white box with a lilac edge. */
+  .clue {
+    gap: calc(10px * var(--s));
+    padding: var(--clue-pad) calc(10px * var(--s));
+    background: #fff;
+    border: 2px solid var(--line);
+  }
+
+  .clueFound {
+    border-color: var(--player);
+  }
+
+  .clueLeft {
+    border-color: var(--rival);
+  }
+
+  .meaning {
+    display: -webkit-box;
+    flex: 1;
+    overflow: hidden;
+    -webkit-line-clamp: 2;
+    font-size: var(--meaning);
+    line-height: var(--meaning-line);
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+  }
+
+  /* One run of text, as the clamp needs. */
+  .main,
+  .note {
+    display: contents;
+  }
+
+  .wordLine {
+    flex: 0 1 auto;
+    max-width: 55%;
+    height: var(--word-line);
+  }
+
+  .word {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: var(--word);
+    line-height: var(--word-line);
   }
 }
 
@@ -867,6 +1030,17 @@
   }
 }
 
+/* A short tablet held upright (600x800) has no room for it either; its game over keeps the strip. */
+@media (width >= 600px) and (height < 840px) and (orientation: portrait) {
+  .scene:not(.sceneOver) {
+    display: none;
+  }
+
+  .rimSlot {
+    display: flex;
+  }
+}
+
 /* Game over's strip: the stall at the height every game's strip has, on a
    short phone too. */
 @media (width < 600px) {
@@ -884,9 +1058,6 @@
   .screen {
     --pad: 4px;
     --gap: 4px;
-    --meaning-line: 14px;
-    --word-line: 20px;
-    --clue-pad: 2px;
   }
 
   .hud {
@@ -894,44 +1065,29 @@
   }
 }
 
-/* The shortest phones (375x553, 320x568): a thinner rim, and six clues in
-   two lines each, a clue's word taking its second line once it shows.
-   EASY's four keep the full clue, two rows in the same room, as its words
-   show from the start. Letters stay 40px. */
+/* The shortest phones (375x553, 320x568): a thinner rim, and lower rows with
+   smaller text. EASY's four rows have room for the full size. */
 @media (width < 600px) and (height < 640px) {
   .screen {
     --pot-rim: 2px;
     --pot-edge: 2px;
     --pad: 2px;
     --gap: 3px;
-    --clue-pad: 1px;
-    --clue-gap: 3px;
-    --clue-h: calc(2 * var(--meaning-line) + 2 * var(--clue-pad) + 6px);
+    --row-min: 20px;
   }
 
   .hud {
     padding-block: 4px;
   }
 
-  .cluesFew {
-    grid-auto-rows: calc((var(--clues-h) - var(--clue-gap)) / 2);
+  .table:not([data-difficulty="easy"]) {
+    --meaning: 17px;
+    --word: 17px;
   }
 
-  .clues:not(.cluesFew) .wordLine {
-    height: 16px;
-  }
-
-  .clues:not(.cluesFew) .wordLine:empty {
-    display: none;
-  }
-
-  .clues:not(.cluesFew) .word {
-    font-size: 15px;
-    line-height: 16px;
-  }
-
-  .clues:not(.cluesFew) :is(.clueFound, .clueLeft) .meaning {
-    -webkit-line-clamp: 1;
+  /* Seven letters of 44px don't fit across the narrowest. */
+  .table[data-difficulty="hard"] {
+    --cell-min: 40px;
   }
 }
 

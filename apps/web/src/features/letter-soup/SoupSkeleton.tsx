@@ -1,3 +1,4 @@
+import { LETTER_SOUP } from "@fluency-arcade/core/config/letterSoup";
 import { initialSoup } from "@fluency-arcade/core/features/letter-soup/soupRun";
 
 import type { Translator } from "@/i18n/translator";
@@ -6,21 +7,21 @@ import { Skeleton } from "../../components/Skeleton";
 import { ModeBarSkeleton } from "../duel/DuelSkeleton";
 import { SoupHud } from "./SoupHud";
 import { SoupScene } from "./SoupScene";
+import { tableProps } from "./tableProps";
 
 import styles from "../duel/game.module.css";
 import s from "./letterSoup.module.css";
 
-/** The clue blocks the skeleton shows: the most a bowl has (HARD's). */
-const CLUE_BLOCKS = 6;
-
 /**
  * A Letter soup run's frame while its page loads (#1290), in `LetterSoup`'s
  * classes: the bar (BACK and the sound button), and the board with a fresh
- * run's HUD and stall (`initialSoup`), the pot's outline and six clue
- * blocks. The difficulty isn't known yet, so the pot has no lid.
+ * run's HUD and stall (`initialSoup`), the pot's outline and its clue
+ * blocks. The player's difficulty isn't known yet, so they are the default
+ * one's, and the pot has no lid.
  */
 export function SoupSkeleton({ t }: { t: Translator }) {
   const fresh = initialSoup(null);
+  const { words } = LETTER_SOUP.pots[fresh.difficulty];
 
   return (
     <Skeleton status={t("nav.loading")}>
@@ -31,7 +32,7 @@ export function SoupSkeleton({ t }: { t: Translator }) {
         <div className={`${styles.board} ${s.board}`}>
           <SoupHud state={fresh} />
           <SoupScene state={fresh} />
-          <div className={s.table}>
+          <div {...tableProps(fresh.difficulty)}>
             <div className={s.tableIn}>
               <div className={s.potSlot}>
                 <div className={`${s.pot} ${s.potBlank}`}>
@@ -40,7 +41,7 @@ export function SoupSkeleton({ t }: { t: Translator }) {
                 </div>
               </div>
               <ol className={s.clues}>
-                {Array.from({ length: CLUE_BLOCKS }, (_, i) => (
+                {Array.from({ length: words }, (_, i) => (
                   <li key={i} className={`${s.clue} ${s.clueBlank}`} />
                 ))}
               </ol>

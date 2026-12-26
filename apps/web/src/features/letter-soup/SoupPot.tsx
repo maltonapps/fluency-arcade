@@ -173,10 +173,7 @@ export function SoupPot({
   const { dealt, pots } = state;
 
   return (
-    <div
-      className={s.pot}
-      style={{ "--side": dealt?.pot.side ?? side } as CSSProperties}
-    >
+    <div className={s.pot}>
       <Flames state={state} />
       <SoupBand state={state} pack={pack} rim />
       <div className={s.broth}>

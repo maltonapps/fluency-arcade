@@ -304,3 +304,100 @@ for (const difficulty of ["easy", "normal", "hard"] as const) {
     await expect(cells.last()).toBeInViewport({ ratio: 1 });
   });
 }
+
+/**
+ * Where the clues are: each one's top and height and its meaning's place and
+ * size, measured from the list's own corner, and the list's from the
+ * board's, which jolts at TIME UP. The list is hidden from readers until a
+ * bowl is dealt, so it is found by its element.
+ */
+const clueLayout = (page: Page) =>
+  page
+    .getByRole("main")
+    .locator("ol")
+    .evaluate((list) => {
+      const box = list.getBoundingClientRect();
+      const board = list.closest("main > div")?.getBoundingClientRect();
+      const px = Math.round;
+      const landscape = matchMedia(
+        "(width >= 600px) and (orientation: landscape)",
+      ).matches;
+
+      return {
+        list: [
+          px(box.left - (board?.left ?? 0)),
+          px(box.top - (board?.top ?? 0)),
+          px(box.width),
+          px(box.height),
+        ],
+        rows: [...list.children].map((row) => {
+          const { top, height } = row.getBoundingClientRect();
+
+          return { top: px(top - box.top), height };
+        }),
+        meanings: [...list.children].map((row) => {
+          const meaning = row.querySelector("[lang]");
+          const text = meaning?.querySelector("span");
+
+          if (!meaning || !text) {
+            return null;
+          }
+
+          const at = meaning.getBoundingClientRect();
+
+          // An element without a box would be "in place" wherever it went.
+          if (at.width === 0) {
+            throw new Error("A meaning has no box to measure.");
+          }
+
+          return [
+            px(at.left - box.left),
+            // Beside its word in a landscape box a meaning may take a second line, which moves its top.
+            landscape ? null : px(at.top - box.top),
+            getComputedStyle(text).fontSize,
+          ];
+        }),
+      };
+    });
+
+// The answers under the pot are an order slip on a phone (#1377); a desktop's boxes keep the same rules.
+for (const difficulty of ["easy", "normal", "hard"] as const) {
+  test(`the answers are equal rows at ${en.difficulty.names[difficulty]}, and nothing moves on START, a found word or TIME UP`, async ({
+    page,
+  }) => {
+    const { side, words, timeMs } = LETTER_SOUP.pots[difficulty];
+    const cells = letters(page, side);
+
+    await openSoup(page);
+    await setChip(page, en.difficulty.label, en.difficulty.names[difficulty]);
+
+    const ready = await clueLayout(page);
+
+    expect(ready.rows).toHaveLength(words);
+
+    await page.getByRole("button", { name: en.start }).click();
+    await fastForwardTo(page, cells.first());
+    await page.evaluate(() => document.fonts.ready);
+
+    const dealt = await clueLayout(page);
+    const heights = dealt.rows.map(({ height }) => height);
+
+    expect(dealt.list).toEqual(ready.list);
+    expect(dealt.rows).toEqual(ready.rows);
+    expect(Math.max(...heights) - Math.min(...heights)).toBeLessThan(1);
+
+    const [{ cells: word, word: shown }] = await hiddenWords(page, difficulty);
+
+    await cells.nth(word[0]).click();
+    await cells.nth(word[word.length - 1]).click();
+    await expect(found(page)).toHaveCount(1);
+    await expect(clues(page).first()).toContainText(shown);
+    expect(await clueLayout(page)).toEqual(dealt);
+
+    await page.clock.fastForward(timeMs + 200);
+    await expect(
+      clues(page).getByText(en.letterSoup.clueLeft, { exact: true }),
+    ).toHaveCount(words - 1);
+    expect(await clueLayout(page)).toEqual(dealt);
+  });
+}

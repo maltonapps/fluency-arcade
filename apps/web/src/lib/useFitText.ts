@@ -80,7 +80,7 @@ export function useFitHeight(
  * wrong step), and whenever `deps` changes. A layout effect that mutates the
  * DOM directly, so there is no visible flicker.
  */
-function useFit(fit: () => void, deps: readonly unknown[]): void {
+export function useFit(fit: () => void, deps: readonly unknown[]): void {
   useLayoutEffect(() => {
     let cancelled = false;
 
