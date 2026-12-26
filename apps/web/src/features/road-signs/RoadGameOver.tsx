@@ -1,4 +1,5 @@
 import { ROAD_SIGNS_ID } from "@fluency-arcade/core/config/game";
+import { isUnsaved } from "@fluency-arcade/core/features/duel/gameSave";
 import type { RoadSignsState } from "@fluency-arcade/core/features/road-signs/roadSigns";
 import { missedStudyIds } from "@fluency-arcade/core/features/study/studySets";
 import { missesOf, padScore } from "@fluency-arcade/core/game/duel";
@@ -83,13 +84,15 @@ export function RoadGameOver({
         />
       }
       coach={
-        <GameOverCoach
-          game={duelCoachGame(state)}
-          pack={pack}
-          signedIn={signedIn}
-          daily={null}
-          onOpenSignIn={onOpenSignIn}
-        />
+        !isUnsaved(state) && (
+          <GameOverCoach
+            game={duelCoachGame(state)}
+            pack={pack}
+            signedIn={signedIn}
+            daily={null}
+            onOpenSignIn={onOpenSignIn}
+          />
+        )
       }
     />
   );

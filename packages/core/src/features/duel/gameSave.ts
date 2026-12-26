@@ -61,6 +61,10 @@ export const toldBest = ({
   save,
 }: SavedGame): boolean | null => (beatsBest && save === null ? null : newBest);
 
+/** Whether game over says that its game wasn't saved. Stik's tip, which says what the account kept, stays out meanwhile. */
+export const isUnsaved = ({ save }: Pick<SavedGame, "save">): boolean =>
+  save === "failed" || save === "retrying";
+
 /** Game over's sound: a NEW BEST! wins. Null while that isn't known. */
 export function gameOverSound(state: SavedGame): "win" | "lose" | null {
   const best = toldBest(state);

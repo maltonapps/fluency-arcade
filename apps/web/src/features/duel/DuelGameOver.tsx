@@ -1,3 +1,4 @@
+import { isUnsaved } from "@fluency-arcade/core/features/duel/gameSave";
 import { missedStudyIds } from "@fluency-arcade/core/features/study/studySets";
 import { type DuelState, missesOf } from "@fluency-arcade/core/game/duel";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
@@ -83,13 +84,15 @@ export function DuelGameOver({
         )
       }
       coach={
-        <GameOverCoach
-          game={duelCoachGame(state)}
-          pack={pack}
-          signedIn={signedIn}
-          daily={null}
-          onOpenSignIn={onOpenSignIn}
-        />
+        !isUnsaved(state) && (
+          <GameOverCoach
+            game={duelCoachGame(state)}
+            pack={pack}
+            signedIn={signedIn}
+            daily={null}
+            onOpenSignIn={onOpenSignIn}
+          />
+        )
       }
     />
   );

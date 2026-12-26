@@ -241,7 +241,7 @@
 
   .summary,
   .score,
-  .notSaved {
+  .header .notSaved {
     align-items: center;
     justify-content: center;
   }

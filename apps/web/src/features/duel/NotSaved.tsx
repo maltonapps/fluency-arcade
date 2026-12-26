@@ -1,4 +1,7 @@
-import type { SavedGame } from "@fluency-arcade/core/features/duel/gameSave";
+import {
+  isUnsaved,
+  type SavedGame,
+} from "@fluency-arcade/core/features/duel/gameSave";
 import { useTranslations } from "next-intl";
 
 import { Button } from "../../components/ui/Button";
@@ -15,7 +18,7 @@ export function NotSaved({
 }) {
   const t = useTranslations();
 
-  if (save !== "failed" && save !== "retrying") {
+  if (!isUnsaved({ save })) {
     return null;
   }
 

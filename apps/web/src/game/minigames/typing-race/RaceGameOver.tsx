@@ -1,4 +1,5 @@
 import {
+  isUnsaved,
   type SavedGame,
   toldBest,
 } from "@fluency-arcade/core/features/duel/gameSave";
@@ -85,19 +86,21 @@ export function RaceGameOver({
           />
         }
         coach={
-          <GameOverCoach
-            game={{
-              minigame: "typing-race",
-              startedAt: state.startedAt,
-              rounds,
-              newBest: toldBest(state),
-              dailyDone: null,
-            }}
-            pack={pack}
-            signedIn={signedIn}
-            daily={null}
-            onOpenSignIn={onOpenSignIn}
-          />
+          !isUnsaved(state) && (
+            <GameOverCoach
+              game={{
+                minigame: "typing-race",
+                startedAt: state.startedAt,
+                rounds,
+                newBest: toldBest(state),
+                dailyDone: null,
+              }}
+              pack={pack}
+              signedIn={signedIn}
+              daily={null}
+              onOpenSignIn={onOpenSignIn}
+            />
+          )
         }
         review={misses.length > 0 && <RaceReview misses={misses} pack={pack} />}
         missed={{

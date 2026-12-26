@@ -1,3 +1,4 @@
+import { isUnsaved } from "@fluency-arcade/core/features/duel/gameSave";
 import type { StoryDifficulty } from "@fluency-arcade/core/features/story/storyRounds";
 import type { DuelState } from "@fluency-arcade/core/game/duel";
 import { progressSquares } from "@fluency-arcade/core/game/progressSquares";
@@ -8,7 +9,7 @@ import { useTranslations } from "use-intl";
 
 import { LangText } from "@/components/LangText";
 import { PixelButton } from "@/components/ui/PixelButton";
-import { isUnsaved, NotSaved } from "@/features/duel/NotSaved";
+import { NotSaved } from "@/features/duel/NotSaved";
 import { useAnnounce } from "@/lib/useAnnounce";
 import { colors, fonts } from "@/theme/theme";
 
@@ -51,7 +52,7 @@ export function StoryGameOver({
   const title = cleared ? t("story.over.cleared") : t("story.over.lost");
 
   useAnnounce(
-    `${title}. ${t("story.over.linesAria", { n: right, total: squares.length })}${isUnsaved(state.save) ? `. ${t("gameNotSaved")}` : ""}`,
+    `${title}. ${t("story.over.linesAria", { n: right, total: squares.length })}${isUnsaved(state) ? `. ${t("gameNotSaved")}` : ""}`,
   );
 
   return (

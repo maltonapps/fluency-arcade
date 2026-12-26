@@ -1,4 +1,5 @@
 import { RED_PEN_ID } from "@fluency-arcade/core/config/game";
+import { isUnsaved } from "@fluency-arcade/core/features/duel/gameSave";
 import {
   ALL_GOOD,
   correctedParts,
@@ -146,13 +147,15 @@ export function RedPenGameOver({
         />
       }
       coach={
-        <GameOverCoach
-          game={duelCoachGame(state)}
-          pack={pack}
-          signedIn={signedIn}
-          daily={null}
-          onOpenSignIn={onOpenSignIn}
-        />
+        !isUnsaved(state) && (
+          <GameOverCoach
+            game={duelCoachGame(state)}
+            pack={pack}
+            signedIn={signedIn}
+            daily={null}
+            onOpenSignIn={onOpenSignIn}
+          />
+        )
       }
       review={misses.length > 0 && <Review misses={misses} />}
     />

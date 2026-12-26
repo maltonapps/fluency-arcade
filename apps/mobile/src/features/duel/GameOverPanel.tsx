@@ -1,4 +1,5 @@
 import {
+  isUnsaved,
   type SavedGame,
   toldBest,
 } from "@fluency-arcade/core/features/duel/gameSave";
@@ -18,7 +19,7 @@ import { useAnnounce } from "@/lib/useAnnounce";
 import { colors, fonts } from "@/theme/theme";
 
 import { GameOverStart } from "./GameOverStart";
-import { isUnsaved, NotSaved } from "./NotSaved";
+import { NotSaved } from "./NotSaved";
 import { ReviewList } from "./ReviewList";
 import { ScoreRow } from "./ScoreRow";
 
@@ -77,7 +78,7 @@ export function GameOverPanel({
   const itemIds = review?.itemIds ?? missedItems(pack, misses);
 
   useAnnounce(
-    `${t("gameOver")}. ${score}${verdict ? `. ${verdict}` : ""}${state.newBest ? `. ${t("newBest")}` : ""}${isUnsaved(state.save) ? `. ${t("gameNotSaved")}` : ""}${resultLine ? `. ${resultLine}` : ""}${detail ? `. ${detail}` : ""}`,
+    `${t("gameOver")}. ${score}${verdict ? `. ${verdict}` : ""}${state.newBest ? `. ${t("newBest")}` : ""}${isUnsaved(state) ? `. ${t("gameNotSaved")}` : ""}${resultLine ? `. ${resultLine}` : ""}${detail ? `. ${detail}` : ""}`,
   );
 
   return (
@@ -107,15 +108,17 @@ export function GameOverPanel({
         />
       </View>
       {nudge}
-      <GameOverCoach
-        game={{
-          minigame: state.minigame,
-          startedAt: state.startedAt,
-          rounds: review?.rounds ?? coachRounds(state),
-          newBest: toldBest(state),
-        }}
-        pack={pack}
-      />
+      {!isUnsaved(state) && (
+        <GameOverCoach
+          game={{
+            minigame: state.minigame,
+            startedAt: state.startedAt,
+            rounds: review?.rounds ?? coachRounds(state),
+            newBest: toldBest(state),
+          }}
+          pack={pack}
+        />
+      )}
       {review
         ? review.list
         : misses.length > 0 && <ReviewList misses={misses} />}

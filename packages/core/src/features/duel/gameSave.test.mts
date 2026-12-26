@@ -4,6 +4,7 @@ import { describe, it } from "node:test";
 import {
   gameOverSound,
   gameSaver,
+  isUnsaved,
   NOT_SAVED_YET,
   type SaveAction,
   toldBest,
@@ -173,4 +174,13 @@ describe("gameSaver", () => {
       "after true",
     ]);
   });
+});
+
+it("a game is unsaved from its failed send until one gets through", () => {
+  assert.deepEqual(
+    ([null, "failed", "retrying", "done"] as const).map((save) =>
+      isUnsaved({ save }),
+    ),
+    [false, true, true, false],
+  );
 });

@@ -1,13 +1,12 @@
-import type { SavedGame } from "@fluency-arcade/core/features/duel/gameSave";
+import {
+  isUnsaved,
+  type SavedGame,
+} from "@fluency-arcade/core/features/duel/gameSave";
 import { StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { PixelButton } from "@/components/ui/PixelButton";
 import { colors, fonts } from "@/theme/theme";
-
-/** Whether game over says that its game wasn't saved. */
-export const isUnsaved = (save: SavedGame["save"]) =>
-  save === "failed" || save === "retrying";
 
 /** Under a game over's result when the game wasn't saved: says so, with TRY AGAIN (#1396). */
 export function NotSaved({
@@ -20,7 +19,7 @@ export function NotSaved({
   const t = useTranslations();
 
   return (
-    isUnsaved(save) && (
+    isUnsaved({ save }) && (
       <View style={styles.row}>
         <Text style={styles.text}>{t("gameNotSaved")}</Text>
         <PixelButton
