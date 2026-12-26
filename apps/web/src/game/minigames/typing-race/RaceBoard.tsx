@@ -62,17 +62,17 @@ export function RaceBoard({
         <span id={textId} className={styles.srOnly}>
           {t("race.textLabel")}
         </span>
-        {/* Empty for 3 · 2 · 1, which counts down over the scene: the text comes at GO. */}
-        {phase !== "countdown" && (
-          <span
-            ref={linesRef}
-            className={r.lines}
-            lang={target.code}
-            dir={target.dir}
-          >
+        {/* No words for 3 · 2 · 1, which counts down over the scene: they come at GO, and the lines keep their height so the scene doesn't move (#1392). */}
+        <span
+          ref={linesRef}
+          className={r.lines}
+          lang={target.code}
+          dir={target.dir}
+        >
+          {phase !== "countdown" && (
             <RaceWords state={state} currentRef={currentRef} />
-          </span>
-        )}
+          )}
+        </span>
       </label>
       <TextInput
         ref={inputRef}

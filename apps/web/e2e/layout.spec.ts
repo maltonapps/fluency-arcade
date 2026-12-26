@@ -1317,6 +1317,137 @@ for (const size of [
   });
 }
 
+for (const size of [
+  { width: 390, height: 844 },
+  { width: 1280, height: 800 },
+]) {
+  test(`Avalanche run's scene and text strip stay put from 3, 2, 1 to the text at ${String(size.width)}x${String(size.height)} (#1392)`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(size);
+    await page.clock.install();
+    // The keyboard tip was read before: its dialog loads on a timer, which the paused clock would hold.
+    await page.addInitScript(() => {
+      localStorage.setItem("keyboardTip.ko", "1");
+    });
+    await page.goto("/arcade/avalanche-run");
+    const start = page.getByRole("button", { name: en.start });
+
+    await expectHydrated(start);
+    await page.clock.pauseAt(await page.evaluate(() => Date.now() + 60_000));
+    await start.click();
+
+    const strip = page.getByRole("group", { name: en.race.textLabel });
+    // The scene is the picture just before the strip.
+    const scene = strip.locator("xpath=preceding-sibling::*[1]");
+    const text = strip.locator('label [lang="ko"]');
+
+    // The countdown: the strip is there, with no words yet.
+    await expect(strip).toBeVisible();
+    await expect(text).toHaveText("");
+    await page.evaluate(() => document.fonts.ready);
+    const before = [await boxOf(scene), await boxOf(strip)];
+
+    expect(before[0].height).toBeGreaterThan(0);
+
+    await expect(async () => {
+      await page.clock.fastForward(500);
+      await expect(text).not.toHaveText("", { timeout: 100 });
+    }).toPass({ intervals: [0], timeout: 20_000 });
+    expect([await boxOf(scene), await boxOf(strip)]).toEqual(before);
+  });
+}
+
+test("Dance-off: tapping a tile moves no other at 390 wide (#1392)", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/arcade/dance-off");
+  await setChip(page, en.difficulty.label, en.difficulty.names.normal);
+  const start = page.getByRole("button", { name: en.start });
+
+  await expectHydrated(start);
+  await start.click();
+
+  const bank = page.getByRole("group", { name: en.sentence.tileRow });
+  const left = bank.getByRole("button");
+
+  await expect(left.first()).toBeVisible();
+  // The words' font sets the tiles' widths.
+  await page.evaluate(() => document.fonts.ready);
+  // Every tile and space in the row, in order.
+  const places = () =>
+    bank.evaluate((row) =>
+      Array.from(row.children, (tile) => {
+        const { x, y, width, height } = tile.getBoundingClientRect();
+
+        return { x, y, width, height };
+      }),
+    );
+  const before = await places();
+
+  expect(Math.min(...before.map((tile) => tile.width))).toBeGreaterThan(0);
+
+  for (let tiles = before.length; tiles > 0; tiles--) {
+    await left.first().click();
+    await expect(left).toHaveCount(tiles - 1);
+    expect(await places()).toEqual(before);
+  }
+});
+
+for (const { width, height, visible } of [
+  { width: 320, height: 568, visible: 568 },
+  { width: 320, height: 568, visible: 270 },
+  { width: 390, height: 844, visible: 844 },
+  { width: 1280, height: 800, visible: 800 },
+]) {
+  test(`Ticket office's question is clear of the boxes' focus corners at ${String(width)}x${String(visible)} (#1392)`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto("/arcade/ticket-office");
+    await setChip(page, en.difficulty.label, en.difficulty.names.normal);
+    // Every random pick 0.1: a time.
+    await page.evaluate(() => {
+      Math.random = () => 0.1;
+    });
+    const start = page.getByRole("button", { name: en.start });
+
+    await expectHydrated(start);
+    await start.click();
+    const box = page.getByRole("textbox");
+
+    await expect(box).toBeEditable();
+    await expect(box).toBeFocused();
+    await page.evaluate(() => document.fonts.ready);
+
+    if (visible < height) {
+      await moveViewport(page, { top: 0, height: visible });
+    }
+
+    const question = page
+      .getByRole("main")
+      .getByText(en.numbers.asks.time, { exact: true });
+
+    await expect
+      .poll(async () => {
+        const asked = await boxOf(question);
+        // The corners' top edge, drawn outside the field.
+        const corners = await box.evaluate((input) => {
+          const field = input.closest("[data-focus-field]");
+
+          return field
+            ? field.getBoundingClientRect().top +
+                parseFloat(getComputedStyle(field, "::after").top)
+            : 0;
+        });
+
+        return corners - (asked.y + asked.height);
+      })
+      .toBeGreaterThanOrEqual(0);
+  });
+}
+
 // GO is a word, as long as its language makes it (Polish START!): in Letter
 // soup, whose pot is narrower than the screen, and Road signs' scene.
 for (const lang of ["fr", "de", "pl"] as const) {

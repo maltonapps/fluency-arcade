@@ -490,17 +490,21 @@ test.describe("Ticket office in Korean", () => {
 signedIn("Sentence building", async ({ page, signedIn: player }) => {
   const tiles = page.getByRole("group", { name: en.sentence.tileRow });
 
-  /** Places the round's tiles in the sentence's order, or back to front, checks it, and returns its translation. */
+  // The tiles still to place: CHECK ends their row (#1305), so it is left out.
+  const left = tiles
+    .getByRole("button")
+    .filter({ hasNotText: en.sentence.check });
+
+  /**
+   * Places the round's tiles in the sentence's order, or back to front, and
+   * checks it. A built sentence leaves no tile, so a tile to place is the next
+   * round's, even when two sentences share a translation ("The house is big.").
+   */
   const build = async (order: "right" | "reversed") => {
-    await expect(tiles.getByRole("button").first()).toBeEnabled();
-    const translation = await prompt(page).innerText();
-    // CHECK ends the tile row (#1305), so it is left out of the tiles.
+    await expect(left.first()).toBeEnabled();
     const words = sentenceWords(
-      translation,
-      await tiles
-        .getByRole("button")
-        .filter({ hasNotText: en.sentence.check })
-        .allTextContents(),
+      await prompt(page).innerText(),
+      await left.allTextContents(),
     );
 
     for (const word of order === "right" ? words : words.reverse()) {
@@ -511,18 +515,13 @@ signedIn("Sentence building", async ({ page, signedIn: player }) => {
     }
 
     await page.getByRole("button", { name: en.sentence.check }).click();
-
-    return translation;
   };
 
   await startPractice(page, player.id, "sentence-building");
-  const first = await build("right");
+  await build("right");
 
   // Every item a practice duel asks was missed: a right answer is a comeback.
   await expect(band(page, en.comeback)).toBeVisible();
-
-  // The next round's sentence.
-  await expect(prompt(page)).not.toHaveText(first);
   await build("reversed");
   await expect(band(page, en.wrong)).toBeVisible();
   await finish(page);
@@ -571,7 +570,7 @@ signedIn("Matching Pairs", async ({ page, signedIn: player }) => {
 });
 
 test("Typing race", async ({ page }) => {
-  // The text's words, shown once the countdown is over.
+  // The text, empty for the countdown: its words come at GO.
   const text = page
     .locator("label")
     .filter({ hasText: en.race.textLabel })
@@ -579,7 +578,7 @@ test("Typing race", async ({ page }) => {
   const input = page.getByRole("textbox", { name: en.race.inputLabel });
 
   await startDuel(page, en.modes["typing-race"]);
-  await expect(text).toBeVisible();
+  await expect(text.locator(":scope > span").first()).toBeVisible();
   await expectHydrated(input);
   // Each word of the text is its own span.
   const first = await text.locator(":scope > span").first().innerText();
@@ -609,7 +608,7 @@ test("Avalanche run has no time limit: past 1:00 the slope keeps getting steeper
   const clock = page.getByRole("timer");
 
   await startDuel(page, en.modes["typing-race"]);
-  await expect(text).toBeVisible();
+  await expect(text.locator(":scope > span").first()).toBeVisible();
   await expectHydrated(input);
   // The clock holds between bursts, so each word lands when the test says.
   await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1000));
@@ -715,7 +714,7 @@ test("Avalanche run: the slope gets steeper, the lead meter empties, and the fir
   await expect(beat(en.countdownGo)).toBeVisible();
   await expect(meter(AVALANCHE.maxLead)).toBeHidden();
   await page.clock.fastForward(RULES.countdownGoMs);
-  await expect(text).toBeVisible();
+  await expect(text.locator(":scope > span").first()).toBeVisible();
   await expectHydrated(input);
   // Stik sets off with his whole lead, shown by its pips alone.
   await expect(meter(AVALANCHE.maxLead)).toBeVisible();
@@ -790,7 +789,7 @@ test.describe("Avalanche run in Korean", () => {
     });
     await startDuel(page, en.modes["typing-race"]);
     await page.getByRole("button", { name: en.keyboardTip.done }).click();
-    await expect(text).toBeVisible();
+    await expect(text.locator(":scope > span").first()).toBeVisible();
     await expectHydrated(input);
     await expect(input).toBeFocused();
     // The run's first words up to the first with punctuation: the replay
@@ -828,7 +827,7 @@ test.describe("Avalanche run in Japanese", () => {
 
     await startDuel(page, en.modes["typing-race"]);
     await page.getByRole("button", { name: en.keyboardTip.done }).click();
-    await expect(text).toBeVisible();
+    await expect(text.locator(":scope > span").first()).toBeVisible();
     await expectHydrated(input);
     // The whole sentence is one span, typed as it is written.
     const sentence = await text.locator(":scope > span").first().innerText();
@@ -850,7 +849,7 @@ test("Typing race counts every letter typed at speed", async ({ page }) => {
   const input = page.getByRole("textbox", { name: en.race.inputLabel });
 
   await startDuel(page, en.modes["typing-race"]);
-  await expect(text).toBeVisible();
+  await expect(text.locator(":scope > span").first()).toBeVisible();
   await expectHydrated(input);
   // Whatever text was dealt: a letter after an accent is covered by raceCaret's unit test.
   const right = (await text.locator(":scope > span").allInnerTexts()).slice(

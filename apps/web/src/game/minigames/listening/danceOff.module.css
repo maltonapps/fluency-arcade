@@ -495,7 +495,8 @@
   min-height: var(--tap);
 }
 
-.tiles button {
+/* The tiles and the space a used one leaves: one size, so no tile moves (#1392). */
+.tiles :is(button, span) {
   min-height: var(--tap);
   padding-block: 0;
 }
@@ -680,7 +681,7 @@
     max-height: calc(2 * var(--tap) + var(--answer-gap) + 8px);
   }
 
-  .tiles button {
+  .tiles :is(button, span) {
     padding-inline: 6px;
   }
 
