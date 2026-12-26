@@ -62,15 +62,26 @@ export function labelItems(
 
 /**
  * An item's chance of being answered right now, 0 to 1: the lowest recall
- * among its cards. Null for an item only typed in Typing race, which has none.
+ * among its cards. Null for an item only typed in Typing race, which has none,
+ * and while its last answer is a miss: FSRS gives 100% right after any answer,
+ * a miss included (#1396).
  */
 export function itemRecall(
   answers: readonly ItemAnswer[],
   now: Date,
 ): number | null {
-  const cards = itemCards(answers, now);
+  const last = answers
+    .filter((a) => a.promptKind !== "typing")
+    .reduce<ItemAnswer | null>(
+      (latest, a) => (latest && latest.at > a.at ? latest : a),
+      null,
+    );
 
-  return cards.length > 0 ? Math.min(...cards.map((c) => c.recall)) : null;
+  if (!last || !cardAnswerOf(last).right) {
+    return null;
+  }
+
+  return Math.min(...itemCards(answers, now).map((c) => c.recall));
 }
 
 /**
