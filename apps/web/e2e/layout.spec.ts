@@ -1045,12 +1045,13 @@ test("Sentence building's full stop stays on its last word's line when the words
   await expect(ending).toHaveText(/^[.!?]$/);
   await page.evaluate(() => document.fonts.ready);
 
-  const first = await boxOf(words.first());
+  // From the box's first part: a sentence may open with ¿ or ¡.
+  const first = await boxOf(built.locator(":scope > *").first());
   const last = await boxOf(words.last());
 
   expect(sameRow(first, last)).toBe(true);
 
-  // Room for the two words and nothing after them.
+  // Room for the opening mark and the two words, and nothing after them.
   await built.evaluate(
     (box, width) => {
       box.style.width = `${String(width)}px`;
