@@ -10,6 +10,7 @@ import {
   NO_FILTERS,
   type WordbookFilters,
 } from "@fluency-arcade/core/features/wordbook/wordbookFilter";
+import { useNavigation } from "expo-router";
 import { Suspense, useEffect, useEffectEvent, useState } from "react";
 import {
   KeyboardAvoidingView,
@@ -60,6 +61,7 @@ export function Wordbook({ packId }: { packId: string }) {
   const { scroll, content, ...jump } = useGroupJump();
   const { text } = place.filters;
   const showSearch = useEffectEvent(jump.toList);
+  const navigation = useNavigation();
 
   // After the new results are laid out.
   useEffect(() => {
@@ -74,7 +76,12 @@ export function Wordbook({ packId }: { packId: string }) {
         <ScrollView
           ref={scroll}
           keyboardShouldPersistTaps="handled"
-          onKeyboardDidShow={jump.toList}
+          onKeyboardDidShow={() => {
+            // Any screen's keyboard calls this, a game's on top of this one too.
+            if (navigation.isFocused()) {
+              jump.toList();
+            }
+          }}
         >
           <View ref={content} style={wordbookStyles.page}>
             <AreaHeader
