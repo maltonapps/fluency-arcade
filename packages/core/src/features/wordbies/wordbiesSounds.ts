@@ -2,6 +2,7 @@
  * Which sounds a Wordbies run plays (ADR 0016): a change in what the run
  * shows becomes the sounds for it. Pure, so it can be tested in Node.
  */
+import { gameOverSound } from "../duel/gameSave.ts";
 import { comboStep } from "../sound/comboPitch.ts";
 import { RIGHT_STEPS, type SoundName } from "../sound/soundBank.ts";
 import type { WordbiesState } from "./wordbies.ts";
@@ -36,6 +37,10 @@ function gotClose(prev: WordbiesState, next: WordbiesState): boolean {
     );
   });
 }
+
+/** How the run ended, for its last sound; null until game over, and while a new best is being saved. */
+const overSound = (state: WordbiesState) =>
+  state.phase === "gameOver" ? gameOverSound(state) : null;
 
 /**
  * The sounds to play now that the run shows `next` instead of `prev`: the
@@ -87,8 +92,10 @@ export function wordbiesSounds(
     sounds.push("stageClear");
   }
 
-  if (next.phase === "gameOver" && prev.phase !== "gameOver") {
-    sounds.push(next.newBest ? "win" : "lose");
+  const result = overSound(next);
+
+  if (result && result !== overSound(prev)) {
+    sounds.push(result);
   }
 
   return sounds;

@@ -5,6 +5,12 @@
  * right" (ADR 0002).
  */
 import { fuseForStage, RULES } from "../config/game.ts";
+import {
+  NOT_SAVED_YET,
+  type SaveAction,
+  type SavedGame,
+  withSave,
+} from "../features/duel/gameSave.ts";
 import type { AnimatingPair } from "./matchBoard.ts";
 import type { RoundMinigameId } from "./minigames/shared/ids.ts";
 import { resolveRound } from "./resolveRound.ts";
@@ -20,14 +26,13 @@ import type {
   Side,
 } from "./types.ts";
 
-export interface DuelState {
+export interface DuelState extends SavedGame {
   phase: Phase;
   stage: number;
   score: number;
   combo: number;
   /** The account's best score; null for a guest, who has none (ADR 0008). */
   best: number | null;
-  newBest: boolean;
   /** A practice duel: only missed items, and no best score is kept or shown. */
   practice: boolean;
   /** A daily challenge: how many items it asks. The duel ends once all are asked, and keeps no best score. Null otherwise. */
@@ -104,6 +109,7 @@ export type DuelAction =
   /** Listening: the round's word has been spoken for the first time, so its fuse starts. */
   | { type: "spoken" }
   | { type: "next"; round: Round; at: number }
+  | SaveAction
   | ReadyAction;
 
 /** A score as the HUD and the best plates show it: four digits, zero-padded. */
@@ -215,7 +221,7 @@ function freshDuel(
     score: 0,
     combo: 0,
     best: null,
-    newBest: false,
+    ...NOT_SAVED_YET,
     practice,
     dailyTotal,
     storyLines,
@@ -295,6 +301,9 @@ export function duelReducer(state: DuelState, action: DuelAction): DuelState {
 
     case "resolve":
       return resolveRound(state, action);
+
+    case "save":
+      return withSave(state, action);
 
     case "pairDone": {
       const latest = action.key === state.fxKey;

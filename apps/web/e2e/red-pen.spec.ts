@@ -378,13 +378,13 @@ signedIn(
       kept.map((k) => k.given === null),
     );
 
-    // The best is kept under Red pen's own id, not Gap Guard's.
-    const bests = await testDb
-      .select()
-      .from(bestScore)
-      .where(eq(bestScore.userId, player.id));
+    // The best is kept under Red pen's own id, not Gap Guard's. It is sent after the duel.
+    const bests = () =>
+      testDb.select().from(bestScore).where(eq(bestScore.userId, player.id));
 
-    expect(bests).toMatchObject([{ packId: PACK, minigameId: RED_PEN_ID }]);
-    expect(bests[0].score).toBeGreaterThan(0);
+    await expect
+      .poll(bests)
+      .toMatchObject([{ packId: PACK, minigameId: RED_PEN_ID }]);
+    expect((await bests())[0].score).toBeGreaterThan(0);
   },
 );

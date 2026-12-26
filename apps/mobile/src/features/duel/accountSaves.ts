@@ -5,6 +5,7 @@ import {
 } from "@fluency-arcade/core/features/coach/gameOverReads";
 import { duelRecordOf } from "@fluency-arcade/core/features/duel/duelRecord";
 import { duelSave } from "@fluency-arcade/core/features/duel/duelSave";
+import type { GameToSave } from "@fluency-arcade/core/features/duel/gameSave";
 import type { lessonRecordOf } from "@fluency-arcade/core/features/lessons/lessonRecord";
 import type { knownRecordOf } from "@fluency-arcade/core/features/level-check/topicCheck";
 import { storyRecordOf } from "@fluency-arcade/core/features/story/storyRecord";
@@ -91,7 +92,7 @@ const NO_READS: GameOverReads = { totals: null, notes: {} };
 
 /**
  * The account's misses before one game (`game`, its `startedAt`) and the
- * word notes of the items it missed, in one read. `saveDuel` waits for it
+ * word notes of the items it missed, in one read. `sendGame` waits for it
  * before it sends the game, so the totals never include the game; never read
  * again (no stale time, no retry) for the same reason. An empty `missed`
  * skips it: a game with no miss.
@@ -147,21 +148,23 @@ type GameSave = {
     | null;
 };
 
+/** Which game a save is of, and what else it moves: a daily challenge's streak, a story's cleared scenes. */
+type SaveMeta = Pick<DuelMeta, "packId" | "daily"> & {
+  minigameId: string;
+  story?: true;
+};
+
 /**
  * Send the account's finished or abandoned game to its word history,
  * in one write (ADR 0008), and a finished one's score as its best when it may
  * be one (the server keeps the higher). A daily challenge's status is read
- * again once its run is in, so its streak is the new one, a story game's
- * cleared scenes so a cleared scene shows, and the account's
- * due cards and missed lists once the game is kept. Never rejects:
- * answers whether the game was sent.
+ * again once its run is in, so its streak is the new one, and a story game's
+ * cleared scenes so a cleared scene shows. Sent again after a failure, the
+ * record's id keeps it to one. Never rejects: answers whether all of it was saved.
  */
-export async function saveGame(
+async function sendGame(
   queryClient: QueryClient,
-  meta: Pick<DuelMeta, "packId" | "daily"> & {
-    minigameId: string;
-    story?: true;
-  },
+  meta: SaveMeta,
   game: GameSave,
 ): Promise<boolean> {
   const { readFirst, offerBest, score } = game;
@@ -181,18 +184,6 @@ export async function saveGame(
       });
     }
 
-    if (meta.daily) {
-      await queryClient.invalidateQueries({
-        queryKey: dailyQuery(meta.packId).queryKey,
-      });
-    }
-
-    if (meta.story) {
-      await queryClient.invalidateQueries({
-        queryKey: storyQuery(meta.packId).queryKey,
-      });
-    }
-
     if (offerBest) {
       const { packId, minigameId } = meta;
 
@@ -205,26 +196,70 @@ export async function saveGame(
       );
     }
 
-    await readDuelReadsAgain(queryClient, meta.packId);
-    // Every game changes the study shelf's decks, and a drill is played over
-    // the shelf it came from (#883): read them again for the shelf BACK returns to.
-    await queryClient.invalidateQueries({
-      queryKey: studyShelfKey(meta.packId),
-    });
+    if (meta.daily) {
+      await queryClient.invalidateQueries({
+        queryKey: dailyQuery(meta.packId).queryKey,
+      });
+    }
+
+    if (meta.story) {
+      await queryClient.invalidateQueries({
+        queryKey: storyQuery(meta.packId).queryKey,
+      });
+    }
 
     return true;
   } catch {
-    // Offline or signed out elsewhere: this game isn't kept.
+    // Offline or signed out elsewhere: game over says the game wasn't saved, with TRY AGAIN.
     return false;
   }
 }
 
+/** Reads again what a saved game changes: the account's due cards and missed lists, and the study shelf. */
+async function readAgain(queryClient: QueryClient, packId: string) {
+  await readDuelReadsAgain(queryClient, packId);
+  // Every game changes the study shelf's decks, and a drill is played over
+  // the shelf it came from (#883): read them again for the shelf BACK returns to.
+  await queryClient.invalidateQueries({ queryKey: studyShelfKey(packId) });
+}
+
+/** `sendGame`, then what it changes read again, for a game with no game over (a flashcard session, a lesson's drill). */
+export async function saveGame(
+  queryClient: QueryClient,
+  meta: SaveMeta,
+  game: GameSave,
+): Promise<boolean> {
+  const saved = await sendGame(queryClient, meta, game);
+
+  if (saved) {
+    await readAgain(queryClient, meta.packId);
+  }
+
+  return saved;
+}
+
+/** A game as its game over saves it (`gameSaver`): told as soon as it is saved, the reads after. */
+const toSave = (
+  queryClient: QueryClient,
+  meta: SaveMeta,
+  game: GameSave,
+): GameToSave => ({
+  startedAt: game.startedAt,
+  best: game.offerBest ? game.score : null,
+  send: () => sendGame(queryClient, meta, game),
+  after: async (saved) => {
+    if (saved) {
+      await readAgain(queryClient, meta.packId);
+    }
+  },
+});
+
 /**
- * The account's finished or abandoned solo duel, sent as `saveGame` says.
+ * The account's finished or abandoned solo duel, sent as `sendGame` says.
  * Ticket office's number prompts aren't pack items: only its best is sent,
  * as on the web.
  */
-export const saveDuel = (
+export const duelToSave = (
   queryClient: QueryClient,
   meta: DuelMeta,
   state: DuelState,
@@ -232,7 +267,7 @@ export const saveDuel = (
 ) => {
   const save = duelSave(state);
 
-  return saveGame(
+  return toSave(
     queryClient,
     meta,
     keepsHistory(meta.minigameId)
@@ -258,7 +293,7 @@ export const saveDuel = (
  * One caught before its first whole sentence has no rounds: only its best is
  * sent (#1383).
  */
-export const saveRace = (
+export const raceToSave = (
   queryClient: QueryClient,
   packId: string,
   state: RaceState,
@@ -266,7 +301,7 @@ export const saveRace = (
 ) => {
   const { hasRounds, ...save } = raceSave(state);
 
-  return saveGame(
+  return toSave(
     queryClient,
     { packId, minigameId: "typing-race" },
     {
@@ -286,14 +321,14 @@ export const saveRace = (
  * the best under Wordbies' own id when it may be one. No coach reads first:
  * Wordbies' game over has none.
  */
-export const saveWordbies = (
+export const wordbiesToSave = (
   queryClient: QueryClient,
   packId: string,
   direction: Direction,
   state: WordbiesState,
   endedAt: number,
 ) =>
-  saveGame(
+  toSave(
     queryClient,
     { packId, minigameId: WORDBIES_ID },
     {
@@ -310,13 +345,13 @@ export const saveWordbies = (
  * difficulty, as a story duel (`storyRecordOf`). It keeps no best score,
  * and its game over has no coach, so nothing is read first.
  */
-export const saveStory = (
+export const storyToSave = (
   queryClient: QueryClient,
   meta: { packId: string; sceneId: string; difficulty: StoryDifficulty },
   state: DuelState,
   endedAt: number,
 ) =>
-  saveGame(
+  toSave(
     queryClient,
     {
       packId: meta.packId,

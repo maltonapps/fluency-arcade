@@ -185,5 +185,14 @@ export function useSoloDuel(
     ? { ...state, round: sample, fuseMs: dealtFuse(rules.id, 1, sample) }
     : state;
 
-  return { state: shown, fuseLit, start, ready, submit, spoken };
+  return {
+    state: shown,
+    fuseLit,
+    start,
+    ready,
+    submit,
+    spoken,
+    /** Takes each step of the duel's save (`useSaveDuel`). */
+    onSaveStep: dispatch,
+  };
 }

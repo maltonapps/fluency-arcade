@@ -93,15 +93,16 @@ describe("resolveRound", () => {
     assert.deepEqual(after.lastMissed, ["other"]);
   });
 
-  it("ends the duel on your last heart, with a new best", () => {
+  it("ends the duel on your last heart, beating the best, which stays until it is saved", () => {
     const after = resolveRound(
       playing({ hearts: { you: 1, rival: 3 }, score: 30, best: 20 }),
       { loser: "you", reason: "wrong", given: "d", at: 1000 },
     );
 
     assert.equal(after.outcome?.gameOver, true);
-    assert.equal(after.newBest, true);
-    assert.equal(after.best, 30);
+    assert.equal(after.beatsBest, true);
+    assert.equal(after.newBest, false);
+    assert.equal(after.best, 20);
   });
 });
 
@@ -176,7 +177,7 @@ describe("resolveRound in a story game", () => {
   it("keeps no best score", () => {
     const over = played(true, true, true, true);
 
-    assert.equal(over.newBest, false);
+    assert.equal(over.beatsBest, false);
     assert.equal(over.best, 0);
   });
 });

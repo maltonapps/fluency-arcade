@@ -233,6 +233,8 @@ test("a word opened to its card: DUE, its facts and its game", async ({
   await expect(
     group(page, "due").getByText(en.wordbook.card.howWell),
   ).toBeVisible();
+  // Its last answer was a miss, so it has no chance yet (#1396).
+  await expect(group(page, "due").getByText(/^\d+%$/)).toHaveCount(0);
   await expect(
     group(page, "due").getByText(t("wordbook.card.rightOf", { total: 1 }), {
       exact: true,

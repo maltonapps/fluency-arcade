@@ -66,7 +66,7 @@ export function Wordbies({
 }) {
   const t = useTranslations();
 
-  const { state, start, toReady, answer, room } = useWordbies(
+  const { state, start, retrySave, toReady, answer, room } = useWordbies(
     pack,
     difficulty,
     direction,
@@ -97,7 +97,12 @@ export function Wordbies({
         <h1 className={styles.srOnly}>{t("wordbies.name")}</h1>
         <WordbiesHud state={state} />
         {phase === "gameOver" ? (
-          <WordbiesGameOver state={state} pack={pack} onStart={tip.onStart} />
+          <WordbiesGameOver
+            state={state}
+            pack={pack}
+            onStart={tip.onStart}
+            onRetrySave={retrySave}
+          />
         ) : (
           <>
             <WordbiesScene

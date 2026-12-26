@@ -340,20 +340,33 @@ describe("the best score", () => {
     return s;
   };
 
-  it("is beaten by a higher score, for an account", () => {
+  /** The run's save got through. */
+  const saved = (s: SoupState) =>
+    soupReducer(s, {
+      type: "save",
+      step: "done",
+      game: s.startedAt,
+      best: s.score,
+    });
+
+  it("is beaten by a higher score, for an account, once that is saved", () => {
     const s = lose(play(started({ best: 5 }), press(0), press(3)));
 
-    assert.deepEqual([s.score, s.newBest, s.best], [10, true, 10]);
+    assert.deepEqual(
+      [s.score, s.beatsBest, s.newBest, s.best],
+      [10, true, false, 5],
+    );
+    assert.deepEqual([saved(s).newBest, saved(s).best], [true, 10]);
   });
 
   it("is never a guest's", () => {
     const s = lose(play(started(), press(0), press(3)));
 
-    assert.deepEqual([s.newBest, s.best], [false, null]);
+    assert.deepEqual([s.beatsBest, s.best], [false, null]);
   });
 
   it("is kept through play again and BACK to the ready screen", () => {
-    const over = lose(play(started({ best: 5 }), press(0), press(3)));
+    const over = saved(lose(play(started({ best: 5 }), press(0), press(3))));
     const again = soupReducer(over, {
       type: "countdown",
       difficulty: "hard",

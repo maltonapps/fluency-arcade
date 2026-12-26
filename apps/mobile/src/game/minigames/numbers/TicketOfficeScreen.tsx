@@ -41,19 +41,21 @@ export function TicketOfficeScreen({
   const t = useTranslations();
   const packId = pack.meta.id;
   const { data: best = null } = useQuery(bestQuery(packId, "numbers"));
-  const { state, fuseLit, start, ready, submit, spoken } = useSoloDuel(
-    pack,
-    numbersRules,
-    // Number prompts are said in the target language and answered in digits: no direction.
-    { direction: "toTarget", difficulty },
-    best,
-    { sounds: ticketOfficeSounds },
-  );
+  const { state, fuseLit, start, ready, submit, spoken, onSaveStep } =
+    useSoloDuel(
+      pack,
+      numbersRules,
+      // Number prompts are said in the target language and answered in digits: no direction.
+      { direction: "toTarget", difficulty },
+      best,
+      { sounds: ticketOfficeSounds },
+    );
   const served = state.rounds.length - missesOf(state.rounds).length;
 
-  const { leave } = useSaveDuel(
+  const { leave, retry } = useSaveDuel(
     { packId, minigameId: "numbers", direction: null },
     state,
+    onSaveStep,
   );
   const { back, label } = useGameBack(state.phase, true, onBack, () => {
     leave();
@@ -71,6 +73,7 @@ export function TicketOfficeScreen({
               state={state}
               pack={pack}
               onStart={start}
+              onRetrySave={retry}
               result={t("numbers.result", {
                 score: padScore(state.score),
                 served,

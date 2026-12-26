@@ -369,6 +369,7 @@ export const fr = {
   studyMissed: "REVOIR LES RATÉS ({n})",
   finalScore: "SCORE {score}",
   newBest: "NOUVEAU RECORD !",
+  gameNotSaved: "Cette partie n'a pas été enregistrée.",
   toReview: "À REVOIR",
   youAnswered: "Tu as répondu",
   tooSlowShort: "TROP LENT",

@@ -1,3 +1,8 @@
+import {
+  isUnsaved,
+  type SavedGame,
+  toldBest,
+} from "@fluency-arcade/core/features/duel/gameSave";
 import { missedStudyIds } from "@fluency-arcade/core/features/study/studySets";
 import {
   clockText,
@@ -13,12 +18,11 @@ import { useTranslations } from "next-intl";
 
 import { GameOverCoach } from "@/features/coach/GameOverCoach";
 import { GameOverPanel } from "@/features/duel/GameOverPanel";
+import { NewBest } from "@/features/duel/NewBest";
 import { LevelNudge } from "@/features/level-check/LevelNudge";
 
 import { AvalancheStrip } from "./AvalancheScene";
 import { RaceReview } from "./RaceReview";
-
-import go from "@/features/duel/gameOver.module.css";
 
 import r from "./race.module.css";
 
@@ -34,6 +38,7 @@ export function RaceGameOver({
   pack,
   signedIn,
   onStart,
+  onRetrySave,
   onOpenSignIn,
 }: {
   state: RaceState;
@@ -42,6 +47,8 @@ export function RaceGameOver({
   pack: LanguagePack;
   signedIn: boolean;
   onStart: () => void;
+  /** TRY AGAIN, when the run wasn't saved. */
+  onRetrySave: () => void;
   onOpenSignIn: () => void;
 }) {
   const t = useTranslations();
@@ -59,14 +66,15 @@ export function RaceGameOver({
           rounds: [],
           score: wpm,
           practice: false,
+          beatsBest: state.beatsBest,
           newBest: state.newBest,
+          save: state.save,
         }}
         pack={pack}
         onStart={onStart}
+        onRetrySave={onRetrySave}
         title={t("gameOver")}
-        result={
-          <RaceResult wpm={wpm} accuracy={accuracy} newBest={state.newBest} />
-        }
+        result={<RaceResult wpm={wpm} accuracy={accuracy} state={state} />}
         detail={
           <RaceWords seconds={seconds} finished={finished} state={state} />
         }
@@ -78,19 +86,21 @@ export function RaceGameOver({
           />
         }
         coach={
-          <GameOverCoach
-            game={{
-              minigame: "typing-race",
-              startedAt: state.startedAt,
-              rounds,
-              newBest: state.newBest,
-              dailyDone: null,
-            }}
-            pack={pack}
-            signedIn={signedIn}
-            daily={null}
-            onOpenSignIn={onOpenSignIn}
-          />
+          !isUnsaved(state) && (
+            <GameOverCoach
+              game={{
+                minigame: "typing-race",
+                startedAt: state.startedAt,
+                rounds,
+                newBest: toldBest(state),
+                dailyDone: null,
+              }}
+              pack={pack}
+              signedIn={signedIn}
+              daily={null}
+              onOpenSignIn={onOpenSignIn}
+            />
+          )
         }
         review={misses.length > 0 && <RaceReview misses={misses} pack={pack} />}
         missed={{
@@ -133,11 +143,11 @@ function RaceWords({
 function RaceResult({
   wpm,
   accuracy,
-  newBest,
+  state,
 }: {
   wpm: number;
   accuracy: number;
-  newBest: boolean;
+  state: SavedGame;
 }) {
   const t = useTranslations();
 
@@ -145,7 +155,7 @@ function RaceResult({
     <>
       {t("race.result", { wpm, accuracy })}
       <span className={r.verdict}>{t("race.caught")}</span>
-      {newBest && <span className={go.newBest}>{t("newBest")}</span>}
+      <NewBest state={state} />
     </>
   );
 }

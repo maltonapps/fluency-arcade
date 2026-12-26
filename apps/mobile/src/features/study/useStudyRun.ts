@@ -1,3 +1,4 @@
+import type { SaveAction } from "@fluency-arcade/core/features/duel/gameSave";
 import {
   startSession,
   type StudyAction,
@@ -98,25 +99,33 @@ export function useStudyRun(pack: LanguagePack, linked: LinkedSet | null) {
 
   const played = (run?.session.ratings.length ?? 0) > 0;
   const over = run != null && (run.session.queue.length === 0 || !run.open);
-  const { kept } = useSaveGame(
+  // How the save of the last session ended.
+  const [saved, setSaved] = useState<SaveAction | null>(null);
+
+  useSaveGame(
     { startedAt: run?.session.startedAt ?? 0, played, over },
-    (queryClient) =>
-      run
-        ? saveStudy(
-            queryClient,
-            run.deal.direction === "both"
-              ? {
-                  packId,
-                  direction: null,
-                  directions: new Map(
-                    run.cards.map((c) => [c.itemId, c.direction]),
-                  ),
-                }
-              : { packId, direction: run.deal.direction },
-            run.session,
-            Date.now(),
-          )
-        : Promise.resolve(false),
+    (queryClient) => ({
+      startedAt: run?.session.startedAt ?? 0,
+      best: null,
+      send: () =>
+        run
+          ? saveStudy(
+              queryClient,
+              run.deal.direction === "both"
+                ? {
+                    packId,
+                    direction: null,
+                    directions: new Map(
+                      run.cards.map((c) => [c.itemId, c.direction]),
+                    ),
+                  }
+                : { packId, direction: run.deal.direction },
+              run.session,
+              Date.now(),
+            )
+          : Promise.resolve(false),
+    }),
+    setSaved,
   );
   const open = run?.open ?? false;
   const close = () => setRun((r) => r && { ...r, open: false });
@@ -137,7 +146,9 @@ export function useStudyRun(pack: LanguagePack, linked: LinkedSet | null) {
 
   return {
     run,
-    busy: dealing.isPending || (played && over && kept === undefined),
+    busy:
+      dealing.isPending ||
+      (played && over && saved?.game !== run.session.startedAt),
     failed: dealing.isError,
     deal: ({ set, topic, direction, type, size }: StudyChoice) => {
       if (!inFlight.start(true)) {

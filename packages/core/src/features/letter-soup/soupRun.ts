@@ -12,6 +12,12 @@ import type {
   ReadyAction,
   Round,
 } from "../../game/types.ts";
+import {
+  NOT_SAVED_YET,
+  type SaveAction,
+  type SavedGame,
+  withSave,
+} from "../duel/gameSave.ts";
 import { pickedCells, type Pot, wordPicked } from "./soupGrid.ts";
 import { flamesLit } from "./soupLook.ts";
 
@@ -33,7 +39,7 @@ interface SoupBand {
  */
 type SoupPhase = "idle" | "countdown" | "playing" | "gameOver";
 
-export interface SoupState {
+export interface SoupState extends SavedGame {
   phase: SoupPhase;
   /** The run's difficulty, from START's chip: its pot and its time. */
   difficulty: Difficulty;
@@ -71,7 +77,6 @@ export interface SoupState {
   rounds: PlayedRound[];
   /** The account's best score; null for a guest, who has none (ADR 0008). */
   best: number | null;
-  newBest: boolean;
   /** Counts each heart lost, so the heart break and Stik's wince replay. */
   hurtKey: number;
 }
@@ -92,6 +97,7 @@ export type SoupAction =
   | { type: "clock"; at: number }
   | { type: "pause"; at: number }
   | { type: "resume"; at: number }
+  | SaveAction
   | ReadyAction;
 
 /** An account's Letter soup best in a pack, from its best scores there; 0 before its first run. */
@@ -128,7 +134,7 @@ export function initialSoup(best: number | null): SoupState {
     startedAt: 0,
     rounds: [],
     best,
-    newBest: false,
+    ...NOT_SAVED_YET,
     hurtKey: 0,
   };
 }
@@ -283,14 +289,11 @@ function clocked(state: SoupState, at: number): SoupState {
       return state;
     }
 
-    const newBest = state.best != null && state.score > state.best;
-
     return {
       ...state,
       phase: "gameOver",
       band: null,
-      newBest,
-      best: newBest ? state.score : state.best,
+      beatsBest: state.best != null && state.score > state.best,
     };
   }
 
@@ -365,6 +368,8 @@ export function soupReducer(state: SoupState, action: SoupAction): SoupState {
         : state;
     case "resume":
       return resumed(state, action.at);
+    case "save":
+      return withSave(state, action);
     case "ready":
       return initialSoup(state.best);
   }

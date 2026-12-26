@@ -52,8 +52,8 @@ export const knockedOut = (state: WordbiesState): PlayedRound[] =>
  * server keeps the higher). A run left before game over offers none.
  */
 export const wordbiesOffersBest = (
-  state: Pick<WordbiesState, "phase" | "score" | "newBest" | "best">,
+  state: Pick<WordbiesState, "phase" | "score" | "beatsBest" | "best">,
 ): boolean =>
   state.phase === "gameOver" &&
   state.score > 0 &&
-  (state.newBest || state.best == null);
+  (state.beatsBest || state.best == null);

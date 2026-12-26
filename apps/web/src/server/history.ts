@@ -4,20 +4,29 @@ import { updateTag } from "next/cache";
 
 import { currentUserId } from "./auth";
 import { writeDuel } from "./duelWrite";
+import { playedAs } from "./playedAs";
 
 /**
  * Record a finished or abandoned duel in the signed-in account's word
- * history. Does nothing for a guest or for a duel that doesn't match the pack.
+ * history, `account` being the one it was played as. False when that account
+ * is no longer the one signed in: nothing is kept. True for a duel sent
+ * before, and for one that doesn't match the pack: it is dropped, as sending
+ * it again (TRY AGAIN) could never keep it.
  */
-export async function recordDuel(input: unknown): Promise<void> {
-  const userId = await currentUserId();
+export async function recordDuel(
+  account: unknown,
+  input: unknown,
+): Promise<boolean> {
+  const userId = playedAs(await currentUserId(), account);
 
   if (!userId) {
-    return;
+    return false;
   }
 
   // This also clears the browser's cached pages: the Wordbook, and the hub's daily card after a run that counted.
   for (const tag of await writeDuel(userId, input)) {
     updateTag(tag);
   }
+
+  return true;
 }

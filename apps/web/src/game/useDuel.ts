@@ -2,6 +2,7 @@ import {
   dailyDraw,
   dailyItems,
 } from "@fluency-arcade/core/features/daily/dailySet";
+import { duelRecordOf } from "@fluency-arcade/core/features/duel/duelRecord";
 import { youLines } from "@fluency-arcade/core/features/story/scenes";
 import { storyRecordOf } from "@fluency-arcade/core/features/story/storyRecord";
 import {
@@ -32,14 +33,13 @@ import type { LanguagePack, Scene } from "@fluency-arcade/core/packs/types";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useEffectEvent, useReducer, useRef, useState } from "react";
 
-import { getBest, recordBest } from "@/features/account/progress";
+import { getBest } from "@/features/account/progress";
 import {
   loadDueOrOffline,
   loadMissedOrOffline,
   newDuelId,
-  sendDuel,
-  sendRecord,
 } from "@/features/duel/history";
+import { useGameSave } from "@/features/duel/useGameSave";
 import { WORDBOOK_KEY } from "@/features/wordbook/wordbookQuery";
 import { WORD_STATS_KEY } from "@/features/wordbook/wordStats";
 
@@ -99,6 +99,7 @@ export function useDuel(
       },
     ),
   );
+  const { save, retry } = useGameSave(dispatch);
   // Whether this duel's send to word history has finished (also true for a guest, which sends nothing).
   const [settled, setSettled] = useState(false);
 
@@ -120,7 +121,7 @@ export function useDuel(
   // the draw works them in early (ADR 0027). Null for a guest.
   const dueRef = useRef<string[] | null>(null);
   const { direction, answerBy } = opts;
-  // Numbers keeps no word history: no due or missed items, and nothing is sent.
+  // Numbers keeps no word history: no due or missed items, and only its best is sent.
   const keeps = keepsHistory(minigame.id);
   const drawsDue = !noBest && keeps;
 
@@ -193,13 +194,6 @@ export function useDuel(
     };
   }, [pack.meta.id, minigame, direction, answerBy, keeps]);
 
-  useEffect(() => {
-    // Every solo score is offered; progress sends it if it may be a new best.
-    if (state.phase === "gameOver" && !noBest) {
-      recordBest(pack.meta.id, minigame.id, state.score);
-    }
-  }, [state.phase, state.score, pack.meta.id, minigame.id, noBest]);
-
   // Word history: each duel is sent once, at game over or when the player
   // leaves it (ADR 0008). The id is set when the first prompt shows and
   // cleared once sent.
@@ -220,52 +214,59 @@ export function useDuel(
     }
 
     duelIdRef.current = null;
-    const over = stateRef.current.phase === "gameOver";
-    const meta = {
-      packId: pack.meta.id,
-      minigameId: minigame.id,
-      direction: minigame.usesDirection ? opts.direction : null,
-      daily: daily ?? undefined,
-      answerBy: opts.answerBy,
-    };
-    // `settled` tells a daily challenge's game over that its streak is in. sendDuel never rejects.
-    const settle = async () => {
-      const now = performance.now();
+    const now = performance.now();
+    const duel = stateRef.current;
+    const over = duel.phase === "gameOver";
+    const packId = pack.meta.id;
+    const record = story
+      ? storyRecordOf(
+          id,
+          { packId, sceneId: story.scene.id, difficulty: story.difficulty },
+          duel,
+          now,
+        )
+      : duelRecordOf(
+          id,
+          {
+            packId,
+            minigameId: minigame.id,
+            direction: minigame.usesDirection ? opts.direction : null,
+            daily: daily ?? undefined,
+            answerBy: opts.answerBy,
+          },
+          duel,
+          now,
+        );
 
-      await (story
-        ? sendRecord(
-            storyRecordOf(
-              id,
-              {
-                packId: pack.meta.id,
-                sceneId: story.scene.id,
-                difficulty: story.difficulty,
-              },
-              stateRef.current,
-              now,
-            ),
-          )
-        : sendDuel(id, meta, stateRef.current, now));
-      setSettled(true);
+    save({
+      startedAt: duel.startedAt,
+      record: keeps ? record : null,
+      // Every finished solo score is offered; it is sent if it may be a new best.
+      best:
+        over && !noBest
+          ? { packId, minigameId: minigame.id, score: duel.score }
+          : null,
+      after: async () => {
+        // Tells a daily challenge's game over that its streak is in.
+        setSettled(true);
 
-      // Play again draws from the due cards as this duel left them.
-      if ((over || toReady) && drawsDue) {
-        const cards = await loadDueOrOffline(pack.meta.id);
+        // Play again draws from the due cards as this duel left them.
+        if ((over || toReady) && drawsDue) {
+          const cards = await loadDueOrOffline(packId);
 
-        if (cards !== undefined) {
-          workInDue(cards);
+          if (cards !== undefined) {
+            workInDue(cards);
+          }
         }
-      }
 
-      // The Wordbook's open rows ask the round log again for this duel's
-      // answers, and the next word mix reads the Wordbook as it now stands.
-      await Promise.all([
-        queryClient.invalidateQueries({ queryKey: [WORD_STATS_KEY] }),
-        queryClient.invalidateQueries({ queryKey: [WORDBOOK_KEY] }),
-      ]);
-    };
-
-    void settle();
+        // The Wordbook's open rows ask the round log again for this duel's
+        // answers, and the next word mix reads the Wordbook as it now stands.
+        await Promise.all([
+          queryClient.invalidateQueries({ queryKey: [WORD_STATS_KEY] }),
+          queryClient.invalidateQueries({ queryKey: [WORDBOOK_KEY] }),
+        ]);
+      },
+    });
   };
   const sendFromEffect = useEffectEvent(send);
 
@@ -337,7 +338,7 @@ export function useDuel(
 
   // GO: a fresh draw order and duel id, and the first round.
   const begin = () => {
-    duelIdRef.current = keeps ? newDuelId() : null;
+    duelIdRef.current = newDuelId();
     setSettled(false);
     drawRef.current = startDraw();
     dispatch({
@@ -376,5 +377,14 @@ export function useDuel(
     ? { ...state, round: sample, fuseMs: dealtFuse(minigame.id, 1, sample) }
     : state;
 
-  return { state: shown, fuseLit, settled, start, toReady, submit, spoken };
+  return {
+    state: shown,
+    fuseLit,
+    settled,
+    start,
+    retrySave: retry,
+    toReady,
+    submit,
+    spoken,
+  };
 }

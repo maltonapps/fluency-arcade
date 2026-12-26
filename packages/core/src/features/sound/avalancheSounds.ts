@@ -10,6 +10,7 @@ import {
   streakOf,
 } from "../../game/minigames/typing-race/avalanche.ts";
 import type { RaceState } from "../../game/minigames/typing-race/race.ts";
+import { gameOverSound } from "../duel/gameSave.ts";
 import { duelSounds, type SoundView } from "./duelSounds.ts";
 import { type SoundName, WORD_RIGHT_STEPS } from "./soundBank.ts";
 
@@ -48,7 +49,7 @@ export function avalancheSoundView(
         ? Math.floor((at - state.startedAt) / AVALANCHE.rumbleEveryMs)
         : null,
     caught: chase.caughtAt != null,
-    result: phase === "gameOver" ? (state.newBest ? "win" : "lose") : null,
+    result: phase === "gameOver" ? gameOverSound(state) : null,
   };
 }
 

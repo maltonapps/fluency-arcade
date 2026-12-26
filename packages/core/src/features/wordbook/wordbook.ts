@@ -40,7 +40,7 @@ export type WordbookEntry = {
 export type WordbookDetail = {
   /** Right answers in a row, newest first, across prompt kinds: the STREAK. */
   rightInARow: number;
-  /** The chance it is answered right now, 0 to 1 (`itemRecall`); null for an item only typed in Typing race. */
+  /** The chance it is answered right now, 0 to 1 (`itemRecall`); null for an item only typed in Typing race, and after a miss. */
   recall: number | null;
   /** Right answers and all answers, all time. */
   right: number;

@@ -20,7 +20,8 @@ export function ScoreRow({
   score: string;
   tag?: string;
   verdict?: string;
-  newBest: boolean;
+  /** Null while its save is on its way: NEW BEST's room is kept, unseen. */
+  newBest: boolean | null;
 }) {
   const t = useTranslations();
 
@@ -29,6 +30,11 @@ export function ScoreRow({
       <Text style={styles.score}>{score}</Text>
       {tag != null && <Text style={styles.tag}>{tag}</Text>}
       {verdict != null && <Text style={styles.verdict}>{verdict}</Text>}
+      {newBest === null && (
+        <Text aria-hidden style={[styles.newBest, styles.untold]}>
+          {t("newBest")}
+        </Text>
+      )}
       {newBest && <NewBest label={t("newBest")} />}
     </View>
   );
@@ -96,4 +102,5 @@ const styles = StyleSheet.create({
     color: colors.ink,
     backgroundColor: colors.accent,
   },
+  untold: { opacity: 0 },
 });

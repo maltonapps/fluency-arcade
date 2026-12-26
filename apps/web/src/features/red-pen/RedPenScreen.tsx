@@ -113,12 +113,8 @@ function RedPenRun({
   /** Its row under START on the ready screen (`PenChips`). */
   settings: ReactNode;
 }) {
-  const { state, fuseLit, start, toReady, tap, allGood, fix } = useRedPen(
-    pack,
-    difficulty,
-    arcade,
-    best,
-  );
+  const { state, fuseLit, start, retrySave, toReady, tap, allGood, fix } =
+    useRedPen(pack, difficulty, arcade, best);
   const { phase, hurtKey, outcome } = state;
   const nav = useGameBack(phase, { settings, onMenu, toReady });
   // Game over's tip is read while the last answer's band plays.
@@ -150,6 +146,7 @@ function RedPenRun({
               pack={pack}
               signedIn={signedIn}
               onStart={start}
+              onRetrySave={retrySave}
               onOpenSignIn={onOpenSignIn}
             />
           </>

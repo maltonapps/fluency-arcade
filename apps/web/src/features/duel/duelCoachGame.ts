@@ -1,3 +1,4 @@
+import { toldBest } from "@fluency-arcade/core/features/duel/gameSave";
 import { type DuelState, isDailyDone } from "@fluency-arcade/core/game/duel";
 
 import type { CoachGame } from "@/features/coach/GameOverCoach";
@@ -10,6 +11,6 @@ export const duelCoachGame = (state: DuelState): CoachGame => ({
     itemId: r.round.itemId,
     right: r.reason === "correct",
   })),
-  newBest: state.newBest,
+  newBest: toldBest(state),
   dailyDone: isDailyDone(state) ? (state.dailyTotal ?? 0) : null,
 });

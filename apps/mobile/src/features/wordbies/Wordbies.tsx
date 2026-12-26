@@ -1,3 +1,4 @@
+import type { WordbiesState } from "@fluency-arcade/core/features/wordbies/wordbies";
 import { wordbiesMode } from "@fluency-arcade/core/features/wordbies/wordbiesMode";
 import { choicesRead } from "@fluency-arcade/core/game/minigames/multiple-choice/multipleChoiceRounds";
 import {
@@ -13,7 +14,7 @@ import { useTranslations } from "use-intl";
 import { Screen } from "@/components/Screen";
 import { WordbiesChips } from "@/features/arcade/GameChips";
 import { ReadyLayer } from "@/features/arcade/ReadyLayer";
-import { saveWordbies } from "@/features/duel/accountSaves";
+import { wordbiesToSave } from "@/features/duel/accountSaves";
 import { DuelFrame } from "@/features/duel/DuelFrame";
 import { missedQuery } from "@/features/duel/duelReads";
 import { HurtFlash } from "@/features/duel/HurtFlash";
@@ -55,7 +56,7 @@ export function Wordbies({
   const t = useTranslations();
   const packId = pack.meta.id;
   const { data: missed } = useQuery(missedQuery(packId, [direction]));
-  const { state, start, ready, answer, room } = useWordbies(
+  const { state, start, ready, answer, room, onSaveStep } = useWordbies(
     pack,
     difficulty,
     direction,
@@ -64,18 +65,15 @@ export function Wordbies({
     missed,
   );
   const { phase, hurtKey } = state;
-  const lang = answerLang(
-    direction === "toTarget" ? pack.meta.target : pack.meta.base,
-  );
-
-  const { leave } = useSaveGame(
+  const { leave, retry } = useSaveGame(
     {
       startedAt: state.startedAt,
       played: state.rounds.length > 0,
       over: phase === "gameOver",
     },
     (queryClient, endedAt) =>
-      saveWordbies(queryClient, packId, direction, state, endedAt),
+      wordbiesToSave(queryClient, packId, direction, state, endedAt),
+    onSaveStep,
   );
   const { back, label } = useGameBack(phase, true, onBack, () => {
     leave();
@@ -91,32 +89,73 @@ export function Wordbies({
       >
         <WordbiesHud state={state} />
         {phase === "gameOver" ? (
-          <WordbiesGameOver state={state} pack={pack} onStart={start} />
+          <WordbiesGameOver
+            state={state}
+            pack={pack}
+            onStart={start}
+            onRetrySave={retry}
+          />
         ) : (
-          <>
-            <WordbiesScene
-              state={state}
-              overlay={<WordbiesOverlay state={state} />}
-              onRoom={room}
-            />
-            <WordbiesAnswer
-              // The ready screen shows the chip's difficulty; a run, its own.
-              mode={phase === "idle" ? wordbiesMode(difficulty) : state.mode}
-              state={state}
-              answerLang={lang}
-              read={choicesRead(pack, direction)}
-              onAnswer={answer}
-            />
-            {phase === "idle" && (
-              <ReadyLayer
-                onStart={start}
-                settings={<WordbiesChips pack={pack} />}
-              />
-            )}
-          </>
+          <WordbiesPlay
+            state={state}
+            pack={pack}
+            difficulty={difficulty}
+            direction={direction}
+            onStart={start}
+            onAnswer={answer}
+            onRoom={room}
+          />
         )}
       </DuelFrame>
       {hurtKey > 0 && <HurtFlash key={hurtKey} />}
     </Screen>
+  );
+}
+
+/** Until game over: the graveyard, the answer strip and, before the first run, the ready screen. */
+function WordbiesPlay({
+  state,
+  pack,
+  difficulty,
+  direction,
+  onStart,
+  onAnswer,
+  onRoom,
+}: {
+  state: WordbiesState;
+  pack: LanguagePack;
+  difficulty: Difficulty;
+  direction: Direction;
+  onStart: () => void;
+  onAnswer: (given: string) => void;
+  onRoom: (walk: number, wordbie: number, tag: number) => void;
+}) {
+  const { phase } = state;
+  const lang = answerLang(
+    direction === "toTarget" ? pack.meta.target : pack.meta.base,
+  );
+
+  return (
+    <>
+      <WordbiesScene
+        state={state}
+        overlay={<WordbiesOverlay state={state} />}
+        onRoom={onRoom}
+      />
+      <WordbiesAnswer
+        // The ready screen shows the chip's difficulty; a run, its own.
+        mode={phase === "idle" ? wordbiesMode(difficulty) : state.mode}
+        state={state}
+        answerLang={lang}
+        read={choicesRead(pack, direction)}
+        onAnswer={onAnswer}
+      />
+      {phase === "idle" && (
+        <ReadyLayer
+          onStart={onStart}
+          settings={<WordbiesChips pack={pack} />}
+        />
+      )}
+    </>
   );
 }

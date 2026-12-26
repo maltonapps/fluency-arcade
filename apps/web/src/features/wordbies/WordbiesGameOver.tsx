@@ -14,6 +14,7 @@ import { TickIcon } from "../../components/icons/MarkIcons";
 import { LangSpan } from "../../components/LangSpan";
 import { Stik } from "../coach/Stik.tsx";
 import { GameOverPanel } from "../duel/GameOverPanel";
+import { NewBest } from "../duel/NewBest";
 import { LevelNudge } from "../level-check/LevelNudge";
 
 import game from "../duel/game.module.css";
@@ -79,10 +80,13 @@ export function WordbiesGameOver({
   state,
   pack,
   onStart,
+  onRetrySave,
 }: {
   state: WordbiesState;
   pack: LanguagePack;
   onStart: () => void;
+  /** TRY AGAIN, when the run wasn't saved. */
+  onRetrySave: () => void;
 }) {
   const t = useTranslations();
 
@@ -105,6 +109,7 @@ export function WordbiesGameOver({
         state={{ ...state, practice: false }}
         pack={pack}
         onStart={onStart}
+        onRetrySave={onRetrySave}
         coach={null}
         missed={{
           itemIds: missedStudyIds(
@@ -126,7 +131,7 @@ export function WordbiesGameOver({
               score: padScore(state.score),
               wave: state.wave,
             })}
-            {state.newBest && <span className={o.newBest}>{t("newBest")}</span>}
+            <NewBest state={state} />
           </>
         }
         review={

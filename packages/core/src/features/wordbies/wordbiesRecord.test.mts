@@ -158,8 +158,7 @@ describe("wordbiesOffersBest", () => {
     ...initialWordbies(best),
     phase: "gameOver",
     score,
-    best: best != null && score > best ? score : best,
-    newBest: best != null && score > best,
+    beatsBest: best != null && score > best,
   });
 
   it("offers a finished run's new best", () => {
