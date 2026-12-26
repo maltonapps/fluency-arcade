@@ -16,6 +16,7 @@ import { es } from "@fluency-arcade/core/i18n/es";
 import type { InterfaceLang } from "@fluency-arcade/core/i18n/interfaceLangs";
 import {
   askableGaps,
+  askableWords,
   listPacks,
   loadPack,
 } from "@fluency-arcade/core/packs/index";
@@ -1608,68 +1609,130 @@ test("Stik's strip at game over keeps the review list in place, and its SIGN IN 
   expect(await top()).toBe(before);
 });
 
-// German's VOKABELHEFT ÖFFNEN is the longest button on Stik's strip: it pushed the tip past the strip's edge (#1386).
+/** Opens the hub or a game in `pack`, on the smallest phone. */
+async function openInPack(page: Page, pack: string, path: string) {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page
+    .context()
+    .addCookies([
+      { name: PACK_COOKIE, value: pack, domain: "localhost", path: "/" },
+    ]);
+  await page.goto(path);
+}
+
+/** Plays Gap Guard in `lang` without an answer, so every heart breaks and Stik's tip names a missed word; returns the game over's board. */
+async function loseGapGuard(page: Page, lang: InterfaceLang) {
+  const text = textIn(lang);
+
+  await openInPack(page, `en-${lang}`, "/arcade/gap-guard");
+  const start = page.getByRole("button", { name: text("start") });
+
+  await expectHydrated(start);
+  await start.click();
+  const board = page.getByRole("status").filter({ hasText: text("gameOver") });
+
+  await expect(async () => {
+    await page.clock.fastForward(1000);
+    await expect(board).toBeVisible({ timeout: 100 });
+  }).toPass({ intervals: [0], timeout: 60_000 });
+
+  return board;
+}
+
+/** Checks Stik's tip, its button and the button's label end inside the strip's padding at 320, 360 and 390. */
+async function expectInsideStrip(page: Page, button: Locator) {
+  // It is out of the accessibility tree until the tip has typed in.
+  await expect(button).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+
+  for (const width of [320, 360, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+
+    /** How far the tip, the button and its label run past the strip's padding. */
+    const past = await button.evaluate((action) => {
+      const strip = action.closest("[data-phase]")?.parentElement;
+      const tip = strip?.querySelector("p[aria-hidden]");
+
+      if (!strip || !tip) {
+        throw new Error("No strip with a tip around the button");
+      }
+
+      const style = getComputedStyle(strip);
+      const edge =
+        strip.getBoundingClientRect().right -
+        parseFloat(style.borderRightWidth) -
+        parseFloat(style.paddingRight);
+      const label = document.createRange();
+
+      label.selectNodeContents(action);
+
+      return [tip, action, label].map(
+        (part) => part.getBoundingClientRect().right - edge,
+      );
+    });
+
+    expect(Math.max(...past), `at ${String(width)}`).toBeLessThanOrEqual(0.5);
+    expect(await scrollsSideways(page)).toBe(false);
+  }
+}
+
+// German's VOKABELHEFT ÖFFNEN is the longest button on game over's strip: it pushed the tip past the strip's edge (#1386).
 signedIn(
   "Stik's tip and its Wordbook button stay inside the strip at game over in German, at 320, 360 and 390",
   async ({ page }) => {
-    const text = textIn("de");
-
-    await page.setViewportSize({ width: 320, height: 568 });
-    await page
-      .context()
-      .addCookies([
-        { name: PACK_COOKIE, value: "en-de", domain: "localhost", path: "/" },
-      ]);
-    await page.goto("/arcade/gap-guard");
-    const start = page.getByRole("button", { name: text("start") });
-
-    await expectHydrated(start);
-    await start.click();
-    // No answer: every heart breaks, so the tip names a missed word.
-    await expect(async () => {
-      await page.clock.fastForward(1000);
-      await expect(gameOver(page)).toBeVisible({ timeout: 100 });
-    }).toPass({ intervals: [0], timeout: 60_000 });
-
-    const button = page.getByRole("link", {
-      name: text("wordbook.gameOverLink"),
-    });
-
-    // It is out of the accessibility tree until the tip has typed in.
-    await expect(button).toBeVisible();
-    await page.evaluate(() => document.fonts.ready);
-
-    for (const width of [320, 360, 390]) {
-      await page.setViewportSize({ width, height: 844 });
-
-      /** How far the tip, the button and its label run past the strip's padding. */
-      const past = await button.evaluate((link) => {
-        const strip = link.closest("[data-phase]")?.parentElement;
-        const tip = strip?.querySelector("p[aria-hidden]");
-
-        if (!strip || !tip) {
-          throw new Error("No strip with a tip around the button");
-        }
-
-        const style = getComputedStyle(strip);
-        const edge =
-          strip.getBoundingClientRect().right -
-          parseFloat(style.borderRightWidth) -
-          parseFloat(style.paddingRight);
-        const label = document.createRange();
-
-        label.selectNodeContents(link);
-
-        return [tip, link, label].map(
-          (part) => part.getBoundingClientRect().right - edge,
-        );
-      });
-
-      expect(Math.max(...past), `at ${String(width)}`).toBeLessThanOrEqual(0.5);
-      expect(await scrollsSideways(page)).toBe(false);
-    }
+    await loseGapGuard(page, "de");
+    await expectInsideStrip(
+      page,
+      page.getByRole("link", { name: textIn("de")("wordbook.gameOverLink") }),
+    );
   },
 );
+
+// VERPASSTE WÖRTER ÜBEN ran off the right of the screen (#1389).
+signedIn(
+  "Stik's tip and its missed-words button stay inside the hub's strip in German, at 320, 360 and 390",
+  async ({ page, signedIn: player }) => {
+    const packId = "en-de";
+
+    await seedPractice(player.id, "word-strike", {
+      packId,
+      words: askableWords(await loadPack(packId)),
+    });
+    await openInPack(page, packId, "/");
+    await expectInsideStrip(
+      page,
+      page.getByRole("button", { name: textIn("de")("practice.button") }),
+    );
+  },
+);
+
+// PARTIE TERMINÉE was wider than the board, which scrolled sideways (#1389).
+test("the French game over title fits its board, on two lines, at 320 and 360", async ({
+  page,
+}) => {
+  const board = await loseGapGuard(page, "fr");
+  const title = board.getByText(textIn("fr")("gameOver"), { exact: true });
+
+  await page.evaluate(() => document.fonts.ready);
+
+  for (const width of [320, 360]) {
+    await page.setViewportSize({ width, height: 568 });
+
+    const lines = await title.evaluate((e) => {
+      const words = document.createRange();
+
+      words.selectNodeContents(e);
+
+      return new Set([...words.getClientRects()].map((r) => r.top)).size;
+    });
+
+    expect(lines, `at ${String(width)}`).toBe(2);
+    expect(
+      await board.evaluate((e) => e.scrollWidth - e.clientWidth),
+      `at ${String(width)}`,
+    ).toBe(0);
+  }
+});
 
 test("no screen scrolls sideways", async ({ page }) => {
   await page.goto("/");

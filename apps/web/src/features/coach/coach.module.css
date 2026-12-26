@@ -451,18 +451,20 @@
     --strip-shadow: 6px;
   }
 
-  /* Game over's button has a long label in some languages (German
-     VOKABELHEFT ÖFFNEN): it wraps between words, not past the strip. */
-  .coach.over.strip .content {
+  /* The button has a long label in some languages (French S'ENTRAÎNER SUR
+     LES MOTS RATÉS): it wraps between words, not past the strip. Japanese
+     may break anywhere: even lines keep 練習 whole. */
+  .coach.strip .content {
     min-width: 0;
   }
 
-  .coach.over.strip .action {
+  .coach.strip .action {
     max-width: 100%;
   }
 
-  .coach.over.strip .action > * {
+  .coach.strip .action > * {
     text-align: center;
+    text-wrap: balance;
     white-space: normal;
   }
 
@@ -493,8 +495,7 @@
 
 /* The smallest phones: the guest tip takes three lines in German, Spanish,
    French and Polish (154.4px with its button), and the strip's button
-   takes less side padding, its label on two lines where one is still too
-   wide (Spanish INICIAR SESIÓN). */
+   takes less side padding. */
 @media (width < 360px) {
   .coach.strip.hub:lang(de),
   .coach.strip.hub:lang(es),
@@ -503,14 +504,8 @@
     min-height: 155px;
   }
 
-  .coach.strip.hub .content .action {
-    flex: 0 1 auto;
-  }
-
   .coach.strip.hub .action > * {
     padding-inline: 8px;
-    text-align: center;
-    white-space: normal;
   }
 
   /* VOKABELHEFT alone is too wide beside the book: a label that doesn't fit

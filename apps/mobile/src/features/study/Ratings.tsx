@@ -12,11 +12,22 @@ import {
   RATINGS,
 } from "@fluency-arcade/core/game/fsrs/cardOf";
 import type { ReactNode } from "react";
-import { StyleSheet, View } from "react-native";
+import { StyleSheet, useWindowDimensions, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { PixelButton } from "@/components/ui/PixelButton";
+import { SCREEN_SIDES } from "@/features/script/lessonStyles";
 import { colors } from "@/theme/theme";
+
+import {
+  NAME_SPACING,
+  RATING_PAD,
+  RATINGS_GAP,
+  ratingsLayout,
+} from "./ratingsLayout";
+
+/** The room the card's shadow takes at its side, which the ratings keep too. */
+export const CARD_SHADOW = 8;
 
 /** Each rating's colour, as the web's session styles give them. */
 export const RATING_COLORS = {
@@ -25,6 +36,28 @@ export const RATING_COLORS = {
   good: colors.player,
   easy: colors.accent,
 } as const satisfies Record<CardRating, string>;
+
+/** The ratings' names and styles, one arrangement for the four and for their room. */
+function useRatingNames() {
+  const t = useTranslations();
+  const { width, fontScale } = useWindowDimensions();
+  const names = RATINGS.map((rating) => ({
+    rating,
+    name: t(`study.ratings.${rating}`),
+  }));
+  const { fontSize, twoRows } = ratingsLayout(
+    names.map(({ name }) => name),
+    width - SCREEN_SIDES - CARD_SHADOW,
+    fontScale,
+  );
+
+  return {
+    names,
+    row: [styles.ratings, twoRows && styles.twoRows],
+    rate: [styles.rate, twoRows && styles.half],
+    label: [styles.name, { fontSize }],
+  };
+}
 
 /**
  * The four ratings under a flipped card, each with when the card would come
@@ -43,6 +76,7 @@ export function Ratings({
   onRate: (rating: CardRating) => void;
 }) {
   const t = useTranslations();
+  const { names, row, rate, label } = useRatingNames();
   const now = new Date(flippedAt);
   const times = sessionComeBackTimes(card, session, now);
   const comeBack = (when: ComeBack) =>
@@ -51,12 +85,11 @@ export function Ratings({
       : t(`study.comeBack.${when.unit}`, { n: when.n });
 
   return (
-    <View style={styles.ratings}>
-      {RATINGS.map((rating) => {
+    <View style={row}>
+      {names.map(({ rating, name }) => {
         const when = comeBack(
           comeBackIn(times[rating].getTime() - now.getTime()),
         );
-        const name = t(`study.ratings.${rating}`);
 
         return (
           <PixelButton
@@ -65,8 +98,8 @@ export function Ratings({
             detail={when}
             accessibilityLabel={`${name}, ${when}`}
             onPress={() => onRate(rating)}
-            style={[styles.rate, { backgroundColor: RATING_COLORS[rating] }]}
-            labelStyle={styles.name}
+            style={[rate, { backgroundColor: RATING_COLORS[rating] }]}
+            labelStyle={label}
           />
         );
       })}
@@ -81,6 +114,7 @@ export function Ratings({
  */
 export function RatingsRoom({ children }: { children: ReactNode }) {
   const t = useTranslations();
+  const { names, row, rate, label } = useRatingNames();
 
   return (
     <View>
@@ -88,16 +122,16 @@ export function RatingsRoom({ children }: { children: ReactNode }) {
         pointerEvents="none"
         accessibilityElementsHidden
         importantForAccessibility="no-hide-descendants"
-        style={[styles.ratings, styles.unseen]}
+        style={[row, styles.unseen]}
       >
-        {RATINGS.map((rating) => (
+        {names.map(({ rating, name }) => (
           <PixelButton
             key={rating}
-            label={t(`study.ratings.${rating}`)}
+            label={name}
             detail={t("study.comeBack.soon")}
             onPress={() => undefined}
-            style={styles.rate}
-            labelStyle={styles.name}
+            style={rate}
+            labelStyle={label}
           />
         ))}
       </View>
@@ -113,7 +147,10 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  ratings: { flexDirection: "row", gap: 10 },
-  rate: { flex: 1, gap: 4, minHeight: 64, paddingHorizontal: 4 },
-  name: { fontSize: 14, letterSpacing: 1 },
+  ratings: { flexDirection: "row", gap: RATINGS_GAP },
+  rate: { flex: 1, gap: 4, minHeight: 64, paddingHorizontal: RATING_PAD },
+  // Past a third of the row each, so two fill a line.
+  twoRows: { flexWrap: "wrap" },
+  half: { flexBasis: "40%" },
+  name: { letterSpacing: NAME_SPACING },
 });

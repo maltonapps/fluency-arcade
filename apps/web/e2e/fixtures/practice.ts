@@ -9,6 +9,7 @@ import meta from "@fluency-arcade/core/packs/es-en/meta.json";
 import type { Page } from "@playwright/test";
 import { expect } from "@playwright/test";
 
+import { PACK } from "./guest";
 import { seedHistory, WORDS, wrong } from "./history";
 import { expectHydrated } from "./hydration";
 import { t } from "./text";
@@ -31,8 +32,10 @@ const GAPS = gaps.filter(
 /** Enough missed items of a game's kind to practise, and for a full Matching pairs board. */
 const MISSED = 6;
 
+type SeedWord = Parameters<typeof wrong>[0];
+
 /** A missed round of this prompt kind for each of the first `MISSED` words or gap sentences. */
-function misses(kind: PromptKind) {
+function misses(kind: PromptKind, words: SeedWord[]) {
   if (kind === "gap") {
     return GAPS.slice(0, MISSED).map((g) => ({
       itemId: g.tests,
@@ -44,7 +47,7 @@ function misses(kind: PromptKind) {
     }));
   }
 
-  return WORDS.slice(0, MISSED).map((w) => ({ ...wrong(w), promptKind: kind }));
+  return words.slice(0, MISSED).map((w) => ({ ...wrong(w), promptKind: kind }));
 }
 
 /** The prompt kind each practice game's misses are seeded in, and its way's name in the chooser (`wayName`). */
@@ -74,19 +77,31 @@ const WAYS: Record<PracticeGame, { kind: PromptKind; name: string }> = {
 /**
  * Seeds enough misses for a practice game's way in the hub's practice
  * chooser. Every other minigame is seeded as played, so the missed words are
- * Stik's only hub tip that applies, whatever the day's rotation.
+ * Stik's only hub tip that applies, whatever the day's rotation. In PACK,
+ * or for a game that asks words, in another pack with its `words`.
  */
-export async function seedPractice(userId: string, game: PracticeGame) {
+export async function seedPractice(
+  userId: string,
+  game: PracticeGame,
+  { packId, words }: { packId: string; words: SeedWord[] } = {
+    packId: PACK,
+    words: WORDS,
+  },
+) {
   const others = (Object.keys(HAS_CONTENT) as MinigameId[]).filter(
     (id) => id !== game,
   );
-  const rounds = misses(WAYS[game].kind);
+  const rounds = misses(WAYS[game].kind, words);
 
   expect(rounds.length).toBeGreaterThanOrEqual(PRACTICE_MIN_MISSED);
-  await seedHistory(userId, [
-    ...others.map((minigameId) => ({ daysAgo: 1, rounds: [], minigameId })),
-    { daysAgo: 1, rounds, minigameId: game },
-  ]);
+  await seedHistory(
+    userId,
+    [
+      ...others.map((minigameId) => ({ daysAgo: 1, rounds: [], minigameId })),
+      { daysAgo: 1, rounds, minigameId: game },
+    ],
+    packId,
+  );
 }
 
 /** From the hub on screen, PRACTISE MISSED WORDS and the game's way in the chooser, up to the practice duel's START. */
