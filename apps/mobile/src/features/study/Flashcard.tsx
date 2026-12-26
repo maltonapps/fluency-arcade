@@ -22,7 +22,7 @@ import { PixelButton } from "@/components/ui/PixelButton";
 import { DottedRule } from "@/features/wordbook/DottedRule";
 import { colors, fonts, pixelShadow } from "@/theme/theme";
 
-import { Ratings, RatingsRoom } from "./Ratings";
+import { CARD_SHADOW, Ratings, RatingsRoom } from "./Ratings";
 
 /** A prompt this long or longer shows smaller, so a base meaning fits the card. */
 const LONG_PROMPT = 8;
@@ -146,10 +146,10 @@ function Front({
 }
 
 const styles = StyleSheet.create({
-  stage: { flex: 1, gap: 22, paddingRight: 8, paddingBottom: 8 },
+  stage: { flex: 1, gap: 22, paddingRight: CARD_SHADOW, paddingBottom: 8 },
   card: { flex: 1, padding: 18, backgroundColor: colors.board },
-  front: { boxShadow: pixelShadow(8) },
-  back: { boxShadow: pixelShadow(8, colors.player) },
+  front: { boxShadow: pixelShadow(CARD_SHADOW) },
+  back: { boxShadow: pixelShadow(CARD_SHADOW, colors.player) },
   corners: { flexDirection: "row", justifyContent: "space-between" },
   corner: {
     fontFamily: fonts.pixel,

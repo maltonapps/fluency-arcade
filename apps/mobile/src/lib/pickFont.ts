@@ -8,29 +8,45 @@ const LINE = 1.2;
 /** Scripts written without spaces, which wrap between any two characters. */
 const UNSPACED = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
 
-const widthOf = (text: string) =>
-  graphemes(text).reduce((w, g) => w + ems(g), 0);
+/** A capital's width in ems in the pixel font (Pixelify Sans Bold), rounded up: wider than the words font's letters. A letter it lacks is drawn by the system's font, up to a whole em. */
+const pixelEms = (grapheme: string) =>
+  grapheme === " "
+    ? 0.2
+    : /[IÍ]/.test(grapheme)
+      ? 0.43
+      : /[MW]/.test(grapheme)
+        ? 0.78
+        : /\p{Script=Latin}/u.test(grapheme)
+          ? 0.61
+          : 1;
+
+/** How a text is set: each character's width in ems, and whether a word stays whole in a script with no spaces too. */
+type Setting = { emsOf: (grapheme: string) => number; whole: boolean };
+
+const WORDS: Setting = { emsOf: ems, whole: false };
 
 /** The text's parts a line can't break inside: its words, or each character of a script with no spaces. */
-const unbreakable = (text: string) =>
+const unbreakable = (text: string, { emsOf, whole }: Setting) =>
   text.split(" ").flatMap((word) =>
-    (UNSPACED.test(word) ? graphemes(word) : [word]).map((part, i) => ({
-      width: widthOf(part),
-      spaced: i === 0,
-    })),
+    (!whole && UNSPACED.test(word) ? graphemes(word) : [word]).map(
+      (part, i) => ({
+        width: graphemes(part).reduce((w, g) => w + emsOf(g), 0),
+        spaced: i === 0,
+      }),
+    ),
   );
 
 /** The lines `text` wraps to in a line `room` ems wide; none (null) when a word is wider than the line. */
-function linesOf(text: string, room: number): number | null {
+function linesOf(text: string, room: number, setting: Setting): number | null {
   let lines = 1;
   let used = 0;
 
-  for (const { width, spaced } of unbreakable(text)) {
+  for (const { width, spaced } of unbreakable(text, setting)) {
     if (width > room) {
       return null;
     }
 
-    const next = used + (spaced && used > 0 ? ems(" ") : 0) + width;
+    const next = used + (spaced && used > 0 ? setting.emsOf(" ") : 0) + width;
 
     if (next > room) {
       lines += 1;
@@ -43,34 +59,25 @@ function linesOf(text: string, room: number): number | null {
   return lines;
 }
 
-/**
- * The type size a few texts share (Dance-off's four meanings, a word
- * lesson's four answers, or its one prompt): the largest, from `most` down to
- * `least`, at which each fits `width` and `height` with every word whole. It
- * is estimated: one size for several texts can't come from React Native's
- * layout of any one of them, and its own shrinking breaks a word that is
- * wider than the line. `fontScale` is the phone's own text size.
- */
-export function pickFont(
+type Room = {
+  width: number;
+  height: number;
+  /** The phone's own text size. */
+  fontScale: number;
+  most: number;
+  least: number;
+};
+
+/** The largest type size from `most` down to `least` at which every text fits, or null when none does. */
+function largestFit(
   texts: readonly string[],
-  {
-    width,
-    height,
-    fontScale,
-    most,
-    least,
-  }: {
-    width: number;
-    height: number;
-    fontScale: number;
-    most: number;
-    least: number;
-  },
-): number {
-  for (let font = most; font > least; font -= 1) {
+  { width, height, fontScale, most, least }: Room,
+  settingAt: (font: number) => Setting,
+): number | null {
+  for (let font = most; font >= least; font -= 1) {
     const size = font * fontScale;
     const fits = texts.every((text) => {
-      const lines = linesOf(text, width / size);
+      const lines = linesOf(text, width / size, settingAt(font));
 
       return lines !== null && lines * size * LINE <= height;
     });
@@ -80,5 +87,48 @@ export function pickFont(
     }
   }
 
-  return least;
+  return null;
 }
+
+/**
+ * The type size a few texts share (Dance-off's four meanings, a word
+ * lesson's four answers, or its one prompt): the largest, from `most` down to
+ * `least`, at which each fits `width` and `height` with every word whole. It
+ * is estimated: one size for several texts can't come from React Native's
+ * layout of any one of them, and its own shrinking breaks a word that is
+ * wider than the line.
+ */
+export const pickFont = (texts: readonly string[], room: Room): number =>
+  largestFit(texts, room, () => WORDS) ?? room.least;
+
+/**
+ * `pickFont` for names in the bold pixel font's capitals (the ratings, a
+ * scene's difficulties), a Japanese or Chinese name whole too. `spacingAt`
+ * is their letter spacing at a type size. Null when a name doesn't fit even
+ * at `least`, so the caller can arrange them another way.
+ */
+export const pickPixelFont = (
+  names: readonly string[],
+  room: Room,
+  spacingAt: (font: number) => number,
+): number | null =>
+  largestFit(names, room, (font) => ({
+    emsOf: (g) => pixelEms(g) + spacingAt(font) / font,
+    whole: true,
+  }));
+
+/** The width of the longest word of `names` in the bold pixel font's capitals, estimated: a column at least this wide breaks none of them. */
+export const longestWord = (
+  names: readonly string[],
+  font: number,
+  spacing: number,
+): number =>
+  Math.ceil(
+    Math.max(
+      ...names
+        .flatMap((name) => name.split(" "))
+        .map((word) =>
+          graphemes(word).reduce((w, g) => w + pixelEms(g) * font + spacing, 0),
+        ),
+    ),
+  );

@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import { PICK_FONT } from "../game/minigames/listening/answerRoom.ts";
-import { pickFont } from "./pickFont.ts";
+import { longestWord, pickFont } from "./pickFont.ts";
 
 describe("pickFont", () => {
   /** A 320dp phone's option, inside its padding and edges. */
@@ -67,5 +67,27 @@ describe("pickFont", () => {
     // 20 letters are 11 ems: 21 a letter's size on 240.
     assert.equal(pickFont(["das Vorstellungsgespräch"], prompt), 21);
     assert.equal(pickFont(["a".repeat(60)], prompt), 16);
+  });
+});
+
+describe("longestWord", () => {
+  /** A scene's name on its STORY card, by the width its longest word has in the font. */
+  const longest = (...names: string[]) => longestWord(names, 14, 1);
+
+  it("has room for the longest word of every base language, with little to spare", () => {
+    for (const [name, drawn] of [
+      ["AT THE RESTAURANT", 94.4],
+      ["AN DER BUSHALTESTELLE", 132.2],
+      ["EN EL RESTAURANTE", 103.9],
+      ["AU RESTAURANT", 94.4],
+      ["W RESTAURACJI", 100.4],
+      ["レストランで", 90],
+      ["버스 정류장에서", 75],
+      ["在公交车站", 75],
+    ] as const) {
+      const width = longest("CAFÉ", name);
+
+      assert.ok(width >= drawn && width < drawn + 3, `${name}: ${width}`);
+    }
   });
 });
