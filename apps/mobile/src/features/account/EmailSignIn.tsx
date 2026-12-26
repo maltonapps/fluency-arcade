@@ -3,7 +3,12 @@ import {
   type EmailPanel,
   isProblem,
 } from "@fluency-arcade/core/features/account/emailPanel";
-import { type ComponentProps, useState } from "react";
+import {
+  type ComponentProps,
+  type ComponentRef,
+  useRef,
+  useState,
+} from "react";
 import { StyleSheet, Text, TextInput, View } from "react-native";
 import { useTranslations } from "use-intl";
 
@@ -95,6 +100,7 @@ export function EmailSignIn({
   const t = useTranslations();
   const [fields, setFields] = useState({ email: "", password: "" });
   const [busy, setBusy] = useState(false);
+  const passwordRef = useRef<ComponentRef<typeof TextInput>>(null);
 
   const mode = appMode(panel);
 
@@ -126,10 +132,14 @@ export function EmailSignIn({
         keyboardType="email-address"
         textContentType="username"
         returnKeyType={mode === "forgot" ? "send" : "next"}
-        onSubmitEditing={mode === "forgot" ? () => void submit() : undefined}
+        submitBehavior={mode === "forgot" ? "blurAndSubmit" : "submit"}
+        onSubmitEditing={() =>
+          mode === "forgot" ? void submit() : passwordRef.current?.focus()
+        }
       />
       {mode !== "forgot" && (
         <Field
+          ref={passwordRef}
           label={t("account.email.password")}
           value={fields.password}
           onChangeText={(password) => setFields({ ...fields, password })}
