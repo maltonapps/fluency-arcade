@@ -141,10 +141,9 @@ const styles = StyleSheet.create({
   target: { fontSize: 22, lineHeight: 28, color: colors.ink },
   base: { fontFamily: fonts.words, fontSize: 16, color: colors.ink },
   note: {
-    fontFamily: fonts.pixel,
-    fontSize: 11,
-    lineHeight: 15,
-    letterSpacing: 1,
+    fontFamily: fonts.words,
+    fontSize: 13,
+    lineHeight: 17,
     color: colors.muted,
   },
   say: {
