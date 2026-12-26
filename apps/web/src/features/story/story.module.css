@@ -420,6 +420,23 @@
   font-size: calc(15px * var(--s));
 }
 
+/* A script without spaces would break inside a word. */
+.difficultyOption {
+  padding-inline: 3px;
+  white-space: nowrap;
+}
+
+/* The longest names (DIFFICILE, むずかしい) fit three in a row down to 320px. */
+@media (width < 390px) {
+  .difficulty {
+    font-size: 12px;
+  }
+
+  .difficultyOption {
+    letter-spacing: 0.5px;
+  }
+}
+
 .startButton {
   flex: none;
 }

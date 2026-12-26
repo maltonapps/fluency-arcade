@@ -31,6 +31,7 @@ export function PlayPanel({ sceneId }: { sceneId: string }) {
           value={difficulty}
           onValueChange={storyDifficulty.set}
           className={s.difficulty}
+          optionClassName={() => s.difficultyOption}
           renderOption={(d) => t(`story.difficulties.${d}`)}
         />
       </div>
