@@ -1415,12 +1415,17 @@ const textLines = (page: Page, selector: string) =>
       .size;
   });
 
-for (const width of [320, 390]) {
+// Each width with a word that takes a line more beside its stat than without it.
+for (const [width, wrapping] of [
+  [320, "la luz"],
+  [390, "el cajero automático"],
+] as const) {
   signedIn(
     `a Wordbook row's arrow turns in place at ${String(width)}px (#1394)`,
     async ({ page, signedIn: player }) => {
-      const word = WORDS[0];
+      const words = [WORDS[0], ...WORDS.filter((w) => w.target === wrapping)];
 
+      expect(words).toHaveLength(2);
       await page.setViewportSize({ width, height: 844 });
       // The history is seeded in the signed-in player's own pack, not this file's.
       await page.context().addCookies([
@@ -1431,23 +1436,29 @@ for (const width of [320, 390]) {
           path: "/",
         },
       ]);
-      await seedHistory(player.id, [{ daysAgo: 1, rounds: [wrong(word)] }]);
+      await seedHistory(player.id, [
+        { daysAgo: 1, rounds: words.map((w) => wrong(w)) },
+      ]);
       await openWordbook(page);
 
-      const row = wordRow(page, word.target);
-      const arrow = row.locator("svg");
-      // From the row's top, so the page scrolling to the row doesn't count.
-      const place = async () => {
-        const [box, top] = [await arrow.boundingBox(), await row.boundingBox()];
+      for (const { target } of words) {
+        const row = wordRow(page, target);
+        // From the row's top, so the page scrolling to the row doesn't count;
+        // both read at once, so a scroll between the reads doesn't either.
+        const place = () =>
+          row.evaluate((el) => {
+            const top = el.getBoundingClientRect().y;
+            const arrow = el.querySelector("svg")?.getBoundingClientRect();
 
-        return box && top && { x: box.x, y: box.y - top.y };
-      };
-      const closed = await place();
+            return arrow && { x: arrow.x, y: arrow.y - top, w: arrow.width };
+          });
+        const closed = await place();
 
-      expect(closed).not.toBeNull();
-      await openRow(page, word.target);
-      await expect(row).toHaveAttribute("aria-expanded", "true");
-      expect(await place()).toEqual(closed);
+        expect(closed?.w).toBeGreaterThan(0);
+        await openRow(page, target);
+        await expect(row).toHaveAttribute("aria-expanded", "true");
+        expect(await place()).toEqual(closed);
+      }
     },
   );
 }

@@ -595,13 +595,6 @@ a.way:hover {
   height: calc(8px * var(--s));
 }
 
-/* Beside the words, in the last column, also when an open row on a phone has
- * no `.meta` before it and its stat under it: it turns in place (#1394). */
-.head .chevron {
-  grid-row: 1;
-  grid-column: -2;
-}
-
 .rowOpen .chevron {
   color: var(--board);
   background: var(--ink);
@@ -771,14 +764,16 @@ a.way:hover {
     font-size: 15px;
   }
 
+  /* Unseen, but its width kept: the words wrap as in the closed row, so the
+   * arrow beside them doesn't move. */
   .rowOpen .meta {
-    display: none;
+    visibility: hidden;
   }
 
   .rowOpen .metaLine {
     display: block;
     grid-row: 2;
-    grid-column: 1;
+    grid-column: 1 / -1;
     font-size: 13px;
     color: var(--muted);
     letter-spacing: 1px;
