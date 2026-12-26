@@ -14,7 +14,7 @@ import type {
   PhraseItem,
   WordItem,
 } from "@fluency-arcade/core/packs/types";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { LangText } from "@/components/LangText";
@@ -73,7 +73,8 @@ export function Flashcard({
     <View style={styles.stage}>
       <View style={[styles.card, styles.back]}>
         <Text style={styles.corner}>{t("study.answer")}</Text>
-        <View style={styles.middle}>
+        {/* On a short phone a long note scrolls inside the card, which keeps its size. */}
+        <ScrollView contentContainerStyle={[styles.middle, styles.scrolled]}>
           <LangText t={targetText(target, item)} style={styles.answer} />
           <DottedRule color={colors.line} style={styles.rule} />
           <LangText
@@ -89,7 +90,7 @@ export function Flashcard({
           {card.note != null && (
             <LangText t={langText(base, card.note)} style={styles.note} />
           )}
-        </View>
+        </ScrollView>
       </View>
       <Ratings
         card={card}
@@ -127,7 +128,7 @@ function Front({
           <Text style={styles.corner}>{lang.name.toUpperCase()}</Text>
           <Text style={styles.corner}>{setName}</Text>
         </View>
-        <View style={styles.middle}>
+        <View style={[styles.middle, styles.fill]}>
           <LangText
             t={prompt}
             style={[
@@ -157,7 +158,10 @@ const styles = StyleSheet.create({
     letterSpacing: 2,
     color: colors.muted,
   },
-  middle: { flex: 1, alignItems: "center", justifyContent: "center", gap: 10 },
+  middle: { alignItems: "center", justifyContent: "center", gap: 10 },
+  fill: { flex: 1 },
+  // As tall as its text, and at least the card's room.
+  scrolled: { flexGrow: 1 },
   prompt: {
     fontSize: 52,
     lineHeight: 64,
