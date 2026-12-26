@@ -250,6 +250,26 @@ describe("itemRecall", () => {
     assert.ok(later < now);
   });
 
+  it("is null after a miss, until the next right answer", () => {
+    const missed = [
+      ...steady("w1", 2),
+      row("w1", "2026-12-08T11:30:00Z", "timeout", "toBase"),
+    ];
+
+    assert.equal(itemRecall(missed, NOW), null);
+    assert.ok(
+      (itemRecall([...missed, row("w1", "2026-12-08T11:40:00Z")], NOW) ?? 0) >
+        0.9,
+    );
+  });
+
+  it("goes by the latest answer, in whatever order they come", () => {
+    const right = row("w1", "2026-12-08T11:40:00Z");
+    const wrong = row("w1", "2026-12-08T11:30:00Z", "wrong");
+
+    assert.notEqual(itemRecall([right, wrong], NOW), null);
+  });
+
   it("is null for an item only typed in Typing race, which has no card", () => {
     assert.equal(
       itemRecall([row("w1", "2026-12-08T11:00:00Z", "correct", "typing")], NOW),

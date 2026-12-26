@@ -359,6 +359,7 @@ export const de = {
   studyMissed: "LERNEN: VERPASSTE ({n})",
   finalScore: "PUNKTE {score}",
   newBest: "NEUER BESTWERT!",
+  gameNotSaved: "Dieses Spiel wurde nicht gespeichert.",
   toReview: "ZUM WIEDERHOLEN",
   youAnswered: "Du hast geantwortet",
   tooSlowShort: "ZU LANGSAM",

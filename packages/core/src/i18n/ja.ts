@@ -366,6 +366,7 @@ export const ja = {
   studyMissed: "まちがいを復習 ({n})",
   finalScore: "スコア {score}",
   newBest: "ベスト更新！",
+  gameNotSaved: "このゲームを保存できませんでした。",
   toReview: "復習する",
   youAnswered: "あなたの答え",
   tooSlowShort: "時間切れ",

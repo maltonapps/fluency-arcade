@@ -22,7 +22,7 @@ export const scenesQuery = (packId: string) =>
 /**
  * The account's story mode in the pack (#782): the scenes it has cleared
  * and its scenes' word notes. A story game saved here reads it again
- * (`saveStory`); one played on the web shows when a screen asks again.
+ * (`storyToSave`); one played on the web shows when a screen asks again.
  */
 export const storyQuery = (packId: string) =>
   queryOptions({

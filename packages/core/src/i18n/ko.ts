@@ -367,6 +367,7 @@ export const ko = {
   studyMissed: "틀린 단어 공부 ({n})",
   finalScore: "점수 {score}",
   newBest: "최고 기록!",
+  gameNotSaved: "이 게임을 저장하지 못했어요.",
   toReview: "복습할 것",
   youAnswered: "내 답",
   tooSlowShort: "너무 느림",

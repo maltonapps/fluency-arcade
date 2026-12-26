@@ -362,6 +362,7 @@ export const zh = {
   studyMissed: "复习答错的词（{n}）",
   finalScore: "得分 {score}",
   newBest: "新纪录！",
+  gameNotSaved: "这局游戏没有保存。",
   toReview: "待复习",
   youAnswered: "你的答案",
   tooSlowShort: "太慢了",

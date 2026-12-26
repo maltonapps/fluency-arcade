@@ -80,7 +80,7 @@ export function resolveRound(state: DuelState, action: Resolve): DuelState {
   const total = state.dailyTotal ?? state.storyLines;
   const lastItem = total != null && state.rounds.length + 1 >= total;
   const gameOver = hearts.you === 0 || lastItem;
-  const newBest =
+  const beatsBest =
     gameOver &&
     !state.practice &&
     !daily &&
@@ -127,8 +127,7 @@ export function resolveRound(state: DuelState, action: Resolve): DuelState {
     hearts,
     score,
     combo,
-    best: newBest ? score : state.best,
-    newBest,
+    beatsBest,
     lastMissed,
     outcome: {
       loser: action.loser,

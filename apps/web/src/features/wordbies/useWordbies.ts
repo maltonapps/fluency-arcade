@@ -23,12 +23,8 @@ import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useEffectEvent, useReducer, useRef } from "react";
 
-import { recordBest } from "@/features/account/progress";
-import {
-  loadMissedOrOffline,
-  newDuelId,
-  sendRecord,
-} from "@/features/duel/history";
+import { loadMissedOrOffline, newDuelId } from "@/features/duel/history";
+import { useGameSave } from "@/features/duel/useGameSave";
 import { WORD_STATS_KEY } from "@/features/wordbook/wordStats";
 
 /** The run clock's beat: how often Wordbies are checked for arriving and the next one for setting off. */
@@ -51,13 +47,14 @@ export function useWordbies(
 ) {
   const mode = wordbiesMode(difficulty);
   const [state, dispatch] = useReducer(wordbiesReducer, best, initialWordbies);
+  const { save, retry } = useGameSave(dispatch);
   const stateRef = useRef(state);
   const drawRef = useRef<WordbiesDraw | null>(null);
   // The account's missed Word Strike items this way, worked in early (ADR 0010); null for a guest or while loading.
   const missedRef = useRef<string[] | null>(null);
   const runIdRef = useRef<string | null>(null);
   const packId = pack.meta.id;
-  const { phase, count, score } = state;
+  const { phase, count } = state;
 
   useEffect(() => {
     stateRef.current = state;
@@ -162,13 +159,6 @@ export function useWordbies(
     };
   }, [phase]);
 
-  useEffect(() => {
-    // Every run's score is offered; progress sends it if it may be a new best.
-    if (phase === "gameOver") {
-      recordBest(packId, WORDBIES_ID, score);
-    }
-  }, [phase, score, packId]);
-
   // Word history: each run is sent once, at game over or when the player
   // leaves it (ADR 0008). The id is set at GO and cleared once sent.
   const queryClient = useQueryClient();
@@ -180,20 +170,21 @@ export function useWordbies(
     }
 
     runIdRef.current = null;
-    const record = wordbiesRecord(
-      id,
-      packId,
-      direction,
-      stateRef.current,
-      performance.now(),
-    );
-    const settle = async () => {
-      await sendRecord(record);
-      // The Wordbook's open rows ask the round log again for this run's words.
-      await queryClient.invalidateQueries({ queryKey: [WORD_STATS_KEY] });
-    };
+    const run = stateRef.current;
 
-    void settle();
+    save({
+      startedAt: run.startedAt,
+      record: wordbiesRecord(id, packId, direction, run, performance.now()),
+      // Every finished run's score is offered; it is sent if it may be a new best.
+      best:
+        run.phase === "gameOver"
+          ? { packId, minigameId: WORDBIES_ID, score: run.score }
+          : null,
+      after: async () => {
+        // The Wordbook's open rows ask the round log again for this run's words.
+        await queryClient.invalidateQueries({ queryKey: [WORD_STATS_KEY] });
+      },
+    });
   };
   const sendFromEffect = useEffectEvent(send);
 
@@ -242,5 +233,5 @@ export function useWordbies(
   const room = (walk: number, wordbie: number, tag: number) =>
     dispatch({ type: "room", walk, wordbie, tag });
 
-  return { state, start, toReady, answer, room };
+  return { state, start, retrySave: retry, toReady, answer, room };
 }

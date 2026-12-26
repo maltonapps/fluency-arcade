@@ -357,6 +357,7 @@ export const pl = {
   studyMissed: "POWTÓRZ POMYŁKI ({n})",
   finalScore: "WYNIK {score}",
   newBest: "NOWY REKORD!",
+  gameNotSaved: "Nie zapisano tej gry.",
   toReview: "DO POWTÓRKI",
   youAnswered: "Twoja odpowiedź",
   tooSlowShort: "ZA WOLNO",

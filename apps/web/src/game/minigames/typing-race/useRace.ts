@@ -29,13 +29,10 @@ import {
   useState,
 } from "react";
 
-import { getBest, recordBest } from "@/features/account/progress";
+import { getBest } from "@/features/account/progress";
 import { usePrefetchGameOverReads } from "@/features/coach/usePrefetchGameOverReads";
-import {
-  loadMissedOrOffline,
-  newDuelId,
-  sendRecord,
-} from "@/features/duel/history";
+import { loadMissedOrOffline, newDuelId } from "@/features/duel/history";
+import { useGameSave } from "@/features/duel/useGameSave";
 import { WORD_STATS_KEY } from "@/features/wordbook/wordStats";
 
 /**
@@ -54,6 +51,7 @@ export function useRace(
   const [state, dispatch] = useReducer(raceReducer, undefined, initialRace);
   // The clock's last tick (`performance.now()`): one clock for the HUD and Avalanche run's chase.
   const [now, setNow] = useState(0);
+  const { save, retry } = useGameSave(dispatch);
   const stateRef = useRef(state);
   const drawRef = useRef<RaceDraw | null>(null);
   // The account's missed Typing race items, worked in early (ADR 0010); null for a guest or while loading.
@@ -186,15 +184,6 @@ export function useRace(
     };
   }, [phase, startedAt, difficulty]);
 
-  const { wpm } = raceScore(state);
-
-  useEffect(() => {
-    // Every run's WPM is offered; progress sends it if it may be a new best.
-    if (phase === "gameOver") {
-      recordBest(packId, "typing-race", wpm);
-    }
-  }, [phase, wpm, packId]);
-
   // Word history: each run is sent once, at game over or when the player
   // leaves it (ADR 0008). The id is set at GO and cleared once sent.
   const queryClient = useQueryClient();
@@ -206,14 +195,21 @@ export function useRace(
     }
 
     runIdRef.current = null;
-    const record = raceRecord(id, packId, stateRef.current, performance.now());
-    const settle = async () => {
-      await sendRecord(record);
-      // The Wordbook's open rows ask the round log again for this run's words.
-      await queryClient.invalidateQueries({ queryKey: [WORD_STATS_KEY] });
-    };
+    const run = stateRef.current;
 
-    void settle();
+    save({
+      startedAt: run.startedAt,
+      record: raceRecord(id, packId, run, performance.now()),
+      // Every finished run's score is offered; it is sent if it may be a new best.
+      best:
+        run.phase === "gameOver"
+          ? { packId, minigameId: "typing-race", score: raceScore(run).wpm }
+          : null,
+      after: async () => {
+        // The Wordbook's open rows ask the round log again for this run's words.
+        await queryClient.invalidateQueries({ queryKey: [WORD_STATS_KEY] });
+      },
+    });
   };
   const sendFromEffect = useEffectEvent(send);
 
@@ -263,5 +259,14 @@ export function useRace(
       ? Math.floor(runLength(state, at) / 1000)
       : 0;
 
-  return { state, now: at, secondsSurvived, start, toReady, type, enter };
+  return {
+    state,
+    now: at,
+    secondsSurvived,
+    start,
+    retrySave: retry,
+    toReady,
+    type,
+    enter,
+  };
 }

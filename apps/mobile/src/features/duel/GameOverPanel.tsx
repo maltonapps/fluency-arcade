@@ -1,3 +1,8 @@
+import {
+  isUnsaved,
+  type SavedGame,
+  toldBest,
+} from "@fluency-arcade/core/features/duel/gameSave";
 import { missedStudyIds } from "@fluency-arcade/core/features/study/studySets";
 import { type DuelState, missesOf } from "@fluency-arcade/core/game/duel";
 import type { MinigameId } from "@fluency-arcade/core/game/minigames/shared/ids";
@@ -14,6 +19,7 @@ import { useAnnounce } from "@/lib/useAnnounce";
 import { colors, fonts } from "@/theme/theme";
 
 import { GameOverStart } from "./GameOverStart";
+import { NotSaved } from "./NotSaved";
 import { ReviewList } from "./ReviewList";
 import { ScoreRow } from "./ScoreRow";
 
@@ -35,6 +41,7 @@ export function GameOverPanel({
   state,
   pack,
   onStart,
+  onRetrySave,
   nudge,
   result,
   resultLine,
@@ -42,12 +49,12 @@ export function GameOverPanel({
   detail,
   review,
 }: {
-  state: Pick<
-    DuelState,
-    "startedAt" | "rounds" | "score" | "practice" | "newBest"
-  > & { minigame: MinigameId };
+  state: Pick<DuelState, "startedAt" | "rounds" | "score" | "practice"> &
+    SavedGame & { minigame: MinigameId };
   pack: LanguagePack;
   onStart: () => void;
+  /** TRY AGAIN, when the game wasn't saved. */
+  onRetrySave: () => void;
   nudge: ReactNode;
   /** In the score's place: a game's own result (Ticket office's SCORE · SERVED). */
   result?: string;
@@ -71,7 +78,7 @@ export function GameOverPanel({
   const itemIds = review?.itemIds ?? missedItems(pack, misses);
 
   useAnnounce(
-    `${t("gameOver")}. ${score}${verdict ? `. ${verdict}` : ""}${state.newBest ? `. ${t("newBest")}` : ""}${resultLine ? `. ${resultLine}` : ""}${detail ? `. ${detail}` : ""}`,
+    `${t("gameOver")}. ${score}${verdict ? `. ${verdict}` : ""}${state.newBest ? `. ${t("newBest")}` : ""}${isUnsaved(state) ? `. ${t("gameNotSaved")}` : ""}${resultLine ? `. ${resultLine}` : ""}${detail ? `. ${detail}` : ""}`,
   );
 
   return (
@@ -87,8 +94,9 @@ export function GameOverPanel({
           score={score}
           tag={state.practice ? t("practice.tag") : undefined}
           verdict={verdict}
-          newBest={state.newBest}
+          newBest={toldBest(state)}
         />
+        <NotSaved save={state.save} onRetry={onRetrySave} />
         {resultLine != null && (
           <Text style={styles.resultLine}>{resultLine}</Text>
         )}
@@ -100,15 +108,17 @@ export function GameOverPanel({
         />
       </View>
       {nudge}
-      <GameOverCoach
-        game={{
-          minigame: state.minigame,
-          startedAt: state.startedAt,
-          rounds: review?.rounds ?? coachRounds(state),
-          newBest: state.newBest,
-        }}
-        pack={pack}
-      />
+      {!isUnsaved(state) && (
+        <GameOverCoach
+          game={{
+            minigame: state.minigame,
+            startedAt: state.startedAt,
+            rounds: review?.rounds ?? coachRounds(state),
+            newBest: toldBest(state),
+          }}
+          pack={pack}
+        />
+      )}
       {review
         ? review.list
         : misses.length > 0 && <ReviewList misses={misses} />}

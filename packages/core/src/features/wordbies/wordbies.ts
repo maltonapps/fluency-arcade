@@ -6,6 +6,12 @@
  */
 import { RULES, WORDBIES, WORDBIES_ID } from "../../config/game.ts";
 import type { PlayedRound, ReadyAction, Round } from "../../game/types.ts";
+import {
+  NOT_SAVED_YET,
+  type SaveAction,
+  type SavedGame,
+  withSave,
+} from "../duel/gameSave.ts";
 import { answered } from "./wordbiesAnswer.ts";
 import { type WordbiesMode, wordbiesMode } from "./wordbiesMode.ts";
 import { resumed } from "./wordbiesPause.ts";
@@ -64,7 +70,7 @@ export function pickedWordbie(walking: readonly Wordbie[]): Wordbie | null {
  */
 export type WordbiesPhase = "idle" | "countdown" | "playing" | "gameOver";
 
-export interface WordbiesState {
+export interface WordbiesState extends SavedGame {
   phase: WordbiesPhase;
   /** How the run is played, from START's difficulty (#1252): its waves' times (`waveOf`), PICK or TYPE, and its tags' letters. */
   mode: WordbiesMode;
@@ -105,7 +111,6 @@ export interface WordbiesState {
   nextId: number;
   /** The account's best score; null for a guest, who has none (ADR 0008). */
   best: number | null;
-  newBest: boolean;
   /** Counts each heart lost, so the heart break and Stik's wince replay. */
   hurtKey: number;
   /** Counts each wrong answer, so the input's shake replays. */
@@ -134,6 +139,7 @@ export type WordbiesAction =
   | { type: "resume"; at: number }
   /** The scene's size changed: its walk, a Wordbie and its widest tag, in pixels (#1115). */
   | { type: "room"; walk: number; wordbie: number; tag: number }
+  | SaveAction
   | ReadyAction;
 
 /**
@@ -175,7 +181,7 @@ export function initialWordbies(best: number | null = null): WordbiesState {
     rounds: [],
     nextId: 1,
     best,
-    newBest: false,
+    ...NOT_SAVED_YET,
     hurtKey: 0,
     wrongKey: 0,
     combo: 0,
@@ -221,19 +227,16 @@ function waveCleared(state: WordbiesState, at: number): WordbiesState {
   };
 }
 
-/** The run ends at 0 hearts; a score over the account's best is its new best. */
+/** The run ends at 0 hearts; a score over the account's best beats it, told once it is saved (`withSave`). */
 function ended(state: WordbiesState): WordbiesState {
   if (state.hearts > 0) {
     return state;
   }
 
-  const newBest = state.best != null && state.score > state.best;
-
   return {
     ...state,
     phase: "gameOver",
-    best: newBest ? state.score : state.best,
-    newBest,
+    beatsBest: state.best != null && state.score > state.best,
   };
 }
 
@@ -311,6 +314,8 @@ export function wordbiesReducer(
         mode: action.mode,
         phase: "countdown",
       };
+    case "save":
+      return withSave(state, action);
     case "ready":
       return state.phase === "idle"
         ? state
