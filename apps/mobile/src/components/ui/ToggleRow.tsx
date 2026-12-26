@@ -1,4 +1,11 @@
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import {
+  Pressable,
+  type StyleProp,
+  StyleSheet,
+  Text,
+  type TextStyle,
+  View,
+} from "react-native";
 
 import { usePlaySound } from "@/features/sound/usePlaySound";
 import { BORDER, colors, fonts } from "@/theme/theme";
@@ -34,6 +41,7 @@ export function ToggleRow<T extends string>({
   onBoard = false,
   tone = "gold",
   cols,
+  labelStyle,
 }: {
   /** The group's name, for screen readers. */
   label: string;
@@ -45,6 +53,8 @@ export function ToggleRow<T extends string>({
   tone?: "gold" | "teal";
   /** Smaller options, this many to a row in a joined grid. */
   cols?: number;
+  /** The names' type where a long one needs it smaller (a scene's difficulties); not with `cols`. */
+  labelStyle?: StyleProp<TextStyle>;
 }) {
   const playSound = usePlaySound();
   const grid = cols != null;
@@ -94,6 +104,7 @@ export function ToggleRow<T extends string>({
                         ]
                       : [
                           styles.label,
+                          labelStyle,
                           (on || onBoard) && styles.labelInk,
                           option.off && styles.labelOff,
                         ]
