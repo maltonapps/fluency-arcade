@@ -619,15 +619,19 @@ test("Avalanche run has no time limit: past 1:00 the slope keeps getting steeper
   const burstMs = 5000;
   const perBurst = 4;
   const lastMs = AVALANCHE.checkpointEveryMs * 4;
-  const done = Array.from({ length: (lastMs / burstMs) * perBurst }, (_, i) => {
-    const at = burstMs * (Math.floor(i / perBurst) + 1) + 1000;
-
-    return { typed: "", right: true, startedAt: at, endedAt: at };
-  });
+  const counted = Array.from(
+    { length: (lastMs / burstMs) * perBurst },
+    (_, word) => ({
+      word,
+      part: 0,
+      right: true,
+      endedAt: burstMs * (Math.floor(word / perBurst) + 1) + 1000,
+    }),
+  );
 
   expect(
     avalancheAt(
-      { startedAt: 0, done },
+      { startedAt: 0, counted },
       avalanchePace(null, DEFAULT_DIFFICULTY),
       lastMs + burstMs,
     ).caughtAt,
@@ -720,13 +724,13 @@ test("Avalanche run: the slope gets steeper, the lead meter empties, and the fir
   // checkpoint keep Stik ahead of the wave until it, and no further.
   const first = AVALANCHE.checkpointEveryMs;
   const pace = avalanchePace(null, DEFAULT_DIFFICULTY);
-  const typed = [1, 2, 3].map(() => ({
-    typed: "",
+  const counted = [0, 1, 2].map((word) => ({
+    word,
+    part: 0,
     right: true,
-    startedAt: first / 2,
     endedAt: first / 2,
   }));
-  const { caughtAt } = avalancheAt({ startedAt: 0, done: typed }, pace, 60_000);
+  const { caughtAt } = avalancheAt({ startedAt: 0, counted }, pace, 60_000);
 
   expect(caughtAt).toBeGreaterThan(first);
   await page.clock.fastForward(first / 2);
@@ -806,6 +810,34 @@ test.describe("Avalanche run in Korean", () => {
     // Every word was finished as shown.
     await expect(
       page.getByRole("img", { name: t("race.accuracyAria", { n: 100 }) }),
+    ).toBeVisible();
+  });
+});
+
+test.describe("Avalanche run in Japanese", () => {
+  test.use({ guestPack: "ja-en", voiceLang: "ja-JP" });
+
+  test("counts a sentence's words as they are typed, before its Space (#1375)", async ({
+    page,
+  }) => {
+    const text = page
+      .locator("label")
+      .filter({ hasText: en.race.textLabel })
+      .locator("[lang='ja']");
+    const input = page.getByRole("textbox", { name: en.race.inputLabel });
+
+    await startDuel(page, en.modes["typing-race"]);
+    await page.getByRole("button", { name: en.keyboardTip.done }).click();
+    await expect(text).toBeVisible();
+    await expectHydrated(input);
+    // The whole sentence is one span, typed as it is written.
+    const sentence = await text.locator(":scope > span").first().innerText();
+
+    await input.pressSequentially(sentence);
+    // Still being typed, and its words already count.
+    await expect(input).toHaveValue(sentence);
+    await expect(
+      page.getByRole("img", { name: /^[1-9]\d* words? per minute$/ }),
     ).toBeVisible();
   });
 });

@@ -29,10 +29,10 @@ const PUFF_MS = 600;
  * The streak the chip shows (5, 10…) while it is up, from the word that made
  * it; 0 when it isn't.
  */
-function streakChip(done: RaceState["done"], at: number): number {
-  const streak = streakOf(done);
+function streakChip(counted: RaceState["counted"], at: number): number {
+  const streak = streakOf(counted);
   const shown = streak - (streak % AVALANCHE.streakEvery);
-  const madeIt = done.at(done.length - 1 - (streak - shown));
+  const madeIt = counted.at(counted.length - 1 - (streak - shown));
 
   return shown > 0 && madeIt && at - madeIt.endedAt < STREAK_MS ? shown : 0;
 }
@@ -49,7 +49,7 @@ export function avalancheView(
   difficulty: Difficulty,
   now: number,
 ) {
-  const { phase, startedAt, done } = state;
+  const { phase, startedAt, counted } = state;
   const at =
     phase === "playing"
       ? now
@@ -65,7 +65,7 @@ export function avalancheView(
       : 0;
   // Stik still riding: neither before GO nor caught.
   const riding = phase === "playing" && chase.caughtAt == null;
-  const last = done.at(-1);
+  const last = counted.at(-1);
 
   return {
     chase,
@@ -78,13 +78,13 @@ export function avalancheView(
     pips: leadPips(chase),
     /** The snow close behind: the meter blinks red and the scene shakes. */
     danger: riding && inDanger(chase),
-    /** The word just finished, keyed by its count so each one pops anew; null once it has shown. */
+    /** The word just counted, keyed by its count so each one pops anew; null once it has shown. */
     word:
       riding && last && at - last.endedAt < WORD_MS
-        ? { key: done.length, right: last.right }
+        ? { key: counted.length, right: last.right }
         : null,
     /** The ×5 STREAK chip's count; 0 when it isn't up. */
-    streak: riding ? streakChip(done, at) : 0,
+    streak: riding ? streakChip(counted, at) : 0,
     /** GO's snow puff behind the sledge. */
     puff: riding && at - startedAt < PUFF_MS,
   };

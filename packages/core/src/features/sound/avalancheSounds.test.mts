@@ -55,6 +55,22 @@ describe("avalancheSounds", () => {
     );
   });
 
+  it("plays the streak arpeggio when several words count at once and pass a 5th (#1375)", () => {
+    const three = view({ finished: 3, streak: 3 });
+
+    assert.deepEqual(step({ finished: 7, streak: 7 }, three), [
+      "wordRight2",
+      "streak",
+    ]);
+    assert.deepEqual(step({ finished: 4, streak: 4 }, three), ["wordRight4"]);
+    // Past the 5th already, or a new streak not yet at it.
+    assert.deepEqual(
+      step({ finished: 9, streak: 8 }, view({ finished: 7, streak: 6 })),
+      ["wordRight3"],
+    );
+    assert.deepEqual(step({ finished: 6, streak: 2 }, three), ["wordRight2"]);
+  });
+
   it("plays the streak arpeggio on its 5th word, and starts the steps again after it", () => {
     const four = view({ finished: 4, streak: 4 });
 
@@ -106,9 +122,9 @@ describe("avalancheSounds", () => {
 
 describe("avalancheSoundView", () => {
   const word = (right: boolean, endedAt: number) => ({
-    typed: "",
+    word: 0,
+    part: 0,
     right,
-    startedAt: endedAt,
     endedAt,
   });
   const race = (over: Partial<RaceState> = {}): RaceState => ({
@@ -119,9 +135,9 @@ describe("avalancheSoundView", () => {
   });
   const chase = { lead: 1, caughtAt: null, checkpoint: 0 };
 
-  it("takes the words finished and the streak from the run", () => {
-    const done = [word(false, 2000), word(true, 3000), word(true, 4000)];
-    const v = avalancheSoundView(race({ done }), chase, 4000);
+  it("takes the words counted and the streak from the run", () => {
+    const counted = [word(false, 2000), word(true, 3000), word(true, 4000)];
+    const v = avalancheSoundView(race({ counted }), chase, 4000);
 
     assert.equal(v.finished, 3);
     assert.equal(v.streak, 2);

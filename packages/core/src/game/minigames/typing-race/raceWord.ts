@@ -36,6 +36,25 @@ export const isRightWord = (shown: string, typed: string): boolean =>
   sameText(shown, typed);
 
 /**
+ * Which of the `parts` a typed word counts as (#1375) are typed right, each
+ * at its place in the word. The last takes everything typed from its start,
+ * so letters past the word's end make it wrong.
+ */
+export function rightParts(parts: readonly string[], typed: string): boolean[] {
+  const all = chars(typed);
+  let from = 0;
+
+  return parts.map((part, i) => {
+    const to = i === parts.length - 1 ? all.length : from + chars(part).length;
+    const right = sameText(part, all.slice(from, to).join(""));
+
+    from = to;
+
+    return right;
+  });
+}
+
+/**
  * The current word's characters with their marks. `composing` is the
  * syllable the keyboard is still composing at the end of `typed`: it shows
  * in place of the shown characters it covers and isn't judged yet.

@@ -51,6 +51,29 @@ describe("the text", () => {
     }
   });
 
+  it("knows the words of a sentence written without spaces, in every Japanese and Chinese one (#1375)", () => {
+    const tilesOf = (packId: string) =>
+      sentencePacks
+        .filter((p) => p.meta.id === packId)
+        .flatMap((pack) =>
+          DIFFICULTIES.flatMap((difficulty) => racePool(pack, { difficulty })),
+        );
+
+    for (const packId of ["ja-en", "zh-en"]) {
+      const pool = tilesOf(packId);
+
+      assert.ok(pool.length > 0);
+
+      for (const { promptId, words, tiles } of pool) {
+        assert.ok(tiles && tiles.length > 1, promptId);
+        // Typed as one word, as it is written.
+        assert.deepEqual(words, [tiles.join("")], promptId);
+      }
+    }
+
+    assert.ok(tilesOf("es-en").every((piece) => piece.tiles === undefined));
+  });
+
   it("splits the sentences into three equal groups by length (#1249): EASY the shortest, HARD the longest", () => {
     for (const pack of sentencePacks) {
       const [easy, normal, hard] = DIFFICULTIES.map((difficulty) =>

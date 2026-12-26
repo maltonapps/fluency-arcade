@@ -8,14 +8,16 @@
 import { RULES } from "../../../config/game.ts";
 import type { Phase, ReadyAction } from "../../types.ts";
 import type { RacePiece } from "./raceText.ts";
-import { isRightWord, splitTyped } from "./raceWord.ts";
+import { isRightWord, rightParts, splitTyped } from "./raceWord.ts";
 
 /** A run has no rounds to resolve: the ready screen, the countdown, typing, then game over. */
 type RacePhase = Exclude<Phase, "resolving">;
 
-/** One word of the text, and the index of the piece it belongs to. */
+/** One word of the text as typed, up to a Space, and the index of the piece it belongs to. */
 interface RaceWord {
   text: string;
+  /** The words it counts as: itself, or a sentence without spaces' own words (#1375). */
+  parts: string[];
   piece: number;
 }
 
@@ -27,6 +29,14 @@ interface DoneWord {
   endedAt: number;
 }
 
+/** A word the score and the chase count (#1375): part `part` of `words[word]`. */
+interface CountedWord {
+  word: number;
+  part: number;
+  right: boolean;
+  endedAt: number;
+}
+
 export interface RaceState {
   phase: RacePhase;
   /** The countdown's number; 0 is GO. */
@@ -35,6 +45,8 @@ export interface RaceState {
   /** Every word dealt so far; the current word is `words[done.length]`. */
   words: RaceWord[];
   done: DoneWord[];
+  /** The words counted so far, in the order they were: those of `done`, and those typed right so far in the current one. A word retyped wrong is in it twice: its last entry is its score. */
+  counted: CountedWord[];
   /** The current word as typed, a syllable being composed included. */
   typed: string;
   /** The syllable the keyboard is still composing at the end of `typed`; empty when none. */
@@ -71,6 +83,7 @@ export function initialRace(): RaceState {
     pieces: [],
     words: [],
     done: [],
+    counted: [],
     typed: "",
     composing: "",
     wordStartedAt: null,
@@ -83,7 +96,46 @@ export function initialRace(): RaceState {
 }
 
 const wordsOf = (pieces: readonly RacePiece[], from: number): RaceWord[] =>
-  pieces.flatMap((p, i) => p.words.map((text) => ({ text, piece: from + i })));
+  pieces.flatMap((p, i) =>
+    p.words.map((text) => ({
+      text,
+      parts: p.tiles ?? [text],
+      piece: from + i,
+    })),
+  );
+
+/**
+ * The current word's parts that count now, `typed` so far: each one typed
+ * right but the last, which its Space finishes. Once `finished` the rest
+ * count too, the wrong ones last, so a word with a mistake ends on it. A
+ * part typed right counts once; one retyped wrong since counts again as
+ * wrong, which the score goes by, so the lead it won is never taken back.
+ */
+function count(
+  state: RaceState,
+  typed: string,
+  at: number,
+  finished: boolean,
+): CountedWord[] {
+  const word = state.done.length;
+  const parts = state.words.at(word)?.parts ?? [];
+  const before = new Set(
+    state.counted.filter((c) => c.word === word).map((c) => c.part),
+  );
+  const fresh = rightParts(parts, typed)
+    .map((right, part) => ({ word, part, right, endedAt: at }))
+    .filter(
+      (c) =>
+        (finished || (c.right && c.part < parts.length - 1)) &&
+        !(c.right && before.has(c.part)),
+    );
+
+  return [
+    ...state.counted,
+    ...fresh.filter((c) => c.right),
+    ...fresh.filter((c) => !c.right),
+  ];
+}
 
 /** The current word finished as typed, timed from its first key. */
 function finish(state: RaceState, typed: string, at: number): RaceState {
@@ -100,7 +152,12 @@ function finish(state: RaceState, typed: string, at: number): RaceState {
     endedAt: at,
   };
 
-  return { ...state, done: [...state.done, done], wordStartedAt: null };
+  return {
+    ...state,
+    done: [...state.done, done],
+    counted: count(state, typed, at, true),
+    wordStartedAt: null,
+  };
 }
 
 const typing = (state: RaceState) =>
@@ -125,6 +182,12 @@ function typed(
 
   return {
     ...next,
+    counted: count(
+      next,
+      rest.slice(0, rest.length - composing.length),
+      at,
+      false,
+    ),
     typed: rest,
     composing,
     wordStartedAt: rest ? (next.wordStartedAt ?? at) : null,
@@ -198,6 +261,7 @@ export function raceReducer(state: RaceState, action: RaceAction): RaceState {
         ...state,
         stoppedAt: action.at,
         done: state.done.filter((d) => d.endedAt <= action.at),
+        counted: state.counted.filter((c) => c.endedAt <= action.at),
         typed: "",
         composing: "",
         wordStartedAt: null,
@@ -241,14 +305,18 @@ export function runLength(
 
 /**
  * WPM counts whole words right, not characters / 5, so Korean and Latin
- * packs score alike; it is also the run's score. It is taken over the time
+ * packs score alike, and a sentence written without spaces by its own words
+ * (#1375); it is also the run's score. It is taken over the time
  * the run has lasted at `at` (its stop by default), so runs of any length
  * compare. Accuracy is right words of
  * finished ones, 100% before the first.
  */
 export function raceScore(state: RaceState, at = Infinity) {
-  const finished = state.done.length;
-  const right = state.done.filter((d) => d.right).length;
+  const scored = new Map(
+    state.counted.map((c) => [`${String(c.word)}.${String(c.part)}`, c.right]),
+  );
+  const finished = scored.size;
+  const right = [...scored.values()].filter(Boolean).length;
   const ms = runLength(state, at);
 
   return {

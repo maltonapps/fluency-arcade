@@ -287,6 +287,171 @@ describe("the scores", () => {
   });
 });
 
+describe("a sentence written without spaces counts word by word (#1375)", () => {
+  const unspaced = (id: string, ...tiles: string[]): RacePiece => ({
+    itemId: id,
+    promptId: id,
+    words: [tiles.join("")],
+    tiles,
+  });
+  const JA = unspaced("ja", "これ", "は", "何", "ですか。");
+  const ZH = unspaced("zh", "我们", "是", "同学。");
+  const counted = (state: RaceState) =>
+    state.counted.map((c) => [c.right, c.endedAt]);
+
+  it("counts each Japanese word as it is typed, the last on Space", () => {
+    const typed = run(
+      started([JA]),
+      type("こ", 1500),
+      type("これ", 2000),
+      type("これは", 3000),
+      type("これは何", 4000),
+      type("これは何ですか。", 5000),
+    );
+
+    assert.deepEqual(counted(typed), [
+      [true, 2000],
+      [true, 3000],
+      [true, 4000],
+    ]);
+    // Typing is as before: the sentence is still the one word being typed.
+    assert.equal(typed.done.length, 0);
+    assert.equal(typed.typed, "これは何ですか。");
+
+    const finished = run(typed, type("これは何ですか。 ", 6000));
+
+    assert.deepEqual(counted(finished).at(-1), [true, 6000]);
+    assert.deepEqual(raceScore(finished, 61_000), {
+      right: 4,
+      finished: 4,
+      wpm: 4,
+      accuracy: 100,
+    });
+    assert.equal(raceRounds(finished).length, 1);
+  });
+
+  it("counts Chinese words the same, and goes on to the next sentence's", () => {
+    const state = run(
+      started([ZH, JA]),
+      type("我们是", 2000),
+      type("我们是同学。", 3000),
+      { type: "enter", at: 3500 },
+      type("これ", 4000),
+    );
+
+    assert.deepEqual(counted(state), [
+      [true, 2000],
+      [true, 2000],
+      [true, 3500],
+      [true, 4000],
+    ]);
+    assert.equal(raceScore(state, 61_000).wpm, 4);
+  });
+
+  it("counts the words of a language with spaces on their Space, as before", () => {
+    const state = run(
+      started([sentence("g1", "veo", "Yo no la veo.")]),
+      type("Yo", 1500),
+      type("Yo ", 2000),
+      type("no lo ", 3000),
+    );
+
+    assert.deepEqual(counted(state), [
+      [true, 2000],
+      [true, 3000],
+      [false, 3000],
+    ]);
+    assert.equal(raceScore(state, 61_000).wpm, 2);
+  });
+
+  it("waits for a word the keyboard is still composing", () => {
+    const composing = run(started([JA]), type("これは", 2000, "は"));
+
+    assert.deepEqual(counted(composing), [[true, 2000]]);
+    assert.deepEqual(counted(run(composing, type("これは", 2500))), [
+      [true, 2000],
+      [true, 2500],
+    ]);
+  });
+
+  it("counts a word once, however often it is deleted and typed again", () => {
+    const state = run(
+      started([JA]),
+      type("これ", 2000),
+      type("こ", 2500),
+      type("これ", 3000),
+    );
+
+    assert.deepEqual(counted(state), [[true, 2000]]);
+  });
+
+  it("counts a mistyped word right once it is put right, or wrong when the sentence is finished, ending on the mistake", () => {
+    const slip = run(started([JA]), type("これわ何", 2000));
+
+    assert.deepEqual(counted(slip), [
+      [true, 2000],
+      [true, 2000],
+    ]);
+    assert.equal(
+      raceScore(run(slip, type("これ", 2500), type("これは", 3000))).right,
+      3,
+    );
+
+    const finished = run(slip, type("これわ何ですか。 ", 4000));
+
+    assert.deepEqual(counted(finished).slice(2), [
+      [true, 4000],
+      [false, 4000],
+    ]);
+    assert.equal(raceScore(finished).accuracy, 75);
+    assert.equal(raceRounds(finished)[0].right, false);
+  });
+
+  it("scores a word deleted and retyped wrong as wrong, though the lead it won stays", () => {
+    const state = run(
+      started([JA]),
+      type("これ", 2000),
+      type("これは", 3000),
+      type("これ", 3500),
+      type("これわ何ですか。 ", 4000),
+    );
+
+    assert.deepEqual(raceScore(state, 61_000), {
+      right: 3,
+      finished: 4,
+      wpm: 3,
+      accuracy: 75,
+    });
+    // は won its word of lead at 3000, and the finish ends on the mistake.
+    assert.deepEqual(counted(state)[1], [true, 3000]);
+    assert.deepEqual(counted(state).at(-1), [false, 4000]);
+  });
+
+  it("counts the last word wrong with letters missing or typed past it", () => {
+    for (const typed of ["これは何です ", "これは何ですか。。 "]) {
+      const state = run(started([JA]), type(typed, 2000));
+
+      assert.deepEqual(
+        state.counted.map((c) => c.right),
+        [true, true, true, false],
+      );
+    }
+  });
+
+  it("keeps the words typed before the snow's catch, of a sentence it cut off", () => {
+    const state = run(
+      started([JA]),
+      type("これ", 2000),
+      type("これは", 3000),
+      { type: "stop", at: 2500 },
+      { type: "timeUp" },
+    );
+
+    assert.deepEqual(counted(state), [[true, 2000]]);
+    assert.deepEqual(raceRounds(state), []);
+  });
+});
+
 describe("the round log", () => {
   it("has one round per finished word, with what was typed and its time", () => {
     const state = run(

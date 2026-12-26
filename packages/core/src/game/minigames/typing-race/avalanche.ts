@@ -69,7 +69,7 @@ function chaseTo(
  * word typed right pulls Stik a word ahead, until the wave catches him.
  */
 export function avalancheAt(
-  race: Pick<RaceState, "startedAt" | "done">,
+  race: Pick<RaceState, "startedAt" | "counted">,
   pace: number,
   at: number,
 ): Avalanche {
@@ -77,7 +77,7 @@ export function avalancheAt(
   let chase: Chase = { lead: AVALANCHE.maxLead, caughtAt: null };
   let t = startedAt;
 
-  for (const word of race.done) {
+  for (const word of race.counted) {
     if (word.endedAt > at) {
       break;
     }
@@ -115,7 +115,7 @@ export const avalanchePace = (
  * ends the run on a catch) and the scene (which shows it) both read it from.
  */
 export const runChase = (
-  race: Pick<RaceState, "startedAt" | "done" | "bestAtStart">,
+  race: Pick<RaceState, "startedAt" | "counted" | "bestAtStart">,
   difficulty: Difficulty,
   at: number,
 ): Avalanche =>
@@ -133,9 +133,9 @@ export const leadPips = (chase: Pick<Avalanche, "lead">): number =>
 export const inDanger = (chase: Pick<Avalanche, "lead" | "caughtAt">) =>
   chase.caughtAt == null && leadPips(chase) <= AVALANCHE.dangerPips;
 
-/** The words typed right in a row up to the last one finished; 0 after a wrong one. */
-export const streakOf = (done: readonly { right: boolean }[]): number =>
-  done.length - 1 - done.findLastIndex((d) => !d.right);
+/** The words typed right in a row up to the last one counted; 0 after a wrong one. */
+export const streakOf = (counted: readonly { right: boolean }[]): number =>
+  counted.length - 1 - counted.findLastIndex((c) => !c.right);
 
 /** Stik's pose on the sledge, a tag of the sprite sheet. */
 export type SledPose = "ride" | "cheer" | "stumble" | "tumble" | "dusted";
@@ -146,7 +146,7 @@ export type SledPose = "ride" | "cheer" | "stumble" | "tumble" | "dusted";
  * right; otherwise riding. ("dusted" is game over's, beside the wave.)
  */
 export function sledPose(
-  race: Pick<RaceState, "done" | "words" | "typed" | "composing">,
+  race: Pick<RaceState, "done" | "counted" | "words" | "typed" | "composing">,
   caughtAt: number | null,
   at: number,
 ): SledPose {
@@ -158,7 +158,7 @@ export function sledPose(
   const slip = wordMarks(shown, race.typed, race.composing).some(
     (c) => c.mark === "wrong" || c.mark === "extra",
   );
-  const last = race.done.at(-1);
+  const last = race.counted.at(-1);
   const recent = last != null && at - last.endedAt < AVALANCHE.poseMs;
 
   if (slip || (recent && !last.right)) {

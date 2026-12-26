@@ -17,9 +17,9 @@ import { type SoundName, WORD_RIGHT_STEPS } from "./soundBank.ts";
 export interface AvalancheSoundView {
   phase: RaceState["phase"];
   count: number;
-  /** Words finished so far. */
+  /** Words counted so far. */
   finished: number;
-  /** Words typed right in a row up to the last one finished; 0 after a wrong one. */
+  /** Words typed right in a row up to the last one counted; 0 after a wrong one. */
   streak: number;
   checkpoint: number;
   /** The rumble's beat, counted from GO, while the snow is close; null while it isn't. */
@@ -40,8 +40,8 @@ export function avalancheSoundView(
   return {
     phase,
     count: state.count,
-    finished: state.done.length,
-    streak: streakOf(state.done),
+    finished: state.counted.length,
+    streak: streakOf(state.counted),
     checkpoint: chase.checkpoint,
     rumble:
       phase === "playing" && inDanger(chase)
@@ -66,6 +66,10 @@ const asDuel = (v: AvalancheSoundView): SoundView => ({
 const wordRight = (streak: number): SoundName =>
   WORD_RIGHT_STEPS.at((streak - 1) % WORD_RIGHT_STEPS.length) ??
   WORD_RIGHT_STEPS[0];
+
+/** Whether one of the last `fresh` words made a streak; several count at once when a keyboard hands over a whole phrase (#1375). */
+const madeStreak = (streak: number, fresh: number): boolean =>
+  streak >= AVALANCHE.streakEvery && streak % AVALANCHE.streakEvery < fresh;
 
 /**
  * The sounds to play now that the run shows `next` instead of `prev`, each
@@ -92,7 +96,7 @@ export function avalancheSounds(
     } else {
       sounds.push(wordRight(next.streak));
 
-      if (next.streak % AVALANCHE.streakEvery === 0) {
+      if (madeStreak(next.streak, next.finished - prev.finished)) {
         sounds.push("streak");
       }
     }

@@ -26,6 +26,8 @@ export interface RacePiece {
   promptId: string;
   /** Its words as shown, split on spaces; a piece is finished with its last one. */
   words: string[];
+  /** A sentence written without spaces: the words (its `tiles`) its one typed word counts as (#1375). */
+  tiles?: string[];
   /** A sentence's meaning in the base language; absent for a word, whose meaning is its item's. */
   translation?: string;
 }
@@ -47,6 +49,7 @@ const gapPiece = (gap: GapPrompt): RacePiece => ({
   itemId: gap.tests,
   promptId: gap.id,
   words: typedWords(fullSentence(gap)),
+  ...(gap.tiles && { tiles: gap.tiles }),
   translation: gap.translation,
 });
 

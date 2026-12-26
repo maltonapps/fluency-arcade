@@ -1,9 +1,9 @@
 /**
  * Unit tests for what Avalanche run's scene shows at a moment: the chase,
  * Stik's pose, STEEPER!, CAUGHT!, the lead meter, the snow close, the +1,
- * the streak chip and GO's puff. A guest's run at NORMAL: the wave gains 25
- * words a minute, so with nothing typed it catches Stik's 6-word lead 14.4 s
- * after GO.
+ * the streak chip and GO's puff. A guest's run at NORMAL: the wave gains 15
+ * words a minute, a fifth more from 20 s, so with nothing typed it catches
+ * Stik's 6-word lead 23.3 s after GO.
  *
  *   pnpm test
  */
@@ -11,16 +11,16 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import { avalancheView } from "./avalancheView.ts";
-import { initialRace, type RaceState } from "./race.ts";
+import { initialRace, raceReducer, type RaceState } from "./race.ts";
 
-/** A run that started at 0, with words finished right or wrong at these times. */
+/** A run that started at 0, with words counted right or wrong at these times. */
 const playing = (
-  done: { right: boolean; endedAt: number }[] = [],
+  words: { right: boolean; endedAt: number }[] = [],
   more: Partial<RaceState> = {},
 ): RaceState => ({
   ...initialRace(),
   phase: "playing",
-  done: done.map((d) => ({ ...d, typed: "", startedAt: d.endedAt })),
+  counted: words.map((w, word) => ({ ...w, word, part: 0 })),
   ...more,
 });
 
@@ -65,19 +65,38 @@ describe("avalancheView", () => {
     assert.equal(view(state, 1_200).pose, "stumble");
   });
 
+  it("pulls Stik ahead within a sentence written without spaces (#1375)", () => {
+    const tiles = ["今日", "は", "何曜日", "ですか。"];
+    const start = playing([], {
+      words: [{ text: tiles.join(""), parts: tiles, piece: 0 }],
+    });
+    const typed = (value: string, at: number, state: RaceState) =>
+      raceReducer(state, { type: "input", value, composing: "", at });
+    const one = typed("今日", 8_000, start);
+    const two = typed("今日は", 8_400, one);
+
+    // 8 s at 15 words a minute gains 2 words; each word typed wins one back.
+    assert.equal(view(start, 8_000).chase.lead, 4 / 6);
+    assert.equal(view(one, 8_000).chase.lead, 5 / 6);
+    assert.deepEqual(view(one, 8_100).word, { key: 1, right: true });
+    assert.equal(view(one, 8_100).pose, "cheer");
+    assert.deepEqual(view(two, 8_400).word, { key: 2, right: true });
+    assert.equal(view(two, 8_400).pips, 6);
+  });
+
   it("shows the snow close at two pips or fewer", () => {
-    // 10 s gains 4.2 words of 6: under two left.
-    const v = view(playing(), 10_000);
+    // 16.5 s gains 4.1 words of 6: under two left.
+    const v = view(playing(), 16_500);
 
     assert.equal(v.pips, 2);
     assert.equal(v.danger, true);
-    assert.equal(view(playing(), 8_000).danger, false);
+    assert.equal(view(playing(), 15_000).danger, false);
   });
 
   it("pops CAUGHT! once the wave reaches Stik, who tumbles", () => {
-    const v = view(playing(), 14_500);
+    const v = view(playing(), 23_400);
 
-    assert.equal(Math.round(v.chase.caughtAt ?? 0), 14_400);
+    assert.equal(Math.round(v.chase.caughtAt ?? 0), 23_333);
     assert.equal(v.popped, true);
     assert.equal(v.pose, "tumble");
     assert.equal(v.danger, false);
@@ -109,10 +128,10 @@ describe("avalancheView", () => {
   });
 
   it("stands at the run's stop at game over, with nothing moving over it", () => {
-    const over = playing([], { phase: "gameOver", stoppedAt: 14_400 });
+    const over = playing([], { phase: "gameOver", stoppedAt: 23_334 });
     const v = view(over, 60_000);
 
-    assert.equal(Math.round(v.chase.caughtAt ?? 0), 14_400);
+    assert.equal(Math.round(v.chase.caughtAt ?? 0), 23_333);
     assert.equal(v.pose, "ride");
     assert.equal(v.popped, false);
   });
