@@ -117,7 +117,7 @@ export const pickPixelFont = (
     whole: true,
   }));
 
-/** The width of the longest word of `names` in the bold pixel font's capitals, estimated: a column at least this wide breaks none of them. */
+/** The width of the longest word of `names` in the bold pixel font's capitals, estimated: a column at least this wide breaks none of them. A Korean name counts whole, as Android breaks one between any two syllables. */
 export const longestWord = (
   names: readonly string[],
   font: number,
@@ -126,7 +126,9 @@ export const longestWord = (
   Math.ceil(
     Math.max(
       ...names
-        .flatMap((name) => name.split(" "))
+        .flatMap((name) =>
+          /\p{Script=Hangul}/u.test(name) ? [name] : name.split(" "),
+        )
         .map((word) =>
           graphemes(word).reduce((w, g) => w + pixelEms(g) * font + spacing, 0),
         ),

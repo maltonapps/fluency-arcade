@@ -82,7 +82,8 @@ describe("longestWord", () => {
       ["AU RESTAURANT", 94.4],
       ["W RESTAURACJI", 100.4],
       ["レストランで", 90],
-      ["버스 정류장에서", 75],
+      // Android breaks Korean between any two syllables, so the whole name.
+      ["버스 정류장에서", 108.8],
       ["在公交车站", 75],
     ] as const) {
       const width = longest("CAFÉ", name);
