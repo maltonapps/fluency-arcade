@@ -6,6 +6,12 @@
  * loadable by `node --test`.
  */
 import { RULES } from "../../../config/game.ts";
+import {
+  NOT_SAVED_YET,
+  type SaveAction,
+  type SavedGame,
+  withSave,
+} from "../../../features/duel/gameSave.ts";
 import type { Phase, ReadyAction } from "../../types.ts";
 import type { RacePiece } from "./raceText.ts";
 import { isRightWord, rightParts, splitTyped } from "./raceWord.ts";
@@ -37,7 +43,7 @@ interface CountedWord {
   endedAt: number;
 }
 
-export interface RaceState {
+export interface RaceState extends SavedGame {
   phase: RacePhase;
   /** The countdown's number; 0 is GO. */
   count: number;
@@ -61,7 +67,6 @@ export interface RaceState {
   bestAtStart: number | null;
   /** When the run stopped (the snow caught Avalanche run's Stik); null while it hasn't. */
   stoppedAt: number | null;
-  newBest: boolean;
 }
 
 export type RaceAction =
@@ -74,6 +79,7 @@ export type RaceAction =
   | { type: "enter"; at: number }
   | { type: "stop"; at: number }
   | { type: "timeUp" }
+  | SaveAction
   | ReadyAction;
 
 export function initialRace(): RaceState {
@@ -91,7 +97,7 @@ export function initialRace(): RaceState {
     best: null,
     bestAtStart: null,
     stoppedAt: null,
-    newBest: false,
+    ...NOT_SAVED_YET,
   };
 }
 
@@ -206,6 +212,9 @@ export function raceReducer(state: RaceState, action: RaceAction): RaceState {
 
       return { ...initialRace(), best: state.best, phase: "countdown" };
 
+    case "save":
+      return withSave(state, action);
+
     case "ready":
       return state.phase === "idle"
         ? state
@@ -274,13 +283,10 @@ export function raceReducer(state: RaceState, action: RaceAction): RaceState {
 
       const { wpm } = raceScore(state);
 
-      const newBest = state.best != null && wpm > state.best;
-
       return {
         ...state,
         phase: "gameOver",
-        best: newBest ? wpm : state.best,
-        newBest,
+        beatsBest: state.best != null && wpm > state.best,
       };
     }
 

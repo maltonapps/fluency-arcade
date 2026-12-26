@@ -5,9 +5,8 @@ import {
 } from "@fluency-arcade/core/game/minigames/listening/danceOff";
 import { useTranslations } from "next-intl";
 
+import { NewBest } from "@/features/duel/NewBest";
 import type { ArcadeResultProps } from "@/game/types";
-
-import go from "@/features/duel/gameOver.module.css";
 
 import d from "./danceOff.module.css";
 
@@ -22,7 +21,7 @@ export function DanceOffResult({ state }: ArcadeResultProps) {
           score: padScore(state.score),
           stage: state.stage,
         })}
-        {state.newBest && <span className={go.newBest}>{t("newBest")}</span>}
+        <NewBest state={state} />
       </span>
       <span>
         {t("danceOff.resultBeat", {

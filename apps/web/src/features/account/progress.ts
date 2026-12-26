@@ -41,23 +41,22 @@ export function getBest(packId: string, minigameId: string): number | null {
   return bestIn(progress, packId, minigameId);
 }
 
-/** A finished duel's score: sent to the server if it may be a new best. */
-export function recordBest(packId: string, minigameId: string, score: number) {
-  if (!sendsBest(progress, packId, minigameId, score)) {
-    return;
+/** A finished game's score offered as the account's best. */
+export type OfferedBest = { packId: string; minigameId: string; score: number };
+
+/** A finished game's score as it goes to the server; null when it can't be a new best. */
+export const offeredBest = (best: OfferedBest): OfferedBest | null =>
+  sendsBest(progress, best.packId, best.minigameId, best.score) ? best : null;
+
+/** Sends an offered best, and raises the one held here once it is saved. False when no account took it; rejects offline. */
+export async function saveBest(best: OfferedBest): Promise<boolean> {
+  const saved = await saveAccountBest(best);
+
+  if (saved) {
+    progress = withBest(progress, best.packId, best.minigameId, best.score);
   }
 
-  progress = withBest(progress, packId, minigameId, score);
-
-  const save = async () => {
-    try {
-      await saveAccountBest({ packId, minigameId, score });
-    } catch {
-      // Offline or signed out elsewhere: the score shows this session only.
-    }
-  };
-
-  void save();
+  return saved;
 }
 
 /** Whether a duel with this many rounds goes to word history: signed in, and at least one round. */

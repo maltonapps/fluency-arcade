@@ -17,6 +17,7 @@ import { useId } from "react";
 import { TickIcon } from "@/components/icons/MarkIcons";
 import { LangSpan, wordBreakStyle } from "@/components/LangSpan";
 import { Stik } from "@/features/coach/Stik.tsx";
+import { NewBest } from "@/features/duel/NewBest";
 import { MissLine } from "@/features/duel/ReviewList";
 import type { ArcadeResultProps } from "@/game/types";
 
@@ -109,7 +110,7 @@ export function TicketResult({ state }: ArcadeResultProps) {
   return (
     <>
       {t("numbers.result", { score: padScore(state.score), served })}
-      {state.newBest && <span className={o.newBest}>{t("newBest")}</span>}
+      <NewBest state={state} />
     </>
   );
 }

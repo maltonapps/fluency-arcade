@@ -33,7 +33,8 @@ export interface CoachGame {
   startedAt: number;
   /** Each round played, in order: the item it asked and whether it was right. */
   rounds: { itemId: string; right: boolean }[];
-  newBest: boolean;
+  /** Null while the save a new best hangs on is on its way: the tip waits for it. */
+  newBest: boolean | null;
   /** A daily challenge that asked all of its items: how many it asked. Null for any other game. */
   dailyDone: number | null;
 }
@@ -89,7 +90,7 @@ export function GameOverCoach({
     {
       minigame,
       rounds,
-      newBest,
+      newBest: newBest ?? true,
       daily:
         daily === undefined && dailyDone != null
           ? { total: dailyDone, streak: 1 }
@@ -98,7 +99,10 @@ export function GameOverCoach({
     totals === undefined ? {} : totals,
   );
   const known =
-    totals !== undefined && reads !== undefined && daily !== undefined;
+    totals !== undefined &&
+    reads !== undefined &&
+    daily !== undefined &&
+    newBest !== null;
   const note = "itemId" in tip ? (reads?.notes[tip.itemId] ?? null) : null;
   const reserve = lineFor(tip, pack, game, note, t);
   const line = known ? reserve : null;

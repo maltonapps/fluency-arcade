@@ -23,6 +23,7 @@ export function DuelPlay({
   daily,
   dailyLoad,
   onStart,
+  onRetrySave,
   onSubmit,
   onSpoken,
   settings,
@@ -38,6 +39,8 @@ export function DuelPlay({
   daily: boolean;
   dailyLoad: DailyLoad | undefined;
   onStart: () => void;
+  /** Game over's TRY AGAIN, when the duel wasn't saved. */
+  onRetrySave: () => void;
   onSubmit: (answer: string, itemId?: string) => void;
   onSpoken: () => void;
   /** An arcade game's row under START (`ReadyChips`); none in a practice duel or the daily challenge. */
@@ -79,6 +82,7 @@ export function DuelPlay({
         daily={daily}
         dailyLoad={dailyLoad}
         onStart={onStart}
+        onRetrySave={onRetrySave}
         onMenu={onMenu}
         onOpenSignIn={onOpenSignIn}
         result={arcade && <arcade.Result state={state} />}

@@ -18,8 +18,8 @@ import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useEffectEvent, useReducer, useRef } from "react";
 
-import { recordBest } from "@/features/account/progress";
-import { newDuelId, sendRecord } from "@/features/duel/history";
+import { newDuelId } from "@/features/duel/history";
+import { useGameSave } from "@/features/duel/useGameSave";
 import { WORDBOOK_KEY } from "@/features/wordbook/wordbookQuery";
 import { WORD_STATS_KEY } from "@/features/wordbook/wordStats";
 import { useRoundClock } from "@/game/useRoundClock";
@@ -41,11 +41,12 @@ export function useRedPen(
   const [state, dispatch] = useReducer(redPenReducer, undefined, () =>
     initialRedPen(samplePenRound(pack, difficulty), best),
   );
+  const { save, retry } = useGameSave(dispatch);
   const stateRef = useRef(state);
   const drawRef = useRef<{ next: () => Round } | null>(null);
   const runIdRef = useRef<string | null>(null);
   const packId = pack.meta.id;
-  const { phase, score } = state;
+  const { phase } = state;
 
   useEffect(() => {
     stateRef.current = state;
@@ -70,13 +71,6 @@ export function useRedPen(
 
   const fuseLit = useRoundClock({ state, dispatch, begin, advance });
 
-  useEffect(() => {
-    // Every run's score is offered; progress sends it if it may be a new best.
-    if (phase === "gameOver") {
-      recordBest(packId, RED_PEN_ID, score);
-    }
-  }, [phase, score, packId]);
-
   // Word history: each run is sent once, at game over or when the player
   // leaves it (ADR 0008). The id is set at GO and cleared once sent.
   const queryClient = useQueryClient();
@@ -88,23 +82,25 @@ export function useRedPen(
     }
 
     runIdRef.current = null;
-    const record = redPenRecord(
-      id,
-      packId,
-      stateRef.current,
-      performance.now(),
-    );
-    const settle = async () => {
-      await sendRecord(record);
-      // The Wordbook's open rows ask the round log again for this run's
-      // answers, and the next word mix reads the Wordbook as it now stands.
-      await Promise.all([
-        queryClient.invalidateQueries({ queryKey: [WORD_STATS_KEY] }),
-        queryClient.invalidateQueries({ queryKey: [WORDBOOK_KEY] }),
-      ]);
-    };
+    const run = stateRef.current;
 
-    void settle();
+    save({
+      startedAt: run.startedAt,
+      record: redPenRecord(id, packId, run, performance.now()),
+      // Every finished run's score is offered; it is sent if it may be a new best.
+      best:
+        run.phase === "gameOver"
+          ? { packId, minigameId: RED_PEN_ID, score: run.score }
+          : null,
+      after: async () => {
+        // The Wordbook's open rows ask the round log again for this run's
+        // answers, and the next word mix reads the Wordbook as it now stands.
+        await Promise.all([
+          queryClient.invalidateQueries({ queryKey: [WORD_STATS_KEY] }),
+          queryClient.invalidateQueries({ queryKey: [WORDBOOK_KEY] }),
+        ]);
+      },
+    });
   };
   const sendFromEffect = useEffectEvent(send);
 
@@ -140,5 +136,14 @@ export function useRedPen(
     ? { ...state, round: sample, fuseMs: dealtFuse(state.minigame, 1, sample) }
     : state;
 
-  return { state: shown, fuseLit, start, toReady, tap, allGood, fix };
+  return {
+    state: shown,
+    fuseLit,
+    start,
+    retrySave: retry,
+    toReady,
+    tap,
+    allGood,
+    fix,
+  };
 }

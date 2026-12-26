@@ -871,20 +871,45 @@ describe("an account's best", () => {
 });
 
 describe("a run started with the account's best", () => {
-  it("marks no new best for a run under it", () => {
+  /** A run over with a score of 3, four Wordbies in. */
+  const over = (best: number) => {
     const actions: WordbiesAction[] = [
       ...started,
-      { type: "spawn", round: round("a"), at: 0 },
-      { type: "answer", hit: 1, given: "a!", at: 100 },
-      { type: "spawn", round: round("b"), at: 100 },
-      { type: "spawn", round: round("c"), at: 100 },
-      { type: "spawn", round: round("d"), at: 100 },
-      { type: "clock", at: 100 + WORDBIES.walkMs },
+      ...["a", "b", "c", "d"].map((id, i) => ({
+        type: "spawn" as const,
+        round: round(id),
+        at: i * WORDBIES.spawnGapMs,
+      })),
     ];
-    const state = actions.reduce(wordbiesReducer, initialWordbies(2));
+    const run = actions.reduce(wordbiesReducer, initialWordbies(best));
 
-    assert.equal(state.best, 2);
-    assert.equal(state.newBest, false);
+    return wordbiesReducer(
+      { ...run, score: 3 },
+      { type: "clock", at: 2 * WORDBIES.spawnGapMs + WORDBIES.walkMs },
+    );
+  };
+
+  it("doesn't beat it with a run under it", () => {
+    const { phase, best, beatsBest } = over(4);
+
+    assert.deepEqual([phase, best, beatsBest], ["gameOver", 4, false]);
+  });
+
+  it("beats it with a run over it, told once the run is saved", () => {
+    const beaten = over(2);
+
+    assert.deepEqual(
+      [beaten.beatsBest, beaten.newBest, beaten.best],
+      [true, false, 2],
+    );
+    const saved = wordbiesReducer(beaten, {
+      type: "save",
+      step: "done",
+      game: beaten.startedAt,
+      best: 3,
+    });
+
+    assert.deepEqual([saved.newBest, saved.best], [true, 3]);
   });
 
   it("keeps a guest's best null", () => {

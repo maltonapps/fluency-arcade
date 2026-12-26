@@ -11,9 +11,12 @@ import { langText } from "@fluency-arcade/core/game/types";
 import type { LanguagePack, Scene } from "@fluency-arcade/core/packs/types";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
+import { type RefObject, useRef } from "react";
 
 import { LangSpan } from "../../components/LangSpan";
 import { Button, buttonClass } from "../../components/ui/Button";
+import { NotSaved } from "../duel/NotSaved";
+import { useFocusAfterSave } from "../duel/useFocusAfterSave";
 import { LineSquares } from "./LineSquares";
 import { ArrowIcon } from "./StoryGlyphs";
 
@@ -33,6 +36,7 @@ export function StoryGameOver({
   difficulty,
   nextSceneId,
   onStart,
+  onRetrySave,
 }: {
   state: DuelState;
   pack: LanguagePack;
@@ -40,13 +44,18 @@ export function StoryGameOver({
   difficulty: StoryDifficulty;
   nextSceneId: string | null;
   onStart: () => void;
+  /** TRY AGAIN, when the game wasn't saved. */
+  onRetrySave: () => void;
 }) {
   const t = useTranslations();
+  const actionsRef = useRef<HTMLDivElement>(null);
   const cleared = state.hearts.you > 0;
   const squares = progressSquares(state);
   const right = squares.filter((s) => s === "right").length;
   const { target } = pack.meta;
   const phrase = cleared ? pack.feedback.stageClear : pack.feedback.gameOver;
+
+  useFocusAfterSave(state.save, actionsRef);
 
   return (
     <div className={o.over} role="status">
@@ -74,8 +83,10 @@ export function StoryGameOver({
           sceneId={scene.id}
           nextSceneId={nextSceneId}
           onStart={onStart}
+          actionsRef={actionsRef}
         />
       </div>
+      <NotSaved save={state.save} onRetry={onRetrySave} />
       <div className={o.lines}>
         <LineSquares
           className={o.squares}
@@ -111,17 +122,19 @@ function OverActions({
   sceneId,
   nextSceneId,
   onStart,
+  actionsRef,
 }: {
   cleared: boolean;
   sceneId: string;
   nextSceneId: string | null;
   onStart: () => void;
+  actionsRef: RefObject<HTMLDivElement | null>;
 }) {
   const t = useTranslations();
   const next = cleared && nextSceneId;
 
   return (
-    <div className={o.actions}>
+    <div ref={actionsRef} className={o.actions}>
       {next && (
         <Link
           ref={focusOnMount}

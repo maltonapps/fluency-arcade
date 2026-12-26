@@ -20,8 +20,8 @@ import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useEffectEvent, useReducer, useRef, useState } from "react";
 
-import { recordBest } from "@/features/account/progress";
-import { newDuelId, sendRecord } from "@/features/duel/history";
+import { newDuelId } from "@/features/duel/history";
+import { useGameSave } from "@/features/duel/useGameSave";
 import { WORDBOOK_KEY } from "@/features/wordbook/wordbookQuery";
 import { WORD_STATS_KEY } from "@/features/wordbook/wordStats";
 import { useRoundClock } from "@/game/useRoundClock";
@@ -44,6 +44,7 @@ export function useRoadSigns(
   const [state, dispatch] = useReducer(roadSignsReducer, undefined, () =>
     initialRoadSigns(sampleSign(pack), best),
   );
+  const { save, retry } = useGameSave(dispatch);
   const stateRef = useRef(state);
   const drawRef = useRef<{ next: () => Round[] } | null>(null);
   const runIdRef = useRef<string | null>(null);
@@ -53,7 +54,7 @@ export function useRoadSigns(
   const unseenRef = useRef(false);
   const [showing, setShowing] = useState(0);
   const packId = pack.meta.id;
-  const { phase, step, turn, signs, signMs, score } = state;
+  const { phase, step, turn, signs, signMs } = state;
 
   useEffect(() => {
     stateRef.current = state;
@@ -145,13 +146,6 @@ export function useRoadSigns(
     return () => window.clearTimeout(t);
   }, [phase, step, turn, signs, signMs, last, showing]);
 
-  useEffect(() => {
-    // Every run's score is offered; progress sends it if it may be a new best.
-    if (phase === "gameOver") {
-      recordBest(packId, ROAD_SIGNS_ID, score);
-    }
-  }, [phase, score, packId]);
-
   // Word history: each run is sent once, at game over or when the player
   // leaves it (ADR 0008). The id is set at GO and cleared once sent.
   const queryClient = useQueryClient();
@@ -164,23 +158,25 @@ export function useRoadSigns(
 
     runIdRef.current = null;
     heldRef.current = false;
-    const record = roadSignsRecord(
-      id,
-      packId,
-      stateRef.current,
-      performance.now(),
-    );
-    const settle = async () => {
-      await sendRecord(record);
-      // The Wordbook's open rows ask the round log again for this run's
-      // answers, and the next word mix reads the Wordbook as it now stands.
-      await Promise.all([
-        queryClient.invalidateQueries({ queryKey: [WORD_STATS_KEY] }),
-        queryClient.invalidateQueries({ queryKey: [WORDBOOK_KEY] }),
-      ]);
-    };
+    const run = stateRef.current;
 
-    void settle();
+    save({
+      startedAt: run.startedAt,
+      record: roadSignsRecord(id, packId, run, performance.now()),
+      // Every finished run's score is offered; it is sent if it may be a new best.
+      best:
+        run.phase === "gameOver"
+          ? { packId, minigameId: ROAD_SIGNS_ID, score: run.score }
+          : null,
+      after: async () => {
+        // The Wordbook's open rows ask the round log again for this run's
+        // answers, and the next word mix reads the Wordbook as it now stands.
+        await Promise.all([
+          queryClient.invalidateQueries({ queryKey: [WORD_STATS_KEY] }),
+          queryClient.invalidateQueries({ queryKey: [WORDBOOK_KEY] }),
+        ]);
+      },
+    });
   };
   const sendFromEffect = useEffectEvent(send);
 
@@ -211,5 +207,13 @@ export function useRoadSigns(
     ? { ...state, difficulty, signMs: signTime(1, difficulty) }
     : state;
 
-  return { state: shown, showing, fuseLit, start, toReady, pick };
+  return {
+    state: shown,
+    showing,
+    fuseLit,
+    start,
+    retrySave: retry,
+    toReady,
+    pick,
+  };
 }

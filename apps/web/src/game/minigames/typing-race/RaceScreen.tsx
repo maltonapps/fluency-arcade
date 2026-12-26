@@ -44,12 +44,16 @@ export function RaceScreen({
 }: MinigameScreenProps) {
   const { point } = useChosenGrammar(pack);
   // A grammar point from a Learn page deals only its own sentences (#1031).
-  const { state, now, secondsSurvived, start, toReady, type, enter } = useRace(
-    pack,
-    difficulty,
-    book,
-    point?.id,
-  );
+  const {
+    state,
+    now,
+    secondsSurvived,
+    start,
+    retrySave,
+    toReady,
+    type,
+    enter,
+  } = useRace(pack, difficulty, book, point?.id);
   const tip = useKeyboardTip(
     TYPES_ANSWERS,
     answerLang(pack.meta.target),
@@ -95,6 +99,7 @@ export function RaceScreen({
             pack={pack}
             signedIn={account.user != null}
             onStart={tip.onStart}
+            onRetrySave={retrySave}
             onOpenSignIn={onOpenSignIn}
           />
         ) : (

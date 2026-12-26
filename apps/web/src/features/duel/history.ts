@@ -1,20 +1,13 @@
 import type { DailyStatus } from "@fluency-arcade/core/features/daily/daily";
-import { duelRecordOf } from "@fluency-arcade/core/features/duel/duelRecord";
 import type { MissedLists } from "@fluency-arcade/core/features/study/missedLists";
-import type { DuelState } from "@fluency-arcade/core/game/duel";
 import type { DueCard } from "@fluency-arcade/core/game/fsrs/dueCards";
-import type { MinigameId } from "@fluency-arcade/core/game/minigames/shared/ids";
-import type {
-  AnswerBy,
-  Direction,
-  PromptKind,
-} from "@fluency-arcade/core/game/types";
+import type { PromptKind } from "@fluency-arcade/core/game/types";
 
 import type { DuelRecord } from "@/server/duelSchema";
 import { recordDuel } from "@/server/history";
 import { loadDaily, loadDueCards, loadMissedLists } from "@/server/reads";
 
-import { recordsDuel } from "../account/progress";
+import { type OfferedBest, recordsDuel, saveBest } from "../account/progress";
 
 /** A random v4 uuid; crypto.randomUUID needs a secure context, which a LAN address isn't. */
 export function newDuelId(): string {
@@ -32,7 +25,7 @@ export function newDuelId(): string {
 }
 
 /** Duels on their way to word history; the missed list waits for them. */
-const sending = new Set<Promise<void>>();
+const sending = new Set<Promise<boolean>>();
 
 /** Resolves once every duel still being sent is in word history. */
 export async function duelsSent(): Promise<void> {
@@ -96,52 +89,51 @@ export async function loadDailyStatus(
 }
 
 /**
- * Send a finished or abandoned duel to the account's word history (ADR 0008).
- * A guest sends nothing, and a duel with no rounds isn't kept.
+ * Send a duel already shaped as word history keeps it (ADR 0008). A guest
+ * sends nothing, and a duel with no rounds isn't kept. Never rejects.
  */
-export function sendDuel(
-  id: string,
-  meta: {
-    packId: string;
-    minigameId: MinigameId;
-    direction: Direction | null;
-    daily?: { day: string };
-    answerBy?: AnswerBy;
-  },
-  state: DuelState,
-  endedAt: number,
-): Promise<void> {
-  const record: DuelRecord = duelRecordOf(id, meta, state, endedAt);
-
-  return sendRecord(record);
-}
+export const sendRecord = (record: DuelRecord) => sendGame(record, null);
 
 /**
- * Send a duel already shaped as word history keeps it (a Typing race run).
- * A guest sends nothing, and a duel with no rounds isn't kept. Never rejects.
+ * Send a finished or abandoned game to the account: its duel for word history
+ * (ADR 0008; null for a game that keeps none, and not sent for a guest or
+ * with no rounds), then its score as the account's best (null when it can't
+ * be one). Sent again after a failure, the duel's id keeps it to one. Never
+ * rejects: false when some of it wasn't saved.
  */
-export function sendRecord(record: DuelRecord): Promise<void> {
-  if (!recordsDuel(record.rounds.length)) {
-    return Promise.resolve();
+export function sendGame(
+  record: DuelRecord | null,
+  best: OfferedBest | null,
+): Promise<boolean> {
+  const duel = record && recordsDuel(record.rounds.length) ? record : null;
+
+  if (!duel && !best) {
+    return Promise.resolve(true);
   }
 
-  const sent = deliver(record);
+  const sent = deliver(duel, best);
 
   void track(sent);
 
   return sent;
 }
 
-async function deliver(record: DuelRecord): Promise<void> {
+async function deliver(
+  duel: DuelRecord | null,
+  best: OfferedBest | null,
+): Promise<boolean> {
   try {
-    await recordDuel(record);
+    return (
+      (!duel || (await recordDuel(duel))) && (!best || (await saveBest(best)))
+    );
   } catch {
-    // Offline or signed out elsewhere: this duel isn't kept.
+    // Offline: game over says the game wasn't saved, with TRY AGAIN.
+    return false;
   }
 }
 
-/** Holds a send in `sending` until it is in; `deliver` never rejects. */
-async function track(sent: Promise<void>) {
+/** Holds a send in `sending` until it has ended; `deliver` never rejects. */
+async function track(sent: Promise<boolean>) {
   sending.add(sent);
   await sent;
   sending.delete(sent);

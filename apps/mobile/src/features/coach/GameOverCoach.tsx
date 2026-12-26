@@ -32,7 +32,11 @@ export function GameOverCoach({
   pack,
 }: {
   /** The game just played (a duel or a Typing race run): when it started, each round's item and whether it was right, and whether it beat the best. */
-  game: Omit<GameOverGame, "daily"> & { startedAt: number };
+  game: Omit<GameOverGame, "daily" | "newBest"> & {
+    startedAt: number;
+    /** Null while the save a new best hangs on is on its way: the tip waits for it. */
+    newBest: boolean | null;
+  };
   pack: LanguagePack;
 }) {
   const t = useTranslations();
@@ -42,10 +46,13 @@ export function GameOverCoach({
   const { data } = useQuery(
     gameOverReadsQuery(pack.meta.id, missed, startedAt),
   );
-  const known = missed.length === 0 || data !== undefined;
+  const known = newBest !== null && (missed.length === 0 || data !== undefined);
   // Until the misses are in, the tip they will most likely give (a word missed for the first time) holds the row's size.
   const totals = data?.totals ?? {};
-  const tip = gameOverTip({ minigame, rounds, newBest, daily: null }, totals);
+  const tip = gameOverTip(
+    { minigame, rounds, newBest: newBest ?? true, daily: null },
+    totals,
+  );
   const note = "itemId" in tip ? (data?.notes[tip.itemId] ?? null) : null;
   const line = lineFor(tip, pack, startedAt, note, t);
   const key = known ? JSON.stringify(line.tip) : null;

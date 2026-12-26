@@ -13,8 +13,8 @@ import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useEffectEvent, useReducer, useRef } from "react";
 
-import { recordBest } from "@/features/account/progress";
-import { newDuelId, sendRecord } from "@/features/duel/history";
+import { newDuelId } from "@/features/duel/history";
+import { useGameSave } from "@/features/duel/useGameSave";
 import { WORD_STATS_KEY } from "@/features/wordbook/wordStats";
 
 /** The run clock's beat: how often the time bar, TIME UP and the next bowl are checked. */
@@ -41,10 +41,11 @@ export function useLetterSoup(
   best: number | null,
 ) {
   const [state, dispatch] = useReducer(soupReducer, best, initialSoup);
+  const { save, retry } = useGameSave(dispatch);
   const stateRef = useRef(state);
   const runRef = useRef<Run | null>(null);
   const packId = pack.meta.id;
-  const { phase, count, score } = state;
+  const { phase, count } = state;
 
   useEffect(() => {
     stateRef.current = state;
@@ -114,41 +115,36 @@ export function useLetterSoup(
   // leaves it (ADR 0008). The run's id is cleared once sent.
   const queryClient = useQueryClient();
   const send = () => {
-    const run = runRef.current;
+    const id = runRef.current?.id;
 
-    if (!run) {
+    if (!id) {
       return;
     }
 
     runRef.current = null;
-    const record = soupRecord(
-      run.id,
-      packId,
-      stateRef.current,
-      performance.now(),
-    );
+    const run = stateRef.current;
 
-    if (!record) {
-      return;
-    }
-
-    const settle = async () => {
-      await sendRecord(record);
-      // The Wordbook's open rows ask the round log again for this run's words.
-      await queryClient.invalidateQueries({ queryKey: [WORD_STATS_KEY] });
-    };
-
-    void settle();
+    save({
+      startedAt: run.startedAt,
+      record: soupRecord(id, packId, run, performance.now()),
+      // Every finished run's score is offered; it is sent if it may be a new best.
+      best:
+        run.phase === "gameOver"
+          ? { packId, minigameId: LETTER_SOUP_ID, score: run.score }
+          : null,
+      after: async () => {
+        // The Wordbook's open rows ask the round log again for this run's words.
+        await queryClient.invalidateQueries({ queryKey: [WORD_STATS_KEY] });
+      },
+    });
   };
   const sendFromEffect = useEffectEvent(send);
 
   useEffect(() => {
     if (phase === "gameOver") {
-      // Every run's score is offered; progress sends it if it may be a new best.
-      recordBest(packId, LETTER_SOUP_ID, score);
       sendFromEffect();
     }
-  }, [phase, score, packId]);
+  }, [phase]);
 
   // Leaving mid-run (BACK) unmounts the screen; a closed tab loses it.
   useEffect(() => () => sendFromEffect(), []);
@@ -169,5 +165,5 @@ export function useLetterSoup(
   /** Escape: lets go of the held letter. */
   const release = () => dispatch({ type: "release" });
 
-  return { state, start, toReady, press, release };
+  return { state, start, retrySave: retry, toReady, press, release };
 }

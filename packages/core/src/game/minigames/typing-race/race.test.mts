@@ -265,10 +265,18 @@ describe("the scores", () => {
         { type: "timeUp" },
       );
 
-    assert.equal(play(1).newBest, true);
-    assert.equal(play(1).best, 2);
-    assert.equal(play(2).newBest, false);
-    assert.equal(play(null).newBest, false);
+    assert.equal(play(1).beatsBest, true);
+    assert.equal(play(1).best, 1);
+    assert.equal(play(2).beatsBest, false);
+    assert.equal(play(null).beatsBest, false);
+    const saved = raceReducer(play(1), {
+      type: "save",
+      step: "done",
+      game: play(1).startedAt,
+      best: 2,
+    });
+
+    assert.deepEqual([saved.newBest, saved.best], [true, 2]);
   });
 
   it("keep the best the run started with, after a new best too", () => {
@@ -280,6 +288,7 @@ describe("the scores", () => {
       type("사과 학교 ", 1500),
       { type: "stop", at: 61_000 },
       { type: "timeUp" },
+      { type: "save", step: "done", game: 1000, best: 2 },
     );
 
     assert.equal(state.best, 2);

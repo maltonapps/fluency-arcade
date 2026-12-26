@@ -1,4 +1,3 @@
-import { danceOffSounds } from "@fluency-arcade/core/features/sound/arcadeDuelSounds";
 import {
   type DuelState,
   missesOf,
@@ -8,11 +7,7 @@ import {
   beatsPerMinute,
   bestCombo,
 } from "@fluency-arcade/core/game/minigames/listening/danceOff";
-import { danceAnswerBy } from "@fluency-arcade/core/game/minigames/listening/danceOffRounds";
-import {
-  duelDirection,
-  promptKindsOf,
-} from "@fluency-arcade/core/game/minigames/shared/ids";
+import { duelDirection } from "@fluency-arcade/core/game/minigames/shared/ids";
 import type {
   ArcadeBook,
   Difficulty,
@@ -20,26 +15,20 @@ import type {
   MinigameOptions,
 } from "@fluency-arcade/core/game/types";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
-import { useQuery } from "@tanstack/react-query";
 import { useTranslations } from "use-intl";
 
 import { Screen } from "@/components/Screen";
 import { ListeningChips } from "@/features/arcade/GameChips";
 import { LevelNudge } from "@/features/level-check/LevelNudge";
 import { DanceScene } from "@/game/minigames/listening/DanceScene";
-import {
-  MINIGAME_RULES,
-  type MobileRoundMinigameId,
-} from "@/game/minigames/mobileMinigames";
-import { useSoloDuel } from "@/game/useSoloDuel";
+import type { MobileRoundMinigameId } from "@/game/minigames/mobileMinigames";
 
-import { bestQuery } from "./accountSaves";
 import { DuelBoard } from "./DuelBoard";
 import { DuelFrame } from "./DuelFrame";
-import { dueQuery, missedQuery } from "./duelReads";
 import { GameOverPanel } from "./GameOverPanel";
 import { Hud } from "./Hud";
 import { HurtFlash } from "./HurtFlash";
+import { useAccountDuel } from "./useAccountDuel";
 import { useGameBack } from "./useGameBack";
 import { useSaveDuel } from "./useSaveGame";
 
@@ -76,24 +65,10 @@ export function Duel({
   // Dance-off as an arcade game has its chips on the ready screen; a practice duel has none.
   const arcade = dance && practice == null;
   const opts: MinigameOptions = { direction, difficulty, arcade: book };
-  // How Dance-off's difficulty has it answered, kept with its saved game (#1210).
-  const answerBy = dance ? danceAnswerBy(pack, opts) : undefined;
-  const kinds = promptKindsOf(minigameId, direction, answerBy);
-  // A practice duel has no best, and deals only its items, already counted as missed.
-  const { best, ...account } = useReads(packId, minigameId, kinds, !practice);
-  const { state, fuseLit, start, ready, submit, spoken } = useSoloDuel(
-    pack,
-    MINIGAME_RULES[minigameId],
-    opts,
-    best,
-    {
-      practice,
-      account,
-      sounds: dance ? danceOffSounds : undefined,
-    },
-  );
+  const { answerBy, state, fuseLit, start, ready, submit, spoken, onSaveStep } =
+    useAccountDuel(pack, minigameId, opts, practice);
 
-  const { leave } = useSaveDuel(
+  const { leave, retry } = useSaveDuel(
     {
       packId,
       minigameId,
@@ -101,6 +76,7 @@ export function Duel({
       answerBy,
     },
     state,
+    onSaveStep,
   );
   // Dance-off on the ARCADE list steps back to its settings; a practice duel has none.
   const { back, label } = useGameBack(state.phase, arcade, onBack, () => {
@@ -120,7 +96,13 @@ export function Duel({
       >
         <Hud state={state} arcade={dance} />
         {state.phase === "gameOver" ? (
-          <DuelOver state={state} pack={pack} arcade={arcade} onStart={start} />
+          <DuelOver
+            state={state}
+            pack={pack}
+            arcade={arcade}
+            onStart={start}
+            onRetrySave={retry}
+          />
         ) : (
           <DuelBoard
             state={state}
@@ -139,23 +121,6 @@ export function Duel({
   );
 }
 
-/** What the account has for a duel: its best score, and the due and last missed items of the prompt `kinds` it asks. */
-function useReads(
-  packId: string,
-  minigameId: MobileRoundMinigameId,
-  kinds: ReturnType<typeof promptKindsOf>,
-  enabled: boolean,
-) {
-  const { data: best = null } = useQuery({
-    ...bestQuery(packId, minigameId),
-    enabled,
-  });
-  const { data: due } = useQuery({ ...dueQuery(packId, kinds), enabled });
-  const { data: missed } = useQuery({ ...missedQuery(packId, kinds), enabled });
-
-  return { best, due, missed };
-}
-
 /**
  * Game over: Dance-off's floor over the panel, with its score, stage, best
  * combo and beat in the score's place, and the level check's nudge for an
@@ -166,11 +131,13 @@ function DuelOver({
   pack,
   arcade,
   onStart,
+  onRetrySave,
 }: {
   state: DuelState;
   pack: LanguagePack;
   arcade: boolean;
   onStart: () => void;
+  onRetrySave: () => void;
 }) {
   const t = useTranslations();
   const dance = state.minigame === "listening";
@@ -182,6 +149,7 @@ function DuelOver({
         state={state}
         pack={pack}
         onStart={onStart}
+        onRetrySave={onRetrySave}
         result={
           dance
             ? t("danceOff.result", {

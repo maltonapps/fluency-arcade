@@ -16,7 +16,7 @@ import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useEffectEvent, useReducer, useRef, useState } from "react";
 
-import { bestQuery, saveRace } from "@/features/duel/accountSaves";
+import { bestQuery, raceToSave } from "@/features/duel/accountSaves";
 import { missedQuery } from "@/features/duel/duelReads";
 import { useSaveGame } from "@/features/duel/useSaveGame";
 
@@ -58,13 +58,14 @@ export function useRace(
   }, [best]);
 
   const { hasRounds, offerBest } = raceSave(state);
-  const { leave } = useSaveGame(
+  const { leave, retry } = useSaveGame(
     {
       startedAt,
       played: hasRounds || offerBest,
       over: phase === "gameOver",
     },
-    (queryClient, endedAt) => saveRace(queryClient, packId, state, endedAt),
+    (queryClient, endedAt) => raceToSave(queryClient, packId, state, endedAt),
+    dispatch,
   );
 
   // Missed items read after GO are worked in from then on; an empty re-read
@@ -177,6 +178,7 @@ export function useRace(
     now: at,
     secondsSurvived,
     start,
+    retrySave: retry,
     toReady,
     type,
     enter,
