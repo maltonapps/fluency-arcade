@@ -571,7 +571,7 @@ signedIn("Matching Pairs", async ({ page, signedIn: player }) => {
 });
 
 test("Typing race", async ({ page }) => {
-  // The text's words, shown once the countdown is over.
+  // The text, empty for the countdown: its words come at GO.
   const text = page
     .locator("label")
     .filter({ hasText: en.race.textLabel })
@@ -579,7 +579,7 @@ test("Typing race", async ({ page }) => {
   const input = page.getByRole("textbox", { name: en.race.inputLabel });
 
   await startDuel(page, en.modes["typing-race"]);
-  await expect(text).toBeVisible();
+  await expect(text.locator(":scope > span").first()).toBeVisible();
   await expectHydrated(input);
   // Each word of the text is its own span.
   const first = await text.locator(":scope > span").first().innerText();
@@ -609,7 +609,7 @@ test("Avalanche run has no time limit: past 1:00 the slope keeps getting steeper
   const clock = page.getByRole("timer");
 
   await startDuel(page, en.modes["typing-race"]);
-  await expect(text).toBeVisible();
+  await expect(text.locator(":scope > span").first()).toBeVisible();
   await expectHydrated(input);
   // The clock holds between bursts, so each word lands when the test says.
   await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1000));
@@ -715,7 +715,7 @@ test("Avalanche run: the slope gets steeper, the lead meter empties, and the fir
   await expect(beat(en.countdownGo)).toBeVisible();
   await expect(meter(AVALANCHE.maxLead)).toBeHidden();
   await page.clock.fastForward(RULES.countdownGoMs);
-  await expect(text).toBeVisible();
+  await expect(text.locator(":scope > span").first()).toBeVisible();
   await expectHydrated(input);
   // Stik sets off with his whole lead, shown by its pips alone.
   await expect(meter(AVALANCHE.maxLead)).toBeVisible();
@@ -790,7 +790,7 @@ test.describe("Avalanche run in Korean", () => {
     });
     await startDuel(page, en.modes["typing-race"]);
     await page.getByRole("button", { name: en.keyboardTip.done }).click();
-    await expect(text).toBeVisible();
+    await expect(text.locator(":scope > span").first()).toBeVisible();
     await expectHydrated(input);
     await expect(input).toBeFocused();
     // The run's first words up to the first with punctuation: the replay
@@ -828,7 +828,7 @@ test.describe("Avalanche run in Japanese", () => {
 
     await startDuel(page, en.modes["typing-race"]);
     await page.getByRole("button", { name: en.keyboardTip.done }).click();
-    await expect(text).toBeVisible();
+    await expect(text.locator(":scope > span").first()).toBeVisible();
     await expectHydrated(input);
     // The whole sentence is one span, typed as it is written.
     const sentence = await text.locator(":scope > span").first().innerText();
@@ -850,7 +850,7 @@ test("Typing race counts every letter typed at speed", async ({ page }) => {
   const input = page.getByRole("textbox", { name: en.race.inputLabel });
 
   await startDuel(page, en.modes["typing-race"]);
-  await expect(text).toBeVisible();
+  await expect(text.locator(":scope > span").first()).toBeVisible();
   await expectHydrated(input);
   // Whatever text was dealt: a letter after an accent is covered by raceCaret's unit test.
   const right = (await text.locator(":scope > span").allInnerTexts()).slice(
