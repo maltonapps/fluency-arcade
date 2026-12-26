@@ -940,6 +940,12 @@ button.say:hover:not([aria-disabled="true"]) {
     padding-inline: 4px;
   }
 
+  /* The question clears the boxes' focus corners, which reach 10px above
+     them (#1392). EASY's live answers have none, and no room to spare. */
+  .ticketBody:not(:has(.picks:not(.readyPicks))) {
+    gap: 12px;
+  }
+
   .ticketAsk {
     align-self: flex-start;
   }
