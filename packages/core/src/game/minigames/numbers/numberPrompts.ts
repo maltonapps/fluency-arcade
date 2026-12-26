@@ -61,7 +61,7 @@ export type SayNumber = (prompt: SaidPrompt) => SaidNumber;
 /** The kinds answered in four boxes, two pairs of digits. */
 type BoxedKind = Extract<NumberKind, "time" | "date">;
 
-/** What the answer boxes draw between the two pairs of digits: never typed. */
+/** What the answer boxes draw between the two pairs of digits. */
 export const NUMBER_SEPARATOR: Record<BoxedKind, string> = {
   time: ":",
   date: "/",
@@ -69,23 +69,6 @@ export const NUMBER_SEPARATOR: Record<BoxedKind, string> = {
 
 /** A time or a date is four digits: HH:MM or DD/MM (day then month, the English base's order). */
 export const NUMBER_DIGITS = 4;
-
-/** The most digits the open box takes: more than any sum, price or count, so it never hints at the length. */
-export const OPEN_BOX_DIGITS = 7;
-
-/**
- * The digits a player typed into the answer boxes, at most `most` of them.
- * Full-width digits (１５４５, from a Japanese keyboard in hiragana mode)
- * count as their ASCII ones; commas, spaces and anything else are dropped,
- * as the colon or slash is drawn, never typed.
- */
-export const typedDigits = (value: string, most: number): string =>
-  value
-    .replace(/[０-９]/g, (digit) =>
-      String.fromCharCode(digit.charCodeAt(0) - 0xfee0),
-    )
-    .replace(/\D/g, "")
-    .slice(0, most);
 
 /**
  * A sum, a price or a count is typed into one open box, the same size

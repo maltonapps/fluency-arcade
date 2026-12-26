@@ -1,9 +1,14 @@
-import { youLines } from "@fluency-arcade/core/features/story/scenes";
+import {
+  sceneWordIds,
+  youLines,
+} from "@fluency-arcade/core/features/story/scenes";
 import { en } from "@fluency-arcade/core/i18n/en";
+import { loadScenes, loadWordNotes } from "@fluency-arcade/core/packs/index";
 import scenesJson from "@fluency-arcade/core/packs/ko-en/scenes.json";
 import { scenesSchema } from "@fluency-arcade/core/packs/schema";
 import { expect } from "@playwright/test";
 
+import { PACK_COOKIE } from "../src/features/language/packCookie";
 import { band, hearts } from "./fixtures/duel";
 import { PACK, test } from "./fixtures/guest";
 import { expectHydrated } from "./fixtures/hydration";
@@ -56,6 +61,15 @@ test("A guest plays the first scene at Easy: a line right, a line wrong, then SC
   }
 
   await expect(page.getByText(en.story.over.cleared)).toBeVisible();
+
+  // The score keeps its zeros, as in play (#1393).
+  const score = t("story.over.score", {
+    difficulty: en.story.difficulties.easy,
+  });
+
+  await expect(page.getByText(score, { exact: true }).locator("..")).toHaveText(
+    new RegExp(`${score}\\d{4}$`),
+  );
   await expect(
     page.getByText(
       t("story.over.right", { n: lines.length - 1, total: lines.length }),
@@ -190,5 +204,62 @@ test.describe("in Spanish", () => {
     await story.click();
     await page.getByRole("link", { name: new RegExp(scene.name, "i") }).click();
     await expect(page).toHaveURL(`/story/${scene.id}`);
+  });
+
+  test("LISTEN's and WORDS' ticks stay with the course they were earned in, and a word's note is in the words font (#1393)", async ({
+    page,
+    context,
+    baseURL,
+  }) => {
+    const step = (name: string) =>
+      page
+        .getByRole("navigation", { name: en.story.stepsLabel })
+        .getByRole("link", { name: new RegExp(name) })
+        .getByRole("img", { name: en.story.done });
+    const listened = step(en.story.steps.listen);
+    const read = step(en.story.steps.words);
+    // WORDS' speaker buttons show once the page runs, when its step is marked.
+    const speakers = page.getByRole("main").getByRole("button");
+    const choose = (pack: string) =>
+      context.addCookies([{ name: PACK_COOKIE, value: pack, url: baseURL }]);
+
+    await page.goto(`/story/${scene.id}/listen`);
+    await expectHydrated(page.getByRole("button", { name: en.story.next }));
+    await page.goto(`/story/${scene.id}/words`);
+    await expect(speakers.first()).toBeVisible();
+
+    // A note reads in the font of the meaning above it.
+    const notes = await loadWordNotes(PACK);
+    const [spanish] = await loadScenes(PACK);
+    const noted = sceneWordIds(spanish).find((id) => notes.has(id));
+    const note = page.getByText(notes.get(noted ?? "") ?? "", { exact: true });
+
+    await expect(note).toBeVisible();
+    expect(
+      await note.evaluate(
+        (el) =>
+          getComputedStyle(el).fontFamily ===
+          getComputedStyle(el.previousElementSibling ?? document.body)
+            .fontFamily,
+      ),
+    ).toBe(true);
+
+    await page.goto(`/story/${scene.id}`);
+    await expect(listened).toBeVisible();
+    await expect(read).toBeVisible();
+
+    // In French the café was never opened, until its WORDS is.
+    await choose("fr-en");
+    await page.goto(`/story/${scene.id}/words`);
+    await expect(speakers.first()).toBeVisible();
+    await page.goto(`/story/${scene.id}`);
+    await expect(read).toBeVisible();
+    await expect(listened).toHaveCount(0);
+
+    // Back in Spanish, its own are still there.
+    await choose(PACK);
+    await page.goto(`/story/${scene.id}`);
+    await expect(listened).toBeVisible();
+    await expect(read).toBeVisible();
   });
 });

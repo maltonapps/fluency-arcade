@@ -1,6 +1,6 @@
 import type { BreakdownGrammar } from "@fluency-arcade/core/features/story/scenes";
 import type { LanguageInfo, Scene } from "@fluency-arcade/core/packs/types";
-import { useEffect } from "react";
+import { useFocusEffect } from "expo-router";
 import { StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
@@ -26,11 +26,13 @@ type Listen = ReturnType<typeof useSceneListen>;
  * grammar points the scene's breakdowns name (#877).
  */
 export function ListenScreen({
+  packId,
   scene,
   grammar,
   target,
   onBack,
 }: {
+  packId: string;
   scene: Scene;
   grammar: BreakdownGrammar[];
   target: LanguageInfo;
@@ -40,9 +42,10 @@ export function ListenScreen({
   const listen = useSceneListen(scene, target);
   const { mark } = useStorySteps();
 
-  useEffect(() => {
-    mark(scene.id, "listen");
-  }, [mark, scene.id]);
+  // Only while it is in view: left open under another screen, it would tick the step of a course chosen there.
+  useFocusEffect(() => {
+    mark(packId, scene.id, "listen");
+  });
 
   return (
     <Screen game>

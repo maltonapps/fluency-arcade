@@ -474,7 +474,7 @@ test("A Typing race all right after the check asks TOO EASY?, and MOVE UP sets t
     .locator("[lang='ko']");
   const input = page.getByRole("textbox", { name: en.race.inputLabel });
 
-  await expect(text).toBeVisible();
+  await expect(text.locator(":scope > span").first()).toBeVisible();
   await expectHydrated(input);
   // Enough sentences right for the nudge to judge the game: a run deals
   // sentences only (#1218), each one round, ended by its . ? or !. A piece

@@ -16,7 +16,7 @@ export const storyDifficulty = storedSetting(
 /** A scene's steps that show a tick once opened: LISTEN and WORDS. */
 export type SceneStep = "listen" | "words";
 
-/** The steps opened this browser session, as "scene:step" words in session storage (#594: nothing about them is kept). */
+/** The steps opened this browser session, as "pack:scene:step" words in session storage (#594: nothing about them is kept). */
 const KEY = "word-duel:story-steps";
 
 const listeners = new Set<() => void>();
@@ -41,10 +41,14 @@ const subscribe = (onChange: () => void) => {
   };
 };
 
-/** Marks a scene's step as opened this session. */
-export function markStep(sceneId: string, step: SceneStep) {
+/** The word a step is kept as: scenes share their ids across packs, so it names the pack. */
+const stepWord = (packId: string, sceneId: string, step: SceneStep) =>
+  `${packId}:${sceneId}:${step}`;
+
+/** Marks a pack's scene's step as opened this session. */
+export function markStep(packId: string, sceneId: string, step: SceneStep) {
   const seen = readSeen().split(" ").filter(Boolean);
-  const word = `${sceneId}:${step}`;
+  const word = stepWord(packId, sceneId, step);
 
   if (seen.includes(word)) {
     return;
@@ -63,8 +67,12 @@ export function markStep(sceneId: string, step: SceneStep) {
 
 const none = () => "";
 
-/** Whether a scene's step was opened this session; false on the server and while hydrating. */
-export const useStepSeen = (sceneId: string, step: SceneStep): boolean =>
+/** Whether a pack's scene's step was opened this session; false on the server and while hydrating. */
+export const useStepSeen = (
+  packId: string,
+  sceneId: string,
+  step: SceneStep,
+): boolean =>
   useSyncExternalStore(subscribe, readSeen, none)
     .split(" ")
-    .includes(`${sceneId}:${step}`);
+    .includes(stepWord(packId, sceneId, step));
