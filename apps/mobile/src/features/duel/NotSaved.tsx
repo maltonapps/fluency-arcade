@@ -1,0 +1,60 @@
+import {
+  isUnsaved,
+  type SavedGame,
+} from "@fluency-arcade/core/features/duel/gameSave";
+import { StyleSheet, Text, View } from "react-native";
+import { useTranslations } from "use-intl";
+
+import { PixelButton } from "@/components/ui/PixelButton";
+import { colors, fonts } from "@/theme/theme";
+
+/** Under a game over's result when the game wasn't saved: says so, with TRY AGAIN (#1396). */
+export function NotSaved({
+  save,
+  onRetry,
+}: {
+  save: SavedGame["save"];
+  onRetry: () => void;
+}) {
+  const t = useTranslations();
+
+  return (
+    isUnsaved({ save }) && (
+      <View style={styles.row}>
+        <Text style={styles.text}>{t("gameNotSaved")}</Text>
+        <PixelButton
+          variant="quiet"
+          label={t("wordbook.retry")}
+          disabled={save === "retrying"}
+          onPress={onRetry}
+          style={styles.retry}
+          labelStyle={styles.retryLabel}
+        />
+      </View>
+    )
+  );
+}
+
+const styles = StyleSheet.create({
+  // On a narrow phone TRY AGAIN wraps onto a line of its own.
+  row: {
+    alignSelf: "stretch",
+    flexDirection: "row",
+    flexWrap: "wrap",
+    justifyContent: "center",
+    alignItems: "center",
+    columnGap: 12,
+    rowGap: 8,
+    marginTop: 4,
+  },
+  text: {
+    flexShrink: 1,
+    fontFamily: fonts.words,
+    fontSize: 16,
+    lineHeight: 22,
+    color: colors.wrongInk,
+    textAlign: "center",
+  },
+  retry: { minHeight: 48, borderColor: colors.ink },
+  retryLabel: { color: colors.ink },
+});

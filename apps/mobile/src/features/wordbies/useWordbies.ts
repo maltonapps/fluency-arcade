@@ -145,7 +145,15 @@ export function useWordbies(
   const room = (walk: number, wordbie: number, tag: number) =>
     dispatch({ type: "room", walk, wordbie, tag });
 
-  return { state, start, ready, answer, room };
+  return {
+    state,
+    start,
+    ready,
+    answer,
+    room,
+    /** Takes each step of the run's save (`useSaveGame`). */
+    onSaveStep: dispatch,
+  };
 }
 
 /** Plays a run's sounds (ADR 0016): each change in what it shows plays the sounds `wordbiesSounds` picks for it, once, unless sound is off. */

@@ -1,18 +1,22 @@
+import type { SavedGame } from "@fluency-arcade/core/features/duel/gameSave";
 import type { MissedSet } from "@fluency-arcade/core/features/study/missedLink";
 import { type DuelState, missesOf } from "@fluency-arcade/core/game/duel";
 import type { PackShell } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
-import type { ReactNode } from "react";
+import { type ReactNode, useRef } from "react";
 
 import { Button } from "../../components/ui/Button";
 import { StudyMissedLink } from "../study/StudyMissedLink";
+import { NewBest } from "./NewBest";
+import { NotSaved } from "./NotSaved";
 import { ReviewList } from "./ReviewList";
+import { useFocusAfterSave } from "./useFocusAfterSave";
 
 import game from "./game.module.css";
 import styles from "./gameOver.module.css";
 
 /** What the panel shows of a game: a duel's, or a Wordbies run's as a duel's. */
-type PanelGame = Pick<DuelState, "rounds" | "score" | "practice" | "newBest">;
+type PanelGame = Pick<DuelState, "rounds" | "score" | "practice"> & SavedGame;
 
 /** A duel's score, with its PRACTICE tag or NEW BEST. */
 function DuelScore({ state }: { state: PanelGame }) {
@@ -24,7 +28,7 @@ function DuelScore({ state }: { state: PanelGame }) {
       {state.practice ? (
         <span className={styles.tag}>{t("practice.tag")}</span>
       ) : (
-        state.newBest && <span className={styles.newBest}>{t("newBest")}</span>
+        <NewBest state={state} />
       )}
     </>
   );
@@ -53,6 +57,7 @@ export function GameOverPanel({
   state,
   pack,
   onStart,
+  onRetrySave,
   coach,
   nudge,
   result,
@@ -64,6 +69,8 @@ export function GameOverPanel({
   state: PanelGame;
   pack: PackShell;
   onStart: () => void;
+  /** TRY AGAIN, when the game wasn't saved. */
+  onRetrySave: () => void;
   /** Stik's coach row, between the result and the review list. */
   coach: ReactNode;
   /** The level check's TOO EASY? or TOUGH ONE? under the result (#769). */
@@ -81,8 +88,11 @@ export function GameOverPanel({
 }) {
   const t = useTranslations();
 
+  const actionsRef = useRef<HTMLSpanElement>(null);
   const misses = missesOf(state.rounds);
   const list = review ?? (misses.length > 0 && <ReviewList misses={misses} />);
+
+  useFocusAfterSave(state.save, actionsRef);
 
   return (
     <div className={styles.panel} role="status">
@@ -93,9 +103,10 @@ export function GameOverPanel({
             <span className={styles.score}>
               {result ?? <DuelScore state={state} />}
             </span>
+            <NotSaved save={state.save} onRetry={onRetrySave} />
             {detail ?? <GameOverPhrase pack={pack} />}
           </span>
-          <span className={styles.action}>
+          <span ref={actionsRef} className={styles.action}>
             <Button
               variant="primary"
               className={`${game.goldButton} ${styles.start}`}

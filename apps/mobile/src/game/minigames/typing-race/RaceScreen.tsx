@@ -36,11 +36,16 @@ export function RaceScreen({
   book: ArcadeBook;
   onBack: () => void;
 }) {
-  const { state, now, secondsSurvived, start, toReady, type, enter } = useRace(
-    pack,
-    difficulty,
-    book,
-  );
+  const {
+    state,
+    now,
+    secondsSurvived,
+    start,
+    retrySave,
+    toReady,
+    type,
+    enter,
+  } = useRace(pack, difficulty, book);
   const { phase } = state;
   const view = avalancheView(state, difficulty, now);
 
@@ -61,6 +66,7 @@ export function RaceScreen({
             seconds={secondsSurvived}
             pack={pack}
             onStart={start}
+            onRetrySave={retrySave}
           />
         ) : (
           <AvalancheScene view={view} still={phase !== "playing"} />

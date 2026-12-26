@@ -332,6 +332,30 @@ describe("ready, BACK from a duel to its ready screen (#1175)", () => {
     assert.equal(ready.best, 40);
   });
 
+  it("tells a new best once it is saved, and starts the next duel with nothing told", () => {
+    const over: DuelState = {
+      ...playing(),
+      phase: "gameOver",
+      startedAt: 5000,
+      best: 40,
+      beatsBest: true,
+    };
+    const saved = duelReducer(over, {
+      type: "save",
+      step: "done",
+      game: 5000,
+      best: 50,
+    });
+
+    assert.deepEqual([saved.newBest, saved.best], [true, 50]);
+    const next = duelReducer(saved, { type: "countdown" });
+
+    assert.deepEqual(
+      [next.beatsBest, next.newBest, next.save, next.best],
+      [false, false, null, 50],
+    );
+  });
+
   it("deals the next duel's cast on the ready screen", () => {
     const over: DuelState = { ...playing(), phase: "gameOver" };
 

@@ -29,7 +29,7 @@ export function raceSave(state: RaceState): {
   return {
     readFirst: missedIds(rounds),
     offerBest:
-      raceScore(state).wpm > 0 && (state.newBest || state.best == null),
+      raceScore(state).wpm > 0 && (state.beatsBest || state.best == null),
     hasRounds,
   };
 }

@@ -371,10 +371,19 @@ describe("a Road signs run", () => {
       return roadSignsReducer(state, { type: "gameOver" });
     };
 
-    assert.equal(over(5).newBest, true);
-    assert.equal(over(5).best, 10);
-    assert.equal(over(500).newBest, false);
-    assert.equal(over(null).newBest, false);
+    const beaten = over(5);
+
+    assert.deepEqual([beaten.beatsBest, beaten.newBest], [true, false]);
+    const saved = roadSignsReducer(beaten, {
+      type: "save",
+      step: "done",
+      game: beaten.startedAt,
+      best: 10,
+    });
+
+    assert.deepEqual([saved.newBest, saved.best], [true, 10]);
+    assert.equal(over(500).beatsBest, false);
+    assert.equal(over(null).beatsBest, false);
   });
 
   it("starts the next run fresh from game over, and BACK returns to the ready screen", () => {

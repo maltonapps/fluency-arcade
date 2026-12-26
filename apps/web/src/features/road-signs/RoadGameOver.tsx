@@ -1,4 +1,5 @@
 import { ROAD_SIGNS_ID } from "@fluency-arcade/core/config/game";
+import { isUnsaved } from "@fluency-arcade/core/features/duel/gameSave";
 import type { RoadSignsState } from "@fluency-arcade/core/features/road-signs/roadSigns";
 import { missedStudyIds } from "@fluency-arcade/core/features/study/studySets";
 import { missesOf, padScore } from "@fluency-arcade/core/game/duel";
@@ -8,9 +9,9 @@ import { useFormatter, useTranslations } from "next-intl";
 import { GameOverCoach } from "../coach/GameOverCoach";
 import { duelCoachGame } from "../duel/duelCoachGame";
 import { GameOverPanel } from "../duel/GameOverPanel";
+import { NewBest } from "../duel/NewBest";
 import { LevelNudge } from "../level-check/LevelNudge";
 
-import o from "../duel/gameOver.module.css";
 import r from "./roadSigns.module.css";
 
 /**
@@ -25,12 +26,15 @@ export function RoadGameOver({
   pack,
   signedIn,
   onStart,
+  onRetrySave,
   onOpenSignIn,
 }: {
   state: RoadSignsState;
   pack: LanguagePack;
   signedIn: boolean;
   onStart: () => void;
+  /** TRY AGAIN, when the run wasn't saved. */
+  onRetrySave: () => void;
   /** Opens the sign-in dialog for a guest's coach tip. */
   onOpenSignIn: () => void;
 }) {
@@ -44,6 +48,7 @@ export function RoadGameOver({
       state={state}
       pack={pack}
       onStart={onStart}
+      onRetrySave={onRetrySave}
       missed={{
         itemIds: missedStudyIds(
           pack,
@@ -57,7 +62,7 @@ export function RoadGameOver({
             score: padScore(state.score),
             stage: state.stage,
           })}
-          {state.newBest && <span className={o.newBest}>{t("newBest")}</span>}
+          <NewBest state={state} />
         </>
       }
       detail={
@@ -79,13 +84,15 @@ export function RoadGameOver({
         />
       }
       coach={
-        <GameOverCoach
-          game={duelCoachGame(state)}
-          pack={pack}
-          signedIn={signedIn}
-          daily={null}
-          onOpenSignIn={onOpenSignIn}
-        />
+        !isUnsaved(state) && (
+          <GameOverCoach
+            game={duelCoachGame(state)}
+            pack={pack}
+            signedIn={signedIn}
+            daily={null}
+            onOpenSignIn={onOpenSignIn}
+          />
+        )
       }
     />
   );

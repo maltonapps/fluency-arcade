@@ -422,6 +422,8 @@ export const en = {
   studyMissed: "STUDY MISSED ({n})",
   finalScore: "SCORE {score}",
   newBest: "NEW BEST!",
+  /** At game over, in place of NEW BEST!, when the account's game didn't reach the server; TRY AGAIN is beside it. */
+  gameNotSaved: "This game wasn't saved.",
   toReview: "TO REVIEW",
   youAnswered: "You answered",
   tooSlowShort: "TOO SLOW",

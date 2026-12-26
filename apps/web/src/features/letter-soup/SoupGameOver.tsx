@@ -14,6 +14,7 @@ import { useId } from "react";
 import { TickIcon } from "../../components/icons/MarkIcons";
 import { LangSpan } from "../../components/LangSpan";
 import { GameOverPanel } from "../duel/GameOverPanel";
+import { NewBest } from "../duel/NewBest";
 
 import o from "../duel/gameOver.module.css";
 import s from "./letterSoup.module.css";
@@ -84,10 +85,13 @@ export function SoupGameOver({
   state,
   pack,
   onStart,
+  onRetrySave,
 }: {
   state: SoupState;
   pack: LanguagePack;
   onStart: () => void;
+  /** TRY AGAIN, when the run wasn't saved. */
+  onRetrySave: () => void;
 }) {
   const t = useTranslations();
 
@@ -96,6 +100,7 @@ export function SoupGameOver({
       state={{ ...state, practice: false }}
       pack={pack}
       onStart={onStart}
+      onRetrySave={onRetrySave}
       coach={null}
       missed={{
         itemIds: missedStudyIds(
@@ -110,7 +115,7 @@ export function SoupGameOver({
             score: padScore(state.score),
             bowls: state.bowl - 1,
           })}
-          {state.newBest && <span className={o.newBest}>{t("newBest")}</span>}
+          <NewBest state={state} />
         </>
       }
       review={<Review state={state} />}

@@ -1,3 +1,4 @@
+import { isUnsaved } from "@fluency-arcade/core/features/duel/gameSave";
 import { missedStudyIds } from "@fluency-arcade/core/features/study/studySets";
 import { type DuelState, missesOf } from "@fluency-arcade/core/game/duel";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
@@ -19,6 +20,7 @@ export function DuelGameOver({
   daily,
   dailyLoad,
   onStart,
+  onRetrySave,
   onMenu,
   onOpenSignIn,
   result,
@@ -31,6 +33,7 @@ export function DuelGameOver({
   daily: boolean;
   dailyLoad: DailyLoad | undefined;
   onStart: () => void;
+  onRetrySave: () => void;
   onMenu: () => void;
   onOpenSignIn?: () => void;
   /** An arcade game's own result, in place of the score. */
@@ -60,6 +63,7 @@ export function DuelGameOver({
       state={state}
       pack={pack}
       onStart={onStart}
+      onRetrySave={onRetrySave}
       result={result}
       review={review}
       // Ticket office's numbers aren't pack words: its runs have none to study.
@@ -80,13 +84,15 @@ export function DuelGameOver({
         )
       }
       coach={
-        <GameOverCoach
-          game={duelCoachGame(state)}
-          pack={pack}
-          signedIn={signedIn}
-          daily={null}
-          onOpenSignIn={onOpenSignIn}
-        />
+        !isUnsaved(state) && (
+          <GameOverCoach
+            game={duelCoachGame(state)}
+            pack={pack}
+            signedIn={signedIn}
+            daily={null}
+            onOpenSignIn={onOpenSignIn}
+          />
+        )
       }
     />
   );

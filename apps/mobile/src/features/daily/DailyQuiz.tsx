@@ -46,14 +46,15 @@ export function DailyQuiz({
 }) {
   const packId = pack.meta.id;
   const daily = { day };
-  const { state, fuseLit, start, submit } = useSoloDuel(
+  const { state, fuseLit, start, submit, onSaveStep } = useSoloDuel(
     pack,
     multipleChoiceRules,
     DAILY_OPTS,
     null,
     { daily },
   );
-  const { kept: sent } = useSaveDuel(
+
+  useSaveDuel(
     {
       packId,
       minigameId: multipleChoiceRules.id,
@@ -61,13 +62,17 @@ export function DailyQuiz({
       daily,
     },
     state,
+    onSaveStep,
   );
-  // Read again once the run is in (`saveDuel`), so this is the streak after it.
+  // Read again once the run is in (`duelToSave`), so this is the streak after it.
   const { data, isError } = useQuery(dailyQuery(packId));
   const load =
-    sent === undefined
+    state.save === null
       ? undefined
-      : { status: sent && !isError ? (data?.status ?? null) : null };
+      : {
+          status:
+            state.save === "done" && !isError ? (data?.status ?? null) : null,
+        };
 
   const over = state.phase === "gameOver";
 
