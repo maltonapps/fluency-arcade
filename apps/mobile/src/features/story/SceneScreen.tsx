@@ -40,6 +40,7 @@ export function SceneScreen({
       <AreaHeader
         title={scene.name.toUpperCase()}
         strip={colors.rival}
+        ownRow
         back="/story"
       />
       <ScrollView contentContainerStyle={styles.body}>
