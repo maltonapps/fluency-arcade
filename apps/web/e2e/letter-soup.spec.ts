@@ -386,6 +386,8 @@ for (const difficulty of ["easy", "normal", "hard"] as const) {
     await openSoup(page);
     await setChip(page, en.difficulty.label, en.difficulty.names[difficulty]);
 
+    await page.evaluate(() => document.fonts.ready);
+
     const ready = await clueLayout(page);
 
     expect(ready.rows).toHaveLength(words);
