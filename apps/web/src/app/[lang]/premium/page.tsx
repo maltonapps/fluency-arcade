@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 
 import { CourseScreen } from "@/components/CourseScreen";
 import { AreaFallback } from "@/components/ScreenFallbacks";
 import { AreaScreen } from "@/features/hub/AreaScreen";
-import { OfferAction } from "@/features/premium/OfferAction";
 import { premiumBack } from "@/features/premium/premiumBack";
 import { PremiumBoards } from "@/features/premium/PremiumBoards";
+import { OfferAction } from "@/features/premium/PremiumButtons";
 import { PremiumOffer } from "@/features/premium/PremiumOffer";
 import { PremiumSkeleton } from "@/features/premium/PremiumSkeleton";
 import {
@@ -55,6 +56,10 @@ async function Premium({
   searchParams,
 }: Pick<PageProps<"/[lang]/premium">, "searchParams">) {
   const [screen, { from }] = await Promise.all([loadScreen(), searchParams]);
+
+  // Premium is read by the clock and never cached, so it waits for a real visit: a prefetch stops at the skeleton.
+  await connection();
+
   const { plan, trialUsed = false } = await readPremium(
     screen.account.user?.id ?? null,
   );

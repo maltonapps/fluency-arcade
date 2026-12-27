@@ -1,12 +1,9 @@
-import { TRIAL_DAYS } from "@fluency-arcade/core/features/premium/premiumOffer";
 import { getTranslations } from "next-intl/server";
 
 import { Skeleton } from "../../components/Skeleton";
-import { buttonClass } from "../../components/ui/Button";
 import { PremiumBoards } from "./PremiumBoards";
+import { OfferButton } from "./PremiumButtons";
 import { PremiumOffer } from "./PremiumOffer";
-
-import p from "./premium.module.css";
 
 /**
  * The premium screen while the account is read: what premium has, and the
@@ -21,11 +18,7 @@ export async function PremiumSkeleton() {
       <PremiumBoards waiting>
         <PremiumOffer
           trialUsed={false}
-          action={
-            <span className={buttonClass(p.action, "primary", "menu")}>
-              {t("premium.tryFree", { days: TRIAL_DAYS })}
-            </span>
-          }
+          action={<OfferButton trialUsed={false} />}
         />
       </PremiumBoards>
     </Skeleton>

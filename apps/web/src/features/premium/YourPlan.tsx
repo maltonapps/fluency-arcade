@@ -5,8 +5,8 @@ import { getLocale, getTranslations } from "next-intl/server";
 
 import { PixelPicture } from "@/components/icons/PixelPicture";
 
-import { Button } from "../../components/ui/Button";
 import { PlanDate } from "./PlanDate";
+import { ManageButton } from "./PremiumButtons";
 
 import p from "./premium.module.css";
 
@@ -47,9 +47,7 @@ export async function YourPlan({ plan }: { plan: PremiumPlan }) {
           </div>
         ))}
       </dl>
-      <Button variant="outlined" className={p.manage}>
-        {t("manage")}
-      </Button>
+      <ManageButton />
     </>
   );
 }

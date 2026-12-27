@@ -2,18 +2,20 @@
    has, and beside it the plans or the account's own plan. Sizes are the
    boards' at 1280x800 divided by that screen's step (1.25). */
 
-/* As tall as its lines want, up to the window, in the middle of what is left. */
+/* Fills the window up to the height of all seven lines, which is more than the
+   plans ever need, then sits in the middle of it. */
 .page {
   --line-h: calc(76px * var(--s));
 
   box-sizing: border-box;
   display: grid;
-  flex: 0 1 calc(var(--lines) * var(--line-h) + 20px);
+  flex: 1;
   grid-template-columns: minmax(0, 1fr) minmax(
       0,
       min(calc(350px * var(--s)), 50%)
     );
   gap: calc(26px * var(--s));
+  max-height: calc(7 * var(--line-h) + 28px);
 
   /* Room for the boards' shadow. */
   padding: 0 8px 8px 0;
@@ -22,7 +24,7 @@
 
 /* No feature finished yet: the plans alone, in the middle. */
 .alone {
-  flex-basis: auto;
+  flex: none;
   grid-template-columns: minmax(0, calc(400px * var(--s)));
   justify-content: center;
 }
@@ -49,7 +51,7 @@
 /* A few lines make a short board, beside the taller one. */
 .list {
   max-height: calc(var(--lines) * var(--line-h) + 20px);
-  padding-block: 2px;
+  padding-block: 4px;
   list-style: none;
 }
 
@@ -82,8 +84,9 @@
 }
 
 .featureBody {
+  margin-top: 1px;
   font-family: var(--font-words);
-  font-size: calc(14px * var(--s));
+  font-size: calc(15px * var(--s));
   line-height: 1.25;
   color: var(--muted);
 }
@@ -93,6 +96,7 @@
 .panel {
   align-items: center;
   justify-content: center;
+  padding-block: calc(24px * var(--s)) calc(20px * var(--s));
 }
 
 .waiting > * {
@@ -110,7 +114,7 @@
   position: relative;
   flex: none;
   flex-direction: column;
-  gap: calc(3px * var(--s));
+  gap: calc(2px * var(--s));
   align-items: flex-start;
   min-width: 0;
   padding: calc(16px * var(--s)) calc(13.6px * var(--s));
@@ -233,12 +237,12 @@
   gap: 12px;
   align-items: center;
   justify-content: space-between;
-  min-height: calc(37px * var(--s));
+  min-height: calc(38px * var(--s));
   border-bottom: 2px solid var(--track);
 }
 
 .planRow dt {
-  font-size: calc(11.2px * var(--s));
+  font-size: calc(12px * var(--s));
   color: var(--muted);
   letter-spacing: 2px;
 }
@@ -263,6 +267,13 @@
   box-shadow: 4px 4px 0 var(--ink);
 }
 
+/* A phone on its side: beside the plans a line's text can wrap onto three lines. */
+@media (600px <= width < 740px) and (orientation: landscape) {
+  .page {
+    --line-h: calc(92px * var(--s));
+  }
+}
+
 /* ---------- A phone, and a portrait tablet: one under the other ---------- */
 
 @media (width < 600px), (600px <= width < 1200px) and (orientation: portrait) {
@@ -270,14 +281,14 @@
     --line-h: calc(84px * var(--s));
 
     display: flex;
-    flex: 1;
     flex-direction: column;
     gap: calc(24px * var(--s));
+    max-height: none;
     margin-block: 0;
   }
 
   .list {
-    flex: 0 1 calc(var(--lines) * var(--line-h) + 20px);
+    flex: 1 1 auto;
   }
 
   .panel {
@@ -322,6 +333,10 @@
 
   .plans .plan {
     padding: 10px;
+  }
+
+  .bestValue {
+    font-size: 10.5px;
   }
 
   .action,
