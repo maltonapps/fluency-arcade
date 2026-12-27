@@ -404,16 +404,23 @@
   }
 }
 
-/* A 320px phone: a switch's long name (4 SEMAINES, POZIOMU TRUDNOŚCI) stays
-   inside its tab, on two lines of the tab's 44px where one is too short (#1346). */
-@container progress (width < 340px) {
+/* A phone: a switch's long name (TODO EL TIEMPO, POZIOMU TRUDNOŚCI) stays
+   inside its tab, on two lines of the tab's 44px where one is too short (#1346, #1414). */
+@container progress (width < 390px) {
   .switchLink,
   .switchOn {
     padding-inline: 6px;
     line-height: 1.15;
     text-align: center;
-    letter-spacing: 0;
     white-space: normal;
+  }
+}
+
+/* A 320px phone: set close too. */
+@container progress (width < 340px) {
+  .switchLink,
+  .switchOn {
+    letter-spacing: 0;
   }
 }
 
