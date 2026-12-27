@@ -60,9 +60,16 @@ async function Premium({
   // Premium is read by the clock and never cached, so it waits for a real visit: a prefetch stops at the skeleton.
   await connection();
 
-  const { plan, trialUsed = false } = await readPremium(
-    screen.account.user?.id ?? null,
-  );
+  const {
+    onSale,
+    plan,
+    trialUsed = false,
+  } = await readPremium(screen.account.user?.id ?? null);
+
+  // A build made elsewhere and served as the live site has the shell of where it was built.
+  if (!onSale) {
+    notFound();
+  }
 
   return (
     <CourseScreen screen={screen}>

@@ -205,6 +205,8 @@ async function expectNoShift(
   await shell.context().close();
 }
 
+const ALL_SIDES = ["x", "y", "width", "height"] as const;
+
 guest("ARCADE: the cards don't move", async ({ page, browser }) => {
   await page.goto("/arcade");
   const list = page.getByRole("navigation", {
@@ -218,6 +220,24 @@ guest("ARCADE: the cards don't move", async ({ page, browser }) => {
   await expectNoShift(page, browser, "/arcade", [list]);
 });
 
+signedIn(
+  "PREMIUM: the plans' board doesn't move",
+  async ({ page, browser }) => {
+    await page.goto("/premium");
+    await expect(page.locator("[inert]")).toHaveCount(0);
+
+    await expectNoShift(page, browser, "/premium", [
+      {
+        at: page
+          .getByRole("main")
+          .locator("section")
+          .filter({ has: page.getByRole("radio") }),
+        sides: ALL_SIDES,
+      },
+    ]);
+  },
+);
+
 guest("Study hub: the cards don't move", async ({ page, browser }) => {
   await page.goto("/study");
   const cards = page.getByRole("navigation", { name: en.study.hubLabel });
@@ -229,8 +249,6 @@ guest("Study hub: the cards don't move", async ({ page, browser }) => {
     scope: "body",
   });
 });
-
-const ALL_SIDES = ["x", "y", "width", "height"] as const;
 
 // The skeleton can't know the difficulty saved in the browser (#1377). On a phone the agreed looks differ, so the pot may settle there.
 for (const difficulty of DIFFICULTIES) {

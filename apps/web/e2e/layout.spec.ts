@@ -2989,6 +2989,7 @@ const TITLED_PAGES = [
   "/wordbook/progress",
   "/wordbook/gallery",
   "/account",
+  "/premium",
   "/daily",
   "/privacy",
   "/terms",
@@ -3155,6 +3156,39 @@ for (const lang of INTERFACE_LANG_CODES) {
         `/wordbook/words/${encodeURIComponent(word.id)}`,
         LONG_WORD_STATS.includes(lang),
       );
+    },
+  );
+}
+
+// Agreed at 390×844 (#1434): the list and the plans on one screen, in every language.
+for (const lang of INTERFACE_LANG_CODES) {
+  signedIn(
+    `the premium screen fits a 390×844 phone without scrolling, its plans' words inside their tiles, in ${lang}`,
+    async ({ page }) => {
+      await openInPack(page, coursesFor(lang)[0].id, "/premium");
+      await page.setViewportSize({ width: 390, height: 844 });
+      await expect(page.locator("[inert]")).toHaveCount(0);
+      await expect(page.getByRole("radio")).toHaveCount(2);
+      await page.evaluate(() => document.fonts.ready);
+
+      expect(
+        await page.evaluate(() => {
+          const root = document.documentElement;
+
+          return root.scrollHeight - root.clientHeight;
+        }),
+      ).toBeLessThanOrEqual(0);
+
+      for (const width of [320, 390]) {
+        await page.setViewportSize({ width, height: 844 });
+        expect(await scrollsSideways(page)).toBe(false);
+
+        for (const tile of await page.getByRole("radio").all()) {
+          expect(
+            await tile.evaluate((el) => el.scrollWidth <= el.clientWidth),
+          ).toBe(true);
+        }
+      }
     },
   );
 }

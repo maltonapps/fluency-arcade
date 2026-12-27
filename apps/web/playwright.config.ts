@@ -1,8 +1,16 @@
 import { defineConfig, devices } from "@playwright/test";
 
+import { LIVE_SITE_PORT, LIVE_SITE_URL } from "./e2e/fixtures/liveSite";
 import { TEST_DATABASE_URL } from "./src/server/localProxy";
 
 const port = 3387;
+
+/** What a served build runs on, at `url`: the test database, and accounts for that address. */
+const serverEnv = (url: string) => ({
+  DATABASE_URL: TEST_DATABASE_URL,
+  DATABASE_URL_UNPOOLED: TEST_DATABASE_URL,
+  BETTER_AUTH_URL: url,
+});
 
 /**
  * The browser tests (ADR 0021): they play the app the way a player does, on a
@@ -39,19 +47,26 @@ export default defineConfig({
       use: { ...devices["iPhone 13"], viewport: { width: 390, height: 844 } },
     },
   ],
-  webServer: {
-    command: `pnpm build && pnpm start --port ${port}`,
-    url: `http://localhost:${port}`,
-    reuseExistingServer: !process.env.CI,
-    timeout: 300_000,
-    env: {
-      DATABASE_URL: TEST_DATABASE_URL,
-      DATABASE_URL_UNPOOLED: TEST_DATABASE_URL,
-      BETTER_AUTH_URL: `http://localhost:${port}`,
-      // Sentry on, so SEND FEEDBACK shows, but sending to a closed port, so
-      // nothing reaches Sentry; the feedback test stubs it. Not a port
-      // browsers refuse (WebKit blocks 9 before page.route sees it).
-      NEXT_PUBLIC_SENTRY_DSN: "https://public@127.0.0.1:59999/0",
+  // Started one after the other, so the second serves the first one's build.
+  webServer: [
+    {
+      command: `pnpm build && pnpm start --port ${port}`,
+      url: `http://localhost:${port}`,
+      reuseExistingServer: !process.env.CI,
+      timeout: 300_000,
+      env: {
+        ...serverEnv(`http://localhost:${port}`),
+        // Sentry on, so SEND FEEDBACK shows, but sending to a closed port, so
+        // nothing reaches Sentry; the feedback test stubs it. Not a port
+        // browsers refuse (WebKit blocks 9 before page.route sees it).
+        NEXT_PUBLIC_SENTRY_DSN: "https://public@127.0.0.1:59999/0",
+      },
     },
-  },
+    {
+      command: `pnpm start --port ${LIVE_SITE_PORT}`,
+      url: LIVE_SITE_URL,
+      reuseExistingServer: !process.env.CI,
+      env: { ...serverEnv(LIVE_SITE_URL), VERCEL_ENV: "production" },
+    },
+  ],
 });
