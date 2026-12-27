@@ -29,7 +29,6 @@ import {
   useState,
 } from "react";
 
-import { getBest } from "@/features/account/progress";
 import { usePrefetchGameOverReads } from "@/features/coach/usePrefetchGameOverReads";
 import { loadMissedOrOffline, newDuelId } from "@/features/duel/history";
 import { useGameSave } from "@/features/duel/useGameSave";
@@ -43,12 +42,17 @@ import { WORD_STATS_KEY } from "@/features/wordbook/wordStats";
 export function useRace(
   pack: LanguagePack,
   difficulty: Difficulty,
+  /** The account's best WPM in this pack, as the page read it; null for a guest. */
+  best: number | null,
   /** What the run deals from (#1247); absent, the difficulty's tiers. */
   arcade?: ArcadeBook,
   /** A Learn page's grammar point (#1031), over `arcade`; absent for none. */
   grammar?: string,
 ) {
-  const [state, dispatch] = useReducer(raceReducer, undefined, initialRace);
+  const [state, dispatch] = useReducer(raceReducer, undefined, () => ({
+    ...initialRace(),
+    best,
+  }));
   // The clock's last tick (`performance.now()`): one clock for the HUD and Avalanche run's chase.
   const [now, setNow] = useState(0);
   const { save, retry } = useGameSave(dispatch);
@@ -63,10 +67,6 @@ export function useRace(
   useEffect(() => {
     stateRef.current = state;
   }, [state]);
-
-  useEffect(() => {
-    dispatch({ type: "loadBest", best: getBest(packId, "typing-race") });
-  }, [packId]);
 
   useEffect(() => {
     let live = true;

@@ -139,6 +139,8 @@ interface MinigameRules extends MinigameBasics<RoundMinigameId>, RoundRules {
 export interface MinigameScreenProps {
   pack: LanguagePack;
   difficulty: Difficulty;
+  /** The account's best in this pack; null for a guest. */
+  best: number | null;
   /** What an arcade run deals from (#1247); absent for a drill. */
   book?: ArcadeBook;
   account: Account;

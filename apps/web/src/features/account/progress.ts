@@ -3,7 +3,6 @@ import { saveAccountBest } from "@/features/account/server/progress";
 import {
   accountOf,
   type AccountProgress,
-  bestIn,
   GUEST,
   sendsBest,
   signedIn,
@@ -37,11 +36,6 @@ export function setAccountProgress(
   bests: Record<string, number>,
 ) {
   progress = withBests(progress, packId, bests);
-}
-
-/** The account's best score, or null for a guest and while its bests are still loading. */
-export function getBest(packId: string, minigameId: string): number | null {
-  return bestIn(progress, packId, minigameId);
 }
 
 /** A finished game's score offered as the account's best. */
