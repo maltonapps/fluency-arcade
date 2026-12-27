@@ -1,6 +1,9 @@
 /** Hangul Jamo, the first block of full-width characters; the scripts before it are as narrow as Latin. */
 const FIRST_WIDE = 0x1100;
 
+/** A Hangul syllable, which Jua draws narrower than kana and Chinese characters. */
+const HANGUL = /\p{Script=Hangul}/u;
+
 /** Jua's narrow letters: i, l, a capital I and the thin marks. */
 const NARROW_LETTER = /[iíîïlłI'’(),.]/u;
 
@@ -9,6 +12,10 @@ const WIDE_LETTER = /[mwßœ\p{Lu}]/u;
 
 /** A letter's width over a normal one's, which is 0.53 of Jua's size: a rough group, never narrower than a long word needs. */
 function wordLetter(char: string): number {
+  if (HANGUL.test(char)) {
+    return 1.6;
+  }
+
   if ((char.codePointAt(0) ?? 0) >= FIRST_WIDE) {
     return 1.9;
   }
