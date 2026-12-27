@@ -53,8 +53,9 @@ export async function generateMetadata(): Promise<Metadata> {
  * The Progress page (#596): the shell is static, its top bar over the
  * page's skeleton; the top bar streams in once the chosen pack and the
  * account are read (ADR 0018), the window and breakdown the URL names with
- * it, and the charts, the findings between them (#1414) and the breakdown
- * table behind them, each in its own hole, so the router caches and prefetches each by URL.
+ * it, and the figures, then the findings (#1414) with the lanes and the
+ * breakdown table that follow them, in holes of their own, so the router
+ * caches and prefetches each by URL.
  */
 export default function ProgressPage({
   searchParams,
@@ -91,10 +92,14 @@ async function Page({
   const language = pack.meta.target.name;
   // One read for the figures and the lanes, on either side of the findings.
   const progress = orFailed(loadProgress(packId, window));
+  const lanesSkeleton = <LanesSkeleton window={window} />;
+  const tableSkeleton = (
+    <BreakdownSkeleton window={window} by={by} pack={pack} offered={offered} />
+  );
 
   return (
     <>
-      {/* A new window shows its skeleton at once, not the last window's charts. */}
+      {/* A new window shows its skeleton, not the last window's charts. */}
       <Suspense
         key={`figures:${window}`}
         fallback={
@@ -114,35 +119,35 @@ async function Page({
           reading={progress}
         />
       </Suspense>
-      {/* No key: the findings are the same in every window, and stay. */}
-      <Suspense fallback={<FindingsSkeleton />}>
-        <Found packId={packId} pack={words} />
-      </Suspense>
+      {/*
+        The findings and what follows them, shown together: an account with
+        no findings has no cards, and nothing already read moves up into
+        their place. No key: the findings are the same in every window, and
+        stay; a new window's skeletons wait for their read.
+      */}
       <Suspense
-        key={`lanes:${window}`}
-        fallback={<LanesSkeleton window={window} />}
-      >
-        <Lanes window={window} reading={progress} />
-      </Suspense>
-      {/* A new breakdown or window shows the table's skeleton; the charts stay. */}
-      <Suspense
-        key={`table:${window}:${by}`}
         fallback={
-          <BreakdownSkeleton
-            window={window}
-            by={by}
-            pack={pack}
-            offered={offered}
-          />
+          <>
+            <FindingsSkeleton />
+            {lanesSkeleton}
+            {tableSkeleton}
+          </>
         }
       >
-        <Table
-          packId={packId}
-          pack={pack}
-          offered={offered}
-          window={window}
-          by={by}
-        />
+        <Found packId={packId} pack={words} />
+        <Suspense key={`lanes:${window}`} fallback={lanesSkeleton}>
+          <Lanes window={window} reading={progress} />
+        </Suspense>
+        {/* A new breakdown or window shows the table's skeleton; the charts stay. */}
+        <Suspense key={`table:${window}:${by}`} fallback={tableSkeleton}>
+          <Table
+            packId={packId}
+            pack={pack}
+            offered={offered}
+            window={window}
+            by={by}
+          />
+        </Suspense>
       </Suspense>
     </>
   );

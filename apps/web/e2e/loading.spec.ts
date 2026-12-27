@@ -516,6 +516,51 @@ for (const lang of INTERFACE_LANG_CODES) {
   );
 }
 
+// A new account has neither card: what follows them waits for that, so its figures never move up (#1414).
+signedIn(
+  "a new account's EACH DAY, PACK COVERAGE and BREAKDOWN don't move once they show",
+  async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    // Each frame, how far each loaded part is under the head: its skeleton is inert.
+    await page.addInitScript(() => {
+      const seen: Record<string, number[]> = {};
+      const watch = () => {
+        const main = document.querySelector("main");
+
+        for (const id of ["coverage-name", "breakdown-name"]) {
+          const part = main?.querySelector(
+            `:scope > :not([inert]) [aria-labelledby=${id}], :scope > [aria-labelledby=${id}]`,
+          );
+
+          // Nothing has a place while the page is still hidden.
+          if (main && part?.getBoundingClientRect().height) {
+            const y = Math.round(
+              part.getBoundingClientRect().top -
+                main.getBoundingClientRect().top,
+            );
+
+            seen[id] = [...new Set([...(seen[id] ?? []), y])];
+          }
+        }
+
+        requestAnimationFrame(watch);
+      };
+
+      Object.assign(window, { seen });
+      watch();
+    });
+    await page.goto("/wordbook/progress");
+    await expect(page.locator("main [inert]")).toHaveCount(0);
+
+    const seen = await page.evaluate(
+      () => (window as unknown as { seen: Record<string, number[]> }).seen,
+    );
+
+    expect(seen["coverage-name"]).toHaveLength(1);
+    expect(seen["breakdown-name"]).toHaveLength(1);
+  },
+);
+
 signedIn(
   "Daily: BACK, the heading and START QUIZ don't move",
   async ({ page, browser }) => {
