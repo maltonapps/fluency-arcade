@@ -57,7 +57,7 @@ export function SizeRow({
         thumbTintColor={off ? colors.line : colors.player}
       />
       <Text style={styles.sizeValue} accessibilityElementsHidden>
-        {size}
+        {format.number(size)}
         <Text style={styles.sizeOf}>
           {" "}
           / {count === null ? "–" : format.number(count)}

@@ -68,12 +68,12 @@ export function SizeRow({
       </span>
       <span className={b.sizeValue} aria-hidden="true">
         <span>
-          {size}
+          {format.number(size)}
           {total}
         </span>
         {/* Unseen: the greatest size's room, so the slider keeps its width as it moves. */}
         <span className={b.sizeRoom}>
-          {max}
+          {format.number(max)}
           {total}
         </span>
       </span>
