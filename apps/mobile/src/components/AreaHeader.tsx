@@ -9,11 +9,11 @@ import { SoundButton } from "@/features/sound/SoundButton";
 import { goBack } from "@/lib/goBack";
 import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 
-/** The most the device's font size grows a title in the bar: up to 1.5 times text the longest beside the sound button (LEKTIONEN) keeps one line on a 320dp phone; at twice, its letter spacing, which isn't capped, breaks it onto a second. */
+/** The most the device's font size grows a title in the bar: up to 1.5 times text the longest beside the sound button (S'ENTRAÎNER) keeps one line on a 320dp phone; at twice, its letter spacing, which isn't capped, breaks it onto a second. */
 const BAR_TITLE_MAX_SCALE = 1.2;
 
-/** The most letters a title has in the bar on a 320dp phone, beside the sound button and without it; a longer one takes its own row. */
-const BAR_TITLE_MAX = { sound: 16, noSound: 20 };
+/** The most letters a title has in the bar on a phone, at the largest text; a longer one takes its own row. */
+const BAR_TITLE_MAX = 16;
 
 /** Narrower than this, a title in the bar is set smaller, as the web's. */
 const NARROW_WIDTH = 360;
@@ -55,9 +55,7 @@ export function AreaHeader({
   const t = useTranslations();
   const router = useRouter();
   const narrow = useWindowDimensions().width < NARROW_WIDTH;
-  const inBar =
-    !ownRow &&
-    graphemes(title).length <= BAR_TITLE_MAX[sound ? "sound" : "noSound"];
+  const inBar = !ownRow && graphemes(title).length <= BAR_TITLE_MAX;
 
   return (
     <View>
