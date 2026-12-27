@@ -779,6 +779,8 @@ test("a full page load opens DECK by the remembered topic: NEW WORDS with nothin
   const topicMenu = option(page, topic);
 
   await expectOption(page, deck, en.study.sets.due);
+  // The words are due English → target only: BOTH keeps DUE open to pick.
+  await pickOption(page, direction, en.study.board.both);
   await topicMenu.selectOption("food");
   // Only DECK's own list changes it while the board is open.
   await expectOption(page, deck, en.study.sets.due);
