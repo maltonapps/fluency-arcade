@@ -365,7 +365,9 @@
     padding: 0 0 20px;
     margin-bottom: -20px;
     color: var(--line);
-    background: none;
+
+    /* Hides the rows it lies over where a short screen scrolls. */
+    background: var(--screen);
     border: 0;
     box-shadow: none;
   }

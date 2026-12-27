@@ -255,7 +255,7 @@ test("a DUE session with a phrase is kept, so STUDY MORE deals the next cards", 
   );
 });
 
-test("DECK's arrows skip empty decks, and TROUBLE WORDS deals the Wordbook's trouble words as flashcards", async ({
+test("DECK greys empty decks, and TROUBLE WORDS deals the Wordbook's trouble words as flashcards", async ({
   page,
   signedIn,
 }) => {

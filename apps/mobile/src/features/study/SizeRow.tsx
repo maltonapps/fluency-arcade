@@ -33,6 +33,12 @@ export function SizeRow({
   // end, as all of them, and the slider is off.
   const single = low >= max;
   const off = count === null || count === 0 || single;
+  const of = (
+    <Text style={styles.sizeOf}>
+      {" "}
+      / {count === null ? "–" : format.number(count)}
+    </Text>
+  );
 
   return (
     <View style={rowStyles.row}>
@@ -56,13 +62,20 @@ export function SizeRow({
         maximumTrackTintColor={colors.line}
         thumbTintColor={off ? colors.line : colors.player}
       />
-      <Text style={styles.sizeValue} accessibilityElementsHidden>
-        {format.number(size)}
-        <Text style={styles.sizeOf}>
-          {" "}
-          / {count === null ? "–" : format.number(count)}
+      <View
+        accessibilityElementsHidden
+        importantForAccessibility="no-hide-descendants"
+      >
+        {/* The greatest size, unseen, holds the room, so the slider keeps its width as it moves. */}
+        <Text style={[styles.sizeValue, styles.sizeRoom]}>
+          {format.number(max)}
+          {of}
         </Text>
-      </Text>
+        <Text style={[styles.sizeValue, styles.sizeNow]}>
+          {format.number(size)}
+          {of}
+        </Text>
+      </View>
     </View>
   );
 }
@@ -76,5 +89,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: colors.ink,
   },
+  sizeRoom: { opacity: 0 },
+  sizeNow: { position: "absolute", right: 0 },
   sizeOf: { fontFamily: fonts.pixel, fontSize: 12, color: colors.softInk },
 });
