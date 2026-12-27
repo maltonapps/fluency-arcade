@@ -1,9 +1,7 @@
 import {
-  type BoardRow,
   boardTopic,
   linkTopic,
   openingSet,
-  stepBoard,
   studyBoard,
   typeOpeningSet,
 } from "@fluency-arcade/core/features/study/studyBoard";
@@ -47,12 +45,12 @@ export type LinkedSet = { name: string; deck: StudyDeck } & (
  * The options board's choices (#1094, as the web's #1090): DECK opens on
  * the deck a link asks for (`opening`), else DUE when anything is due
  * either way, else NEW WORDS, moved to the first deck that plays a TYPE a
- * link asks for (`type`, #1211), and only DECK's own arrows change it after;
+ * link asks for (`type`, #1211), and only DECK's own list changes it after;
  * SIZE opens at `STUDY.size` (all of a game over's missed words); DIRECTION
  * and TYPE are remembered on the device, TOPIC per pack (#1245, and a
  * link's `topic` opens on it), LEVEL is the shared difficulty.
- * Each row steps past the values it can't take now (`studyBoard`). `row`
- * is the ▶ cursor's, the row last touched. `shelf` is null when it
+ * Each row lists the values it can take, greying those it can't take now
+ * (`choices`). `shelf` is null when it
  * couldn't be read: the counts are unknown and START still deals.
  */
 export function useStudyBoard(
@@ -86,7 +84,7 @@ export function useStudyBoard(
   // A link's own deck opens on ALL for the visit (`linkTopic`).
   const visitTopic = linkTopic(linked !== null, asked.topic);
   // Fixed as the screen opens, from the shelf, the topic and a link's TYPE,
-  // so no other row's step changes it.
+  // so no other row's pick changes it.
   const [{ openedOn, openedTopic }] = useState(() => {
     const openTopic = asked.topic ?? visitTopic ?? rememberedTopic;
     const topic = boardTopic(topics, openTopic);
@@ -119,10 +117,9 @@ export function useStudyBoard(
   const { set, chosenSize } = visit;
   // A link's topic shows from the first render, before it is saved.
   const storedTopic = asked.topic ?? visit.topic ?? rememberedTopic;
-  // Until the player steps DIRECTION, a DUE opening takes the way with
+  // Until the player picks DIRECTION, a DUE opening takes the way with
   // cards due when the remembered one has none.
   const [wayPicked, setWayPicked] = useState(false);
-  const [row, setRow] = useState<BoardRow>("deck");
   const board = studyBoard({
     shelf,
     link: linked,
@@ -156,37 +153,13 @@ export function useStudyBoard(
 
   return {
     ...board,
-    row,
-    step: (r: BoardRow, delta: 1 | -1) => {
-      const picked = stepBoard(board, r, delta);
-
-      setRow(r);
-
-      switch (picked?.row) {
-        case "deck":
-          setVisit((v) => ({ ...v, set: picked.set, chosenSize: null }));
-          break;
-        case "topic":
-          pickTopic(picked.topic);
-          break;
-        case "level":
-          settings.setDifficulty(picked.difficulty);
-          break;
-        case "direction":
-          pickDirection(picked.direction);
-          break;
-        case "size":
-          setVisit((v) => ({ ...v, chosenSize: picked.size }));
-          break;
-        case "type":
-          pickType(picked.type);
-          break;
-      }
-    },
-    setSize: (n: number) => {
-      setRow("size");
-      setVisit((v) => ({ ...v, chosenSize: n }));
-    },
+    pickSet: (set: StudySet) =>
+      setVisit((v) => ({ ...v, set, chosenSize: null })),
+    pickTopic,
+    pickDirection,
+    pickType,
+    setDifficulty: settings.setDifficulty,
+    setSize: (n: number) => setVisit((v) => ({ ...v, chosenSize: n })),
   };
 }
 

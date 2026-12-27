@@ -14,9 +14,10 @@ import { Screen } from "@/components/Screen";
 import { TABLET_WIDTH } from "@/theme/theme";
 
 import { BoardScreen } from "./BoardScreen";
+import { FirstCard } from "./FirstCard";
 import { FlashcardSession } from "./FlashcardSession";
 import { OptionsBoard } from "./OptionsBoard";
-import { SessionPanel } from "./SessionPanel";
+import { SessionGo } from "./SessionGo";
 import { studyShelfQuery } from "./studyQueries";
 import { StudySkeleton } from "./StudySkeleton";
 import { type LinkedSet, useStudyBoard } from "./useStudyBoard";
@@ -73,7 +74,7 @@ export function Study({
   );
 }
 
-/** The screen's layout: a tablet's (labels beside the rows, YOUR SESSION a panel) and, in landscape, the panel beside the board. */
+/** The screen's layout: a tablet's (YOUR SESSION a panel) and, in landscape, the panel beside the board. */
 function useLayout() {
   const { width, height } = useWindowDimensions();
   const wide = width >= TABLET_WIDTH;
@@ -103,7 +104,6 @@ function StudyBoard({
   const board = useStudyBoard(pack, shelf, linked, opening);
   const { run, busy, failed, deal, act, close } = useStudyRun(pack, linked);
   const { choice } = board;
-  const direction = directionName(t, pack.meta, choice.direction);
 
   const swipe = <Stack.Screen options={{ gestureEnabled: !run?.open }} />;
 
@@ -138,31 +138,31 @@ function StudyBoard({
     );
   }
 
-  const panel = (
-    <SessionPanel
-      pack={pack}
-      choice={choice}
-      deck={board.deck}
-      direction={direction}
-      answerMs={shelf?.answerMs ?? null}
-      busy={busy}
-      panel={wide}
-      // START is disabled while the deck is empty.
-      onStart={() => deal(choice)}
-    />
-  );
-
   return (
-    <BoardScreen beside={beside} panel={wide && panel} pinned={!wide && panel}>
+    <BoardScreen
+      beside={beside}
+      board={
+        <OptionsBoard
+          board={board}
+          direction={(d) => directionName(t, pack.meta, d)}
+          failed={failed || shelfFailed}
+        />
+      }
+      card={
+        <FirstCard pack={pack} choice={choice} deck={board.deck} panel={wide} />
+      }
+      go={
+        <SessionGo
+          size={choice.size}
+          empty={board.deck?.words === 0}
+          answerMs={shelf?.answerMs ?? null}
+          busy={busy}
+          panel={wide}
+          onStart={() => deal(choice)}
+        />
+      }
+    >
       {swipe}
-      <OptionsBoard
-        board={board}
-        linked={linked}
-        played={shelf?.lastGame != null}
-        direction={direction}
-        failed={failed || shelfFailed}
-        wide={wide}
-      />
     </BoardScreen>
   );
 }
