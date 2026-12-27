@@ -6,14 +6,21 @@ import { StyleSheet, View } from "react-native";
 import { LangText } from "@/components/LangText";
 import { colors } from "@/theme/theme";
 
-import { HINT, hintFont, TAG, WORDBIE_SIZE } from "./wordbiesLayout";
+import {
+  HINT,
+  hintFont,
+  TAG,
+  wholeWordFont,
+  WORDBIE_SIZE,
+} from "./wordbiesLayout";
 
 /**
  * A Wordbie's word on its paper tag, centred over it at `bottom`: edged red
  * on the one closest to Stik, teal once knocked out, red once it reached
  * Stik. `hint` is the answer filling in under a walking Wordbie's word.
  * Its text doesn't grow with the phone's text size: at its own size a long
- * word already fills the widest tag the scene has room for.
+ * word already fills the widest tag the scene has room for, and one that
+ * doesn't fit gets smaller type (`wholeWordFont`).
  */
 export function Tag({
   t,
@@ -27,6 +34,7 @@ export function Tag({
   tone: "plain" | "closest" | "hit" | "miss";
 }) {
   const font = hint ? hintFont(hint.text) : HINT.font;
+  const wordFont = wholeWordFont(t.text, TAG.font);
 
   return (
     <View pointerEvents="none" style={[styles.tagSlot, { bottom }]}>
@@ -41,7 +49,16 @@ export function Tag({
         <LangText
           t={t}
           allowFontScaling={false}
-          style={[styles.tagText, tone === "miss" && styles.tagTextMiss]}
+          style={[
+            styles.tagText,
+            { fontSize: wordFont },
+            tone === "miss" && styles.tagTextMiss,
+          ]}
+          readingStyle={
+            t.reading != null && {
+              fontSize: wholeWordFont(t.reading, TAG.readingFont),
+            }
+          }
         />
         {hint && (
           <LangText
@@ -91,7 +108,6 @@ const styles = StyleSheet.create({
   tagTextMiss: { color: colors.board },
   hint: { lineHeight: HINT.lineHeight },
   tagText: {
-    fontSize: TAG.font,
     lineHeight: Math.round(TAG.font * 1.15),
     color: colors.ink,
     textAlign: "center",
