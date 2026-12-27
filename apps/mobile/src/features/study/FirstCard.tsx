@@ -6,7 +6,7 @@ import {
 import { langText, targetText } from "@fluency-arcade/core/game/types";
 import { findItem } from "@fluency-arcade/core/packs/index";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
-import { useState } from "react";
+import { type ReactNode, useState } from "react";
 import { StyleSheet, View } from "react-native";
 
 import { LangText } from "@/components/LangText";
@@ -19,9 +19,7 @@ const LEAST_ROOM = 150;
  * The first card's front, in its direction: the target word under target
  * → base, its meaning under base → target. Under BOTH the first card's way
  * is only dealt at START, so it shows both sides, the word over its
- * meaning. It fills the room it is given, and on a phone (not `panel`) is
- * left out where that is too small (320×568). None for a deck with nothing
- * to deal.
+ * meaning. None for a deck with nothing to deal.
  */
 export function FirstCard({
   pack,
@@ -35,24 +33,18 @@ export function FirstCard({
   deck: DeckCounts | null;
   panel: boolean;
 }) {
-  const [room, setRoom] = useState(0);
   const id = deck ? exerciseFirst(choice.type, deck) : undefined;
   const item = id === undefined ? undefined : findItem(pack, id);
   const { target, base } = pack.meta;
   const { direction } = choice;
-  const shown =
-    (panel || room >= LEAST_ROOM) &&
-    (item?.kind === "word" || item?.kind === "phrase");
+  const shown = item?.kind === "word" || item?.kind === "phrase";
   const [meaning = ""] = shown ? item.base : [];
   const front = shown && direction !== "toTarget" ? item.target : meaning;
 
   return (
-    <View
-      style={[styles.room, panel && styles.roomPanel]}
-      onLayout={(e) => setRoom(e.nativeEvent.layout.height)}
-    >
+    <CardRoom panel={panel}>
       {shown && (
-        <View style={styles.card}>
+        <>
           {direction !== "toTarget" && (
             <LangText
               t={targetText(target, item)}
@@ -69,7 +61,33 @@ export function FirstCard({
               }
             />
           )}
-        </View>
+        </>
+      )}
+    </CardRoom>
+  );
+}
+
+/**
+ * The card around `children`, filling the room it is given: none without
+ * them, nor on a phone (not `panel`) where the room is too small (320×568).
+ * Shared with the skeleton.
+ */
+export function CardRoom({
+  panel,
+  children,
+}: {
+  panel: boolean;
+  children: ReactNode;
+}) {
+  const [room, setRoom] = useState(0);
+
+  return (
+    <View
+      style={[styles.room, panel && styles.roomPanel]}
+      onLayout={(e) => setRoom(e.nativeEvent.layout.height)}
+    >
+      {children && (panel || room >= LEAST_ROOM) && (
+        <View style={styles.card}>{children}</View>
       )}
     </View>
   );

@@ -6,6 +6,7 @@ import { colors } from "@/theme/theme";
 
 import { RowFace, rowStyles } from "./BoardRows";
 import { BoardScreen } from "./BoardScreen";
+import { CardRoom } from "./FirstCard";
 import { BoardFrame } from "./OptionsBoard";
 import { GoRow } from "./SessionGo";
 import { SizeRow } from "./SizeRow";
@@ -32,7 +33,7 @@ const still = () => undefined;
  * The study screen while the shelf is read: the options board's rows,
  * built from the same row parts with their labels in place and their
  * values flat blocks (LEVEL only shows for NEW WORDS), and YOUR SESSION's
- * START, so nothing moves when the board arrives. Screen readers hear only
+ * blank card and START, so nothing moves when the board arrives. Screen readers hear only
  * LOADING.
  */
 export function StudySkeleton({
@@ -61,11 +62,15 @@ export function StudySkeleton({
           </View>
         </View>
       }
-      card={wide && <View style={styles.card} />}
+      card={
+        <CardRoom panel={wide}>
+          <View />
+        </CardRoom>
+      }
       go={
         <GoRow
           panel={wide}
-          minutes={<Block text={t("study.board.minutes", { min: 1 })} />}
+          minutes={null}
           label={t("study.studyCount", { n: STUDY.size })}
           off
           play
@@ -98,6 +103,6 @@ function SkeletonRows() {
 }
 
 const styles = StyleSheet.create({
-  block: { color: "transparent", backgroundColor: colors.skeletonInk },
-  card: { flex: 1, minHeight: 200 },
+  // In its own colour: Android drops a transparent colour on nested text.
+  block: { color: colors.track, backgroundColor: colors.track },
 });

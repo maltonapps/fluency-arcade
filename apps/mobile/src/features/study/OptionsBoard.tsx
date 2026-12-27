@@ -106,7 +106,10 @@ export function BoardFrame({
       accessibilityLabel={label}
       style={[styles.board, tablet && styles.boardTablet]}
     >
-      {children}
+      {/* Cuts off the last row's line. */}
+      <View style={styles.clip}>
+        <View style={styles.rows}>{children}</View>
+      </View>
     </View>
   );
 }
@@ -124,6 +127,8 @@ const styles = StyleSheet.create({
     minHeight: 6 * BOARD_SIZES.row + 2 * (BOARD_SIZES.padding + BORDER),
     paddingHorizontal: 20,
   },
+  clip: { overflow: "hidden" },
+  rows: { marginBottom: -2 },
   failed: {
     paddingVertical: 8,
     fontFamily: fonts.words,
