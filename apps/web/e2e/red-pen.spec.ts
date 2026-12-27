@@ -3,10 +3,11 @@ import {
   ALL_GOOD,
   chalked,
   redPenGaps,
+  startRedPenDraw,
 } from "@fluency-arcade/core/features/red-pen/redPenRounds";
 import { en } from "@fluency-arcade/core/i18n/en";
 import { loadPack } from "@fluency-arcade/core/packs/index";
-import { GAP_MARKER } from "@fluency-arcade/core/packs/types";
+import { GAP_MARKER, type GapPrompt } from "@fluency-arcade/core/packs/types";
 import { expect, type Locator, type Page } from "@playwright/test";
 import { eq } from "drizzle-orm";
 
@@ -89,12 +90,32 @@ async function answerRight(
     : tapTile(page, isMobile, wrong));
 }
 
-/** A missed sentence's row in TO REVIEW: the right sentence, the word that was wrong marked in it, and no mark in a sentence that was all good (#1326). */
+/** A gap's sentence with its answer in it. */
+const rightSentence = (gap: GapPrompt) =>
+  gap.sentence.replace(GAP_MARKER, gap.answer);
+
+/** The sentence on the board missed: ALL GOOD on a wrong one, or a tap on a right one. */
+async function answerWrong(
+  page: Page,
+  isMobile: boolean,
+  wrong: number | null,
+) {
+  await (wrong === null
+    ? tapTile(page, isMobile, 0)
+    : press(page, isMobile, "0", allGood(page)));
+}
+
+/** The missed sentence at `place` in TO REVIEW, which lists the misses in order; Stik's tip can quote one, so only its row is read (#1431). The row has the right sentence, the word that was wrong marked in it, and no mark in a sentence that was all good (#1326). */
 async function expectReviewed(
   page: Page,
+  place: number,
   { gap, wrong }: Awaited<ReturnType<typeof onBoard>>,
 ) {
-  const sentence = page.getByText(gap.sentence.replace(GAP_MARKER, gap.answer));
+  const sentence = page
+    .getByRole("region", { name: en.toReview })
+    .getByRole("listitem")
+    .nth(place)
+    .getByText(rightSentence(gap));
 
   await expect(sentence).toBeVisible();
 
@@ -171,14 +192,7 @@ test("a round of each kind, then game over with the sentences to review", async 
 
   expect(last.wrong === null).not.toBe(first.wrong === null);
 
-  // ALL GOOD on a wrong sentence, or a tap on a right one.
-
-  if (last.wrong === null) {
-    await tapTile(page, isMobile, 0);
-  } else {
-    await press(page, isMobile, "0", allGood(page));
-  }
-
+  await answerWrong(page, isMobile, last.wrong);
   await fastForwardTo(page, gameOver(page));
 
   // Game over: START has the focus, and each miss is listed with its right sentence, the corrected word marked.
@@ -186,8 +200,64 @@ test("a round of each kind, then game over with the sentences to review", async 
     gameOver(page).getByRole("button", { name: en.start }),
   ).toBeFocused();
   await expect(page.getByRole("heading", { name: en.toReview })).toBeVisible();
-  await expectReviewed(page, first);
-  await expectReviewed(page, last);
+  await expectReviewed(page, 0, first);
+  await expectReviewed(page, 2, last);
+});
+
+test("a missed sentence that Stik's tip quotes is in TO REVIEW too (#1431)", async ({
+  page,
+  isMobile,
+}) => {
+  const pack = await loadPack(PACK);
+  // Its word's note quotes it: "Feminine despite el: tengo mucha hambre."
+  const quoted = "gap.very-hungry";
+
+  /** The third sentence a guest is dealt when every random pick is `pick`. */
+  const thirdDealt = (pick: number) => {
+    const draw = startRedPenDraw(
+      pack,
+      "normal",
+      { book: null, level: 1 },
+      () => pick,
+    );
+
+    draw.next();
+    draw.next();
+
+    return draw.next().promptId;
+  };
+
+  const random = Array.from({ length: 10_000 }, (_, i) => i / 10_000).find(
+    (pick) => thirdDealt(pick) === quoted,
+  );
+
+  expect(random, `no deal has ${quoted} third`).toBeDefined();
+  await page.addInitScript((pick) => {
+    Math.random = () => pick;
+  }, random ?? 0);
+
+  const gaps = await startRun(page);
+
+  // Two sentences time out, so the quoted one takes the last heart: a guest's tip is about the last miss.
+  for (let left = RULES.startHearts - 1; left > 0; left--) {
+    await runOutFuse(page, left);
+    await fastForwardTo(page, liveTile(page));
+  }
+
+  const last = await onBoard(page, gaps);
+
+  expect(last.gap.id).toBe(quoted);
+  await answerWrong(page, isMobile, last.wrong);
+  await fastForwardTo(page, gameOver(page));
+
+  // Stik's tip is up, with the sentence in it.
+  await fastForwardTo(
+    page,
+    gameOver(page)
+      .getByRole("status")
+      .filter({ hasText: rightSentence(last.gap) }),
+  );
+  await expectReviewed(page, 2, last);
 });
 
 test("HARD: the wrong word spotted, its fix is picked from the gap's three options", async ({
