@@ -14,12 +14,8 @@ import { raceHudLayout } from "./raceHudLayout.ts";
 
 const LANGS = { de, en, es, fr, ja, ko, pl, zh };
 
-/** The bar between BACK and sound on a phone `width` wide, with a best unless told. */
-const on = (
-  width: number,
-  lang: keyof typeof LANGS,
-  { scale = 1, best = true } = {},
-) => {
+/** The bar between BACK and sound on a phone `width` wide. */
+const on = (width: number, lang: keyof typeof LANGS, { scale = 1 } = {}) => {
   const { race } = LANGS[lang];
 
   return raceHudLayout({
@@ -27,7 +23,7 @@ const on = (
     scale,
     unit: race.wpm,
     accuracy: race.accuracy.replace("{n}", "100"),
-    best: best ? race.best.replace("{n}", "888") : null,
+    best: race.best.replace("{n}", "888"),
   });
 };
 
@@ -44,6 +40,8 @@ describe("raceHudLayout", () => {
       assert.equal(on(320, lang).narrow, true, lang);
       assert.equal(on(411, lang, { scale: 1.4 }).narrow, true, lang);
     }
+
+    assert.equal(on(411, "pl").narrow, true);
   });
 
   it("puts a unit under its figure only where it can't stand beside it", () => {
@@ -53,10 +51,5 @@ describe("raceHudLayout", () => {
     for (const lang of ["de", "en", "es", "fr", "ja", "ko"] as const) {
       assert.equal(on(320, lang).stacked, false, lang);
     }
-  });
-
-  it("makes room for a best only when there is one", () => {
-    assert.equal(on(411, "pl").narrow, true);
-    assert.equal(on(411, "pl", { best: false }).narrow, false);
   });
 });

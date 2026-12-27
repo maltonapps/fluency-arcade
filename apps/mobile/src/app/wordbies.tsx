@@ -11,6 +11,7 @@ import { Suspense, use, useEffect, useEffectEvent } from "react";
 import { Screen } from "@/components/Screen";
 import { useArcadeBook } from "@/features/arcade/arcadeBook";
 import { bestQuery } from "@/features/duel/accountSaves";
+import { StartHeld } from "@/features/duel/StartButton";
 import { useSettings } from "@/features/settings/SettingsProvider";
 import { Wordbies } from "@/features/wordbies/Wordbies";
 import { askedParam } from "@/lib/askedParam";
@@ -41,10 +42,9 @@ export default function WordbiesPage() {
 }
 
 /**
- * The run, once the pack's words have arrived and the account's best and
- * Wordbook have been read, so BEST shows from the first frame and START
- * deals the Wordbook's words. A read that fails (offline) starts the run
- * with no best at once, or with a guest's words after one retry.
+ * The run, once the pack's words have arrived. Its ready screen shows at
+ * once, with START held while the Wordbook is read, so it deals the
+ * Wordbook's words; BEST comes in when it is read (#1425).
  */
 function WordbiesRun({ packId }: { packId: string }) {
   const router = useRouter();
@@ -54,10 +54,7 @@ function WordbiesRun({ packId }: { packId: string }) {
   const { direction: directionParam, difficulty: difficultyParam } =
     useLocalSearchParams<Params>();
   const book = useArcadeBook(packId);
-  const { data: best = null, isLoading } = useQuery({
-    ...bestQuery(packId, WORDBIES_ID),
-    retry: false,
-  });
+  const { data: best = null } = useQuery(bestQuery(packId, WORDBIES_ID));
 
   // The params then leave the route, so coming back to the screen doesn't
   // undo a setting the player picks later; an unknown value is dropped
@@ -83,18 +80,16 @@ function WordbiesRun({ packId }: { packId: string }) {
     }
   }, [directionParam, difficultyParam]);
 
-  if (isLoading || book.waiting) {
-    return <Screen>{null}</Screen>;
-  }
-
   return (
-    <Wordbies
-      pack={pack}
-      difficulty={difficultyFor("wordbies")}
-      direction={direction}
-      book={book.arcade}
-      best={best}
-      onBack={() => goBack(router, "/arcade")}
-    />
+    <StartHeld value={book.waiting}>
+      <Wordbies
+        pack={pack}
+        difficulty={difficultyFor("wordbies")}
+        direction={direction}
+        book={book.arcade}
+        best={best}
+        onBack={() => goBack(router, "/arcade")}
+      />
+    </StartHeld>
   );
 }

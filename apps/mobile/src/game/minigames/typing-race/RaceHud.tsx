@@ -16,8 +16,11 @@ import { colors, fonts } from "@/theme/theme";
 
 import { CLOCK_PX, HUD_TYPE, raceHudLayout, WIDEST_WPM } from "./raceHudLayout";
 
+/** Two figures, as most bests have: the room held for one not read yet. */
+const UNREAD_BEST = 10;
+
 /** How far the HUD's text may grow, and its layout: a tablet's row always has room. */
-function useHudLayout(hasBest: boolean) {
+function useHudLayout() {
   const t = useTranslations();
   const tablet = useTablet();
   const { width, fontScale } = useWindowDimensions();
@@ -29,7 +32,7 @@ function useHudLayout(hasBest: boolean) {
         scale: Math.min(fontScale, maxScale),
         unit: t("race.wpm"),
         accuracy: t("race.accuracy", { n: 100 }),
-        best: hasBest ? t("race.best", { n: WIDEST_WPM }) : null,
+        best: t("race.best", { n: WIDEST_WPM }),
       });
 
   return { maxScale, ...layout };
@@ -41,7 +44,8 @@ function useHudLayout(hasBest: boolean) {
  * (round 74's score, 26), with the best under the accuracy. Where the
  * widest figures wouldn't fit so (`raceHudLayout`), they are smaller
  * still, over the best on a line of its own, and a long unit goes under its
- * figure: the sound button stays clear and the bar keeps its height all run.
+ * figure: the sound button stays clear and the bar keeps its height all run,
+ * from before the best is read, which its room is held for (#1425).
  */
 export function RaceHud({
   state,
@@ -57,15 +61,18 @@ export function RaceHud({
   const tablet = useTablet();
   const unit = t("race.wpm");
   const { wpm, accuracy } = raceScore(state, now);
-  const { maxScale, narrow, stacked } = useHudLayout(state.best != null);
+  const { maxScale, narrow, stacked } = useHudLayout();
   const value = [
     styles.value,
     !tablet && styles.phoneValue,
     narrow && styles.narrowValue,
   ];
-  const best = state.best != null && (
-    <CappedText maxScale={maxScale} style={styles.best}>
-      {t("race.best", { n: state.best })}
+  const best = (
+    <CappedText
+      maxScale={maxScale}
+      style={[styles.best, state.best == null && styles.unread]}
+    >
+      {t("race.best", { n: state.best ?? UNREAD_BEST })}
     </CappedText>
   );
 
@@ -156,6 +163,8 @@ const styles = StyleSheet.create({
     color: colors.muted,
     textAlign: "right",
   },
+  // Not read yet: unseen, and unheard by screen readers.
+  unread: { opacity: 0 },
   phoneValue: { fontSize: HUD_TYPE.wide.value, lineHeight: 26 },
   narrowValue: { fontSize: HUD_TYPE.narrow.value, lineHeight: 24 },
   // As wide as 100%, so the row doesn't move as the accuracy changes.

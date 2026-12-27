@@ -30,7 +30,7 @@ const CLOCK_MS = 50;
  * wires core's pure reducer to the countdown, the run clock, Word Strike's
  * draw and the app going to the background, which pauses the run. Each run,
  * play again included, deals a fresh draw. `best` is the account's best in
- * this pack, read before the run mounts; null when that read failed.
+ * this pack; null until it is read, or when that read failed.
  * `book` is what the run deals from (#1247).
  * `missed` is the account's missed items this way, worked in early (ADR
  * 0010); undefined offline or while it is read.
@@ -54,6 +54,11 @@ export function useWordbies(
   }, [state]);
 
   useWordbiesSounds(state);
+
+  // The account's best, once read: the reducer marks a new best against it.
+  useEffect(() => {
+    dispatch({ type: "loadBest", best });
+  }, [best]);
 
   /**
    * Sends the clock's or an answer's action, and moves the run on in

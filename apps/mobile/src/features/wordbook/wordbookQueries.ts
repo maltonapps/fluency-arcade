@@ -21,20 +21,23 @@ import {
 import { queryOptions } from "@tanstack/react-query";
 
 import { api, ApiError } from "@/features/account/api";
+import { readSignal } from "@/features/account/readLimit";
 
 /**
  * The signed-in account's Wordbook in one pack: every item grouped by label,
  * with PROGRESS and the findings. The app shows each group's first rows and
  * applies the search and filters itself, by the web's rules. Read again
  * when the app comes back to the front (`focusManager` in `_layout.tsx`), so
- * games played on the web show.
+ * games played on the web show. An arcade game waits for it, so it has a
+ * time limit (`readSignal`).
  */
 export const wordbookQuery = (packId: string) =>
   queryOptions({
     queryKey: ["wordbook", packId],
-    queryFn: async (): Promise<AppWordbook> => {
+    queryFn: async (context): Promise<AppWordbook> => {
       const response = await api(
         `/api/packs/${encodeURIComponent(packId)}/wordbook`,
+        { signal: readSignal(context) },
       );
       const book = appWordbookFromJson(await response.json());
 
