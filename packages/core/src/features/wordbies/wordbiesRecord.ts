@@ -3,9 +3,15 @@
  * OUT lists. Plain functions, the same in every app; relative imports keep
  * it loadable by `node --test`.
  */
+import { WORDBIES_ID } from "../../config/game.ts";
 import type { Direction, Miss, PlayedRound } from "../../game/types.ts";
 import { duelRecordOf } from "../duel/duelRecord.ts";
 import type { WordbiesState } from "./wordbies.ts";
+
+/** An account's Wordbies best in a pack, from its best scores there; 0 before its first run. */
+export const wordbiesBest = (
+  bests: Readonly<Record<string, number>>,
+): number => (Object.hasOwn(bests, WORDBIES_ID) ? bests[WORDBIES_ID] : 0);
 
 /**
  * A finished or abandoned run as word history keeps it (ADR 0008): a solo

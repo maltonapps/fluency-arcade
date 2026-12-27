@@ -7,6 +7,7 @@ import { Suspense, use } from "react";
 import { Screen } from "@/components/Screen";
 import { useArcadeBook } from "@/features/arcade/arcadeBook";
 import { Duel } from "@/features/duel/Duel";
+import { StartHeld } from "@/features/duel/StartButton";
 import { useSettings } from "@/features/settings/SettingsProvider";
 import { useSpeaks } from "@/game/minigames/listening/useDeviceVoices";
 import {
@@ -82,19 +83,16 @@ function PlayDuel({
     return <Redirect href="/arcade" />;
   }
 
-  // The run's words are taken at GO, so the ready screen waits for the Wordbook.
-  if (arcade && book.waiting) {
-    return <Screen>{null}</Screen>;
-  }
-
   if (minigameId === "typing-race") {
     return (
-      <RaceScreen
-        pack={pack}
-        difficulty={difficultyFor("typing-race")}
-        book={book.arcade}
-        onBack={onBack}
-      />
+      <StartHeld value={book.waiting}>
+        <RaceScreen
+          pack={pack}
+          difficulty={difficultyFor("typing-race")}
+          book={book.arcade}
+          onBack={onBack}
+        />
+      </StartHeld>
     );
   }
 
@@ -109,19 +107,22 @@ function PlayDuel({
   }
 
   return (
-    <Duel
-      pack={pack}
-      minigameId={minigameId}
-      // Listening on the ARCADE list plays its own difficulty; a practice duel the shared one.
-      difficulty={
-        minigameId === "listening" && practice == null
-          ? difficultyFor("listening")
-          : difficulty
-      }
-      direction={way ?? direction}
-      book={arcade}
-      onBack={onBack}
-      practice={practice}
-    />
+    // Only Dance-off on the ARCADE list deals from the Wordbook, so only it waits.
+    <StartHeld value={arcade !== undefined && book.waiting}>
+      <Duel
+        pack={pack}
+        minigameId={minigameId}
+        // Listening on the ARCADE list plays its own difficulty; a practice duel the shared one.
+        difficulty={
+          minigameId === "listening" && practice == null
+            ? difficultyFor("listening")
+            : difficulty
+        }
+        direction={way ?? direction}
+        book={arcade}
+        onBack={onBack}
+        practice={practice}
+      />
+    </StartHeld>
   );
 }

@@ -5,7 +5,7 @@ import {
   DIRECTIONS,
   WORDBIES_ID,
 } from "@fluency-arcade/core/config/game";
-import { wordbiesBest } from "@fluency-arcade/core/features/wordbies/wordbies";
+import { wordbiesBest } from "@fluency-arcade/core/features/wordbies/wordbiesRecord";
 import { gameHref } from "@fluency-arcade/core/game/gamePaths";
 import { loadPack } from "@fluency-arcade/core/packs/index";
 import { useRouter, useSearchParams } from "next/navigation";

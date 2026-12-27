@@ -34,8 +34,8 @@ import { WordbiesScene } from "./WordbiesScene";
  * graveyard and the answer strip (EASY's picks, else the input) on the board, or game over in their place.
  * The run keeps the account's best score and word history, and its missed
  * items this way come in early (read again once a run is saved). `best` is
- * the account's best in this pack, read before the run mounts; null when
- * that read failed.
+ * the account's best in this pack; null until it is read, or when that read
+ * failed.
  */
 export function Wordbies({
   pack,
