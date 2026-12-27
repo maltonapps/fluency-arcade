@@ -12,6 +12,7 @@ import type { ComponentProps } from "react";
 import { shownPackId } from "../language/packCookie";
 import { BreakdownTable } from "./BreakdownTable";
 import { FindingsSkeleton } from "./FindingsSkeleton";
+import { LockedBreakdown } from "./LockedBreakdown";
 import { ProgressFigures } from "./ProgressFigures";
 import { ProgressLanes } from "./ProgressLanes";
 
@@ -82,10 +83,16 @@ export async function FiguresSkeleton(
 }
 
 /** The lanes and PACK COVERAGE while they load, under `FiguresSkeleton`'s status line. */
-export function LanesSkeleton({ window }: { window: ProgressWindow }) {
+export function LanesSkeleton({
+  window,
+  locked,
+}: {
+  window: ProgressWindow;
+  locked: boolean;
+}) {
   return (
     <div className={p.skeleton} inert>
-      <ProgressLanes window={window} progress={null} />
+      <ProgressLanes window={window} progress={null} locked={locked} />
     </div>
   );
 }
@@ -94,24 +101,37 @@ export function LanesSkeleton({ window }: { window: ProgressWindow }) {
  * The static page's skeleton, before the pack and the URL are read, in its
  * own `<main>`: every part's own, at 4 WEEKS and on SKILL, as a first
  * visit, BREAKDOWN's with its first six rows: the grammar groups after them
- * differ by pack.
+ * differ by pack. It can't know the account: while premium is on sale it
+ * holds a free account's room, as most are, its locks unseen.
  */
-export async function ProgressShell() {
+export async function ProgressShell({ onSale }: { onSale: boolean }) {
   const packId = shownPackId(null);
   const pack = getPackShell(packId);
 
   return (
-    <main className={p.body}>
-      <FiguresSkeleton language={null} pack={pack} window="4w" by="skill" />
-      <FindingsSkeleton />
-      <LanesSkeleton window="4w" />
-      <BreakdownSkeleton
+    <main className={onSale ? `${p.body} ${p.shell}` : p.body}>
+      <FiguresSkeleton
+        language={null}
+        pack={pack}
         window="4w"
         by="skill"
-        pack={pack}
-        offered={{ ...offeredRows(await loadPack(packId)), groups: [] }}
-        status={false}
+        locked={onSale}
       />
+      <FindingsSkeleton locked={onSale} />
+      <LanesSkeleton window="4w" locked={onSale} />
+      {onSale ? (
+        <div className={p.skeleton} inert>
+          <LockedBreakdown pack={pack} />
+        </div>
+      ) : (
+        <BreakdownSkeleton
+          window="4w"
+          by="skill"
+          pack={pack}
+          offered={{ ...offeredRows(await loadPack(packId)), groups: [] }}
+          status={false}
+        />
+      )}
     </main>
   );
 }

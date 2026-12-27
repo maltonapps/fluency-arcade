@@ -3,16 +3,16 @@ import {
   offeredIds,
   offeredRows,
 } from "@fluency-arcade/core/features/progress-page/offeredRows";
-import type { Progress } from "@fluency-arcade/core/features/progress-page/progressJson";
 import {
+  namesPremium,
   readBy,
   readWindow,
 } from "@fluency-arcade/core/features/progress-page/progressParams";
 import type { ProgressWindow } from "@fluency-arcade/core/features/progress-page/progressSeries";
-import { findingsOf } from "@fluency-arcade/core/features/wordbook/findings";
 import { getPackShell, loadPack } from "@fluency-arcade/core/packs/index";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { type ComponentProps, Suspense } from "react";
 
@@ -20,9 +20,13 @@ import { InScreen } from "@/components/InScreen";
 import { AreaFallback } from "@/components/ScreenFallbacks";
 import { shownPackId } from "@/features/language/packCookie";
 import { readChosenPack } from "@/features/language/server/chosenPack";
+import { premiumHref } from "@/features/premium/premiumBack";
+import { premiumOnSale } from "@/features/premium/server/data/premium";
+import { loadStatsLock } from "@/features/premium/server/data/statsLock";
 import { BreakdownTable } from "@/features/progress-page/BreakdownTable";
 import { Findings } from "@/features/progress-page/Findings";
 import { FindingsSkeleton } from "@/features/progress-page/FindingsSkeleton";
+import { LockedBreakdown } from "@/features/progress-page/LockedBreakdown";
 import { ProgressFigures } from "@/features/progress-page/ProgressFigures";
 import { ProgressLanes } from "@/features/progress-page/ProgressLanes";
 import { ProgressScreen } from "@/features/progress-page/ProgressScreen";
@@ -32,12 +36,13 @@ import {
   LanesSkeleton,
   ProgressShell,
 } from "@/features/progress-page/ProgressSkeleton";
+import { progressHref } from "@/features/progress-page/progressUrl";
 import {
-  loadBreakdown,
-  loadProgress,
-} from "@/features/progress-page/server/data/progressPage";
+  readFigures,
+  readFindings,
+  readTable,
+} from "@/features/progress-page/server/data/pageReads";
 import { PageFailed } from "@/features/wordbook/PageFailed";
-import { loadWordbookBoards } from "@/features/wordbook/server/wordbookPage";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations();
@@ -55,7 +60,9 @@ export async function generateMetadata(): Promise<Metadata> {
  * account are read (ADR 0018), the window and breakdown the URL names with
  * it, and the figures, then the findings (#1414) with the lanes and the
  * breakdown table that follow them, in holes of their own, so the router
- * caches and prefetches each by URL.
+ * caches and prefetches each by URL. A free account sees the premium parts
+ * locked while premium is on sale (#1435), and a link to one opens the
+ * premium screen.
  */
 export default function ProgressPage({
   searchParams,
@@ -64,7 +71,7 @@ export default function ProgressPage({
     <Suspense
       fallback={
         <AreaFallback screen="progress">
-          <ProgressShell />
+          <ProgressShell onSale={premiumOnSale()} />
         </AreaFallback>
       }
     >
@@ -84,6 +91,12 @@ async function Page({
   const window = readWindow(params);
   // Before a language is chosen the page, like the Wordbook, shows the default pack.
   const packId = shownPackId(await readChosenPack());
+  const locked = await loadStatsLock(packId);
+
+  if (locked && namesPremium(params)) {
+    redirect(premiumHref(progressHref("4w")));
+  }
+
   const pack = getPackShell(packId);
   const words = await loadPack(packId);
   // TOPIC's and GRAMMAR's rows, and each link only where the pack offers them.
@@ -91,9 +104,11 @@ async function Page({
   const by = readBy(params, breakdownsOf(offeredIds(offered)), "skill");
   const language = pack.meta.target.name;
   // One read for the figures and the lanes, on either side of the findings.
-  const progress = orFailed(loadProgress(packId, window));
-  const lanesSkeleton = <LanesSkeleton window={window} />;
-  const tableSkeleton = (
+  const progress = readFigures(packId, window, locked);
+  const lanesSkeleton = <LanesSkeleton window={window} locked={locked} />;
+  const tableSkeleton = locked ? (
+    <LockedBreakdown pack={pack} />
+  ) : (
     <BreakdownSkeleton window={window} by={by} pack={pack} offered={offered} />
   );
 
@@ -108,6 +123,7 @@ async function Page({
             pack={pack}
             window={window}
             by={by}
+            locked={locked}
           />
         }
       >
@@ -116,6 +132,7 @@ async function Page({
           pack={pack}
           window={window}
           by={by}
+          locked={locked}
           reading={progress}
         />
       </Suspense>
@@ -128,33 +145,37 @@ async function Page({
       <Suspense
         fallback={
           <>
-            <FindingsSkeleton />
+            <FindingsSkeleton locked={locked} />
             {lanesSkeleton}
             {tableSkeleton}
           </>
         }
       >
-        <Found packId={packId} pack={words} />
+        <Found packId={packId} pack={words} locked={locked} />
         <Suspense key={`lanes:${window}`} fallback={lanesSkeleton}>
-          <Lanes window={window} reading={progress} />
+          <Lanes window={window} reading={progress} locked={locked} />
         </Suspense>
-        {/* A new breakdown or window shows the table's skeleton; the charts stay. */}
-        <Suspense key={`table:${window}:${by}`} fallback={tableSkeleton}>
-          <Table
-            packId={packId}
-            pack={pack}
-            offered={offered}
-            window={window}
-            by={by}
-          />
-        </Suspense>
+        {/* A new breakdown or window shows the table's skeleton; the charts stay. Locked, there is nothing to read. */}
+        {locked ? (
+          tableSkeleton
+        ) : (
+          <Suspense key={`table:${window}:${by}`} fallback={tableSkeleton}>
+            <Table
+              packId={packId}
+              pack={pack}
+              offered={offered}
+              window={window}
+              by={by}
+            />
+          </Suspense>
+        )}
       </Suspense>
     </>
   );
 }
 
 /** The figures' read, on its way: null for a guest, who is asked to sign in instead. */
-type Reading = Promise<Progress | "failed" | null>;
+type Reading = ReturnType<typeof readFigures>;
 
 async function Figures({
   reading,
@@ -175,31 +196,39 @@ async function Figures({
 async function Lanes({
   window,
   reading,
+  locked,
 }: {
   window: ProgressWindow;
   reading: Reading;
+  locked: boolean;
 }) {
   const progress = await reading;
 
   return progress && progress !== "failed" ? (
-    <ProgressLanes window={window} progress={progress} />
+    <ProgressLanes window={window} progress={progress} locked={locked} />
   ) : null;
 }
 
 /** TROUBLE WORDS and WEAK SPOTS, from the Wordbook's own read; left out when it fails. */
-async function Found({ packId, pack }: { packId: string; pack: LanguagePack }) {
-  const boards = await orFailed(loadWordbookBoards(packId));
+async function Found({
+  packId,
+  pack,
+  locked,
+}: {
+  packId: string;
+  pack: LanguagePack;
+  locked: boolean;
+}) {
+  const findings = await readFindings(packId, pack, locked);
 
-  return boards && boards !== "failed" ? (
-    <Findings pack={pack} findings={findingsOf(pack, boards.today)} />
-  ) : null;
+  return findings && <Findings pack={pack} findings={findings} />;
 }
 
 async function Table({
   packId,
   ...props
 }: Omit<ComponentProps<typeof BreakdownTable>, "rows"> & { packId: string }) {
-  const rows = await orFailed(loadBreakdown(packId, props.window, props.by));
+  const rows = await readTable(packId, props.window, props.by);
 
   if (rows === "failed") {
     return <PageFailed />;
@@ -207,15 +236,4 @@ async function Table({
 
   // Null for a guest, who is asked to sign in instead.
   return rows && <BreakdownTable {...props} rows={rows} />;
-}
-
-/** A page read, or "failed" when it throws: the part shows the load-failed line and RETRY, and the cause goes to the server log. */
-async function orFailed<T>(read: Promise<T>) {
-  try {
-    return await read;
-  } catch (error) {
-    console.error(error);
-
-    return "failed" as const;
-  }
 }

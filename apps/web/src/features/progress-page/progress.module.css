@@ -96,6 +96,25 @@
   background: var(--player);
 }
 
+/* A locked window (round 80): its lock after its name. */
+.switch .switchLocked {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+}
+
+.switchLocked > svg {
+  width: 10px;
+  height: 12px;
+  color: var(--line);
+}
+
+/* The page's shell doesn't know the account: a lock's room is held, the lock unseen (locked.module.css). */
+.shell {
+  --lock-visibility: hidden;
+}
+
 /* ---------- The ? dialog ---------- */
 
 .helpDialog {
@@ -236,6 +255,16 @@
   height: 22px;
 }
 
+.medal .ringLock {
+  width: 22px;
+  height: 27px;
+}
+
+/* A chip's room, where a locked figure has none. */
+.held {
+  visibility: hidden;
+}
+
 /* ---------- The lanes ---------- */
 
 .lanes {
@@ -271,6 +300,10 @@
   font-weight: 700;
   text-align: end;
   white-space: nowrap;
+}
+
+.laneValue > svg {
+  display: inline-block;
 }
 
 /* The first week's squares in the lanes' rows, which keep their heights. */

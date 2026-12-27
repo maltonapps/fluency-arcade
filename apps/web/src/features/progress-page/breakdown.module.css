@@ -49,6 +49,44 @@
   background: var(--board);
 }
 
+/* ---------- Locked, for a free account (round 80) ---------- */
+
+.lockedTitle {
+  margin-bottom: 12px;
+  color: var(--board);
+}
+
+.lockedCards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.lockedCards .lockedCard {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  justify-content: space-between;
+  height: 100%;
+  padding: 14px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  background: var(--board);
+  border: 3px solid var(--ink);
+}
+
+.lockedName {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  justify-content: space-between;
+  overflow-wrap: anywhere;
+}
+
 /* ---------- The cards ---------- */
 
 .cards {
@@ -485,6 +523,10 @@
 /* ---------- Under 560px: one across, the switch two by two ---------- */
 
 @container progress (width < 560px) {
+  .lockedCards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .top > .switch {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-auto-flow: row;
