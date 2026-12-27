@@ -24,10 +24,12 @@
   box-shadow: 8px 8px 0 #000;
 }
 
+/* The line height is set here and on the captions: while they load, Korean draws in a system font, not the pack's, and its own line is taller. */
 .title {
   margin: 0;
   font-size: calc(15px * var(--s));
   font-weight: 700;
+  line-height: 1.2;
   letter-spacing: 3px;
 }
 
@@ -120,6 +122,7 @@
   margin: 0;
   font-size: calc(12px * var(--s));
   font-weight: 400;
+  line-height: 1.2;
   color: var(--muted);
   letter-spacing: 2px;
 }
