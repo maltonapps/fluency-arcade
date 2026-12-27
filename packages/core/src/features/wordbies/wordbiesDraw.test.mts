@@ -71,7 +71,10 @@ describe("startWordbiesDraw", () => {
   });
 
   it("starts the run's words again once every one has been dealt", () => {
-    const draw = startWordbiesDraw(twoSets, {
+    // Tier 2 words as well, which a guest's run must not go on to.
+    const tier2 = askableWords(es).filter((w) => w.tier === 2);
+    const pack = { ...es, words: [...twoSets.words, ...tier2] };
+    const draw = startWordbiesDraw(pack, {
       ...opts,
       arcade: { book: null, level: 1 },
     });
