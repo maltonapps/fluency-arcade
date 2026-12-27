@@ -764,6 +764,44 @@ test("the Wordbook's PRACTISE opens on DUE and TOPIC on ALL when the remembered 
   await expect(topicMenu).toHaveValue("food");
 });
 
+test("a full page load opens DECK by the remembered topic: NEW WORDS with nothing due in it, DUE with a word due, and a picked deck stays (#1445)", async ({
+  page,
+  signedIn,
+}) => {
+  const food = WORDS.filter((w) => "topics" in w && w.topics?.includes("food"));
+  const other = WORDS.filter(
+    (w) => !("topics" in w && w.topics?.includes("food")),
+  )[0];
+
+  await seedHistory(signedIn.id, [{ daysAgo: 1, rounds: [wrong(other)] }]);
+  await openStudy(page);
+
+  const topicMenu = option(page, topic);
+
+  await expectOption(page, deck, en.study.sets.due);
+  // The words are due English → target only: BOTH keeps DUE open to pick.
+  await pickOption(page, direction, en.study.board.both);
+  await topicMenu.selectOption("food");
+  // Only DECK's own list changes it while the board is open.
+  await expectOption(page, deck, en.study.sets.due);
+
+  await openStudy(page);
+  await expect(topicMenu).toHaveValue("food");
+  await expectOption(page, deck, en.study.sets.new);
+  await expect(page.getByRole("button", { name: /^STUDY \d+$/ })).toBeEnabled();
+  await topicMenu.selectOption("all");
+  await expectOption(page, deck, en.study.sets.new);
+  await pickOption(page, deck, en.study.sets.due);
+  await topicMenu.selectOption("food");
+  await expectOption(page, deck, en.study.sets.due);
+
+  await seedHistory(signedIn.id, [{ daysAgo: 1, rounds: [wrong(food[0])] }]);
+  await openStudy(page);
+  await expect(topicMenu).toHaveValue("food");
+  await expectOption(page, deck, en.study.sets.due);
+  await expect(startStudy(page, 1)).toBeEnabled();
+});
+
 test("a topic link with no new or due words in it opens DECK on a deck that has them", async ({
   page,
   signedIn,

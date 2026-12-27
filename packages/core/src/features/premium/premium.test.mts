@@ -1,17 +1,52 @@
 /**
- * Unit tests for the app's check of what the premium route sent.
+ * Unit tests for the app's reading of what the premium route sent.
  *
  *   pnpm test
  */
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { isPremium } from "./premium.ts";
+import { premiumFromJson } from "./premium.ts";
 
-describe("isPremium", () => {
-  it("takes the route's answer, with fields a later server adds", () => {
-    assert.equal(isPremium({ onSale: true, premium: false }), true);
-    assert.equal(isPremium({ onSale: true, premium: true, plan: "x" }), true);
+const PLAN = {
+  period: "yearly",
+  until: "2027-12-27T12:00:00.000Z",
+  store: "apple",
+  renews: true,
+};
+
+describe("premiumFromJson", () => {
+  it("reads whether premium shows and the account has it, with nothing more sent", () => {
+    for (const premium of [true, false]) {
+      assert.deepEqual(premiumFromJson({ onSale: true, premium }), {
+        onSale: true,
+        premium,
+      });
+    }
+  });
+
+  it("reads the plan and whether the trial was used", () => {
+    const sent = { onSale: true, premium: true, trialUsed: true, plan: PLAN };
+
+    assert.deepEqual(premiumFromJson(sent), sent);
+  });
+
+  it("leaves out fields a later server adds, and a plan it can't read", () => {
+    const kept = { onSale: true, premium: true };
+
+    assert.deepEqual(premiumFromJson({ ...kept, family: 4 }), kept);
+
+    for (const plan of [
+      null,
+      "yearly",
+      {},
+      { ...PLAN, period: "weekly" },
+      { ...PLAN, store: "amazon" },
+      { ...PLAN, until: "soon" },
+      { ...PLAN, renews: "yes" },
+    ]) {
+      assert.deepEqual(premiumFromJson({ ...kept, plan }), kept);
+    }
   });
 
   it("refuses anything else", () => {
@@ -24,7 +59,7 @@ describe("isPremium", () => {
       { onSale: true, premium: "yes" },
       { onSale: 1, premium: true },
     ]) {
-      assert.equal(isPremium(body), false);
+      assert.equal(premiumFromJson(body), null);
     }
   });
 });

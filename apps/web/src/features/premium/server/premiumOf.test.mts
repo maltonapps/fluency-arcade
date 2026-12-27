@@ -32,8 +32,16 @@ const answer = (row: PremiumRow | null, onSale = true) =>
     readRow: (userId) => Promise.resolve(userId === "u1" ? row : null),
   })("u1", NOW);
 
-const HAS = { onSale: true, premium: true };
-const HAS_NOT = { onSale: true, premium: false };
+const PLAN = {
+  period: "yearly",
+  until: "2027-01-03T12:00:00.000Z",
+  store: "web",
+  renews: true,
+};
+const HAS = { onSale: true, premium: true, trialUsed: true, plan: PLAN };
+const CANCELLED = { ...HAS, plan: { ...PLAN, renews: false } };
+const HAD = { onSale: true, premium: false, trialUsed: true };
+const HAS_NOT = { onSale: true, premium: false, trialUsed: false };
 
 describe("premiumReader", () => {
   it("answers no for an account that never had a subscription", async () => {
@@ -57,7 +65,7 @@ describe("premiumReader", () => {
       trial: "on" as const,
     };
 
-    assert.deepEqual(await answer(row), HAS);
+    assert.deepEqual(await answer(row), CANCELLED);
   });
 
   it("answers yes on an active subscription", async () => {
@@ -77,17 +85,41 @@ describe("premiumReader", () => {
       trial: "used" as const,
     };
 
-    assert.deepEqual(await answer(row), HAS);
+    assert.deepEqual(await answer(row), CANCELLED);
   });
 
   it("answers no once it has run out, from its last moment on", async () => {
     for (const until of [EARLIER, NOW]) {
-      assert.deepEqual(await answer({ ...KEPT, until }), HAS_NOT);
+      assert.deepEqual(await answer({ ...KEPT, until }), HAD);
     }
   });
 
   it("answers no at once when refunded, with paid time left", async () => {
-    assert.deepEqual(await answer({ ...KEPT, active: false }), HAS_NOT);
+    assert.deepEqual(await answer({ ...KEPT, active: false }), HAD);
+  });
+
+  it("says the trial is unused for a subscription bought without one, once it is over", async () => {
+    const row = { ...KEPT, trial: "unused" as const, until: EARLIER };
+
+    assert.deepEqual(await answer(row), HAS_NOT);
+  });
+
+  it("tells the plan's price period and store, and nothing else the row keeps", async () => {
+    const row = {
+      ...KEPT,
+      plan: "monthly" as const,
+      store: "google" as const,
+      // A later column with the store's own ids must not go out by itself.
+      customerId: "cus_1",
+    };
+    const { plan, ...rest } = await answer(row);
+
+    assert.deepEqual(plan, { ...PLAN, period: "monthly", store: "google" });
+    assert.deepEqual(Object.keys(rest).sort(), [
+      "onSale",
+      "premium",
+      "trialUsed",
+    ]);
   });
 
   it("answers no for a guest, without reading any account", async () => {
@@ -96,7 +128,7 @@ describe("premiumReader", () => {
       readRow: () => assert.fail("a guest has no premium"),
     });
 
-    assert.deepEqual(await read(null, NOW), HAS_NOT);
+    assert.deepEqual(await read(null, NOW), { onSale: true, premium: false });
   });
 
   it("answers no with the switch off, active subscription or not", async () => {

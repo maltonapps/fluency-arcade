@@ -1,6 +1,6 @@
 import {
-  isPremium,
   type Premium,
+  premiumFromJson,
 } from "@fluency-arcade/core/features/premium/premium";
 import { queryOptions } from "@tanstack/react-query";
 
@@ -20,13 +20,13 @@ export const premiumQuery = (
     queryKey: ["premium", userId],
     queryFn: async (): Promise<Premium> => {
       const response = await call("/api/account/premium");
-      const body: unknown = await response.json();
+      const premium = premiumFromJson(await response.json());
 
-      if (!isPremium(body)) {
+      if (!premium) {
         throw new Error("Not an answer about premium");
       }
 
-      return body;
+      return premium;
     },
     gcTime: Infinity,
   });

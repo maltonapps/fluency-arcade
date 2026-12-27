@@ -5,14 +5,14 @@ import { useTranslations } from "next-intl";
 import { PersonIcon } from "../../components/icons/PersonIcon";
 import { Button } from "../../components/ui/Button";
 import { Menu, MenuItem } from "../../components/ui/Menu";
-import { LanguageRow } from "./MenuRows";
+import { LanguageRow, PremiumRow } from "./MenuRows";
 import { SoundMenuRow } from "./SoundMenuRow";
 
 import a from "./account.module.css";
 
 /**
  * A guest's top bar corner on a phone (round 54, option B, R54BHub): one
- * person button opening SOUND, LANGUAGE and SIGN IN. From tablet up it is
+ * person button opening SOUND, PREMIUM (#1434), LANGUAGE and SIGN IN. From tablet up it is
  * hidden, and SIGN IN sits beside the sound button instead.
  */
 export function GuestMenuButton({
@@ -36,6 +36,7 @@ export function GuestMenuButton({
       }
     >
       <SoundMenuRow />
+      <PremiumRow />
       <LanguageRow />
       <MenuItem asChild onSelect={onOpenSignIn}>
         <Button variant="outlined" className={a.menuButton}>
