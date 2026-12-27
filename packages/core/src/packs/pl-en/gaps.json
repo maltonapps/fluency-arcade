@@ -5631,7 +5631,7 @@
     "sentence": "Do ogniska potrzebujemy suchego ___.",
     "translation": "For the campfire we need dry wood.",
     "answer": "drewna",
-    "options": ["drewna", "piasku", "mleka"],
+    "options": ["drewna", "drewno", "drewnem"],
     "topics": ["nature"]
   },
   {
@@ -5681,7 +5681,7 @@
     "sentence": "W kiosku kupuję ___ o podróżach.",
     "translation": "At the kiosk I buy a magazine about travel.",
     "answer": "czasopismo",
-    "options": ["czasopismo", "czasopisma", "czasopiśmie"],
+    "options": ["czasopismo", "czasopiśmie", "czasopismem"],
     "topics": ["shopping", "free-time"]
   },
   {
@@ -5701,7 +5701,7 @@
     "sentence": "Dostałem ___ na ślub kolegi.",
     "translation": "I got an invitation to a friend's wedding.",
     "answer": "zaproszenie",
-    "options": ["zaproszenie", "zaproszenia", "zaproszeniem"],
+    "options": ["zaproszenie", "zaproszeniu", "zaproszeniem"],
     "topics": ["people"]
   },
   {

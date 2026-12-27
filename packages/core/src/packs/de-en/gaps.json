@@ -7287,7 +7287,7 @@
     "sentence": "Ich muss das Buch morgen ___.",
     "translation": "I have to give the book back tomorrow.",
     "answer": "zurückgeben",
-    "options": ["zurückgeben", "essen", "schlafen"],
+    "options": ["zurückgeben", "wohnen", "schlafen"],
     "topics": ["town"]
   },
   {

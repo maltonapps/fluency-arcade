@@ -11600,7 +11600,7 @@
     "kind": "word",
     "target": "職業",
     "reading": "しょくぎょう",
-    "base": ["occupation", "job (type of work)"],
+    "base": ["occupation", "profession"],
     "tier": 2,
     "topics": ["work"],
     "wordType": "noun"

@@ -12219,7 +12219,7 @@
     "kind": "word",
     "target": "一点儿",
     "reading": "yìdiǎnr",
-    "base": ["a little", "a bit"],
+    "base": ["a bit", "a little (of something)"],
     "tier": 3,
     "wordType": "other"
   },
@@ -12237,7 +12237,7 @@
     "kind": "word",
     "target": "很快",
     "reading": "hěn kuài",
-    "base": ["soon", "very quickly"],
+    "base": ["soon"],
     "tier": 3,
     "wordType": "other"
   },

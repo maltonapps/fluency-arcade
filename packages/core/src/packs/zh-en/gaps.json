@@ -5815,7 +5815,7 @@
     "sentence": "我的手机没电了，你有___吗？",
     "translation": "My phone is out of battery. Do you have a charger?",
     "answer": "充电器",
-    "options": ["充电器", "雨伞", "眼镜"],
+    "options": ["充电器", "很快", "昨天"],
     "topics": ["home"],
     "tiles": ["我的", "手机", "没电了，", "你", "有", "充电器", "吗？"]
   },
@@ -5848,7 +5848,7 @@
     "sentence": "这家饭店的___做的菜很好吃。",
     "translation": "The food the chef of this restaurant makes is delicious.",
     "answer": "厨师",
-    "options": ["厨师", "司机", "警察"],
+    "options": ["厨师", "桌子", "菜单"],
     "topics": ["food", "work"],
     "tiles": ["这家", "饭店", "的", "厨师", "做的", "菜", "很", "好吃。"]
   },
@@ -5968,7 +5968,7 @@
     "sentence": "小偷看见警察，马上___了。",
     "translation": "The thief saw the police and ran away at once.",
     "answer": "逃跑",
-    "options": ["逃跑", "刷牙", "结婚"],
+    "options": ["逃跑", "苹果", "很多"],
     "topics": ["town"],
     "tiles": ["小偷", "看见", "警察，", "马上", "逃跑", "了。"]
   },

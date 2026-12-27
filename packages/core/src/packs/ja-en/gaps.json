@@ -6168,7 +6168,7 @@
     "sentence": "書類に今日の___を書いてください。",
     "translation": "Please write today's date on the form.",
     "answer": "日付",
-    "options": ["日付", "電気", "料理"],
+    "options": ["日付", "電気", "牛乳"],
     "topics": ["work"],
     "tiles": ["書類", "に", "今日", "の", "日付", "を", "書いて", "ください。"]
   },
@@ -6342,7 +6342,7 @@
     "sentence": "___、今日は店が休みです。",
     "translation": "Unfortunately, the shop is closed today.",
     "answer": "残念ながら",
-    "options": ["残念ながら", "毎朝", "毎日"],
+    "options": ["残念ながら", "きれい", "ノート"],
     "topics": ["shopping"],
     "tiles": ["残念ながら、", "今日", "は", "店", "が", "休み", "です。"]
   },
