@@ -1,32 +1,31 @@
 /*
- * The study screen (#1090, round 72 option A · Arcade menu): the options
- * board, a row per choice, and YOUR SESSION beside it (under it on a
- * portrait tablet; a summary line over START pinned to the bottom on a
- * phone). Arrows 36px, rows 56px, gaps 14px, labels 13px, START 60px.
+ * PRACTISE (#1415, round 79 option A · one-line menus): the options board, a
+ * 52px line per setting, and YOUR SESSION beside it (under it on a portrait
+ * tablet). On a phone the first card fills the room between the board and
+ * START, which stays at the bottom.
  */
 
 .layout {
-  --arrow: calc(36px * var(--s));
-  --row: calc(56px * var(--s));
-  --gap: calc(14px * var(--s));
-  --label: calc(13px * var(--s));
-  --start: calc(60px * var(--s));
+  --row: calc(52px * var(--s));
 
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: calc(var(--gap) * 1.6);
+  gap: calc(20px * var(--s));
   min-height: 0;
   padding-right: 8px;
 }
 
 .board {
+  --pad: calc(8px * var(--s));
+
   display: flex;
   flex-direction: column;
-  gap: calc(var(--gap) * 0.5);
   min-width: 0;
-  padding: calc(var(--gap) * 1.2) calc(var(--gap) * 1.2) calc(var(--gap) * 1.2)
-    calc(var(--gap) * 2);
+
+  /* Room for all six rows, so nothing moves when LEVEL comes and goes. */
+  min-height: calc(6 * var(--row) + 2 * var(--pad) + 8px);
+  padding: var(--pad) calc(20px * var(--s));
   color: var(--ink);
   background: var(--board);
   border: var(--border);
@@ -34,7 +33,7 @@
 }
 
 .failed {
-  margin: 0;
+  margin: 8px 0;
   font-family: var(--font-words);
   font-size: calc(16px * var(--s));
   color: var(--rival-ink);
@@ -45,128 +44,47 @@
 .row {
   position: relative;
   display: grid;
-  grid-template-columns: calc(110px * var(--s)) 1fr;
+  flex: none;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   gap: 12px;
   align-items: center;
   min-height: var(--row);
-  padding: 6px 10px;
-  border: 3px solid transparent;
+  border-bottom: 2px solid var(--track);
 }
 
-.rowCurrent {
-  background: var(--accent-pale);
-  border-color: var(--ink);
+.row:last-child {
+  border-bottom: 0;
 }
 
-/* The ▶ cursor on the current row, in the board's left margin. */
-.rowCurrent::before {
-  position: absolute;
-  top: 50%;
-  left: -16px;
-  margin-top: -7px;
-  content: "";
-  border-top: 7px solid transparent;
-  border-bottom: 7px solid transparent;
-  border-left: 10px solid var(--ink);
+.row:has(> select:enabled):hover {
+  background: var(--track);
 }
 
-.rowGreyed {
+.rowOff > * {
   opacity: 0.38;
 }
 
+/* The unseen menu over a greyed row stays unseen. */
+.rowOff > select {
+  opacity: 0;
+}
+
 .label {
-  font-size: var(--label);
+  font-size: calc(13px * var(--s));
   font-weight: 700;
   color: var(--muted);
-  letter-spacing: 3px;
+  letter-spacing: 2px;
 }
 
-.cycle {
-  /* The value's width, between ◂ and ▸, for its font size below. */
-  --value-width: calc(100cqi - 2 * var(--arrow) - 16px);
-
-  display: grid;
-  grid-template-columns: var(--arrow) 1fr var(--arrow);
-  gap: 8px;
-  align-items: center;
-  container-type: inline-size;
-}
-
-.arrow {
-  --focus-shadow: 0px;
-
-  display: grid;
-  place-items: center;
-  width: var(--arrow);
-  height: var(--arrow);
-  padding: 0;
-  color: var(--ink);
-  background: var(--board);
-  border: 3px solid var(--ink);
-}
-
-.arrow:active:not([aria-disabled="true"]) {
-  background: var(--player);
-}
-
-.arrow[aria-disabled="true"] {
-  cursor: default;
-}
-
-/* TOPIC's native menu (#1245), the width of the other rows' controls. */
-.menu {
-  display: grid;
-}
-
-.menu > [data-focus-field] {
-  display: grid;
-}
-
-.menu select {
-  min-width: 0;
-}
-
-/* ◂ and ▸, drawn as pixel triangles. */
-.arrowGlyph {
-  width: 0;
-  height: 0;
-  border-top: calc(var(--arrow) * 0.14) solid transparent;
-  border-bottom: calc(var(--arrow) * 0.14) solid transparent;
-}
-
-.arrowLeft {
-  border-right: calc(var(--arrow) * 0.16) solid currentcolor;
-}
-
-.arrowRight {
-  border-left: calc(var(--arrow) * 0.16) solid currentcolor;
-}
-
+/* On the right; a long one wraps to two lines, which the row has room for. */
 .value {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  align-items: center;
+  justify-self: end;
   min-width: 0;
-  text-align: center;
-}
-
-/* One line at every width, so a row's height and its ▸ never move as it is
-   stepped. Its height is set, not its text's: the count (in the pack's words
-   font) and the skeleton's blocks are as tall as the name. */
-.valueName {
-  display: inline-flex;
-  gap: 0 8px;
-  justify-content: center;
-
-  /* Smaller where the row is narrow, so the longest (SENTENCE BUILDING,
-     TROUBLE WORDS and a count) still fits: about 11.5em at this spacing. */
-  height: 1.2em;
-  font-size: min(calc(20px * var(--s)), var(--value-width) / 11.5);
+  font-size: calc(17px * var(--s));
   font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: 0.1em;
-  white-space: nowrap;
+  line-height: 1.1;
+  text-align: end;
+  letter-spacing: 1px;
 }
 
 .valueMissed {
@@ -174,62 +92,28 @@
 }
 
 .count {
+  margin-left: 8px;
   font-family: var(--font-words);
+  font-size: 0.95em;
   font-weight: 400;
   color: var(--muted);
   letter-spacing: 0;
 }
 
-.line {
-  /* Set, not the text's, so an empty line (a guest's DECK) and the
-     skeleton's block are as tall as a real one. */
-  display: block;
-  height: 1.2em;
-  font-family: var(--font-words);
-
-  /* The longest line ("missed in your last game") is about 12.5em. */
-  font-size: min(calc(14px * var(--s)), var(--value-width) / 12.5);
-  line-height: 1.2;
-  color: var(--muted);
-  white-space: nowrap;
-}
-
-/* The dot strip: where the value sits in its list. */
-.dots {
-  display: flex;
-  gap: 4px;
-  justify-content: center;
-}
-
-.dot {
-  width: 6px;
-  height: 6px;
-  background: var(--track-edge);
-}
-
-.dotOn {
-  background: var(--ink);
-}
-
-/* A value the row skips now (an empty deck, BOTH under a drill). */
-.dotOff {
-  background: transparent;
-  box-shadow: inset 0 0 0 1px var(--track-edge);
+.chevron {
+  width: 14px;
+  height: 8px;
 }
 
 /* ---------- SIZE ---------- */
 
-.size {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  min-width: 0;
+.sizeRow {
+  grid-template-columns: calc(118px * var(--s)) minmax(0, 1fr) auto;
 }
 
 .sliderField {
   position: relative;
   display: flex;
-  flex: 1;
   min-width: 0;
 }
 
@@ -245,8 +129,8 @@
 }
 
 .slider::-webkit-slider-thumb {
-  width: calc(var(--row) * 0.34);
-  height: calc(var(--row) * 0.34);
+  width: 20px;
+  height: 20px;
   appearance: none;
   cursor: pointer;
   background: var(--player);
@@ -256,8 +140,8 @@
 }
 
 .slider::-moz-range-thumb {
-  width: calc(var(--row) * 0.34);
-  height: calc(var(--row) * 0.34);
+  width: 20px;
+  height: 20px;
   cursor: pointer;
   background: var(--player);
   border: 3px solid var(--ink);
@@ -269,111 +153,63 @@
 }
 
 .sizeValue {
-  min-width: calc(64px * var(--s));
-  font-size: calc(22px * var(--s));
+  display: grid;
+  min-width: calc(66px * var(--s));
+  font-size: calc(17px * var(--s));
   font-weight: 700;
-  text-align: right;
+  text-align: end;
   white-space: nowrap;
+}
+
+.sizeValue > * {
+  grid-area: 1 / 1;
+}
+
+.sizeRoom {
+  visibility: hidden;
 }
 
 .sizeOf {
   margin-left: 4px;
-  font-size: calc(12px * var(--s));
+  font-size: 0.72em;
   color: var(--muted);
-}
-
-/* ---------- The guest's sign-in ask ---------- */
-
-.guest {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: calc(14px * var(--s));
-  margin-top: calc(var(--gap) * 0.5);
-  color: var(--line);
-  background: var(--screen);
-  border: 4px solid var(--muted);
-}
-
-/* With no deck known the ask is in YOUR SESSION, and under the rows only on a phone. */
-.guestPhone {
-  display: none;
-}
-
-.guestTitle {
-  margin: 0;
-  font-size: calc(16px * var(--s));
-  font-weight: 700;
-  color: var(--board);
-  letter-spacing: 2px;
-}
-
-.guestBody {
-  font-family: var(--font-words);
-  font-size: calc(15px * var(--s));
-}
-
-/* In YOUR SESSION, where the size and first card would be. */
-.sessionAsk {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 8px;
-  justify-content: center;
-  min-height: calc(110px * var(--s));
-}
-
-.sessionAsk .guestTitle {
-  color: var(--ink);
 }
 
 /* ---------- YOUR SESSION ---------- */
 
 .session {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: calc(var(--gap) * 1.2);
+  display: grid;
+  grid-template-rows: minmax(calc(200px * var(--s)), 1fr) auto;
+  gap: 12px;
+  padding: calc(16px * var(--s));
   color: var(--ink);
   background: var(--board);
   border: var(--border);
   box-shadow: 8px 8px 0 var(--accent);
 }
 
-.sessionLabel {
-  margin: 0;
-  font-size: var(--label);
-  font-weight: 700;
-  color: var(--muted);
-  letter-spacing: 3px;
+/* The first card's room; the card's text is sized to it. */
+.room {
+  display: flex;
+  container: first-card / size;
 }
 
-.big {
-  font-size: calc(64px * var(--s));
-  font-weight: 700;
-  line-height: 1;
-}
+.card {
+  --front: calc(46px * var(--s));
 
-.meta {
-  font-size: calc(13px * var(--s));
-  color: var(--muted);
-  letter-spacing: 1px;
-}
-
-/* The phone's one line over START, in place of the panel. */
-.metaPhone {
-  display: none;
-}
-
-.preview {
-  display: grid;
+  display: flex;
   flex: 1;
-  place-items: center;
-  min-height: calc(110px * var(--s));
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
   padding: 8px;
+
+  /* Room for the shadow. */
+  margin: 0 6px 6px 0;
   font-family: var(--font-words);
-  font-size: calc(48px * var(--s));
-  color: var(--ink);
+  font-size: min(var(--front), 20cqh, 140cqw / var(--longest));
   text-align: center;
   overflow-wrap: anywhere;
   background: #fff;
@@ -381,31 +217,32 @@
   box-shadow: 6px 6px 0 var(--line);
 }
 
-/* Under BOTH: the word over its meaning, as the card's two sides. */
-.previewBoth {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  align-items: center;
+.cardLong {
+  --front: min(calc(32px * var(--s)), 12cqh);
 }
 
-.previewMeaning {
-  font-size: calc(20px * var(--s));
+/* Under BOTH: the meaning under the word, as the card's two sides. */
+.cardMeaning {
+  font-size: max(14px, min(calc(20px * var(--s)), 0.6em));
+}
+
+/* About how long, and START as wide as its text. */
+.go {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  min-height: 56px;
+}
+
+.minutes {
+  font-size: calc(13px * var(--s));
+  color: var(--muted);
+  letter-spacing: 1px;
 }
 
 .start {
-  --focus-shadow: 6px;
-
-  display: inline-flex;
   gap: 12px;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  min-height: var(--start);
-  padding: 0 24px;
-  font-size: calc(20px * var(--s));
-  font-weight: 700;
-  letter-spacing: 3px;
+  margin-inline-start: auto;
 }
 
 /* START with nothing to deal. */
@@ -417,12 +254,36 @@
   box-shadow: none;
 }
 
+.startUnseen {
+  visibility: hidden;
+}
+
 .play {
-  width: 0;
-  height: 0;
-  border-top: calc(8px * var(--s)) solid transparent;
-  border-bottom: calc(8px * var(--s)) solid transparent;
-  border-left: calc(12px * var(--s)) solid currentcolor;
+  flex: none;
+  width: calc(8px * var(--s));
+  height: calc(14px * var(--s));
+}
+
+/* A guest's sign-in ask, in the card's place. */
+.ask {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  justify-content: center;
+  max-width: 520px;
+}
+
+.askTitle {
+  margin: 0;
+  font-size: calc(16px * var(--s));
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.askBody {
+  font-family: var(--font-words);
+  font-size: calc(16px * var(--s));
+  line-height: 1.35;
 }
 
 /* ---------- Skeleton ---------- */
@@ -442,6 +303,7 @@
 @media (width >= 1200px),
   (900px <= width < 1200px) and (orientation: landscape) {
   .layout {
+    flex: none;
     flex-direction: row;
     align-items: stretch;
   }
@@ -452,82 +314,120 @@
 
   .session {
     flex: none;
-    width: calc(320px * var(--s));
+    width: calc(340px * var(--s));
   }
 }
 
-@media (width >= 1200px) {
-  .session {
-    width: calc(370px * var(--s));
-  }
-}
-
-/* A phone: label over control, and the panel becomes a line over START, pinned to the bottom. */
+/* A phone: no frame round YOUR SESSION, and the board as tall as its rows. */
 @media (width < 600px) {
   .layout {
+    gap: 18px;
     padding-right: 0;
   }
 
-  /* The rows keep a set gap, not spread over the board: a guest's sign-in
-     ask takes the free space, and their rows still sit where the skeleton's do. */
   .board {
-    flex: 1;
-    gap: var(--gap);
-    padding-right: 8px;
-    padding-left: 14px;
-    box-shadow: none;
+    --pad: 4px;
+
+    min-height: 0;
+    padding-inline: 14px;
+    margin-right: 8px;
   }
 
   .row {
-    grid-template-columns: 1fr;
-    gap: 4px;
+    gap: 10px;
   }
 
-  .rowCurrent::before {
-    left: -14px;
+  .label {
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
+
+  .value {
+    font-size: 15px;
+  }
+
+  .sizeRow {
+    grid-template-columns: 96px minmax(0, 1fr) auto;
+  }
+
+  .sizeValue {
+    min-width: 56px;
+    font-size: 16px;
   }
 
   /* Reaches into the screen's 20px bottom padding (nav.module.css), so START
-     sits 20px above the bottom whether the page fits (signed in) or scrolls
-     and START sticks (a guest's taller board). */
+     sits 20px above the bottom whether the page fits or scrolls and it sticks. */
   .session {
     position: sticky;
     bottom: 0;
-    gap: 6px;
-    padding: 10px 0 20px;
+    flex: 1;
+    grid-template-rows: minmax(0, 1fr) auto;
+    padding: 0 0 20px;
     margin-bottom: -20px;
     color: var(--line);
-    background: var(--screen);
+    background: none;
     border: 0;
     box-shadow: none;
   }
 
-  .sessionLabel,
-  .big,
-  .meta,
-  .preview,
-  .sessionAsk {
-    display: none;
+  /* A guest's ask is too tall to stick over the rows. */
+  .sessionGuest {
+    position: static;
+    grid-template-rows: auto auto;
+    align-content: start;
   }
 
-  .guestPhone {
-    display: flex;
+  .card {
+    --front: 40px;
+
+    color: var(--ink);
   }
 
-  .metaPhone {
-    display: block;
-    font-size: calc(13px * var(--s));
-    letter-spacing: 1px;
+  .cardLong {
+    --front: min(28px, 12cqh);
   }
 
-  .sizeValue {
-    min-width: calc(52px * var(--s));
-    font-size: calc(18px * var(--s));
+  /* No room for the card between the board and START (320×568). */
+  @container first-card (height < 140px) {
+    .card {
+      display: none;
+    }
+  }
+
+  .go {
+    min-height: 48px;
+  }
+
+  .minutes {
+    color: var(--line);
+  }
+
+  .start {
+    margin-right: 4px;
+  }
+
+  .askTitle {
+    color: var(--board);
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .arrow:active:not([aria-disabled="true"]) {
-    background: var(--board);
+/* The narrowest phones. */
+@media (width < 360px) {
+  .board {
+    padding-inline: 10px;
+  }
+
+  .label {
+    font-size: 11px;
+    letter-spacing: 0;
+  }
+
+  .value {
+    font-size: 14px;
+    letter-spacing: 0.5px;
+  }
+
+  .sizeRow {
+    grid-template-columns: 82px minmax(0, 1fr) auto;
   }
 }

@@ -7,7 +7,13 @@ import { test as guest } from "./fixtures/guest";
 import { WORDS } from "./fixtures/history";
 import { expectHydrated } from "./fixtures/hydration";
 import { test as signedIn } from "./fixtures/signedIn";
-import { openStudy, option, startStudy, studyBoard } from "./fixtures/study";
+import {
+  expectOption,
+  openStudy,
+  option,
+  sizeSlider,
+  startStudy,
+} from "./fixtures/study";
 import { t } from "./fixtures/text";
 
 /**
@@ -42,18 +48,14 @@ guest(
     await link.click();
     await expect(page).toHaveURL(/\/study\/session\?missed=.+&from=wordbies$/);
 
-    await expect(option(page, en.study.board.deck)).toContainText(
-      en.study.sets.missed,
-    );
-    await expect(studyBoard(page)).toContainText(en.study.guestTitle);
+    await expectOption(page, en.study.board.deck, en.study.sets.missed);
+    await expect(page.getByText(en.study.guestTitle)).toBeVisible();
     await expect(
       page
         .getByRole("main")
         .getByRole("button", { name: en.account.signIn, exact: true }),
     ).toBeVisible();
-    await expect(
-      option(page, en.study.board.type).getByRole("button").first(),
-    ).toHaveAttribute("aria-disabled", "true");
+    await expect(option(page, en.study.board.type)).toBeDisabled();
   },
 );
 
@@ -76,9 +78,7 @@ guest(
   "a link with no word the pack has opens study mode on its usual deck",
   async ({ page }) => {
     await openStudy(page, "/study/session?missed=nope.nope&from=avalanche-run");
-    await expect(option(page, en.study.board.deck)).toContainText(
-      en.study.sets.due,
-    );
+    await expectOption(page, en.study.board.deck, en.study.sets.due);
   },
 );
 
@@ -94,11 +94,12 @@ signedIn(
     );
     const game = t("study.missedIn", { game: en.modes["typing-race"] });
 
-    await expect(option(page, en.study.board.deck)).toContainText(game);
+    await expectOption(page, en.study.board.deck, en.study.sets.missed);
     // SIZE at all of them, not STUDY.size.
-    await expect(
-      option(page, en.study.board.size).getByRole("slider"),
-    ).toHaveAttribute("aria-valuetext", t("study.count", { n, total: n }));
+    await expect(sizeSlider(page)).toHaveAttribute(
+      "aria-valuetext",
+      t("study.count", { n, total: n }),
+    );
     await startStudy(page, n).click();
 
     await expect(

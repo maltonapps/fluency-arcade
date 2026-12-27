@@ -1,6 +1,6 @@
 /**
- * Unit tests for the study screen's options board (#1090): stepping a row's
- * value past the greyed ones, BOTH falling back for a drill, and SIZE.
+ * Unit tests for the study screen's options board (#1090): BOTH closed to
+ * a drill, and SIZE.
  *
  *   pnpm test
  */
@@ -15,41 +15,7 @@ import {
   sessionSize,
   sizeMax,
   sizeMin,
-  stepValue,
 } from "./studyOptions.ts";
-
-describe("stepValue", () => {
-  const values = ["a", "b", "c", "d"] as const;
-  const all = () => true;
-
-  it("moves to the next value, and back", () => {
-    assert.equal(stepValue(values, "b", 1, all), "c");
-    assert.equal(stepValue(values, "b", -1, all), "a");
-  });
-
-  it("wraps around at either end", () => {
-    assert.equal(stepValue(values, "d", 1, all), "a");
-    assert.equal(stepValue(values, "a", -1, all), "d");
-  });
-
-  it("skips the greyed values", () => {
-    const open = (v: string) => v !== "c" && v !== "d";
-
-    assert.equal(stepValue(values, "b", 1, open), "a");
-    assert.equal(stepValue(values, "a", -1, open), "b");
-  });
-
-  it("stays put when no other value is open", () => {
-    assert.equal(
-      stepValue(values, "b", 1, (v) => v === "b"),
-      "b",
-    );
-    assert.equal(
-      stepValue(values, "b", 1, () => false),
-      "b",
-    );
-  });
-});
 
 describe("directionOpen", () => {
   it("opens BOTH for Flashcards only", () => {

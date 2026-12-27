@@ -1052,7 +1052,7 @@ export const en = {
       mixed: "MIXED UP",
       slow: "RIGHT BUT SLOW",
     },
-    /** The options board (#1090, round 72 option A): a row per choice, and YOUR SESSION beside it. */
+    /** The options board (#1415, round 79 option A): a line per setting, each named by its label; `title` and `session` are heard, not shown. */
     board: {
       title: "Study options",
       deck: "DECK",
@@ -1061,36 +1061,12 @@ export const en = {
       direction: "DIRECTION",
       size: "SIZE",
       type: "TYPE",
-      /** A row's ◂ and ▸: {option} is its label (DECK). */
-      previous: "Previous {option}",
-      next: "Next {option}",
       /** DIRECTION's single ways: {from} and {to} are language codes (KO → EN). */
       way: "{from} → {to}",
       both: "BOTH",
-      /** The short line under each deck's name. */
-      lines: {
-        due: "due now",
-        new: "never played",
-        trouble: "missed most",
-        learning: "still sticking",
-        justMet: "seen once or twice",
-        solid: "you know these",
-        /** LAST GAME's, which doesn't name the game: a Wordbies or daily run is kept under another game's id. */
-        missed: "missed in your last game",
-        mixed: "words you mix up",
-        slow: "right, but slow to answer",
-      },
-      /** LAST GAME before the account's first game. */
-      noGame: "Play a game first",
-      /** LAST GAME when its game missed nothing. */
-      noneMissed: "Nothing missed last game",
       session: "YOUR SESSION",
-      /** {deck} · {type} · {direction}: the deck, the exercise and the direction chosen. */
-      summary: "{deck} · {type} · {direction}",
       /** About how long the session takes at the account's average answer time. */
       minutes: "ABOUT {min, number} MIN",
-      /** The phone's one line over START: the summary and the minutes. */
-      summaryMinutes: "{summary} · ~{min, number} MIN",
       nothing: "NOTHING TO STUDY",
     },
     /** MISSED's set name: {game} is the game the words were missed in (Avalanche run, the daily challenge). */

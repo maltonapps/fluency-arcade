@@ -1,178 +1,99 @@
 "use client";
 
-import { DIFFICULTIES } from "@fluency-arcade/core/config/game";
-import { deckLine } from "@fluency-arcade/core/features/study/deckLine";
-import type { BoardRow } from "@fluency-arcade/core/features/study/studyBoard";
-import { STUDY_EXERCISES } from "@fluency-arcade/core/features/study/studyExercises";
-import {
-  sizeMin,
-  STUDY_DIRECTIONS,
-} from "@fluency-arcade/core/features/study/studyOptions";
+import { sizeMin } from "@fluency-arcade/core/features/study/studyOptions";
 import { modeName } from "@fluency-arcade/core/game/modeName";
-import { useTranslations } from "next-intl";
-import type { RefObject } from "react";
+import { useFormatter, useTranslations } from "next-intl";
 
 import { useMenuScreen } from "../../components/MenuScreen";
-import { CycleRow } from "./BoardRows";
-import { GuestAsk } from "./GuestAsk";
+import { MenuRow } from "./BoardRows";
 import { SizeRow } from "./SizeRow";
-import type { LinkedSet } from "./studyDealing";
-import { TopicRow } from "./TopicRow";
 import type { useStudyBoard } from "./useStudyBoard";
 
 import b from "./board.module.css";
 
-type Board = ReturnType<typeof useStudyBoard>;
-
-/** What every row takes from the board: its row, the cursor, whether it is locked, and its ◂ ▸. */
-type RowParts = {
-  row: BoardRow;
-  current: boolean;
-  off: boolean;
-  onCursor: () => void;
-  onStep: (d: 1 | -1) => void;
-};
-
 /**
- * The options board (board round 72, option A): DECK, TOPIC (#1245; none
- * in a pack with no topics), LEVEL, DIRECTION, SIZE and TYPE, one row each, the ▶ cursor on the current one. A guest
- * sees every row locked, DECK with its count and line when the deck is
- * known (a link's), and the sign-in ask under them, where it moves no row
- * from where the skeleton, which can't know the account, draws it; with no
- * deck known, the ask is in YOUR SESSION, and here only on a phone.
+ * The options board (#1415, round 79 option A): a line each for DECK, TOPIC
+ * (none in a pack with no topics), DIRECTION, SIZE and TYPE, then LEVEL
+ * while DECK is NEW WORDS. All but SIZE open a list. A guest sees the rows
+ * greyed, DECK with its count when the deck is known (a link's).
  */
 export function OptionsBoard({
   board,
-  boardRef,
-  linked,
-  played,
   direction,
   failed,
-  onStart,
 }: {
-  board: Board;
-  boardRef: RefObject<HTMLElement | null>;
-  linked: LinkedSet | null;
-  /** Whether the account has played a game, so LAST GAME has one (false too when the shelf didn't load). */
-  played: boolean;
-  /** DIRECTION's value as shown: KO → EN, or BOTH. */
-  direction: string;
+  board: ReturnType<typeof useStudyBoard>;
+  /** A DIRECTION as shown: KO → EN, or BOTH. */
+  direction: (d: typeof board.choice.direction) => string;
   /** The last deal didn't load (offline, signed out elsewhere). */
   failed: boolean;
-  onStart: () => void;
 }) {
   const t = useTranslations();
+  const format = useFormatter();
   const { account } = useMenuScreen();
-  const { choice, open, difficulty, count } = board;
-  const locked = account.user == null;
-  const row = (r: BoardRow): RowParts => ({
-    row: r,
-    current: !locked && board.row === r,
-    off: locked,
-    onCursor: () => board.setRow(r),
-    onStep: (d) => board.step(r, d),
-  });
+  const { choice, choices, count } = board;
+  const off = account.user == null;
 
   return (
-    <section
-      ref={boardRef}
-      className={b.board}
-      aria-label={t("study.board.title")}
-    >
-      {failed && <LoadFailed />}
-      <DeckRow
-        board={board}
-        row={row("deck")}
-        linked={linked}
-        played={played}
+    <section className={b.board} aria-label={t("study.board.title")}>
+      {failed && (
+        <p className={b.failed} role="alert">
+          {t("study.loadFailed")}
+        </p>
+      )}
+      <MenuRow
+        label={t("study.board.deck")}
+        value={choice.set}
+        choices={choices.deck}
+        name={(set) => t(`study.sets.${set}`)}
+        count={count === null ? undefined : format.number(count)}
+        missed={choice.set === "missed"}
+        off={off}
+        onPick={board.pickSet}
       />
-      <TopicRow {...row("topic")} board={board} />
-      <CycleRow
-        {...row("level")}
-        label={t("study.board.level")}
-        off={locked || !open.row("level")}
-        value={t(`difficulty.names.${difficulty}`)}
-        at={DIFFICULTIES.indexOf(difficulty)}
-        of={DIFFICULTIES.length}
-      />
-      <CycleRow
-        {...row("direction")}
+      {choices.topic.length > 0 && (
+        <MenuRow
+          label={t("study.board.topic")}
+          value={board.topic}
+          choices={choices.topic}
+          name={(v) => (v === "all" ? t("topics.all") : t(`topics.names.${v}`))}
+          off={off}
+          onPick={board.pickTopic}
+        />
+      )}
+      <MenuRow
         label={t("study.board.direction")}
-        value={direction}
-        at={STUDY_DIRECTIONS.indexOf(choice.direction)}
-        of={STUDY_DIRECTIONS.length}
-        skipped={(i) => !open.direction(STUDY_DIRECTIONS[i])}
+        value={choice.direction}
+        choices={choices.direction}
+        name={direction}
+        off={off}
+        onPick={board.pickDirection}
       />
       <SizeRow
-        {...row("size")}
-        label={t("study.board.size")}
         size={choice.size}
         min={sizeMin(choice.type, count ?? 0)}
         count={count}
+        locked={off}
         onSize={board.setSize}
-        onRowKey={board.moveRow}
-        onStart={onStart}
       />
-      <CycleRow
-        {...row("type")}
+      <MenuRow
         label={t("study.board.type")}
-        value={modeName(t, choice.type).toUpperCase()}
-        at={STUDY_EXERCISES.indexOf(choice.type)}
-        of={STUDY_EXERCISES.length}
-        skipped={(i) => !open.type(STUDY_EXERCISES[i])}
+        value={choice.type}
+        choices={choices.type}
+        name={(e) => modeName(t, e).toUpperCase()}
+        off={off}
+        onPick={board.pickType}
       />
-      {locked && <GuestAsk at={board.deck ? "board" : "boardPhone"} />}
+      {choices.level.length > 0 && (
+        <MenuRow
+          label={t("study.board.level")}
+          value={board.difficulty}
+          choices={choices.level}
+          name={(d) => t(`difficulty.names.${d}`)}
+          off={off}
+          onPick={board.setDifficulty}
+        />
+      )}
     </section>
-  );
-}
-
-/** DECK: the deck's name and count, LAST GAME's in the rival's colour, and its short line. */
-function DeckRow({
-  board,
-  row,
-  linked,
-  played,
-}: {
-  board: Board;
-  row: RowParts;
-  linked: LinkedSet | null;
-  played: boolean;
-}) {
-  const t = useTranslations();
-  const { set } = board.choice;
-
-  return (
-    <CycleRow
-      {...row}
-      label={t("study.board.deck")}
-      value={
-        <>
-          {t(`study.sets.${set}`)}
-          {board.count !== null && (
-            <span className={b.count}>{board.count}</span>
-          )}
-        </>
-      }
-      line={
-        row.off && board.deck === null
-          ? ""
-          : deckLine(t, set, board.deck, linked, played)
-      }
-      missed={set === "missed"}
-      at={board.sets.indexOf(set)}
-      of={board.sets.length}
-      skipped={(i) => !board.open.deck(board.sets[i])}
-    />
-  );
-}
-
-/** The last deal didn't load: the line over the rows. */
-function LoadFailed() {
-  const t = useTranslations();
-
-  return (
-    <p className={b.failed} role="alert">
-      {t("study.loadFailed")}
-    </p>
   );
 }

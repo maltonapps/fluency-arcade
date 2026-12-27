@@ -2,7 +2,6 @@ import {
   DAILY_ITEMS,
   DIFFICULTIES,
   SETTING_KEYS,
-  STUDY,
   WORD_LESSON,
 } from "@fluency-arcade/core/config/game";
 import { gameSettingKey } from "@fluency-arcade/core/features/arcade/arcadeGames";
@@ -39,7 +38,12 @@ import {
 } from "./fixtures/history";
 import { expectHydrated } from "./fixtures/hydration";
 import { test as signedIn } from "./fixtures/signedIn";
-import { option, studyBoard } from "./fixtures/study";
+import {
+  optionLine,
+  sizeSlider,
+  startStudy,
+  studyBoard,
+} from "./fixtures/study";
 import { t, textIn } from "./fixtures/text";
 import { openWordbook } from "./fixtures/wordbook";
 
@@ -509,54 +513,48 @@ signedIn(
   },
 );
 
-/** Study mode's rows, YOUR SESSION and START, as `start` reads for this account. */
-const studyFrames = (page: Page, start: Locator) => [
+/** Study mode's board, its rows and YOUR SESSION; LEVEL shows only for NEW WORDS, in room of its own. */
+const studyFrames = (page: Page) => [
   studyBoard(page),
   ...[
     en.study.board.deck,
     en.study.board.topic,
-    en.study.board.level,
     en.study.board.direction,
-    en.study.board.size,
     en.study.board.type,
-  ].map((label, nth) => ({ at: option(page, label), nth })),
+  ].map((label, nth) => ({
+    at: optionLine(page, label),
+    // SIZE's row is the skeleton's fourth.
+    nth: nth === 3 ? 4 : nth,
+    sides: ["x", "y", "width", "height"] as const,
+  })),
+  sizeSlider(page).locator("../.."),
   page.getByRole("region", { name: en.study.board.session }),
-  start,
 ];
 
 signedIn(
-  "Study: the board's rows, YOUR SESSION and START don't move",
-  async ({ page, browser }) => {
+  "Study: the board's rows, YOUR SESSION and START's line don't move",
+  async ({ page, browser, signedIn: player }) => {
+    // A card due, so DECK opens on DUE.
+    await seedHistory(player.id, [
+      { daysAgo: 1, rounds: [wrong(WORDS[0]), wrong(WORDS[1])] },
+    ]);
     await page.goto("/study/session");
-    const start = page.getByRole("button", {
-      name: t("study.studyCount", { n: STUDY.size }),
-    });
+    const start = startStudy(page, 2);
 
     await expectHydrated(start);
-    await expectNoShift(
-      page,
-      browser,
-      "/study/session",
-      studyFrames(page, start),
-    );
+    await expectNoShift(page, browser, "/study/session", [
+      ...studyFrames(page),
+      start.locator(".."),
+    ]);
   },
 );
 
 guest(
-  "Study as a guest: the locked rows, YOUR SESSION, its lines and START don't move",
+  "Study as a guest: the greyed rows and YOUR SESSION don't move",
   async ({ page, browser }) => {
     await page.goto("/study/session");
-    const start = page
-      .getByRole("main")
-      .getByRole("button", { name: en.account.signIn, exact: true });
-
-    await expect(
-      page.getByText(en.study.guestTitle).locator("visible=true"),
-    ).toBeVisible();
-    await expectNoShift(page, browser, "/study/session", [
-      ...studyFrames(page, start),
-      ...(await sessionLines(page)),
-    ]);
+    await expect(page.getByText(en.study.guestTitle)).toBeVisible();
+    await expectNoShift(page, browser, "/study/session", studyFrames(page));
   },
 );
 
@@ -643,33 +641,6 @@ guest(
   },
 );
 
-/**
- * YOUR SESSION's lines of text as shown, each with its place among the
- * panel's parts of its class; not START, a frame of its own, nor a guest's
- * ask, which only the loaded panel has.
- */
-async function sessionLines(page: Page): Promise<Part[]> {
-  const parts = await page
-    .getByRole("region", { name: en.study.board.session })
-    .locator(":scope > span, :scope > h2")
-    .all();
-  const seen = new Map<string, number>();
-  const lines: Part[] = [];
-
-  for (const at of parts) {
-    const classes = (await at.getAttribute("class")) ?? "";
-    const nth = seen.get(classes) ?? 0;
-
-    seen.set(classes, nth + 1);
-
-    if ((await at.isVisible()) && (await at.innerText()).trim() !== "") {
-      lines.push({ at, nth });
-    }
-  }
-
-  return lines;
-}
-
 /** `text` is painted in the static shell: shown, and not drawn in a see-through colour. */
 async function expectPainted(shell: Page, text: string) {
   const word = shell.getByText(text, { exact: true }).locator("visible=true");
@@ -711,17 +682,13 @@ guest(
     await studyHub.context().close();
 
     const study = await staticShell(page, browser, "/study/session");
-    // A phone shows YOUR SESSION as a line over START, without its label.
-    const phone = (page.viewportSize()?.width ?? 0) < 600;
 
     for (const label of [
       en.study.board.deck,
       en.study.board.topic,
-      en.study.board.level,
       en.study.board.direction,
       en.study.board.size,
       en.study.board.type,
-      ...(phone ? [] : [en.study.board.session]),
     ]) {
       await expectPainted(study, label);
     }

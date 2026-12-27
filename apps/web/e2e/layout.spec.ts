@@ -3,6 +3,7 @@ import {
   SCRIPT_LESSON,
   SETTING_KEYS,
   STORY_DIFFICULTIES,
+  STUDY,
 } from "@fluency-arcade/core/config/game";
 import { LETTER_SOUP } from "@fluency-arcade/core/config/letterSoup";
 import {
@@ -59,6 +60,7 @@ import { expectHydrated } from "./fixtures/hydration";
 import { choosePractice, seedPractice } from "./fixtures/practice";
 import { allGood, hitBand, liveTile, onBoard, tiles } from "./fixtures/redPen";
 import { test as signedIn, testDb } from "./fixtures/signedIn";
+import { openStudy, option, pickOption, startStudy } from "./fixtures/study";
 import { textIn } from "./fixtures/text";
 import { openRow, openWordbook, wordRow } from "./fixtures/wordbook";
 
@@ -3066,6 +3068,90 @@ for (const lang of INTERFACE_LANG_CODES) {
         `/wordbook/words/${encodeURIComponent(word.id)}`,
         LONG_WORD_STATS.includes(lang),
       );
+    },
+  );
+}
+
+signedIn(
+  "PRACTISE keeps STUDY on screen on a phone, with the first card in the room over it, or none at 320×568 (#1415)",
+  async ({ page, signedIn: player }) => {
+    const [word] = WORDS;
+    // The card's front: the way it is due is English → target.
+    const firstCard = page
+      .getByRole("region", { name: en.study.board.session })
+      .getByText(word.base[0], { exact: true });
+
+    await seedHistory(player.id, [{ daysAgo: 1, rounds: [wrong(word)] }]);
+    await page.setViewportSize({ width: 320, height: 568 });
+    await openStudy(page);
+    await expect(startStudy(page, 1)).toBeInViewport({ ratio: 1 });
+    await expect(firstCard).toBeHidden();
+    await pickOption(page, en.study.board.deck, en.study.sets.new);
+    await expect(option(page, en.study.board.level)).toBeInViewport();
+    await expect(startStudy(page, STUDY.size)).toBeInViewport({ ratio: 1 });
+
+    await pickOption(page, en.study.board.deck, en.study.sets.due);
+
+    for (const height of [664, 844]) {
+      await page.setViewportSize({ width: 390, height });
+      await expect(firstCard).toBeInViewport({ ratio: 1 });
+      await expect(startStudy(page, 1)).toBeInViewport({ ratio: 1 });
+    }
+  },
+);
+
+for (const lang of INTERFACE_LANG_CODES) {
+  signedIn(
+    `PRACTISE's rows keep one height with every choice whole at 320px in ${lang} (#1415)`,
+    async ({ page }) => {
+      const at = textIn(lang);
+
+      await page.setViewportSize({ width: 320, height: 568 });
+      await openInPack(page, coursesFor(lang)[0].id, "/study/session?deck=new");
+      await page.evaluate(() => document.fonts.ready);
+
+      const board = page.getByRole("region", { name: at("study.board.title") });
+      const deck = board.getByRole("combobox", {
+        name: at("study.board.deck"),
+        exact: true,
+      });
+
+      await expectHydrated(deck);
+      await deck.selectOption("new");
+
+      const height = (await boxOf(deck)).height;
+
+      expect(height).toBeGreaterThan(0);
+
+      for (const label of [
+        "study.board.topic",
+        "study.board.direction",
+        "study.board.type",
+        "study.board.level",
+      ] as const) {
+        const row = board.getByRole("combobox", {
+          name: at(label),
+          exact: true,
+        });
+        const values = await row
+          .locator("option:enabled")
+          .evaluateAll((all) => all.map((o) => (o as HTMLOptionElement).value));
+
+        expect(values.length).toBeGreaterThan(1);
+
+        for (const value of values) {
+          await row.selectOption(value);
+          expect((await boxOf(row)).height, value).toBeCloseTo(height, 0);
+          expect(
+            await row
+              .locator("..")
+              .evaluate((el) => el.scrollWidth <= el.clientWidth + 1),
+            value,
+          ).toBe(true);
+        }
+      }
+
+      expect(await scrollsSideways(page)).toBe(false);
     },
   );
 }

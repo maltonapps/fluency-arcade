@@ -1,7 +1,7 @@
 /**
  * Unit tests for the study screen's options board as both apps show it
- * (#1090, #1094): which deck it opens on, what each row can take, and the
- * value one ◂ ▸ step picks.
+ * (#1090, #1094): which deck it opens on, and each row's choices with the
+ * ones it can't take now greyed (#1415).
  *
  *   pnpm test
  */
@@ -12,7 +12,6 @@ import {
   type BoardState,
   linkTopic,
   openingSet,
-  stepBoard,
   studyBoard,
   typeOpeningSet,
 } from "./studyBoard.ts";
@@ -78,6 +77,12 @@ const state = (over: Partial<BoardState>): BoardState => ({
   ...over,
 });
 
+/** A row's choices that can't be picked now, in the list's order. */
+const greyed = <T,>(choices: readonly { value: T; open: boolean }[]) =>
+  choices.filter((c) => !c.open).map((c) => c.value);
+const values = <T,>(choices: readonly { value: T }[]) =>
+  choices.map((c) => c.value);
+
 describe("studyBoard", () => {
   it("deals DUE in the direction, ten cards to start", () => {
     const board = studyBoard(state({}));
@@ -107,7 +112,13 @@ describe("studyBoard", () => {
 
     assert.equal(flashcards.choice.direction, "both");
     assert.equal(drill.choice.direction, "toBase");
-    assert.equal(drill.open.direction("both"), false);
+    assert.deepEqual(greyed(flashcards.choices.direction), []);
+    assert.deepEqual(values(drill.choices.direction), [
+      "toBase",
+      "toTarget",
+      "both",
+    ]);
+    assert.deepEqual(greyed(drill.choices.direction), ["both"]);
   });
 
   it("plays Flashcards when the deck has too few words for the drill", () => {
@@ -116,8 +127,10 @@ describe("studyBoard", () => {
     );
 
     assert.equal(board.choice.type, "flashcards");
-    assert.equal(board.open.type("gap-guard"), false);
-    assert.equal(board.open.type("word-strike"), true);
+    assert.deepEqual(greyed(board.choices.type), [
+      "gap-guard",
+      "sentence-building",
+    ]);
   });
 
   it("counts only words for a word drill, and greys it under 5 of them", () => {
@@ -143,13 +156,11 @@ describe("studyBoard", () => {
 
     assert.equal(phrases.choice.type, "flashcards");
 
-    for (const type of [
+    assert.deepEqual(greyed(phrases.choices.type).slice(0, 3), [
       "word-strike",
       "multiple-choice",
       "matching-pairs",
-    ] as const) {
-      assert.equal(phrases.open.type(type), false);
-    }
+    ]);
   });
 
   it("opens a game over's LAST GAME at all its words, over the shelf's", () => {
@@ -162,34 +173,61 @@ describe("studyBoard", () => {
     assert.equal(studyBoard(state({ set: "missed" })).choice.size, 6);
   });
 
-  it("puts a scene's deck first, and skips the empty decks", () => {
+  it("puts a scene's deck first, and greys the empty decks", () => {
     const board = studyBoard(
       state({ link: { set: "scene", deck: deck(8) }, set: "scene" }),
     );
 
-    assert.deepEqual(board.sets.slice(0, 2), ["scene", "missed"]);
-    assert.equal(board.open.deck("trouble"), false);
-    assert.deepEqual(stepBoard(board, "deck", -1), {
-      row: "deck",
-      set: "new",
-    });
+    assert.deepEqual(values(board.choices.deck), [
+      "scene",
+      "missed",
+      "due",
+      "new",
+      "trouble",
+      "learning",
+      "justMet",
+      "solid",
+    ]);
+    assert.deepEqual(greyed(board.choices.deck), [
+      "trouble",
+      "learning",
+      "justMet",
+      "solid",
+    ]);
   });
 
   it("puts MIXED UP's or RIGHT BUT SLOW's linked deck first, ten cards to start", () => {
     for (const set of ["mixed", "slow"] as const) {
       const board = studyBoard(state({ link: { set, deck: deck(14) }, set }));
 
-      assert.deepEqual(board.sets.slice(0, 2), [set, "missed"]);
+      assert.deepEqual(values(board.choices.deck).slice(0, 2), [set, "missed"]);
       assert.equal(board.count, 14);
       assert.equal(board.choice.size, 10);
     }
 
-    assert.equal(studyBoard(state({})).sets.includes("mixed"), false);
+    assert.equal(
+      values(studyBoard(state({})).choices.deck).includes("mixed"),
+      false,
+    );
   });
 
-  it("greys LEVEL off NEW WORDS", () => {
-    assert.equal(studyBoard(state({})).open.row("level"), false);
-    assert.equal(studyBoard(state({ set: "new" })).open.row("level"), true);
+  it("greys no deck and no type while the shelf is unknown", () => {
+    const { choices } = studyBoard(state({ shelf: null }));
+
+    assert.deepEqual(greyed(choices.deck), []);
+    assert.deepEqual(greyed(choices.type), []);
+  });
+
+  it("has LEVEL's choices for NEW WORDS only", () => {
+    assert.deepEqual(values(studyBoard(state({ set: "new" })).choices.level), [
+      "easy",
+      "normal",
+      "hard",
+    ]);
+
+    for (const set of ["due", "missed", "trouble"] as const) {
+      assert.deepEqual(studyBoard(state({ set })).choices.level, []);
+    }
   });
 });
 
@@ -265,59 +303,27 @@ describe("studyBoard with a topic", () => {
     assert.equal(board.choice.topic, undefined);
   });
 
-  it("skips the decks with none of the topic's words, and the drills it has too few for", () => {
+  it("greys the decks with none of the topic's words, and the drills it has too few for", () => {
     const board = studyBoard(
       state({ shelf, storedTopic: "home", storedType: "gap-guard" }),
     );
 
-    assert.equal(board.open.deck("due"), false);
-    assert.equal(board.open.deck("new"), false);
-    assert.equal(board.open.type("gap-guard"), false);
+    assert.deepEqual(greyed(board.choices.deck), values(board.choices.deck));
+    assert.equal(greyed(board.choices.type).includes("gap-guard"), true);
     assert.equal(board.choice.type, "flashcards");
   });
 
-  it("has no TOPIC row in a pack with no topics", () => {
-    assert.equal(studyBoard(state({})).open.row("topic"), true);
-    assert.equal(studyBoard(state({ topics: [] })).open.row("topic"), false);
-    assert.equal(
-      studyBoard(state({ topics: [], storedTopic: "food" })).topic,
+  it("lists ALL then the pack's topics for TOPIC, and nothing in a pack with none", () => {
+    assert.deepEqual(values(studyBoard(state({})).choices.topic), [
       "all",
-    );
-  });
+      "food",
+      "home",
+    ]);
 
-  it("steps TOPIC from ALL through the pack's topics and round", () => {
-    const step = (storedTopic: string, delta: 1 | -1) =>
-      stepBoard(studyBoard(state({ shelf, storedTopic })), "topic", delta);
+    const none = studyBoard(state({ topics: [], storedTopic: "food" }));
 
-    assert.deepEqual(step("all", 1), { row: "topic", topic: "food" });
-    assert.deepEqual(step("food", 1), { row: "topic", topic: "home" });
-    assert.deepEqual(step("home", 1), { row: "topic", topic: "all" });
-    assert.deepEqual(step("all", -1), { row: "topic", topic: "home" });
-  });
-});
-
-describe("stepBoard", () => {
-  it("steps DIRECTION past BOTH under a drill", () => {
-    const board = studyBoard(state({ storedType: "word-strike" }));
-
-    assert.deepEqual(stepBoard(board, "direction", 1), {
-      row: "direction",
-      direction: "toTarget",
-    });
-  });
-
-  it("moves SIZE by one, held to the deck", () => {
-    const board = studyBoard(state({ chosenSize: 12 }));
-
-    assert.deepEqual(stepBoard(board, "size", 1), { row: "size", size: 12 });
-    assert.deepEqual(stepBoard(board, "size", -1), { row: "size", size: 11 });
-  });
-
-  it("leaves SIZE while the deck is unknown", () => {
-    assert.equal(
-      stepBoard(studyBoard(state({ shelf: null })), "size", 1),
-      null,
-    );
+    assert.deepEqual(none.choices.topic, []);
+    assert.equal(none.topic, "all");
   });
 });
 
