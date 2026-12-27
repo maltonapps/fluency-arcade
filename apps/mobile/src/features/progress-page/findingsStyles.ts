@@ -36,33 +36,32 @@ export const findingsStyles = StyleSheet.create({
     gap: 12,
     minHeight: 60,
   },
-  // TRIPS YOU UP's row: two lines of name and two of figures, as the
-  // longest in every interface language take on a 320dp phone.
-  tripsRow: { minHeight: 2 * 20 + 4 + 2 * 15 },
+  // TRIPS YOU UP's and RIGHT BUT SLOW's rows: two lines of name and two of
+  // figures (or one and three), as the longest in every interface language
+  // take on a 320dp phone.
+  longRow: { minHeight: 2 * 20 + 4 + 2 * 15 },
   // MIXED UP's row: room for three lines of the two words, as the web's
   // phone row keeps (`.pairRow`), and its figure line; a longer pair grows it.
   pairRow: { minHeight: 3 * 20 + 4 + 15 },
   weakTopic: { flexShrink: 1, gap: 4, minWidth: 0 },
-  // Up to two lines, which the row keeps room for, so a long name fits on a 320dp phone.
+  // Set close, as on the web's phones: up to two lines, which the row keeps room for, so a long name fits on a 320dp phone.
   weakName: {
     fontFamily: fonts.pixelBold,
     fontSize: 16,
     lineHeight: 20,
-    letterSpacing: 1,
     color: colors.ink,
   },
   weakSolid: {
     fontFamily: fonts.pixel,
     fontSize: 12,
     lineHeight: 15,
-    letterSpacing: 1,
     color: colors.muted,
   },
-  // STUDY and PLAY: 44 high, white with an ink edge and shadow as ALL PROGRESS is (round 77).
+  // STUDY and PLAY: 44 high, close at the sides so the name beside keeps its room on a 320dp phone, white with an ink edge and shadow as ALL PROGRESS is (round 77).
   action: {
     alignSelf: "flex-start",
     height: 44,
-    paddingHorizontal: 22,
+    paddingHorizontal: 14,
     paddingVertical: 0,
     backgroundColor: colors.board,
     boxShadow: pixelShadow(4, colors.ink),

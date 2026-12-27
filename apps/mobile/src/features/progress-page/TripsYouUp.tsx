@@ -71,7 +71,7 @@ export function TripsYouUp({
       <Text accessibilityRole="header" style={boardStyles.caption}>
         {t("wordbook.focus.tripsTitle")}
       </Text>
-      <View style={[findingsStyles.weakRow, findingsStyles.tripsRow]}>
+      <View style={[findingsStyles.weakRow, findingsStyles.longRow]}>
         <View style={findingsStyles.weakTopic}>
           <Text numberOfLines={2} style={findingsStyles.weakName}>
             {name.toUpperCase()}

@@ -32,7 +32,7 @@ export function RightButSlow({
       <h3 id={id} className={f.caption}>
         {t("wordbook.focus.slowTitle")}
       </h3>
-      <div className={f.weakRow}>
+      <div className={`${f.weakRow} ${f.slowRow}`}>
         <span className={f.weakTopic}>
           <span className={f.weakName}>
             {t("wordbook.focus.slowCount", { n: count })}

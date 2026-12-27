@@ -155,7 +155,7 @@
   letter-spacing: 1px;
 }
 
-/* MIXED UP (#1212): two words with their meanings, which may wrap; the row, the skeleton's too, holds two lines of them (three on a narrow phone, below). */
+/* MIXED UP (#1212): two words with their meanings, which may wrap; the row, the skeleton's too, holds two lines of them (more on a narrow phone, below). */
 .pairRow {
   min-height: calc(2 * 1.2 * 16px * var(--s) + 4px + 1.2 * 12px * var(--s));
 }
@@ -314,6 +314,16 @@
 
 /* A phone under 420px wide, whose page is under 390px: the longest way name (ENGLISH TO JAPANESE) and figure line wrap, so the row, the skeleton's too, holds two lines of each. */
 @container progress (width < 390px) {
+  .action {
+    padding-inline: calc(14px * var(--s));
+  }
+
+  /* Close set, so two lines hold them in most languages. */
+  .weakName,
+  .weakSolid {
+    letter-spacing: 0;
+  }
+
   .weakRow {
     min-height: calc(
       2 * 1.2 * 16px * var(--s) + 4px + 2 * 1.2 * 12px * var(--s)
@@ -322,6 +332,25 @@
 
   .pairRow {
     min-height: calc(3 * 1.2 * 16px * var(--s) + 4px + 1.2 * 12px * var(--s));
+  }
+}
+
+/* The narrowest phone (320px): one more line where the longest still wraps, TRIPS YOU UP's name and figures (German), RIGHT BUT SLOW's figures (Spanish) and MIXED UP's words. */
+@container progress (width < 320px) {
+  .tripsRow {
+    min-height: calc(
+      3 * 1.2 * 16px * var(--s) + 4px + 3 * 1.2 * 12px * var(--s)
+    );
+  }
+
+  .slowRow {
+    min-height: calc(
+      2 * 1.2 * 16px * var(--s) + 4px + 3 * 1.2 * 12px * var(--s)
+    );
+  }
+
+  .pairRow {
+    min-height: calc(4 * 1.2 * 16px * var(--s) + 4px + 1.2 * 12px * var(--s));
   }
 }
 

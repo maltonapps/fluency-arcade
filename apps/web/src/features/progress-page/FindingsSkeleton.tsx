@@ -37,20 +37,20 @@ function RowSkeleton({ word, meaning }: { word: number; meaning: number }) {
   );
 }
 
-/** One of WEAK SPOTS' parts: its caption, flat blocks for its name and figure line, and its button (STUDY or PLAY). MIXED UP's (`pair`) has room for two words. */
+/** One of WEAK SPOTS' parts: its caption, flat blocks for its name and figure line, and its button (STUDY or PLAY). `row` is the loaded row's own class, where its room differs. */
 function PartSkeleton({
   caption,
   action,
-  pair = false,
+  row = "",
 }: {
   caption: string;
   action: string;
-  pair?: boolean;
+  row?: string;
 }) {
   return (
     <div className={f.part}>
       <span className={f.caption}>{caption}</span>
-      <span className={pair ? `${f.weakRow} ${f.pairRow}` : f.weakRow}>
+      <span className={`${f.weakRow} ${row}`}>
         <span className={f.weakTopic}>
           <span className={`${p.block} ${f.nameBlock}`} />
           <span className={`${p.block} ${f.figureBlock}`} />
@@ -86,15 +86,17 @@ export function FindingsSkeleton() {
           <PartSkeleton
             caption={t("wordbook.focus.tripsTitle")}
             action={t("wordbook.play")}
+            row={f.tripsRow}
           />
           <PartSkeleton
             caption={t("wordbook.focus.mixedTitle")}
             action={study}
-            pair
+            row={f.pairRow}
           />
           <PartSkeleton
             caption={t("wordbook.focus.slowTitle")}
             action={study}
+            row={f.slowRow}
           />
         </section>
       </div>

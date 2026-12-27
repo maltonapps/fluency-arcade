@@ -29,6 +29,7 @@ import { PACK_COOKIE } from "../src/features/language/packCookie";
 import { chip, chipName } from "./fixtures/chips";
 import { test as guest } from "./fixtures/guest";
 import {
+  everyFinding,
   LONGEST,
   longestTwoGames,
   right,
@@ -474,6 +475,46 @@ signedIn(
     );
   },
 );
+
+// At 320 German's TRIPS YOU UP and Spanish's RIGHT BUT SLOW took a line more than their skeleton (#1414).
+for (const lang of INTERFACE_LANG_CODES) {
+  signedIn(
+    `at 320 in ${lang} the Progress page's TROUBLE WORDS and WEAK SPOTS are as tall as while they load`,
+    async ({ page, browser, context, baseURL, signedIn: player }) => {
+      const text = textIn(lang);
+      const packId = coursesFor(lang)[0].id;
+
+      await context.addCookies([
+        { name: PACK_COOKIE, value: packId, url: baseURL },
+      ]);
+      await page.setViewportSize({ width: 320, height: 700 });
+      await seedHistory(
+        player.id,
+        everyFinding(await loadPack(packId)),
+        packId,
+      );
+      await page.goto("/wordbook/progress");
+
+      const region = (name: string) => page.getByRole("region", { name });
+      const trouble = region(text("wordbook.focus.troubleTitle"));
+      const spots = region(text("wordbook.focus.weakSpots"));
+      const sides = ["x", "y", "width", "height"] as const;
+
+      await expect(trouble.getByRole("listitem")).toHaveCount(5);
+      await expect(spots.getByRole("group")).toHaveCount(4);
+      await expectNoShift(
+        page,
+        browser,
+        "/wordbook/progress",
+        [
+          { at: trouble, sides },
+          { at: spots, nth: 1, sides },
+        ],
+        { status: false },
+      );
+    },
+  );
+}
 
 signedIn(
   "Daily: BACK, the heading and START QUIZ don't move",

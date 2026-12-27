@@ -15,15 +15,15 @@ const TROUBLE = [
   [56, 190],
 ] as const;
 
-/** One of WEAK SPOTS' parts: its caption, blocks for its name and figure line, and its button's, in the part's row (`row`: TRIPS YOU UP's or MIXED UP's taller one). */
-function Part({ caption, row }: { caption: string; row?: "trips" | "pair" }) {
+/** One of WEAK SPOTS' parts: its caption, blocks for its name and figure line, and its button's, in the part's row (`row`: a taller one, TRIPS YOU UP's and RIGHT BUT SLOW's or MIXED UP's). */
+function Part({ caption, row }: { caption: string; row?: "long" | "pair" }) {
   return (
     <View style={f.part}>
       <Text style={boardStyles.caption}>{caption}</Text>
       <View
         style={[
           f.weakRow,
-          row === "trips" && f.tripsRow,
+          row === "long" && f.longRow,
           row === "pair" && f.pairRow,
         ]}
       >
@@ -66,9 +66,9 @@ export function FindingsSkeleton() {
       <View style={p.card}>
         <Text style={p.name}>{t("wordbook.focus.weakSpots")}</Text>
         <Part caption={t("wordbook.focus.weakTopicTitle")} />
-        <Part caption={t("wordbook.focus.tripsTitle")} row="trips" />
+        <Part caption={t("wordbook.focus.tripsTitle")} row="long" />
         <Part caption={t("wordbook.focus.mixedTitle")} row="pair" />
-        <Part caption={t("wordbook.focus.slowTitle")} />
+        <Part caption={t("wordbook.focus.slowTitle")} row="long" />
       </View>
     </View>
   );

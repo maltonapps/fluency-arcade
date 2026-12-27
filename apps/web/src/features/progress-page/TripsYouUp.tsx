@@ -54,7 +54,7 @@ export function TripsYouUp({
       <h3 id={id} className={f.caption}>
         {t("wordbook.focus.tripsTitle")}
       </h3>
-      <div className={f.weakRow}>
+      <div className={`${f.weakRow} ${f.tripsRow}`}>
         <span className={f.weakTopic}>
           <span className={f.weakName}>{name.toUpperCase()}</span>
           <span className={f.weakSolid}>

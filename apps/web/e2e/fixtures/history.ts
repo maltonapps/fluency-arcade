@@ -1,15 +1,18 @@
 import { randomUUID } from "node:crypto";
 
 import type { MinigameId } from "@fluency-arcade/core/game/minigames/shared/ids";
-import type {
-  AnswerBy,
-  PromptKind,
-  Reason,
+import {
+  type AnswerBy,
+  mainMeaning,
+  type PromptKind,
+  type Reason,
 } from "@fluency-arcade/core/game/types";
 import gaps from "@fluency-arcade/core/packs/es-en/gaps.json";
 import grammar from "@fluency-arcade/core/packs/es-en/grammar.json";
 import phrases from "@fluency-arcade/core/packs/es-en/phrases.json";
 import words from "@fluency-arcade/core/packs/es-en/words.json";
+import { askableWords } from "@fluency-arcade/core/packs/index";
+import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 
 import { totalsByItem } from "../../src/features/wordbook/itemTotals";
 import * as schema from "../../src/server/schema";
@@ -167,6 +170,47 @@ export const sixWays = (
   },
   { daysAgo, minigameId: "listening", rounds: [right(word)] },
 ];
+
+/**
+ * Duels in `pack` that find something for every part of TROUBLE WORDS and
+ * WEAK SPOTS: five words missed four days running into the target language,
+ * two of them given for each other, beside twenty known but slow the other
+ * way. The pack's shortest words, so each fits on one line.
+ */
+export function everyFinding(pack: LanguagePack): SeedDuel[] {
+  const words = askableWords(pack).sort(
+    (a, b) =>
+      a.target.length +
+      mainMeaning(a).length -
+      (b.target.length + mainMeaning(b).length),
+  );
+  const missed = words.slice(0, 5);
+  const [a, b, ...others] = missed;
+  const known = words.slice(5, 25);
+
+  return [4, 3, 2, 1].flatMap((daysAgo): SeedDuel[] => [
+    {
+      daysAgo,
+      answerBy: "type",
+      rounds: [
+        wrong(a, b.target),
+        wrong(b, a.target),
+        ...others.map((w) => wrong(w)),
+      ],
+    },
+    {
+      daysAgo,
+      direction: "toBase",
+      answerBy: "type",
+      rounds: known.map((w) => ({
+        ...right(w),
+        promptKind: "toBase",
+        given: mainMeaning(w),
+        answerMs: 3500,
+      })),
+    },
+  ]);
+}
 
 /** Stores the duels, oldest first, with their rounds and the item stats they add up to, in PACK unless another pack is given. */
 export async function seedHistory(

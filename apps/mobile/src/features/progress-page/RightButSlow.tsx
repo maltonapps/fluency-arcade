@@ -42,7 +42,7 @@ export function RightButSlow({
       <Text accessibilityRole="header" style={boardStyles.caption}>
         {t("wordbook.focus.slowTitle")}
       </Text>
-      <View style={findingsStyles.weakRow}>
+      <View style={[findingsStyles.weakRow, findingsStyles.longRow]}>
         <View style={findingsStyles.weakTopic}>
           <Text style={findingsStyles.weakName}>
             {t("wordbook.focus.slowCount", { n: count })}
