@@ -120,6 +120,10 @@ export function gameOverTip(
   return last ? { kind: "missed", itemId: last.itemId } : { kind: "general" };
 }
 
+/** Whether the tip's button is OPEN WORDBOOK: one about a miss, or the general one, for an account that keeps word history. */
+export const opensWordbook = ({ kind }: GameOverTip): boolean =>
+  kind === "missedAgain" || kind === "missed" || kind === "general";
+
 /** The items missed in a game, in order: what game over's read asks about. */
 export const missedIds = (rounds: GameOverGame["rounds"]) =>
   rounds.filter((r) => !r.right).map((r) => r.itemId);

@@ -5,6 +5,7 @@ import {
   type GameOverTip,
   gameOverTip,
   missedIds,
+  opensWordbook,
 } from "@fluency-arcade/core/features/coach/gameOverTip";
 import type { MinigameId } from "@fluency-arcade/core/game/minigames/shared/ids";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
@@ -128,28 +129,23 @@ function actionFor(
   t: Translator,
   onOpenSignIn?: () => void,
 ): ReactNode {
-  switch (tip.kind) {
-    case "missedAgain":
-    case "missed":
-    case "general":
-      return (
-        <Link href={wordbookHref} className={a.wordbookButton}>
-          <BookIcon className={a.wordbookIcon} />
-          {t("wordbook.gameOverLink")}
-        </Link>
-      );
-    case "guestMissed":
-    case "guest":
-      return (
-        onOpenSignIn && (
-          <Button variant="primary" onClick={onOpenSignIn}>
-            {t("coach.signIn")}
-          </Button>
-        )
-      );
-    case "best":
-    case "daily":
-    case "unkept":
-      return null;
+  if (opensWordbook(tip)) {
+    return (
+      <Link href={wordbookHref} className={a.wordbookButton}>
+        <BookIcon className={a.wordbookIcon} />
+        {t("wordbook.gameOverLink")}
+      </Link>
+    );
   }
+
+  const guest = tip.kind === "guestMissed" || tip.kind === "guest";
+
+  return (
+    guest &&
+    onOpenSignIn && (
+      <Button variant="primary" onClick={onOpenSignIn}>
+        {t("coach.signIn")}
+      </Button>
+    )
+  );
 }

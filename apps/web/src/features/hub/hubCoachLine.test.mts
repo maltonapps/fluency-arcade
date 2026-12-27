@@ -7,11 +7,11 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
+import { fitsBeside } from "@fluency-arcade/core/features/coach/coachPhase";
 import { en, type InterfaceText } from "@fluency-arcade/core/i18n/en";
 import { getPackShell, loadPack } from "@fluency-arcade/core/packs/index";
 import { createTranslator } from "next-intl";
 
-import { fitsBeside } from "../coach/coachTip.ts";
 import { lineFor, reserveFor } from "./hubCoachLine.ts";
 
 const messages: InterfaceText = en;
@@ -110,22 +110,5 @@ describe("the new guest's tip", () => {
 
     assert.deepEqual(line?.text, ["Learn your first five words."]);
     assert.equal(fitsBeside(line.text), true);
-  });
-});
-
-describe("fitsBeside", () => {
-  it("keeps the button beside a short tip and puts it under a long one", () => {
-    assert.equal(fitsBeside(["Sign in and I'll keep your stats."]), true);
-    assert.equal(fitsBeside(["x".repeat(80)]), false);
-  });
-
-  it("doesn't count the pack word, so loading it never moves the button", () => {
-    const copy = "y".repeat(40);
-    const word = (text: string) => ({ text, lang: "ko", dir: "ltr" as const });
-
-    assert.equal(
-      fitsBeside([copy, word("a")]),
-      fitsBeside([copy, word("abcdefghijklmnop")]),
-    );
   });
 });

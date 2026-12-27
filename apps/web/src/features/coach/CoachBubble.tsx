@@ -4,13 +4,14 @@ import { COACH } from "@fluency-arcade/core/config/game";
 import type { CoachPart } from "@fluency-arcade/core/features/coach/coachParts";
 import {
   charMs,
+  fitsBeside,
   tipChars,
 } from "@fluency-arcade/core/features/coach/coachPhase";
 import type { StikPose } from "@fluency-arcade/core/features/coach/stik";
 import { graphemes } from "@fluency-arcade/core/lib/graphemes";
 import type { CSSProperties, ReactNode } from "react";
 
-import { type CoachTip, fitsBeside, tipKey } from "@/features/coach/coachTip";
+import { type CoachTip, tipKey } from "@/features/coach/coachTip";
 
 import { LangSpan, wordBreakStyle } from "../../components/LangSpan";
 import { Stik } from "./Stik.tsx";
