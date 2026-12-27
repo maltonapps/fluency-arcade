@@ -13,33 +13,38 @@ import { useTranslations } from "use-intl";
 import { AreaHeader } from "@/components/AreaHeader";
 import { PixelArt } from "@/components/ui/PixelArt";
 import { useTablet } from "@/lib/useTablet";
-import { colors, fonts } from "@/theme/theme";
+import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 
-import { CHEVRON_ROWS } from "./boardArt";
+import { BOARD_SIZES, CHEVRON_ROWS } from "./boardArt";
 
-/** YOUR SESSION's width beside the board on a landscape tablet (the web's 320px). */
-const SESSION_WIDTH = 320;
+/** YOUR SESSION's width beside the board on a landscape tablet (the web's 340px). */
+const SESSION_WIDTH = 340;
 
 /** The narrowest phone whose bar has room for WORDBOOK's chevron beside PRACTISE in every language. */
 const CHEVRON_WIDTH = 390;
 
 /**
- * The board's screen: the top (BACK, PRACTISE, WORDBOOK, sound), the board
- * scrolling if it must, and YOUR SESSION under or beside it on a tablet
- * (`panel`) or START pinned to the bottom on a phone (`pinned`).
+ * The board's screen: the top (BACK, PRACTISE, WORDBOOK, sound), the board,
+ * and YOUR SESSION, the first card over ABOUT n MIN and START. On a tablet
+ * that is a panel under the board or `beside` it; on a phone the card fills
+ * the room under the board, and START stays at the bottom while the rest
+ * scrolls if it must.
  */
 export function BoardScreen({
   beside = false,
-  panel = false,
-  pinned = false,
+  board,
+  card,
+  go,
   children,
 }: {
   beside?: boolean;
-  panel?: ReactNode;
-  pinned?: ReactNode;
-  children: ReactNode;
+  board: ReactNode;
+  card?: ReactNode;
+  go: ReactNode;
+  children?: ReactNode;
 }) {
   const t = useTranslations();
+  const tablet = useTablet();
 
   return (
     <>
@@ -49,13 +54,21 @@ export function BoardScreen({
         back="/study"
         status={<WordbookLink />}
       />
+      {children}
       <ScrollView
         contentContainerStyle={[styles.body, beside && styles.beside]}
       >
-        <View style={beside && styles.board}>{children}</View>
-        {panel !== false && <View style={beside && styles.panel}>{panel}</View>}
+        <View style={beside && styles.board}>{board}</View>
+        {tablet ? (
+          <View style={[styles.panel, beside && styles.panelBeside]}>
+            {card}
+            {go}
+          </View>
+        ) : (
+          card
+        )}
       </ScrollView>
-      {pinned}
+      {!tablet && <View style={styles.pinned}>{go}</View>}
     </>
   );
 }
@@ -89,11 +102,23 @@ function WordbookLink() {
 }
 
 const styles = StyleSheet.create({
-  body: { gap: 22, paddingTop: 20, paddingRight: 8, paddingBottom: 16 },
-  beside: { flexDirection: "row", alignItems: "stretch" },
+  body: { flexGrow: 1, gap: 18, paddingTop: 20, paddingRight: 8 },
+  beside: { flexGrow: 0, flexDirection: "row", alignItems: "stretch" },
   board: { flex: 1 },
-  /** YOUR SESSION beside the board: a fixed column, as round 72 A and the web's `.session` draw it. */
-  panel: { width: SESSION_WIDTH },
+  panel: {
+    minHeight: 6 * BOARD_SIZES.row,
+    gap: 12,
+    padding: 16,
+    // Room for the shadow.
+    marginBottom: 8,
+    backgroundColor: colors.board,
+    borderWidth: BORDER,
+    borderColor: colors.ink,
+    boxShadow: pixelShadow(8, colors.accent),
+  },
+  /** YOUR SESSION beside the board: a fixed column, as the web's `.session`. */
+  panelBeside: { width: SESSION_WIDTH },
+  pinned: { paddingTop: 12, paddingBottom: 4 },
   wordbook: {
     flexDirection: "row",
     alignItems: "center",

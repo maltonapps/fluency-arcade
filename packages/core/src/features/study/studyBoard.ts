@@ -1,7 +1,7 @@
 /**
  * The study screen's options board as both apps show it (#1090, #1094):
- * the deck each row's choices deal, what every row can take now, and the
- * value one ◂ ▸ step picks. The apps keep the choices (remembered or not)
+ * the deck each row's choices deal, and what every row lists (#1415), with
+ * the choices it can't take now greyed. The apps keep the choices (remembered or not)
  * and draw the rows.
  */
 import { DIFFICULTIES, SETTING_KEYS, STUDY } from "../../config/game.ts";
@@ -20,25 +20,11 @@ import {
   directionOpen,
   openingWay,
   sessionSize,
-  sizeMax,
-  sizeMin,
-  stepValue,
   STUDY_DIRECTIONS,
   type StudyDirection,
 } from "./studyOptions.ts";
 import { SHELF_SETS, type StudySet } from "./studySets.ts";
 import type { StudyShelf } from "./studyShelf.ts";
-
-/** The options board's rows, top to bottom (round 72 option A). */
-export const BOARD_ROWS = [
-  "deck",
-  "topic",
-  "level",
-  "direction",
-  "size",
-  "type",
-] as const;
-export type BoardRow = (typeof BOARD_ROWS)[number];
 
 /** The deck a link opened the screen on: a story mode scene's, a game over's missed words (LAST GAME's, over the shelf's), or WEAK SPOTS' mixed-up or slow words (#1212). */
 type BoardLink = {
@@ -56,7 +42,7 @@ export type StudyChoice = {
 };
 
 /** DECK's values, in order: a story mode scene's, MIXED UP's or RIGHT BUT SLOW's when the screen was opened from one, then LAST GAME and the shelf's own. */
-export const boardSets = (link: StudySet | null): StudySet[] => [
+const boardSets = (link: StudySet | null): StudySet[] => [
   ...(link === "scene" || link === "mixed" || link === "slow" ? [link] : []),
   "missed",
   ...SHELF_SETS,
@@ -216,8 +202,16 @@ export function typeOpeningSet(
 }
 
 /** Whether a deck has words to deal, or isn't known (the shelf didn't load), so START still deals. */
-export const hasWords = (deck: DeckCounts | null): boolean =>
+const hasWords = (deck: DeckCounts | null): boolean =>
   deck === null || deck.words > 0;
+
+/** A choice in a row's list: greyed while it isn't `open`. */
+export type BoardChoice<T extends string> = { value: T; open: boolean };
+
+const choicesOf = <T extends string>(
+  values: readonly T[],
+  open: (value: T) => boolean = () => true,
+): BoardChoice<T>[] => values.map((value) => ({ value, open: open(value) }));
 
 /** The board's choices as the app keeps them. */
 export type BoardState = {
@@ -226,7 +220,7 @@ export type BoardState = {
   /** DECK's value now, and the one it opened on (`openingSet`). */
   set: StudySet;
   openedOn: StudySet;
-  /** Whether DIRECTION was stepped since the screen opened. */
+  /** Whether DIRECTION was picked since the screen opened. */
   wayPicked: boolean;
   /** The remembered single direction, and whether BOTH is remembered on. */
   remembered: Direction;
@@ -246,13 +240,13 @@ export type BoardState = {
 /**
  * The board as shown: DIRECTION's single way (a DUE opening takes the way
  * with cards (in the topic it opened on) due when the remembered one has none, until DIRECTION is
- * stepped), BOTH only under Flashcards, TYPE back to Flashcards for a deck
+ * picked), BOTH only under Flashcards, TYPE back to Flashcards for a deck
  * too small for the drill, SIZE at `STUDY.size` (all of a game over's
  * missed words) held to the deck; TOPIC (#1245) narrowing every deck to
- * its words, ALL for a topic the pack doesn't offer; and which values each
- * row can take: an empty deck, a type the deck has too few words for and
- * BOTH under a drill are skipped, LEVEL is greyed off NEW WORDS, and a
- * pack with no topics has no TOPIC row.
+ * its words, ALL for a topic the pack doesn't offer; and each row's
+ * choices (#1415): an empty deck, a type the deck has too few words for and
+ * BOTH under a drill are greyed. LEVEL has choices only for NEW WORDS, and
+ * TOPIC only in a pack with topics: a row without any isn't drawn.
  */
 export function studyBoard(s: BoardState) {
   const { shelf, link, set, difficulty } = s;
@@ -297,89 +291,19 @@ export function studyBoard(s: BoardState) {
     single,
     deck,
     count,
-    sets: boardSets(link?.set ?? null),
     topic: topic ?? ("all" as const),
-    topicValues: ["all", ...s.topics] as const,
     difficulty,
-    open: {
-      deck: (d: StudySet) => hasWords(deckOf(d)),
-      type: (e: StudyExercise) =>
-        deck === null || exerciseOpen(e, exerciseWords(e, deck)),
-      direction: (d: StudyDirection) => directionOpen(d, type),
-      row: (r: BoardRow) =>
-        r === "topic" ? s.topics.length > 0 : r !== "level" || set === "new",
+    choices: {
+      deck: choicesOf(boardSets(link?.set ?? null), (d) => hasWords(deckOf(d))),
+      topic: choicesOf<Topic | "all">(
+        s.topics.length > 0 ? ["all", ...s.topics] : [],
+      ),
+      direction: choicesOf(STUDY_DIRECTIONS, (d) => directionOpen(d, type)),
+      type: choicesOf(
+        STUDY_EXERCISES,
+        (e) => deck === null || exerciseOpen(e, exerciseWords(e, deck)),
+      ),
+      level: choicesOf(set === "new" ? DIFFICULTIES : []),
     },
   };
-}
-
-export type StudyBoard = ReturnType<typeof studyBoard>;
-
-/** What one ◂ ▸ step on a row picks. */
-export type BoardStep =
-  | { row: "deck"; set: StudySet }
-  | { row: "topic"; topic: Topic | "all" }
-  | { row: "level"; difficulty: Difficulty }
-  | { row: "direction"; direction: StudyDirection }
-  | { row: "size"; size: number }
-  | { row: "type"; type: StudyExercise };
-
-/**
- * The value `delta` steps a row to, past the ones it can't take now;
- * SIZE moves by one within its least and greatest. Null for SIZE while
- * the deck is unknown.
- */
-export function stepBoard(
-  board: StudyBoard,
-  row: BoardRow,
-  delta: 1 | -1,
-): BoardStep | null {
-  const { choice, open, count } = board;
-
-  switch (row) {
-    case "deck":
-      return {
-        row,
-        set: stepValue(board.sets, choice.set, delta, open.deck),
-      };
-    case "topic":
-      return {
-        row,
-        topic: stepValue(board.topicValues, board.topic, delta, () => true),
-      };
-    case "level":
-      return {
-        row,
-        difficulty: stepValue(
-          DIFFICULTIES,
-          board.difficulty,
-          delta,
-          () => true,
-        ),
-      };
-    case "direction":
-      return {
-        row,
-        direction: stepValue(
-          STUDY_DIRECTIONS,
-          choice.direction,
-          delta,
-          open.direction,
-        ),
-      };
-    case "size":
-      return count === null
-        ? null
-        : {
-            row,
-            size: Math.max(
-              sizeMin(choice.type, count),
-              Math.min(choice.size + delta, sizeMax(count)),
-            ),
-          };
-    case "type":
-      return {
-        row,
-        type: stepValue(STUDY_EXERCISES, choice.type, delta, open.type),
-      };
-  }
 }

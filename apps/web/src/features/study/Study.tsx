@@ -5,7 +5,7 @@ import type { StudyShelf } from "@fluency-arcade/core/features/study/studyShelf"
 import type { Topic } from "@fluency-arcade/core/packs/topics";
 import type { PackShell } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
-import { type ReactNode, useRef } from "react";
+import type { ReactNode } from "react";
 
 import { useMenuScreen } from "../../components/MenuScreen";
 import { FlashcardSession } from "./FlashcardSession";
@@ -41,18 +41,14 @@ export function Study({
   bar: ReactNode;
 }) {
   const t = useTranslations();
-  const { pack, account } = useMenuScreen();
+  const { pack } = useMenuScreen();
   const { run, failed, dealing, deal, close } = useStudyDeal(linked);
-  const boardRef = useRef<HTMLElement>(null);
   const board = useStudyBoard({
     packId: pack.meta.id,
     topics,
     shelf,
     linked,
     opening,
-    keysOn: run === null && !dealing && account.user != null,
-    boardRef,
-    onStart: deal,
   });
   const { choice } = board;
 
@@ -78,32 +74,23 @@ export function Study({
     );
   }
 
-  const direction =
-    choice.direction === "both"
+  const direction = (d: StudyDirection) =>
+    d === "both"
       ? t("study.board.both")
-      : t("study.board.way", wayCodes(pack.meta, choice.direction));
+      : t("study.board.way", wayCodes(pack.meta, d));
 
   return (
     <>
       {bar}
       <main className={s.body}>
         <div className={b.layout}>
-          <OptionsBoard
-            board={board}
-            boardRef={boardRef}
-            linked={linked}
-            played={shelf?.lastGame != null}
-            direction={direction}
-            failed={failed}
-            onStart={board.start}
-          />
+          <OptionsBoard board={board} direction={direction} failed={failed} />
           <SessionPanel
             choice={choice}
             deck={board.deck}
-            direction={direction}
             answerMs={shelf?.answerMs ?? null}
             dealing={dealing}
-            onStart={board.start}
+            onStart={() => deal(choice)}
           />
         </div>
       </main>

@@ -14,7 +14,7 @@ import { PACK } from "./fixtures/guest";
 import { right, seedHistory, WORDS, wrong } from "./fixtures/history";
 import { expectHydrated } from "./fixtures/hydration";
 import { test } from "./fixtures/signedIn";
-import { openStudy, option, startStudy } from "./fixtures/study";
+import { expectOption, openStudy, option, startStudy } from "./fixtures/study";
 import { t } from "./fixtures/text";
 import {
   group,
@@ -75,9 +75,7 @@ test("a new account sees NO WORDS YET with LESSONS first, then PROGRESS at zero 
   await expectHydrated(practise(page));
   await practise(page).click();
   await expect(page).toHaveURL("/study/session?deck=new");
-  await expect(option(page, en.study.board.deck)).toContainText(
-    en.study.sets.new,
-  );
+  await expectOption(page, en.study.board.deck, en.study.sets.new);
 });
 
 test("a new account's Progress page has no TROUBLE WORDS and no WEAK SPOTS", async ({
@@ -93,7 +91,6 @@ test("with a word due PRACTISE opens on DUE, and once nothing is due on NEW WORD
   page,
   signedIn,
 }) => {
-  const deck = option(page, en.study.board.deck);
   const toWordbook = async () => {
     const link = page.getByRole("link", { name: en.study.wordbook });
 
@@ -121,7 +118,7 @@ test("with a word due PRACTISE opens on DUE, and once nothing is due on NEW WORD
   await practise(page).click();
   await expect(page).toHaveURL("/study/session?deck=due");
   await expect(startStudy(page, 1)).toBeVisible();
-  await expect(deck).toContainText(en.study.sets.due);
+  await expectOption(page, en.study.board.deck, en.study.sets.due);
 
   // Right just now, so nothing is due.
   await seedHistory(signedIn.id, [
@@ -131,7 +128,7 @@ test("with a word due PRACTISE opens on DUE, and once nothing is due on NEW WORD
   await expectHydrated(practise(page));
   await practise(page).click();
   await expect(page).toHaveURL("/study/session?deck=new");
-  await expect(deck).toContainText(en.study.sets.new);
+  await expectOption(page, en.study.board.deck, en.study.sets.new);
 });
 
 test("GALLERY and ALL PROGRESS sit under PROGRESS", async ({
@@ -246,13 +243,9 @@ test("WEAKEST TOPIC is the played topic with the lowest SOLID share, and STUDY o
   await study.click();
   // The topic is saved as TOPIC, and the param leaves the address.
   await expect(page).toHaveURL(/\/study\/session$/);
-  await expect(
-    option(page, en.study.board.topic).getByRole("combobox"),
-  ).toHaveValue(weak.topic);
+  await expect(option(page, en.study.board.topic)).toHaveValue(weak.topic);
   // DUE, narrowed to the topic: its missed word, not the untagged one.
-  await expect(option(page, en.study.board.deck)).toContainText(
-    en.study.sets.due,
-  );
+  await expectOption(page, en.study.board.deck, en.study.sets.due);
   await expect(startStudy(page, 1)).toBeVisible();
 });
 
@@ -432,9 +425,7 @@ test("MIXED UP shows the pair mixed up most, and STUDY opens study mode on every
   await study.click();
   await expect(page).toHaveURL(/\/study\/session\?deck=mixed$/);
   await expectHydrated(startStudy(page, 2));
-  await expect(option(page, en.study.board.deck)).toContainText(
-    en.study.sets.mixed,
-  );
+  await expectOption(page, en.study.board.deck, en.study.sets.mixed);
   await startStudy(page, 2).click();
   await expect(
     page.getByRole("heading", {
@@ -545,9 +536,7 @@ test("RIGHT BUT SLOW counts the words known but slow, and STUDY opens study mode
   await study.click();
   await expect(page).toHaveURL(/\/study\/session\?deck=slow$/);
   await expectHydrated(startStudy(page, 2));
-  await expect(option(page, en.study.board.deck)).toContainText(
-    en.study.sets.slow,
-  );
+  await expectOption(page, en.study.board.deck, en.study.sets.slow);
   await startStudy(page, 2).click();
   await expect(
     page.getByRole("heading", {
@@ -567,12 +556,14 @@ test("study mode's ?type=gap-guard, with cards due, opens on a deck GAP GUARD pl
   await openStudy(page, "/study/session?type=gap-guard");
 
   await expect(page).toHaveURL(/\/study\/session$/);
-  await expect(option(page, en.study.board.type)).toContainText(
+  await expectOption(
+    page,
+    en.study.board.type,
     en.modes["gap-guard"].toUpperCase(),
   );
-  await expect(option(page, en.study.board.deck)).not.toContainText(
-    en.study.sets.due,
-  );
+  await expect(
+    option(page, en.study.board.deck).locator("option:checked"),
+  ).not.toHaveText(en.study.sets.due);
 });
 
 test("on the narrowest desktop a trouble word shows whole, with its figures inside its row (#1349)", async ({

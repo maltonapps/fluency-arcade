@@ -1,14 +1,12 @@
 import { sceneWordIds } from "@fluency-arcade/core/features/story/scenes";
-import { sessionSize } from "@fluency-arcade/core/features/study/studyOptions";
 import { en } from "@fluency-arcade/core/i18n/en";
 import scenesJson from "@fluency-arcade/core/packs/es-en/scenes.json";
 import { scenesSchema } from "@fluency-arcade/core/packs/schema";
 import { expect, type Locator, type Page } from "@playwright/test";
 
 import { test } from "./fixtures/guest";
-import { WORDS } from "./fixtures/history";
 import { expectHydrated } from "./fixtures/hydration";
-import { openStudy, option } from "./fixtures/study";
+import { openStudy, option, optionLine, sizeSlider } from "./fixtures/study";
 
 /**
  * The daily challenge, the Wordbook and study mode keep an account's history
@@ -30,13 +28,11 @@ const studySignIn = (page: Page) =>
     .getByRole("main")
     .getByRole("button", { name: en.account.signIn, exact: true });
 
-/** STUDY YOUR WORDS where it shows: YOUR SESSION, or on a phone or with a known deck under the rows. */
+/** STUDY YOUR WORDS, in YOUR SESSION. */
 const guestAsk = (page: Page) =>
-  page
-    .getByRole("heading", { name: en.study.guestTitle })
-    .locator("visible=true");
+  page.getByRole("heading", { name: en.study.guestTitle });
 
-/** Scrolled to the end, the pinned SIGN IN is on screen and covers none of the sign-in ask: under it on a phone, beside it on a desktop. */
+/** Scrolled to the end, SIGN IN is on screen and covers none of the sign-in ask over it. */
 async function expectUncovered(page: Page) {
   await page.evaluate(() =>
     window.scrollTo(0, document.documentElement.scrollHeight),
@@ -45,15 +41,10 @@ async function expectUncovered(page: Page) {
   const ask = await guestAsk(page).locator("..").boundingBox();
   const button = await studySignIn(page).boundingBox();
 
-  const apart =
-    ask !== null &&
-    button !== null &&
-    (ask.y + ask.height <= button.y ||
-      button.y + button.height <= ask.y ||
-      ask.x + ask.width <= button.x ||
-      button.x + button.width <= ask.x);
-
-  expect(apart).toBe(true);
+  expect(ask).not.toBeNull();
+  expect(button?.y).toBeGreaterThanOrEqual(
+    (ask?.y ?? 0) + (ask?.height ?? Infinity),
+  );
 }
 
 /** `button` opens the sign-in dialog, and KEEP PLAYING AS A GUEST closes it. */
@@ -141,60 +132,39 @@ test("the study hub's PRACTISE opens study mode, which asks a guest to sign in a
   await expectSignInOffer(page, studySignIn(page));
 });
 
-test("study mode from the hub: YOUR SESSION holds the sign-in ask, and SIGN IN covers nothing", async ({
+test("a guest's PRACTISE: every row greyed, with the sign-in ask and SIGN IN in place of the card and START", async ({
   page,
 }) => {
   await openStudy(page);
-  const session = page.getByRole("region", { name: en.study.board.session });
+  const { deck, topic, direction, type, level } = en.study.board;
 
+  for (const label of [deck, topic, direction, type]) {
+    await expect(option(page, label)).toBeDisabled();
+  }
+
+  await expect(option(page, level)).toHaveCount(0);
+  await expect(sizeSlider(page)).toHaveAttribute("aria-disabled", "true");
   await expect(guestAsk(page)).toBeVisible();
-  await expect(session).not.toContainText("–");
+  await expect(page.getByRole("button", { name: /^STUDY/ })).toHaveCount(0);
   await expectUncovered(page);
   await expectSignInOffer(page, studySignIn(page));
 });
 
-test("study mode from a scene: DECK shows the scene and its count, YOUR SESSION the size and first card", async ({
+test("a guest's PRACTISE from a scene: DECK shows SCENE and its count, greyed, with the sign-in ask", async ({
   page,
 }) => {
   const [scene] = scenesSchema.parse(scenesJson);
-  const ids = sceneWordIds(scene);
-  const first = WORDS.find((w) => w.id === ids[0]);
-  const session = page.getByRole("region", { name: en.study.board.session });
+  const { deck, type } = en.study.board;
 
   await openStudy(page, `/study/session?scene=${scene.id}`);
-  await expect(option(page, en.study.board.deck)).toContainText(
-    `${en.study.sets.scene}${ids.length}`,
+  await expect(optionLine(page, deck)).toContainText(
+    `${en.study.sets.scene}${String(sceneWordIds(scene).length)}`,
   );
-  await expect(option(page, en.study.board.deck)).toContainText(scene.name);
-  await expect(session).toContainText(
-    String(sessionSize(null, ids.length, false, "flashcards")),
-  );
-
-  // The target word on the front, a first visit's direction; a phone shows only START's line.
-  if ((page.viewportSize()?.width ?? 0) >= 600) {
-    await expect(session).toContainText(first?.target ?? "");
-  }
-
+  await expect(option(page, deck)).toBeDisabled();
+  await expect(option(page, type)).toBeDisabled();
   await expect(guestAsk(page)).toBeVisible();
-  await expect(
-    option(page, en.study.board.type).getByRole("button").first(),
-  ).toHaveAttribute("aria-disabled", "true");
-  await expect(
-    option(page, en.study.board.topic).getByRole("combobox"),
-  ).toBeDisabled();
   await expectUncovered(page);
   await expectSignInOffer(page, studySignIn(page));
-});
-
-test("Enter on study mode's SIZE starts nothing for a guest", async ({
-  page,
-}) => {
-  await openStudy(page);
-  await option(page, en.study.board.size).getByRole("slider").focus();
-  await page.keyboard.press("Enter");
-  await page.waitForLoadState("networkidle");
-  await expect(page.getByText(en.study.loadFailed)).toHaveCount(0);
-  await expect(studySignIn(page)).toBeVisible();
 });
 
 test("the Wordbook asks a guest to sign in", async ({ page }) => {

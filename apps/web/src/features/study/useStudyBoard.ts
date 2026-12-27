@@ -1,28 +1,19 @@
 import {
-  BOARD_ROWS,
-  type BoardRow,
   boardTopic,
-  hasWords,
   linkTopic,
   openingSet,
-  stepBoard,
   studyBoard,
-  type StudyChoice,
   typeOpeningSet,
 } from "@fluency-arcade/core/features/study/studyBoard";
 import type { StudyExercise } from "@fluency-arcade/core/features/study/studyExercises";
 import {
   directionOpen,
-  stepValue,
   type StudyDirection,
 } from "@fluency-arcade/core/features/study/studyOptions";
 import type { StudySet } from "@fluency-arcade/core/features/study/studySets";
 import type { StudyShelf } from "@fluency-arcade/core/features/study/studyShelf";
 import type { Topic } from "@fluency-arcade/core/packs/topics";
-import { type RefObject, useEffect, useEffectEvent, useState } from "react";
-import { flushSync } from "react-dom";
-
-import { keyOwnedElsewhere } from "@/lib/keys";
+import { useState } from "react";
 
 import { useSoloSettings } from "../arcade/soloSettings";
 import { studyBoth, studyTopic, studyType } from "./studyChoices";
@@ -42,17 +33,12 @@ function pickType(e: StudyExercise) {
 /**
  * The options board's choices (#1090): DECK opens on the deck a link asks
  * for, else DUE when anything is due either way (DIRECTION then on a way
- * with cards due), else NEW WORDS, and only DECK's own arrows change it
- * after; SIZE opens at
- * `STUDY.size` (all of LAST GAME's words from a game over); DIRECTION and
- * TYPE are remembered, TOPIC remembered per pack (#1245), LEVEL is the
- * shared difficulty. Each row steps
- * past the values it can't take now: an empty deck, a type the deck has
- * too few words for, BOTH under a drill. The ▶ cursor's row (`row`) takes
- * the keys while `keysOn` (signed in, no session open or being dealt): ↑/↓
- * move it, ←/→ step its value. `start` is the one START every path calls
- * (the button, Enter on the board or on SIZE), held back while the keys
- * are off or the deck is empty.
+ * with cards due), else NEW WORDS, and only DECK's own list changes it
+ * after; SIZE opens at `STUDY.size` (all of LAST GAME's words from a game
+ * over); DIRECTION and TYPE are remembered, TOPIC remembered per pack
+ * (#1245), LEVEL is the shared difficulty. Each row lists the values it can
+ * take, greying those it can't take now (`choices`): an empty deck, a type
+ * the deck has too few words for, BOTH under a drill.
  * `deck` is null while the shelf is unknown (a failed read).
  */
 export function useStudyBoard({
@@ -61,9 +47,6 @@ export function useStudyBoard({
   shelf,
   linked,
   opening,
-  keysOn,
-  boardRef,
-  onStart,
 }: {
   packId: string;
   /** The topics the pack offers (none: no TOPIC row). */
@@ -72,10 +55,6 @@ export function useStudyBoard({
   linked: LinkedSet | null;
   /** The deck a link asks for; null for DUE when anything is due, else NEW WORDS. */
   opening: StudySet | null;
-  keysOn: boolean;
-  /** The board, where keyboard focus follows the cursor. */
-  boardRef: RefObject<HTMLElement | null>;
-  onStart: (choice: StudyChoice) => void;
 }) {
   const remembered = studyDirection.useValue();
   const both = studyBoth.useValue();
@@ -90,7 +69,7 @@ export function useStudyBoard({
   // The deck a link asks for opens on ALL for the visit (`linkTopic`).
   const visitTopic = linkTopic(opening !== null, asked.topic);
   // Fixed as the screen opens, from the shelf, the topic and a link's TYPE,
-  // so no other row's step changes it.
+  // so no other row's pick changes it.
   const [{ openedOn, openedTopic }] = useState(() => {
     const openTopic = asked.topic ?? visitTopic ?? rememberedTopic;
     const topic = boardTopic(topics, openTopic);
@@ -119,10 +98,9 @@ export function useStudyBoard({
   const { set, chosenSize } = visit;
   // A link's topic shows from the first render, before it is saved.
   const storedTopic = asked.topic ?? visit.topic ?? rememberedTopic;
-  // Until the player steps DIRECTION, a DUE opening takes the way with
+  // Until the player picks DIRECTION, a DUE opening takes the way with
   // cards due when the remembered one has none.
   const [wayPicked, setWayPicked] = useState(false);
-  const [row, setRow] = useState<BoardRow>("deck");
   const board = studyBoard({
     shelf,
     link: linked,
@@ -138,7 +116,6 @@ export function useStudyBoard({
     storedTopic,
     openedTopic,
   });
-  const { choice, deck, single, open } = board;
 
   const pickDirection = (d: StudyDirection) => {
     setWayPicked(true);
@@ -146,7 +123,7 @@ export function useStudyBoard({
     if (d === "both") {
       // The way shown (perhaps the one cards are due in) is the last single
       // way, where a drill later puts DIRECTION back.
-      studyDirection.set(single);
+      studyDirection.set(board.single);
       studyType.set("flashcards");
       studyBoth.set("both");
     } else {
@@ -169,103 +146,13 @@ export function useStudyBoard({
     setVisit((v) => ({ ...v, chosenSize: null, topic: null }));
   };
 
-  const step = (r: BoardRow, delta: 1 | -1) => {
-    const picked = stepBoard(board, r, delta);
-
-    switch (picked?.row) {
-      case "deck":
-        pickSet(picked.set);
-        break;
-      case "topic":
-        pickTopic(picked.topic);
-        break;
-      case "level":
-        setDifficulty(picked.difficulty);
-        break;
-      case "direction":
-        pickDirection(picked.direction);
-        break;
-      case "size":
-        setSize(picked.size);
-        break;
-      case "type":
-        pickType(picked.type);
-        break;
-    }
-  };
-
-  /** Moves the cursor a row, past LEVEL while it's greyed, and keyboard focus with it when it is on the board. */
-  const moveRow = (delta: 1 | -1) => {
-    const next = stepValue(BOARD_ROWS, row, delta, open.row);
-    const el = boardRef.current;
-
-    // Committed at once: the next key, which may arrive before React renders
-    // (two ↓ in one frame), reads the row it moved to, not the one before.
-    flushSync(() => setRow(next));
-
-    if (el?.contains(document.activeElement)) {
-      // The row itself, not its ▸, so Enter still starts and ←/→ step it.
-      el.querySelector<HTMLElement>(`[data-row="${next}"]`)?.focus();
-    }
-  };
-
-  /** START, by its button or by Enter anywhere on the board: only while `keysOn` and the deck has words. */
-  const start = () => {
-    if (keysOn && hasWords(deck)) {
-      onStart(choice);
-    }
-  };
-
-  const onKey = useEffectEvent((e: KeyboardEvent) => {
-    if (!keysOn || keyOwnedElsewhere(e)) {
-      return;
-    }
-
-    const arrow = ARROWS[e.key];
-
-    if (arrow) {
-      e.preventDefault();
-
-      if (arrow.axis === "row") {
-        moveRow(arrow.delta);
-      } else {
-        step(row, arrow.delta);
-      }
-    } else if (
-      e.key === "Enter" &&
-      !(e.target instanceof Element && e.target.closest("button, a"))
-    ) {
-      e.preventDefault();
-      start();
-    }
-  });
-
-  useEffect(() => {
-    const listen = (e: KeyboardEvent) => onKey(e);
-
-    window.addEventListener("keydown", listen);
-
-    return () => window.removeEventListener("keydown", listen);
-  }, []);
-
   return {
     ...board,
-    row,
-    setRow,
-    step,
-    moveRow,
-    setSize,
+    pickSet,
     pickTopic,
-    start,
+    pickDirection,
+    pickType,
+    setDifficulty,
+    setSize,
   };
 }
-
-/** The arrow keys: ↑/↓ move the cursor between rows, ←/→ step its value. */
-const ARROWS: Partial<
-  Record<string, { axis: "row" | "value"; delta: 1 | -1 }>
-> = {
-  ArrowUp: { axis: "row", delta: -1 },
-  ArrowDown: { axis: "row", delta: 1 },
-  ArrowLeft: { axis: "value", delta: -1 },
-  ArrowRight: { axis: "value", delta: 1 },
-};
