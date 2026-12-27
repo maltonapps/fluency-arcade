@@ -7,7 +7,10 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import type { TrainingSet } from "@fluency-arcade/core/features/training/training";
+import type {
+  TrainingMixes,
+  TrainingSet,
+} from "@fluency-arcade/core/features/training/training";
 
 import {
   startTrainingOf,
@@ -27,15 +30,22 @@ const set = (id: string, right: string[] | null = null): TrainingSet => ({
   right,
 });
 
+/** What each word level would be dealt. */
+const MIXES: TrainingMixes = {
+  1: [set("mix"), set("new1")],
+  2: [set("mix"), set("new2")],
+  3: [set("mix"), set("new3")],
+};
+
 /** An account's trainings by pack and day, in place of the table. */
 function account({
   premium = false,
   kept = {},
-  mix = [set("mix")],
+  mixes = MIXES,
 }: {
   premium?: boolean;
   kept?: Record<string, TrainingSet[]>;
-  mix?: TrainingSet[];
+  mixes?: TrainingMixes;
 } = {}) {
   const rows = new Map(Object.entries(kept));
   const deps: TrainingDeps = {
@@ -43,9 +53,7 @@ function account({
       Promise.resolve(rows.get(`${packId} ${day}`) ?? null),
     readTrained: () => Promise.resolve(rows.size > 0),
     readPremium: () => Promise.resolve({ onSale: true, premium }),
-    readMix: () => Promise.resolve(mix),
-    readNewWords: (_user, _pack, level) =>
-      Promise.resolve([set(`new${String(level)}`)]),
+    readMixes: () => Promise.resolve(mixes),
     keep: (_user, packId, { day, sets }, onlyFirst) => {
       const key = `${packId} ${day}`;
 
@@ -71,8 +79,8 @@ describe("trainingOf", () => {
     assert.deepEqual(await trainingOf(deps, "u1", "es-en", NOW), {
       day: TODAY,
       open: true,
-      sets: [set("mix")],
-      newWords: null,
+      kept: null,
+      mixes: MIXES,
     });
   });
 
@@ -81,7 +89,7 @@ describe("trainingOf", () => {
     const view = await trainingOf(deps, "u1", "es-en", NOW);
 
     assert.equal(view.open, false);
-    assert.deepEqual(view.sets, [set("mix")]);
+    assert.deepEqual(view.mixes, MIXES);
   });
 
   it("keeps the sets as dealt for the rest of the day, open to finish", async () => {
@@ -90,15 +98,8 @@ describe("trainingOf", () => {
     const view = await trainingOf(deps, "u1", "es-en", NOW);
 
     assert.equal(view.open, true);
-    assert.deepEqual(view.sets, dealt);
-  });
-
-  it("offers new words at every word level when there is nothing to train", async () => {
-    const { deps } = account({ mix: [] });
-    const view = await trainingOf(deps, "u1", "es-en", NOW);
-
-    assert.deepEqual(view.sets, []);
-    assert.deepEqual(view.newWords?.[2], [set("new2")]);
+    assert.deepEqual(view.kept, dealt);
+    assert.equal(view.mixes, null);
   });
 });
 
@@ -107,11 +108,11 @@ describe("startTrainingOf", () => {
     const { deps, rows } = account();
     const dealt = await start(deps, input);
 
-    assert.deepEqual(dealt, { day: TODAY, sets: [set("mix")] });
+    assert.deepEqual(dealt, { day: TODAY, sets: MIXES[1] });
     assert.deepEqual([...rows.keys()], [`es-en ${TODAY}`]);
     assert.deepEqual(
       await start(
-        { ...deps, readMix: () => assert.fail("dealt twice") },
+        { ...deps, readMixes: () => assert.fail("dealt twice") },
         input,
       ),
       dealt,
@@ -157,12 +158,14 @@ describe("startTrainingOf", () => {
     );
   });
 
-  it("deals new words at the level sent when there is nothing to train", async () => {
-    const { deps } = account({ mix: [] });
+  it("deals what the start screen showed at the level sent", async () => {
+    const { deps } = account();
+    const shown = await trainingOf(deps, "u1", "es-en", NOW);
 
-    assert.deepEqual((await start(deps, { ...input, level: 3 }))?.sets, [
-      set("new3"),
-    ]);
+    assert.deepEqual(
+      (await start(deps, { ...input, level: 3 }))?.sets,
+      shown.mixes?.[3],
+    );
   });
 
   it("deals nothing while premium isn't on sale", async () => {
@@ -177,13 +180,13 @@ describe("startTrainingOf", () => {
   });
 
   it("refuses a pack or level that isn't one, and keeps no empty training", async () => {
-    const { deps, rows } = account({ mix: [] });
-    const none = { ...deps, readNewWords: () => Promise.resolve([]) };
+    const { deps, rows } = account();
+    const none = account({ mixes: { 1: [], 2: [], 3: [] } });
 
     assert.equal(await start(deps, { packId: "xx", level: 1 }), null);
     assert.equal(await start(deps, { packId: "es-en", level: 4 }), null);
     assert.equal(await start(deps, null), null);
-    assert.equal(await start(none, input), null);
-    assert.equal(rows.size, 0);
+    assert.equal(await start(none.deps, input), null);
+    assert.equal(rows.size + none.rows.size, 0);
   });
 });

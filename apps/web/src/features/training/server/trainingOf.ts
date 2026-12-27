@@ -4,10 +4,10 @@ import type { Premium } from "@fluency-arcade/core/features/premium/premium";
 import {
   mayTrain,
   type Training,
+  type TrainingMixes,
   type TrainingSet,
   type TrainingView,
 } from "@fluency-arcade/core/features/training/training";
-import type { WordLevel } from "@fluency-arcade/core/game/types";
 import { isPackId } from "@fluency-arcade/core/packs/index";
 import { z } from "zod";
 
@@ -22,16 +22,11 @@ export type TrainingDeps = {
   /** Whether the account ever started a training, in any pack. */
   readTrained: (userId: string) => Promise<boolean>;
   readPremium: (userId: string, now: Date) => Promise<Premium>;
-  readMix: (
+  readMixes: (
     userId: string,
     packId: string,
     now: Date,
-  ) => Promise<TrainingSet[]>;
-  readNewWords: (
-    userId: string,
-    packId: string,
-    level: WordLevel,
-  ) => Promise<TrainingSet[]>;
+  ) => Promise<TrainingMixes>;
   /** Keeps a training just dealt, unless the pack has one that day; with `onlyFirst`, unless the account has any. */
   keep: (
     userId: string,
@@ -78,17 +73,15 @@ export async function trainingOf(
 ): Promise<TrainingView> {
   const day = utcDay(now);
   const { kept, open } = await readToday(deps, userId, packId, now);
-  const sets = kept ?? (await deps.readMix(userId, packId, now));
 
-  if (sets.length > 0) {
-    return { day, open, sets, newWords: null };
-  }
-
-  const [one, two, three] = await Promise.all(
-    WORD_LEVELS.map((level) => deps.readNewWords(userId, packId, level)),
-  );
-
-  return { day, open, sets, newWords: { 1: one, 2: two, 3: three } };
+  return kept
+    ? { day, open, kept, mixes: null }
+    : {
+        day,
+        open,
+        kept,
+        mixes: await deps.readMixes(userId, packId, now),
+      };
 }
 
 const startSchema = z.strictObject({
@@ -126,9 +119,7 @@ export async function startTrainingOf(
     return { day, sets: kept };
   }
 
-  const mix = await deps.readMix(userId, packId, now);
-  const sets =
-    mix.length > 0 ? mix : await deps.readNewWords(userId, packId, level);
+  const { [level]: sets } = await deps.readMixes(userId, packId, now);
 
   if (sets.length === 0) {
     return null;

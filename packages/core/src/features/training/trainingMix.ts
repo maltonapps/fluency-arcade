@@ -1,9 +1,15 @@
 /**
  * Daily training's mix (#1436): up to four sets of what the account gets
- * wrong, worked out from the reads PRACTISE and the Progress page use, and
- * cut to about `TRAINING.ms` at the player's own typical answer times.
+ * wrong, worked out from the reads PRACTISE and the Progress page use, cut to
+ * about `TRAINING.ms` at the player's own typical answer times, and filled up
+ * to it with new words.
  */
-import { PRACTICE_MIN_MISSED, RULES, WORDBOOK } from "../../config/game.ts";
+import {
+  PRACTICE_MIN_MISSED,
+  RULES,
+  WORD_LEVELS,
+  WORDBOOK,
+} from "../../config/game.ts";
 import { TRAINING } from "../../config/training.ts";
 import {
   type AnswerRow,
@@ -24,7 +30,12 @@ import { troubleWords } from "../wordbook/troubleWords.ts";
 import { weakestTopic } from "../wordbook/weakestTopic.ts";
 import { type WayRow, weakWays } from "../wordbook/weakWay.ts";
 import { labelItems } from "../wordbook/wordbookLabels.ts";
-import type { TrainingGame, TrainingReason, TrainingSet } from "./training.ts";
+import type {
+  TrainingGame,
+  TrainingMixes,
+  TrainingReason,
+  TrainingSet,
+} from "./training.ts";
 
 /** A round of the last `WORDBOOK.weakWayDays` days: its game, how it was answered and its time. */
 export type RecentAnswer = WayRow & Pick<TimedAnswerRow, "answerMs">;
@@ -278,49 +289,68 @@ function dealSets(
   return topUp(dealt, taken, left, roundTime);
 }
 
+/** NEW WORDS for the time `sets` leave: words never `answered` and in none of them, from the word level's tier up, then the tiers below. None with four sets already, or too little time or too few words for a set. */
+function newWords(
+  pack: LanguagePack,
+  sets: readonly TrainingSet[],
+  answered: ReadonlySet<string>,
+  level: WordLevel,
+  roundTime: RoundTime,
+): TrainingSet[] {
+  const want: Wanted = {
+    reason: { kind: "new" },
+    game: "multiple-choice",
+    direction: null,
+    itemIds: askableWords(pack)
+      .filter((w) => !answered.has(w.id))
+      .sort(
+        (a, b) =>
+          Number(a.tier < level) - Number(b.tier < level) || a.tier - b.tier,
+      )
+      .map((w) => w.id),
+  };
+  const left = TRAINING.ms - sets.reduce((sum, set) => sum + set.ms, 0);
+
+  if (
+    sets.length >= TRAINING.maxSets ||
+    left < PRACTICE_MIN_MISSED * roundTime(want)
+  ) {
+    return [];
+  }
+
+  const taken = new Set(sets.flatMap((set) => set.itemIds));
+  const dealt = dealSet(pack, want, taken, left, roundTime);
+
+  return dealt ? [dealt.set] : [];
+}
+
 /**
  * Today's sets from the account's round log in the pack (`rows`, Typing race
  * aside) and its last days' (`recent`): DUE, TROUBLE WORDS, the weakest topic
- * and the weakest way of answering. Empty when it has nothing in any: then
- * it gets `newWordsMix`.
+ * and the weakest way of answering, then NEW WORDS for the time they leave,
+ * from the words not `answered` in any game. One mix for each word level,
+ * which only the device knows; empty when the account has answered every word
+ * and none of the others has anything.
  */
-export const trainingMix = ({
+export function trainingMix({
   pack,
   rows,
   recent,
+  answered,
   now,
 }: {
   pack: LanguagePack;
   rows: readonly TimedAnswerRow[];
   recent: readonly RecentAnswer[];
+  answered: ReadonlySet<string>;
   now: Date;
-}): TrainingSet[] =>
-  dealSets(pack, wantedSets(pack, rows, recent, now), roundTimes(recent));
+}): TrainingMixes {
+  const roundTime = roundTimes(recent);
+  const sets = dealSets(pack, wantedSets(pack, rows, recent, now), roundTime);
+  const [one, two, three] = WORD_LEVELS.map((level) => [
+    ...sets,
+    ...newWords(pack, sets, answered, level, roundTime),
+  ]);
 
-/** One set of words the account never `answered`, from its word level's tier up, then the tiers below. */
-export function newWordsMix(
-  pack: LanguagePack,
-  answered: ReadonlySet<string>,
-  level: WordLevel,
-): TrainingSet[] {
-  const itemIds = askableWords(pack)
-    .filter((w) => !answered.has(w.id))
-    .sort(
-      (a, b) =>
-        Number(a.tier < level) - Number(b.tier < level) || a.tier - b.tier,
-    )
-    .map((w) => w.id);
-
-  return dealSets(
-    pack,
-    [
-      {
-        reason: { kind: "new" },
-        game: "multiple-choice",
-        direction: null,
-        itemIds,
-      },
-    ],
-    roundTimes([]),
-  );
+  return { 1: one, 2: two, 3: three };
 }

@@ -5,12 +5,10 @@ import {
 import {
   setResult,
   trainingDone,
+  type TrainingMixes,
   type TrainingSet,
 } from "@fluency-arcade/core/features/training/training";
-import {
-  newWordsMix,
-  trainingMix,
-} from "@fluency-arcade/core/features/training/trainingMix";
+import { trainingMix } from "@fluency-arcade/core/features/training/trainingMix";
 import { loadPack, packItems } from "@fluency-arcade/core/packs/index";
 import { and, eq, sql } from "drizzle-orm";
 import { cacheLife, cacheTag } from "next/cache";
@@ -52,15 +50,16 @@ async function readSets(
 }
 
 /** Today's sets worked out from the account's round log, the rounds of items the pack doesn't know left out. */
-async function readMix(
+async function readMixes(
   userId: string,
   packId: string,
   now: Date,
-): Promise<TrainingSet[]> {
-  const [pack, rows, recent] = await Promise.all([
+): Promise<TrainingMixes> {
+  const [pack, rows, recent, answered] = await Promise.all([
     loadPack(packId),
     readAnswerRows(userId, packId),
     readRecentRows(userId, packId, now),
+    readAnsweredIds(userId, packId),
   ]);
   const known = new Set(packItems(pack).map((i) => i.id));
 
@@ -68,6 +67,7 @@ async function readMix(
     pack,
     rows: rows.filter((r) => known.has(r.itemId)),
     recent: recent.filter((r) => known.has(r.itemId)),
+    answered,
     now,
   });
 }
@@ -85,15 +85,7 @@ export const trainingDeps: TrainingDeps = {
     return rows.length > 0;
   },
   readPremium,
-  readMix,
-  readNewWords: async (userId, packId, level) => {
-    const [pack, answered] = await Promise.all([
-      loadPack(packId),
-      readAnsweredIds(userId, packId),
-    ]);
-
-    return newWordsMix(pack, answered, level);
-  },
+  readMixes,
   keep: async (userId, packId, { day, sets }, onlyFirst) => {
     const db = getDb();
 

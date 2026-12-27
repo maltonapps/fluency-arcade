@@ -1,13 +1,12 @@
 import {
-  rightAtLast,
   setsLeft,
   trainingDone,
   trainingMinutes,
   type TrainingSet,
 } from "@fluency-arcade/core/features/training/training";
 import {
+  rightAtLastWords,
   trainingCard,
-  trainingWords,
 } from "@fluency-arcade/core/features/training/trainingCards";
 import { loadPack } from "@fluency-arcade/core/packs/index";
 import type { Metadata } from "next";
@@ -26,6 +25,7 @@ import { trainingOf } from "@/features/training/server/trainingOf";
 import { TrainingBoard } from "@/features/training/TrainingBoard";
 import { TrainingRun } from "@/features/training/TrainingRun";
 import { TrainingSkeleton } from "@/features/training/TrainingSkeleton";
+import type { TrainingDeal } from "@/features/training/TrainingStart";
 import { loadScreen } from "@/server/data/screen";
 
 /** What it shows is the account's own, so it is not indexed. */
@@ -75,10 +75,11 @@ async function TodaysTraining() {
   }
 
   const packId = shownPackId(screen.packId);
-  const [pack, { open, sets, newWords }] = await Promise.all([
+  const [pack, view] = await Promise.all([
     loadPack(packId),
     trainingOf(trainingDeps, screen.account.user.id, packId, new Date()),
   ]);
+  const { open, kept, mixes } = view;
   const deal = (dealt: TrainingSet[]) => {
     const left = setsLeft(dealt);
 
@@ -88,6 +89,8 @@ async function TodaysTraining() {
     };
   };
 
+  const sameAtEach = (one: TrainingDeal) => ({ 1: one, 2: one, 3: one });
+
   return (
     <CourseScreen screen={screen}>
       <TrainingRun>
@@ -95,17 +98,18 @@ async function TodaysTraining() {
           <TrainingBoard
             open={open}
             finished={
-              trainingDone(sets)
-                ? { sets, words: trainingWords(pack, rightAtLast(sets)) }
+              kept && trainingDone(kept)
+                ? { sets: kept, atLast: rightAtLastWords(pack, kept) }
                 : null
             }
-            deal={deal(sets)}
-            newWords={
-              newWords && {
-                1: deal(newWords[1]),
-                2: deal(newWords[2]),
-                3: deal(newWords[3]),
-              }
+            deals={
+              mixes
+                ? {
+                    1: deal(mixes[1]),
+                    2: deal(mixes[2]),
+                    3: deal(mixes[3]),
+                  }
+                : sameAtEach(deal(kept))
             }
           />
         </AreaScreen>

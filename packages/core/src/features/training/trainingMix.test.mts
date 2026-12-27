@@ -26,7 +26,7 @@ import {
   loadPack,
 } from "../../packs/index.ts";
 import type { TrainingSet } from "./training.ts";
-import { newWordsMix, type RecentAnswer, trainingMix } from "./trainingMix.ts";
+import { type RecentAnswer, trainingMix } from "./trainingMix.ts";
 
 const NOW = new Date("2026-12-27T12:00:00Z");
 const DAY = 86_400_000;
@@ -84,8 +84,16 @@ const trouble = (itemId: string) => [
 const missed = (itemId: string, a: Answer = {}) =>
   answer(itemId, { outcome: "wrong", ...a });
 
-const mix = (rows: (RecentAnswer & TimedAnswerRow)[]) =>
-  trainingMix({ pack, rows, recent: rows, now: NOW });
+const met = (rows: readonly TimedAnswerRow[]) =>
+  new Set(rows.map((r) => r.itemId));
+
+/** The mix at word level 1, with nothing answered but `rows`. */
+const mix = (
+  rows: (RecentAnswer & TimedAnswerRow)[],
+  { answered = met(rows), level = 1 as const } = {},
+) => trainingMix({ pack, rows, recent: rows, answered, now: NOW })[level];
+
+const total = (sets: TrainingSet[]) => sets.reduce((sum, x) => sum + x.ms, 0);
 
 const setOf = (sets: TrainingSet[], kind: TrainingSet["reason"]["kind"]) =>
   sets.find((s) => s.reason.kind === kind);
@@ -234,8 +242,6 @@ describe("trainingMix", () => {
       words.slice(0, 300).map((w) => missed(w.id, { ms }));
     const quick = ids.slice(0, 3).map((id) => answer(id, { ms: 2350 }));
     const slow = ids.slice(0, 3).map((id) => answer(id, { ms: 9350 }));
-    const total = (sets: TrainingSet[]) =>
-      sets.reduce((sum, s) => sum + s.ms, 0);
     const asked = (sets: TrainingSet[]) =>
       sets.reduce((sum, s) => sum + s.itemIds.length, 0);
     const fast = mix([...rows(2000), ...quick]);
@@ -251,11 +257,6 @@ describe("trainingMix", () => {
     assert.equal(asked(long), 60);
   });
 
-  it("is empty with nothing to train", () => {
-    assert.deepEqual(mix([]), []);
-    assert.deepEqual(mix(known(ids[0])), []);
-  });
-
   it("leaves out items the pack no longer asks", () => {
     const rows = [
       ...ids.slice(0, 5).map((id) => missed(id)),
@@ -266,15 +267,58 @@ describe("trainingMix", () => {
   });
 });
 
-describe("newWordsMix", () => {
-  it("asks words never answered in Multiple choice, from the word level up", () => {
-    const [set, ...rest] = newWordsMix(pack, new Set([ids[0]]), 2);
+describe("NEW WORDS", () => {
+  /** One run two days ago: 20 words, 5 of them missed. */
+  const oneRun = words
+    .slice(0, 20)
+    .map((w, i) =>
+      answer(w.id, { daysAgo: 2, outcome: i < 5 ? "wrong" : "correct" }),
+    );
+
+  it("is the only set with nothing to train, about 10 minutes of it", () => {
+    const [set, ...rest] = mix([]);
 
     assert.deepEqual(rest, []);
     assert.deepEqual(set.reason, { kind: "new" });
     assert.equal(set.game, "multiple-choice");
-    assert.ok(!set.itemIds.includes(ids[0]));
-    assert.ok(set.itemIds.length > 20);
+    assert.ok(set.ms > TRAINING.ms * 0.95 && set.ms <= TRAINING.ms);
+  });
+
+  it("comes last and fills a short training, with words never answered and in no other set", () => {
+    const sets = mix(oneRun);
+    const added = sets.at(-1);
+    const others = sets.slice(0, -1);
+
+    assert.ok(others.length > 0);
+    assert.deepEqual(added?.reason, { kind: "new" });
+    assert.ok(total(sets) > TRAINING.ms * 0.95 && total(sets) <= TRAINING.ms);
+
+    const taken = new Set([
+      ...met(oneRun),
+      ...others.flatMap((o) => o.itemIds),
+    ]);
+
+    assert.ok(!added.itemIds.some((id) => taken.has(id)));
+  });
+
+  it("stays out with room for fewer than 5 words", () => {
+    const full = mix(words.slice(0, 300).map((w) => missed(w.id)));
+
+    assert.ok(full.length < 4);
+    assert.equal(setOf(full, "new"), undefined);
+  });
+
+  it("starts at the word level's tier, then goes up, and never asks a word answered in another game", () => {
+    const answered = new Set([words.find((w) => w.tier === 2)?.id ?? ""]);
+    const [set] = trainingMix({
+      pack,
+      rows: [],
+      recent: [],
+      answered,
+      now: NOW,
+    })[2];
+
+    assert.ok(!set.itemIds.some((id) => answered.has(id)));
     assert.ok(
       set.itemIds.slice(0, 20).every((id) => {
         const item = findItem(pack, id);
@@ -284,8 +328,27 @@ describe("newWordsMix", () => {
     );
   });
 
-  it("is empty once every word was answered", () => {
-    assert.deepEqual(newWordsMix(pack, new Set(words.map((w) => w.id)), 1), []);
+  it("asks as many as the player's own answer times leave room for", () => {
+    // Each word right once: too few to be a set, and answers in one game only.
+    const asked = (ms: number) => {
+      const rows = words
+        .filter((w) => !w.topics?.length)
+        .slice(0, 3)
+        .map((w) => answer(w.id, { ms }));
+
+      return setOf(mix(rows), "new")?.itemIds.length;
+    };
+
+    // 3 s a round is 200 of them; 10 s is 60.
+    assert.equal(asked(2350), 200);
+    assert.equal(asked(9350), 60);
+  });
+
+  it("leaves nothing once every word was answered and none is due", () => {
+    assert.deepEqual(
+      mix([], { answered: new Set(words.map((w) => w.id)) }),
+      [],
+    );
   });
 });
 
@@ -301,13 +364,51 @@ describe("the mix in every pack", () => {
             : answer(w.id, { daysAgo }),
         ),
       );
-      const sets = trainingMix({ pack: p, rows, recent: rows, now: NOW });
+      const sets = trainingMix({
+        pack: p,
+        rows,
+        recent: rows,
+        answered: met(rows),
+        now: NOW,
+      })[1];
 
       assert.ok(sets.length > 1);
 
-      for (const s of [...sets, ...newWordsMix(p, new Set(), 1)]) {
+      for (const s of sets) {
         assert.ok(s.itemIds.length >= PRACTICE_MIN_MISSED);
         assert.equal(s.right, null);
+      }
+    });
+
+    it(`${id}: a short history still makes about 10 minutes, in four sets at most`, async () => {
+      const p = await loadPack(id);
+
+      for (const [runs, daysAgo] of [
+        [1, 2],
+        [3, 1],
+      ]) {
+        const rows = askableWords(p)
+          .slice(0, runs * 20)
+          .map((w, i) =>
+            answer(w.id, { daysAgo, outcome: i % 4 ? "correct" : "wrong" }),
+          );
+        const mixes = trainingMix({
+          pack: p,
+          rows,
+          recent: rows,
+          answered: met(rows),
+          now: NOW,
+        });
+
+        for (const sets of Object.values(mixes)) {
+          assert.ok(sets.length <= 4);
+          assert.ok(total(sets) > TRAINING.ms * 0.95);
+          assert.ok(total(sets) <= TRAINING.ms);
+          assert.equal(
+            new Set(sets.flatMap((x) => x.itemIds)).size,
+            sets.flatMap((x) => x.itemIds).length,
+          );
+        }
       }
     });
   }

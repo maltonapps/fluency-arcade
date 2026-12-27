@@ -329,7 +329,7 @@ About ten minutes, for an account, on what it gets wrong in a language pack: up 
 _Avoid_: Workout, daily practice, PRACTISE (study mode)
 
 **Training set**:
-One reason's words in a **daily training**, each asked once in one game, with no hearts and no stages: DUE (due cards, most at risk first, in Multiple choice), TROUBLE WORDS (in Matching pairs), the **weakest topic**'s words not SOLID yet (in Gap Guard) and the weakest way of answering (the **weak way**, or the next one a drill can ask, in its game). A word is in the first set that takes it. A set needs 5 words its game can ask; with too few it takes another game or is left out, and its time goes to the others. With nothing in any of them the training is one set of NEW WORDS at the player's word level.
+One reason's words in a **daily training**, each asked once in one game, with no hearts and no stages: DUE (due cards, most at risk first, in Multiple choice), TROUBLE WORDS (in Matching pairs), the **weakest topic**'s words not SOLID yet (in Gap Guard) and the weakest way of answering (the **weak way**, or the next one a drill can ask, in its game). A word is in the first set that takes it. A set needs 5 words its game can ask; with too few it takes another game or is left out, and its time goes to the others. When there are fewer than four and time left for at least 5 more words, NEW WORDS (in Multiple choice) fills it: words never answered and in no other set, from the player's word level up. With nothing in any of the others it is the only set.
 _Avoid_: Round, block, exercise
 
 **Streak**:

@@ -21,7 +21,7 @@ export type TrainingReason =
   | { kind: "topic"; topic: Topic }
   /** The weakest way of answering; no drill asks by ear. */
   | { kind: "way"; way: Exclude<WeakWayKind, "listening"> }
-  /** In place of the others, for an account with nothing in any of them. */
+  /** Words never answered, for the time the others leave. */
   | { kind: "new" };
 
 /** One set of a training, as dealt and kept with the account. */
@@ -135,14 +135,15 @@ export function setResult(
 export const rightAtLast = (sets: readonly TrainingSet[]): string[] =>
   sets.flatMap((s) => (s.reason.kind === "trouble" ? (s.right ?? []) : []));
 
-/** What the start screen reads: today's training as dealt, or as it would be dealt now. */
+/** Today's sets as they would be dealt at each word level, which only the device knows: they differ in NEW WORDS. */
+export type TrainingMixes = Record<WordLevel, TrainingSet[]>;
+
+/** What the start screen reads: today's training as dealt, or as START would deal it now. */
 export type TrainingView = {
   /** The server's UTC day. */
   day: string;
   /** Whether START plays it; else GET PREMIUM stands in its place. */
   open: boolean;
-  /** Empty for an account with nothing in any set: `newWords` then has its one. */
-  sets: TrainingSet[];
-  /** NEW WORDS at each word level, which only the device knows; null when there are `sets`. */
-  newWords: Record<WordLevel, TrainingSet[]> | null;
-};
+} & (
+  { kept: TrainingSet[]; mixes: null } | { kept: null; mixes: TrainingMixes }
+);

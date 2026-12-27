@@ -1,6 +1,6 @@
 # A daily training is dealt at START and kept as one row
 
-Daily training (#1436, 2026-12-27) works out up to four sets from what the player gets wrong. Every answer changes that history, so a mix worked out again after each set would change under the player: words just answered would leave it and others come in. The sets are therefore worked out once, at START, and kept.
+Daily training (#1436, 2026-12-27) works out up to four sets from what the player gets wrong, the last of them new words when the others leave time. Every answer changes that history, so a mix worked out again after each set would change under the player: words just answered would leave it and others come in. The sets are therefore worked out once, at START, and kept.
 
 **The table.** `training` holds one row per account, language pack and UTC day (the daily challenge's day): its sets in order, each with its reason, game, direction, item ids and expected time, and the words right once it is finished. The start screen before START writes nothing. It is deleted with the account.
 

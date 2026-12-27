@@ -52,9 +52,13 @@
   --band: color-mix(in srgb, var(--accent) 50%, #fff);
 }
 
-.topic,
-.new {
+.topic {
   --band: color-mix(in srgb, var(--player) 45%, #fff);
+}
+
+/* Beside any of the others. */
+.new {
+  --band: color-mix(in srgb, var(--flame) 45%, #fff);
 }
 
 .way {

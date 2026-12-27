@@ -22,20 +22,17 @@ export type TrainingDeal = { cards: TrainingCard[]; minutes: number };
 /** Today's training before START (round 80, boards training-start-*): a card for each set, about how long they take, and START, or GET PREMIUM for a free player. */
 export function TrainingStart({
   open,
-  deal,
-  newWords,
+  deals,
 }: {
   /** Whether START plays it. */
   open: boolean;
-  deal: TrainingDeal;
-  /** In place of `deal`, by the word level this browser keeps, for an account with nothing in any set. */
-  newWords: Record<WordLevel, TrainingDeal> | null;
+  /** By word level, which this browser keeps: they differ in NEW WORDS. */
+  deals: Record<WordLevel, TrainingDeal>;
 }) {
   const t = useTranslations();
   const { pack } = useMenuScreen();
   const { start, starting, failed } = useTrainingRun();
-  const level = useWordLevel();
-  const { cards, minutes } = newWords ? newWords[level] : deal;
+  const { cards, minutes } = deals[useWordLevel()];
 
   if (cards.length === 0) {
     return (
