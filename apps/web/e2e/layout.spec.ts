@@ -2987,6 +2987,8 @@ async function expectTitlePlace(page: Page, path: string, ownRow: boolean) {
   const title = page.getByRole("heading", { level: 1 });
 
   await expect(title).toBeVisible();
+  // The loaded page, not its skeleton (inert): /daily's shows a title and a corner too, and was measured as the page replaced it.
+  await expect(page.locator("[inert]")).toHaveCount(0);
   // The corner is unseen until the account is read.
   await expect(
     page.getByRole("banner").getByRole("button").last(),
