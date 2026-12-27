@@ -8,11 +8,17 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { asksPlayed, firstScreen, signedOutScreen } from "./firstScreen.ts";
+import {
+  asksPlayed,
+  firstScreen,
+  levelCheckToKeep,
+  signedOutScreen,
+} from "./firstScreen.ts";
 
 /** A new account on the Korean pack, which has made-up words, with no game yet. */
 const NEW = {
   packId: "ko-en",
+  accountId: "ana",
   levelCheck: null,
   played: false,
 } as const;
@@ -44,6 +50,24 @@ describe("firstScreen", () => {
     assert.equal(firstScreen({ ...NEW, played: true }), "hub");
   });
 
+  it("is the hub at once for the account remembered as having played", () => {
+    assert.equal(
+      firstScreen({ ...NEW, levelCheck: "played:ana", played: "loading" }),
+      "hub",
+    );
+  });
+
+  it("is still the level check for a second account with no game yet", () => {
+    const second = {
+      ...NEW,
+      accountId: "ben",
+      levelCheck: "played:ana",
+    } as const;
+
+    assert.equal(firstScreen({ ...second, played: "loading" }), "loading");
+    assert.equal(firstScreen(second), "check");
+  });
+
   it("waits while it asks whether the account has played", () => {
     assert.equal(firstScreen({ ...NEW, played: "loading" }), "loading");
   });
@@ -58,5 +82,42 @@ describe("asksPlayed", () => {
     assert.equal(asksPlayed(NEW), true);
     assert.equal(asksPlayed({ ...NEW, packId: null }), false);
     assert.equal(asksPlayed({ ...NEW, levelCheck: "done" }), false);
+    assert.equal(asksPlayed({ ...NEW, levelCheck: "played:ana" }), false);
+    assert.equal(asksPlayed({ ...NEW, levelCheck: "played:ben" }), true);
+  });
+
+  it("has nobody to ask about as the session ends", () => {
+    assert.equal(asksPlayed({ ...NEW, accountId: null }), false);
+  });
+});
+
+describe("levelCheckToKeep", () => {
+  it("remembers the account once the server says it has played", () => {
+    assert.equal(levelCheckToKeep({ ...NEW, played: true }), "played:ana");
+  });
+
+  it("remembers nothing for an account with no game yet, or with no answer", () => {
+    for (const played of [false, "loading", "failed"] as const) {
+      assert.equal(levelCheckToKeep({ ...NEW, played }), null);
+    }
+  });
+
+  it("remembers a second account that has played in place of the first", () => {
+    assert.equal(
+      levelCheckToKeep({
+        ...NEW,
+        accountId: "ben",
+        levelCheck: "played:ana",
+        played: true,
+      }),
+      "played:ben",
+    );
+  });
+
+  it("leaves a level check finished or skipped on this device as it is", () => {
+    assert.equal(
+      levelCheckToKeep({ ...NEW, levelCheck: "done", played: true }),
+      null,
+    );
   });
 });

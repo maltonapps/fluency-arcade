@@ -16,6 +16,7 @@ import {
 import {
   difficultyOf,
   type GameSettings,
+  type PlayedBy,
   type StoredSettings,
   withLevelResult,
 } from "./storedSettings";
@@ -52,6 +53,8 @@ interface Settings extends StoredSettings {
    * it and, with a level, sets it as `setLevelResult` does.
    */
   finishLevelCheck: (level: number | null) => void;
+  /** Remembers the account the server has said has played (#1440). */
+  keepPlayed: (account: PlayedBy) => void;
   /** The game over nudges left, as one game over takes one. */
   setLevelNudges: (left: number) => void;
   /** Turns the daily reminder on (once permission is granted) or off. */
@@ -138,6 +141,7 @@ export function SettingsProvider({ stored, children }: ProviderProps) {
 
           set("levelCheck", "done");
         },
+        keepPlayed: (account) => set("levelCheck", account),
         setLevelNudges: (left) => set("levelNudges", left),
         setReminderOn: (on) => set("reminder", on ? "on" : "off"),
       }}

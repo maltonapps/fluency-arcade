@@ -13,24 +13,26 @@ const isPlayed = (body: unknown): body is { played: boolean } =>
  * Whether the account has any game yet, in any pack (`GET /api/duels`), for
  * the first screen's level check. Asked once per launch, never again on
  * focus or reconnect: a failure shows the hub at once rather than retrying,
- * and no later answer can swap the check in over it.
+ * and no later answer can swap the check in over it. Kept for each account
+ * apart, so one account's answer is never remembered as another's (#1440).
  */
-export const playedQuery = queryOptions({
-  queryKey: ["played"],
-  queryFn: async (): Promise<boolean> => {
-    const body: unknown = await (await api("/api/duels")).json();
+export const playedQuery = (accountId: string | null) =>
+  queryOptions({
+    queryKey: ["played", accountId],
+    queryFn: async (): Promise<boolean> => {
+      const body: unknown = await (await api("/api/duels")).json();
 
-    if (!isPlayed(body)) {
-      throw new Error("Not a played answer");
-    }
+      if (!isPlayed(body)) {
+        throw new Error("Not a played answer");
+      }
 
-    return body.played;
-  },
-  retry: false,
-  staleTime: Infinity,
-  refetchOnWindowFocus: false,
-  refetchOnReconnect: false,
-});
+      return body.played;
+    },
+    retry: false,
+    staleTime: Infinity,
+    refetchOnWindowFocus: false,
+    refetchOnReconnect: false,
+  });
 
 /** The pack's made-up words for the level check, from the app's own bundle: they never change while it runs. */
 export const madeUpQuery = (packId: string) =>

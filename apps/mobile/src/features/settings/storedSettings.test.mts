@@ -142,9 +142,15 @@ describe("parseSettings", () => {
   });
 
   it("hasn't had the level check for a value it doesn't know", () => {
+    for (const levelCheck of ["yes", "played", "played:"]) {
+      assert.equal(parseSettings({ ...NONE, levelCheck }).levelCheck, null);
+    }
+  });
+
+  it("keeps the account that has played", () => {
     assert.equal(
-      parseSettings({ ...NONE, levelCheck: "yes" }).levelCheck,
-      null,
+      parseSettings({ ...NONE, levelCheck: "played:ana" }).levelCheck,
+      "played:ana",
     );
   });
 
