@@ -1,5 +1,5 @@
 import * as schema from "../../src/server/schema";
-import { testDb } from "./signedIn";
+import { test as signedIn, testDb } from "./signedIn";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -26,3 +26,14 @@ export async function givePremium(
 
   return row.until ?? until;
 }
+
+/** `signedIn`'s test, its player with premium: for the stats a free account sees locked (#1435). */
+export const test = signedIn.extend<{ premium: undefined }>({
+  premium: [
+    async ({ signedIn: player }, use) => {
+      await givePremium(player.id);
+      await use(undefined);
+    },
+    { auto: true },
+  ],
+});

@@ -489,7 +489,8 @@ signedIn(
 
     const trouble = region(words("wordbook.focus.troubleTitle"));
 
-    await expect(trouble.getByRole("listitem")).toHaveCount(short.length);
+    // The first word, and the rest locked in one item (#1435).
+    await expect(trouble.getByRole("listitem")).toHaveCount(2);
     await expectNoShift(
       page,
       browser,
@@ -502,6 +503,39 @@ signedIn(
     );
   },
 );
+
+const heightOf = async (at: Locator) =>
+  Math.round((await at.boundingBox())?.height ?? 0);
+
+/** How tall TROUBLE WORDS and WEAK SPOTS are in the skeleton a premium account's page streams (`html`, its source), as wide as the loaded cards. */
+async function findingHeights(page: Page, html: string) {
+  return page.evaluate((source) => {
+    const live = document.querySelector("main section");
+    const cards = [
+      ...new DOMParser()
+        .parseFromString(source, "text/html")
+        .querySelectorAll("[inert] section"),
+      // The findings' own, not a free account's locked ones in the shell.
+    ].filter(
+      (card) =>
+        !card.matches("[aria-labelledby], [aria-label]") &&
+        !card.querySelector("a"),
+    );
+    const height = (card: Element) => {
+      const copy = document.importNode(card, true);
+
+      live?.after(copy);
+
+      const box = Math.round(copy.getBoundingClientRect().height);
+
+      copy.remove();
+
+      return box;
+    };
+
+    return { trouble: height(cards[0]), spots: height(cards[1]) };
+  }, html);
+}
 
 // At 320 German's TRIPS YOU UP and Spanish's RIGHT BUT SLOW took a line more than their skeleton (#1414).
 for (const lang of INTERFACE_LANG_CODES) {
@@ -528,8 +562,9 @@ for (const lang of INTERFACE_LANG_CODES) {
       // Not their place down the page: in some languages the first week's tags over them wrap (#1346).
       const sides = ["x", "width", "height"] as const;
 
-      await expect(trouble.getByRole("listitem")).toHaveCount(5);
-      await expect(spots.getByRole("group")).toHaveCount(4);
+      // Locked, for a free account: the shell holds that (#1435).
+      await expect(trouble.getByRole("listitem")).toHaveCount(2);
+      await expect(spots.getByRole("link")).toHaveCount(4);
       await expectNoShift(
         page,
         browser,
@@ -540,6 +575,19 @@ for (const lang of INTERFACE_LANG_CODES) {
         ],
         { status: false },
       );
+
+      // With premium, the page's own skeleton takes the shell's place once the account is read.
+      await givePremium(player.id);
+      await openProgress(page);
+      await expect(trouble.getByRole("listitem")).toHaveCount(5);
+      await expect(spots.getByRole("group")).toHaveCount(4);
+
+      const html = await (await page.request.get("/wordbook/progress")).text();
+
+      expect(await findingHeights(page, html)).toEqual({
+        trouble: await heightOf(trouble),
+        spots: await heightOf(spots),
+      });
     },
   );
 }
@@ -971,6 +1019,7 @@ signedIn(
       isMobile,
       "Nine word pages, each loaded and then streamed in again: 17-27s of 30s on a CI phone",
     );
+    await givePremium(player.id);
     const [two, one, many] = [WORDS[30], WORDS[31], WORDS[32]];
     // The pack's longest meaning, played in every game, weak in Multiple choice.
     const [long] = WORDS.filter((w) => ![two, one, many].includes(w)).sort(

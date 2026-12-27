@@ -13,7 +13,7 @@ import { isGold } from "./fixtures/colour";
 import { PACK } from "./fixtures/guest";
 import { right, seedHistory, WORDS, wrong } from "./fixtures/history";
 import { expectHydrated } from "./fixtures/hydration";
-import { test } from "./fixtures/signedIn";
+import { test } from "./fixtures/premium";
 import { expectOption, openStudy, option, startStudy } from "./fixtures/study";
 import { t } from "./fixtures/text";
 import {
