@@ -4,14 +4,18 @@ import {
   LABELS,
 } from "@fluency-arcade/core/features/wordbook/itemLabel";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { useTablet } from "@/lib/useTablet";
-import { colors, fonts } from "@/theme/theme";
+import { colors } from "@/theme/theme";
 
-import { LABEL_COLOR, LabelMeter } from "./LabelMeter";
+import { LabelCount } from "./LabelCount";
+import { LABEL_COLOR } from "./LabelMeter";
 import { Practise } from "./Practise";
+
+/** Letters every narrow tile has room for on a 320dp phone; a longer word (APRENDIENDO) takes room from the other two. */
+const TILE_LETTERS = 8;
 
 /** What the tiles show once the Wordbook is read. */
 export interface Counts {
@@ -25,42 +29,6 @@ export interface Counts {
   onJump: (label: Label) => void;
 }
 
-/** A label's meter and name over its count; a flat block over the number's own line while it loads. */
-function LabelCount({
-  label,
-  loaded,
-}: {
-  label: Label;
-  loaded: Counts | null;
-}) {
-  const t = useTranslations();
-  const isDue = label === "due";
-
-  return (
-    <>
-      <View style={styles.name}>
-        <LabelMeter label={label} size={6} />
-        <Text style={[styles.label, !isDue && styles.tightLabel]}>
-          {t(`wordbook.labels.${label}`)}
-        </Text>
-      </View>
-      <View style={!loaded && styles.block}>
-        <Text style={[styles.n, !loaded && styles.unseen]}>
-          {loaded?.counts[label] ?? "00"}
-        </Text>
-      </View>
-      {/* Its line's room is kept with none due tomorrow, so nothing moves. */}
-      {isDue && (
-        <View style={!loaded && styles.block}>
-          <Text style={[styles.tomorrow, !loaded?.tomorrow && styles.unseen]}>
-            {t("wordbook.progress.tomorrow", { n: loaded?.tomorrow ?? 0 })}
-          </Text>
-        </View>
-      )}
-    </>
-  );
-}
-
 /** One label's count, pressed to scroll to its group; one with no items has none. DUE's is the count alone, beside PRACTISE in its tile. */
 function CountTile({ label, loaded }: { label: Label; loaded: Counts | null }) {
   const t = useTranslations();
@@ -68,8 +36,18 @@ function CountTile({ label, loaded }: { label: Label; loaded: Counts | null }) {
   const tomorrow = loaded?.tomorrow ?? 0;
   const isDue = label === "due";
   const tile = [styles.tile, { backgroundColor: LABEL_COLOR[label] }];
-  const style = isDue ? styles.dueCount : [...tile, styles.narrow];
-  const inner = <LabelCount label={label} loaded={loaded} />;
+  const name = t(`wordbook.labels.${label}`);
+  const letters = Math.max(...name.split(" ").map((word) => word.length));
+  const style = isDue
+    ? styles.dueCount
+    : [...tile, { flex: Math.max(TILE_LETTERS, letters) }];
+  const inner = (
+    <LabelCount
+      label={label}
+      n={loaded ? n : null}
+      tomorrow={isDue ? tomorrow : undefined}
+    />
+  );
 
   const count =
     loaded && n > 0 ? (
@@ -80,7 +58,7 @@ function CountTile({ label, loaded }: { label: Label; loaded: Counts | null }) {
             ? t("wordbook.progress.dueTomorrowAria", { n, tomorrow })
             : t("wordbook.progress.countAria", {
                 n,
-                label: t(`wordbook.labels.${label}`).toLowerCase(),
+                label: name.toLowerCase(),
               })
         }
         onPress={() => loaded.onJump(label)}
@@ -91,7 +69,7 @@ function CountTile({ label, loaded }: { label: Label; loaded: Counts | null }) {
     ) : (
       <View
         accessible
-        accessibilityLabel={`${t(`wordbook.labels.${label}`)} ${n}`}
+        accessibilityLabel={loaded ? `${name} ${n}` : name}
         style={style}
       >
         {inner}
@@ -136,52 +114,22 @@ const styles = StyleSheet.create({
   rowWide: { flex: 3 },
   tile: {
     gap: 6,
-    paddingHorizontal: 8,
+    minWidth: 0,
+    paddingHorizontal: 5,
     paddingTop: 6,
     paddingBottom: 8,
     borderWidth: 3,
     borderColor: colors.ink,
   },
-  narrow: { flex: 1, minWidth: 0 },
   due: {
     flexGrow: 1,
     flexDirection: "row",
     alignItems: "center",
     gap: 12,
+    paddingLeft: 8,
     paddingRight: 16,
   },
   dueCount: { flex: 1, gap: 6, minWidth: 0 },
   // Pressed in, as a button.
   pressed: { transform: [{ translateX: 2 }, { translateY: 2 }] },
-  // On a narrow phone a long name goes under its meter.
-  name: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    alignItems: "center",
-    columnGap: 6,
-    rowGap: 4,
-  },
-  label: {
-    flexShrink: 1,
-    fontFamily: fonts.pixel,
-    fontSize: 12,
-    letterSpacing: 1,
-    color: colors.ink,
-  },
-  tightLabel: { letterSpacing: 0 },
-  n: {
-    fontFamily: fonts.pixelBold,
-    fontSize: 22,
-    lineHeight: 24,
-    color: colors.ink,
-  },
-  tomorrow: {
-    fontFamily: fonts.pixel,
-    fontSize: 12,
-    lineHeight: 14,
-    letterSpacing: 1,
-    color: colors.muted,
-  },
-  block: { alignSelf: "flex-start", backgroundColor: colors.skeletonInk },
-  unseen: { opacity: 0 },
 });
