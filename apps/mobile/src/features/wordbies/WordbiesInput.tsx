@@ -23,7 +23,7 @@ import { useAnswerSizes } from "@/lib/useAnswerSizes";
 import { useReduceMotion } from "@/lib/useReduceMotion";
 import { BORDER, colors, fonts } from "@/theme/theme";
 
-import { LockBar, Locked, useShake } from "./WrongAnswer";
+import { LockBar, Locked, StruckAnswer, useShake } from "./WrongAnswer";
 
 /** An answer is typed as it is: nothing capitalised, corrected or filled in. */
 const PLAIN_TEXT = {
@@ -34,31 +34,36 @@ const PLAIN_TEXT = {
   returnKeyType: "go",
 } as const;
 
+interface WordbiesInputProps {
+  phase: WordbiesPhase;
+  answerLang: AnswerLang;
+  /** Counts wrong answers: each one replays the shake and the lock. */
+  wrongKey: number;
+  /** The wrong answer, shown struck over the field while it is locked; null otherwise. */
+  struck: string | null;
+  /** Counts answers judged this run, right or wrong: each one empties the field. */
+  answered: number;
+  /** Sends an answer to be judged; one sent during a wrong answer's stun is ignored. */
+  onAnswer: (given: string) => void;
+}
+
 /**
  * The one answer input under the scene (`Wd53AApp`), across the row's full
  * width (round 66, `Ar66AFourPhone`): faded until START, its border and
  * caret in the focus colour while it has focus (as the web's, #872). The
  * keyboard's Enter sends what is typed and clears it, and the keyboard stays
- * up. A wrong answer shakes it and locks it for the stun, with LOCKED as a
- * tag over the row's top edge; an answer on the wrong keyboard is caught as
+ * up. A wrong answer shakes it and locks it for the stun, struck in the box
+ * (round 68; what is typed meanwhile waits under it), with LOCKED as a tag over the row's top edge; an answer on the wrong keyboard is caught as
  * in Word Strike, with the switch-keyboard hint, and isn't sent.
  */
 export function WordbiesInput({
   phase,
   answerLang,
   wrongKey,
+  struck,
   answered,
   onAnswer,
-}: {
-  phase: WordbiesPhase;
-  answerLang: AnswerLang;
-  /** Counts wrong answers: each one replays the shake and the lock. */
-  wrongKey: number;
-  /** Counts answers judged this run, right or wrong: each one empties the field. */
-  answered: number;
-  /** Sends an answer to be judged; one sent during a wrong answer's stun is ignored. */
-  onAnswer: (given: string) => void;
-}) {
+}: WordbiesInputProps) {
   const t = useTranslations();
   const { height } = useAnswerSizes();
   const reduceMotion = useReduceMotion();
@@ -129,6 +134,9 @@ export function WordbiesInput({
             autoFocus={inGame}
             style={{ height, writingDirection: dir }}
           />
+          {struck !== null && (
+            <StruckAnswer t={{ text: struck, lang: code, dir }} />
+          )}
           {wrongKey > 0 && <LockBar key={wrongKey} still={reduceMotion} />}
         </Animated.View>
         {wrongKey > 0 && <Locked key={wrongKey} />}

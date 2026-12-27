@@ -1,4 +1,5 @@
 import type { WordbiesState } from "@fluency-arcade/core/features/wordbies/wordbies";
+import { struckAnswer } from "@fluency-arcade/core/features/wordbies/wordbiesMatch";
 import type { WordbiesMode } from "@fluency-arcade/core/features/wordbies/wordbiesMode";
 import { knockedOut } from "@fluency-arcade/core/features/wordbies/wordbiesRecord";
 import type { AnswerLang } from "@fluency-arcade/core/game/types";
@@ -51,6 +52,7 @@ export function WordbiesAnswer({
               phase={phase}
               answerLang={answerLang}
               wrongKey={state.wrongKey}
+              struck={struckAnswer(state)}
               // Every knockout, a +0 one included, and every wrong answer starts a new entry.
               answered={knockedOut(state).length + state.wrongKey}
               onAnswer={onAnswer}
