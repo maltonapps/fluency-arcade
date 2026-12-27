@@ -31,7 +31,8 @@ const centre = (b: Box) => ({
  * The item an arrow key moves to from the box `here`: the nearest of the
  * others in its direction, measured between centres; undefined at the edge or
  * for any other key. Sideways moves skip items further above or below than
- * beside, so a row change needs Up or Down.
+ * beside, so a row change needs Up or Down. Of items as near as each other to
+ * the pixel, the first: a layout's part pixels never choose between them.
  */
 export function arrowTarget<T>(
   key: string,
@@ -47,7 +48,7 @@ export function arrowTarget<T>(
   const [sx, sy] = step;
   const from = centre(here);
 
-  return others
+  const ahead = others
     .map(({ item, box }) => {
       const to = centre(box);
 
@@ -58,6 +59,8 @@ export function arrowTarget<T>(
         ? Math.sign(dx) === sx && Math.abs(dy) < Math.abs(dx)
         : Math.sign(dy) === sy,
     )
-    .sort((a, b) => Math.hypot(a.dx, a.dy) - Math.hypot(b.dx, b.dy))
-    .at(0)?.item;
+    .map(({ item, dx, dy }) => ({ item, distance: Math.hypot(dx, dy) }));
+  const nearest = Math.min(...ahead.map(({ distance }) => distance));
+
+  return ahead.find(({ distance }) => distance < nearest + 1)?.item;
 }
