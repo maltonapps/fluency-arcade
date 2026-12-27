@@ -419,12 +419,17 @@ for (const lang of INTERFACE_LANG_CODES) {
 
             // Nothing wider than its box, nor the page than the screen.
             expect(
-              await main(page).evaluate((el) =>
-                [document.documentElement, ...el.querySelectorAll("*")]
+              await main(page).evaluate((el) => {
+                // The end opens with its button focused, and the focus ring is drawn outside it.
+                if (document.activeElement instanceof HTMLElement) {
+                  document.activeElement.blur();
+                }
+
+                return [document.documentElement, ...el.querySelectorAll("*")]
                   .filter((e) => e.clientWidth > 0)
                   .filter((e) => e.scrollWidth > e.clientWidth + 1)
-                  .map((e) => e.textContent),
-              ),
+                  .map((e) => e.textContent);
+              }),
               at,
             ).toEqual([]);
 
