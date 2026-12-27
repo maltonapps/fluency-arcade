@@ -42,7 +42,7 @@ export function AccountPage() {
 
   return (
     <Screen>
-      <AreaHeader title={t("account.page.title")} strip={colors.line} inBar />
+      <AreaHeader title={t("account.page.title")} strip={colors.line} />
       <ScrollView contentContainerStyle={styles.page}>
         <View
           accessibilityLabel={t("account.page.settingsAria")}

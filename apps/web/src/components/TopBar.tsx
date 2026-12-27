@@ -18,7 +18,7 @@ export function TopBar({
   account,
 }: {
   lead: ReactNode;
-  /** An area screen's coloured title strip; on a phone it drops under the bar. */
+  /** An area screen's coloured title strip, beside `lead` at every width; with `titleOwnRow`, for a title too long for that, it drops under the bar on a phone. */
   title?: ReactNode;
   /** Shown just before the corner, such as a flashcard session's card count. */
   status?: ReactNode;

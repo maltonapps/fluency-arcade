@@ -1,15 +1,14 @@
 import type { SpeedRange } from "@fluency-arcade/core/features/wordbook/speedLanes";
 import { findItem, loadPack } from "@fluency-arcade/core/packs/index";
 import { useQuery } from "@tanstack/react-query";
-import { useRouter } from "expo-router";
 import { Suspense, use } from "react";
-import { ScrollView, Text, View } from "react-native";
+import { ScrollView, View } from "react-native";
 import { useTranslations } from "use-intl";
 
+import { AreaHeader } from "@/components/AreaHeader";
 import { Screen } from "@/components/Screen";
-import { PixelButton } from "@/components/ui/PixelButton";
 import { ApiError } from "@/features/account/api";
-import { goBack } from "@/lib/goBack";
+import { colors } from "@/theme/theme";
 
 import { LoadFailed, Message } from "./Messages";
 import { Panel } from "./Panel";
@@ -101,24 +100,18 @@ export function WordStatsPage({
   games: string | undefined;
 }) {
   const t = useTranslations();
-  const router = useRouter();
 
   return (
     <Screen>
       <ScrollView>
         <View style={wordbookStyles.page}>
-          <View style={wordbookStyles.bar}>
-            <PixelButton
-              variant="quiet"
-              label="<"
-              accessibilityLabel={t("wordStats.backAria")}
-              onPress={() => goBack(router, "/wordbook")}
-              style={wordbookStyles.back}
-            />
-          </View>
-          <Text accessibilityRole="header" style={wordbookStyles.title}>
-            {t("wordStats.title")}
-          </Text>
+          <AreaHeader
+            title={t("wordStats.title")}
+            strip={colors.player}
+            back="/wordbook"
+            backLabel={t("wordStats.backAria")}
+            sound={false}
+          />
           {packId === null ? (
             <WordStatsNotFound />
           ) : (

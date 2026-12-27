@@ -43,7 +43,7 @@ export function ArcadeList({ packId }: { packId: string }) {
 
   return (
     <Screen>
-      <AreaHeader title={t("nav.arcade")} strip={colors.accent} inBar />
+      <AreaHeader title={t("nav.arcade")} strip={colors.accent} />
       <ScrollView
         accessibilityLabel={t("arcadePage.listLabel")}
         style={styles.scroll}

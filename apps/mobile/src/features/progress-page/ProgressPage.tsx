@@ -104,7 +104,6 @@ export function ProgressPage({
           <AreaHeader
             title={t("progressPage.title")}
             strip={colors.player}
-            inBar
             back="/wordbook"
             sound={false}
           />

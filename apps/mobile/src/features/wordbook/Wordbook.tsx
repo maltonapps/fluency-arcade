@@ -87,7 +87,6 @@ export function Wordbook({ packId }: { packId: string }) {
             <AreaHeader
               title={t("wordbook.title")}
               strip={colors.player}
-              inBar
               back="/study"
               sound={false}
             />

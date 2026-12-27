@@ -2960,6 +2960,142 @@ for (const path of ["/arcade", "/study", "/study/lessons", "/story"]) {
   });
 }
 
+// Every page whose title is the same whatever it opens. PRACTISE and the legal pages were left on the strip when the others moved (#1404).
+const TITLED_PAGES = [
+  "/arcade",
+  "/study",
+  "/study/session",
+  "/study/lessons",
+  "/story",
+  "/wordbook",
+  "/wordbook/progress",
+  "/wordbook/gallery",
+  "/account",
+  "/daily",
+  "/privacy",
+  "/terms",
+  "/credits",
+];
+
+/** The languages whose title for a word's stats is too long for the bar at 320, so it keeps the full-width strip. */
+const LONG_WORD_STATS: readonly InterfaceLang[] = ["es", "fr"];
+
+/** Checks the page's title is beside BACK and ends before the corner (or, `ownRow`, sits whole under them) at 320 and 390. */
+async function expectTitlePlace(page: Page, path: string, ownRow: boolean) {
+  await page.goto(path);
+
+  const title = page.getByRole("heading", { level: 1 });
+
+  await expect(title).toBeVisible();
+  // The corner is unseen until the account is read.
+  await expect(
+    page.getByRole("banner").getByRole("button").last(),
+  ).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: 693 });
+
+    const place = await title.evaluate((h1) => {
+      const bar = h1.closest("header");
+      const back = bar?.querySelector("a")?.getBoundingClientRect();
+      const corner = [...(bar?.lastElementChild?.querySelectorAll("*") ?? [])]
+        .map((e) => e.getBoundingClientRect())
+        .filter((box) => box.width > 0);
+
+      if (!back || corner.length === 0) {
+        throw new Error("No BACK or corner beside the title");
+      }
+
+      const box = h1.getBoundingClientRect();
+      const inBar = box.top < back.bottom;
+
+      return {
+        ownRow: !inBar,
+        clear:
+          !inBar ||
+          (box.left > back.right &&
+            box.right < Math.min(...corner.map((c) => c.left))),
+        whole: h1.scrollWidth <= h1.clientWidth,
+      };
+    });
+
+    expect(place, `${path} at ${String(width)}px`).toEqual({
+      ownRow,
+      clear: true,
+      whole: true,
+    });
+    expect(await scrollsSideways(page), path).toBe(false);
+  }
+}
+
+for (const lang of INTERFACE_LANG_CODES) {
+  signedIn(
+    `every page's title is in the top bar, clear of its corner, at 320 and 390 in ${lang}, unless it is a named exception (#1404)`,
+    async ({ page, signedIn: player }) => {
+      const pack = coursesFor(lang)[0].id;
+      const [word] = (await loadPack(pack)).words;
+
+      await seedHistory(
+        player.id,
+        [
+          {
+            daysAgo: 1,
+            rounds: [
+              {
+                itemId: word.id,
+                promptId: word.id,
+                promptKind: "toTarget",
+                outcome: "correct",
+                given: null,
+                answerMs: 2000,
+              },
+            ],
+          },
+        ],
+        pack,
+      );
+      await openInPack(page, pack, "/arcade");
+
+      for (const path of TITLED_PAGES) {
+        await expectTitlePlace(page, path, false);
+      }
+
+      await expectTitlePlace(
+        page,
+        `/wordbook/words/${encodeURIComponent(word.id)}`,
+        LONG_WORD_STATS.includes(lang),
+      );
+    },
+  );
+}
+
+// RETOUR, S'ENTRAÎNER and SE CONNECTER are too wide for one row there (#1404).
+test("a French guest's PRACTISE keeps its corner inside the bar on a narrow tablet", async ({
+  page,
+}) => {
+  await openInPack(page, "en-fr", "/study/session");
+
+  const bar = page.getByRole("banner");
+  const signIn = bar.getByRole("button").last();
+
+  await expect(signIn).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+
+  for (const width of [600, 640, 700]) {
+    await page.setViewportSize({ width, height: 960 });
+
+    const edge = await boxOf(bar);
+    const corner = await boxOf(signIn);
+
+    expect(
+      corner.x + corner.width,
+      `at ${String(width)}px`,
+    ).toBeLessThanOrEqual(edge.x + edge.width + 1);
+    expect(await scrollsSideways(page)).toBe(false);
+  }
+});
+
 test("the STUDY menu's cards start right under the top bar on a phone (round 77)", async ({
   page,
 }) => {

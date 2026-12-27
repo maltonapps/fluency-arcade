@@ -104,3 +104,11 @@
     padding: 0 calc(10px * var(--s));
   }
 }
+
+/* A phone narrower than 390px: PRACTISE's title needs the chevron's room; the
+   Wordbook is one BACK away (#1404). */
+@container bar (width < 358px) {
+  .wordbookLink {
+    display: none;
+  }
+}

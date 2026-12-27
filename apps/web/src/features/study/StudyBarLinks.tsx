@@ -46,7 +46,7 @@ export function StudyBarLinks({ items }: { items: number | null }) {
   );
 }
 
-/** WORDBOOK, its chevron alone on a phone. */
+/** WORDBOOK, its chevron alone on a phone, and nothing on a narrow one. */
 export function WordbookLink() {
   const t = useTranslations();
 
