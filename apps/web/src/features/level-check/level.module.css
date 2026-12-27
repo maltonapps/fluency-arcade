@@ -227,25 +227,44 @@
 
 /* A band's 15 tiles: five columns, three on a phone. */
 .bandGrid {
+  --columns: 5;
+  --gap: calc(12px * var(--s));
+
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: calc(12px * var(--s));
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  gap: var(--gap);
+  container-type: inline-size;
 }
 
+/*
+ * A word too long for its tile shrinks to fit it (#1447): the tile's width
+ * less its borders and padding (8px), over the word's (`--letters`, each 0.53
+ * of the type's size). The grid is the container, not the tile, which would
+ * then draw its focus corners under the next tile.
+ */
 .bandTile {
   --focus-border: 3px;
+  --size: calc(22px * var(--s));
+  --tile: calc((100cqi - (var(--columns) - 1) * var(--gap)) / var(--columns));
 
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   height: calc(64px * var(--s));
-  padding: 0 calc(4px * var(--s));
+  padding: 0 1px;
   font-family: var(--font-words);
-  font-size: calc(22px * var(--s));
+  font-size: min(
+    var(--size),
+    calc((var(--tile) - 8px) / (var(--letters, 1) * 0.53))
+  );
   color: var(--ink);
   background: #fff;
   border: 3px solid var(--line);
+}
+
+.tileWord {
+  white-space: nowrap;
 }
 
 .bandTile:hover {
@@ -611,13 +630,14 @@
   }
 
   .bandGrid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
+    --columns: 3;
+    --gap: 8px;
   }
 
   .bandTile {
+    --size: 19px;
+
     height: 50px;
-    font-size: 19px;
   }
 
   .topicTiles {
