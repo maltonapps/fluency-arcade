@@ -5,7 +5,14 @@ import { TOPICS } from "@fluency-arcade/core/packs/topics";
 import { expect, type Page } from "@playwright/test";
 
 import { fastForwardTo, prompt } from "./fixtures/duel";
-import { PHRASES, right, seedHistory, WORDS, wrong } from "./fixtures/history";
+import {
+  PHRASES,
+  right,
+  rightGap,
+  seedHistory,
+  WORDS,
+  wrong,
+} from "./fixtures/history";
 import { expectHydrated } from "./fixtures/hydration";
 import { test } from "./fixtures/signedIn";
 import {
@@ -391,10 +398,64 @@ test("the Wordbook's PRACTISE N DUE opens study mode on DUE and BOTH, and a dril
   await expect(page).toHaveURL("/arcade/multiple-choice");
 });
 
+test("a word drill counts and deals a deck's words, not its phrases, and a deck of phrases offers none (#1394)", async ({
+  page,
+  signedIn,
+}) => {
+  const words = WORDS.slice(0, 10);
+  const phrases = PHRASES.slice(0, PRACTICE_MIN_MISSED);
+
+  await seedHistory(signedIn.id, [
+    { daysAgo: 1, rounds: [...phrases, ...words].map((x) => wrong(x)) },
+  ]);
+  await openDue(page);
+  await expect(option(page, size)).toContainText(
+    `/ ${String(words.length + phrases.length)}`,
+  );
+  await stepTo(page, type, "WORD STRIKE");
+  await expect(option(page, size)).toContainText(`/ ${String(words.length)}`);
+
+  await startStudy(page, words.length).click();
+  await expect(page).toHaveURL("/arcade/word-strike");
+
+  // Phrases only, as a game over's STUDY MISSED links them: ▸ finds no drill.
+  await openStudy(
+    page,
+    `/study/session?missed=${phrases.map((p) => p.id).join(",")}&from=red-pen`,
+  );
+  await expect(option(page, type)).toContainText("FLASHCARDS");
+  await stepOnce(page, type);
+  await expect(option(page, type)).toContainText("FLASHCARDS");
+});
+
 /** PACK's gap sentences still asked, and its words with and without one. */
 const asked = gaps.filter((g) => !("retired" in g && g.retired));
 const withGap = WORDS.filter((w) => asked.some((g) => g.tests === w.id));
 const withoutGap = WORDS.filter((w) => !withGap.includes(w));
+
+test("PRACTISE N DUE opens on BOTH when most misses are Gap Guard's (#1394)", async ({
+  page,
+  signedIn,
+}) => {
+  const gapMissed = withGap.slice(0, PRACTICE_MIN_MISSED);
+  const typed = withoutGap.slice(0, 2);
+
+  await seedHistory(signedIn.id, [
+    {
+      daysAgo: 1,
+      minigameId: "gap-guard",
+      rounds: gapMissed.map((w) => ({
+        ...rightGap(w.id),
+        outcome: "wrong" as const,
+      })),
+    },
+    { daysAgo: 1, rounds: typed.map((w) => wrong(w)) },
+  ]);
+  await openWordbook(page);
+  await duePractise(page, gapMissed.length + typed.length).click();
+  await expect(page).toHaveURL("/study/session?deck=due");
+  await expect(option(page, direction)).toContainText(en.study.board.both);
+});
 
 test("a DUE deck studied as Gap Guard deals only its words with a gap sentence, and BACK comes back to study mode", async ({
   page,

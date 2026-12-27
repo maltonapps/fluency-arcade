@@ -4904,5 +4904,235 @@
     "answer": "nerveux",
     "options": ["nerveux", "jaune", "carré"],
     "topics": ["work"]
+  },
+  {
+    "id": "gap.cafe-between-bank-and-station",
+    "kind": "gap",
+    "tests": "entre.between",
+    "sentence": "Le café est ___ la banque et la gare.",
+    "translation": "The café is between the bank and the station.",
+    "answer": "entre",
+    "options": ["entre", "sans", "pendant"],
+    "topics": ["town"]
+  },
+  {
+    "id": "gap.doctor-listens-heart-and-chest",
+    "kind": "gap",
+    "tests": "la-poitrine.chest-body",
+    "sentence": "Le médecin écoute mon cœur et ma ___.",
+    "translation": "The doctor listens to my heart and my chest.",
+    "answer": "poitrine",
+    "options": ["poitrine", "cheville", "joue"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.no-smoking-on-train",
+    "kind": "gap",
+    "tests": "fumer.to-smoke",
+    "sentence": "Il est interdit de ___ dans le train.",
+    "translation": "It is forbidden to smoke on the train.",
+    "answer": "fumer",
+    "options": ["fumer", "neiger", "pleuvoir"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.phone-needs-charger",
+    "kind": "gap",
+    "tests": "le-chargeur.charger",
+    "sentence": "Mon téléphone n'a plus de batterie : j'ai besoin de mon ___.",
+    "translation": "My phone has no battery left: I need my charger.",
+    "answer": "chargeur",
+    "options": ["chargeur", "chapeau", "fromage"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.exchange-sweater-for-another",
+    "kind": "gap",
+    "tests": "échanger.to-exchange",
+    "sentence": "Puis-je ___ ce pull contre un autre ?",
+    "translation": "Can I exchange this sweater for another one?",
+    "answer": "échanger",
+    "options": ["échanger", "laver", "couper"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.marc-drives-carefully",
+    "kind": "gap",
+    "tests": "prudent.careful",
+    "sentence": "Marc conduit doucement parce qu'il est très ___.",
+    "translation": "Marc drives slowly because he is very careful.",
+    "answer": "prudent",
+    "options": ["prudent", "bleu", "jaune"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.child-fills-bucket-with-sand",
+    "kind": "gap",
+    "tests": "le-seau.bucket",
+    "sentence": "L'enfant remplit son ___ de sable à la plage.",
+    "translation": "The child fills his bucket with sand at the beach.",
+    "answer": "seau",
+    "options": ["seau", "livre", "bureau"],
+    "topics": ["free-time"]
+  },
+  {
+    "id": "gap.no-seat-so-i-stay-standing",
+    "kind": "gap",
+    "tests": "debout.standing",
+    "sentence": "Il n'y a plus de place assise, donc je reste ___.",
+    "translation": "There are no seats left, so I stay standing.",
+    "answer": "debout",
+    "options": ["debout", "sans", "hier"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.actually-he-is-very-sociable",
+    "kind": "gap",
+    "tests": "en-fait.actually",
+    "sentence": "Je pensais qu'il était timide, mais ___, il est très sociable.",
+    "translation": "I thought he was shy, but actually he is very sociable.",
+    "answer": "en fait",
+    "options": ["en fait", "pendant", "sans"],
+    "topics": ["people"]
+  },
+  {
+    "id": "gap.road-completely-closed-snow",
+    "kind": "gap",
+    "tests": "complètement.completely",
+    "sentence": "La route est ___ fermée à cause de la neige.",
+    "translation": "The road is completely closed because of the snow.",
+    "answer": "complètement",
+    "options": ["complètement", "hier", "dans"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.she-paints-landscapes",
+    "kind": "gap",
+    "tests": "peindre.to-paint",
+    "sentence": "Elle aime ___ des paysages à l'aquarelle.",
+    "translation": "She likes to paint landscapes in watercolour.",
+    "answer": "peindre",
+    "options": ["peindre", "voyager", "couper"],
+    "topics": ["free-time"]
+  },
+  {
+    "id": "gap.pharmacy-next-to-post-office",
+    "kind": "gap",
+    "tests": "à-côté-de.next-to",
+    "sentence": "La pharmacie est ___ la poste.",
+    "translation": "The pharmacy is next to the post office.",
+    "answer": "à côté de",
+    "options": ["à côté de", "pendant", "depuis"],
+    "topics": ["town", "shopping"]
+  },
+  {
+    "id": "gap.fever-must-be-flu",
+    "kind": "gap",
+    "tests": "la-grippe.flu",
+    "sentence": "Il a de la fièvre : c'est sûrement la ___.",
+    "translation": "He has a fever: it is surely the flu.",
+    "answer": "grippe",
+    "options": ["grippe", "jupe", "grenouille"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.she-wears-red-skirt",
+    "kind": "gap",
+    "tests": "la-jupe.skirt",
+    "sentence": "Elle porte une ___ rouge et un pull blanc.",
+    "translation": "She is wearing a red skirt and a white jumper.",
+    "answer": "jupe",
+    "options": ["jupe", "ambulance", "grenouille"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.scissors-cut-paper",
+    "kind": "gap",
+    "tests": "les-ciseaux.scissors",
+    "sentence": "Pour couper le papier, j'utilise des ___.",
+    "translation": "To cut paper, I use scissors.",
+    "answer": "ciseaux",
+    "options": ["ciseaux", "lèvres", "ananas"],
+    "topics": ["home"]
+  },
+  {
+    "id": "gap.bees-make-honey",
+    "kind": "gap",
+    "tests": "l'abeille.bee",
+    "sentence": "Les ___ font du miel.",
+    "translation": "Bees make honey.",
+    "answer": "abeilles",
+    "options": ["abeilles", "grenouilles", "farines"],
+    "topics": ["nature"]
+  },
+  {
+    "id": "gap.cake-needs-flour",
+    "kind": "gap",
+    "tests": "la-farine.flour",
+    "sentence": "Pour faire un gâteau, il faut des œufs, du sucre et de la ___.",
+    "translation": "To make a cake, you need eggs, sugar and flour.",
+    "answer": "farine",
+    "options": ["farine", "ambulance", "écharpe"],
+    "topics": ["food"]
+  },
+  {
+    "id": "gap.cries-cutting-onion",
+    "kind": "gap",
+    "tests": "l'oignon.onion",
+    "sentence": "Elle pleure parce qu'elle coupe un ___.",
+    "translation": "She is crying because she is cutting an onion.",
+    "answer": "oignon",
+    "options": ["oignon", "stylo", "livre"],
+    "topics": ["food"]
+  },
+  {
+    "id": "gap.small-beard-on-chin",
+    "kind": "gap",
+    "tests": "le-menton.chin",
+    "sentence": "Il a une petite barbe sur le ___.",
+    "translation": "He has a little beard on his chin.",
+    "answer": "menton",
+    "options": ["menton", "front", "dos"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.after-accident-ambulance",
+    "kind": "gap",
+    "tests": "l'ambulance.ambulance",
+    "sentence": "Après l'accident, l'___ est arrivée en dix minutes.",
+    "translation": "After the accident, the ambulance arrived in ten minutes.",
+    "answer": "ambulance",
+    "options": ["ambulance", "écharpe", "abeille"],
+    "topics": ["town", "body"]
+  },
+  {
+    "id": "gap.how-are-you-doing",
+    "kind": "gap",
+    "tests": "comment.how",
+    "sentence": "___ vas-tu ? Je vais bien.",
+    "translation": "How are you? I am fine.",
+    "answer": "Comment",
+    "options": ["Comment", "Qui", "Pourquoi"],
+    "topics": ["people"]
+  },
+  {
+    "id": "gap.who-is-that-girl",
+    "kind": "gap",
+    "tests": "qui.who",
+    "sentence": "___ est cette fille ? C'est ma cousine.",
+    "translation": "Who is that girl? She is my cousin.",
+    "answer": "Qui",
+    "options": ["Qui", "Pourquoi", "Combien"],
+    "topics": ["people"]
+  },
+  {
+    "id": "gap.like-coffee-yes-love-it",
+    "kind": "gap",
+    "tests": "oui.yes",
+    "sentence": "Tu aimes le café ? — ___, j'adore ça.",
+    "translation": "Do you like coffee? — Yes, I love it.",
+    "answer": "Oui",
+    "options": ["Oui", "Non", "Qui"],
+    "topics": ["food"]
   }
 ]

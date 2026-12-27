@@ -1229,5 +1229,193 @@
   {
     "itemId": "환승하다.transfer",
     "note": "환승하다 is to change lines: 2호선으로 환승해요. 갈아타다 is the everyday word."
+  },
+  {
+    "itemId": "하루.day",
+    "note": "하루 is one day as a span: 하루 종일 is all day long."
+  },
+  {
+    "itemId": "행동.behavior",
+    "note": "행동 is how someone acts or behaves; 활동 is being active, like club activities."
+  },
+  {
+    "itemId": "활동.activity",
+    "note": "활동 is activity, like 동아리 활동 (a club). 행동 is a single act or behaviour."
+  },
+  {
+    "itemId": "대회.competition",
+    "note": "대회 is a contest or big event: 노래 대회 is a singing contest."
+  },
+  {
+    "itemId": "작가.writer",
+    "note": "작가 is an author or an artist who makes works. 기자 is a journalist."
+  },
+  {
+    "itemId": "기자.reporter",
+    "note": "기자 writes news for papers, TV or the web. 작가 writes books."
+  },
+  {
+    "itemId": "상품.goods",
+    "note": "상품 is goods for sale in a shop. 제품 is something a maker produced."
+  },
+  {
+    "itemId": "제품.product",
+    "note": "제품 is a made product, like 전자 제품 (electronics). 상품 is goods for sale."
+  },
+  {
+    "itemId": "피부.skin",
+    "note": "피부 is the skin of the body. The skin or peel of a fruit is 껍질."
+  },
+  {
+    "itemId": "상처.wound",
+    "note": "상처 is a wound or a hurt, in the body or the heart: 마음의 상처."
+  },
+  {
+    "itemId": "주머니.pocket",
+    "note": "주머니 is a pocket or a small pouch. 호주머니 is the same pocket."
+  },
+  {
+    "itemId": "보험.insurance",
+    "note": "보험 is insurance: 보험에 들다 is to take out insurance."
+  },
+  {
+    "itemId": "짐.luggage",
+    "note": "짐 is luggage or any load to carry. 짐을 싸다 is to pack."
+  },
+  {
+    "itemId": "주민.resident",
+    "note": "주민 is a resident of an area: 지역 주민. 시민 is a citizen of a city."
+  },
+  {
+    "itemId": "교장.principal",
+    "note": "교장 is the head of a school; you call them 교장 선생님."
+  },
+  {
+    "itemId": "진실.truth",
+    "note": "진실 is the truth, what really is. 사실 is a fact."
+  },
+  {
+    "itemId": "하천.river",
+    "note": "하천 is the formal word for a river or stream. 강 is the everyday word."
+  },
+  {
+    "itemId": "소음.noise",
+    "note": "소음 is unwanted noise, like traffic. 소리 is sound in general."
+  },
+  {
+    "itemId": "외우다.memorize",
+    "note": "외우다 is to learn by heart: 단어를 외워요. 기억하다 is to remember."
+  },
+  {
+    "itemId": "기억하다.remember",
+    "note": "기억하다 is to remember. 외우다 is to learn something by heart."
+  },
+  {
+    "itemId": "건너다.cross",
+    "note": "건너다 is to cross a road or river: 길을 건너요."
+  },
+  {
+    "itemId": "귀엽다.cute",
+    "note": "귀엽다 is cute, for babies, pets and small things. Pretty is 예쁘다."
+  },
+  {
+    "itemId": "마침내.finally",
+    "note": "마침내 is finally, after a long wait: 마침내 도착했어요."
+  },
+  {
+    "itemId": "숲.forest",
+    "note": "숲 is a forest or woods. One tree is 나무."
+  },
+  {
+    "itemId": "배달하다.to-deliver",
+    "note": "배달하다 is to deliver food or goods to a home: 음식을 배달해요."
+  },
+  {
+    "itemId": "사회.society",
+    "note": "사회 is society as a whole; 회사 is a company: the same two syllables reversed."
+  },
+  {
+    "itemId": "지역.region",
+    "note": "지역 is a region or local area: 이 지역 (this area); 동네 is your own neighbourhood."
+  },
+  {
+    "itemId": "역할.role",
+    "note": "역할 is the role or part someone plays: 중요한 역할 (an important role)."
+  },
+  {
+    "itemId": "능력.ability",
+    "note": "능력 is ability or capacity: 일할 능력 (the ability to work)."
+  },
+  {
+    "itemId": "순간.moment",
+    "note": "순간 is a moment in time, a split second: 그 순간 (at that moment)."
+  },
+  {
+    "itemId": "목적.purpose",
+    "note": "목적 is a purpose or aim: 여행의 목적; the destination is 목적지."
+  },
+  {
+    "itemId": "이웃.neighbor",
+    "note": "이웃 are the neighbours, the people next door; 동네 is the neighbourhood."
+  },
+  {
+    "itemId": "순서.order",
+    "note": "순서 is order in a sequence: 순서대로 (in order); an order to buy is 주문."
+  },
+  {
+    "itemId": "과정.process",
+    "note": "과정 is a process, a series of steps; it also means a course of study."
+  },
+  {
+    "itemId": "기업.company",
+    "note": "기업 is a business as an organisation, often big; 회사 is the everyday company."
+  },
+  {
+    "itemId": "분야.field",
+    "note": "분야 is a field of work or study: 이 분야에서 (in this field)."
+  },
+  {
+    "itemId": "평가.evaluation",
+    "note": "평가 is judging the value of something, like a review or a grade."
+  },
+  {
+    "itemId": "한계.limit",
+    "note": "한계 is the limit something can reach: 한계에 도달하다 (to reach the limit)."
+  },
+  {
+    "itemId": "손해.loss",
+    "note": "손해 is a loss or damage: 손해를 보다 means to lose out."
+  },
+  {
+    "itemId": "고르다.choose",
+    "note": "고르다 is to pick one from several; the noun for the choice is 선택."
+  },
+  {
+    "itemId": "나누다.share",
+    "note": "나누다 is to share or to divide: 사과를 나누다 (share or split an apple)."
+  },
+  {
+    "itemId": "깨닫다.realize",
+    "note": "깨닫다 is to realise something suddenly, often a truth; 알다 is just to know."
+  },
+  {
+    "itemId": "미루다.put-off",
+    "note": "미루다 is to put something off until later: 숙제를 미루다."
+  },
+  {
+    "itemId": "깎다.discount",
+    "note": "깎다 also means to peel or cut: 사과를 깎다; for a price, 가격을 깎다."
+  },
+  {
+    "itemId": "승객.passenger",
+    "note": "승객 is a passenger on a bus, train or plane; 손님 is a customer or guest."
+  },
+  {
+    "itemId": "빌려주다.lend",
+    "note": "빌려주다 is to lend; 빌리다 is to borrow: 책을 빌려주세요."
+  },
+  {
+    "itemId": "물결.wave",
+    "note": "물결 is a small ripple on water; 파도 is a big wave at sea."
   }
 ]

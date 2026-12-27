@@ -10750,5 +10750,442 @@
     "tier": 2,
     "topics": ["body"],
     "wordType": "noun"
+  },
+  {
+    "id": "incluso.even",
+    "kind": "word",
+    "target": "incluso",
+    "base": ["even"],
+    "tier": 2,
+    "wordType": "other"
+  },
+  {
+    "id": "sobre-todo.above-all",
+    "kind": "word",
+    "target": "sobre todo",
+    "base": ["above all", "most of all"],
+    "tier": 3,
+    "wordType": "other"
+  },
+  {
+    "id": "encima.on-top",
+    "kind": "word",
+    "target": "encima",
+    "base": ["on top", "on top of it"],
+    "tier": 2,
+    "wordType": "other"
+  },
+  {
+    "id": "al-lado.beside",
+    "kind": "word",
+    "target": "al lado",
+    "base": ["beside", "next door"],
+    "tier": 2,
+    "topics": ["town"],
+    "wordType": "other"
+  },
+  {
+    "id": "por-eso.thats-why",
+    "kind": "word",
+    "target": "por eso",
+    "base": ["that's why", "for that reason"],
+    "tier": 2,
+    "wordType": "other"
+  },
+  {
+    "id": "la-carne-de-cerdo.pork",
+    "kind": "word",
+    "target": "la carne de cerdo",
+    "base": ["pork"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-alcohol.alcohol",
+    "kind": "word",
+    "target": "el alcohol",
+    "base": ["alcohol"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-papelera.wastepaper-bin",
+    "kind": "word",
+    "target": "la papelera",
+    "base": ["wastepaper bin", "litter bin"],
+    "tier": 3,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-cargador.charger",
+    "kind": "word",
+    "target": "el cargador",
+    "base": ["charger"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-cubo.bucket",
+    "kind": "word",
+    "target": "el cubo",
+    "base": ["bucket"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-partido.match-game",
+    "kind": "word",
+    "target": "el partido",
+    "base": ["match (a game)"],
+    "tier": 2,
+    "topics": ["free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-paciente.patient-doctor",
+    "kind": "word",
+    "target": "el paciente",
+    "targetAlt": ["la paciente"],
+    "base": ["patient (at a doctor's)"],
+    "tier": 3,
+    "topics": ["body", "work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-solución.solution",
+    "kind": "word",
+    "target": "la solución",
+    "base": ["solution"],
+    "tier": 2,
+    "wordType": "noun"
+  },
+  {
+    "id": "la-tecnología.technology",
+    "kind": "word",
+    "target": "la tecnología",
+    "base": ["technology"],
+    "tier": 2,
+    "wordType": "noun"
+  },
+  {
+    "id": "la-educación.education",
+    "kind": "word",
+    "target": "la educación",
+    "base": ["education"],
+    "tier": 2,
+    "wordType": "noun"
+  },
+  {
+    "id": "el-esfuerzo.effort",
+    "kind": "word",
+    "target": "el esfuerzo",
+    "base": ["effort"],
+    "tier": 3,
+    "wordType": "noun"
+  },
+  {
+    "id": "la-actitud.attitude",
+    "kind": "word",
+    "target": "la actitud",
+    "base": ["attitude"],
+    "tier": 3,
+    "wordType": "noun"
+  },
+  {
+    "id": "el-tema.topic",
+    "kind": "word",
+    "target": "el tema",
+    "base": ["topic", "subject (of a talk)"],
+    "tier": 2,
+    "wordType": "noun"
+  },
+  {
+    "id": "agradecer.to-thank",
+    "kind": "word",
+    "target": "agradecer",
+    "base": ["to thank", "to be grateful for"],
+    "tier": 3,
+    "wordType": "verb"
+  },
+  {
+    "id": "desear.to-wish",
+    "kind": "word",
+    "target": "desear",
+    "base": ["to wish", "to desire"],
+    "tier": 2,
+    "wordType": "verb"
+  },
+  {
+    "id": "amargo.bitter",
+    "kind": "word",
+    "target": "amargo",
+    "targetAlt": ["amarga"],
+    "base": ["bitter"],
+    "tier": 3,
+    "topics": ["food"],
+    "wordType": "adjective"
+  },
+  {
+    "id": "cuidadoso.careful",
+    "kind": "word",
+    "target": "cuidadoso",
+    "targetAlt": ["cuidadosa"],
+    "base": ["careful"],
+    "tier": 3,
+    "wordType": "adjective"
+  },
+  {
+    "id": "la-cebolla.onion",
+    "kind": "word",
+    "target": "la cebolla",
+    "base": ["onion"],
+    "tier": 1,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-ajo.garlic",
+    "kind": "word",
+    "target": "el ajo",
+    "base": ["garlic"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-zanahoria.carrot",
+    "kind": "word",
+    "target": "la zanahoria",
+    "base": ["carrot"],
+    "tier": 1,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-lechuga.lettuce",
+    "kind": "word",
+    "target": "la lechuga",
+    "base": ["lettuce"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-champiñón.mushroom",
+    "kind": "word",
+    "target": "el champiñón",
+    "base": ["mushroom"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-fresa.strawberry",
+    "kind": "word",
+    "target": "la fresa",
+    "base": ["strawberry"],
+    "tier": 1,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-piña.pineapple",
+    "kind": "word",
+    "target": "la piña",
+    "base": ["pineapple"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-limón.lemon",
+    "kind": "word",
+    "target": "el limón",
+    "base": ["lemon"],
+    "tier": 1,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-harina.flour",
+    "kind": "word",
+    "target": "la harina",
+    "base": ["flour"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-mermelada.jam",
+    "kind": "word",
+    "target": "la mermelada",
+    "base": ["jam (to spread)"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-labio.lip",
+    "kind": "word",
+    "target": "el labio",
+    "base": ["lip"],
+    "tier": 1,
+    "topics": ["body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-frente.forehead",
+    "kind": "word",
+    "target": "la frente",
+    "base": ["forehead"],
+    "tier": 2,
+    "topics": ["body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-mejilla.cheek",
+    "kind": "word",
+    "target": "la mejilla",
+    "base": ["cheek (of the face)"],
+    "tier": 2,
+    "topics": ["body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-barbilla.chin",
+    "kind": "word",
+    "target": "la barbilla",
+    "base": ["chin"],
+    "tier": 2,
+    "topics": ["body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-gripe.flu",
+    "kind": "word",
+    "target": "la gripe",
+    "base": ["flu"],
+    "tier": 2,
+    "topics": ["body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-ambulancia.ambulance",
+    "kind": "word",
+    "target": "la ambulancia",
+    "base": ["ambulance"],
+    "tier": 2,
+    "topics": ["body", "town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-bufanda.scarf",
+    "kind": "word",
+    "target": "la bufanda",
+    "base": ["scarf"],
+    "tier": 1,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-falda.skirt",
+    "kind": "word",
+    "target": "la falda",
+    "base": ["skirt"],
+    "tier": 1,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-mochila.backpack",
+    "kind": "word",
+    "target": "la mochila",
+    "base": ["backpack", "rucksack"],
+    "tier": 1,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-cortina.curtain",
+    "kind": "word",
+    "target": "la cortina",
+    "base": ["curtain"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-mariposa.butterfly",
+    "kind": "word",
+    "target": "la mariposa",
+    "base": ["butterfly"],
+    "tier": 1,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-abeja.bee",
+    "kind": "word",
+    "target": "la abeja",
+    "base": ["bee"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-rana.frog",
+    "kind": "word",
+    "target": "la rana",
+    "base": ["frog"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-oveja.sheep",
+    "kind": "word",
+    "target": "la oveja",
+    "base": ["sheep", "ewe"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-terremoto.earthquake",
+    "kind": "word",
+    "target": "el terremoto",
+    "base": ["earthquake"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "quién.who",
+    "kind": "word",
+    "target": "quién",
+    "base": ["who"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "cómo.how",
+    "kind": "word",
+    "target": "cómo",
+    "base": ["how"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "cuál.which",
+    "kind": "word",
+    "target": "cuál",
+    "base": ["which", "which one"],
+    "tier": 2,
+    "wordType": "other"
   }
 ]

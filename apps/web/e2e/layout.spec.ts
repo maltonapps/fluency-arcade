@@ -53,12 +53,14 @@ import {
   seedHistory,
   sixWays,
   WORDS,
+  wrong,
 } from "./fixtures/history";
 import { expectHydrated } from "./fixtures/hydration";
 import { choosePractice, seedPractice } from "./fixtures/practice";
 import { allGood, hitBand, liveTile, onBoard, tiles } from "./fixtures/redPen";
 import { test as signedIn, testDb } from "./fixtures/signedIn";
 import { textIn } from "./fixtures/text";
+import { openRow, openWordbook, wordRow } from "./fixtures/wordbook";
 
 const messages: InterfaceText = en;
 const t = createTranslator({ locale: "en", messages });
@@ -1017,6 +1019,56 @@ test("Sentence building's longest sentence fits a 320x568 phone with the longest
   );
 });
 
+test("Sentence building's full stop stays on its last word's line when the words fill the line (#1398)", async ({
+  page,
+  context,
+}) => {
+  await context.addCookies([
+    { name: PACK_COOKIE, value: "es-en", domain: "localhost", path: "/" },
+  ]);
+  // Wide, so any two words start on one line.
+  await page.setViewportSize({ width: 820, height: 1180 });
+  await page.goto("/arcade/sentence-building");
+  const start = page.getByRole("button", { name: en.start });
+
+  await expectHydrated(start);
+  await start.click();
+  const tiles = page
+    .getByRole("group", { name: en.sentence.tileRow })
+    .getByRole("button")
+    .filter({ hasNotText: en.sentence.check });
+  const built = page.getByRole("group", { name: en.sentence.answerRow });
+  const words = built.getByRole("button");
+  const ending = built.locator("span").last();
+
+  await tiles.nth(0).click();
+  await tiles.nth(1).click();
+  await expect(words).toHaveCount(2);
+  await expect(ending).toHaveText(/^[.!?]$/);
+  await page.evaluate(() => document.fonts.ready);
+
+  // From the box's first part: a sentence may open with ¿ or ¡.
+  const first = await boxOf(built.locator(":scope > *").first());
+  const last = await boxOf(words.last());
+
+  expect(sameRow(first, last)).toBe(true);
+
+  // Room for the opening mark and the two words, and nothing after them.
+  await built.evaluate(
+    (box, width) => {
+      box.style.width = `${String(width)}px`;
+    },
+    last.x + last.width - first.x + 1,
+  );
+
+  const word = await boxOf(words.last());
+  const end = await boxOf(ending);
+
+  expect(end.width).toBeGreaterThan(0);
+  expect(sameRow(end, word)).toBe(true);
+  expect(end.x).toBeGreaterThan(word.x);
+});
+
 test("from 600px up, Sentence building's tiles are centred, never under CHECK, which keeps its corner whatever the round deals (#1305)", async ({
   page,
   context,
@@ -1548,6 +1600,55 @@ const textLines = (page: Page, selector: string) =>
     return new Set([...range.getClientRects()].map((r) => Math.round(r.top)))
       .size;
   });
+
+// Each width with a word that takes a line more beside its stat than without it.
+for (const [width, wrapping] of [
+  [320, "la luz"],
+  [390, "el cajero automático"],
+] as const) {
+  signedIn(
+    `a Wordbook row's arrow turns in place at ${String(width)}px (#1394)`,
+    async ({ page, signedIn: player }) => {
+      const words = [WORDS[0], ...WORDS.filter((w) => w.target === wrapping)];
+
+      expect(words).toHaveLength(2);
+      await page.setViewportSize({ width, height: 844 });
+      // The history is seeded in the signed-in player's own pack, not this file's.
+      await page.context().addCookies([
+        {
+          name: PACK_COOKIE,
+          value: PRACTICE_PACK,
+          domain: "localhost",
+          path: "/",
+        },
+      ]);
+      await seedHistory(player.id, [
+        { daysAgo: 1, rounds: words.map((w) => wrong(w)) },
+      ]);
+      await openWordbook(page);
+      await page.evaluate(() => document.fonts.ready);
+
+      for (const { target } of words) {
+        const row = wordRow(page, target);
+        // From the row's top, so the page scrolling to the row doesn't count;
+        // both read at once, so a scroll between the reads doesn't either.
+        const place = () =>
+          row.evaluate((el) => {
+            const top = el.getBoundingClientRect().y;
+            const arrow = el.querySelector("svg")?.getBoundingClientRect();
+
+            return arrow && { x: arrow.x, y: arrow.y - top, w: arrow.width };
+          });
+        const closed = await place();
+
+        expect(closed?.w).toBeGreaterThan(0);
+        await openRow(page, target);
+        await expect(row).toHaveAttribute("aria-expanded", "true");
+        expect(await place()).toEqual(closed);
+      }
+    },
+  );
+}
 
 // The longest minigame name, Sentence building's, is played from practice.
 signedIn(

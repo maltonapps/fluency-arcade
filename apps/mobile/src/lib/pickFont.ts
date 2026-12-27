@@ -8,17 +8,33 @@ const LINE = 1.2;
 /** Scripts written without spaces, which wrap between any two characters. */
 const UNSPACED = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
 
-/** A capital's width in ems in the pixel font (Pixelify Sans Bold), rounded up: wider than the words font's letters. A letter it lacks is drawn by the system's font, up to a whole em. */
+/** The pixel font's figures and signs that aren't a capital's width, in ems. */
+const PIXEL_SIGNS: Partial<Record<string, number>> = {
+  " ": 0.2,
+  "1": 0.427,
+  ":": 0.25,
+  "/": 0.55,
+  "%": 0.877,
+};
+
+/** A capital's or figure's width in ems in the pixel font (Pixelify Sans Bold), rounded up: wider than the words font's letters. A letter it lacks is drawn by the system's font, up to a whole em. */
 const pixelEms = (grapheme: string) =>
-  grapheme === " "
-    ? 0.2
-    : /[IÍ]/.test(grapheme)
-      ? 0.427
-      : /[MW]/.test(grapheme)
-        ? 0.78
-        : /\p{Script=Latin}/u.test(grapheme)
-          ? 0.604
-          : 1;
+  PIXEL_SIGNS[grapheme] ??
+  (/[IÍ]/.test(grapheme)
+    ? 0.427
+    : /[MW]/.test(grapheme)
+      ? 0.78
+      : /[\p{Script=Latin}\d]/u.test(grapheme)
+        ? 0.604
+        : 1);
+
+/** The width of one line of text in the bold pixel font, estimated a little wide. */
+export const pixelWidth = (
+  text: string,
+  font: number,
+  spacing: number,
+): number =>
+  graphemes(text).reduce((w, g) => w + pixelEms(g) * font + spacing, 0);
 
 /** How a text is set: each character's width in ems, and whether a word stays whole in a script with no spaces too. */
 type Setting = { emsOf: (grapheme: string) => number; whole: boolean };
@@ -129,8 +145,6 @@ export const longestWord = (
         .flatMap((name) =>
           /\p{Script=Hangul}/u.test(name) ? [name] : name.split(" "),
         )
-        .map((word) =>
-          graphemes(word).reduce((w, g) => w + pixelEms(g) * font + spacing, 0),
-        ),
+        .map((word) => pixelWidth(word, font, spacing)),
     ),
   );

@@ -14,6 +14,7 @@ import {
   SENTENCE_DRILLS,
   type SentenceCounts,
   type StudyDeck,
+  type WordDrills,
 } from "./studyExercises.ts";
 import { STUDY_DIRECTIONS, type StudyDirection } from "./studyOptions.ts";
 import type { DueDeck, StudyShelf } from "./studyShelf.ts";
@@ -52,7 +53,7 @@ function sentenceCountsFromJson(v: unknown): SentenceCounts | null {
   return counts;
 }
 
-/** What a deck's first cards are kept by: Flashcards and the word drills, and each sentence drill. */
+/** What a deck's first cards are kept by: Flashcards, and each sentence drill. */
 const FIRST_KEYS = ["words", ...SENTENCE_DRILLS] as const;
 
 /** A deck's first card for each exercise that deals one: only exercises it knows, each an id. */
@@ -76,7 +77,22 @@ function firstFromJson(v: unknown): StudyDeck["first"] | null {
   return first;
 }
 
-/** A deck's word count, sentence-drill counts and first cards. */
+/** What a deck deals as a word drill: a count, and its first word when it has one. */
+function wordDrillsFromJson(v: unknown): WordDrills | null {
+  if (!isRecord(v) || !isCount(v.words)) {
+    return null;
+  }
+
+  if (v.first === undefined) {
+    return { words: v.words };
+  }
+
+  return typeof v.first === "string"
+    ? { words: v.words, first: v.first }
+    : null;
+}
+
+/** A deck's counts and first cards. A server from before the word drills' own count (#1394) deals them every item, so they take the deck's. */
 function deckCountsFromJson(v: unknown): DeckCounts | null {
   if (!isRecord(v) || !isCount(v.words)) {
     return null;
@@ -85,7 +101,15 @@ function deckCountsFromJson(v: unknown): DeckCounts | null {
   const sentences = sentenceCountsFromJson(v.sentences);
   const first = firstFromJson(v.first);
 
-  return sentences && first ? { words: v.words, sentences, first } : null;
+  const wordDrills = wordDrillsFromJson(
+    v.wordDrills === undefined
+      ? { words: v.words, first: first?.words }
+      : v.wordDrills,
+  );
+
+  return sentences && first && wordDrills
+    ? { words: v.words, wordDrills, sentences, first }
+    : null;
 }
 
 /**

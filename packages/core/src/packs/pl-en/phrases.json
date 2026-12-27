@@ -540,5 +540,89 @@
   "target": "Szybkiego powrotu do zdrowia!",
   "base": ["Get well soon."],
   "tier": 3
-}
+},
+  {
+    "id": "phrase.im-hungry",
+    "kind": "phrase",
+    "target": "Chce mi się jeść.",
+    "base": ["I'm hungry."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.im-thirsty",
+    "kind": "phrase",
+    "target": "Chce mi się pić.",
+    "base": ["I'm thirsty."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.can-i-exchange",
+    "kind": "phrase",
+    "target": "Czy mogę to wymienić?",
+    "base": ["Can I exchange it?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.discount",
+    "kind": "phrase",
+    "target": "Czy może mi Pan dać zniżkę?",
+    "base": ["Could you give me a discount?"],
+    "tier": 3
+  },
+  {
+    "id": "phrase.im-cold",
+    "kind": "phrase",
+    "target": "Jest mi zimno.",
+    "base": ["I'm cold."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.is-seat-free",
+    "kind": "phrase",
+    "target": "Czy to miejsce jest wolne?",
+    "base": ["Is this seat free?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.whats-next-station",
+    "kind": "phrase",
+    "target": "Jaka jest następna stacja?",
+    "base": ["What's the next station?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.see-you-later",
+    "kind": "phrase",
+    "target": "Do zobaczenia.",
+    "base": ["See you later."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.cheers",
+    "kind": "phrase",
+    "target": "Na zdrowie!",
+    "base": ["Cheers!"],
+    "tier": 1
+  },
+  {
+    "id": "phrase.whats-your-name",
+    "kind": "phrase",
+    "target": "Jak się Pan nazywa?",
+    "base": ["What's your name?"],
+    "tier": 1
+  },
+  {
+    "id": "phrase.happy-new-year",
+    "kind": "phrase",
+    "target": "Szczęśliwego Nowego Roku!",
+    "base": ["Happy New Year!"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.im-exhausted",
+    "kind": "phrase",
+    "target": "Padam z nóg.",
+    "base": ["I'm exhausted.", "I'm worn out."],
+    "tier": 3
+  }
 ]

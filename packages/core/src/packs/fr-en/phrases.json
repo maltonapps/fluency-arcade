@@ -547,5 +547,96 @@
     "target": "Bon rétablissement.",
     "base": ["Get well soon."],
     "tier": 3
+  },
+  {
+    "id": "phrase.im-hungry",
+    "kind": "phrase",
+    "target": "J'ai faim.",
+    "base": ["I'm hungry."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.im-thirsty",
+    "kind": "phrase",
+    "target": "J'ai soif.",
+    "base": ["I'm thirsty."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.im-tired",
+    "kind": "phrase",
+    "target": "Je suis fatigué.",
+    "base": ["I'm tired."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.im-cold",
+    "kind": "phrase",
+    "target": "J'ai froid.",
+    "base": ["I'm cold."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.seat-free",
+    "kind": "phrase",
+    "target": "Cette place est libre ?",
+    "base": ["Is this seat free?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.see-you-later",
+    "kind": "phrase",
+    "target": "À tout à l'heure.",
+    "base": ["See you later."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.whats-your-name",
+    "kind": "phrase",
+    "target": "Comment vous appelez-vous ?",
+    "base": ["What's your name?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.cheers",
+    "kind": "phrase",
+    "target": "À votre santé !",
+    "base": ["Cheers!"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.where-from",
+    "kind": "phrase",
+    "target": "D'où venez-vous ?",
+    "base": ["Where are you from?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.can-i-exchange-it",
+    "kind": "phrase",
+    "target": "Je peux l'échanger ?",
+    "base": ["Can I exchange it?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.give-me-a-discount",
+    "kind": "phrase",
+    "target": "Vous pouvez me faire une remise ?",
+    "base": ["Could you give me a discount?"],
+    "tier": 3
+  },
+  {
+    "id": "phrase.next-station",
+    "kind": "phrase",
+    "target": "Quelle est la prochaine station ?",
+    "base": ["What's the next station?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.happy-new-year",
+    "kind": "phrase",
+    "target": "Bonne année !",
+    "base": ["Happy New Year!"],
+    "tier": 1
   }
 ]

@@ -5623,5 +5623,335 @@
   "answer": "wsi",
   "options": ["wsi", "szafie", "lodówce"],
   "topics": ["nature"]
-}
+},
+  {
+    "id": "gap.fire-needs-dry-wood",
+    "kind": "gap",
+    "tests": "drewno.wood",
+    "sentence": "Do ogniska potrzebujemy suchego ___.",
+    "translation": "For the campfire we need dry wood.",
+    "answer": "drewna",
+    "options": ["drewna", "drewno", "drewnem"],
+    "topics": ["nature"]
+  },
+  {
+    "id": "gap.lion-sleeps-in-shade",
+    "kind": "gap",
+    "tests": "lew.lion",
+    "sentence": "W zoo ___ śpi w cieniu.",
+    "translation": "At the zoo the lion is sleeping in the shade.",
+    "answer": "lew",
+    "options": ["lew", "lwa", "lwu"],
+    "topics": ["nature"]
+  },
+  {
+    "id": "gap.lamp-on-table",
+    "kind": "gap",
+    "tests": "lampa.lamp",
+    "sentence": "Na stole stoi ___, bo jest ciemno.",
+    "translation": "There is a lamp on the table because it is dark.",
+    "answer": "lampa",
+    "options": ["lampa", "lampę", "lampie"],
+    "topics": ["home"]
+  },
+  {
+    "id": "gap.fry-in-oil",
+    "kind": "gap",
+    "tests": "olej.cooking-oil",
+    "sentence": "Smażę rybę na gorącym ___.",
+    "translation": "I fry the fish in hot oil.",
+    "answer": "oleju",
+    "options": ["oleju", "olej", "oleje"],
+    "topics": ["food"]
+  },
+  {
+    "id": "gap.pork-not-for-me",
+    "kind": "gap",
+    "tests": "wieprzowina.pork",
+    "sentence": "Nie jem ___, tylko kurczaka.",
+    "translation": "I don't eat pork, only chicken.",
+    "answer": "wieprzowiny",
+    "options": ["wieprzowiny", "wieprzowina", "wieprzowinie"],
+    "topics": ["food"]
+  },
+  {
+    "id": "gap.buy-magazine-at-kiosk",
+    "kind": "gap",
+    "tests": "czasopismo.magazine",
+    "sentence": "W kiosku kupuję ___ o podróżach.",
+    "translation": "At the kiosk I buy a magazine about travel.",
+    "answer": "czasopismo",
+    "options": ["czasopismo", "czasopiśmie", "czasopismem"],
+    "topics": ["shopping", "free-time"]
+  },
+  {
+    "id": "gap.sign-contract-today",
+    "kind": "gap",
+    "tests": "umowa.contract",
+    "sentence": "Dziś podpisuję ___ o pracę.",
+    "translation": "Today I am signing an employment contract.",
+    "answer": "umowę",
+    "options": ["umowę", "umowa", "umowy"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.invitation-to-wedding",
+    "kind": "gap",
+    "tests": "zaproszenie.invitation",
+    "sentence": "Dostałem ___ na ślub kolegi.",
+    "translation": "I got an invitation to a friend's wedding.",
+    "answer": "zaproszenie",
+    "options": ["zaproszenie", "zaproszeniu", "zaproszeniem"],
+    "topics": ["people"]
+  },
+  {
+    "id": "gap.elbow-hurts-after-fall",
+    "kind": "gap",
+    "tests": "łokieć.elbow",
+    "sentence": "Upadłem i teraz boli mnie ___.",
+    "translation": "I fell and now my elbow hurts.",
+    "answer": "łokieć",
+    "options": ["łokieć", "łokcia", "łokciem"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.shop-assistant-helps",
+    "kind": "gap",
+    "tests": "sprzedawca.shop-assistant",
+    "sentence": "___ pomaga mi wybrać buty.",
+    "translation": "The shop assistant is helping me choose shoes.",
+    "answer": "Sprzedawca",
+    "options": ["Sprzedawca", "Sprzedawcę", "Sprzedawcy"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.author-signs-books",
+    "kind": "gap",
+    "tests": "autor.author",
+    "sentence": "W księgarni ___ podpisuje swoje książki.",
+    "translation": "In the bookshop the author is signing his books.",
+    "answer": "autor",
+    "options": ["autor", "autora", "autorem"],
+    "topics": ["shopping", "free-time"]
+  },
+  {
+    "id": "gap.salary-paid-on-tenth",
+    "kind": "gap",
+    "tests": "pensja.salary",
+    "sentence": "Moja ___ przychodzi dziesiątego każdego miesiąca.",
+    "translation": "My salary arrives on the tenth of every month.",
+    "answer": "pensja",
+    "options": ["pensja", "pensję", "pensji"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.what-is-your-job",
+    "kind": "gap",
+    "tests": "zawód.occupation",
+    "sentence": "Jaki masz ___? Jestem lekarzem.",
+    "translation": "What is your occupation? I am a doctor.",
+    "answer": "zawód",
+    "options": ["zawód", "zawodu", "zawodem"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.tree-grows-in-garden",
+    "kind": "gap",
+    "tests": "rosnąć.to-grow",
+    "sentence": "W moim ogrodzie ___ wysokie drzewo.",
+    "translation": "A tall tree grows in my garden.",
+    "answer": "rośnie",
+    "options": ["rośnie", "rosną", "rosnę"],
+    "topics": ["nature", "home"]
+  },
+  {
+    "id": "gap.count-money-at-till",
+    "kind": "gap",
+    "tests": "liczyć.to-count",
+    "sentence": "Sprzedawca musi ___ pieniądze w kasie.",
+    "translation": "The shop assistant has to count the money at the till.",
+    "answer": "liczyć",
+    "options": ["liczyć", "liczysz", "liczę"],
+    "topics": ["shopping", "work"]
+  },
+  {
+    "id": "gap.grandfather-paints-houses",
+    "kind": "gap",
+    "tests": "malować.to-paint",
+    "sentence": "Dziadek lubi ___ stare domy w naszym mieście.",
+    "translation": "Grandfather likes to paint old houses in our town.",
+    "answer": "malować",
+    "options": ["malować", "maluje", "malujesz"],
+    "topics": ["town", "free-time"]
+  },
+  {
+    "id": "gap.cough-medicine-bitter",
+    "kind": "gap",
+    "tests": "gorzki.bitter",
+    "sentence": "Syrop na kaszel jest bardzo ___.",
+    "translation": "The cough syrup is very bitter.",
+    "answer": "gorzki",
+    "options": ["gorzki", "gorzkie", "gorzką"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.we-live-on-same-street",
+    "kind": "gap",
+    "tests": "ten-sam.the-same",
+    "sentence": "Moja siostra i ja mieszkamy na tej ___ ulicy.",
+    "translation": "My sister and I live on the same street.",
+    "answer": "samej",
+    "options": ["samej", "sama", "samą"],
+    "topics": ["town"]
+  },
+  {
+    "id": "gap.ambulance-after-accident",
+    "kind": "gap",
+    "tests": "karetka.ambulance",
+    "sentence": "Po wypadku przyjechała ___ i zabrała rannego do szpitala.",
+    "translation": "After the accident an ambulance came and took the injured man to the hospital.",
+    "answer": "karetka",
+    "options": ["karetka", "książka", "szafa"],
+    "topics": ["town", "body"]
+  },
+  {
+    "id": "gap.grandma-kissed-cheek",
+    "kind": "gap",
+    "tests": "policzek.cheek",
+    "sentence": "Babcia pocałowała mnie w ___.",
+    "translation": "Grandma kissed me on the cheek.",
+    "answer": "policzek",
+    "options": ["policzek", "okno", "stół"],
+    "topics": ["body", "people"]
+  },
+  {
+    "id": "gap.mother-checks-fever-forehead",
+    "kind": "gap",
+    "tests": "czoło.forehead",
+    "sentence": "Mama sprawdziła, czy mam gorączkę, dotykając mojego ___.",
+    "translation": "Mum checked whether I had a fever by touching my forehead.",
+    "answer": "czoła",
+    "options": ["czoła", "okna", "stołu"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.fever-cough-flu",
+    "kind": "gap",
+    "tests": "grypa.flu",
+    "sentence": "Mam gorączkę i kaszel, chyba mam ___.",
+    "translation": "I have a fever and a cough, I think I have the flu.",
+    "answer": "grypę",
+    "options": ["grypę", "książkę", "szafę"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.cut-paper-scissors",
+    "kind": "gap",
+    "tests": "nożyczki.scissors",
+    "sentence": "Do cięcia papieru potrzebuję ___.",
+    "translation": "To cut paper I need scissors.",
+    "answer": "nożyczek",
+    "options": ["nożyczek", "książek", "szaf"],
+    "topics": ["home"]
+  },
+  {
+    "id": "gap.trip-small-backpack",
+    "kind": "gap",
+    "tests": "plecak.backpack",
+    "sentence": "Na wycieczkę zabieram mały ___ z kanapkami.",
+    "translation": "On the trip I take a small backpack with sandwiches.",
+    "answer": "plecak",
+    "options": ["plecak", "dach", "kapelusz"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.anna-wears-red-skirt",
+    "kind": "gap",
+    "tests": "spódnica.skirt",
+    "sentence": "Anna ma na sobie czerwoną ___ i białą bluzkę.",
+    "translation": "Anna is wearing a red skirt and a white blouse.",
+    "answer": "spódnicę",
+    "options": ["spódnicę", "książkę", "szafę"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.cold-put-on-scarf",
+    "kind": "gap",
+    "tests": "szalik.scarf",
+    "sentence": "Jest zimno, więc zakładam ciepły ___.",
+    "translation": "It is cold, so I put on a warm scarf.",
+    "answer": "szalik",
+    "options": ["szalik", "stół", "ogród"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.bees-make-honey",
+    "kind": "gap",
+    "tests": "pszczoła.bee",
+    "sentence": "Te ___ robią miód w ulu.",
+    "translation": "These bees make honey in the hive.",
+    "answer": "pszczoły",
+    "options": ["pszczoły", "żaby", "motyle"],
+    "topics": ["nature"]
+  },
+  {
+    "id": "gap.sea-big-wave-ship",
+    "kind": "gap",
+    "tests": "fala.wave-sea",
+    "sentence": "Na morzu była duża ___ i statek się kołysał.",
+    "translation": "There was a big wave at sea and the ship rocked.",
+    "answer": "fala",
+    "options": ["fala", "ulica", "szafa"],
+    "topics": ["nature", "travel"]
+  },
+  {
+    "id": "gap.fire-call-firefighters",
+    "kind": "gap",
+    "tests": "strażak.firefighter",
+    "sentence": "Kiedy jest pożar, dzwonimy po ___.",
+    "translation": "When there is a fire, we call the firefighters.",
+    "answer": "strażaków",
+    "options": ["strażaków", "fryzjerów", "kucharzy"],
+    "topics": ["town", "work"]
+  },
+  {
+    "id": "gap.haircut-at-hairdresser",
+    "kind": "gap",
+    "tests": "fryzjer.hairdresser",
+    "sentence": "Idę do ___, bo potrzebuję nowej fryzury.",
+    "translation": "I am going to the hairdresser's because I need a new hairstyle.",
+    "answer": "fryzjera",
+    "options": ["fryzjera", "piekarza", "lekarza"],
+    "topics": ["body", "work"]
+  },
+  {
+    "id": "gap.cat-lazy-sleeps-all-day",
+    "kind": "gap",
+    "tests": "leniwy.lazy",
+    "sentence": "Mój kot jest bardzo ___ i śpi cały dzień.",
+    "translation": "My cat is very lazy and sleeps all day.",
+    "answer": "leniwy",
+    "options": ["leniwy", "kwaśny", "szeroki"],
+    "topics": ["people"]
+  },
+  {
+    "id": "gap.rabbits-eat-carrots",
+    "kind": "gap",
+    "tests": "marchewka.carrot",
+    "sentence": "Króliki lubią jeść ___.",
+    "translation": "Rabbits like to eat carrots.",
+    "answer": "marchewkę",
+    "options": ["marchewkę", "książkę", "szafę"],
+    "topics": ["food", "nature"]
+  },
+  {
+    "id": "gap.cake-needs-flour",
+    "kind": "gap",
+    "tests": "mąka.flour",
+    "sentence": "Do ciasta potrzebuję jajek, cukru i ___.",
+    "translation": "For the cake I need eggs, sugar and flour.",
+    "answer": "mąki",
+    "options": ["mąki", "szafy", "książki"],
+    "topics": ["food"]
+  }
 ]

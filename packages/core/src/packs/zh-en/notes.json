@@ -1296,5 +1296,113 @@
   {
     "itemId": "起飞.to-take-off-plane",
     "note": "起飞 is a plane taking off. Landing is 降落."
+  },
+  {
+    "itemId": "关于.about",
+    "note": "关于 is about a topic: 关于这本书. For about = roughly, say 大约."
+  },
+  {
+    "itemId": "灯.lamp",
+    "note": "灯 is any light you switch on: 开灯, 关灯. A desk lamp is 台灯."
+  },
+  {
+    "itemId": "擦.to-wipe",
+    "note": "擦 is to wipe or rub clean: 擦桌子, 擦手. Washing with water is 洗."
+  },
+  {
+    "itemId": "打折.to-give-a-discount",
+    "note": "打八折 is 20% off, not 80%: the number is what you still pay, in tenths."
+  },
+  {
+    "itemId": "剩.to-be-left-over",
+    "note": "剩 is to be left over: 还剩两个 (two are left). 留 is to keep on purpose."
+  },
+  {
+    "itemId": "挺.quite",
+    "note": "挺 means quite and is chatty: 挺好的, 挺贵的. 很 is the neutral very."
+  },
+  {
+    "itemId": "性格.personality",
+    "note": "性格 is lasting character: 性格开朗. A passing mood is 心情."
+  },
+  {
+    "itemId": "永远.forever",
+    "note": "永远 is forever: 永远爱你. For always, again and again, say 总是."
+  },
+  {
+    "itemId": "于是.so",
+    "note": "于是 means so, then: what followed. A reason leading to a result is 所以."
+  },
+  {
+    "itemId": "允许.to-allow",
+    "note": "允许 is to allow, a bit formal: 不允许吸烟. Casual: 让 or 可以."
+  },
+  {
+    "itemId": "真正.real",
+    "note": "真正 is real, genuine: 真正的朋友. 真 is just really: 真好."
+  },
+  {
+    "itemId": "职业.occupation",
+    "note": "职业 is a kind of occupation (你的职业?). The job you do is 工作."
+  },
+  {
+    "itemId": "号码.number-phone-room",
+    "note": "号码 is a number that labels: 电话号码. A count or digit is 数字."
+  },
+  {
+    "itemId": "断.to-break",
+    "note": "断 is to snap in two: 绳子断了. 坏 is broken or out of order."
+  },
+  {
+    "itemId": "表示.to-express-show",
+    "note": "表示 is to show a meaning or feeling in words or action: 表示感谢 (to express thanks)."
+  },
+  {
+    "itemId": "打扫.to-clean",
+    "note": "打扫 is to clean a place by sweeping and tidying: 打扫房间; 洗 is to wash."
+  },
+  {
+    "itemId": "附近.nearby",
+    "note": "附近 is the area near a place: 学校附近 (near the school)."
+  },
+  {
+    "itemId": "根据.according-to",
+    "note": "根据 is according to: 根据天气预报 (according to the forecast)."
+  },
+  {
+    "itemId": "认真.serious",
+    "note": "认真 is serious as in earnest: 认真学习. A serious problem is 严重."
+  },
+  {
+    "itemId": "最近.recently",
+    "note": "最近 is recently (最近很忙) and also nearest: 最近的地铁站."
+  },
+  {
+    "itemId": "按时.on-time",
+    "note": "按时 is on time by the schedule: 按时吃药. 及时 is in time, at the right moment."
+  },
+  {
+    "itemId": "及时.in-time",
+    "note": "及时 is just in time: 及时赶到 (arrive in time). 按时 is by the schedule."
+  },
+  {
+    "itemId": "来得及.in-time",
+    "note": "来得及 means there is still time: 还来得及吗? The opposite is 来不及."
+  },
+  {
+    "itemId": "成绩.results-marks",
+    "note": "成绩 is a mark or result at school or in sport; 分数 is the score itself."
+  },
+  {
+    "itemId": "合适.suitable",
+    "note": "合适 is right for a person or time: 这个很合适. 适合 is to suit: 适合你."
+  },
+  {
+    "itemId": "俩.two-people",
+    "note": "俩 already includes the number two, so no measure word follows: 我们俩."
+  },
+  {
+    "itemId": "恐怕.i-m-afraid",
+    "note": "恐怕 is a polite I'm afraid, often before bad news: 恐怕来不及了."
   }
 ]

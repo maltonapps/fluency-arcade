@@ -12,6 +12,8 @@ import { HINT, hintFont, TAG, WORDBIE_SIZE } from "./wordbiesLayout";
  * A Wordbie's word on its paper tag, centred over it at `bottom`: edged red
  * on the one closest to Stik, teal once knocked out, red once it reached
  * Stik. `hint` is the answer filling in under a walking Wordbie's word.
+ * Its text doesn't grow with the phone's text size: at its own size a long
+ * word already fills the widest tag the scene has room for.
  */
 export function Tag({
   t,
@@ -38,11 +40,13 @@ export function Tag({
       >
         <LangText
           t={t}
+          allowFontScaling={false}
           style={[styles.tagText, tone === "miss" && styles.tagTextMiss]}
         />
         {hint && (
           <LangText
             t={hint}
+            allowFontScaling={false}
             numberOfLines={1}
             style={[
               styles.tagText,

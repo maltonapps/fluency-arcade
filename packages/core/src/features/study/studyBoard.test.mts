@@ -21,6 +21,7 @@ import type { StudyShelf } from "./studyShelf.ts";
 
 const counts = (words: number, gaps = words) => ({
   words,
+  wordDrills: { words },
   sentences: { "gap-guard": gaps },
   first: {},
 });
@@ -117,6 +118,38 @@ describe("studyBoard", () => {
     assert.equal(board.choice.type, "flashcards");
     assert.equal(board.open.type("gap-guard"), false);
     assert.equal(board.open.type("word-strike"), true);
+  });
+
+  it("counts only words for a word drill, and greys it under 5 of them", () => {
+    const mixed = { ...deck(14), wordDrills: { words: 12 } };
+    const missed = (link: StudyDeck, storedType: BoardState["storedType"]) =>
+      studyBoard(
+        state({
+          set: "missed",
+          link: { set: "missed", deck: link },
+          storedType,
+        }),
+      );
+    const drill = missed(mixed, "word-strike");
+
+    assert.equal(drill.count, 12);
+    assert.equal(drill.choice.size, 12);
+    assert.equal(missed(mixed, "flashcards").count, 14);
+
+    const phrases = missed(
+      { ...deck(14), wordDrills: { words: 4 } },
+      "word-strike",
+    );
+
+    assert.equal(phrases.choice.type, "flashcards");
+
+    for (const type of [
+      "word-strike",
+      "multiple-choice",
+      "matching-pairs",
+    ] as const) {
+      assert.equal(phrases.open.type(type), false);
+    }
   });
 
   it("opens a game over's LAST GAME at all its words, over the shelf's", () => {

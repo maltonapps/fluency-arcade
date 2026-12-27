@@ -12,7 +12,12 @@ import { deckLine } from "./deckLine.ts";
 
 /** The interface text's key for each line, so the test reads which line it is. */
 const t = (key: string) => key;
-const deck = (words: number) => ({ words, sentences: {}, first: {} });
+const deck = (words: number) => ({
+  words,
+  wordDrills: { words },
+  sentences: {},
+  first: {},
+});
 
 describe("deckLine", () => {
   it("says what a deck holds", () => {

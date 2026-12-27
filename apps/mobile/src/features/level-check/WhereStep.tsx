@@ -1,11 +1,9 @@
 import {
   type Band,
-  FIRST_WHERE,
   WHERE_ANSWERS,
   type WhereAnswer,
 } from "@fluency-arcade/core/features/level-check/levelCheck";
 import type { PackShell } from "@fluency-arcade/core/packs/types";
-import { useState } from "react";
 import { Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
@@ -23,13 +21,16 @@ const ANSWERS = Object.keys(WHERE_ANSWERS) as WhereAnswer[];
  */
 export function WhereStep({
   pack,
+  where,
+  onPick,
   onContinue,
 }: {
   pack: PackShell;
+  where: WhereAnswer;
+  onPick: (where: WhereAnswer) => void;
   onContinue: (band: Band | null) => void;
 }) {
   const t = useTranslations();
-  const [where, setWhere] = useState<WhereAnswer>(FIRST_WHERE);
   const { name } = pack.meta.target;
 
   return (
@@ -54,7 +55,7 @@ export function WhereStep({
             lit={i + 1}
             name={t(`levelCheck.where.${w}.name`)}
             line={t(`levelCheck.where.${w}.line`)}
-            onPick={() => setWhere(w)}
+            onPick={() => onPick(w)}
           />
         ))}
       </View>

@@ -10554,5 +10554,436 @@
     "tier": 2,
     "topics": ["free-time"],
     "wordType": "verb"
+  },
+  {
+    "id": "entre.between",
+    "kind": "word",
+    "target": "entre",
+    "base": ["between"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "au-dessus.above",
+    "kind": "word",
+    "target": "au-dessus",
+    "base": ["above", "over"],
+    "tier": 2,
+    "wordType": "other"
+  },
+  {
+    "id": "à-côté-de.next-to",
+    "kind": "word",
+    "target": "à côté de",
+    "base": ["next to", "beside"],
+    "tier": 2,
+    "wordType": "other"
+  },
+  {
+    "id": "en-fait.actually",
+    "kind": "word",
+    "target": "en fait",
+    "base": ["actually", "in fact"],
+    "tier": 2,
+    "wordType": "other"
+  },
+  {
+    "id": "complètement.completely",
+    "kind": "word",
+    "target": "complètement",
+    "base": ["completely", "totally"],
+    "tier": 2,
+    "wordType": "other"
+  },
+  {
+    "id": "l'est.east",
+    "kind": "word",
+    "target": "l'est",
+    "base": ["the east", "east"],
+    "tier": 2,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "l'ouest.west",
+    "kind": "word",
+    "target": "l'ouest",
+    "base": ["the west", "west"],
+    "tier": 2,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "l'ombre.shadow",
+    "kind": "word",
+    "target": "l'ombre",
+    "base": ["shadow", "shade"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-biscuit.biscuit",
+    "kind": "word",
+    "target": "le biscuit",
+    "base": ["biscuit", "cookie"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "les-ordures.rubbish",
+    "kind": "word",
+    "target": "les ordures",
+    "base": ["rubbish", "garbage"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-poitrine.chest-body",
+    "kind": "word",
+    "target": "la poitrine",
+    "base": ["chest (part of the body)"],
+    "tier": 3,
+    "topics": ["body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-chargeur.charger",
+    "kind": "word",
+    "target": "le chargeur",
+    "base": ["charger (for a phone)"],
+    "tier": 2,
+    "topics": ["home", "shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-prise.socket",
+    "kind": "word",
+    "target": "la prise",
+    "base": ["socket (for a plug)", "plug socket"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-seau.bucket",
+    "kind": "word",
+    "target": "le seau",
+    "base": ["bucket"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-science.science",
+    "kind": "word",
+    "target": "la science",
+    "base": ["science"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "fumer.to-smoke",
+    "kind": "word",
+    "target": "fumer",
+    "base": ["to smoke"],
+    "tier": 2,
+    "wordType": "verb"
+  },
+  {
+    "id": "échanger.to-exchange",
+    "kind": "word",
+    "target": "échanger",
+    "base": ["to exchange", "to swap"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "verb"
+  },
+  {
+    "id": "peindre.to-paint",
+    "kind": "word",
+    "target": "peindre",
+    "base": ["to paint"],
+    "tier": 2,
+    "topics": ["free-time"],
+    "wordType": "verb"
+  },
+  {
+    "id": "debout.standing",
+    "kind": "word",
+    "target": "debout",
+    "base": ["standing", "on one's feet"],
+    "tier": 2,
+    "wordType": "other"
+  },
+  {
+    "id": "amer.bitter",
+    "kind": "word",
+    "target": "amer",
+    "targetAlt": ["amère"],
+    "base": ["bitter"],
+    "tier": 3,
+    "topics": ["food"],
+    "wordType": "adjective"
+  },
+  {
+    "id": "prudent.careful",
+    "kind": "word",
+    "target": "prudent",
+    "targetAlt": ["prudente"],
+    "base": ["careful", "cautious"],
+    "tier": 3,
+    "wordType": "adjective"
+  },
+  {
+    "id": "effrayé.frightened",
+    "kind": "word",
+    "target": "effrayé",
+    "targetAlt": ["effrayée"],
+    "base": ["frightened", "scared"],
+    "tier": 3,
+    "wordType": "adjective"
+  },
+  {
+    "id": "l'oignon.onion",
+    "kind": "word",
+    "target": "l'oignon",
+    "base": ["onion"],
+    "tier": 1,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "l'ail.garlic",
+    "kind": "word",
+    "target": "l'ail",
+    "base": ["garlic"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-carotte.carrot",
+    "kind": "word",
+    "target": "la carotte",
+    "base": ["carrot"],
+    "tier": 1,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-champignon.mushroom",
+    "kind": "word",
+    "target": "le champignon",
+    "base": ["mushroom"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-concombre.cucumber",
+    "kind": "word",
+    "target": "le concombre",
+    "base": ["cucumber"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "l'ananas.pineapple",
+    "kind": "word",
+    "target": "l'ananas",
+    "base": ["pineapple"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-miel.honey",
+    "kind": "word",
+    "target": "le miel",
+    "base": ["honey"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-farine.flour",
+    "kind": "word",
+    "target": "la farine",
+    "base": ["flour"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-joue.cheek",
+    "kind": "word",
+    "target": "la joue",
+    "base": ["cheek (of the face)"],
+    "tier": 2,
+    "topics": ["body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-front.forehead",
+    "kind": "word",
+    "target": "le front",
+    "base": ["forehead"],
+    "tier": 2,
+    "topics": ["body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-menton.chin",
+    "kind": "word",
+    "target": "le menton",
+    "base": ["chin"],
+    "tier": 2,
+    "topics": ["body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-lèvre.lip",
+    "kind": "word",
+    "target": "la lèvre",
+    "base": ["lip"],
+    "tier": 1,
+    "topics": ["body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-grippe.flu",
+    "kind": "word",
+    "target": "la grippe",
+    "base": ["flu"],
+    "tier": 2,
+    "topics": ["body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "l'ambulance.ambulance",
+    "kind": "word",
+    "target": "l'ambulance",
+    "base": ["ambulance"],
+    "tier": 2,
+    "topics": ["body", "town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-jupe.skirt",
+    "kind": "word",
+    "target": "la jupe",
+    "base": ["skirt"],
+    "tier": 1,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "l'écharpe.scarf",
+    "kind": "word",
+    "target": "l'écharpe",
+    "base": ["scarf"],
+    "tier": 1,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-sac-à-dos.backpack",
+    "kind": "word",
+    "target": "le sac à dos",
+    "base": ["backpack", "rucksack"],
+    "tier": 1,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "les-ciseaux.scissors",
+    "kind": "word",
+    "target": "les ciseaux",
+    "base": ["scissors"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "l'ours.bear",
+    "kind": "word",
+    "target": "l'ours",
+    "base": ["bear"],
+    "tier": 1,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-singe.monkey",
+    "kind": "word",
+    "target": "le singe",
+    "base": ["monkey"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "l'abeille.bee",
+    "kind": "word",
+    "target": "l'abeille",
+    "base": ["bee"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-papillon.butterfly",
+    "kind": "word",
+    "target": "le papillon",
+    "base": ["butterfly"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-grenouille.frog",
+    "kind": "word",
+    "target": "la grenouille",
+    "base": ["frog"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "qui.who",
+    "kind": "word",
+    "target": "qui",
+    "base": ["who"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "comment.how",
+    "kind": "word",
+    "target": "comment",
+    "base": ["how"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "oui.yes",
+    "kind": "word",
+    "target": "oui",
+    "base": ["yes"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "non.no",
+    "kind": "word",
+    "target": "non",
+    "base": ["no"],
+    "tier": 1,
+    "wordType": "other"
   }
 ]

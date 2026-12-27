@@ -1,8 +1,9 @@
 /**
  * Study exercises (#786): the ways a study deck can be studied. Flashcards
  * is study mode's own session; the others are drills, played as that
- * minigame's practice duel on the words the deck deals. The sentence
- * drills (#882) deal from the deck's words that have a sentence.
+ * minigame's practice duel on the words the deck deals. The word drills
+ * (#1394) deal from the deck's words, never its phrases, and the sentence
+ * drills (#882) from its words that have a sentence.
  */
 import { PRACTICE_MIN_MISSED } from "../../config/game.ts";
 import { gapsByItem } from "../../game/minigames/gap-guard/gapGuardRounds.ts";
@@ -16,9 +17,8 @@ import {
   inTopic,
   offeredTopics,
 } from "../../game/minigames/shared/topicWords.ts";
-import { practiceWords } from "../../game/minigames/word-strike/wordStrikeRounds.ts";
 import type { Direction, PromptKind } from "../../game/types.ts";
-import { askableGaps } from "../../packs/index.ts";
+import { askableGaps, askableWords } from "../../packs/index.ts";
 import type { Topic } from "../../packs/topics.ts";
 import type { LanguagePack } from "../../packs/types.ts";
 
@@ -51,11 +51,22 @@ const sentenceItems = (
 ): ReadonlyMap<string, unknown> =>
   drill === "gap-guard" ? gapsByItem(askableGaps(pack)) : sentencesByItem(pack);
 
+/** The words a word drill can ask, as its practice duel does (`practiceWords`): no phrase, and none retired. */
+const wordIds = (pack: LanguagePack): ReadonlySet<string> =>
+  new Set(askableWords(pack).map((w) => w.id));
+
 /** How many of a deck's words each sentence drill can ask; a drill the pack has no content for has no count, and is left out of the list. */
 export type SentenceCounts = Partial<Record<SentenceDrill, number>>;
 
-/** How many words a deck deals: as Flashcards and the word drills (`words`), and as each sentence drill. */
-export type DeckWords = { words: number; sentences: SentenceCounts };
+/** What a deck deals as a word drill: how many words it can ask, and the first of them. */
+export type WordDrills = { words: number; first?: string };
+
+/** How many items a deck deals: as Flashcards (`words`, phrases included), as a word drill, and as each sentence drill. */
+export type DeckWords = {
+  words: number;
+  wordDrills: WordDrills;
+  sentences: SentenceCounts;
+};
 
 /** How many of `itemIds` each sentence drill the pack has content for can ask. */
 export function sentenceCounts(
@@ -75,7 +86,7 @@ export function sentenceCounts(
   return counts;
 }
 
-/** A deck's first card as each exercise deals it: Flashcards and the word drills (`words`), and each sentence drill; left out when it deals none. */
+/** A deck's first card as Flashcards (`words`) and each sentence drill deal it; left out when it deals none. A word drill's is in `wordDrills`: an installed app refuses a key it doesn't know here. */
 type DeckFirst = Partial<Record<"words" | SentenceDrill, string>>;
 
 /** A deck's counts as each exercise, and the first card each deals, which the session panel previews. */
@@ -98,7 +109,10 @@ export function studyDeckOf(
   const drills = SENTENCE_DRILLS.filter((d) => HAS_CONTENT[d](pack)).map(
     (d) => [d, sentenceItems(d, pack)] as const,
   );
+  const askable = wordIds(pack);
   const countsOf = (ids: readonly string[]): DeckCounts => {
+    const words = ids.filter((id) => askable.has(id));
+    const firstWord = words.at(0);
     const sentences: SentenceCounts = {};
     const first: DeckFirst = {};
     const word = ids.at(0);
@@ -118,7 +132,15 @@ export function studyDeckOf(
       }
     }
 
-    return { words: ids.length, sentences, first };
+    return {
+      words: ids.length,
+      wordDrills: {
+        words: words.length,
+        ...(firstWord !== undefined && { first: firstWord }),
+      },
+      sentences,
+      first,
+    };
   };
   const topics: StudyDeck["topics"] = {};
 
@@ -134,31 +156,16 @@ export const exerciseFirst = (
   exercise: StudyExercise,
   deck: DeckCounts,
 ): string | undefined =>
-  deck.first[isSentenceDrill(exercise) ? exercise : "words"];
-
-/** A deck's counts cut to its session's size, as its deal cuts them. */
-export function deckWords(
-  words: number,
-  sentences: SentenceCounts,
-  size: number,
-): DeckWords {
-  const cut: SentenceCounts = {};
-
-  for (const drill of SENTENCE_DRILLS) {
-    const n = sentences[drill];
-
-    if (n !== undefined) {
-      cut[drill] = Math.min(n, size);
-    }
-  }
-
-  return { words: Math.min(words, size), sentences: cut };
-}
+  exercise === "flashcards"
+    ? deck.first.words
+    : isSentenceDrill(exercise)
+      ? deck.first[exercise]
+      : deck.wordDrills.first;
 
 /**
  * The ids a deck deals as this exercise, from its candidates in their
- * order: a sentence drill keeps the ones it can ask before the session's
- * `size` cuts them; the others deal them as Flashcards does.
+ * order: a drill keeps the ones it can ask before the session's `size`
+ * cuts them; Flashcards deals them all.
  */
 export function exerciseDeal(
   exercise: StudyExercise,
@@ -166,11 +173,13 @@ export function exerciseDeal(
   itemIds: readonly string[],
   size = Infinity,
 ): string[] {
-  if (!isSentenceDrill(exercise)) {
+  if (exercise === "flashcards") {
     return itemIds.slice(0, size);
   }
 
-  const items = sentenceItems(exercise, pack);
+  const items = isSentenceDrill(exercise)
+    ? sentenceItems(exercise, pack)
+    : wordIds(pack);
 
   return itemIds.filter((id) => items.has(id)).slice(0, size);
 }
@@ -188,9 +197,11 @@ export const exerciseWords = (
 ): number | null =>
   deck === null
     ? null
-    : isSentenceDrill(exercise)
-      ? (deck.sentences[exercise] ?? 0)
-      : deck.words;
+    : exercise === "flashcards"
+      ? deck.words
+      : isSentenceDrill(exercise)
+        ? (deck.sentences[exercise] ?? 0)
+        : deck.wordDrills.words;
 
 /**
  * The practice duel a drill plays on a deck's dealt words: its way (Word
@@ -209,13 +220,9 @@ export function drillPractice(
     return null;
   }
 
-  const askable = new Set(
-    isSentenceDrill(exercise)
-      ? exerciseDeal(exercise, pack, itemIds)
-      : practiceWords(pack, itemIds).map((w) => w.id),
-  );
+  const asked = exerciseDeal(exercise, pack, itemIds);
 
-  if (askable.size < PRACTICE_MIN_MISSED) {
+  if (asked.length < PRACTICE_MIN_MISSED) {
     return null;
   }
 
@@ -224,7 +231,7 @@ export function drillPractice(
       exercise === "word-strike"
         ? promptKindFor(exercise, direction)
         : exercise,
-    itemIds: itemIds.filter((id) => askable.has(id)),
+    itemIds: asked,
   };
 }
 

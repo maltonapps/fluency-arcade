@@ -7169,5 +7169,244 @@
     "answer": "Aussicht",
     "options": ["Aussicht", "Gabel", "Nudel"],
     "topics": ["travel"]
+  },
+  {
+    "id": "gap.phone-flat-need-charger",
+    "kind": "gap",
+    "tests": "das-ladegerät.charger",
+    "sentence": "Mein Handy ist leer, ich brauche ein ___.",
+    "translation": "My phone is dead, I need a charger.",
+    "answer": "Ladegerät",
+    "options": ["Ladegerät", "Messer", "Kissen"],
+    "topics": ["home"]
+  },
+  {
+    "id": "gap.fry-meat-in-pan",
+    "kind": "gap",
+    "tests": "die-pfanne.frying-pan",
+    "sentence": "Ich brate das Fleisch in der ___.",
+    "translation": "I fry the meat in the frying pan.",
+    "answer": "Pfanne",
+    "options": ["Pfanne", "Dusche", "Tasche"],
+    "topics": ["food"]
+  },
+  {
+    "id": "gap.he-hit-elbow-on-table",
+    "kind": "gap",
+    "tests": "der-ellbogen.elbow",
+    "sentence": "Er hat sich den ___ am Tisch gestoßen.",
+    "translation": "He hit his elbow on the table.",
+    "answer": "Ellbogen",
+    "options": ["Ellbogen", "Kuchen", "Regen"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.pedestrians-wait-green",
+    "kind": "gap",
+    "tests": "der-fußgänger.pedestrian",
+    "sentence": "An der Ampel warten die ___ auf Grün.",
+    "translation": "At the traffic light the pedestrians wait for green.",
+    "answer": "Fußgänger",
+    "options": ["Fußgänger", "Fische", "Wolken"],
+    "topics": ["town"]
+  },
+  {
+    "id": "gap.baker-bakes-bread",
+    "kind": "gap",
+    "tests": "der-bäcker.baker",
+    "sentence": "Der ___ backt jeden Morgen frisches Brot.",
+    "translation": "The baker bakes fresh bread every morning.",
+    "answer": "Bäcker",
+    "options": ["Bäcker", "Regen", "Mond"],
+    "topics": ["food", "work"]
+  },
+  {
+    "id": "gap.fry-vegetables-in-hot-oil",
+    "kind": "gap",
+    "tests": "das-öl.oil",
+    "sentence": "Ich brate das Gemüse in heißem ___.",
+    "translation": "I fry the vegetables in hot oil.",
+    "answer": "Öl",
+    "options": ["Öl", "Papier", "Glas"],
+    "topics": ["food"]
+  },
+  {
+    "id": "gap.table-is-made-of-wood",
+    "kind": "gap",
+    "tests": "das-holz.wood",
+    "sentence": "Der Tisch ist aus ___.",
+    "translation": "The table is made of wood.",
+    "answer": "Holz",
+    "options": ["Holz", "Wasser", "Luft"],
+    "topics": ["home"]
+  },
+  {
+    "id": "gap.cable-goes-in-socket",
+    "kind": "gap",
+    "tests": "die-steckdose.socket",
+    "sentence": "Das Kabel gehört in die ___.",
+    "translation": "The cable goes into the socket.",
+    "answer": "Steckdose",
+    "options": ["Steckdose", "Suppe", "Brille"],
+    "topics": ["home"]
+  },
+  {
+    "id": "gap.coach-explains-tactics",
+    "kind": "gap",
+    "tests": "der-trainer.coach",
+    "sentence": "Der ___ erklärt der Mannschaft die Taktik.",
+    "translation": "The coach explains the tactics to the team.",
+    "answer": "Trainer",
+    "options": ["Trainer", "Regen", "Berg"],
+    "topics": ["free-time"]
+  },
+  {
+    "id": "gap.many-debts-at-bank",
+    "kind": "gap",
+    "tests": "die-schulden.debts",
+    "sentence": "Ich habe viele ___ bei der Bank.",
+    "translation": "I have a lot of debts at the bank.",
+    "answer": "Schulden",
+    "options": ["Schulden", "Wolken", "Fische"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.paper-burns-in-fireplace",
+    "kind": "gap",
+    "tests": "verbrennen.to-burn",
+    "sentence": "Das Papier ___ im Kamin.",
+    "translation": "The paper burns in the fireplace.",
+    "answer": "verbrennt",
+    "options": ["verbrennt", "trinkt", "schläft"],
+    "topics": ["home"]
+  },
+  {
+    "id": "gap.must-give-book-back-tomorrow",
+    "kind": "gap",
+    "tests": "zurückgeben.to-give-back",
+    "sentence": "Ich muss das Buch morgen ___.",
+    "translation": "I have to give the book back tomorrow.",
+    "answer": "zurückgeben",
+    "options": ["zurückgeben", "wohnen", "schlafen"],
+    "topics": ["town"]
+  },
+  {
+    "id": "gap.getting-up-early-good-habit",
+    "kind": "gap",
+    "tests": "die-gewohnheit.habit",
+    "sentence": "Früh aufzustehen ist eine gute ___.",
+    "translation": "Getting up early is a good habit.",
+    "answer": "Gewohnheit",
+    "options": ["Gewohnheit", "Gabel", "Brücke"]
+  },
+  {
+    "id": "gap.ambulance-takes-injured",
+    "kind": "gap",
+    "tests": "der-krankenwagen.ambulance",
+    "sentence": "Der ___ bringt den Verletzten ins Krankenhaus.",
+    "translation": "The ambulance takes the injured man to the hospital.",
+    "answer": "Krankenwagen",
+    "options": ["Krankenwagen", "Rucksack", "Schal"],
+    "topics": ["body", "town"]
+  },
+  {
+    "id": "gap.winter-hat-scarf-gloves",
+    "kind": "gap",
+    "tests": "der-schal.scarf",
+    "sentence": "Im Winter trage ich eine Mütze, einen ___ und Handschuhe.",
+    "translation": "In winter I wear a hat, a scarf and gloves.",
+    "answer": "Schal",
+    "options": ["Schal", "Pilz", "Knochen"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.trousers-too-wide-belt",
+    "kind": "gap",
+    "tests": "der-gürtel.belt",
+    "sentence": "Meine Hose ist zu weit, ich brauche einen ___.",
+    "translation": "My trousers are too loose, I need a belt.",
+    "answer": "Gürtel",
+    "options": ["Gürtel", "Honig", "Pilz"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.take-backpack-hiking",
+    "kind": "gap",
+    "tests": "der-rucksack.backpack",
+    "sentence": "Zum Wandern nehme ich meinen ___ mit.",
+    "translation": "I take my backpack along when I go hiking.",
+    "answer": "Rucksack",
+    "options": ["Rucksack", "Vorhang", "Schrank"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.cut-paper-scissors",
+    "kind": "gap",
+    "tests": "die-schere.scissors",
+    "sentence": "Mit der ___ schneide ich das Papier.",
+    "translation": "I cut the paper with the scissors.",
+    "answer": "Schere",
+    "options": ["Schere", "Kerze", "Birne"],
+    "topics": ["home"]
+  },
+  {
+    "id": "gap.baking-eggs-sugar-flour",
+    "kind": "gap",
+    "tests": "das-mehl.flour",
+    "sentence": "Zum Backen brauche ich Eier, Zucker und ___.",
+    "translation": "For baking I need eggs, sugar and flour.",
+    "answer": "Mehl",
+    "options": ["Mehl", "Knochen", "Schal"],
+    "topics": ["food"]
+  },
+  {
+    "id": "gap.spider-spins-web",
+    "kind": "gap",
+    "tests": "die-spinne.spider",
+    "sentence": "Die ___ spinnt ein Netz im Garten.",
+    "translation": "The spider spins a web in the garden.",
+    "answer": "Spinne",
+    "options": ["Spinne", "Ente", "Kaninchen"],
+    "topics": ["nature"]
+  },
+  {
+    "id": "gap.butterfly-flower-to-flower",
+    "kind": "gap",
+    "tests": "der-schmetterling.butterfly",
+    "sentence": "Der ___ fliegt von Blume zu Blume.",
+    "translation": "The butterfly flies from flower to flower.",
+    "answer": "Schmetterling",
+    "options": ["Schmetterling", "Kaninchen", "Pilz"],
+    "topics": ["nature"]
+  },
+  {
+    "id": "gap.brother-lazy-sofa",
+    "kind": "gap",
+    "tests": "faul.lazy",
+    "sentence": "Mein Bruder ist so ___: Er liegt den ganzen Tag auf dem Sofa.",
+    "translation": "My brother is so lazy: he lies on the sofa all day.",
+    "answer": "faul",
+    "options": ["faul", "laut", "billig"],
+    "topics": ["people"]
+  },
+  {
+    "id": "gap.haircut-at-hairdresser",
+    "kind": "gap",
+    "tests": "der-friseur.hairdresser",
+    "sentence": "Ich lasse mir beim ___ die Haare schneiden.",
+    "translation": "I am getting my hair cut at the hairdresser's.",
+    "answer": "Friseur",
+    "options": ["Friseur", "Bäcker", "Arzt"],
+    "topics": ["body", "work"]
+  },
+  {
+    "id": "gap.dark-light-candle",
+    "kind": "gap",
+    "tests": "die-kerze.candle",
+    "sentence": "Im Dunkeln zünde ich eine ___ an.",
+    "translation": "In the dark I light a candle.",
+    "answer": "Kerze",
+    "options": ["Kerze", "Gurke", "Lippe"],
+    "topics": ["home"]
   }
 ]

@@ -1370,5 +1370,109 @@
   {
     "itemId": "アパート.flat",
     "note": "アパート is a smaller rented flat. マンション is a larger, sturdier block."
+  },
+  {
+    "itemId": "音.sound",
+    "note": "音 is any sound or noise. 声 is a voice only: 鳥の声, 犬の声."
+  },
+  {
+    "itemId": "与える.to-give-formal",
+    "note": "与える is a formal to give (to provide, to cause). Everyday giving is あげる."
+  },
+  {
+    "itemId": "胸.chest",
+    "note": "胸 is the chest and the heart of feeling: 胸が痛い can be sad or physical."
+  },
+  {
+    "itemId": "叱る.to-scold",
+    "note": "叱る is to scold someone for a fault, usually from above: 先生に叱られた."
+  },
+  {
+    "itemId": "数える.to-count",
+    "note": "数える counts things one by one: 数を数える. 数 (かず) is the number."
+  },
+  {
+    "itemId": "自分.oneself",
+    "note": "自分 is oneself, whoever the subject is: 自分で作った is I made it myself."
+  },
+  {
+    "itemId": "先輩.senior-at-school-or-work",
+    "note": "先輩 is someone senior to you at school or work. The junior is 後輩 (こうはい)."
+  },
+  {
+    "itemId": "偶然.by-chance",
+    "note": "偶然 is chance: 偶然会う is to meet by chance, with no plan."
+  },
+  {
+    "itemId": "是非.by-all-means",
+    "note": "是非 goes with a wish or request: 是非来てください is please do come."
+  },
+  {
+    "itemId": "普通.ordinary",
+    "note": "普通 is normal or average: 普通の人 is an ordinary person."
+  },
+  {
+    "itemId": "往復.round-trip",
+    "note": "往復 is a round trip. A one-way ticket is 片道 (かたみち)."
+  },
+  {
+    "itemId": "引く.to-pull",
+    "note": "引く is to pull. The opposite, to push, is 押す."
+  },
+  {
+    "itemId": "溶ける.to-melt",
+    "note": "溶ける is to melt or dissolve by itself: 氷が溶ける. 溶かす is to melt it."
+  },
+  {
+    "itemId": "捕まえる.to-catch-a-person-or-animal",
+    "note": "捕まえる catches what runs or flies: 犬を捕まえる. For a cold, say 風邪をひく."
+  },
+  {
+    "itemId": "客.customer",
+    "note": "客 is a customer or guest who comes to you; お客さん is the polite form."
+  },
+  {
+    "itemId": "用事.errand",
+    "note": "用事 is something you have to do: 用事があります means I have things to do."
+  },
+  {
+    "itemId": "専門.speciality",
+    "note": "専門 is your field of expertise or major: 専門は経済です."
+  },
+  {
+    "itemId": "近所.neighbourhood",
+    "note": "近所 is the area right around your home; 町 is the whole town."
+  },
+  {
+    "itemId": "受付.reception-desk",
+    "note": "受付 is the desk where you check in or sign up, in a company or hospital."
+  },
+  {
+    "itemId": "仲間.companion",
+    "note": "仲間 are people in the same group or team; 友達 are friends."
+  },
+  {
+    "itemId": "部下.subordinate",
+    "note": "部下 is someone below you at work; your boss above you is 上司."
+  },
+  {
+    "itemId": "場合.case-situation",
+    "note": "場合 is a case or situation: 雨の場合 means in case of rain."
+  },
+  {
+    "itemId": "畑.field-for-crops",
+    "note": "畑 is a dry field for vegetables; 田んぼ is a flooded rice field."
+  },
+  {
+    "itemId": "加える.to-add",
+    "note": "加える is to add to what is there: 塩を加える. Adding numbers is 足す."
+  },
+  {
+    "itemId": "通う.to-commute",
+    "note": "通う is going somewhere regularly: 学校に通う. 行く is one single trip."
+  },
+  {
+    "itemId": "必ず.certainly",
+    "note": "必ず is without fail, a firm promise; きっと is surely, a hope or guess."
   }
 ]

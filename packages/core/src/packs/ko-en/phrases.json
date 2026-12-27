@@ -572,5 +572,117 @@
     "target": "축하해요.",
     "base": ["Congratulations."],
     "tier": 1
+  },
+  {
+    "id": "phrase.what-time-is-it",
+    "kind": "phrase",
+    "target": "지금 몇 시예요?",
+    "base": ["What time is it?"],
+    "tier": 1
+  },
+  {
+    "id": "phrase.next-train-leave",
+    "kind": "phrase",
+    "target": "다음 기차는 언제 출발해요?",
+    "base": ["When does the next train leave?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.room-available",
+    "kind": "phrase",
+    "target": "빈 방 있어요?",
+    "base": ["Do you have a room available?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.headache",
+    "kind": "phrase",
+    "target": "머리가 아파요.",
+    "base": ["I have a headache."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.i-dont-know",
+    "kind": "phrase",
+    "target": "모르겠어요.",
+    "base": ["I don't know."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.can-you-help-me",
+    "kind": "phrase",
+    "target": "좀 도와주실래요?",
+    "base": ["Can you help me?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.bus-to-station",
+    "kind": "phrase",
+    "target": "이 버스 역에 가요?",
+    "base": ["Does this bus go to the station?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.im-tired",
+    "kind": "phrase",
+    "target": "피곤해요.",
+    "base": ["I'm tired."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.im-cold",
+    "kind": "phrase",
+    "target": "추워요.",
+    "base": ["I'm cold."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.good-luck-wish",
+    "kind": "phrase",
+    "target": "행운을 빌어요!",
+    "base": ["Good luck!"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.get-well-soon",
+    "kind": "phrase",
+    "target": "빨리 나으세요.",
+    "base": ["Get well soon."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.whats-your-name",
+    "kind": "phrase",
+    "target": "이름이 뭐예요?",
+    "base": ["What's your name?"],
+    "tier": 1
+  },
+  {
+    "id": "phrase.cheers",
+    "kind": "phrase",
+    "target": "건배!",
+    "base": ["Cheers!"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.happy-new-year",
+    "kind": "phrase",
+    "target": "새해 복 많이 받으세요!",
+    "base": ["Happy New Year!"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.im-hungry",
+    "kind": "phrase",
+    "target": "배고파요.",
+    "base": ["I'm hungry."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.im-thirsty",
+    "kind": "phrase",
+    "target": "목말라요.",
+    "base": ["I'm thirsty."],
+    "tier": 1
   }
 ]

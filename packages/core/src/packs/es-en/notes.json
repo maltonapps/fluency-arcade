@@ -1209,5 +1209,77 @@
   {
     "itemId": "grueso.thick",
     "note": "Grueso is thick for solid things (a book, a wall); a thick liquid is espeso."
+  },
+  {
+    "itemId": "servir.to-serve",
+    "note": "Servir para means to be good for: Esto no sirve para nada (It's useless)."
+  },
+  {
+    "itemId": "saludar.to-greet",
+    "note": "Saludar is to greet someone (Saluda a tu tía); a greeting is un saludo."
+  },
+  {
+    "itemId": "facturar.to-check-in-luggage",
+    "note": "Facturar is to check in a bag at the airport; it also means to invoice a client."
+  },
+  {
+    "itemId": "el-efectivo.cash",
+    "note": "En efectivo means in cash; as an adjective, efectivo means effective."
+  },
+  {
+    "itemId": "el-cruce.crossroads",
+    "note": "Un cruce is any road junction; a pedestrian crossing is un paso de peatones."
+  },
+  {
+    "itemId": "la-acera.pavement",
+    "note": "La acera is the pavement beside a road; la calle is the road itself."
+  },
+  {
+    "itemId": "guapo.handsome",
+    "note": "Guapo is good-looking, mostly said of people (guapa for a woman); for things, bonito."
+  },
+  {
+    "itemId": "en-cuanto.as-soon-as",
+    "note": "En cuanto takes the subjunctive for the future: En cuanto llegues, llámame."
+  },
+  {
+    "itemId": "el-fregadero.sink",
+    "note": "El fregadero is the kitchen sink; a bathroom sink is el lavabo."
+  },
+  {
+    "itemId": "el-piso.floor",
+    "note": "El piso is a flat in Spain; in Latin America it's un apartamento or departamento."
+  },
+  {
+    "itemId": "el-hogar.home",
+    "note": "El hogar is home as family life; la casa is the building you live in."
+  },
+  {
+    "itemId": "despertar.to-wake",
+    "note": "Despertar wakes someone else; to wake yourself up is despertarse."
+  },
+  {
+    "itemId": "la-esquina.corner",
+    "note": "La esquina is an outer corner, like a street corner; el rincón is an inner one."
+  },
+  {
+    "itemId": "la-mascota.pet",
+    "note": "La mascota is a pet (Tengo una mascota); it can also be a team's mascot."
+  },
+  {
+    "itemId": "presentar.to-introduce",
+    "note": "Presentar introduces a person; to give a gift is regalar, not presentar."
+  },
+  {
+    "itemId": "el-plato.plate",
+    "note": "El plato is a plate and also a dish of food: el plato del día."
+  },
+  {
+    "itemId": "la-taza.cup",
+    "note": "La taza is a cup or mug with a handle; el vaso is a glass with none."
+  },
+  {
+    "itemId": "cuál.which",
+    "note": "Cuál es often means what is where English says what: ¿Cuál es tu nombre?"
   }
 ]

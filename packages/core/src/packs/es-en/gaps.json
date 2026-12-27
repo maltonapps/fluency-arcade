@@ -5295,5 +5295,204 @@
     "answer": "despacio",
     "options": ["despacio", "ayer", "abajo"],
     "topics": ["town"]
+  },
+  {
+    "id": "gap.need-charger-for-phone",
+    "kind": "gap",
+    "tests": "el-cargador.charger",
+    "sentence": "Necesito un ___ para mi móvil.",
+    "translation": "I need a charger for my phone.",
+    "answer": "cargador",
+    "options": ["cargador", "cubo", "partido"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.patient-has-fever",
+    "kind": "gap",
+    "tests": "el-paciente.patient-doctor",
+    "sentence": "El ___ tiene fiebre y dolor de cabeza.",
+    "translation": "The patient has a fever and a headache.",
+    "answer": "paciente",
+    "options": ["paciente", "cubo", "cargador"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.no-alcohol-when-driving",
+    "kind": "gap",
+    "tests": "el-alcohol.alcohol",
+    "sentence": "No bebo ___ cuando conduzco.",
+    "translation": "I don't drink alcohol when I drive.",
+    "answer": "alcohol",
+    "options": ["alcohol", "cargador", "cubo"],
+    "topics": ["food"]
+  },
+  {
+    "id": "gap.house-beside-station",
+    "kind": "gap",
+    "tests": "al-lado.beside",
+    "sentence": "Mi casa está ___ de la estación.",
+    "translation": "My house is next to the station.",
+    "answer": "al lado",
+    "options": ["al lado", "por eso", "incluso"],
+    "topics": ["town"]
+  },
+  {
+    "id": "gap.arrived-late-missed-train",
+    "kind": "gap",
+    "tests": "por-eso.thats-why",
+    "sentence": "Llegamos tarde; ___ perdimos el tren.",
+    "translation": "We arrived late; that's why we missed the train.",
+    "answer": "por eso",
+    "options": ["por eso", "debajo", "hacia"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.coffee-without-sugar-bitter",
+    "kind": "gap",
+    "tests": "amargo.bitter",
+    "sentence": "El café sin azúcar es muy ___.",
+    "translation": "Coffee without sugar is very bitter.",
+    "answer": "amargo",
+    "options": ["amargo", "cuidadoso", "alto"],
+    "topics": ["food"]
+  },
+  {
+    "id": "gap.be-careful-crossing",
+    "kind": "gap",
+    "tests": "cuidadoso.careful",
+    "sentence": "Sé ___ al cruzar la calle.",
+    "translation": "Be careful when crossing the street.",
+    "answer": "cuidadoso",
+    "options": ["cuidadoso", "cansado", "sorprendido"],
+    "topics": ["town"]
+  },
+  {
+    "id": "gap.thank-teacher-for-help",
+    "kind": "gap",
+    "tests": "agradecer.to-thank",
+    "sentence": "Quiero ___ a mi profesor su ayuda.",
+    "translation": "I want to thank my teacher for his help.",
+    "answer": "agradecer",
+    "options": ["agradecer", "comer", "correr"]
+  },
+  {
+    "id": "gap.wish-you-good-trip",
+    "kind": "gap",
+    "tests": "desear.to-wish",
+    "sentence": "Te ___ un buen viaje.",
+    "translation": "I wish you a good trip.",
+    "answer": "deseo",
+    "options": ["deseo", "corro", "abro"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.football-match-at-eight",
+    "kind": "gap",
+    "tests": "el-partido.match-game",
+    "sentence": "El ___ de fútbol empieza a las ocho.",
+    "translation": "The football match starts at eight.",
+    "answer": "partido",
+    "options": ["partido", "cubo", "cargador"],
+    "topics": ["free-time"]
+  },
+  {
+    "id": "gap.fever-because-flu",
+    "kind": "gap",
+    "tests": "la-gripe.flu",
+    "sentence": "Tengo fiebre porque tengo la ___.",
+    "translation": "I have a fever because I have the flu.",
+    "answer": "gripe",
+    "options": ["gripe", "falda", "rana"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.mother-kiss-cheek",
+    "kind": "gap",
+    "tests": "la-mejilla.cheek",
+    "sentence": "Mi madre me dio un beso en la ___.",
+    "translation": "My mother gave me a kiss on the cheek.",
+    "answer": "mejilla",
+    "options": ["mejilla", "cortina", "abeja"],
+    "topics": ["body", "people"]
+  },
+  {
+    "id": "gap.trip-small-backpack",
+    "kind": "gap",
+    "tests": "la-mochila.backpack",
+    "sentence": "Para el viaje llevo la ropa en una ___ pequeña.",
+    "translation": "For the trip I carry my clothes in a small backpack.",
+    "answer": "mochila",
+    "options": ["mochila", "mermelada", "terremoto"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.accident-ambulance-arrived",
+    "kind": "gap",
+    "tests": "la-ambulancia.ambulance",
+    "sentence": "Hubo un accidente y llegó una ___ enseguida.",
+    "translation": "There was an accident and an ambulance arrived at once.",
+    "answer": "ambulancia",
+    "options": ["ambulancia", "bufanda", "mermelada"],
+    "topics": ["town", "body"]
+  },
+  {
+    "id": "gap.bees-make-honey",
+    "kind": "gap",
+    "tests": "la-abeja.bee",
+    "sentence": "Las ___ hacen miel.",
+    "translation": "Bees make honey.",
+    "answer": "abejas",
+    "options": ["abejas", "ranas", "ovejas"],
+    "topics": ["nature"]
+  },
+  {
+    "id": "gap.cold-scarf-neck",
+    "kind": "gap",
+    "tests": "la-bufanda.scarf",
+    "sentence": "Hace mucho frío, así que llevo una ___ al cuello.",
+    "translation": "It is very cold, so I wear a scarf around my neck.",
+    "answer": "bufanda",
+    "options": ["bufanda", "falda", "cebolla"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.sheep-gives-wool",
+    "kind": "gap",
+    "tests": "la-oveja.sheep",
+    "sentence": "La ___ nos da lana.",
+    "translation": "The sheep gives us wool.",
+    "answer": "oveja",
+    "options": ["oveja", "rana", "mariposa"],
+    "topics": ["nature"]
+  },
+  {
+    "id": "gap.cry-cutting-onion",
+    "kind": "gap",
+    "tests": "la-cebolla.onion",
+    "sentence": "Lloro cuando corto la ___.",
+    "translation": "I cry when I cut the onion.",
+    "answer": "cebolla",
+    "options": ["cebolla", "fresa", "lechuga"],
+    "topics": ["food"]
+  },
+  {
+    "id": "gap.lemonade-water-sugar-lemon",
+    "kind": "gap",
+    "tests": "el-limón.lemon",
+    "sentence": "Para hacer limonada necesitas agua, azúcar y ___.",
+    "translation": "To make lemonade you need water, sugar and lemon.",
+    "answer": "limón",
+    "options": ["limón", "harina", "ajo"],
+    "topics": ["food"]
+  },
+  {
+    "id": "gap.who-is-that-girl",
+    "kind": "gap",
+    "tests": "quién.who",
+    "sentence": "¿___ es esa chica? Es mi prima.",
+    "translation": "Who is that girl? She is my cousin.",
+    "answer": "Quién",
+    "options": ["Quién", "Dónde", "Por"],
+    "topics": ["people"]
   }
 ]

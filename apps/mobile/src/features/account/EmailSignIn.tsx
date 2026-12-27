@@ -1,8 +1,14 @@
 import {
+  emailFormProblem,
   type EmailPanel,
   isProblem,
 } from "@fluency-arcade/core/features/account/emailPanel";
-import { type ComponentProps, useState } from "react";
+import {
+  type ComponentProps,
+  type ComponentRef,
+  useRef,
+  useState,
+} from "react";
 import { StyleSheet, Text, TextInput, View } from "react-native";
 import { useTranslations } from "use-intl";
 
@@ -81,16 +87,20 @@ function ModeLinks({
 /**
  * The sign-in screen's EMAIL and PASSWORD form, under the providers, as on
  * the web's sign-in panel: SIGN IN, with CREATE ACCOUNT and FORGOT PASSWORD?
- * switching it to those states, and the line its last request left.
+ * switching it to those states, and the line its last request left, or what stopped it before it was sent
+ * (`emailFormProblem`). The screen holds `panel`, as its title names the state.
  */
-export function EmailSignIn() {
+export function EmailSignIn({
+  panel,
+  onPanel,
+}: {
+  panel: EmailPanel;
+  onPanel: (panel: EmailPanel) => void;
+}) {
   const t = useTranslations();
-  const [panel, setPanel] = useState<EmailPanel>({
-    mode: "signIn",
-    notice: null,
-  });
   const [fields, setFields] = useState({ email: "", password: "" });
   const [busy, setBusy] = useState(false);
+  const passwordRef = useRef<ComponentRef<typeof TextInput>>(null);
 
   const mode = appMode(panel);
 
@@ -99,8 +109,16 @@ export function EmailSignIn() {
       return;
     }
 
+    const notice = emailFormProblem(mode, fields.email, fields.password);
+
+    if (notice) {
+      onPanel({ mode, notice });
+
+      return;
+    }
+
     setBusy(true);
-    setPanel(await emailRequest(mode, fields.email, fields.password));
+    onPanel(await emailRequest(mode, fields.email, fields.password));
     setBusy(false);
   };
 
@@ -114,10 +132,14 @@ export function EmailSignIn() {
         keyboardType="email-address"
         textContentType="username"
         returnKeyType={mode === "forgot" ? "send" : "next"}
-        onSubmitEditing={mode === "forgot" ? () => void submit() : undefined}
+        submitBehavior={mode === "forgot" ? "blurAndSubmit" : "submit"}
+        onSubmitEditing={() =>
+          mode === "forgot" ? void submit() : passwordRef.current?.focus()
+        }
       />
       {mode !== "forgot" && (
         <Field
+          ref={passwordRef}
           label={t("account.email.password")}
           value={fields.password}
           onChangeText={(password) => setFields({ ...fields, password })}
@@ -145,7 +167,7 @@ export function EmailSignIn() {
       />
       <ModeLinks
         mode={mode}
-        onSwitch={(to) => setPanel({ mode: to, notice: null })}
+        onSwitch={(to) => onPanel({ mode: to, notice: null })}
       />
     </View>
   );

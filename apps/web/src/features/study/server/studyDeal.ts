@@ -61,7 +61,7 @@ const dealSchema = z
     sceneId: z.string().max(64).optional(),
     /** MISSED's items, from a game over's STUDY MISSED; left out, LAST GAME's (#1090). */
     missedIds: z.array(z.string().max(64)).max(STUDY.missedMax).optional(),
-    /** The exercise STUDY plays; Flashcards when left out. A sentence drill deals only the words it can ask (#882). */
+    /** The exercise STUDY plays; Flashcards when left out. A drill deals only the words it can ask (#882, #1394). */
     exercise: z.enum(STUDY_EXERCISES).optional(),
     /** The study screen's SIZE (#1090, the mobile app's since #1094); left out by an app build from before #1094, each set's own session size, so installed builds keep dealing. */
     size: z.int().min(1).max(HISTORY_LIMITS.maxRounds).optional(),
@@ -176,8 +176,8 @@ const SET_SIZES = {
  * pack has, shuffled; MIXED UP and RIGHT BUT SLOW (#1212) deal FOCUS
  * TODAY's mixed-up or slow words, worst first. A shuffled set keeps its first card first, the one
  * the study screen previews. Each deals the session's `size` (#1090), or
- * its own size (`SET_SIZES`). Gap Guard and Sentence building deal the
- * same way from the set's words they can ask (#882), and with a topic
+ * its own size (`SET_SIZES`). A drill deals the same way from the set's
+ * words it can ask (#882, #1394), and with a topic
  * (#1245) every set deals only its words in that topic. Under BOTH each card
  * is asked in the direction it is most at risk in when due, else a random
  * one. Null for a request that doesn't read.

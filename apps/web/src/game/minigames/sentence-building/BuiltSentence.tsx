@@ -19,7 +19,9 @@ import styles from "./sentence.module.css";
  * The sentence as built so far, in a box of fixed height; a word taps back
  * out. The sentence's opening and final punctuation sit fixed around the
  * words (the final one greyed until every word is placed), and the word
- * placed first shows a capital, as `builtSentence` checks it.
+ * placed first shows a capital, as `builtSentence` checks it. The cursor and
+ * the final punctuation share the last word's slot, so they wrap with it,
+ * never alone.
  */
 export function BuiltSentence({
   round,
@@ -50,6 +52,21 @@ export function BuiltSentence({
       : styles.wrong
     : "";
 
+  const tail = (
+    <>
+      {!outcome && !complete && (
+        <span className={styles.cursor} aria-hidden="true" />
+      )}
+      {end && (
+        <span
+          className={`${styles.edge} ${styles.final} ${complete ? "" : styles.edgeWaiting}`}
+        >
+          {end}
+        </span>
+      )}
+    </>
+  );
+
   return (
     <div
       ref={ref}
@@ -64,26 +81,19 @@ export function BuiltSentence({
         <span className={`${styles.edge} ${styles.opening}`}>{start}</span>
       )}
       {boardWords(round, placed).map((word, k) => (
-        <Button
-          key={placed[k]}
-          silent
-          className={styles.word}
-          aria-disabled={!live}
-          onClick={() => onTakeBack(placed[k])}
-        >
-          {word}
-        </Button>
-      ))}
-      {!outcome && !complete && (
-        <span className={styles.cursor} aria-hidden="true" />
-      )}
-      {end && (
-        <span
-          className={`${styles.edge} ${styles.final} ${complete ? "" : styles.edgeWaiting}`}
-        >
-          {end}
+        <span key={placed[k]} className={styles.slot}>
+          <Button
+            silent
+            className={styles.word}
+            aria-disabled={!live}
+            onClick={() => onTakeBack(placed[k])}
+          >
+            {word}
+          </Button>
+          {k === placed.length - 1 && tail}
         </span>
-      )}
+      ))}
+      {placed.length === 0 && tail}
       {outcome?.comeback && <ComebackSparks />}
     </div>
   );

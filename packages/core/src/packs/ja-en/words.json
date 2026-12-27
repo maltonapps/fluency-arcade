@@ -11474,5 +11474,554 @@
     "base": ["clever", "smart (intelligent)"],
     "tier": 3,
     "wordType": "adjective"
+  },
+  {
+    "id": "チョコレート.chocolate",
+    "kind": "word",
+    "target": "チョコレート",
+    "base": ["chocolate"],
+    "tier": 1,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "ジュース.juice",
+    "kind": "word",
+    "target": "ジュース",
+    "base": ["juice"],
+    "tier": 1,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "ワイン.wine",
+    "kind": "word",
+    "target": "ワイン",
+    "base": ["wine"],
+    "tier": 1,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "バター.butter",
+    "kind": "word",
+    "target": "バター",
+    "base": ["butter"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "毛布.blanket",
+    "kind": "word",
+    "target": "毛布",
+    "reading": "もうふ",
+    "base": ["blanket"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "シャワー.shower",
+    "kind": "word",
+    "target": "シャワー",
+    "base": ["shower"],
+    "tier": 1,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "フライパン.frying-pan",
+    "kind": "word",
+    "target": "フライパン",
+    "base": ["frying pan"],
+    "tier": 2,
+    "topics": ["home", "food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "充電器.charger",
+    "kind": "word",
+    "target": "充電器",
+    "reading": "じゅうでんき",
+    "base": ["charger"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "ランプ.lamp",
+    "kind": "word",
+    "target": "ランプ",
+    "base": ["lamp"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "週.week",
+    "kind": "word",
+    "target": "週",
+    "reading": "しゅう",
+    "base": ["week"],
+    "tier": 1,
+    "wordType": "noun"
+  },
+  {
+    "id": "日付.date-on-a-calendar",
+    "kind": "word",
+    "target": "日付",
+    "reading": "ひづけ",
+    "base": ["date (on a calendar)"],
+    "tier": 2,
+    "wordType": "noun"
+  },
+  {
+    "id": "高さ.height",
+    "kind": "word",
+    "target": "高さ",
+    "reading": "たかさ",
+    "base": ["height"],
+    "tier": 2,
+    "wordType": "noun"
+  },
+  {
+    "id": "年齢.age",
+    "kind": "word",
+    "target": "年齢",
+    "reading": "ねんれい",
+    "base": ["age (years old)"],
+    "tier": 2,
+    "topics": ["people"],
+    "wordType": "noun"
+  },
+  {
+    "id": "職業.occupation",
+    "kind": "word",
+    "target": "職業",
+    "reading": "しょくぎょう",
+    "base": ["occupation", "profession"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "間違い.mistake",
+    "kind": "word",
+    "target": "間違い",
+    "reading": "まちがい",
+    "base": ["mistake"],
+    "tier": 2,
+    "wordType": "noun"
+  },
+  {
+    "id": "運.luck",
+    "kind": "word",
+    "target": "運",
+    "reading": "うん",
+    "base": ["luck"],
+    "tier": 2,
+    "wordType": "noun"
+  },
+  {
+    "id": "チーム.team",
+    "kind": "word",
+    "target": "チーム",
+    "base": ["team"],
+    "tier": 2,
+    "topics": ["free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "敵.enemy",
+    "kind": "word",
+    "target": "敵",
+    "reading": "てき",
+    "base": ["enemy"],
+    "tier": 3,
+    "wordType": "noun"
+  },
+  {
+    "id": "女王.queen",
+    "kind": "word",
+    "target": "女王",
+    "reading": "じょおう",
+    "base": ["queen"],
+    "tier": 2,
+    "topics": ["people"],
+    "wordType": "noun"
+  },
+  {
+    "id": "王子.prince",
+    "kind": "word",
+    "target": "王子",
+    "reading": "おうじ",
+    "base": ["prince"],
+    "tier": 2,
+    "topics": ["people"],
+    "wordType": "noun"
+  },
+  {
+    "id": "ライオン.lion",
+    "kind": "word",
+    "target": "ライオン",
+    "base": ["lion"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "お腹が空く.to-get-hungry",
+    "kind": "word",
+    "target": "お腹が空く",
+    "reading": "おなかがすく",
+    "base": ["to get hungry", "to be hungry"],
+    "tier": 2,
+    "topics": ["food", "body"],
+    "wordType": "verb"
+  },
+  {
+    "id": "交換する.to-exchange",
+    "kind": "word",
+    "target": "交換する",
+    "reading": "こうかんする",
+    "base": ["to exchange (an item)"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "verb"
+  },
+  {
+    "id": "怖がる.to-be-afraid",
+    "kind": "word",
+    "target": "怖がる",
+    "reading": "こわがる",
+    "base": ["to be afraid", "to be scared"],
+    "tier": 3,
+    "wordType": "verb"
+  },
+  {
+    "id": "起こる.to-happen",
+    "kind": "word",
+    "target": "起こる",
+    "reading": "おこる",
+    "base": ["to happen", "to occur"],
+    "tier": 2,
+    "wordType": "verb"
+  },
+  {
+    "id": "快適.comfortable",
+    "kind": "word",
+    "target": "快適",
+    "reading": "かいてき",
+    "base": ["comfortable (pleasant to be in)"],
+    "tier": 3,
+    "wordType": "adjective"
+  },
+  {
+    "id": "可能.possible",
+    "kind": "word",
+    "target": "可能",
+    "reading": "かのう",
+    "base": ["possible"],
+    "tier": 3,
+    "wordType": "adjective"
+  },
+  {
+    "id": "空っぽ.empty",
+    "kind": "word",
+    "target": "空っぽ",
+    "reading": "からっぽ",
+    "base": ["empty (with nothing inside)"],
+    "tier": 3,
+    "wordType": "adjective"
+  },
+  {
+    "id": "残念ながら.unfortunately",
+    "kind": "word",
+    "target": "残念ながら",
+    "reading": "ざんねんながら",
+    "base": ["unfortunately"],
+    "tier": 3,
+    "wordType": "other"
+  },
+  {
+    "id": "物.thing-object",
+    "kind": "word",
+    "target": "物",
+    "reading": "もの",
+    "base": ["thing (an object)"],
+    "tier": 2,
+    "wordType": "noun"
+  },
+  {
+    "id": "できる.can",
+    "kind": "word",
+    "target": "できる",
+    "base": ["can", "to be able to"],
+    "tier": 2,
+    "wordType": "verb"
+  },
+  {
+    "id": "だけ.only",
+    "kind": "word",
+    "target": "だけ",
+    "base": ["only", "just (only)"],
+    "tier": 2,
+    "wordType": "other"
+  },
+  {
+    "id": "次.next-following",
+    "kind": "word",
+    "target": "次",
+    "reading": "つぎ",
+    "base": ["next (the following one)"],
+    "tier": 2,
+    "wordType": "noun"
+  },
+  {
+    "id": "玉ねぎ.onion",
+    "kind": "word",
+    "target": "玉ねぎ",
+    "reading": "たまねぎ",
+    "base": ["onion"],
+    "tier": 1,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "にんじん.carrot",
+    "kind": "word",
+    "target": "にんじん",
+    "base": ["carrot"],
+    "tier": 1,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "じゃがいも.potato",
+    "kind": "word",
+    "target": "じゃがいも",
+    "base": ["potato"],
+    "tier": 1,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "トマト.tomato",
+    "kind": "word",
+    "target": "トマト",
+    "base": ["tomato"],
+    "tier": 1,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "きゅうり.cucumber",
+    "kind": "word",
+    "target": "きゅうり",
+    "base": ["cucumber"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "きのこ.mushroom",
+    "kind": "word",
+    "target": "きのこ",
+    "base": ["mushroom"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "豆腐.tofu",
+    "kind": "word",
+    "target": "豆腐",
+    "reading": "とうふ",
+    "base": ["tofu"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "いちご.strawberry",
+    "kind": "word",
+    "target": "いちご",
+    "base": ["strawberry"],
+    "tier": 1,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "みかん.mandarin",
+    "kind": "word",
+    "target": "みかん",
+    "base": ["mandarin orange"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "唇.lip",
+    "kind": "word",
+    "target": "唇",
+    "reading": "くちびる",
+    "base": ["lip"],
+    "tier": 2,
+    "topics": ["body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "頬.cheek",
+    "kind": "word",
+    "target": "頬",
+    "reading": "ほお",
+    "base": ["cheek (of the face)"],
+    "tier": 3,
+    "topics": ["body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "爪.nail",
+    "kind": "word",
+    "target": "爪",
+    "reading": "つめ",
+    "base": ["fingernail", "nail (on a finger or toe)"],
+    "tier": 2,
+    "topics": ["body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "救急車.ambulance",
+    "kind": "word",
+    "target": "救急車",
+    "reading": "きゅうきゅうしゃ",
+    "base": ["ambulance"],
+    "tier": 2,
+    "topics": ["body", "town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "スカート.skirt",
+    "kind": "word",
+    "target": "スカート",
+    "base": ["skirt"],
+    "tier": 1,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "マフラー.scarf",
+    "kind": "word",
+    "target": "マフラー",
+    "base": ["scarf"],
+    "tier": 1,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "はさみ.scissors",
+    "kind": "word",
+    "target": "はさみ",
+    "base": ["scissors"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "鍋.cooking-pot",
+    "kind": "word",
+    "target": "鍋",
+    "reading": "なべ",
+    "base": ["pot (for cooking)"],
+    "tier": 2,
+    "topics": ["home", "food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "カーテン.curtain",
+    "kind": "word",
+    "target": "カーテン",
+    "base": ["curtain"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "うさぎ.rabbit",
+    "kind": "word",
+    "target": "うさぎ",
+    "base": ["rabbit"],
+    "tier": 1,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "くま.bear",
+    "kind": "word",
+    "target": "くま",
+    "base": ["bear"],
+    "tier": 1,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "象.elephant",
+    "kind": "word",
+    "target": "象",
+    "reading": "ぞう",
+    "base": ["elephant"],
+    "tier": 1,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "蝶.butterfly",
+    "kind": "word",
+    "target": "蝶",
+    "reading": "ちょう",
+    "base": ["butterfly"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "霧.fog",
+    "kind": "word",
+    "target": "霧",
+    "reading": "きり",
+    "base": ["fog"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "ギター.guitar",
+    "kind": "word",
+    "target": "ギター",
+    "base": ["guitar"],
+    "tier": 1,
+    "topics": ["free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "花火.fireworks",
+    "kind": "word",
+    "target": "花火",
+    "reading": "はなび",
+    "base": ["fireworks"],
+    "tier": 2,
+    "topics": ["free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "温泉.hot-spring",
+    "kind": "word",
+    "target": "温泉",
+    "reading": "おんせん",
+    "base": ["hot spring"],
+    "tier": 2,
+    "topics": ["travel", "free-time"],
+    "wordType": "noun"
   }
 ]
