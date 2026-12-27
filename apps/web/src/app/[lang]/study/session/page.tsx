@@ -3,6 +3,7 @@ import {
   missedOfParams,
   studyMissedHref,
 } from "@fluency-arcade/core/features/study/missedLink";
+import { dueOpening } from "@fluency-arcade/core/features/study/studyBoard";
 import { studyDeckOf } from "@fluency-arcade/core/features/study/studyExercises";
 import { missedStudyIds } from "@fluency-arcade/core/features/study/studySets";
 import { offeredTopics } from "@fluency-arcade/core/game/minigames/shared/topicWords";
@@ -71,8 +72,8 @@ async function Shelf({
     loadPack(packId),
   ]);
 
-  // `?deck=due` and `?deck=new`, from the Wordbook's PRACTISE (#1414), each get
-  // a board of their own, which picks its deck as with no link.
+  // `?deck=due`, from the Wordbook's PRACTISE (#1414), opens on DUE when anything
+  // is due; `?deck=new`, its link with nothing due, picks its deck as with no link.
   // `link` is the address's own deck, not `linked`, which a refresh empties (#1315).
   return (
     <StudyScreen
@@ -85,7 +86,7 @@ async function Shelf({
       topics={offeredTopics(pack, "words")}
       shelf={shelf}
       linked={linked}
-      opening={linked?.set ?? null}
+      opening={linked?.set ?? dueOpening(params.deck === "due", shelf)}
     />
   );
 }

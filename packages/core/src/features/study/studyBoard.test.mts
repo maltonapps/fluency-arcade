@@ -10,6 +10,7 @@ import { describe, it } from "node:test";
 
 import {
   type BoardState,
+  dueOpening,
   linkTopic,
   openingSet,
   stepBoard,
@@ -329,6 +330,26 @@ describe("linkTopic", () => {
   it("follows the remembered topic without a linked deck, or when the link names a topic", () => {
     assert.equal(linkTopic(false, null), null);
     assert.equal(linkTopic(true, "food"), null);
+  });
+});
+
+describe("dueOpening", () => {
+  it("asks for DUE when a due link finds anything due, whatever topic is remembered", () => {
+    // Three words due, none of them FOOD AND DRINK, the remembered topic.
+    const shelf = shelfOf({ toTarget: 3, toBase: 0 });
+
+    assert.equal(dueOpening(true, shelf), "due");
+    // The visit holds TOPIC on ALL, so all three are dealt.
+    assert.equal(linkTopic(dueOpening(true, shelf) !== null, null), "all");
+  });
+
+  it("asks for no deck when nothing is due, or without a due link", () => {
+    assert.equal(dueOpening(true, shelfOf({ toTarget: 0, toBase: 0 })), null);
+    assert.equal(dueOpening(false, shelfOf({ toTarget: 3, toBase: 0 })), null);
+  });
+
+  it("asks for DUE when the shelf couldn't be read, as the board does", () => {
+    assert.equal(dueOpening(true, null), "due");
   });
 });
 

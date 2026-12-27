@@ -37,8 +37,8 @@ type Params = Partial<
  * scene's STUDY step (`?scene=`), DECK opening on it (#1094). From the
  * Progress page's MIXED UP or RIGHT BUT SLOW (`?deck=mixed`,
  * `?deck=slow`, #1213), it opens on that deck, which `Study` reads with the
- * shelf; from the Wordbook's PRACTISE (#1414) as with no link, on DUE when
- * anything is due, else NEW WORDS.
+ * shelf; from the Wordbook's PRACTISE (#1414) on DUE when anything is due
+ * (`?deck=due`), else as with no link.
  */
 export default function StudyPage() {
   const params = useLocalSearchParams<Params>();
@@ -90,7 +90,7 @@ function StudyFor({ packId, params }: { packId: string; params: Params }) {
       pack={pack}
       linked={linked}
       focus={focusSetOfParam(params.deck)}
-      opening={linked?.set ?? null}
+      due={params.deck === "due"}
     />
   );
 }

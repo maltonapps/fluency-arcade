@@ -87,8 +87,8 @@ export function useStudyBoard({
     type: pickType,
     topic: topicSetting.set,
   });
-  // A link's own deck opens on ALL for the visit (`linkTopic`).
-  const visitTopic = linkTopic(linked !== null, asked.topic);
+  // The deck a link asks for opens on ALL for the visit (`linkTopic`).
+  const visitTopic = linkTopic(opening !== null, asked.topic);
   // Fixed as the screen opens, from the shelf, the topic and a link's TYPE,
   // so no other row's step changes it.
   const [{ openedOn, openedTopic }] = useState(() => {

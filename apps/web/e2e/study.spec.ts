@@ -649,8 +649,16 @@ test("SIZE's slider deals fewer cards", async ({ page, signedIn }) => {
 
 test("Enter on SIZE starts nothing while the deck is empty", async ({
   page,
+  signedIn,
 }) => {
-  await openStudy(page, "/study/session?deck=due");
+  // Due English → target only: DUE is empty once DIRECTION is the other way.
+  await seedHistory(signedIn.id, [{ daysAgo: 1, rounds: [wrong(WORDS[0])] }]);
+  await openStudy(page);
+  await expect(option(page, direction)).toContainText(TO_TARGET);
+  await stepOnce(page, direction);
+  await expect(option(page, direction)).toContainText(en.study.board.both);
+  await stepOnce(page, direction);
+  await expect(option(page, direction)).toContainText(TO_BASE);
   await expect(option(page, deck)).toContainText(en.study.sets.due);
   await expect(page.getByText(en.study.board.nothing)).toBeVisible();
   await option(page, size).getByRole("slider").focus();
@@ -738,6 +746,31 @@ test("TOPIC narrows DUE to its words and deals only them, is remembered, and ALL
   await openStudy(page);
   await topicMenu.selectOption("all");
   await expect(startStudy(page, 5)).toBeVisible();
+});
+
+test("the Wordbook's PRACTISE opens on DUE and TOPIC on ALL when the remembered topic has nothing due, and leaves it remembered (#1414)", async ({
+  page,
+  signedIn,
+}) => {
+  const other = WORDS.filter(
+    (w) => !("topics" in w && w.topics?.includes("food")),
+  )[0];
+
+  await seedHistory(signedIn.id, [{ daysAgo: 1, rounds: [wrong(other)] }]);
+  await openStudy(page);
+
+  const topicMenu = option(page, topic).getByRole("combobox");
+
+  await topicMenu.selectOption("food");
+  await openWordbook(page);
+  await practise(page).click();
+  await expect(page).toHaveURL("/study/session?deck=due");
+  await expect(option(page, deck)).toContainText(en.study.sets.due);
+  await expect(topicMenu).toHaveValue("all");
+  await expect(startStudy(page, 1)).toBeEnabled();
+  // Without the link, the board is on the remembered topic again.
+  await openStudy(page);
+  await expect(topicMenu).toHaveValue("food");
 });
 
 test("a topic link with no new or due words in it opens DECK on a deck that has them", async ({

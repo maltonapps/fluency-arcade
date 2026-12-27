@@ -1,3 +1,4 @@
+import { dueOpening } from "@fluency-arcade/core/features/study/studyBoard";
 import type { StudyDirection } from "@fluency-arcade/core/features/study/studyOptions";
 import type {
   FocusSet,
@@ -35,14 +36,14 @@ export function Study({
   pack,
   linked,
   focus,
-  opening,
+  due,
 }: {
   pack: LanguagePack;
   linked: LinkedSet | null;
   /** MIXED UP's or RIGHT BUT SLOW's STUDY (`?deck=mixed`, `?deck=slow`); null for neither. */
   focus: FocusSet | null;
-  /** The deck a link asks DECK to open on; null for DUE when anything is due, else NEW WORDS. */
-  opening: StudySet | null;
+  /** The Wordbook's PRACTISE with something due (`?deck=due`): DECK opens on DUE and TOPIC on ALL. */
+  due: boolean;
 }) {
   const t = useTranslations();
   const { data, isPending, isError } = useQuery(
@@ -54,6 +55,8 @@ export function Study({
     focus && focusDeck && focusDeck.words > 0
       ? { set: focus, name: t(`study.sets.${focus}`), deck: focusDeck }
       : null;
+  const shelf = data?.shelf ?? null;
+  const link = focusLink ?? linked;
 
   return (
     <Screen>
@@ -62,10 +65,10 @@ export function Study({
       ) : (
         <StudyBoard
           pack={pack}
-          shelf={data?.shelf ?? null}
+          shelf={shelf}
           shelfFailed={isError}
-          linked={focusLink ?? linked}
-          opening={focusLink?.set ?? opening}
+          linked={link}
+          opening={link?.set ?? dueOpening(due, shelf)}
           {...layout}
         />
       )}
