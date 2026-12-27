@@ -1,7 +1,7 @@
 import { and, eq, ne } from "drizzle-orm";
 import { connection } from "next/server";
 
-import { currentUserId } from "@/server/auth";
+import { getCurrentUser } from "@/server/data/user";
 import { getDb } from "@/server/db";
 import { roundResult } from "@/server/schema";
 
@@ -36,13 +36,17 @@ export const readStatsLock = statsLockReader({
  * page waits for a real visit: a prefetch stops at the skeleton.
  */
 export async function loadStatsLock(packId: string) {
-  const userId = await currentUserId();
+  if (!premiumOnSale()) {
+    return false;
+  }
 
-  if (!premiumOnSale() || !userId) {
+  const user = await getCurrentUser();
+
+  if (!user) {
     return false;
   }
 
   await connection();
 
-  return readStatsLock(userId, packId);
+  return readStatsLock(user.id, packId);
 }

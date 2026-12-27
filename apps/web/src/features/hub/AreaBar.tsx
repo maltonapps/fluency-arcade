@@ -7,6 +7,7 @@ import type { Translator } from "@/i18n/translator";
 
 import { EscapeBack } from "../../components/EscapeBack";
 import { TopBar } from "../../components/TopBar";
+import { PremiumBackLink } from "../premium/PremiumBackLink";
 
 import n from "../../components/nav.module.css";
 
@@ -117,6 +118,9 @@ export async function AreaBar({
     aria: screen === "wordStats" ? t("wordStats.backAria") : t("nav.backAria"),
   };
 
+  // The premium screen's own goes back to the page as it was left, Escape too.
+  const BackLink = screen === "premium" ? PremiumBackLink : Link;
+
   return (
     <TopBar
       lead={
@@ -126,10 +130,14 @@ export async function AreaBar({
           </span>
         ) : (
           <>
-            <EscapeBack href={back} />
-            <Link href={back} className={n.back} aria-label={backLabel.aria}>
+            {screen !== "premium" && <EscapeBack href={back} />}
+            <BackLink
+              href={back}
+              className={n.back}
+              aria-label={backLabel.aria}
+            >
               &lt;<span className={n.backLabel}> {backLabel.text}</span>
-            </Link>
+            </BackLink>
           </>
         )
       }
