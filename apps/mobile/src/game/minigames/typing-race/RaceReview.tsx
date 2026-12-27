@@ -80,7 +80,6 @@ const styles = StyleSheet.create({
     lineHeight: TYPED_LINE,
     color: colors.ink,
     textDecorationLine: "line-through",
-    // An iPhone's; Android strikes each letter in its own ink.
     textDecorationColor: colors.wrongInk,
   },
   wrong: { color: colors.wrongInk, backgroundColor: colors.wrongPale },
