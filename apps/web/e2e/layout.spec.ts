@@ -1019,6 +1019,56 @@ test("Sentence building's longest sentence fits a 320x568 phone with the longest
   );
 });
 
+test("Sentence building's full stop stays on its last word's line when the words fill the line (#1398)", async ({
+  page,
+  context,
+}) => {
+  await context.addCookies([
+    { name: PACK_COOKIE, value: "es-en", domain: "localhost", path: "/" },
+  ]);
+  // Wide, so any two words start on one line.
+  await page.setViewportSize({ width: 820, height: 1180 });
+  await page.goto("/arcade/sentence-building");
+  const start = page.getByRole("button", { name: en.start });
+
+  await expectHydrated(start);
+  await start.click();
+  const tiles = page
+    .getByRole("group", { name: en.sentence.tileRow })
+    .getByRole("button")
+    .filter({ hasNotText: en.sentence.check });
+  const built = page.getByRole("group", { name: en.sentence.answerRow });
+  const words = built.getByRole("button");
+  const ending = built.locator("span").last();
+
+  await tiles.nth(0).click();
+  await tiles.nth(1).click();
+  await expect(words).toHaveCount(2);
+  await expect(ending).toHaveText(/^[.!?]$/);
+  await page.evaluate(() => document.fonts.ready);
+
+  // From the box's first part: a sentence may open with ¿ or ¡.
+  const first = await boxOf(built.locator(":scope > *").first());
+  const last = await boxOf(words.last());
+
+  expect(sameRow(first, last)).toBe(true);
+
+  // Room for the opening mark and the two words, and nothing after them.
+  await built.evaluate(
+    (box, width) => {
+      box.style.width = `${String(width)}px`;
+    },
+    last.x + last.width - first.x + 1,
+  );
+
+  const word = await boxOf(words.last());
+  const end = await boxOf(ending);
+
+  expect(end.width).toBeGreaterThan(0);
+  expect(sameRow(end, word)).toBe(true);
+  expect(end.x).toBeGreaterThan(word.x);
+});
+
 test("from 600px up, Sentence building's tiles are centred, never under CHECK, which keeps its corner whatever the round deals (#1305)", async ({
   page,
   context,

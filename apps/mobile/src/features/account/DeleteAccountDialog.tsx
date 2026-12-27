@@ -4,12 +4,13 @@ import {
 } from "@fluency-arcade/core/features/account/freshSession";
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, useWindowDimensions, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { PixelButton } from "@/components/ui/PixelButton";
 import { PixelDialog } from "@/components/ui/PixelDialog";
 import { Stik } from "@/features/coach/Stik";
+import { isNarrow } from "@/lib/narrowText";
 import { SLOP_44 } from "@/lib/tapSlop";
 import { useInFlight } from "@/lib/useInFlight";
 import { colors, fonts } from "@/theme/theme";
@@ -19,13 +20,15 @@ import { authClient } from "./authClient";
 
 /**
  * Asks before deleting the account, opened from the account page (the
- * web's `DeleteAccountDialog`), with Stik wincing beside the warning. On
+ * web's `DeleteAccountDialog`), with Stik wincing beside the warning, or
+ * above it on a narrow phone, where beside him a long word would break. On
  * success the account is gone: nothing it read stays in the app, and the
  * protected routes land on sign-in. On failure it stays open and says why,
  * with the account untouched.
  */
 export function DeleteAccountDialog({ onClose }: { onClose: () => void }) {
   const t = useTranslations();
+  const { width, fontScale } = useWindowDimensions();
   const queryClient = useQueryClient();
   const { busy, start, stop } = useInFlight<true>();
   const [failure, setFailure] = useState<FreshSessionFailure | null>(null);
@@ -60,7 +63,9 @@ export function DeleteAccountDialog({ onClose }: { onClose: () => void }) {
   return (
     <PixelDialog title={t("account.delete.title")} onClose={onClose}>
       <View style={styles.body}>
-        <View style={styles.warning}>
+        <View
+          style={[styles.warning, isNarrow(width, fontScale) && styles.stacked]}
+        >
           <Stik pose="wince" />
           <Text style={styles.text}>{t("account.delete.body")}</Text>
         </View>
@@ -101,6 +106,7 @@ export function DeleteAccountDialog({ onClose }: { onClose: () => void }) {
 const styles = StyleSheet.create({
   body: { gap: 16, padding: 16 },
   warning: { flexDirection: "row", alignItems: "center", gap: 18 },
+  stacked: { flexDirection: "column" },
   text: {
     flexShrink: 1,
     fontFamily: fonts.words,

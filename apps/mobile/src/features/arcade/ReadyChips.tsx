@@ -1,21 +1,27 @@
 import { useState } from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, useWindowDimensions, View } from "react-native";
 import { useTranslations } from "use-intl";
 
+import { CappedText } from "@/components/ui/CappedText";
 import { PixelArt } from "@/components/ui/PixelArt";
 import { usePlaySound } from "@/features/sound/usePlaySound";
+import { textScaleIn } from "@/lib/narrowText";
 import { colors, fonts, pixelShadow } from "@/theme/theme";
 
 import { CHIP_ICONS, ICON_PX } from "./chipIcons";
 import { HowToDialog } from "./HowToDialog";
 import type { StepChip } from "./useChips";
 
+/** What the widest row takes beside its two names: the chips' icons, edges and padding, ? and the gaps. */
+const CHIPS_FIXED = 152;
+
 /**
  * A game's row under START (#881, the web's #859, round 65 option A,
  * boards Rd65AU*Phone): the difficulty chip, which a tap steps, Wordbies'
  * language chip (round 75 option C, #1253), and ? for HOW TO PLAY (`steps`
  * and `rules`). Nothing in the row changes size as a chip steps: each is as
- * wide as its widest value, with dots for where it sits.
+ * wide as its widest value, with dots for where it sits. The names grow
+ * with the phone's text size only as far as the row stays on screen.
  */
 export function ReadyChips({
   difficulty,
@@ -93,6 +99,7 @@ function Stepper({
   onPress: () => void;
 }) {
   const t = useTranslations();
+  const maxScale = textScaleIn(useWindowDimensions().width, CHIPS_FIXED);
 
   return (
     <Pressable
@@ -108,12 +115,13 @@ function Stepper({
       <View style={styles.values}>
         <View>
           {chip.names.map((name, i) => (
-            <Text
+            <CappedText
               key={name}
+              maxScale={maxScale}
               style={[styles.value, i !== chip.at && styles.off]}
             >
               {name}
-            </Text>
+            </CappedText>
           ))}
         </View>
         <View style={styles.dots}>

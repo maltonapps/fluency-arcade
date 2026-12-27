@@ -38,6 +38,9 @@ const JOLT_X = [0, -10, 10, -8, 8, -4, 0, 0];
 /** What the frame hands its HUD row: where BACK goes, and the status beside the sound button. */
 type FrameNav = { onBack: () => void; backLabel?: string; status?: ReactNode };
 
+/** What a phone's HUD row takes beside the game's own parts: BACK, the sound button, their gaps and the row's edges. */
+export const HUD_FIXED = 106;
+
 const FrameNavContext = createContext<FrameNav | null>(null);
 
 /**
