@@ -1,8 +1,9 @@
 import { LEVEL_CHECK, SETTING_KEYS } from "@fluency-arcade/core/config/game";
+import { dealBand } from "@fluency-arcade/core/features/level-check/levelCheck";
 import { racePool } from "@fluency-arcade/core/game/minigames/typing-race/raceText";
 import type { Difficulty } from "@fluency-arcade/core/game/types";
 import { en } from "@fluency-arcade/core/i18n/en";
-import { loadPack } from "@fluency-arcade/core/packs/index";
+import { loadMadeUp, loadPack } from "@fluency-arcade/core/packs/index";
 import madeUp from "@fluency-arcade/core/packs/ko-en/madeUp.json";
 import words from "@fluency-arcade/core/packs/ko-en/words.json";
 import {
@@ -241,6 +242,85 @@ test.describe("fr-en, on a narrow phone", () => {
 
     expect(short).toBeGreaterThan(0);
     expect(await tickWidth(texts.at(-1))).toBe(short);
+  });
+
+  test("the course's longest word fits on one line in its tile, tapped or not, and the others keep their size (#1447)", async ({
+    page,
+  }) => {
+    const pack = await loadPack("fr-en");
+    const deck = { pack, madeUp: await loadMadeUp("fr-en") };
+    const word = "malheureusement";
+    const tier = 2;
+    // The page deals its band from Math.random: one that deals the word.
+    const deal = Array.from({ length: 999 }, (_, i) => (i + 1) / 1000).find(
+      (n) => dealBand(deck, tier, String(n), 0).some((x) => x.text === word),
+    );
+
+    expect(deal).toBeDefined();
+    await page.addInitScript((n) => {
+      Math.random = () => n;
+    }, deal ?? 0);
+    await page.goto("/");
+
+    const start = page.getByRole("radio", {
+      name: new RegExp(en.levelCheck.where.chats.name),
+    });
+
+    await expectHydrated(start);
+    await start.click();
+    await page.getByRole("button", { name: en.levelCheck.continue }).click();
+
+    const tiles = bandWords(page, tier).getByRole("button");
+
+    await expect(tiles).toHaveCount(15);
+    await page.evaluate(() => document.fonts.ready);
+
+    const look = () =>
+      tiles.evaluateAll((all) =>
+        all.map((tile) => {
+          const range = document.createRange();
+
+          range.selectNodeContents(tile);
+
+          const text = range.getBoundingClientRect();
+          const box = tile.getBoundingClientRect();
+          // Its place in the grid, whatever a tap scrolls.
+          const grid = tile.parentElement?.getBoundingClientRect() ?? box;
+
+          return {
+            text: tile.textContent,
+            size: parseFloat(getComputedStyle(tile).fontSize),
+            inside:
+              text.width > 0 &&
+              text.left >= box.left + tile.clientLeft &&
+              text.right <= box.right - tile.clientLeft,
+            tile: [box.x - grid.x, box.y - grid.y, box.width, box.height].map(
+              Math.round,
+            ),
+          };
+        }),
+      );
+    const before = await look();
+    const sizeOf = (all: typeof before) =>
+      all.find((x) => x.text === word)?.size ?? 0;
+    const largest = Math.max(...before.map((x) => x.size));
+
+    expect(before.filter((x) => !x.inside)).toEqual([]);
+    expect(sizeOf(before)).toBeGreaterThan(0);
+    expect(sizeOf(before)).toBeLessThan(largest);
+    // A short word is as big as ever: most of a band's are.
+    expect(before.filter((x) => x.size === largest).length).toBeGreaterThan(1);
+
+    await tiles.getByText(word, { exact: true }).click();
+    await expect(
+      bandWords(page, tier).getByRole("button", { name: word, exact: true }),
+    ).toHaveAttribute("aria-pressed", "true");
+
+    const after = await look();
+
+    expect(after.map((x) => [x.size, x.tile])).toEqual(
+      before.map((x) => [x.size, x.tile]),
+    );
   });
 });
 
