@@ -212,26 +212,27 @@ test("a missed sentence that Stik's tip quotes is in TO REVIEW too (#1431)", asy
   // Its word's note quotes it: "Feminine despite el: tengo mucha hambre."
   const quoted = "gap.very-hungry";
 
-  /** The third sentence a guest is dealt when every random pick is `pick`. */
-  const thirdDealt = (pick: number) => {
-    const draw = startRedPenDraw(
-      pack,
-      "normal",
-      { book: null, level: 1 },
-      () => pick,
-    );
+  /** The first ten sentences a guest is dealt when Math.random always gives `pick`. The global one is swapped, as in the page: part of the draw takes no `random`. */
+  const dealtWith = (pick: number) => {
+    const real = Math.random;
 
-    draw.next();
-    draw.next();
+    Math.random = () => pick;
 
-    return draw.next().promptId;
+    try {
+      const draw = startRedPenDraw(pack, "normal", { book: null, level: 1 });
+
+      return Array.from({ length: 10 }, () => draw.next().promptId);
+    } finally {
+      Math.random = real;
+    }
   };
 
-  const random = Array.from({ length: 10_000 }, (_, i) => i / 10_000).find(
-    (pick) => thirdDealt(pick) === quoted,
+  // The first two sentences time out, so the quoted one comes after them.
+  const random = Array.from({ length: 1000 }, (_, i) => i / 1000).find(
+    (pick) => dealtWith(pick).indexOf(quoted) >= 2,
   );
 
-  expect(random, `no deal has ${quoted} third`).toBeDefined();
+  expect(random, `no pick deals ${quoted} third to tenth`).toBeDefined();
   await page.addInitScript((pick) => {
     Math.random = () => pick;
   }, random ?? 0);
@@ -244,7 +245,14 @@ test("a missed sentence that Stik's tip quotes is in TO REVIEW too (#1431)", asy
     await fastForwardTo(page, liveTile(page));
   }
 
-  const last = await onBoard(page, gaps);
+  let last = await onBoard(page, gaps);
+
+  // Right answers until the quoted sentence is up.
+  for (let i = 0; i < 7 && last.gap.id !== quoted; i++) {
+    await answerRight(page, isMobile, last.wrong);
+    await nextSentence(page, "hit");
+    last = await onBoard(page, gaps);
+  }
 
   expect(last.gap.id).toBe(quoted);
   await answerWrong(page, isMobile, last.wrong);
