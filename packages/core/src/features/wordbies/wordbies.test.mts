@@ -15,7 +15,6 @@ import {
   spawnDue,
   walkedAt,
   type WordbiesAction,
-  wordbiesBest,
   wordbiesReducer,
   type WordbiesState,
 } from "./wordbies.ts";
@@ -863,16 +862,9 @@ describe("walkedAt (#1114)", () => {
   });
 });
 
-describe("an account's best", () => {
-  it("reads the Wordbies best from the pack's best scores, 0 before a first run", () => {
-    assert.equal(wordbiesBest({ wordbies: 12, "word-strike": 40 }), 12);
-    assert.equal(wordbiesBest({ "word-strike": 40 }), 0);
-  });
-});
-
 describe("a run started with the account's best", () => {
   /** A run over with a score of 3, four Wordbies in. */
-  const over = (best: number) => {
+  const over = (best: number, readAt: "before" | "mid-run" = "before") => {
     const actions: WordbiesAction[] = [
       ...started,
       ...["a", "b", "c", "d"].map((id, i) => ({
@@ -881,7 +873,13 @@ describe("a run started with the account's best", () => {
         at: i * WORDBIES.spawnGapMs,
       })),
     ];
-    const run = actions.reduce(wordbiesReducer, initialWordbies(best));
+    const run =
+      readAt === "before"
+        ? actions.reduce(wordbiesReducer, initialWordbies(best))
+        : wordbiesReducer(actions.reduce(wordbiesReducer, initialWordbies()), {
+            type: "loadBest",
+            best,
+          });
 
     return wordbiesReducer(
       { ...run, score: 3 },
@@ -910,6 +908,11 @@ describe("a run started with the account's best", () => {
     });
 
     assert.deepEqual([saved.newBest, saved.best], [true, 3]);
+  });
+
+  it("goes by a best read only once the run is on (#1425)", () => {
+    assert.deepEqual(over(4, "mid-run"), over(4));
+    assert.deepEqual(over(2, "mid-run"), over(2));
   });
 
   it("keeps a guest's best null", () => {

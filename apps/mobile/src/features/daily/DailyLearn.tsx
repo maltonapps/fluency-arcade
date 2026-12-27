@@ -3,15 +3,13 @@ import type { PackShell } from "@fluency-arcade/core/packs/types";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
-import { Screen } from "@/components/Screen";
 import { PixelButton } from "@/components/ui/PixelButton";
-import { FrameBar } from "@/features/duel/DuelFrame";
 import { Speaker } from "@/features/sound/Speaker";
 import { PlayMark } from "@/features/story/StoryGlyphs";
 import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 
+import { DailyFrame } from "./DailyFrame";
 import { DailyItemRow } from "./DailyItemRow";
-import { PixelFlame } from "./PixelFlame";
 import { useSayItems } from "./useSayItems";
 
 /**
@@ -47,13 +45,7 @@ export function DailyLearn({
   ].join(" · ");
 
   return (
-    <Screen>
-      <FrameBar
-        onBack={onBack}
-        backLabel={t("nav.backAria")}
-        lead={<Text style={styles.strip}>{t("daily.tag")}</Text>}
-        status={<StreakCount streak={streak} />}
-      />
+    <DailyFrame onBack={onBack} streak={streak}>
       <ScrollView contentContainerStyle={styles.body}>
         <View style={styles.heading}>
           <Text accessibilityRole="header" style={styles.title}>
@@ -92,46 +84,11 @@ export function DailyLearn({
           style={styles.start}
         />
       </ScrollView>
-    </Screen>
-  );
-}
-
-/** The streak in the bar: the flame and just its number, as on the web's phone. */
-function StreakCount({ streak }: { streak: number }) {
-  const t = useTranslations();
-
-  return (
-    <View
-      accessible
-      accessibilityRole="image"
-      accessibilityLabel={t("daily.learn.streakAria", { n: streak })}
-      style={styles.streak}
-    >
-      <PixelFlame />
-      <Text style={styles.streakNumber}>{streak}</Text>
-    </View>
+    </DailyFrame>
   );
 }
 
 const styles = StyleSheet.create({
-  // The DAILY strip beside BACK, in the daily challenge's colour.
-  strip: {
-    paddingHorizontal: 14,
-    paddingVertical: 6,
-    fontFamily: fonts.pixelBold,
-    fontSize: 15,
-    letterSpacing: 3,
-    color: colors.ink,
-    backgroundColor: colors.player,
-    boxShadow: pixelShadow(4),
-  },
-  streak: { flexDirection: "row", alignItems: "center", gap: 8 },
-  streakNumber: {
-    fontFamily: fonts.pixel,
-    fontSize: 17,
-    letterSpacing: 2,
-    color: colors.board,
-  },
   body: { gap: 18, paddingTop: 14, paddingBottom: 16 },
   heading: {
     flexDirection: "row",

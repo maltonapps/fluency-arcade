@@ -42,8 +42,8 @@ export function raceHudLayout({
   unit: string;
   /** The accuracy at 100. */
   accuracy: string;
-  /** The best at `WIDEST_WPM`; null when there is none to show. */
-  best: string | null;
+  /** The best at `WIDEST_WPM`. */
+  best: string;
 }): { narrow: boolean; stacked: boolean } {
   const { spacing } = HUD_TYPE;
   const wide = (text: string, font: number, track = 0) =>
@@ -61,7 +61,7 @@ export function raceHudLayout({
   const end = Math.max(
     HUD_TYPE.accuracy,
     wide(accuracy, HUD_TYPE.wide.value),
-    best === null ? 0 : wide(best, HUD_TYPE.best, spacing),
+    wide(best, HUD_TYPE.best, spacing),
   );
 
   if (row(HUD_TYPE.wide, end) <= room) {

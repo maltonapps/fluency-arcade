@@ -95,7 +95,8 @@ export function HudScore({
 
 /**
  * Over the score: the account's best once read, an arcade game's stage
- * before it. A phone stacks them, small (round 74's HUD).
+ * before it. An arcade game holds the best's room until then, so its stage
+ * stays put (#1425). A phone stacks them, small (round 74's HUD).
  */
 function BestLine({
   state,
@@ -111,14 +112,18 @@ function BestLine({
   const t = useTranslations();
   // A tablet's line that still wraps (a long STAGE · BEST) stacks too, each on its own.
   const [wrapped, setWrapped] = useState(false);
-  const best = state.best != null && t("best", { score: padScore(state.best) });
+  const unread = state.best == null;
+  // A practice duel has no best to wait for.
+  const best =
+    (!unread || (arcade && !state.practice)) &&
+    t("best", { score: padScore(state.best ?? 0) });
   const stage = t("arcade.stage", { stage: state.stage });
 
   if (arcade && (wrapped || !tablet)) {
     return (
       <>
         <Text style={style}>{stage}</Text>
-        {best && <Text style={style}>{best}</Text>}
+        {best && <Text style={[style, unread && styles.unread]}>{best}</Text>}
       </>
     );
   }
@@ -126,6 +131,7 @@ function BestLine({
   if (arcade) {
     return (
       <Text
+        accessibilityLabel={unread ? stage : undefined}
         style={style}
         onTextLayout={(e) => {
           if (e.nativeEvent.lines.length > 1) {
@@ -134,7 +140,9 @@ function BestLine({
         }}
       >
         {stage}
-        {best && ` · ${best}`}
+        {best && (
+          <Text style={unread && styles.unreadInline}>{` · ${best}`}</Text>
+        )}
       </Text>
     );
   }
@@ -186,6 +194,10 @@ const styles = StyleSheet.create({
     letterSpacing: 1,
     color: colors.muted,
   },
+  // Not read yet: unseen, and unheard by screen readers.
+  unread: { opacity: 0 },
+  // In the board's colour: text inside text takes no opacity, and Android drops a transparent colour on it.
+  unreadInline: { color: colors.board },
   phoneBest: { fontSize: 11, lineHeight: 12 },
   scoreRow: { flexDirection: "row", alignItems: "center", gap: 10 },
   points: {

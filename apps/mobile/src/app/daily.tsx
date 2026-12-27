@@ -2,11 +2,12 @@ import type { DailyStatus } from "@fluency-arcade/core/features/daily/daily";
 import { dailyItems } from "@fluency-arcade/core/features/daily/dailySet";
 import { loadPack } from "@fluency-arcade/core/packs/index";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Redirect, useRouter } from "expo-router";
-import { Suspense, use, useState } from "react";
+import { Suspense, use, useEffect, useState } from "react";
 
-import { Screen } from "@/components/Screen";
+import { readAfresh } from "@/features/account/readLimit";
+import { DailyWaiting } from "@/features/daily/DailyFrame";
 import { DailyLearn } from "@/features/daily/DailyLearn";
 import { DailyQuiz } from "@/features/daily/DailyQuiz";
 import { dailyQuery } from "@/features/daily/dailyStatus";
@@ -16,7 +17,9 @@ import { goBack } from "@/lib/goBack";
 
 /** The daily challenge in the chosen language. */
 export default function Daily() {
+  const router = useRouter();
   const { packId } = useSettings();
+  const back = () => goBack(router, "/");
 
   // No language chosen yet: back to the first screen, which asks for one.
   if (packId == null) {
@@ -24,23 +27,48 @@ export default function Daily() {
   }
 
   return (
-    <Suspense fallback={<Screen>{null}</Screen>}>
-      <DailyGate packId={packId} />
+    <Suspense fallback={<DailyWaiting onBack={back} />}>
+      <DailyGate packId={packId} onBack={back} />
     </Suspense>
   );
 }
 
-/** Waits for the pack's words and the account's daily status, read on arrival: a status kept from before may be out of date (a daily finished on the web). */
-function DailyGate({ packId }: { packId: string }) {
+/**
+ * Waits for the pack's words and the account's daily status, read on
+ * arrival: a status kept from before may be out of date (a daily finished on
+ * the web). BACK works while it waits; when its own read fails, or takes too
+ * long (`readSignal`), it goes back to the hub, which goes on trying.
+ */
+function DailyGate({ packId, onBack }: { packId: string; onBack: () => void }) {
   const pack = use(loadPack(packId));
-  const { data, isError, isFetchedAfterMount } = useQuery(dailyQuery(packId));
+  const queryClient = useQueryClient();
+  const { data, failureCount, isFetchedAfterMount, refetch } = useQuery({
+    ...dailyQuery(packId),
+    // It asks for itself, below.
+    refetchOnMount: false,
+  });
+  // Until then the failures are another screen's: the hub's read may be failing.
+  const [asked, setAsked] = useState(false);
+
+  useEffect(() => {
+    const ask = async () => {
+      await readAfresh(queryClient, dailyQuery(packId).queryKey, refetch);
+      setAsked(true);
+    };
+
+    void ask();
+  }, [queryClient, packId, refetch]);
 
   if (!data || !isFetchedAfterMount) {
     // Offline: no day to play, so back to the hub.
-    return isError ? <Redirect href="/" /> : <Screen>{null}</Screen>;
+    return asked && failureCount > 0 ? (
+      <Redirect href="/" />
+    ) : (
+      <DailyWaiting onBack={onBack} />
+    );
   }
 
-  return <DailyRun pack={pack} arrival={data.status} />;
+  return <DailyRun pack={pack} arrival={data.status} onBack={onBack} />;
 }
 
 /**
@@ -53,16 +81,17 @@ function DailyGate({ packId }: { packId: string }) {
 function DailyRun({
   pack,
   arrival,
+  onBack,
 }: {
   pack: LanguagePack;
   arrival: DailyStatus;
+  onBack: () => void;
 }) {
   const router = useRouter();
   // The status as it stood on arrival, whatever is read after.
   const [status] = useState(arrival);
   const [started, setStarted] = useState(false);
   const items = dailyItems(pack, status.day);
-  const back = () => goBack(router, "/");
 
   switch (dailyStep(status, items.length, started)) {
     case "hub":
@@ -73,7 +102,7 @@ function DailyRun({
           pack={pack}
           items={items}
           streak={status.streak}
-          onBack={back}
+          onBack={onBack}
           onStart={() => setStarted(true)}
         />
       );
@@ -82,7 +111,7 @@ function DailyRun({
         <DailyQuiz
           pack={pack}
           day={status.day}
-          onBack={back}
+          onBack={onBack}
           onDone={() => router.dismissTo("/")}
         />
       );

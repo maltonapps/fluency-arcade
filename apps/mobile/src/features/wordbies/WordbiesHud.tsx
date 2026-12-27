@@ -52,14 +52,17 @@ export function WordbiesHud({ state }: { state: WordbiesState }) {
             >
               {t("wordbies.wave", { n: wave })}
             </CappedText>
-            {best != null && (
-              <CappedText
-                maxScale={maxScale}
-                style={[styles.best, !tablet && styles.phoneLine]}
-              >
-                {t("best", { score: padScore(best) })}
-              </CappedText>
-            )}
+            <CappedText
+              maxScale={maxScale}
+              // Its room is held until it is read, so WAVE stays put.
+              style={[
+                styles.best,
+                !tablet && styles.phoneLine,
+                best == null && styles.unread,
+              ]}
+            >
+              {t("best", { score: padScore(best ?? 0) })}
+            </CappedText>
           </View>
           <CappedText
             accessibilityLabel={`${t("score")} ${score}`}
@@ -114,6 +117,8 @@ const styles = StyleSheet.create({
     letterSpacing: 1,
     color: colors.muted,
   },
+  // Not read yet: unseen, and unheard by screen readers.
+  unread: { opacity: 0 },
   score: {
     fontFamily: fonts.pixelBold,
     fontSize: 32,

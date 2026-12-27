@@ -1,5 +1,5 @@
 import { loadPack } from "@fluency-arcade/core/packs/index";
-import { useQuery } from "@tanstack/react-query";
+import { usePrefetchQuery, useQuery } from "@tanstack/react-query";
 import { useFocusEffect, useRouter } from "expo-router";
 import { Suspense, use } from "react";
 import {
@@ -22,6 +22,7 @@ import {
 import { useInFlight } from "@/lib/useInFlight";
 import { colors } from "@/theme/theme";
 
+import { arcadeBookQuery } from "./arcadeBook";
 import { ArcadeCard } from "./ArcadeCard";
 import { arcadeRoute } from "./arcadeCards";
 import { TILE, type TileSizes, tileSizes } from "./tileSizes";
@@ -34,12 +35,15 @@ const OVERHANG = 8;
  * centred): one tile per game the app has, as equals, two across on a phone
  * and three on a tablet, each opening its ready screen, where its settings
  * are. Dance-off and Ticket office without a voice for the language stay,
- * dimmed.
+ * dimmed. The Wordbook the games deal from is asked for as the list opens,
+ * so it is usually there before a game is (#1425).
  */
 export function ArcadeList({ packId }: { packId: string }) {
   const t = useTranslations();
   const { width, fontScale } = useWindowDimensions();
   const sizes = tileSizes({ width, scale: PixelRatio.get(), fontScale });
+
+  usePrefetchQuery(arcadeBookQuery(packId));
 
   return (
     <Screen>

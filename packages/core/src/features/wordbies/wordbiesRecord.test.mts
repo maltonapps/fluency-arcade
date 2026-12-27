@@ -19,6 +19,7 @@ import { wordbiesMode } from "./wordbiesMode.ts";
 import {
   gotThrough,
   knockedOut,
+  wordbiesBest,
   wordbiesOffersBest,
   wordbiesRecord,
 } from "./wordbiesRecord.ts";
@@ -183,5 +184,12 @@ describe("wordbiesOffersBest", () => {
       }),
       false,
     );
+  });
+});
+
+describe("an account's best", () => {
+  it("reads the Wordbies best from the pack's best scores, 0 before a first run", () => {
+    assert.equal(wordbiesBest({ wordbies: 12, "word-strike": 40 }), 12);
+    assert.equal(wordbiesBest({ "word-strike": 40 }), 0);
   });
 });
