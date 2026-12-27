@@ -1,5 +1,5 @@
 /**
- * Unit tests for FOCUS TODAY's MIXED UP (#1212, rules from #591): the pairs
+ * Unit tests for WEAK SPOTS' MIXED UP (#1212, rules from #591): the pairs
  * of words the player answers with each other, over the last 30 days.
  *
  *   pnpm test

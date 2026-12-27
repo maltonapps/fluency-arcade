@@ -32,21 +32,6 @@ export const chevron = (
   </span>
 );
 
-/** The play triangle on PRACTISE. */
-export const playIcon = (
-  <svg
-    className={w.playIcon}
-    viewBox="0 0 4 7"
-    shapeRendering="crispEdges"
-    aria-hidden="true"
-  >
-    <path
-      fill="currentColor"
-      d="M0 0h1v7h-1zM1 1h1v5h-1zM2 2h1v3h-1zM3 3h1v1h-1z"
-    />
-  </svg>
-);
-
 /** The pixel clock before an opened row's comes-back line. */
 export const clockIcon = (
   <svg viewBox="0 0 8 8" shapeRendering="crispEdges" aria-hidden="true">

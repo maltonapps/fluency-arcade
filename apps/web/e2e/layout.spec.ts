@@ -3,6 +3,7 @@ import {
   SCRIPT_LESSON,
   SETTING_KEYS,
   STORY_DIFFICULTIES,
+  STUDY,
 } from "@fluency-arcade/core/config/game";
 import { LETTER_SOUP } from "@fluency-arcade/core/config/letterSoup";
 import {
@@ -59,8 +60,14 @@ import { expectHydrated } from "./fixtures/hydration";
 import { choosePractice, seedPractice } from "./fixtures/practice";
 import { allGood, hitBand, liveTile, onBoard, tiles } from "./fixtures/redPen";
 import { test as signedIn, testDb } from "./fixtures/signedIn";
+import { option, pickOption, startStudy } from "./fixtures/study";
 import { textIn } from "./fixtures/text";
-import { openRow, openWordbook, wordRow } from "./fixtures/wordbook";
+import {
+  openProgress,
+  openRow,
+  openWordbook,
+  wordRow,
+} from "./fixtures/wordbook";
 
 const messages: InterfaceText = en;
 const t = createTranslator({ locale: "en", messages });
@@ -1731,7 +1738,7 @@ signedIn(
       ],
       pack,
     );
-    await page.goto("/wordbook");
+    await openProgress(page);
 
     const part = page.getByRole("group", {
       name: en.wordbook.focus.tripsTitle,
@@ -2695,32 +2702,43 @@ signedIn(
   },
 );
 
-/** The heights of the Progress page's head, figures card and lanes row: the loaded ones, then those of the skeleton streamed in `html`, the page's own source, set beside them. */
+/** The heights of the Progress page's head, figures card and lanes row: the loaded ones, then those of the skeletons streamed in `html`, the page's own source, set beside them. The findings between them, there only with something to work on, are left out. */
 async function figureHeights(page: Page, html: string) {
   return page.evaluate((source) => {
     const main = document.querySelector("main");
-    const live = [...(main?.children ?? [])].slice(0, 3);
-    const skeleton = [
+    // The shell's own, the first of each: the figures', the findings' and the lanes'.
+    const skeletons = [
       ...new DOMParser()
         .parseFromString(source, "text/html")
-        .querySelectorAll("[inert]"),
-    ].find((el) => el.querySelector("nav"));
+        .querySelectorAll("main > [inert]"),
+    ].slice(0, 3);
 
-    if (!main || !skeleton) {
+    if (!main || skeletons.length < 3) {
       return null;
     }
 
-    const copy = document.importNode(skeleton, true);
+    const heights = (parts: Element[]) => {
+      const lanes = parts.find((el) =>
+        el.querySelector("[aria-labelledby=coverage-name]"),
+      );
 
-    copy.setAttribute("data-skeleton", "");
-    main.append(copy);
+      return [parts[0], parts[1], lanes].map((el) =>
+        Math.round(el?.getBoundingClientRect().height ?? 0),
+      );
+    };
+    const loaded = heights([...main.children]);
+    const holder = document.createElement("div");
 
-    const height = (el: Element) =>
-      Math.round(el.getBoundingClientRect().height);
+    // The page's own column, so each skeleton is as wide as in the shell.
+    holder.className = main.className;
+    holder.style.padding = "0";
+    holder.setAttribute("data-skeleton", "");
+    holder.append(...skeletons.map((el) => document.importNode(el, true)));
+    main.append(holder);
 
     return {
-      loaded: live.map(height),
-      skeleton: [...copy.children].slice(0, 3).map(height),
+      loaded,
+      skeleton: heights([...holder.children].flatMap((el) => [...el.children])),
     };
   }, html);
 }
@@ -3031,6 +3049,75 @@ async function expectTitlePlace(page: Page, path: string, ownRow: boolean) {
   }
 }
 
+// W TRAKCIE NAUKI and APRENDIENDO ran past their tiles, and TODO EL TIEMPO past its tab (#1414).
+for (const lang of INTERFACE_LANG_CODES) {
+  signedIn(
+    `PROGRESS's counts, PRACTISE and the Progress page's window switch hold their words at every layout in ${lang}`,
+    async ({ page }) => {
+      const text = textIn(lang);
+      /** Texts past the edge of their own tile, button or tab, or whose tile is past `at`'s. */
+      const spills = (at: Locator) =>
+        at.evaluate((root) => {
+          const edge = root.getBoundingClientRect().right;
+
+          return [...root.querySelectorAll("*")]
+            .filter((el) =>
+              [...el.childNodes].some(
+                (n) => n.nodeType === Node.TEXT_NODE && n.textContent?.trim(),
+              ),
+            )
+            .filter((el) => {
+              const range = document.createRange();
+              let box: Element | null = el;
+
+              range.selectNodeContents(el);
+
+              while (
+                box &&
+                box !== root &&
+                getComputedStyle(box).borderRightWidth === "0px" &&
+                getComputedStyle(box).display !== "grid"
+              ) {
+                box = box.parentElement;
+              }
+
+              const { right } = (box ?? root).getBoundingClientRect();
+
+              return (
+                range.getBoundingClientRect().right > right || right > edge
+              );
+            })
+            .map((el) => el.textContent);
+        });
+
+      for (const [url, part] of [
+        [
+          "/wordbook",
+          page
+            .getByRole("region", { name: text("wordbook.progress.title") })
+            .locator("[class*=counts]"),
+        ],
+        [
+          "/wordbook/progress",
+          page.getByRole("navigation", {
+            name: text("progressPage.windowLabel"),
+          }),
+        ],
+      ] as const) {
+        await openInPack(page, coursesFor(lang)[0].id, url);
+        await expect(page.locator("main [inert]")).toHaveCount(0);
+        await page.evaluate(() => document.fonts.ready);
+
+        for (const width of [320, 360, 390, 600, 720, 820, 1180, 1200, 1280]) {
+          await page.setViewportSize({ width, height: 844 });
+          expect(await spills(part), `${url} at ${String(width)}`).toEqual([]);
+          expect(await scrollsSideways(page)).toBe(false);
+        }
+      }
+    },
+  );
+}
+
 for (const lang of INTERFACE_LANG_CODES) {
   signedIn(
     `every page's title is in the top bar, clear of its corner, at 320 and 390 in ${lang}, unless it is a named exception (#1404)`,
@@ -3068,6 +3155,95 @@ for (const lang of INTERFACE_LANG_CODES) {
         `/wordbook/words/${encodeURIComponent(word.id)}`,
         LONG_WORD_STATS.includes(lang),
       );
+    },
+  );
+}
+
+signedIn(
+  "PRACTISE keeps STUDY on screen on a phone, with the first card in the room over it, or none at 320×568 (#1415)",
+  async ({ page, signedIn: player }) => {
+    const [word] = WORDS;
+    // The card's front: the way it is due is English → target.
+    const firstCard = page
+      .getByRole("region", { name: en.study.board.session })
+      .getByText(word.base[0], { exact: true });
+
+    await seedHistory(player.id, [{ daysAgo: 1, rounds: [wrong(word)] }]);
+    // The pack `seedHistory` keeps the word in.
+    await openInPack(page, PRACTICE_PACK, "/study/session");
+    await expectHydrated(option(page, en.study.board.deck));
+    await expect(startStudy(page, 1)).toBeInViewport({ ratio: 1 });
+    await expect(firstCard).toBeHidden();
+    await pickOption(page, en.study.board.deck, en.study.sets.new);
+    await expect(option(page, en.study.board.level)).toBeInViewport();
+    await expect(startStudy(page, STUDY.size)).toBeInViewport({ ratio: 1 });
+
+    await pickOption(page, en.study.board.deck, en.study.sets.due);
+
+    for (const height of [664, 844]) {
+      await page.setViewportSize({ width: 390, height });
+      await expect(firstCard).toBeInViewport({ ratio: 1 });
+      await expect(startStudy(page, 1)).toBeInViewport({ ratio: 1 });
+    }
+  },
+);
+
+for (const lang of INTERFACE_LANG_CODES) {
+  signedIn(
+    `PRACTISE's rows keep one height with every choice whole at 320px in ${lang} (#1415)`,
+    async ({ page }) => {
+      const at = textIn(lang);
+
+      await page.setViewportSize({ width: 320, height: 568 });
+      await openInPack(page, coursesFor(lang)[0].id, "/study/session?deck=new");
+      await page.evaluate(() => document.fonts.ready);
+
+      const board = page.getByRole("region", { name: at("study.board.title") });
+      const deck = board.getByRole("combobox", {
+        name: at("study.board.deck"),
+        exact: true,
+      });
+
+      await expectHydrated(deck);
+      await deck.selectOption("new");
+
+      // The whole row: the last one has no line under it, so its menu is taller.
+      const { height } = await boxOf(deck.locator(".."));
+
+      expect(height).toBeGreaterThan(0);
+
+      for (const label of [
+        "study.board.topic",
+        "study.board.direction",
+        "study.board.type",
+        "study.board.level",
+      ] as const) {
+        const row = board.getByRole("combobox", {
+          name: at(label),
+          exact: true,
+        });
+        const values = await row
+          .locator("option:enabled")
+          .evaluateAll((all) => all.map((o) => (o as HTMLOptionElement).value));
+
+        expect(values.length).toBeGreaterThan(1);
+
+        for (const value of values) {
+          await row.selectOption(value);
+          expect((await boxOf(row.locator(".."))).height, value).toBeCloseTo(
+            height,
+            0,
+          );
+          expect(
+            await row
+              .locator("..")
+              .evaluate((el) => el.scrollWidth <= el.clientWidth + 1),
+            value,
+          ).toBe(true);
+        }
+      }
+
+      expect(await scrollsSideways(page)).toBe(false);
     },
   );
 }

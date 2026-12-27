@@ -15,7 +15,7 @@ import { WORDBOOK_TAG } from "../../../wordbook/server/wordbookPage";
 import "server-only";
 
 /**
- * A FOCUS TODAY deck's words for an account in one pack, worst first, as
+ * A WEAK SPOTS deck's words for an account in one pack, worst first, as
  * its row counts them (`mixedUpIds`, `slowWordIds`), worked out on read
  * from the last days of its round log.
  */
@@ -36,7 +36,7 @@ export async function readFocusDeck(
 }
 
 /**
- * A FOCUS TODAY deck (`readFocusDeck`) as study mode deals it, for the
+ * A WEAK SPOTS deck (`readFocusDeck`) as study mode deals it, for the
  * mobile app's study shelf route (#1213); null for a pack the server
  * doesn't know.
  */
@@ -58,7 +58,7 @@ export async function readFocusStudyDeck(
 }
 
 /**
- * The signed-in account's FOCUS TODAY deck (`readFocusDeck`), for
+ * The signed-in account's WEAK SPOTS deck (`readFocusDeck`), for
  * `/study/session?deck=mixed` and `?deck=slow`; none for a guest. Kept like
  * the Wordbook (`WORDBOOK_TAG`), so a session recorded brings it up to date.
  */

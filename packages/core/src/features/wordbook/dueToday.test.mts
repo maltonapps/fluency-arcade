@@ -1,6 +1,6 @@
 /**
- * Unit tests for FOCUS TODAY's due today (#661): the DUE items PRACTISE
- * asks, in which way, and about how many minutes they take.
+ * Unit tests for what PRACTISE asks (#661): the DUE items, in which way,
+ * and about how long they take.
  *
  *   pnpm test
  */
@@ -12,7 +12,6 @@ import type { PromptKind, Reason } from "../../game/types.ts";
 import {
   answerTimeMs,
   dueItems,
-  dueNow,
   duePractice,
   practiceMinutes,
 } from "./dueToday.ts";
@@ -150,33 +149,5 @@ describe("practiceMinutes", () => {
 
   it("is at least 1", () => {
     assert.equal(practiceMinutes(5, 1_000), 1);
-  });
-});
-
-describe("dueNow", () => {
-  const items = [
-    { itemId: "a", recall: 0.2, missKind: null },
-    { itemId: "b", recall: 0.4, missKind: "gap" as const },
-    { itemId: "c", recall: 0.6, missKind: null },
-  ];
-  const forecast = { due: 3, tomorrow: 2 };
-
-  it("is every DUE item and the counts while the search and filters are off", () => {
-    assert.deepEqual(dueNow(items, forecast, null), {
-      count: 3,
-      tomorrow: 2,
-      items,
-    });
-  });
-
-  it("keeps the DUE items the search and filters match, in their order", () => {
-    assert.deepEqual(
-      dueNow(items, { due: 2, tomorrow: 0 }, [
-        { itemId: "c" },
-        { itemId: "x" },
-        { itemId: "a" },
-      ]).items.map((d) => d.itemId),
-      ["a", "c"],
-    );
   });
 });

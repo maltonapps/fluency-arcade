@@ -105,9 +105,7 @@ test("a picture opens by keyboard with its topic's three counts, and STUDY opens
   await frame(page).getByRole("link", { name: STUDY }).click();
   // Study mode keeps the topic and takes it out of the address as it opens.
   await expect(page).toHaveURL(/\/study\/session$/);
-  await expect(
-    option(page, en.study.board.topic).getByRole("combobox"),
-  ).toHaveValue(TOPIC);
+  await expect(option(page, en.study.board.topic)).toHaveValue(TOPIC);
 });
 
 /** The gallery opened from the study hub's card, as a player comes to it: its frames mount in the browser. */

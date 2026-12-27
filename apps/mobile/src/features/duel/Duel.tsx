@@ -36,7 +36,7 @@ import { useSaveDuel } from "./useSaveGame";
  * One duel: the ready screen, the rounds and game over, in the duel frame.
  * Listening plays as Dance-off (#1118): an arcade game's HUD, its sounds,
  * and game over's floor over the panel with its result.
- * It counts in the account's word history and best scores. A practice duel (`practice`, FOCUS TODAY's items)
+ * It counts in the account's word history and best scores. A practice duel (`practice`, a study deck's items)
  * still counts in word history, but has no best score: PRACTICE takes its
  * place.
  */

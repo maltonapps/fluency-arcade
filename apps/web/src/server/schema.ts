@@ -44,6 +44,12 @@ export const OUTCOMES = [
 ] as const satisfies readonly Reason[];
 /** How an account's recorded game was played: on its own (solo, daily, practice), against a bot (bot games were removed in #525; their old rows still read), or a story game (#594). */
 export const DUEL_MODES = ["solo", "bot", "story"] as const;
+/** What a premium subscription is paid by: the year or the month. */
+const PREMIUM_PLANS = ["yearly", "monthly"] as const;
+/** Where premium was bought: Apple's or Google's store in the app, or the website. */
+const PREMIUM_STORES = ["apple", "google", "web"] as const;
+/** The account's one free trial: not taken, running now, or over. */
+const PREMIUM_TRIALS = ["unused", "on", "used"] as const;
 
 const createdAt = () => timestamp("created_at").notNull().defaultNow();
 const updatedAt = () =>
@@ -240,6 +246,27 @@ export const itemStat = pgTable(
     primaryKey({ columns: [t.userId, t.packId, t.itemId, t.promptKind] }),
   ],
 );
+
+/**
+ * An account's **premium**, one row once it has had a subscription or free
+ * trial (ADR 0040). Read only through `readPremium`.
+ */
+export const premium = pgTable("premium", {
+  userId: text("user_id")
+    .primaryKey()
+    .references(() => user.id, { onDelete: "cascade" }),
+  /** False once refunded, whatever `until` says; a cancelled one stays true. */
+  active: boolean("active").notNull(),
+  /** When the paid time or free trial runs out. */
+  until: timestamp("until").notNull(),
+  plan: text("plan", { enum: PREMIUM_PLANS }).notNull(),
+  store: text("store", { enum: PREMIUM_STORES }).notNull(),
+  /** False once cancelled: it ends at `until`. */
+  renews: boolean("renews").notNull(),
+  trial: text("trial", { enum: PREMIUM_TRIALS }).notNull(),
+  /** When we last heard about it from whoever keeps track of payments. */
+  heardAt: timestamp("heard_at").notNull(),
+});
 
 /**
  * Challenge ratings: how hard each challenge (an item asked in one prompt

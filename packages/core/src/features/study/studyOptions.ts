@@ -1,7 +1,6 @@
 /**
- * The study screen's options board (#1090, round 72 option A): one row per
- * choice, DECK, LEVEL, DIRECTION, SIZE and TYPE, whose ◂ ▸ step through
- * the values a greyed one is skipped by.
+ * The study screen's options board (#1090): what DIRECTION and SIZE can
+ * take, and what they open on.
  */
 import {
   HISTORY_LIMITS,
@@ -42,7 +41,7 @@ export function openingWay(
 }
 
 /**
- * What the Wordbook's PRACTISE N DUE hands study mode (#1090, #1329): DUE
+ * What the Wordbook's PRACTISE hands study mode (#1090, #1329): DUE
  * on BOTH, so the board holds the cards due either way, as the button
  * counts them, not only those due the way the latest misses were in; and
  * that way as the single direction, which a drill (it has no BOTH) plays
@@ -79,28 +78,4 @@ export function sessionSize(
   const size = chosen ?? (all ? count : STUDY.size);
 
   return Math.max(sizeMin(type, count), Math.min(size, sizeMax(count)));
-}
-
-/**
- * The value `delta` steps from `current` in a row's list, wrapping round at
- * either end and skipping those that aren't `open`; `current` when no
- * other is open.
- */
-export function stepValue<T>(
-  values: readonly T[],
-  current: T,
-  delta: 1 | -1,
-  open: (value: T) => boolean,
-): T {
-  const from = values.indexOf(current);
-
-  for (let i = 1; i < values.length; i++) {
-    const value = values.at((from + delta * i) % values.length);
-
-    if (value !== undefined && open(value)) {
-      return value;
-    }
-  }
-
-  return current;
 }

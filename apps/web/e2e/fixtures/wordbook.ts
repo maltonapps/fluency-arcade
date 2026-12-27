@@ -1,9 +1,10 @@
 import type { Label } from "@fluency-arcade/core/features/wordbook/itemLabel";
 import { en } from "@fluency-arcade/core/i18n/en";
-import type { Page } from "@playwright/test";
+import { expect, type Page } from "@playwright/test";
 
+import { animationsEnded } from "./animations";
 import { expectHydrated } from "./hydration";
-import { escapeRegExp, t } from "./text";
+import { escapeRegExp } from "./text";
 
 /** The Wordbook's `<main>`, never the hub's, which can stay in the page hidden (#468). */
 const wordbook = (page: Page) =>
@@ -44,22 +45,24 @@ export async function openRow(page: Page, start: string) {
     `[id="${await row.getAttribute("aria-controls")}"]`,
   );
 
-  await details.evaluate((el) =>
-    Promise.all(
-      (el.parentElement?.getAnimations() ?? []).map((a) => a.finished),
-    ),
-  );
+  await animationsEnded(details.locator("xpath=.."));
 }
 
 /** A speed lanes chart in the opened row's BY GAME, by a pattern its name matches ("Word Strike to Spanish, typical speed …"). */
 export const laneChart = (page: Page, name: RegExp) =>
   wordbook(page).getByRole("img", { name });
 
-/** FOCUS TODAY's PRACTISE N DUE, enabled, over `n` DUE items taking about `min` minutes, none due tomorrow. */
-export const duePractise = (page: Page, n: number, min = 1) =>
-  wordbook(page).getByRole("link", {
-    name: t("wordbook.focus.practiseDueAria", { n, min, tomorrow: 0 }),
-  });
+/** PRACTISE, beside PROGRESS's DUE count. */
+export const practise = (page: Page) =>
+  page
+    .getByRole("region", { name: en.wordbook.progress.title })
+    .getByRole("link", { name: en.wordbook.focus.practise, exact: true });
+
+/** Opens the Progress page and waits until all of it has loaded. */
+export async function openProgress(page: Page) {
+  await page.goto("/wordbook/progress");
+  await expect(page.locator("main [inert]")).toHaveCount(0);
+}
 
 /**
  * Waits until the Wordbook's list has hydrated, so the search, filters and

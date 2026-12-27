@@ -1,17 +1,14 @@
-import { DIFFICULTIES, STUDY } from "@fluency-arcade/core/config/game";
-import { boardSets } from "@fluency-arcade/core/features/study/studyBoard";
-import { STUDY_EXERCISES } from "@fluency-arcade/core/features/study/studyExercises";
-import { STUDY_DIRECTIONS } from "@fluency-arcade/core/features/study/studyOptions";
-import { TOPICS } from "@fluency-arcade/core/packs/topics";
+import { STUDY } from "@fluency-arcade/core/config/game";
 import { StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { colors } from "@/theme/theme";
 
-import { CycleRow } from "./BoardRows";
+import { RowFace, rowStyles } from "./BoardRows";
 import { BoardScreen } from "./BoardScreen";
+import { CardRoom } from "./FirstCard";
 import { BoardFrame } from "./OptionsBoard";
-import { PinnedStart, SessionFrame, StartButton } from "./SessionPanel";
+import { GoRow } from "./SessionGo";
 import { SizeRow } from "./SizeRow";
 
 /** A value not known yet: a flat block the size of `text`, which it hides. */
@@ -19,13 +16,25 @@ function Block({ text }: { text: string }) {
   return <Text style={styles.block}>{text}</Text>;
 }
 
+/** A row that opens a list, its value not known yet. */
+function RowSkeleton({ label, text }: { label: string; text: string }) {
+  return (
+    <View style={rowStyles.row}>
+      <RowFace label={label}>
+        <Block text={text} />
+      </RowFace>
+    </View>
+  );
+}
+
 const still = () => undefined;
 
 /**
  * The study screen while the shelf is read: the options board's rows,
  * built from the same row parts with their labels in place and their
- * values flat blocks, and YOUR SESSION's frame (START on a phone), so
- * nothing moves when the board arrives. Screen readers hear only LOADING.
+ * values flat blocks (LEVEL only shows for NEW WORDS), and YOUR SESSION's
+ * blank card and START, so nothing moves when the board arrives. Screen readers hear only
+ * LOADING.
  */
 export function StudySkeleton({
   wide,
@@ -35,98 +44,65 @@ export function StudySkeleton({
   beside: boolean;
 }) {
   const t = useTranslations();
-  const start = (
-    <StartButton label={t("study.study")} off play={false} onStart={still} />
-  );
 
   return (
     <BoardScreen
       beside={beside}
-      panel={
-        wide && (
-          <SessionFrame>
-            <View style={styles.fill} />
-            {start}
-          </SessionFrame>
-        )
-      }
-      pinned={
-        !wide && (
-          <PinnedStart line={<Block text={t("study.sets.due")} />}>
-            {start}
-          </PinnedStart>
-        )
-      }
-    >
-      <View
-        accessible
-        accessibilityLabel={t("nav.loading")}
-        accessibilityState={{ busy: true }}
-      >
+      board={
         <View
-          importantForAccessibility="no-hide-descendants"
-          pointerEvents="none"
+          accessible
+          accessibilityLabel={t("nav.loading")}
+          accessibilityState={{ busy: true }}
         >
-          <SkeletonRows wide={wide} />
+          <View
+            importantForAccessibility="no-hide-descendants"
+            pointerEvents="none"
+          >
+            <SkeletonRows />
+          </View>
         </View>
-      </View>
-    </BoardScreen>
+      }
+      card={
+        <CardRoom panel={wide}>
+          <View />
+        </CardRoom>
+      }
+      go={
+        <GoRow
+          panel={wide}
+          minutes={null}
+          label={t("study.studyCount", { n: STUDY.size })}
+          off
+          play
+          onStart={still}
+        />
+      }
+    />
   );
 }
 
-/** The board's rows, their values flat blocks. */
-function SkeletonRows({ wide }: { wide: boolean }) {
+/** The board's rows, their values flat blocks; every pack offers topics today. */
+function SkeletonRows() {
   const t = useTranslations();
-  const row = { current: false, off: false, wide };
-  const cycle = { ...row, onStep: still, at: -1 };
 
   return (
     <BoardFrame>
-      <CycleRow
-        {...cycle}
-        label={t("study.board.deck")}
-        value={<Block text={t("study.sets.due")} />}
-        line={<Block text={t("study.board.lines.due")} />}
-        of={boardSets(null).length}
-      />
-      {/* TOPIC: every pack offers topics today. */}
-      <CycleRow
-        {...cycle}
-        label={t("study.board.topic")}
-        value={<Block text={t("topics.all")} />}
-        of={TOPICS.length + 1}
-      />
-      <CycleRow
-        {...cycle}
-        label={t("study.board.level")}
-        value={<Block text={t("difficulty.names.normal")} />}
-        of={DIFFICULTIES.length}
-      />
-      <CycleRow
-        {...cycle}
+      <RowSkeleton label={t("study.board.deck")} text={t("study.sets.due")} />
+      <RowSkeleton label={t("study.board.topic")} text={t("topics.all")} />
+      <RowSkeleton
         label={t("study.board.direction")}
-        value={<Block text={t("study.board.both")} />}
-        of={STUDY_DIRECTIONS.length}
+        text={t("study.board.both")}
       />
-      <SizeRow
-        {...row}
-        label={t("study.board.size")}
-        size={STUDY.size}
-        min={1}
-        count={null}
-        onSize={still}
-      />
-      <CycleRow
-        {...cycle}
+      <SizeRow size={STUDY.size} min={1} count={null} onSize={still} />
+      <RowSkeleton
         label={t("study.board.type")}
-        value={<Block text={t("study.flashcards").toUpperCase()} />}
-        of={STUDY_EXERCISES.length}
+        text={t("study.flashcards").toUpperCase()}
       />
     </BoardFrame>
   );
 }
 
 const styles = StyleSheet.create({
-  block: { color: "transparent", backgroundColor: colors.skeletonInk },
-  fill: { flex: 1 },
+  // In its own colour: Android drops a transparent colour on nested text.
+  block: { color: colors.track, backgroundColor: colors.track },
 });

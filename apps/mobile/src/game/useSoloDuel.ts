@@ -32,7 +32,7 @@ import { useRoundClock } from "./useRoundClock";
  * `best` is the account's best score in this minigame, null until it loads
  * (and for a practice duel). `daily` makes it the daily challenge: the set of that UTC
  * day, in order, ending after its last item. `practice` makes it a practice
- * duel of exactly those items (FOCUS TODAY's), any tier, keeping no best
+ * duel of exactly those items (a study deck's), any tier, keeping no best
  * score: all of them the first time, then on START AGAIN those not answered
  * right since, until every one has been, then all again (as the web's).
  * `account` is what the account's duel reads, each

@@ -1,5 +1,5 @@
 /**
- * FOCUS TODAY's TRIPS YOU UP (#592): the one way of answering the player is
+ * WEAK SPOTS' TRIPS YOU UP (#592): the one way of answering the player is
  * weakest at, worked out from the last days of the round log on read;
  * nothing is stored.
  */

@@ -364,7 +364,7 @@ export const WORDBOOK = {
   tomorrowHours: 24,
   /** Weeks PROGRESS's charts draw at most, this week last. */
   chartWeeks: 6,
-  /** Most DUE items FOCUS TODAY's PRACTISE asks at once, lowest recall chance first. */
+  /** Most DUE items PRACTISE asks at once, lowest recall chance first. */
   duePracticeMax: 20,
   /** Days of right answers the average answer time behind ABOUT N MIN reads. */
   answerTimeDays: 30,
@@ -374,7 +374,7 @@ export const WORDBOOK = {
   troubleAnswers: 4,
   /** The highest share right, 0 to 1, a trouble word has. */
   troubleRight: 0.5,
-  /** Most trouble words FOCUS TODAY lists. */
+  /** Most trouble words the Progress page lists. */
   troubleWords: 5,
   /** Misses in a row, ending at the latest answer, before a trouble word says MISSED THE LAST N. */
   troubleMissedLast: 2,

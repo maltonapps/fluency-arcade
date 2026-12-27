@@ -9,15 +9,27 @@ import { t } from "./text";
 export const studyBoard = (page: Page) =>
   page.getByRole("region", { name: en.study.board.title });
 
-/** One of the board's rows, by its label (`en.study.board.deck`). */
+/** One of the board's rows that open a list, by its label (`en.study.board.deck`): the browser's own menu. */
 export const option = (page: Page, label: string) =>
-  studyBoard(page).getByRole("group", { name: label, exact: true });
+  studyBoard(page).getByRole("combobox", { name: label, exact: true });
 
-/** A row's ▸. */
-const next = (page: Page, label: string) =>
-  option(page, label).getByRole("button", {
-    name: t("study.board.next", { option: label }),
-  });
+/** SIZE's slider. */
+export const sizeSlider = (page: Page) =>
+  studyBoard(page).getByRole("slider", { name: en.study.board.size });
+
+/** The line a row draws, under its unseen menu: its label, value and DECK's count. */
+export const optionLine = (page: Page, label: string) =>
+  option(page, label).locator("..");
+
+/** A row shows `value` as its chosen one. */
+export async function expectOption(page: Page, label: string, value: string) {
+  await expect(option(page, label).locator("option:checked")).toHaveText(value);
+  await expect(optionLine(page, label)).toContainText(value);
+}
+
+/** A choice in a row's list. */
+export const choice = (page: Page, label: string, value: string) =>
+  option(page, label).locator("option").filter({ hasText: value });
 
 /** DIRECTION's single ways in PACK, as the row shows them. */
 export const TO_TARGET = t("study.board.way", {
@@ -32,27 +44,18 @@ export const TO_BASE = t("study.board.way", {
 /** Study mode, once its board has hydrated. */
 export async function openStudy(page: Page, url = "/study/session") {
   await page.goto(url);
-  await expectHydrated(next(page, en.study.board.deck));
+  await expectHydrated(option(page, en.study.board.deck));
 }
 
-/**
- * Steps a row with ▸ until it shows `value`; ▸ skips greyed values, so a
- * value it can't reach fails. Each press changes the row at once.
- */
-export async function stepTo(page: Page, label: string, value: string) {
-  const row = option(page, label);
-
-  for (let i = 0; i < 10 && !(await row.innerText()).includes(value); i++) {
-    await next(page, label).click();
-  }
-
-  await expect(row).toContainText(value);
+/** Picks `value` from a row's list; a greyed one fails. */
+export async function pickOption(page: Page, label: string, value: string) {
+  await option(page, label).selectOption({ label: value });
+  await expectOption(page, label, value);
 }
-
-/** A row's ▸, pressed once. */
-export const stepOnce = (page: Page, label: string) =>
-  next(page, label).click();
 
 /** START, reading STUDY N. */
 export const startStudy = (page: Page, n: number) =>
-  page.getByRole("button", { name: t("study.studyCount", { n }) });
+  page.getByRole("button", {
+    name: t("study.studyCount", { n }),
+    exact: true,
+  });

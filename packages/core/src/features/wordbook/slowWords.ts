@@ -1,5 +1,5 @@
 /**
- * FOCUS TODAY's RIGHT BUT SLOW (#1212, rules from #591): the words the
+ * WEAK SPOTS' RIGHT BUT SLOW (#1212, rules from #591): the words the
  * player knows but answers slowly, worked out from the last days of the
  * round log on read; nothing is stored.
  */

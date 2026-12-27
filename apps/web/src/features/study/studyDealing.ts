@@ -18,7 +18,7 @@ import { duelsSent } from "../duel/history";
  * The deck a link opens study mode on: a story mode scene's (its STUDY
  * step, `?scene=`), first on DECK, or a game over's missed items (STUDY
  * MISSED, `?missed=`, #925), LAST GAME's in place of the shelf's (#1090),
- * or FOCUS TODAY's MIXED UP or RIGHT BUT SLOW (`?deck=mixed`, `?deck=slow`,
+ * or WEAK SPOTS' MIXED UP or RIGHT BUT SLOW (`?deck=mixed`, `?deck=slow`,
  * #1212), whose words the deal works out again.
  * `name` is the set's name (the scene's, or where the words were missed),
  * `deck` what it deals as each exercise, and `href` the address that opens

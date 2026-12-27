@@ -2,7 +2,6 @@ import {
   DAILY_ITEMS,
   DIFFICULTIES,
   SETTING_KEYS,
-  STUDY,
   WORD_LESSON,
 } from "@fluency-arcade/core/config/game";
 import { gameSettingKey } from "@fluency-arcade/core/features/arcade/arcadeGames";
@@ -29,6 +28,7 @@ import { PACK_COOKIE } from "../src/features/language/packCookie";
 import { chip, chipName } from "./fixtures/chips";
 import { test as guest } from "./fixtures/guest";
 import {
+  everyFinding,
   LONGEST,
   longestTwoGames,
   right,
@@ -39,9 +39,14 @@ import {
 } from "./fixtures/history";
 import { expectHydrated } from "./fixtures/hydration";
 import { test as signedIn } from "./fixtures/signedIn";
-import { option, studyBoard } from "./fixtures/study";
+import {
+  optionLine,
+  sizeSlider,
+  startStudy,
+  studyBoard,
+} from "./fixtures/study";
 import { t, textIn } from "./fixtures/text";
-import { openWordbook } from "./fixtures/wordbook";
+import { openProgress, openWordbook } from "./fixtures/wordbook";
 
 /**
  * Loading states (docs/standards/loading-states.md section 3, #458): each page's skeleton
@@ -412,7 +417,7 @@ for (const size of [
 
 // German wraps TROUBLE WORDS' figures there: its skeleton takes the same lines (#1349).
 signedIn(
-  "Wordbook in German at 1280: the boards and the list under them don't move",
+  "in German at 1280 the Wordbook's PROGRESS and the Progress page's TROUBLE WORDS don't move",
   async ({ page, browser, context, baseURL, signedIn: player }) => {
     const words = textIn("de");
     // Ordinary short words, each on one line with its meaning.
@@ -446,27 +451,118 @@ signedIn(
 
     await expectHydrated(search);
 
-    const focus = page.getByRole("region", {
-      name: words("wordbook.focus.title"),
-    });
     const sides = ["x", "y", "width", "height"] as const;
+    const region = (name: string) => page.getByRole("region", { name });
 
-    await expect(focus.getByRole("listitem")).toHaveCount(short.length);
     await expectNoShift(
       page,
       browser,
       "/wordbook",
+      [{ at: region(words("wordbook.progress.title")), sides }],
+      { status: false },
+    );
+
+    await openProgress(page);
+
+    const trouble = region(words("wordbook.focus.troubleTitle"));
+
+    await expect(trouble.getByRole("listitem")).toHaveCount(short.length);
+    await expectNoShift(
+      page,
+      browser,
+      "/wordbook/progress",
       [
-        { at: focus, sides },
-        {
-          at: page.getByRole("region", {
-            name: words("wordbook.progress.title"),
-          }),
-          sides,
-        },
+        { at: trouble, sides },
+        { at: region(words("wordbook.focus.weakSpots")), nth: 1 },
       ],
       { status: false },
     );
+  },
+);
+
+// At 320 German's TRIPS YOU UP and Spanish's RIGHT BUT SLOW took a line more than their skeleton (#1414).
+for (const lang of INTERFACE_LANG_CODES) {
+  signedIn(
+    `at 320 in ${lang} the Progress page's TROUBLE WORDS and WEAK SPOTS are as tall as while they load`,
+    async ({ page, browser, context, baseURL, signedIn: player }) => {
+      const text = textIn(lang);
+      const packId = coursesFor(lang)[0].id;
+
+      await context.addCookies([
+        { name: PACK_COOKIE, value: packId, url: baseURL },
+      ]);
+      await page.setViewportSize({ width: 320, height: 700 });
+      await seedHistory(
+        player.id,
+        everyFinding(await loadPack(packId)),
+        packId,
+      );
+      await page.goto("/wordbook/progress");
+
+      const region = (name: string) => page.getByRole("region", { name });
+      const trouble = region(text("wordbook.focus.troubleTitle"));
+      const spots = region(text("wordbook.focus.weakSpots"));
+      // Not their place down the page: in some languages the first week's tags over them wrap (#1346).
+      const sides = ["x", "width", "height"] as const;
+
+      await expect(trouble.getByRole("listitem")).toHaveCount(5);
+      await expect(spots.getByRole("group")).toHaveCount(4);
+      await expectNoShift(
+        page,
+        browser,
+        "/wordbook/progress",
+        [
+          { at: trouble, sides },
+          { at: spots, nth: 1, sides },
+        ],
+        { status: false },
+      );
+    },
+  );
+}
+
+// A new account has neither card: what follows them waits for that, so its figures never move up (#1414).
+signedIn(
+  "a new account's EACH DAY, PACK COVERAGE and BREAKDOWN don't move once they show",
+  async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    // Each frame, how far each loaded part is under the head: its skeleton is inert.
+    await page.addInitScript(() => {
+      const seen: Record<string, number[]> = {};
+      const watch = () => {
+        const main = document.querySelector("main");
+
+        for (const id of ["coverage-name", "breakdown-name"]) {
+          const part = main?.querySelector(
+            `:scope > :not([inert]) [aria-labelledby=${id}], :scope > [aria-labelledby=${id}]`,
+          );
+
+          // Nothing has a place while the page is still hidden.
+          if (main && part?.getBoundingClientRect().height) {
+            const y = Math.round(
+              part.getBoundingClientRect().top -
+                main.getBoundingClientRect().top,
+            );
+
+            seen[id] = [...new Set([...(seen[id] ?? []), y])];
+          }
+        }
+
+        requestAnimationFrame(watch);
+      };
+
+      Object.assign(window, { seen });
+      watch();
+    });
+    await page.goto("/wordbook/progress");
+    await expect(page.locator("main [inert]")).toHaveCount(0);
+
+    const seen = await page.evaluate(
+      () => (window as unknown as { seen: Record<string, number[]> }).seen,
+    );
+
+    expect(seen["coverage-name"]).toHaveLength(1);
+    expect(seen["breakdown-name"]).toHaveLength(1);
   },
 );
 
@@ -509,54 +605,48 @@ signedIn(
   },
 );
 
-/** Study mode's rows, YOUR SESSION and START, as `start` reads for this account. */
-const studyFrames = (page: Page, start: Locator) => [
+/** Study mode's board, its rows and YOUR SESSION; LEVEL shows only for NEW WORDS, in room of its own. */
+const studyFrames = (page: Page) => [
   studyBoard(page),
   ...[
     en.study.board.deck,
     en.study.board.topic,
-    en.study.board.level,
     en.study.board.direction,
-    en.study.board.size,
     en.study.board.type,
-  ].map((label, nth) => ({ at: option(page, label), nth })),
+  ].map((label, nth) => ({
+    at: optionLine(page, label),
+    // SIZE's row is the skeleton's fourth.
+    nth: nth === 3 ? 4 : nth,
+    sides: ["x", "y", "width", "height"] as const,
+  })),
+  sizeSlider(page).locator("../.."),
   page.getByRole("region", { name: en.study.board.session }),
-  start,
 ];
 
 signedIn(
-  "Study: the board's rows, YOUR SESSION and START don't move",
-  async ({ page, browser }) => {
+  "Study: the board's rows, YOUR SESSION and START's line don't move",
+  async ({ page, browser, signedIn: player }) => {
+    // A card due, so DECK opens on DUE.
+    await seedHistory(player.id, [
+      { daysAgo: 1, rounds: [wrong(WORDS[0]), wrong(WORDS[1])] },
+    ]);
     await page.goto("/study/session");
-    const start = page.getByRole("button", {
-      name: t("study.studyCount", { n: STUDY.size }),
-    });
+    const start = startStudy(page, 2);
 
     await expectHydrated(start);
-    await expectNoShift(
-      page,
-      browser,
-      "/study/session",
-      studyFrames(page, start),
-    );
+    await expectNoShift(page, browser, "/study/session", [
+      ...studyFrames(page),
+      start.locator(".."),
+    ]);
   },
 );
 
 guest(
-  "Study as a guest: the locked rows, YOUR SESSION, its lines and START don't move",
+  "Study as a guest: the greyed rows and YOUR SESSION don't move",
   async ({ page, browser }) => {
     await page.goto("/study/session");
-    const start = page
-      .getByRole("main")
-      .getByRole("button", { name: en.account.signIn, exact: true });
-
-    await expect(
-      page.getByText(en.study.guestTitle).locator("visible=true"),
-    ).toBeVisible();
-    await expectNoShift(page, browser, "/study/session", [
-      ...studyFrames(page, start),
-      ...(await sessionLines(page)),
-    ]);
+    await expect(page.getByText(en.study.guestTitle)).toBeVisible();
+    await expectNoShift(page, browser, "/study/session", studyFrames(page));
   },
 );
 
@@ -643,33 +733,6 @@ guest(
   },
 );
 
-/**
- * YOUR SESSION's lines of text as shown, each with its place among the
- * panel's parts of its class; not START, a frame of its own, nor a guest's
- * ask, which only the loaded panel has.
- */
-async function sessionLines(page: Page): Promise<Part[]> {
-  const parts = await page
-    .getByRole("region", { name: en.study.board.session })
-    .locator(":scope > span, :scope > h2")
-    .all();
-  const seen = new Map<string, number>();
-  const lines: Part[] = [];
-
-  for (const at of parts) {
-    const classes = (await at.getAttribute("class")) ?? "";
-    const nth = seen.get(classes) ?? 0;
-
-    seen.set(classes, nth + 1);
-
-    if ((await at.isVisible()) && (await at.innerText()).trim() !== "") {
-      lines.push({ at, nth });
-    }
-  }
-
-  return lines;
-}
-
 /** `text` is painted in the static shell: shown, and not drawn in a see-through colour. */
 async function expectPainted(shell: Page, text: string) {
   const word = shell.getByText(text, { exact: true }).locator("visible=true");
@@ -711,17 +774,13 @@ guest(
     await studyHub.context().close();
 
     const study = await staticShell(page, browser, "/study/session");
-    // A phone shows YOUR SESSION as a line over START, without its label.
-    const phone = (page.viewportSize()?.width ?? 0) < 600;
 
     for (const label of [
       en.study.board.deck,
       en.study.board.topic,
-      en.study.board.level,
       en.study.board.direction,
       en.study.board.size,
       en.study.board.type,
-      ...(phone ? [] : [en.study.board.session]),
     ]) {
       await expectPainted(study, label);
     }

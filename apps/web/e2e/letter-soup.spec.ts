@@ -7,6 +7,7 @@ import { withoutClarifier } from "@fluency-arcade/core/lib/matching";
 import { loadPack } from "@fluency-arcade/core/packs/index";
 import { expect, type Page } from "@playwright/test";
 
+import { animationsEnded } from "./fixtures/animations";
 import { chip, setChip } from "./fixtures/chips";
 import { band, fastForwardTo, gameOver, hearts } from "./fixtures/duel";
 import { PACK, test } from "./fixtures/guest";
@@ -364,6 +365,16 @@ const clueLayout = (page: Page) =>
       };
     });
 
+/**
+ * Waits for the board's jolt at TIME UP to end. Safari moves a running
+ * animation on between two reads of one measurement, so the clues measured
+ * during the jolt could look 16px off their list (#1439).
+ */
+const joltEnded = (page: Page) =>
+  animationsEnded(
+    page.locator("main > div").filter({ has: page.locator("ol") }),
+  );
+
 // The answers under the pot are an order slip on a phone (#1377); a desktop's boxes keep the same rules.
 for (const difficulty of ["easy", "normal", "hard"] as const) {
   test(`the answers are equal rows at ${en.difficulty.names[difficulty]}, and nothing moves on START, a found word or TIME UP`, async ({
@@ -374,6 +385,8 @@ for (const difficulty of ["easy", "normal", "hard"] as const) {
 
     await openSoup(page);
     await setChip(page, en.difficulty.label, en.difficulty.names[difficulty]);
+
+    await page.evaluate(() => document.fonts.ready);
 
     const ready = await clueLayout(page);
 
@@ -402,6 +415,7 @@ for (const difficulty of ["easy", "normal", "hard"] as const) {
     await expect(
       clues(page).getByText(en.letterSoup.clueLeft, { exact: true }),
     ).toHaveCount(words - 1);
+    await joltEnded(page);
     expect(await clueLayout(page)).toEqual(dealt);
   });
 }

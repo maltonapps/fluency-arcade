@@ -6,31 +6,28 @@ import {
   exerciseFirst,
 } from "@fluency-arcade/core/features/study/studyExercises";
 import { practiceMinutes } from "@fluency-arcade/core/features/wordbook/dueToday";
-import { modeName } from "@fluency-arcade/core/game/modeName";
 import { findItem, loadPack } from "@fluency-arcade/core/packs/index";
 import { useTranslations } from "next-intl";
-import { use, useId } from "react";
+import { type CSSProperties, use } from "react";
 
+import { PlayIcon } from "../../components/icons/PlayIcon";
 import { WordWithReading } from "../../components/LangSpan";
 import { useMenuScreen } from "../../components/MenuScreen";
 import { Button } from "../../components/ui/Button";
-import { GuestAsk } from "./GuestAsk";
 
 import b from "./board.module.css";
 
 /**
- * YOUR SESSION (board round 72, option A): the size in big numbers, DECK ·
- * TYPE · DIRECTION, the first card's front, about how many minutes at the
- * account's average answer time (`answerMs`; null when unknown), and START
- * as STUDY N. On a phone it is one line over START, pinned to the bottom.
- * A guest's START is SIGN IN, which opens sign-in (#1255); with no deck
- * known (from the hub) the sign-in ask stands where the size, the
- * summary and the card would be, so no line moves from the skeleton's.
+ * YOUR SESSION (#1415, round 79 option A): the first card's front, then
+ * about how many minutes at the account's average answer time (`answerMs`;
+ * null when unknown) beside START as STUDY N. On a phone it has no frame,
+ * the card fills the room between the board and START, and is left out
+ * where that room is too small. A guest has the sign-in ask in the card's
+ * place and SIGN IN in START's.
  */
 export function SessionPanel({
   choice,
   deck,
-  direction,
   answerMs,
   dealing,
   onStart,
@@ -38,89 +35,80 @@ export function SessionPanel({
   choice: StudyChoice;
   /** Null while unknown (the shelf didn't load): START still deals. */
   deck: DeckCounts | null;
-  /** DIRECTION as the board shows it. */
-  direction: string;
   answerMs: number | null;
   dealing: boolean;
   onStart: () => void;
 }) {
   const t = useTranslations();
-  const { account } = useMenuScreen();
-  const labelId = useId();
-  const locked = account.user == null;
-  const asking = locked && deck === null;
+  const { account, openSignIn } = useMenuScreen();
   const empty = deck?.words === 0;
-  const summary = t("study.board.summary", {
-    deck: t(`study.sets.${choice.set}`),
-    type: modeName(t, choice.type).toUpperCase(),
-    direction,
-  });
-  const min =
-    answerMs === null || empty ? null : practiceMinutes(choice.size, answerMs);
+
+  if (account.user == null) {
+    return (
+      <section
+        className={`${b.session} ${b.sessionGuest}`}
+        aria-label={t("study.board.session")}
+      >
+        <div className={b.ask}>
+          <h2 className={b.askTitle}>{t("study.guestTitle")}</h2>
+          <span className={b.askBody}>{t("study.guestBody")}</span>
+        </div>
+        <div className={b.go}>
+          <Button
+            variant="primary"
+            size="menu"
+            className={b.start}
+            onClick={openSignIn}
+          >
+            {t("account.signIn")}
+          </Button>
+        </div>
+      </section>
+    );
+  }
 
   return (
-    <section className={b.session} aria-labelledby={labelId}>
-      <h2 id={labelId} className={b.sessionLabel}>
-        {t("study.board.session")}
-      </h2>
-      {asking ? (
-        <GuestAsk at="session" />
-      ) : (
-        <>
-          <span className={b.big}>{empty ? "–" : choice.size}</span>
-          <span className={b.meta}>{summary}</span>
-          <span className={b.preview}>
-            {deck && <Preview deck={deck} choice={choice} />}
+    <section className={b.session} aria-label={t("study.board.session")}>
+      <div className={b.room}>
+        {deck && <FirstCard deck={deck} choice={choice} />}
+      </div>
+      <div className={b.go}>
+        {answerMs !== null && !empty && (
+          <span className={b.minutes}>
+            {t("study.board.minutes", {
+              min: practiceMinutes(choice.size, answerMs),
+            })}
           </span>
-        </>
-      )}
-      <span className={b.meta}>
-        {min !== null && t("study.board.minutes", { min })}
-      </span>
-      <span className={b.metaPhone}>
-        {min === null
-          ? summary
-          : t("study.board.summaryMinutes", { summary, min })}
-      </span>
-      <SessionStart
-        locked={locked}
-        empty={empty}
-        dealing={dealing}
-        size={choice.size}
-        onStart={onStart}
-      />
+        )}
+        <StartButton
+          empty={empty}
+          dealing={dealing}
+          size={choice.size}
+          onStart={onStart}
+        />
+      </div>
     </section>
   );
 }
 
-/** START as STUDY N, greyed with nothing to deal, and a guest's SIGN IN, which opens sign-in. */
-function SessionStart({
-  locked,
+/** START as STUDY N, greyed with nothing to deal. */
+function StartButton({
   empty,
   dealing,
   size,
   onStart,
 }: {
-  locked: boolean;
   empty: boolean;
   dealing: boolean;
   size: number;
   onStart: () => void;
 }) {
   const t = useTranslations();
-  const { openSignIn } = useMenuScreen();
-
-  if (locked) {
-    return (
-      <Button variant="primary" className={b.start} onClick={openSignIn}>
-        {t("account.signIn")}
-      </Button>
-    );
-  }
 
   return (
     <Button
       variant="primary"
+      size="menu"
       className={`${b.start} ${empty ? b.startOff : ""}`}
       aria-disabled={empty || dealing}
       onClick={() => {
@@ -133,7 +121,7 @@ function SessionStart({
         t("study.board.nothing")
       ) : (
         <>
-          <span className={b.play} aria-hidden="true" />
+          <PlayIcon className={b.play} />
           {t("study.studyCount", { n: size })}
         </>
       )}
@@ -145,9 +133,16 @@ function SessionStart({
  * The first card's front, in its direction: the target word under target
  * → base, its meaning under base → target. Under BOTH the first card's way
  * is only dealt at START, so it shows both sides, the word over its
- * meaning. Waits for the pack's words, inside the screen's one Suspense.
+ * meaning. None for a deck with nothing to deal. Waits for the pack's
+ * words, inside the screen's one Suspense.
  */
-function Preview({ deck, choice }: { deck: DeckCounts; choice: StudyChoice }) {
+function FirstCard({
+  deck,
+  choice,
+}: {
+  deck: DeckCounts;
+  choice: StudyChoice;
+}) {
   const { pack } = useMenuScreen();
   const full = use(loadPack(pack.meta.id));
   const id = exerciseFirst(choice.type, deck);
@@ -158,31 +153,41 @@ function Preview({ deck, choice }: { deck: DeckCounts; choice: StudyChoice }) {
   }
 
   const { target, base } = full.meta;
-  const word = (
-    <span lang={target.code} dir={target.dir}>
-      <WordWithReading
-        text={item.target}
-        reading={item.kind === "word" ? item.reading : undefined}
-      />
-    </span>
-  );
-  const meaning = (
-    <span lang={base.code} dir={base.dir}>
-      {item.base[0]}
-    </span>
-  );
+  const { direction } = choice;
+  const [meaning] = item.base;
+  const front = direction === "toTarget" ? meaning : item.target;
 
-  switch (choice.direction) {
-    case "toTarget":
-      return meaning;
-    case "toBase":
-      return word;
-    case "both":
-      return (
-        <span className={b.previewBoth}>
-          {word}
-          <span className={b.previewMeaning}>{meaning}</span>
+  return (
+    <div
+      className={`${b.card} ${front.length > LONG_FRONT ? b.cardLong : ""}`}
+      style={longestWord(front)}
+    >
+      {direction !== "toTarget" && (
+        <span lang={target.code} dir={target.dir}>
+          <WordWithReading
+            text={item.target}
+            reading={item.kind === "word" ? item.reading : undefined}
+          />
         </span>
-      );
-  }
+      )}
+      {direction !== "toBase" && (
+        <span
+          lang={base.code}
+          dir={base.dir}
+          className={direction === "both" ? b.cardMeaning : undefined}
+        >
+          {meaning}
+        </span>
+      )}
+    </div>
+  );
 }
+
+/** A front longer than this is set smaller: it takes several lines. */
+const LONG_FRONT = 20;
+
+/** The front's longest word, in letters, which its text size is held to, so none breaks. */
+const longestWord = (text: string) =>
+  ({
+    "--longest": Math.max(...text.split(" ").map((word) => word.length)),
+  }) as CSSProperties;

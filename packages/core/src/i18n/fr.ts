@@ -885,27 +885,10 @@ export const fr = {
       direction: "SENS",
       size: "TAILLE",
       type: "TYPE",
-      previous: "{option} précédent",
-      next: "{option} suivant",
       way: "{from} → {to}",
       both: "LES DEUX",
-      lines: {
-        due: "à revoir maintenant",
-        new: "jamais joués",
-        trouble: "les plus ratés",
-        learning: "ça ne rentre pas encore",
-        justMet: "vus une ou deux fois",
-        solid: "tu les connais",
-        missed: "ratés à ta dernière partie",
-        mixed: "tu les confonds",
-        slow: "justes, mais lents à venir",
-      },
-      noGame: "Joue d'abord une partie",
-      noneMissed: "Rien de raté à la dernière partie",
       session: "TA SESSION",
-      summary: "{deck} · {type} · {direction}",
       minutes: "ENVIRON {min, number} MIN",
-      summaryMinutes: "{summary} · ~{min, number} MIN",
       nothing: "RIEN À ÉTUDIER",
     },
     missedIn: "Ratés dans {game}",
@@ -1050,29 +1033,15 @@ export const fr = {
     title: "CARNET",
     pageTitle: "Carnet",
     focus: {
-      title: "À TRAVAILLER AUJOURD'HUI",
       kinds: {
         gap: "Phrases à trous",
         matching: "Paires à associer",
       },
       practise: "S'ENTRAÎNER",
-      nothingLessons:
-        "Rien à travailler pour l'instant. Apprends quelques mots et ceux qui valent la peine d'être travaillés apparaîtront ici chaque jour.",
-      dueTitle: "À REVOIR AUJOURD'HUI",
-      practiseDue: "S'ENTRAÎNER SUR {n, number} À REVOIR",
-      dueMeta:
-        "ENVIRON {min, number} MIN{tomorrow, plural, =0 {} other { · +# DEMAIN}}",
-      practiseDueAria:
-        "S'entraîner sur {n, plural, one {# élément à revoir} other {# éléments à revoir}}, environ {min, plural, one {# minute} other {# minutes}}.{tomorrow, plural, =0 {} one { # de plus est à revoir demain.} other { # de plus sont à revoir demain.}}",
-      dueOff:
-        "{n, plural, =0 {Rien à revoir pour le moment.} other {# à revoir.}}{tomorrow, plural, =0 {} other { +# demain.}}",
-      dueOffAria:
-        "S'ENTRAÎNER : {n, plural, =0 {rien à revoir pour le moment} other {# à revoir, et l'entraînement demande {need}}}.{tomorrow, plural, =0 {} one { # de plus est à revoir demain.} other { # de plus sont à revoir demain.}}",
       troubleTitle: "MOTS DIFFICILES · DEPUIS TOUJOURS",
       troubleRight: "{right, number} JUSTES SUR {total, number}",
       troubleMissed: "RATÉ LES {n, number} DERNIÈRES FOIS",
-      noTrouble:
-        "Pas encore de mots difficiles. Les mots que tu rates sans cesse apparaissent ici.",
+      weakSpots: "POINTS FAIBLES",
       weakTopicTitle: "THÈME LE PLUS FAIBLE",
       weakTopicSolid: "{solid, number} SOLIDES SUR {total, number}",
       weakTopicStudyAria: "Étudier : {name}",
