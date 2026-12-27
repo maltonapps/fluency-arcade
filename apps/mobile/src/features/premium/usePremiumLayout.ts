@@ -84,9 +84,9 @@ const sheet = (s: number) =>
     bestValue: {
       position: "absolute",
       top: -12,
-      right: 6,
+      right: 3,
       paddingVertical: 2,
-      paddingHorizontal: 7,
+      paddingHorizontal: 5,
       backgroundColor: colors.ink,
     },
     bestValueText: {

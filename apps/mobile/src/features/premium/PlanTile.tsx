@@ -52,7 +52,14 @@ export function PlanTile({
       </Text>
       {period === "yearly" && (
         <View style={styles.bestValue}>
-          <Text style={styles.bestValueText}>{t("bestValue")}</Text>
+          {/* One line, or it would cover the plan's name. */}
+          <Text
+            numberOfLines={1}
+            adjustsFontSizeToFit
+            style={styles.bestValueText}
+          >
+            {t("bestValue")}
+          </Text>
         </View>
       )}
     </Pressable>
