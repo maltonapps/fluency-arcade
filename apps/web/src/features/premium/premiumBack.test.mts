@@ -38,6 +38,10 @@ describe("premiumBack", () => {
       "//example.com",
       "/\\example.com",
       "/\t/example.com",
+      // Our own host, but a path that is another site as a link.
+      "/.//example.com",
+      "/..//example.com",
+      "/a/..//example.com",
       "javascript:alert(1)",
       "/premium",
       "/premium?from=/premium",

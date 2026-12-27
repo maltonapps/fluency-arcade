@@ -28,7 +28,10 @@ export function premiumBack(from: string | string[] | null | undefined) {
     return HUB;
   }
 
-  return url.pathname + url.search;
+  const back = url.pathname + url.search;
+
+  // Checked again as the link will have it: "/.//example.com" is our host's path "//example.com", another site.
+  return back.startsWith("//") ? HUB : back;
 }
 
 /** The premium screen, opened from `page` (its path and query); from the screen itself, BACK stays where it was. */
