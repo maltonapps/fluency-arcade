@@ -332,6 +332,10 @@
   background: var(--accent);
 }
 
+.areaTraining {
+  background: var(--flame);
+}
+
 /* Study mode, the Wordbook and the daily challenge share the teal of the DAILY strip. */
 .areaStudy,
 .areaDaily {
@@ -860,7 +864,7 @@
   padding: var(--half-pad) calc(22px * var(--s));
 }
 
-/* Both icons are 7 wide to 6 tall. */
+/* As tall as LESSONS' and WORDBOOK's, which are 7 wide to 6 tall. */
 .cardPair .cardIcon {
   grid-row: 1;
   grid-column: 1;
@@ -868,6 +872,11 @@
   width: auto;
   height: min(100%, calc(var(--half-icon) * 6 / 7));
   margin: 0;
+}
+
+/* The dumbbell, 9 wide to 6 tall, is as wide as theirs instead. */
+.cardPair .cardTraining .cardIcon {
+  height: min(100%, calc(var(--half-icon) * 6 / 9));
 }
 
 .cardPair .cardName {
@@ -885,6 +894,21 @@
   align-self: start;
   max-height: 100%;
   margin: 0;
+}
+
+/* TRAINING's padlock (round 80), in the chevron's place. */
+.cardLock {
+  grid-row: 1;
+  grid-column: 2;
+  align-self: start;
+  width: calc(18px * var(--s));
+  color: var(--line);
+}
+
+.cardLock > svg {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 /* ---------- Tablet portrait and phone: one column of rows ---------- */
