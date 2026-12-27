@@ -16,10 +16,12 @@ import { fonts } from "@/theme/theme";
 export function LangText({
   t,
   style,
+  readingStyle,
   ...props
 }: {
   t: Pick<LangTextValue, "text" | "lang" | "dir" | "reading">;
   style?: StyleProp<TextStyle>;
+  readingStyle?: StyleProp<TextStyle>;
 } & Omit<TextProps, "style" | "children">) {
   return (
     <Text
@@ -29,7 +31,7 @@ export function LangText({
     >
       {t.text}
       {t.reading != null && (
-        <Text style={styles.reading}>
+        <Text style={[styles.reading, readingStyle]}>
           {"\n"}
           {t.reading}
         </Text>
