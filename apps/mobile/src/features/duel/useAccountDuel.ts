@@ -25,7 +25,7 @@ export function useAccountDuel(
   // How Dance-off's difficulty has it answered, kept with its saved game (#1210).
   const answerBy = dance ? danceAnswerBy(pack, opts) : undefined;
   const kinds = promptKindsOf(minigameId, opts.direction, answerBy);
-  // A practice duel has no best, and deals only its items, already counted as missed.
+  // A practice duel has no best, and deals only its items: no due ones.
   const { best, ...account } = useReads(
     pack.meta.id,
     minigameId,
@@ -41,19 +41,19 @@ export function useAccountDuel(
   return { ...duel, answerBy };
 }
 
-/** What the account has for a duel: its best score, and the due and last missed items of the prompt `kinds` it asks. */
+/** What the account has for a duel: the last missed items of the prompt `kinds` it asks and, for a duel of the whole `pool`, its best score and due items. */
 function useReads(
   packId: string,
   minigameId: MobileRoundMinigameId,
   kinds: ReturnType<typeof promptKindsOf>,
-  enabled: boolean,
+  pool: boolean,
 ) {
   const { data: best = null } = useQuery({
     ...bestQuery(packId, minigameId),
-    enabled,
+    enabled: pool,
   });
-  const { data: due } = useQuery({ ...dueQuery(packId, kinds), enabled });
-  const { data: missed } = useQuery({ ...missedQuery(packId, kinds), enabled });
+  const { data: due } = useQuery({ ...dueQuery(packId, kinds), enabled: pool });
+  const { data: missed } = useQuery(missedQuery(packId, kinds));
 
   return { best, due, missed };
 }

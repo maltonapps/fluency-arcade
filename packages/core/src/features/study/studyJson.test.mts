@@ -32,45 +32,80 @@ const SHELF = {
   },
   trouble: {
     words: 6,
+    wordDrills: { words: 6, first: "gato.cat" },
     sentences: { "gap-guard": 2 },
     first: { words: "gato.cat", "gap-guard": "perro.dog" },
     topics: {
-      food: { words: 2, sentences: { "gap-guard": 1 }, first: {} },
+      food: {
+        words: 2,
+        wordDrills: { words: 2 },
+        sentences: { "gap-guard": 1 },
+        first: {},
+      },
     },
   },
-  learning: { words: 0, sentences: {}, first: {}, topics: {} },
+  learning: {
+    words: 0,
+    wordDrills: { words: 0 },
+    sentences: {},
+    first: {},
+    topics: {},
+  },
   justMet: {
     words: 3,
+    wordDrills: { words: 3, first: "gato.cat" },
     sentences: { "sentence-building": 1 },
     first: { words: "gato.cat", "sentence-building": "gato.cat" },
     topics: {},
   },
-  solid: { words: 0, sentences: {}, first: {}, topics: {} },
+  solid: {
+    words: 0,
+    wordDrills: { words: 0 },
+    sentences: {},
+    first: {},
+    topics: {},
+  },
   dueDecks: {
     toTarget: {
       words: 1,
+      wordDrills: { words: 1, first: "gato.cat" },
       sentences: {},
       first: { words: "gato.cat" },
       topics: {},
     },
-    toBase: { words: 0, sentences: {}, first: {}, topics: {} },
-    both: { words: 1, sentences: {}, first: { words: "gato.cat" }, topics: {} },
+    toBase: {
+      words: 0,
+      wordDrills: { words: 0 },
+      sentences: {},
+      first: {},
+      topics: {},
+    },
+    both: {
+      words: 1,
+      wordDrills: { words: 1, first: "gato.cat" },
+      sentences: {},
+      first: { words: "gato.cat" },
+      topics: {},
+    },
   },
   newDecks: {
     easy: {
       words: 10,
+      wordDrills: { words: 10, first: "perro.dog" },
       sentences: {},
       first: { words: "perro.dog" },
       topics: {},
     },
     normal: {
       words: 20,
+      wordDrills: { words: 20, first: "perro.dog" },
       sentences: {},
       first: { words: "perro.dog" },
       topics: {},
     },
     hard: {
       words: 30,
+      wordDrills: { words: 30, first: "perro.dog" },
       sentences: {},
       first: { words: "perro.dog" },
       topics: {},
@@ -78,6 +113,7 @@ const SHELF = {
   },
   lastGame: {
     words: 1,
+    wordDrills: { words: 1, first: "gato.cat" },
     sentences: {},
     first: { words: "gato.cat" },
     topics: {},
@@ -101,6 +137,7 @@ describe("studyShelfFromJson", () => {
   it("reads a deck from before TOPIC (#1245) as one with no topics", () => {
     const trouble = {
       words: SHELF.trouble.words,
+      wordDrills: SHELF.trouble.wordDrills,
       sentences: SHELF.trouble.sentences,
       first: SHELF.trouble.first,
     };
@@ -108,6 +145,20 @@ describe("studyShelfFromJson", () => {
     assert.deepEqual(studyShelfFromJson({ ...SHELF, trouble })?.trouble, {
       ...trouble,
       topics: {},
+    });
+  });
+
+  it("reads a deck from before the word drills' own count (#1394) as dealing them every item", () => {
+    const { wordDrills, ...solid } = {
+      ...SHELF.solid,
+      words: 7,
+      first: { words: "gato.cat" },
+      wordDrills: { words: 7, first: "gato.cat" },
+    };
+
+    assert.deepEqual(studyShelfFromJson({ ...SHELF, solid })?.solid, {
+      ...solid,
+      wordDrills,
     });
   });
 
@@ -153,6 +204,17 @@ describe("studyShelfFromJson", () => {
       "a LEARNING deck with no word count",
       { ...SHELF, learning: { sentences: {} } },
     ],
+    [
+      "word drills with no count",
+      { ...SHELF, solid: { ...SHELF.solid, wordDrills: { first: "a" } } },
+    ],
+    [
+      "a word drills' first card that isn't an id",
+      {
+        ...SHELF,
+        solid: { ...SHELF.solid, wordDrills: { words: 1, first: 1 } },
+      },
+    ],
     ["no JUST MET deck", { ...SHELF, justMet: undefined }],
     ["a SOLID deck with no sentence counts", { ...SHELF, solid: { words: 2 } }],
     [
@@ -188,6 +250,7 @@ describe("studyShelfFromJson", () => {
 describe("focusDeckFromJson", () => {
   const deck = {
     words: 2,
+    wordDrills: { words: 1, first: "gato.cat" },
     sentences: { "gap-guard": 1 },
     first: { words: "gato.cat" },
     topics: {},

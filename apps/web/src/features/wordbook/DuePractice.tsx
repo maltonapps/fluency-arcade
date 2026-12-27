@@ -108,10 +108,11 @@ function Practise({
         // DUE's deck in study mode opens on BOTH, a drill in the way counted here.
         const handOff = dueHandOff(pick.kind);
 
-        if (handOff) {
+        if (handOff.direction) {
           studyDirection.set(handOff.direction);
-          studyBoth.set(handOff.both);
         }
+
+        studyBoth.set(handOff.both);
       }}
       className={`${w.gold} ${b.practise}`}
       aria-label={t("wordbook.focus.practiseDueAria", {

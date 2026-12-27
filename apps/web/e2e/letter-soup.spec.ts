@@ -73,6 +73,9 @@ function lineOf(
   return undefined;
 }
 
+/** A clue's text without its spaces: Safari reads none between a meaning and the note set under it. */
+const unspaced = (text: string) => text.replace(/\s+/g, "");
+
 /** Where each clue's word hides in the pot on the page, in the clues' order. */
 async function hiddenWords(
   page: Page,
@@ -102,8 +105,9 @@ async function hiddenWords(
   return asked.map((clue) => {
     for (const { letters: hid, meaning, word } of words) {
       const cells =
-        (clue === meaning || clue === `${meaning} ${word}`) &&
-        lineOf(pot, side, hid, diagonal);
+        [meaning, `${meaning} ${word}`].some(
+          (text) => unspaced(text) === unspaced(clue),
+        ) && lineOf(pot, side, hid, diagonal);
 
       if (cells) {
         return { cells, word };

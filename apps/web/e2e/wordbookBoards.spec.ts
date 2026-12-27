@@ -71,7 +71,10 @@ test("a new account sees its first week and nothing to practise yet", async ({
   await expect(
     focus(page).getByRole("link", { name: en.lessons.title }),
   ).toHaveAttribute("href", "/study/lessons");
-  await expect(page.getByText(en.wordbook.emptyBodyLessons)).toBeVisible();
+  // In <main>: while the page streams in, React holds a second copy hidden outside it.
+  await expect(
+    page.getByRole("main").getByText(en.wordbook.emptyBodyLessons),
+  ).toBeVisible();
   await expect(page.getByRole("link", { name: en.lessons.title })).toHaveCount(
     1,
   );

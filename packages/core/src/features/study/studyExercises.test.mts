@@ -10,16 +10,18 @@ import { describe, it } from "node:test";
 
 import type { LanguagePack } from "../../packs/types.ts";
 import {
-  deckWords,
   drillPractice,
   exerciseDeal,
   exerciseFirst,
+  exerciseWords,
   playedExercise,
   sentenceCounts,
   shownExercises,
   STUDY_EXERCISES,
   studyDeckOf,
+  type StudyExercise,
 } from "./studyExercises.ts";
+import { sessionSize } from "./studyOptions.ts";
 
 const word = (id: string, retired = false) => ({
   id,
@@ -59,6 +61,18 @@ const sentencePack = {
   gaps: [gap("a"), gap("b"), gap("c"), gap("d"), gap("e"), gap("f", 12)],
   grammar: [],
   phrases: [],
+} as unknown as LanguagePack;
+
+/** The drills that ask a word itself. */
+const WORD_DRILLS = [
+  "word-strike",
+  "multiple-choice",
+  "matching-pairs",
+] as const satisfies readonly StudyExercise[];
+/** The pack with phrases p1 to p6, which no word drill can ask. */
+const phrasePack = {
+  ...sentencePack,
+  phrases: ["p1", "p2", "p3", "p4", "p5", "p6"].map((id) => word(id)),
 } as unknown as LanguagePack;
 
 describe("drillPractice", () => {
@@ -105,6 +119,7 @@ describe("drillPractice", () => {
 
 const deck = (words: number, gaps?: number, sentences?: number) => ({
   words,
+  wordDrills: { words },
   sentences: {
     ...(gaps !== undefined && { "gap-guard": gaps }),
     ...(sentences !== undefined && { "sentence-building": sentences }),
@@ -152,15 +167,20 @@ describe("exerciseDeal", () => {
     );
   });
 
-  it("deals Flashcards and the word drills as dealt", () => {
+  it("deals Flashcards words and phrases as dealt", () => {
     assert.deepEqual(
-      exerciseDeal("flashcards", sentencePack, ["g", "a", "h"], 2),
-      ["g", "a"],
+      exerciseDeal("flashcards", phrasePack, ["p1", "a", "h"], 2),
+      ["p1", "a"],
     );
-    assert.deepEqual(
-      exerciseDeal("word-strike", sentencePack, ["g", "a", "h"]),
-      ["g", "a", "h"],
-    );
+  });
+
+  it("keeps a word drill's words, in their order, before cutting to the session's size", () => {
+    for (const drill of WORD_DRILLS) {
+      assert.deepEqual(
+        exerciseDeal(drill, phrasePack, ["p1", "g", "p2", "a", "h"], 2),
+        ["g", "a"],
+      );
+    }
   });
 });
 
@@ -184,6 +204,7 @@ describe("studyDeckOf", () => {
   it("counts the deck as each exercise and keeps the first card each deals", () => {
     assert.deepEqual(studyDeckOf(sentencePack, ["g", "f", "a"]), {
       words: 3,
+      wordDrills: { words: 3, first: "g" },
       sentences: { "gap-guard": 2, "sentence-building": 1 },
       first: { words: "g", "gap-guard": "f", "sentence-building": "a" },
       topics: {},
@@ -208,6 +229,7 @@ describe("studyDeckOf", () => {
       {
         food: {
           words: 3,
+          wordDrills: { words: 3, first: "f1" },
           sentences: { "gap-guard": 2, "sentence-building": 1 },
           first: { words: "f1", "gap-guard": "f1", "sentence-building": "f0" },
         },
@@ -216,7 +238,10 @@ describe("studyDeckOf", () => {
   });
 
   it("has no first card for an empty deck", () => {
-    assert.deepEqual(studyDeckOf(sentencePack, []).first, {});
+    const empty = studyDeckOf(sentencePack, []);
+
+    assert.deepEqual(empty.first, {});
+    assert.deepEqual(empty.wordDrills, { words: 0 });
   });
 });
 
@@ -228,19 +253,63 @@ describe("exerciseFirst", () => {
     assert.equal(exerciseFirst("matching-pairs", studied), "g");
   });
 
+  it("is the first word, past a phrase, for a word drill", () => {
+    const mixed = studyDeckOf(phrasePack, ["p1", "g", "a"]);
+
+    assert.equal(exerciseFirst("flashcards", mixed), "p1");
+
+    for (const drill of WORD_DRILLS) {
+      assert.equal(exerciseFirst(drill, mixed), "g");
+    }
+  });
+
   it("is the first word a sentence drill can ask", () => {
     assert.equal(exerciseFirst("gap-guard", studied), "f");
     assert.equal(exerciseFirst("sentence-building", studied), "a");
   });
 });
 
-describe("deckWords", () => {
-  it("cuts every count to the session's size", () => {
-    assert.deepEqual(
-      deckWords(30, { "gap-guard": 25, "sentence-building": 7 }, 20),
-      deck(20, 20, 7),
-    );
-  });
+describe("a word drill's SIZE, count and deal agree", () => {
+  const words = ["a", "b", "c", "d", "e", "f", "g", "h"];
+  const phrases = ["p1", "p2", "p3", "p4", "p5", "p6"];
+
+  for (const [name, ids, asked] of [
+    [
+      "words and phrases mixed",
+      ["p1", "a", "b", "p2", "c", "d", "e", "p3", "f"],
+      6,
+    ],
+    ["words only", words, 8],
+    ["mostly phrases", [...phrases, "a", "b", "c", "d"], 4],
+    ["phrases only", phrases, 0],
+  ] as const) {
+    it(`on a deck of ${name}`, () => {
+      const studied = studyDeckOf(phrasePack, ids);
+
+      assert.equal(exerciseWords("flashcards", studied), ids.length);
+
+      for (const drill of WORD_DRILLS) {
+        const open = asked >= 5;
+
+        assert.equal(exerciseWords(drill, studied), asked);
+        assert.equal(
+          playedExercise(drill, studied),
+          open ? drill : "flashcards",
+        );
+
+        for (let chosen = 1; chosen <= ids.length; chosen++) {
+          const size = sessionSize(chosen, asked, false, drill);
+          const dealt = exerciseDeal(drill, phrasePack, ids, size);
+
+          assert.equal(new Set(dealt).size, size);
+          assert.deepEqual(
+            drillPractice(drill, phrasePack, dealt, "toBase")?.itemIds,
+            open ? dealt : undefined,
+          );
+        }
+      }
+    });
+  }
 });
 
 describe("shownExercises", () => {

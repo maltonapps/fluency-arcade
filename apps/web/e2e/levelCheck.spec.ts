@@ -203,6 +203,47 @@ for (const [pack, language] of [
   });
 }
 
+test.describe("fr-en, on a narrow phone", () => {
+  test.use({ guestPack: "fr-en", viewport: { width: 320, height: 700 } });
+
+  test("a chosen tile's tick is as big on the band's longest word as on its shortest (#1394)", async ({
+    page,
+  }) => {
+    await page.goto("/");
+
+    const chats = page.getByRole("radio", {
+      name: new RegExp(en.levelCheck.where.chats.name),
+    });
+
+    await expectHydrated(chats);
+    await chats.click();
+    await page.getByRole("button", { name: en.levelCheck.continue }).click();
+
+    const tiles = bandWords(page, 2).getByRole("button");
+
+    await expect(tiles).toHaveCount(15);
+    await page.evaluate(() => document.fonts.ready);
+
+    const texts = (await tiles.allTextContents()).sort(
+      (a, b) => a.length - b.length,
+    );
+    const tickWidth = async (text = "") => {
+      const tile = bandWords(page, 2).getByRole("button", {
+        name: text,
+        exact: true,
+      });
+
+      await tile.click();
+
+      return (await tile.locator("svg").boundingBox())?.width;
+    };
+    const short = await tickWidth(texts.at(0));
+
+    expect(short).toBeGreaterThan(0);
+    expect(await tickWidth(texts.at(-1))).toBe(short);
+  });
+});
+
 test("A new account can SKIP the level check, and then gets the hub", async ({
   page,
   context,

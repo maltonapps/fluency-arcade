@@ -235,8 +235,8 @@
 .bandTile {
   --focus-border: 3px;
 
+  position: relative;
   display: flex;
-  gap: calc(6px * var(--s));
   align-items: center;
   justify-content: center;
   height: calc(64px * var(--s));
@@ -261,8 +261,21 @@
 }
 
 .tick {
+  flex-shrink: 0;
   width: calc(12px * var(--s));
   height: calc(10px * var(--s));
+}
+
+/* On a word's tile, a badge over its corner, clear of the word: beside a long
+ * one it was squeezed, or pushed out of the tile (#1394). */
+.bandTile .tick {
+  position: absolute;
+  inset-block-start: calc(-9px * var(--s));
+  inset-inline-end: calc(-9px * var(--s));
+  box-sizing: content-box;
+  padding: calc(3px * var(--s));
+  color: #fff;
+  background: var(--ink);
 }
 
 .count {

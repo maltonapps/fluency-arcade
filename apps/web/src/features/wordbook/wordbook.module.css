@@ -738,7 +738,7 @@ a.way:hover {
   }
 
   .head {
-    gap: 12px;
+    gap: 8px 12px;
     min-height: 58px;
     padding: 8px 16px;
   }
@@ -764,13 +764,16 @@ a.way:hover {
     font-size: 15px;
   }
 
+  /* Unseen, but its width kept: the words wrap as in the closed row, so the
+   * arrow beside them doesn't move. */
   .rowOpen .meta {
-    display: none;
+    visibility: hidden;
   }
 
   .rowOpen .metaLine {
     display: block;
-    margin-top: 4px;
+    grid-row: 2;
+    grid-column: 1 / -1;
     font-size: 13px;
     color: var(--muted);
     letter-spacing: 1px;

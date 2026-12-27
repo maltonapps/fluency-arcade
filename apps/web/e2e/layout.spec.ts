@@ -53,12 +53,14 @@ import {
   seedHistory,
   sixWays,
   WORDS,
+  wrong,
 } from "./fixtures/history";
 import { expectHydrated } from "./fixtures/hydration";
 import { choosePractice, seedPractice } from "./fixtures/practice";
 import { allGood, hitBand, liveTile, onBoard, tiles } from "./fixtures/redPen";
 import { test as signedIn, testDb } from "./fixtures/signedIn";
 import { textIn } from "./fixtures/text";
+import { openRow, openWordbook, wordRow } from "./fixtures/wordbook";
 
 const messages: InterfaceText = en;
 const t = createTranslator({ locale: "en", messages });
@@ -1548,6 +1550,55 @@ const textLines = (page: Page, selector: string) =>
     return new Set([...range.getClientRects()].map((r) => Math.round(r.top)))
       .size;
   });
+
+// Each width with a word that takes a line more beside its stat than without it.
+for (const [width, wrapping] of [
+  [320, "la luz"],
+  [390, "el cajero automático"],
+] as const) {
+  signedIn(
+    `a Wordbook row's arrow turns in place at ${String(width)}px (#1394)`,
+    async ({ page, signedIn: player }) => {
+      const words = [WORDS[0], ...WORDS.filter((w) => w.target === wrapping)];
+
+      expect(words).toHaveLength(2);
+      await page.setViewportSize({ width, height: 844 });
+      // The history is seeded in the signed-in player's own pack, not this file's.
+      await page.context().addCookies([
+        {
+          name: PACK_COOKIE,
+          value: PRACTICE_PACK,
+          domain: "localhost",
+          path: "/",
+        },
+      ]);
+      await seedHistory(player.id, [
+        { daysAgo: 1, rounds: words.map((w) => wrong(w)) },
+      ]);
+      await openWordbook(page);
+      await page.evaluate(() => document.fonts.ready);
+
+      for (const { target } of words) {
+        const row = wordRow(page, target);
+        // From the row's top, so the page scrolling to the row doesn't count;
+        // both read at once, so a scroll between the reads doesn't either.
+        const place = () =>
+          row.evaluate((el) => {
+            const top = el.getBoundingClientRect().y;
+            const arrow = el.querySelector("svg")?.getBoundingClientRect();
+
+            return arrow && { x: arrow.x, y: arrow.y - top, w: arrow.width };
+          });
+        const closed = await place();
+
+        expect(closed?.w).toBeGreaterThan(0);
+        await openRow(page, target);
+        await expect(row).toHaveAttribute("aria-expanded", "true");
+        expect(await place()).toEqual(closed);
+      }
+    },
+  );
+}
 
 // The longest minigame name, Sentence building's, is played from practice.
 signedIn(
