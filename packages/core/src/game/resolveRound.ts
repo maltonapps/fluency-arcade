@@ -4,6 +4,8 @@
  * of the duel reducer (ADR 0002).
  */
 import { RULES } from "../config/game.ts";
+import { asksAll } from "../features/training/training.ts";
+import { trainingRounds } from "../features/training/trainingDraw.ts";
 import type { DuelAction, DuelState } from "./duel.ts";
 import { afterPairing, type AnimatingPair, tileState } from "./matchBoard.ts";
 import type { PlayedRound } from "./types.ts";
@@ -37,10 +39,11 @@ export function resolveRound(state: DuelState, action: Resolve): DuelState {
   }
 
   const hearts = { ...state.hearts };
-  // A daily challenge has no hearts of yours: a miss is marked and the run goes on to its last item.
   const daily = state.dailyTotal != null;
+  // A daily challenge and a training's set have no hearts of yours: a miss is marked and the run goes on to its last item.
+  const setRun = daily || state.training != null;
 
-  if (!(daily && action.loser === "you")) {
+  if (!(setRun && action.loser === "you")) {
     hearts[action.loser] = Math.max(0, hearts[action.loser] - 1);
   }
 
@@ -68,25 +71,14 @@ export function resolveRound(state: DuelState, action: Resolve): DuelState {
     round.board != null &&
     action.reason === "correct" &&
     round.board.locked.length + 1 >= round.board.pairs.length;
-  // A daily challenge has no stages: no stage band, sound or cheer, and every item keeps the starting fuse.
+  // Neither has stages: no stage band, sound or cheer, and every item keeps the starting fuse.
   const stageCleared =
-    !daily && (round.board ? boardCleared : hearts.rival === 0);
+    !setRun && (round.board ? boardCleared : hearts.rival === 0);
 
   if (stageCleared) {
     score += RULES.stageBonus;
   }
 
-  // A daily challenge ends on its last item, a story game on its last YOU line.
-  const total = state.dailyTotal ?? state.storyLines;
-  const lastItem = total != null && state.rounds.length + 1 >= total;
-  const gameOver = hearts.you === 0 || lastItem;
-  const beatsBest =
-    gameOver &&
-    !state.practice &&
-    !daily &&
-    state.storyLines == null &&
-    state.best != null &&
-    score > state.best;
   const played: PlayedRound = {
     round,
     reason: action.reason,
@@ -98,6 +90,21 @@ export function resolveRound(state: DuelState, action: Resolve): DuelState {
     atMs: Math.max(0, action.at - state.startedAt),
     stage: state.stage,
   };
+
+  const rounds = [...state.rounds, played];
+  // A daily challenge ends on its last item, a story game on its last YOU line, a training's set once every word is settled.
+  const total = state.dailyTotal ?? state.storyLines;
+  const lastItem = state.training
+    ? asksAll(state.training, state.minigame, trainingRounds(rounds))
+    : total != null && rounds.length >= total;
+  const gameOver = hearts.you === 0 || lastItem;
+  const beatsBest =
+    gameOver &&
+    !state.practice &&
+    !daily &&
+    state.storyLines == null &&
+    state.best != null &&
+    score > state.best;
 
   const fxKey = state.fxKey + 1;
   const animating: AnimatingPair[] = pairing
@@ -114,7 +121,7 @@ export function resolveRound(state: DuelState, action: Resolve): DuelState {
       ]
     : state.animating;
   // A board that goes on never stops taking picks: the pair is scored and logged now, and animates on its own.
-  const boardGoesOn = pairing != null && !stageCleared && !gameOver;
+  const boardGoesOn = pairing != null && !boardCleared && !gameOver;
   const hurtKey =
     action.loser === "you" ? fxKey : boardGoesOn ? state.hurtKey : 0;
 
@@ -123,7 +130,7 @@ export function resolveRound(state: DuelState, action: Resolve): DuelState {
     ...state,
     phase: "resolving",
     round,
-    rounds: [...state.rounds, played],
+    rounds,
     hearts,
     score,
     combo,
