@@ -11,6 +11,7 @@ import { useLocale, useTranslations } from "use-intl";
 
 import { colors, fonts } from "@/theme/theme";
 
+import { byGameStyles as b } from "./byGameStyles";
 import { LaneChart } from "./LaneChart";
 
 /**
@@ -32,18 +33,18 @@ export function ByGame({
   const from = dayDateText(lanes.firstDay, lang, t, lanes.at);
 
   return (
-    <View style={styles.byGame}>
-      <Text accessibilityRole="header" style={styles.head}>
+    <View style={b.byGame}>
+      <Text accessibilityRole="header" style={b.head}>
         {t("wordbook.card.byGame")}
       </Text>
       {lanes.games.map((g, look) => {
         const way = gameWayText(t, pack.meta, g);
 
         return (
-          <View key={gameKey(g)} style={styles.game}>
-            <View style={styles.top}>
+          <View key={gameKey(g)} style={b.game}>
+            <View style={b.top}>
               <View accessible style={styles.name}>
-                <Text style={[styles.way, g.weak && styles.weak]}>{way}</Text>
+                <Text style={[b.way, g.weak && styles.weak]}>{way}</Text>
                 <Text style={[styles.count, g.weak && styles.weak]}>
                   {t(
                     g.weak
@@ -75,24 +76,7 @@ export function ByGame({
 }
 
 const styles = StyleSheet.create({
-  byGame: { borderTopWidth: 3, borderColor: colors.ink },
-  head: {
-    paddingTop: 8,
-    paddingBottom: 2,
-    fontFamily: fonts.pixelBold,
-    fontSize: 12,
-    letterSpacing: 2,
-    color: colors.muted,
-  },
-  game: {
-    gap: 6,
-    paddingVertical: 10,
-    borderBottomWidth: 2,
-    borderColor: colors.line,
-  },
-  top: { flexDirection: "row", alignItems: "center", gap: 16 },
   name: { flex: 1, gap: 2 },
-  way: { fontFamily: fonts.words, fontSize: 16, color: colors.ink },
   count: {
     fontFamily: fonts.pixel,
     fontSize: 12,

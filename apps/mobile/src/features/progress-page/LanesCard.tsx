@@ -1,9 +1,5 @@
 import {
   type BuiltPlot,
-  rightPlot,
-  slowPlot,
-  solidPlot,
-  speedPlot,
   trendPlot,
 } from "@fluency-arcade/core/features/progress-page/chartPlots";
 import { pointText } from "@fluency-arcade/core/features/progress-page/figureText";
@@ -17,33 +13,57 @@ import { useLocale, useTranslations } from "use-intl";
 import { colors, fonts } from "@/theme/theme";
 
 import { Bars } from "./Bars";
+import { type LaneKind, LANES, ROW_GAP } from "./lanes";
+import { LockedLanes } from "./LockedLanes";
 import { DATES_H, progressStyles as p } from "./progressStyles";
 import { WeekSquares } from "./WeekSquares";
-
-/** The lanes, top to bottom, each with the plot it draws and its height (SLOW's shorter). */
-const LANES = [
-  { kind: "solid", build: solidPlot, height: 53 },
-  { kind: "right", build: rightPlot, height: 53 },
-  { kind: "speed", build: speedPlot, height: 53 },
-  { kind: "slow", build: slowPlot, height: 32 },
-] as const;
-
-/** The gap between the lanes and the dates under them. */
-const ROW_GAP = 6;
 
 /** The four lanes' room, which the first week's squares fill. */
 const LANES_H =
   LANES.reduce((h, lane) => h + lane.height, 0) + (LANES.length - 1) * ROW_GAP;
 
-/** The lanes as three columns, as the web's grid, so every lane's bars start and end alike: the names, the bars with the dates under them, the newest values; each bar a flat block while loading (`plots` null). */
+/** The lanes' names; a locked lane's is read out by its press instead. */
+function LaneNames({
+  names,
+  locked,
+}: {
+  names: Record<LaneKind, string>;
+  locked: boolean;
+}) {
+  return (
+    <View style={styles.column}>
+      {LANES.map(({ kind, height, premium }) => (
+        <View
+          key={kind}
+          accessibilityElementsHidden={locked && premium}
+          importantForAccessibility={
+            locked && premium ? "no-hide-descendants" : "auto"
+          }
+          style={[styles.cell, { height }]}
+        >
+          <Text
+            numberOfLines={1}
+            style={[styles.laneName, locked && premium && styles.lockedName]}
+          >
+            {names[kind]}
+          </Text>
+        </View>
+      ))}
+    </View>
+  );
+}
+
+/** The lanes as three columns, as the web's grid, so every lane's bars start and end alike: the names, the bars with the dates under them, the newest values; each bar a flat block while loading (`plots` null). A locked lane keeps its room, with no bars and a lock for its value. */
 function Lanes({
   names,
   plots,
   values,
+  locked,
 }: {
-  names: Record<(typeof LANES)[number]["kind"], string>;
+  names: Record<LaneKind, string>;
   plots: (BuiltPlot | "firstWeek")[] | null;
-  values: Record<(typeof LANES)[number]["kind"], string> | null;
+  values: Record<LaneKind, string> | null;
+  locked: boolean;
 }) {
   const dates = plots?.[0];
   const ends =
@@ -53,18 +73,14 @@ function Lanes({
 
   return (
     <View style={styles.columns}>
-      <View style={styles.column}>
-        {LANES.map(({ kind, height }) => (
-          <View key={kind} style={[styles.cell, { height }]}>
-            <Text numberOfLines={1} style={styles.laneName}>
-              {names[kind]}
-            </Text>
-          </View>
-        ))}
-      </View>
+      <LaneNames names={names} locked={locked} />
       <View style={[styles.column, styles.barsColumn]}>
-        {LANES.map(({ kind, height }, i) => {
+        {LANES.map(({ kind, height, premium }, i) => {
           const plot = plots?.[i];
+
+          if (locked && premium) {
+            return <View key={kind} style={[styles.noBars, { height }]} />;
+          }
 
           return plot === undefined || plot === "firstWeek" ? (
             <View key={kind} style={[p.block, { height }]} />
@@ -88,14 +104,15 @@ function Lanes({
         </View>
       </View>
       <View style={[styles.column, styles.valuesColumn]}>
-        {LANES.map(({ kind, height }) => (
+        {LANES.map(({ kind, height, premium }) => (
           <View key={kind} style={[styles.cell, { height }]}>
             <Text numberOfLines={1} style={styles.laneValue}>
-              {values?.[kind]}
+              {locked && premium ? null : values?.[kind]}
             </Text>
           </View>
         ))}
       </View>
+      {locked && <LockedLanes names={names} />}
     </View>
   );
 }
@@ -111,9 +128,11 @@ function Lanes({
 export function LanesCard({
   window,
   series,
+  locked,
 }: {
   window: ProgressWindow;
   series: ProgressSeries | null;
+  locked: boolean;
 }) {
   const t = useTranslations();
   const lang = useLocale();
@@ -141,7 +160,7 @@ export function LanesCard({
           <View style={styles.noDates} />
         </View>
       ) : (
-        <Lanes names={names} plots={plots} values={values} />
+        <Lanes names={names} plots={plots} values={values} locked={locked} />
       )}
     </View>
   );
@@ -164,5 +183,8 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: colors.ink,
   },
+  lockedName: { color: colors.muted },
+  // Where a lane's bars stand (`Bars`).
+  noBars: { borderBottomWidth: 3, borderColor: colors.ink },
   noDates: { height: DATES_H },
 });

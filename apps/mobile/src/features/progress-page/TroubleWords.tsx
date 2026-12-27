@@ -10,19 +10,22 @@ import { LangText } from "@/components/LangText";
 import { colors, fonts } from "@/theme/theme";
 
 import { findingsStyles } from "./findingsStyles";
+import { LockedTrouble } from "./LockedFindings";
 import { progressStyles as p } from "./progressStyles";
 
 /**
  * TROUBLE WORDS, as the web's: the items the account keeps missing, all
  * time, each with its target word, main meaning and how many it got right.
- * Rows are not pressable.
+ * Rows are not pressable. `locked` more follow for a free account.
  */
 export function TroubleWords({
   pack,
   trouble,
+  locked,
 }: {
   pack: LanguagePack;
   trouble: TroubleWord[];
+  locked: number;
 }) {
   const t = useTranslations();
 
@@ -37,9 +40,10 @@ export function TroubleWords({
             key={word.itemId}
             pack={pack}
             word={word}
-            last={i === trouble.length - 1}
+            last={i === trouble.length - 1 && locked === 0}
           />
         ))}
+        {locked > 0 && <LockedTrouble count={locked} />}
       </View>
     </View>
   );
