@@ -13285,5 +13285,308 @@
     "tier": 2,
     "topics": ["town"],
     "wordType": "other"
+  },
+  {
+    "id": "die-Adresse.address",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "die Adresse",
+    "base": ["address"],
+    "tier": 2,
+    "topics": ["town"]
+  },
+  {
+    "id": "das-Boot.boat",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "das Boot",
+    "base": ["boat"],
+    "tier": 2,
+    "topics": ["travel"]
+  },
+  {
+    "id": "die-Kiste.box",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "die Kiste",
+    "base": ["box (crate)"],
+    "tier": 3,
+    "topics": ["home"]
+  },
+  {
+    "id": "der-Kugelschreiber.ballpoint-pen",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "der Kugelschreiber",
+    "base": ["ballpoint pen"],
+    "tier": 2,
+    "topics": ["work"]
+  },
+  {
+    "id": "das-Radio.radio",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "das Radio",
+    "base": ["radio"],
+    "tier": 2,
+    "topics": ["home"]
+  },
+  {
+    "id": "die-Maschine.machine",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "die Maschine",
+    "base": ["machine"],
+    "tier": 3,
+    "topics": ["work"]
+  },
+  {
+    "id": "das-Datum.date",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "das Datum",
+    "base": ["date (on a calendar)"],
+    "tier": 2
+  },
+  {
+    "id": "das-Feld.field",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "das Feld",
+    "base": ["field"],
+    "tier": 2,
+    "topics": ["nature"]
+  },
+  {
+    "id": "das-Schild.sign",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "das Schild",
+    "base": ["sign (on a road or door)"],
+    "tier": 2,
+    "topics": ["town"]
+  },
+  {
+    "id": "der-Rauch.smoke",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "der Rauch",
+    "base": ["smoke"],
+    "tier": 3,
+    "topics": ["nature"]
+  },
+  {
+    "id": "der-Keks.biscuit",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "der Keks",
+    "base": ["biscuit"],
+    "tier": 2,
+    "topics": ["food"]
+  },
+  {
+    "id": "das-Loch.hole",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "das Loch",
+    "base": ["hole"],
+    "tier": 3
+  },
+  {
+    "id": "der-Flügel.wing",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "der Flügel",
+    "base": ["wing"],
+    "tier": 3,
+    "topics": ["nature"]
+  },
+  {
+    "id": "das-Gehirn.brain",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "das Gehirn",
+    "base": ["brain"],
+    "tier": 3,
+    "topics": ["body"]
+  },
+  {
+    "id": "die-Brust.chest",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "die Brust",
+    "base": ["chest (part of the body)"],
+    "tier": 3,
+    "topics": ["body"]
+  },
+  {
+    "id": "die-Wunde.wound",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "die Wunde",
+    "base": ["wound"],
+    "tier": 3,
+    "topics": ["body"]
+  },
+  {
+    "id": "die-Buchhandlung.bookshop",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "die Buchhandlung",
+    "base": ["bookshop"],
+    "tier": 2,
+    "topics": ["shopping", "town"]
+  },
+  {
+    "id": "das-Klassenzimmer.classroom",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "das Klassenzimmer",
+    "base": ["classroom"],
+    "tier": 2,
+    "topics": ["work"]
+  },
+  {
+    "id": "die-Aussicht.view",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "die Aussicht",
+    "base": ["view"],
+    "tier": 3,
+    "topics": ["travel"]
+  },
+  {
+    "id": "der-Held.hero",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "der Held",
+    "base": ["hero"],
+    "tier": 3,
+    "topics": ["people"]
+  },
+  {
+    "id": "die-Beziehung.relationship",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "die Beziehung",
+    "base": ["relationship"],
+    "tier": 3,
+    "topics": ["people"]
+  },
+  {
+    "id": "die-Ursache.cause",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "die Ursache",
+    "base": ["cause"],
+    "tier": 3
+  },
+  {
+    "id": "die-Freiheit.freedom",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "die Freiheit",
+    "base": ["freedom"],
+    "tier": 3
+  },
+  {
+    "id": "der-Wettbewerb.competition",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "der Wettbewerb",
+    "base": ["competition"],
+    "tier": 3,
+    "topics": ["free-time"]
+  },
+  {
+    "id": "das-Geräusch.sound",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "das Geräusch",
+    "base": ["sound"],
+    "tier": 3
+  },
+  {
+    "id": "der-Lärm.noise",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "der Lärm",
+    "base": ["noise (loud)"],
+    "tier": 3
+  },
+  {
+    "id": "das-Thema.topic",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "das Thema",
+    "base": ["topic"],
+    "tier": 2
+  },
+  {
+    "id": "der-Geschmack.taste",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "der Geschmack",
+    "base": ["taste"],
+    "tier": 3,
+    "topics": ["food"]
+  },
+  {
+    "id": "üben.to-practise",
+    "kind": "word",
+    "wordType": "verb",
+    "target": "üben",
+    "base": ["to practise"],
+    "tier": 2,
+    "topics": ["free-time"]
+  },
+  {
+    "id": "hinzufügen.to-add",
+    "kind": "word",
+    "wordType": "verb",
+    "target": "hinzufügen",
+    "base": ["to add"],
+    "tier": 3
+  },
+  {
+    "id": "hinfallen.to-fall-down",
+    "kind": "word",
+    "wordType": "verb",
+    "target": "hinfallen",
+    "base": ["to fall down"],
+    "tier": 3,
+    "topics": ["body"]
+  },
+  {
+    "id": "kühl.cool",
+    "kind": "word",
+    "wordType": "adjective",
+    "target": "kühl",
+    "base": ["cool (slightly cold)"],
+    "tier": 2
+  },
+  {
+    "id": "niedrig.low",
+    "kind": "word",
+    "wordType": "adjective",
+    "target": "niedrig",
+    "base": ["low"],
+    "tier": 2
+  },
+  {
+    "id": "überrascht.surprised",
+    "kind": "word",
+    "wordType": "adjective",
+    "target": "überrascht",
+    "base": ["surprised"],
+    "tier": 3
+  },
+  {
+    "id": "schrecklich.terrible",
+    "kind": "word",
+    "wordType": "adjective",
+    "target": "schrecklich",
+    "base": ["terrible"],
+    "tier": 2
   }
 ]

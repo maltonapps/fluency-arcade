@@ -1169,5 +1169,45 @@
   {
     "itemId": "ponerse.to-put-on-clothes",
     "note": "Ponerse is putting clothes on: me pongo el abrigo. Llevar is to wear them."
+  },
+  {
+    "itemId": "el-pariente.relative",
+    "note": "Un pariente is a relative (aunt, cousin), not a parent. Parents are los padres."
+  },
+  {
+    "itemId": "el-instituto.secondary-school",
+    "note": "El instituto is a secondary school (ages 12 to 16 or 18), not a college."
+  },
+  {
+    "itemId": "el-aula.classroom",
+    "note": "Feminine despite el, for the sound: el aula grande, las aulas."
+  },
+  {
+    "itemId": "el-ala.wing",
+    "note": "Feminine despite el, for the sound: el ala derecha, las alas."
+  },
+  {
+    "itemId": "la-receta.recipe",
+    "note": "Una receta is a cooking recipe and also a doctor's prescription."
+  },
+  {
+    "itemId": "el-banco.bank",
+    "note": "Un banco is a bank for money and also a bench to sit on."
+  },
+  {
+    "itemId": "la-memoria.memory",
+    "note": "La memoria is the ability to remember; a remembered event is un recuerdo."
+  },
+  {
+    "itemId": "ocurrir.to-happen",
+    "note": "Ocurrir is a slightly more formal pasar: ¿Qué ocurrió? is What happened?"
+  },
+  {
+    "itemId": "pedir-prestado.to-borrow",
+    "note": "Pedir prestado is to borrow; prestar is to lend: ¿Me prestas tu lápiz?"
+  },
+  {
+    "itemId": "grueso.thick",
+    "note": "Grueso is thick for solid things (a book, a wall); a thick liquid is espeso."
   }
 ]

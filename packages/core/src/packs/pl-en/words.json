@@ -10005,5 +10005,248 @@
     "base": ["narrow"],
     "tier": 2,
     "wordType": "adjective"
-  }
+  },
+{
+  "id": "rok.year",
+  "kind": "word",
+  "target": "rok",
+  "base": ["year"],
+  "tier": 1,
+  "wordType": "noun"
+},
+{
+  "id": "liść.leaf",
+  "kind": "word",
+  "target": "liść",
+  "base": ["leaf"],
+  "tier": 2,
+  "topics": ["nature"],
+  "wordType": "noun"
+},
+{
+  "id": "roślina.plant",
+  "kind": "word",
+  "target": "roślina",
+  "base": ["plant"],
+  "tier": 2,
+  "topics": ["nature"],
+  "wordType": "noun"
+},
+{
+  "id": "pora-roku.season",
+  "kind": "word",
+  "target": "pora roku",
+  "base": ["season (of the year)"],
+  "tier": 2,
+  "topics": ["nature"],
+  "wordType": "noun"
+},
+{
+  "id": "sport.sport",
+  "kind": "word",
+  "target": "sport",
+  "base": ["sport"],
+  "tier": 1,
+  "topics": ["free-time"],
+  "wordType": "noun"
+},
+{
+  "id": "piłka-nożna.football",
+  "kind": "word",
+  "target": "piłka nożna",
+  "base": ["football (soccer)"],
+  "tier": 2,
+  "topics": ["free-time"],
+  "wordType": "noun"
+},
+{
+  "id": "krowa.cow",
+  "kind": "word",
+  "target": "krowa",
+  "base": ["cow"],
+  "tier": 2,
+  "topics": ["nature"],
+  "wordType": "noun"
+},
+{
+  "id": "trawa.grass",
+  "kind": "word",
+  "target": "trawa",
+  "base": ["grass"],
+  "tier": 2,
+  "topics": ["nature"],
+  "wordType": "noun"
+},
+{
+  "id": "krawat.tie-clothing",
+  "kind": "word",
+  "target": "krawat",
+  "base": ["tie (clothing)"],
+  "tier": 3,
+  "topics": ["shopping"],
+  "wordType": "noun"
+},
+{
+  "id": "formularz.form-to-fill-in",
+  "kind": "word",
+  "target": "formularz",
+  "base": ["form (to fill in)"],
+  "tier": 3,
+  "topics": ["work"],
+  "wordType": "noun"
+},
+{
+  "id": "wieś.countryside",
+  "kind": "word",
+  "target": "wieś",
+  "base": ["countryside", "country (not the city)"],
+  "tier": 2,
+  "topics": ["nature"],
+  "wordType": "noun"
+},
+{
+  "id": "plac.square-in-a-town",
+  "kind": "word",
+  "target": "plac",
+  "base": ["square (in a town)"],
+  "tier": 2,
+  "topics": ["town"],
+  "wordType": "noun"
+},
+{
+  "id": "ratusz.town-hall",
+  "kind": "word",
+  "target": "ratusz",
+  "base": ["town hall"],
+  "tier": 3,
+  "topics": ["town"],
+  "wordType": "noun"
+},
+{
+  "id": "kolega.colleague",
+  "kind": "word",
+  "target": "kolega",
+  "base": ["colleague", "male friend (casual)"],
+  "tier": 1,
+  "topics": ["people"],
+  "wordType": "noun"
+},
+{
+  "id": "pisarz.writer",
+  "kind": "word",
+  "target": "pisarz",
+  "base": ["writer"],
+  "tier": 2,
+  "topics": ["people", "work"],
+  "wordType": "noun"
+},
+{
+  "id": "drużyna.team",
+  "kind": "word",
+  "target": "drużyna",
+  "base": ["team"],
+  "tier": 2,
+  "topics": ["free-time"],
+  "wordType": "noun"
+},
+{
+  "id": "opóźnienie.delay",
+  "kind": "word",
+  "target": "opóźnienie",
+  "base": ["delay"],
+  "tier": 3,
+  "topics": ["travel"],
+  "wordType": "noun"
+},
+{
+  "id": "odjazd.departure",
+  "kind": "word",
+  "target": "odjazd",
+  "base": ["departure (of a bus or train)"],
+  "tier": 3,
+  "topics": ["travel"],
+  "wordType": "noun"
+},
+{
+  "id": "niebezpieczeństwo.danger",
+  "kind": "word",
+  "target": "niebezpieczeństwo",
+  "base": ["danger"],
+  "tier": 3,
+  "wordType": "noun"
+},
+{
+  "id": "zasada.rule",
+  "kind": "word",
+  "target": "zasada",
+  "base": ["rule"],
+  "tier": 3,
+  "wordType": "noun"
+},
+{
+  "id": "wzrost.height-of-a-person",
+  "kind": "word",
+  "target": "wzrost",
+  "base": ["height (of a person)"],
+  "tier": 3,
+  "topics": ["body"],
+  "wordType": "noun"
+},
+{
+  "id": "rysować.to-draw",
+  "kind": "word",
+  "target": "rysować",
+  "targetAlt": ["narysować"],
+  "base": ["to draw"],
+  "tier": 2,
+  "topics": ["free-time"],
+  "wordType": "verb"
+},
+{
+  "id": "ćwiczyć.to-practise",
+  "kind": "word",
+  "target": "ćwiczyć",
+  "targetAlt": ["poćwiczyć"],
+  "base": ["to practise", "to exercise"],
+  "tier": 2,
+  "wordType": "verb"
+},
+{
+  "id": "studiować.to-study-at-university",
+  "kind": "word",
+  "target": "studiować",
+  "base": ["to study (at university)"],
+  "tier": 2,
+  "topics": ["work"],
+  "wordType": "verb"
+},
+{
+  "id": "cienki.thin-not-thick",
+  "kind": "word",
+  "target": "cienki",
+  "targetAlt": ["cienka"],
+  "base": ["thin (not thick)"],
+  "tier": 2,
+  "wordType": "adjective"
+},
+{
+  "id": "uczciwy.honest",
+  "kind": "word",
+  "target": "uczciwy",
+  "targetAlt": ["uczciwa"],
+  "base": ["honest"],
+  "tier": 3,
+  "topics": ["people"],
+  "wordType": "adjective"
+},
+{
+  "id": "nieśmiały.shy",
+  "kind": "word",
+  "target": "nieśmiały",
+  "targetAlt": ["nieśmiała"],
+  "base": ["shy"],
+  "tier": 3,
+  "topics": ["people"],
+  "wordType": "adjective"
+}
 ]

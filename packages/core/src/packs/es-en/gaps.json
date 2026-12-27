@@ -5164,5 +5164,136 @@
     "answer": "delgado",
     "options": ["delgado", "estrecho", "vacío"],
     "topics": ["body", "people"]
+  },
+  {
+    "id": "gap.get-off-at-next-stop",
+    "kind": "gap",
+    "tests": "bajarse.to-get-off",
+    "sentence": "Hay que ___ en la próxima parada.",
+    "translation": "You have to get off at the next stop.",
+    "answer": "bajarse",
+    "options": ["bajarse", "dormirse", "casarse"],
+    "orders": ["En la próxima parada hay que bajarse."],
+    "topics": ["travel", "town"]
+  },
+  {
+    "id": "gap.turn-left-at-crossroads-two-streets-meet",
+    "kind": "gap",
+    "tests": "el-cruce.crossroads",
+    "sentence": "Giramos a la izquierda en el ___, donde se juntan dos calles.",
+    "translation": "We turn left at the crossroads, where two streets meet.",
+    "answer": "cruce",
+    "options": ["cruce", "hueso", "cielo"],
+    "topics": ["town"]
+  },
+  {
+    "id": "gap.after-so-much-cake-my-belly-hurts",
+    "kind": "gap",
+    "tests": "la-barriga.belly",
+    "sentence": "Después de comer tanto pastel, me duele la ___.",
+    "translation": "After eating so much cake, my belly hurts.",
+    "answer": "barriga",
+    "options": ["barriga", "oreja", "uña"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.what-is-your-height-i-am-one-seventy",
+    "kind": "gap",
+    "tests": "la-altura.height",
+    "sentence": "¿Cuál es tu ___? —Mido un metro setenta.",
+    "translation": "What is your height? —I am one metre seventy.",
+    "answer": "altura",
+    "options": ["altura", "calle", "idioma"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.shop-assistant-helps-me-find-my-size",
+    "kind": "gap",
+    "tests": "el-dependiente.shop-assistant",
+    "sentence": "El ___ me ayuda a encontrar mi talla en la tienda.",
+    "translation": "The shop assistant helps me find my size in the shop.",
+    "answer": "dependiente",
+    "options": ["dependiente", "alumno", "cartero"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.pupils-wait-for-teacher-in-classroom",
+    "kind": "gap",
+    "tests": "el-aula.classroom",
+    "sentence": "Los alumnos esperan al profesor en el ___.",
+    "translation": "The pupils wait for the teacher in the classroom.",
+    "answer": "aula",
+    "options": ["aula", "mercado", "hospital"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.in-my-class-twenty-pupils-and-one-teacher",
+    "kind": "gap",
+    "tests": "el-alumno.pupil",
+    "sentence": "En mi clase hay veinte ___ y una profesora.",
+    "translation": "In my class there are twenty pupils and one teacher.",
+    "answer": "alumnos",
+    "options": ["alumnos", "edificios", "pescados"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.my-sister-fifteen-goes-to-secondary-school",
+    "kind": "gap",
+    "tests": "el-instituto.secondary-school",
+    "sentence": "Mi hermana tiene quince años y va al ___.",
+    "translation": "My sister is fifteen and goes to secondary school.",
+    "answer": "instituto",
+    "options": ["instituto", "hospital", "aeropuerto"],
+    "topics": ["town"]
+  },
+  {
+    "id": "gap.this-book-very-thick-thousand-pages",
+    "kind": "gap",
+    "tests": "grueso.thick",
+    "sentence": "Este libro es muy ___: tiene mil páginas.",
+    "translation": "This book is very thick: it has a thousand pages.",
+    "answer": "grueso",
+    "options": ["grueso", "corto", "tímido"]
+  },
+  {
+    "id": "gap.this-bridge-very-wide-four-cars-side-by-side",
+    "kind": "gap",
+    "tests": "ancho.wide",
+    "sentence": "Este puente es muy ___: caben cuatro coches uno al lado de otro.",
+    "translation": "This bridge is very wide: four cars fit side by side.",
+    "answer": "ancho",
+    "options": ["ancho", "estrecho", "sorprendido"],
+    "topics": ["town"]
+  },
+  {
+    "id": "gap.bus-every-ten-minutes",
+    "kind": "gap",
+    "tests": "cada.each",
+    "sentence": "Hay un autobús ___ diez minutos.",
+    "translation": "There is a bus every ten minutes.",
+    "answer": "cada",
+    "options": ["cada", "sin", "contra"],
+    "orders": ["Cada diez minutos hay un autobús."],
+    "topics": ["travel", "town"]
+  },
+  {
+    "id": "gap.caterpillar-can-become-butterfly",
+    "kind": "gap",
+    "tests": "convertirse.to-become",
+    "sentence": "Una oruga puede ___ en mariposa.",
+    "translation": "A caterpillar can become a butterfly.",
+    "answer": "convertirse",
+    "options": ["convertirse", "despertarse", "sentarse"],
+    "topics": ["nature"]
+  },
+  {
+    "id": "gap.ice-on-street-so-i-drive-slowly",
+    "kind": "gap",
+    "tests": "despacio.slowly",
+    "sentence": "Hay hielo en la calle, así que conduzco ___.",
+    "translation": "There is ice on the street, so I drive slowly.",
+    "answer": "despacio",
+    "options": ["despacio", "ayer", "abajo"],
+    "topics": ["town"]
   }
 ]

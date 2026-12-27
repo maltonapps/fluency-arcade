@@ -456,5 +456,89 @@
       "Would you take a picture of me?"
     ],
     "tier": 3
-  }
+  },
+{
+  "id": "phrase.what-time-is-it",
+  "kind": "phrase",
+  "target": "Która jest godzina?",
+  "base": ["What time is it?"],
+  "tier": 1
+},
+{
+  "id": "phrase.when-next-train-leaves",
+  "kind": "phrase",
+  "target": "O której odjeżdża następny pociąg?",
+  "base": ["When does the next train leave?"],
+  "tier": 2
+},
+{
+  "id": "phrase.room-available",
+  "kind": "phrase",
+  "target": "Czy są wolne pokoje?",
+  "base": ["Do you have a room available?"],
+  "tier": 2
+},
+{
+  "id": "phrase.i-have-a-headache",
+  "kind": "phrase",
+  "target": "Boli mnie głowa.",
+  "base": ["I have a headache."],
+  "tier": 2
+},
+{
+  "id": "phrase.just-a-moment",
+  "kind": "phrase",
+  "target": "Chwileczkę, proszę.",
+  "base": ["Just a moment, please."],
+  "tier": 2
+},
+{
+  "id": "phrase.i-dont-know",
+  "kind": "phrase",
+  "target": "Nie wiem.",
+  "base": ["I don't know."],
+  "tier": 1
+},
+{
+  "id": "phrase.sorry-im-late",
+  "kind": "phrase",
+  "target": "Przepraszam za spóźnienie.",
+  "base": ["Sorry I'm late."],
+  "tier": 2
+},
+{
+  "id": "phrase.enjoy-your-meal",
+  "kind": "phrase",
+  "target": "Smacznego!",
+  "base": ["Enjoy your meal."],
+  "tier": 1
+},
+{
+  "id": "phrase.congratulations",
+  "kind": "phrase",
+  "target": "Gratulacje!",
+  "base": ["Congratulations!"],
+  "tier": 2
+},
+{
+  "id": "phrase.happy-birthday",
+  "kind": "phrase",
+  "target": "Wszystkiego najlepszego z okazji urodzin!",
+  "base": ["Happy birthday!"],
+  "tier": 3
+},
+{
+  "id": "phrase.good-luck",
+  "kind": "phrase",
+  "target": "Powodzenia!",
+  "base": ["Good luck!"],
+  "tier": 2
+},
+{
+  "id": "phrase.get-well-soon",
+  "kind": "phrase",
+  "target": "Szybkiego powrotu do zdrowia!",
+  "base": ["Get well soon."],
+  "tier": 3
+}
 ]

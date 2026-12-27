@@ -1145,5 +1145,89 @@
   {
     "itemId": "열.fever",
     "note": "열 is a fever: 열이 나요. It is also the native number ten."
+  },
+  {
+    "itemId": "서비스.service",
+    "note": "서비스 is service, and also a freebie from the shop: 서비스예요 means it's on the house."
+  },
+  {
+    "itemId": "분위기.atmosphere",
+    "note": "분위기 is the mood of a place or group: 분위기가 좋아요. A person's own mood is 기분."
+  },
+  {
+    "itemId": "선배.senior",
+    "note": "선배 is someone ahead of you at school or work. Someone behind you is 후배."
+  },
+  {
+    "itemId": "놀이.game",
+    "note": "놀이 is play, such as children's games. A game with rules or a match is 게임 or 경기."
+  },
+  {
+    "itemId": "주택.house",
+    "note": "주택 is housing, like a detached house. Your own home is 집."
+  },
+  {
+    "itemId": "기름.oil",
+    "note": "기름 is oil or fat, and car fuel: 기름을 넣어요. Sesame oil is 참기름."
+  },
+  {
+    "itemId": "밭.field",
+    "note": "밭 is a dry field for vegetables or crops. A flooded rice field is 논."
+  },
+  {
+    "itemId": "고치다.fix",
+    "note": "고치다 fixes what is broken or wrong: 컴퓨터를 고쳐요. 만들다 is to make something."
+  },
+  {
+    "itemId": "눕다.lie-down",
+    "note": "눕다 is to lie down: 침대에 누워요. Sitting is 앉다; getting up is 일어나다."
+  },
+  {
+    "itemId": "넣다.put-in",
+    "note": "넣다 puts something in: 가방에 넣어요. Taking it out is 꺼내다."
+  },
+  {
+    "itemId": "가볍다.light-weight",
+    "note": "가볍다 is light in weight: 가벼운 가방. The opposite is 무겁다."
+  },
+  {
+    "itemId": "깊다.deep",
+    "note": "깊다 is deep: 깊은 물. The opposite is 얕다. Long is 길다, not 깊다."
+  },
+  {
+    "itemId": "골목.alley",
+    "note": "골목 is a small side street between buildings. A main road is 큰길."
+  },
+  {
+    "itemId": "믿다.believe",
+    "note": "믿다 is to believe or trust: 믿어요. To think is 생각하다."
+  },
+  {
+    "itemId": "숨다.hide",
+    "note": "숨다 is to hide yourself: 숨어요. To hide something else is 숨기다."
+  },
+  {
+    "itemId": "훔치다.steal",
+    "note": "훔치다 is to steal: 지갑을 훔쳤어요. The person who does it is a 도둑."
+  },
+  {
+    "itemId": "시청.city-hall",
+    "note": "시청 is city hall. It can also mean watching TV, so the context tells you."
+  },
+  {
+    "itemId": "상태.condition",
+    "note": "상태 is the condition something is in: 건강 상태. A mood is 기분."
+  },
+  {
+    "itemId": "무게.weight",
+    "note": "무게 is how heavy something is. A person's body weight is 몸무게."
+  },
+  {
+    "itemId": "조각.piece",
+    "note": "조각 is a piece, like a slice of cake, or a sculpture. A whole cake is 케이크."
+  },
+  {
+    "itemId": "환승하다.transfer",
+    "note": "환승하다 is to change lines: 2호선으로 환승해요. 갈아타다 is the everyday word."
   }
 ]

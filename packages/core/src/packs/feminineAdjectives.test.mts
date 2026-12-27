@@ -25,7 +25,7 @@ const ES: Record<string, string> = Object.fromEntries(
   cansado oscuro guapo sucio corto falso famoso vacío aburrido feo izquierdo lento cercano pesado barato sano amarillo
   abierto tímido seco caro curioso extranjero delicioso afortunado celoso agradecido generoso sabio hambriento segundo nervioso
   orgulloso contento profundo gordo cómodo ciego fresco desnudo romántico sincero atractivo positivo negativo soltero
-  moderno típico enfadado sorprendido delgado estrecho furioso valioso injusto incómodo mojado despistado distraído terco testarudo harto apretado ajustado`
+  moderno típico enfadado sorprendido delgado estrecho furioso valioso injusto incómodo mojado despistado distraído terco testarudo harto apretado ajustado grueso ancho sencillo`
     .split(/\s+/)
     .map((m) => [m, m.replace(/o$/, "a")]),
 );
@@ -118,6 +118,9 @@ const FR: Record<string, string> = {
   généreux: "généreuse",
   mortel: "mortelle",
   gris: "grise",
+  nerveux: "nerveuse",
+  joyeux: "joyeuse",
+  reconnaissant: "reconnaissante",
   mouillé: "mouillée",
 };
 
@@ -132,7 +135,7 @@ const PL: Record<string, string> = Object.fromEntries(
   ciemny specjalny szybki zaskoczony ulubiony zazdrosny główny zamknięty bogaty żywy krótki niebieski uroczy
   pusty twardy ogromny zakochany dzisiejszy podobny otwarty zdrowy świeży spokojny zielony fałszywy wygodny
   młodszy nudny gruby ostry głęboki angielski rozczarowany mrożony miły drogi tani
-  wąski kwaśny smaczny żółty brudny pyszny ciepły szeroki miękki`
+  wąski kwaśny smaczny żółty brudny pyszny ciepły szeroki miękki cienki uczciwy nieśmiały`
     .split(/\s+/)
     .map((m) => [m, m.replace(/(y|(?<=[kg])i)$/, "a").replace(/i$/, "ia")]),
 );
@@ -162,6 +165,7 @@ const packs = [
       "cuánto",
       "cuando",
       "pronto",
+      "despacio",
     ],
   },
   {

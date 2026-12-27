@@ -1382,5 +1382,69 @@
   {
     "itemId": "der-Anwalt.lawyer",
     "note": "Der Anwalt is a male lawyer; a female lawyer is die Anwältin."
+  },
+  {
+    "itemId": "der-kunde.customer",
+    "note": "Der Kunde buys from a shop or firm. A guest at a restaurant or hotel is der Gast."
+  },
+  {
+    "itemId": "die-technik.technology",
+    "note": "Die Technik is technology and also technique. A \"technical\" device is technisch."
+  },
+  {
+    "itemId": "die-chance.chance",
+    "note": "Die Chance is often an opportunity: \"Das ist deine Chance.\" Luck is das Glück."
+  },
+  {
+    "itemId": "das-fach.subject",
+    "note": "Das Fach is a school subject (Mathe ist mein Lieblingsfach) or a shelf compartment."
+  },
+  {
+    "itemId": "das-blatt.leaf",
+    "note": "Das Blatt is a leaf of a plant and a sheet of paper: ein Blatt Papier."
+  },
+  {
+    "itemId": "die-erde.earth",
+    "note": "Die Erde is the planet, the ground and soil. A country is das Land, not die Erde."
+  },
+  {
+    "itemId": "dauern.to-last",
+    "note": "Dauern needs a time: \"Es dauert eine Stunde.\" The subject is es, not a person."
+  },
+  {
+    "itemId": "teilen.to-share",
+    "note": "Teilen is to share and to divide. Sharing a flat is \"sich eine Wohnung teilen\"."
+  },
+  {
+    "itemId": "wechseln.to-change",
+    "note": "Wechseln is to swap or exchange: Geld, den Job. Changing clothes is sich umziehen."
+  },
+  {
+    "itemId": "zuhören.to-listen",
+    "note": "Zuhören needs a person in the dative: \"Ich höre dir zu.\" Hören alone is to hear."
+  },
+  {
+    "itemId": "springen.to-jump",
+    "note": "Springen is to jump; the past takes sein: \"Er ist ins Wasser gesprungen.\""
+  },
+  {
+    "itemId": "erleben.to-experience",
+    "note": "Erleben is to live through an event: \"Ich habe viel erlebt.\" It is not an experiment."
+  },
+  {
+    "itemId": "ausziehen.to-take-off",
+    "note": "Ausziehen is to take clothes off, and to move out. Moving in is einziehen."
+  },
+  {
+    "itemId": "kennenlernen.to-get-to-know",
+    "note": "Kennenlernen is to meet someone new. Kennen is to know them, wissen a fact."
+  },
+  {
+    "itemId": "die-erinnerung.memory",
+    "note": "Die Erinnerung is a memory of something past. Memory as ability is das Gedächtnis."
+  },
+  {
+    "itemId": "das-Schild.sign",
+    "note": "Das Schild is a sign; der Schild is a shield. The article changes the meaning."
   }
 ]

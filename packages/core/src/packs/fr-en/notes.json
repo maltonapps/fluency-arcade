@@ -1308,5 +1308,41 @@
   {
     "itemId": "parce-que.because",
     "note": "Parce que gives a reason, followed by a verb. Because of a noun: à cause de."
+  },
+  {
+    "itemId": "le-voleur.thief",
+    "note": "A thief is un voleur. Not le vol, which means theft or a flight."
+  },
+  {
+    "itemId": "le-vol.flight",
+    "note": "Le vol is a flight and also a theft. The thief who steals is le voleur."
+  },
+  {
+    "itemId": "le-rapport.report",
+    "note": "Un rapport is a report or a link between things: par rapport à means compared with."
+  },
+  {
+    "itemId": "le-congé.leave",
+    "note": "Un congé is time off work, like maternity leave. School holidays: les vacances."
+  },
+  {
+    "itemId": "la-pile.battery",
+    "note": "La pile is a small battery (remote, clock). A phone or car battery is une batterie."
+  },
+  {
+    "itemId": "la-panne.breakdown",
+    "note": "Une panne is a breakdown: tomber en panne is to break down, en panne out of order."
+  },
+  {
+    "itemId": "la-serviette.towel",
+    "note": "Une serviette is a towel (de bain) or a napkin (de table). A briefcase too."
+  },
+  {
+    "itemId": "excuser.to-excuse",
+    "note": "Excuser is to excuse someone. To say sorry yourself is s'excuser."
+  },
+  {
+    "itemId": "l'expérience.experience",
+    "note": "Une expérience is an experience, and also a science experiment."
   }
 ]

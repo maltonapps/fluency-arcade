@@ -13897,5 +13897,234 @@
     "tier": 2,
     "topics": ["nature"],
     "wordType": "noun"
+  },
+  {
+    "id": "너무.too-much",
+    "kind": "word",
+    "target": "너무",
+    "base": ["too (more than is good)"],
+    "tier": 1,
+    "topics": ["body"],
+    "wordType": "other"
+  },
+  {
+    "id": "먼저.first",
+    "kind": "word",
+    "target": "먼저",
+    "base": ["first (before others)"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "그리고.and",
+    "kind": "word",
+    "target": "그리고",
+    "base": ["and (joining sentences)"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "특히.especially",
+    "kind": "word",
+    "target": "특히",
+    "base": ["especially"],
+    "tier": 2,
+    "wordType": "other"
+  },
+  {
+    "id": "처음.first-time",
+    "kind": "word",
+    "target": "처음",
+    "base": ["the first time"],
+    "tier": 1,
+    "wordType": "noun"
+  },
+  {
+    "id": "마지막.last-one",
+    "kind": "word",
+    "target": "마지막",
+    "base": ["the last one"],
+    "tier": 2,
+    "wordType": "noun"
+  },
+  {
+    "id": "반.half",
+    "kind": "word",
+    "target": "반",
+    "base": ["half"],
+    "tier": 1,
+    "wordType": "noun"
+  },
+  {
+    "id": "위.above",
+    "kind": "word",
+    "target": "위",
+    "base": ["above"],
+    "tier": 1,
+    "wordType": "noun"
+  },
+  {
+    "id": "아래.below",
+    "kind": "word",
+    "target": "아래",
+    "base": ["below"],
+    "tier": 1,
+    "wordType": "noun"
+  },
+  {
+    "id": "옆.beside",
+    "kind": "word",
+    "target": "옆",
+    "base": ["beside"],
+    "tier": 1,
+    "topics": ["town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "말.horse",
+    "kind": "word",
+    "target": "말",
+    "base": ["horse"],
+    "tier": 1,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "소.cow",
+    "kind": "word",
+    "target": "소",
+    "base": ["cow"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "사자.lion",
+    "kind": "word",
+    "target": "사자",
+    "base": ["lion"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "수프.soup",
+    "kind": "word",
+    "target": "수프",
+    "base": ["soup (Western style)"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "와인.wine",
+    "kind": "word",
+    "target": "와인",
+    "base": ["wine"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "반지.ring",
+    "kind": "word",
+    "target": "반지",
+    "base": ["ring (jewellery)"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "여행-가방.suitcase",
+    "kind": "word",
+    "target": "여행 가방",
+    "base": ["suitcase"],
+    "tier": 2,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "초록색.green",
+    "kind": "word",
+    "target": "초록색",
+    "base": ["green"],
+    "tier": 1,
+    "wordType": "noun"
+  },
+  {
+    "id": "승강장.platform",
+    "kind": "word",
+    "target": "승강장",
+    "base": ["platform (at a station)"],
+    "tier": 2,
+    "topics": ["travel", "town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "삼촌.uncle",
+    "kind": "word",
+    "target": "삼촌",
+    "base": ["uncle (father's brother)"],
+    "tier": 2,
+    "topics": ["people"],
+    "wordType": "noun"
+  },
+  {
+    "id": "도둑.thief",
+    "kind": "word",
+    "target": "도둑",
+    "base": ["thief"],
+    "tier": 2,
+    "topics": ["people"],
+    "wordType": "noun"
+  },
+  {
+    "id": "짓다.build",
+    "kind": "word",
+    "target": "짓다",
+    "base": ["to build"],
+    "tier": 2,
+    "wordType": "verb"
+  },
+  {
+    "id": "빌려주다.lend",
+    "kind": "word",
+    "target": "빌려주다",
+    "base": ["to lend"],
+    "tier": 2,
+    "wordType": "verb"
+  },
+  {
+    "id": "용서하다.forgive",
+    "kind": "word",
+    "target": "용서하다",
+    "base": ["to forgive"],
+    "tier": 3,
+    "wordType": "verb"
+  },
+  {
+    "id": "보호하다.protect",
+    "kind": "word",
+    "target": "보호하다",
+    "base": ["to protect"],
+    "tier": 3,
+    "wordType": "verb"
+  },
+  {
+    "id": "정직하다.honest",
+    "kind": "word",
+    "target": "정직하다",
+    "base": ["honest"],
+    "tier": 3,
+    "topics": ["people"],
+    "wordType": "adjective"
+  },
+  {
+    "id": "자랑스럽다.proud",
+    "kind": "word",
+    "target": "자랑스럽다",
+    "base": ["proud"],
+    "tier": 3,
+    "wordType": "adjective"
   }
 ]

@@ -7050,5 +7050,124 @@
     "answer": "Verletzung",
     "options": ["Verletzung", "Wolke", "Gabel"],
     "topics": ["body"]
+  },
+  {
+    "id": "gap.what-is-your-address",
+    "kind": "gap",
+    "tests": "die-Adresse.address",
+    "sentence": "Wie ist deine ___?",
+    "translation": "What is your address?",
+    "answer": "Adresse",
+    "options": ["Adresse", "Gabel", "Wolke"],
+    "topics": ["town"]
+  },
+  {
+    "id": "gap.we-cross-lake-by-boat",
+    "kind": "gap",
+    "tests": "das-Boot.boat",
+    "sentence": "Wir fahren mit dem ___ über den See.",
+    "translation": "We cross the lake by boat.",
+    "answer": "Boot",
+    "options": ["Boot", "Bleistift", "Mantel"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.bookshop-next-to-bakery",
+    "kind": "gap",
+    "tests": "die-Buchhandlung.bookshop",
+    "sentence": "Die ___ ist neben der Bäckerei.",
+    "translation": "The bookshop is next to the bakery.",
+    "answer": "Buchhandlung",
+    "options": ["Buchhandlung", "Wolke", "Suppe"],
+    "topics": ["shopping", "town"]
+  },
+  {
+    "id": "gap.sign-says-no-parking",
+    "kind": "gap",
+    "tests": "das-Schild.sign",
+    "sentence": "Auf dem ___ steht: Parken verboten.",
+    "translation": "The sign says: no parking.",
+    "answer": "Schild",
+    "options": ["Schild", "Kuchen", "Brot"],
+    "topics": ["town"]
+  },
+  {
+    "id": "gap.after-fall-chest-hurts",
+    "kind": "gap",
+    "tests": "die-Brust.chest",
+    "sentence": "Nach dem Sturz tut mir die ___ weh.",
+    "translation": "After the fall my chest hurts.",
+    "answer": "Brust",
+    "options": ["Brust", "Wolke", "Straße"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.child-cleans-wound-with-water",
+    "kind": "gap",
+    "tests": "die-Wunde.wound",
+    "sentence": "Die Ärztin reinigt die ___ mit Wasser.",
+    "translation": "The doctor cleans the wound with water.",
+    "answer": "Wunde",
+    "options": ["Wunde", "Gabel", "Brille"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.this-biscuit-tastes-sweet",
+    "kind": "gap",
+    "tests": "der-Keks.biscuit",
+    "sentence": "Dieser ___ schmeckt sehr süß.",
+    "translation": "This biscuit tastes very sweet.",
+    "answer": "Keks",
+    "options": ["Keks", "Schuh", "Zug"],
+    "topics": ["food"]
+  },
+  {
+    "id": "gap.we-practise-german-every-day",
+    "kind": "gap",
+    "tests": "üben.to-practise",
+    "sentence": "Wir ___ jeden Tag Deutsch.",
+    "translation": "We practise German every day.",
+    "answer": "üben",
+    "options": ["üben", "schneien", "blühen"],
+    "topics": ["free-time"]
+  },
+  {
+    "id": "gap.he-fell-down-on-ice",
+    "kind": "gap",
+    "tests": "hinfallen.to-fall-down",
+    "sentence": "Auf dem Eis ist er ___.",
+    "translation": "On the ice he fell down.",
+    "answer": "hingefallen",
+    "options": ["hingefallen", "geblüht", "geschneit"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.water-in-lake-cool",
+    "kind": "gap",
+    "tests": "kühl.cool",
+    "sentence": "Das Wasser im See ist heute ziemlich ___.",
+    "translation": "The water in the lake is quite cool today.",
+    "answer": "kühl",
+    "options": ["kühl", "laut", "teuer"],
+    "topics": ["nature"]
+  },
+  {
+    "id": "gap.he-was-surprised-by-gift",
+    "kind": "gap",
+    "tests": "überrascht.surprised",
+    "sentence": "Sie war von dem Geschenk sehr ___.",
+    "translation": "She was very surprised by the gift.",
+    "answer": "überrascht",
+    "options": ["überrascht", "gebacken", "verkauft"]
+  },
+  {
+    "id": "gap.hotel-room-has-lovely-view",
+    "kind": "gap",
+    "tests": "die-Aussicht.view",
+    "sentence": "Vom Hotelzimmer hat man eine schöne ___.",
+    "translation": "From the hotel room you have a lovely view.",
+    "answer": "Aussicht",
+    "options": ["Aussicht", "Gabel", "Nudel"],
+    "topics": ["travel"]
   }
 ]

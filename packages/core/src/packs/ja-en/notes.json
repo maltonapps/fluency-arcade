@@ -1322,5 +1322,53 @@
   {
     "itemId": "痛み.pain",
     "note": "痛み is the noun, pain. The adjective is 痛い: 頭が痛い."
+  },
+  {
+    "itemId": "並ぶ.to-queue",
+    "note": "並ぶ (ならぶ) is to line up yourself, to queue. 並べる is to line things up."
+  },
+  {
+    "itemId": "夫.husband",
+    "note": "夫 is your own husband. For someone else's, say ご主人 (ごしゅじん)."
+  },
+  {
+    "itemId": "返事.reply",
+    "note": "返事 is a reply to a question or invitation: 返事をする. 答え is the answer itself."
+  },
+  {
+    "itemId": "心配.worry",
+    "note": "心配 is worry about a person or a problem. 心配しないで means don't worry."
+  },
+  {
+    "itemId": "残念.a-pity",
+    "note": "残念 is what a pity: 残念です. 悲しい is sad, a deeper feeling."
+  },
+  {
+    "itemId": "この間.the-other-day",
+    "note": "この間 (このあいだ) is the other day. 間 on its own is あいだ, between."
+  },
+  {
+    "itemId": "折る.to-fold",
+    "note": "折る (おる) folds paper or snaps a bone or stick. 曲げる bends without breaking."
+  },
+  {
+    "itemId": "許す.to-forgive",
+    "note": "許す (ゆるす) is to forgive, and also to allow. 謝る is to apologise."
+  },
+  {
+    "itemId": "逃げる.to-run-away",
+    "note": "逃げる (にげる) is to run away yourself. 逃がす is to let a bird or animal go."
+  },
+  {
+    "itemId": "覚める.to-wake-from-sleep",
+    "note": "覚める (さめる) is used as 目が覚める, to wake up. 起きる is to get up."
+  },
+  {
+    "itemId": "温度.temperature-in-general",
+    "note": "温度 is the temperature of anything, even water. 気温 is only the air outside."
+  },
+  {
+    "itemId": "アパート.flat",
+    "note": "アパート is a smaller rented flat. マンション is a larger, sturdier block."
   }
 ]

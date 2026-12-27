@@ -10358,5 +10358,201 @@
     "tier": 1,
     "topics": ["food"],
     "wordType": "noun"
+  },
+  {
+    "id": "le-chocolat.chocolate",
+    "kind": "word",
+    "target": "le chocolat",
+    "base": ["chocolate"],
+    "tier": 1,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-sourire.smile",
+    "kind": "word",
+    "target": "le sourire",
+    "base": ["smile"],
+    "tier": 2,
+    "topics": ["people"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-plafond.ceiling",
+    "kind": "word",
+    "target": "le plafond",
+    "base": ["ceiling"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "l'herbe.grass",
+    "kind": "word",
+    "target": "l'herbe",
+    "base": ["grass"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-porc.pork",
+    "kind": "word",
+    "target": "le porc",
+    "base": ["pork"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "l'océan.ocean",
+    "kind": "word",
+    "target": "l'océan",
+    "base": ["ocean"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "l'horloge.clock-wall-tower",
+    "kind": "word",
+    "target": "l'horloge",
+    "base": ["clock (on a wall or tower)"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-casquette.cap-with-a-peak",
+    "kind": "word",
+    "target": "la casquette",
+    "base": ["cap (with a peak)"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-page.page",
+    "kind": "word",
+    "target": "la page",
+    "base": ["page"],
+    "tier": 1,
+    "topics": ["free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-tâche.task",
+    "kind": "word",
+    "target": "la tâche",
+    "base": ["task"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-passe-temps.hobby",
+    "kind": "word",
+    "target": "le passe-temps",
+    "base": ["hobby", "pastime"],
+    "tier": 2,
+    "topics": ["free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-conducteur.driver",
+    "kind": "word",
+    "target": "le conducteur",
+    "base": ["driver"],
+    "tier": 2,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-voleur.thief",
+    "kind": "word",
+    "target": "le voleur",
+    "base": ["thief"],
+    "tier": 2,
+    "topics": ["people"],
+    "wordType": "noun"
+  },
+  {
+    "id": "nerveux.nervous",
+    "kind": "word",
+    "target": "nerveux",
+    "targetAlt": ["nerveuse"],
+    "base": ["nervous"],
+    "tier": 2,
+    "topics": ["people"],
+    "wordType": "adjective"
+  },
+  {
+    "id": "joyeux.cheerful",
+    "kind": "word",
+    "target": "joyeux",
+    "targetAlt": ["joyeuse"],
+    "base": ["cheerful", "joyful"],
+    "tier": 2,
+    "topics": ["people"],
+    "wordType": "adjective"
+  },
+  {
+    "id": "reconnaissant.grateful",
+    "kind": "word",
+    "target": "reconnaissant",
+    "targetAlt": ["reconnaissante"],
+    "base": ["grateful", "thankful"],
+    "tier": 3,
+    "wordType": "adjective"
+  },
+  {
+    "id": "donc.therefore",
+    "kind": "word",
+    "target": "donc",
+    "base": ["so (therefore)", "therefore"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "lentement.slowly",
+    "kind": "word",
+    "target": "lentement",
+    "base": ["slowly"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "exactement.exactly",
+    "kind": "word",
+    "target": "exactement",
+    "base": ["exactly"],
+    "tier": 2,
+    "wordType": "other"
+  },
+  {
+    "id": "reconnaître.to-recognise",
+    "kind": "word",
+    "target": "reconnaître",
+    "base": ["to recognise", "to recognize"],
+    "tier": 2,
+    "wordType": "verb"
+  },
+  {
+    "id": "cuisiner.to-cook",
+    "kind": "word",
+    "target": "cuisiner",
+    "base": ["to cook"],
+    "tier": 1,
+    "topics": ["food"],
+    "wordType": "verb"
+  },
+  {
+    "id": "se-promener.to-go-for-a-walk",
+    "kind": "word",
+    "target": "se promener",
+    "base": ["to go for a walk"],
+    "tier": 2,
+    "topics": ["free-time"],
+    "wordType": "verb"
   }
 ]
