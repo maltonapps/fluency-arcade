@@ -292,8 +292,8 @@ test.describe("fr-en, on a narrow phone", () => {
             size: parseFloat(getComputedStyle(tile).fontSize),
             inside:
               text.width > 0 &&
-              text.left >= box.left &&
-              text.right <= box.right,
+              text.left >= box.left + tile.clientLeft &&
+              text.right <= box.right - tile.clientLeft,
             tile: [box.x - grid.x, box.y - grid.y, box.width, box.height].map(
               Math.round,
             ),
