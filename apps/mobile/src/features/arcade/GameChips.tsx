@@ -1,4 +1,5 @@
 import { AVALANCHE } from "@fluency-arcade/core/config/game";
+import { ROAD_SIGNS } from "@fluency-arcade/core/config/roadSigns";
 import {
   wordbiesHowToSteps,
   wordbiesMode,
@@ -90,6 +91,24 @@ export function WordbiesChips({ pack }: { pack: LanguagePack }) {
       language={useLanguageChip(pack)}
       steps={wordbiesHowToSteps(wordbiesMode(difficulty)).map((key) => t(key))}
       rules={[t("wordbies.howTo.rule")]}
+    />
+  );
+}
+
+/** Road signs' row (#1452): difficulty, which sets the sign time and whether two signs pass. Its HOW TO PLAY is the web's steps and rule at that difficulty, in words. */
+export function SignChips() {
+  const t = useTranslations();
+  const two = ROAD_SIGNS.signs[useSettings().difficultyFor("road-signs")] > 1;
+
+  return (
+    <ReadyChips
+      difficulty={useDifficultyChip("road-signs")}
+      steps={[
+        t(two ? "roadSigns.howTo.stepReadHard" : "roadSigns.howTo.stepRead"),
+        t(two ? "roadSigns.howTo.stepPickHard" : "roadSigns.howTo.stepPick"),
+        t("roadSigns.howTo.stepFaster"),
+      ]}
+      rules={[t(two ? "roadSigns.howTo.ruleHard" : "roadSigns.howTo.rule")]}
     />
   );
 }

@@ -84,6 +84,7 @@ const NOTHING: StoredStrings = {
     "typing-race": null,
     listening: null,
     numbers: null,
+    "road-signs": null,
   },
   studyTopic: {},
   lessonsDone: {},

@@ -3,13 +3,19 @@ import { padScore } from "@fluency-arcade/core/game/duel";
 import type { Difficulty } from "@fluency-arcade/core/game/types";
 
 import type { Translator } from "../../game/minigames/minigameName.ts";
-import type { AppArcadeGame } from "../../game/minigames/mobileMinigames.ts";
+import {
+  type AppArcadeGame,
+  isMinigameId,
+  type MobileMinigameId,
+} from "../../game/minigames/mobileMinigames.ts";
 
-/** Where a game's ARCADE card goes: a Wordbies run, or the minigame's ready screen. */
+/** Where a game's ARCADE card goes: the minigame's ready screen, or the own route of a game that isn't one (a Wordbies or Road signs run). */
 export const arcadeRoute = (
   game: AppArcadeGame,
-): "/wordbies" | `/play/${AppArcadeGame}` =>
-  game === "wordbies" ? "/wordbies" : `/play/${game}`;
+):
+  | `/play/${Extract<AppArcadeGame, MobileMinigameId>}`
+  | `/${Exclude<AppArcadeGame, MobileMinigameId>}` =>
+  isMinigameId(game) ? `/play/${game}` : `/${game}`;
 
 /** A card's BEST plate: an account's best as four digits, Typing race's as its words per minute. */
 export const bestPlate = (
@@ -35,6 +41,8 @@ export function cardText(
       return [t("modes.listening"), t("arcadePage.lines.listening")];
     case "numbers":
       return [t("modes.numbers"), t("arcadePage.lines.numbers")];
+    case "road-signs":
+      return [t("roadSigns.title"), t("arcadePage.lines.road-signs")];
   }
 }
 
