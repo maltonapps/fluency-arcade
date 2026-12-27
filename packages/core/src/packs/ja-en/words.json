@@ -11215,5 +11215,264 @@
     "base": ["to bring (a thing)"],
     "tier": 2,
     "wordType": "verb"
+  },
+  {
+    "id": "屋根.roof",
+    "kind": "word",
+    "target": "屋根",
+    "reading": "やね",
+    "base": ["roof"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "ドレス.dress-clothing",
+    "kind": "word",
+    "target": "ドレス",
+    "base": ["dress (clothing)"],
+    "tier": 3,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "ラジオ.radio",
+    "kind": "word",
+    "target": "ラジオ",
+    "base": ["radio"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "穴.hole",
+    "kind": "word",
+    "target": "穴",
+    "reading": "あな",
+    "base": ["hole"],
+    "tier": 2,
+    "wordType": "noun"
+  },
+  {
+    "id": "影.shadow",
+    "kind": "word",
+    "target": "影",
+    "reading": "かげ",
+    "base": ["shadow"],
+    "tier": 3,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "看板.shop-sign",
+    "kind": "word",
+    "target": "看板",
+    "reading": "かんばん",
+    "base": ["sign (outside a shop)"],
+    "tier": 3,
+    "topics": ["town", "shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "賞.prize",
+    "kind": "word",
+    "target": "賞",
+    "reading": "しょう",
+    "base": ["prize", "award"],
+    "tier": 3,
+    "wordType": "noun"
+  },
+  {
+    "id": "脳.brain",
+    "kind": "word",
+    "target": "脳",
+    "reading": "のう",
+    "base": ["brain"],
+    "tier": 3,
+    "topics": ["body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "嵐.storm",
+    "kind": "word",
+    "target": "嵐",
+    "reading": "あらし",
+    "base": ["storm"],
+    "tier": 3,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "地面.ground",
+    "kind": "word",
+    "target": "地面",
+    "reading": "じめん",
+    "base": ["ground (the earth's surface)"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "本屋.bookshop",
+    "kind": "word",
+    "target": "本屋",
+    "reading": "ほんや",
+    "base": ["bookshop", "bookstore"],
+    "tier": 1,
+    "topics": ["town", "shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "試着室.fitting-room",
+    "kind": "word",
+    "target": "試着室",
+    "reading": "しちゃくしつ",
+    "base": ["fitting room"],
+    "tier": 3,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "歩道.pavement",
+    "kind": "word",
+    "target": "歩道",
+    "reading": "ほどう",
+    "base": ["pavement (for walking)", "sidewalk"],
+    "tier": 3,
+    "topics": ["town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "海岸.seashore",
+    "kind": "word",
+    "target": "海岸",
+    "reading": "かいがん",
+    "base": ["seashore", "coast"],
+    "tier": 2,
+    "topics": ["nature", "travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "国境.border-between-countries",
+    "kind": "word",
+    "target": "国境",
+    "reading": "こっきょう",
+    "base": ["border (between countries)"],
+    "tier": 3,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "作家.writer",
+    "kind": "word",
+    "target": "作家",
+    "reading": "さっか",
+    "base": ["writer", "author"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "王様.king",
+    "kind": "word",
+    "target": "王様",
+    "reading": "おうさま",
+    "base": ["king"],
+    "tier": 2,
+    "topics": ["people"],
+    "wordType": "noun"
+  },
+  {
+    "id": "豚.pig",
+    "kind": "word",
+    "target": "豚",
+    "reading": "ぶた",
+    "base": ["pig"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "嘘.lie-untrue",
+    "kind": "word",
+    "target": "嘘",
+    "reading": "うそ",
+    "base": ["lie (something untrue)"],
+    "tier": 2,
+    "wordType": "noun"
+  },
+  {
+    "id": "冗談.joke",
+    "kind": "word",
+    "target": "冗談",
+    "reading": "じょうだん",
+    "base": ["joke"],
+    "tier": 2,
+    "wordType": "noun"
+  },
+  {
+    "id": "楽しむ.to-enjoy",
+    "kind": "word",
+    "target": "楽しむ",
+    "reading": "たのしむ",
+    "base": ["to enjoy"],
+    "tier": 2,
+    "wordType": "verb"
+  },
+  {
+    "id": "祝う.to-celebrate",
+    "kind": "word",
+    "target": "祝う",
+    "reading": "いわう",
+    "base": ["to celebrate"],
+    "tier": 2,
+    "wordType": "verb"
+  },
+  {
+    "id": "盗む.to-steal",
+    "kind": "word",
+    "target": "盗む",
+    "reading": "ぬすむ",
+    "base": ["to steal"],
+    "tier": 3,
+    "wordType": "verb"
+  },
+  {
+    "id": "稼ぐ.to-earn-money",
+    "kind": "word",
+    "target": "稼ぐ",
+    "reading": "かせぐ",
+    "base": ["to earn (money)"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "verb"
+  },
+  {
+    "id": "並ぶ.to-queue",
+    "kind": "word",
+    "target": "並ぶ",
+    "reading": "ならぶ",
+    "base": ["to queue", "to line up (oneself)"],
+    "tier": 2,
+    "wordType": "verb"
+  },
+  {
+    "id": "新鮮.fresh",
+    "kind": "word",
+    "target": "新鮮",
+    "reading": "しんせん",
+    "base": ["fresh (of food)"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "adjective"
+  },
+  {
+    "id": "賢い.clever",
+    "kind": "word",
+    "target": "賢い",
+    "reading": "かしこい",
+    "base": ["clever", "smart (intelligent)"],
+    "tier": 3,
+    "wordType": "adjective"
   }
 ]

@@ -470,5 +470,96 @@
       "Would you take a picture of me?"
     ],
     "tier": 3
+  },
+  {
+    "id": "phrase.what-time-is-it",
+    "kind": "phrase",
+    "target": "¿Qué hora es?",
+    "base": ["What time is it?"],
+    "tier": 1
+  },
+  {
+    "id": "phrase.when-does-next-train-leave",
+    "kind": "phrase",
+    "target": "¿Cuándo sale el próximo tren?",
+    "base": ["When does the next train leave?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.room-available",
+    "kind": "phrase",
+    "target": "¿Tiene una habitación libre?",
+    "base": ["Do you have a room available?", "Do you have a free room?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.i-have-a-headache",
+    "kind": "phrase",
+    "target": "Me duele la cabeza.",
+    "base": ["I have a headache.", "My head hurts."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.just-a-moment",
+    "kind": "phrase",
+    "target": "Un momento, por favor.",
+    "base": ["Just a moment, please."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.i-dont-know",
+    "kind": "phrase",
+    "target": "No lo sé.",
+    "base": ["I don't know."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.sorry-i-am-late",
+    "kind": "phrase",
+    "target": "Perdone el retraso.",
+    "base": ["Sorry I'm late.", "Sorry for the delay."],
+    "tier": 3
+  },
+  {
+    "id": "phrase.enjoy-your-meal",
+    "kind": "phrase",
+    "target": "¡Que aproveche!",
+    "base": ["Enjoy your meal.", "Enjoy your food."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.congratulations",
+    "kind": "phrase",
+    "target": "¡Enhorabuena!",
+    "base": ["Congratulations!"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.happy-birthday",
+    "kind": "phrase",
+    "target": "¡Feliz cumpleaños!",
+    "base": ["Happy birthday!"],
+    "tier": 1
+  },
+  {
+    "id": "phrase.good-luck",
+    "kind": "phrase",
+    "target": "¡Buena suerte!",
+    "base": ["Good luck!"],
+    "tier": 1
+  },
+  {
+    "id": "phrase.get-well-soon",
+    "kind": "phrase",
+    "target": "¡Que se mejore pronto!",
+    "base": ["Get well soon."],
+    "tier": 3
+  },
+  {
+    "id": "phrase.long-time-no-see",
+    "kind": "phrase",
+    "target": "¡Cuánto tiempo sin verle!",
+    "base": ["Long time no see."],
+    "tier": 3
   }
 ]

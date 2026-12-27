@@ -465,5 +465,82 @@
       "Would you take a picture of me?"
     ],
     "tier": 3
+  },
+  {
+    "id": "phrase.what-time-is-it",
+    "kind": "phrase",
+    "target": "今何時ですか？",
+    "base": ["What time is it?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.when-next-train",
+    "kind": "phrase",
+    "target": "次の電車は何時ですか？",
+    "base": ["What time is the next train?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.room-available",
+    "kind": "phrase",
+    "target": "空いている部屋はありますか？",
+    "base": ["Do you have a room available?"],
+    "tier": 3
+  },
+  {
+    "id": "phrase.have-a-headache",
+    "kind": "phrase",
+    "target": "頭が痛いです。",
+    "base": ["I have a headache."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.just-a-moment",
+    "kind": "phrase",
+    "target": "少々お待ちください。",
+    "base": ["Just a moment, please."],
+    "tier": 3
+  },
+  {
+    "id": "phrase.sorry-im-late",
+    "kind": "phrase",
+    "target": "遅れてすみません。",
+    "base": ["Sorry I'm late."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.congratulations",
+    "kind": "phrase",
+    "target": "おめでとうございます。",
+    "base": ["Congratulations!"],
+    "tier": 1
+  },
+  {
+    "id": "phrase.happy-birthday",
+    "kind": "phrase",
+    "target": "お誕生日おめでとうございます。",
+    "base": ["Happy birthday!"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.good-luck",
+    "kind": "phrase",
+    "target": "頑張ってください。",
+    "base": ["Good luck!"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.get-well-soon",
+    "kind": "phrase",
+    "target": "お大事に。",
+    "base": ["Get well soon."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.long-time-no-see",
+    "kind": "phrase",
+    "target": "お久しぶりです。",
+    "base": ["Long time no see."],
+    "tier": 2
   }
 ]

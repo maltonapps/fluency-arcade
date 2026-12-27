@@ -10558,5 +10558,197 @@
     "tier": 2,
     "topics": ["nature"],
     "wordType": "noun"
+  },
+  {
+    "id": "grueso.thick",
+    "kind": "word",
+    "target": "grueso",
+    "targetAlt": ["gruesa"],
+    "base": ["thick (not thin)"],
+    "tier": 3,
+    "wordType": "adjective"
+  },
+  {
+    "id": "ancho.wide",
+    "kind": "word",
+    "target": "ancho",
+    "targetAlt": ["ancha"],
+    "base": ["wide"],
+    "tier": 2,
+    "topics": ["town"],
+    "wordType": "adjective"
+  },
+  {
+    "id": "sencillo.simple",
+    "kind": "word",
+    "target": "sencillo",
+    "targetAlt": ["sencilla"],
+    "base": ["simple"],
+    "tier": 3,
+    "wordType": "adjective"
+  },
+  {
+    "id": "cada.each",
+    "kind": "word",
+    "target": "cada",
+    "base": ["each", "every"],
+    "tier": 2,
+    "wordType": "other"
+  },
+  {
+    "id": "despacio.slowly",
+    "kind": "word",
+    "target": "despacio",
+    "base": ["slowly"],
+    "tier": 2,
+    "wordType": "other"
+  },
+  {
+    "id": "exactamente.exactly",
+    "kind": "word",
+    "target": "exactamente",
+    "base": ["exactly"],
+    "tier": 3,
+    "wordType": "other"
+  },
+  {
+    "id": "por-desgracia.unfortunately",
+    "kind": "word",
+    "target": "por desgracia",
+    "base": ["unfortunately"],
+    "tier": 3,
+    "wordType": "other"
+  },
+  {
+    "id": "por-lo-tanto.therefore",
+    "kind": "word",
+    "target": "por lo tanto",
+    "base": ["therefore"],
+    "tier": 3,
+    "wordType": "other"
+  },
+  {
+    "id": "bajarse.to-get-off",
+    "kind": "word",
+    "target": "bajarse",
+    "base": ["to get off (a bus or train)"],
+    "tier": 2,
+    "topics": ["travel"],
+    "wordType": "verb"
+  },
+  {
+    "id": "pedir-prestado.to-borrow",
+    "kind": "word",
+    "target": "pedir prestado",
+    "base": ["to borrow"],
+    "tier": 2,
+    "wordType": "verb"
+  },
+  {
+    "id": "convertirse.to-become",
+    "kind": "word",
+    "target": "convertirse",
+    "base": ["to become"],
+    "tier": 3,
+    "wordType": "verb"
+  },
+  {
+    "id": "el-cruce.crossroads",
+    "kind": "word",
+    "target": "el cruce",
+    "base": ["crossroads"],
+    "tier": 3,
+    "topics": ["town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-alumno.pupil",
+    "kind": "word",
+    "target": "el alumno",
+    "base": ["pupil"],
+    "tier": 2,
+    "topics": ["work", "people"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-aula.classroom",
+    "kind": "word",
+    "target": "el aula",
+    "base": ["classroom"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-barriga.belly",
+    "kind": "word",
+    "target": "la barriga",
+    "base": ["belly"],
+    "tier": 2,
+    "topics": ["body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-objetivo.goal-aim",
+    "kind": "word",
+    "target": "el objetivo",
+    "base": ["goal (an aim)"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-sentimiento.feeling",
+    "kind": "word",
+    "target": "el sentimiento",
+    "base": ["feeling (emotion)"],
+    "tier": 3,
+    "topics": ["people"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-competicion.competition",
+    "kind": "word",
+    "target": "la competición",
+    "base": ["competition"],
+    "tier": 3,
+    "topics": ["free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-instituto.secondary-school",
+    "kind": "word",
+    "target": "el instituto",
+    "base": ["secondary school"],
+    "tier": 2,
+    "topics": ["town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-dependiente.shop-assistant",
+    "kind": "word",
+    "target": "el dependiente",
+    "base": ["shop assistant"],
+    "tier": 2,
+    "topics": ["shopping", "work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-pariente.relative",
+    "kind": "word",
+    "target": "el pariente",
+    "base": ["relative (family member)"],
+    "tier": 2,
+    "topics": ["people"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-altura.height",
+    "kind": "word",
+    "target": "la altura",
+    "base": ["height"],
+    "tier": 2,
+    "topics": ["body"],
+    "wordType": "noun"
   }
 ]

@@ -4804,5 +4804,105 @@
     "answer": "dessiner",
     "options": ["dessiner", "nager", "fermer"],
     "topics": ["free-time"]
+  },
+  {
+    "id": "gap.supermarket-buy-bar-of-chocolate",
+    "kind": "gap",
+    "tests": "le-chocolat.chocolate",
+    "sentence": "Au supermarché, j'achète une tablette de ___.",
+    "translation": "At the supermarket, I buy a bar of chocolate.",
+    "answer": "chocolat",
+    "options": ["chocolat", "lunettes", "pluie"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.very-hot-buy-cap-at-shop",
+    "kind": "gap",
+    "tests": "la-casquette.cap-with-a-peak",
+    "sentence": "Il fait très chaud, alors j'achète une ___ au magasin.",
+    "translation": "It is very hot, so I buy a cap at the shop.",
+    "answer": "casquette",
+    "options": ["casquette", "botte", "écharpe"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.at-office-many-tasks-before-tonight",
+    "kind": "gap",
+    "tests": "la-tâche.task",
+    "sentence": "Au bureau, j'ai beaucoup de ___ à finir avant ce soir.",
+    "translation": "At the office, I have a lot of tasks to finish before tonight.",
+    "answer": "tâches",
+    "options": ["tâches", "nuages", "montagnes"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.bus-driver-says-hello-when-we-get-on",
+    "kind": "gap",
+    "tests": "le-conducteur.driver",
+    "sentence": "Le ___ du bus nous dit bonjour quand nous montons.",
+    "translation": "The bus driver says hello to us when we get on.",
+    "answer": "conducteur",
+    "options": ["conducteur", "chocolat", "plafond"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.thief-took-my-bag-metro",
+    "kind": "gap",
+    "tests": "le-voleur.thief",
+    "sentence": "Le ___ a pris mon sac dans le métro.",
+    "translation": "The thief took my bag on the metro.",
+    "answer": "voleur",
+    "options": ["voleur", "horloge", "herbe"],
+    "topics": ["town"]
+  },
+  {
+    "id": "gap.late-so-we-go-home",
+    "kind": "gap",
+    "tests": "donc.therefore",
+    "sentence": "Il est tard, ___ nous rentrons à la maison.",
+    "translation": "It is late, so we are going home.",
+    "answer": "donc",
+    "options": ["donc", "avant", "pendant"],
+    "topics": ["home"]
+  },
+  {
+    "id": "gap.old-man-walks-slowly-street",
+    "kind": "gap",
+    "tests": "lentement.slowly",
+    "sentence": "Le vieil homme marche très ___ dans la rue.",
+    "translation": "The old man walks very slowly along the street.",
+    "answer": "lentement",
+    "options": ["lentement", "hier", "jamais"],
+    "topics": ["town"]
+  },
+  {
+    "id": "gap.sunday-like-cook-whole-family",
+    "kind": "gap",
+    "tests": "cuisiner.to-cook",
+    "sentence": "Le dimanche, j'aime ___ pour toute ma famille.",
+    "translation": "On Sundays, I like to cook for my whole family.",
+    "answer": "cuisiner",
+    "options": ["cuisiner", "fermer", "dormir"],
+    "topics": ["food"]
+  },
+  {
+    "id": "gap.after-lunch-we-like-go-for-walk-park",
+    "kind": "gap",
+    "tests": "se-promener.to-go-for-a-walk",
+    "sentence": "Après le déjeuner, nous aimons nous ___ dans le parc.",
+    "translation": "After lunch, we like to go for a walk in the park.",
+    "answer": "promener",
+    "options": ["promener", "doucher", "réveiller"],
+    "topics": ["free-time"]
+  },
+  {
+    "id": "gap.before-exam-paul-nervous-cannot-sleep",
+    "kind": "gap",
+    "tests": "nerveux.nervous",
+    "sentence": "Avant l'examen, Paul est très ___ et ne peut pas dormir.",
+    "translation": "Before the exam, Paul is very nervous and cannot sleep.",
+    "answer": "nerveux",
+    "options": ["nerveux", "jaune", "carré"],
+    "topics": ["work"]
   }
 ]

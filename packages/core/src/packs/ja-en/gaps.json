@@ -5760,5 +5760,372 @@
     "options": ["持ってきて", "着替えて", "眠って"],
     "topics": ["food"],
     "tiles": ["明日", "は", "水", "と", "お弁当", "を", "持ってきて", "ください。"]
+  },
+  {
+    "id": "gap.bought-magazine-bookshop-front-of-station",
+    "kind": "gap",
+    "tests": "本屋.bookshop",
+    "sentence": "駅の前の___で雑誌を買いました。",
+    "translation": "I bought a magazine at the bookshop in front of the station.",
+    "answer": "本屋",
+    "options": ["本屋", "雨", "歯"],
+    "topics": ["town"],
+    "tiles": [
+      "駅",
+      "の",
+      "前",
+      "の",
+      "本屋",
+      "で",
+      "雑誌",
+      "を",
+      "買いました。"
+    ]
+  },
+  {
+    "id": "gap.dangerous-please-walk-on-pavement",
+    "kind": "gap",
+    "tests": "歩道.pavement",
+    "sentence": "危ないので、___を歩いてください。",
+    "translation": "It's dangerous, so please walk on the pavement.",
+    "answer": "歩道",
+    "options": ["歩道", "歯", "猫"],
+    "topics": ["town"],
+    "tiles": ["危ないので、", "歩道", "を", "歩いて", "ください。"]
+  },
+  {
+    "id": "gap.rain-started-waited-under-roof",
+    "kind": "gap",
+    "tests": "屋根.roof",
+    "sentence": "雨が降ってきたので、___の下で待ちました。",
+    "translation": "It started to rain, so I waited under the roof.",
+    "answer": "屋根",
+    "options": ["屋根", "魚", "歯"],
+    "topics": ["home"],
+    "tiles": [
+      "雨",
+      "が",
+      "降って",
+      "きた",
+      "ので、",
+      "屋根",
+      "の",
+      "下",
+      "で",
+      "待ちました。"
+    ]
+  },
+  {
+    "id": "gap.sign-in-front-of-shop-says-closed",
+    "kind": "gap",
+    "tests": "看板.shop-sign",
+    "sentence": "店の前の___に「本日休み」と書いてあります。",
+    "translation": "The sign in front of the shop says \"Closed today\".",
+    "answer": "看板",
+    "options": ["看板", "雨", "歯"],
+    "topics": ["shopping"],
+    "tiles": [
+      "店",
+      "の",
+      "前",
+      "の",
+      "看板",
+      "に",
+      "「本日休み」",
+      "と",
+      "書いてあります。"
+    ]
+  },
+  {
+    "id": "gap.tried-on-clothes-in-fitting-room",
+    "kind": "gap",
+    "tests": "試着室.fitting-room",
+    "sentence": "服を買う前に、___で着てみました。",
+    "translation": "Before buying the clothes, I tried them on in the fitting room.",
+    "answer": "試着室",
+    "options": ["試着室", "橋", "歯"],
+    "topics": ["shopping"],
+    "tiles": [
+      "服",
+      "を",
+      "買う",
+      "前",
+      "に、",
+      "試着室",
+      "で",
+      "着て",
+      "みました。"
+    ]
+  },
+  {
+    "id": "gap.train-crosses-border-at-night",
+    "kind": "gap",
+    "tests": "国境.border-between-countries",
+    "sentence": "電車は夜に___を越えます。",
+    "translation": "The train crosses the border at night.",
+    "answer": "国境",
+    "options": ["国境", "猫", "歯"],
+    "topics": ["travel"],
+    "tiles": ["電車", "は", "夜", "に", "国境", "を", "越えます。"]
+  },
+  {
+    "id": "gap.walked-along-seashore-with-family",
+    "kind": "gap",
+    "tests": "海岸.seashore",
+    "sentence": "夏に家族と___を散歩しました。",
+    "translation": "In summer I took a walk along the seashore with my family.",
+    "answer": "海岸",
+    "options": ["海岸", "歯", "雨"],
+    "topics": ["travel"],
+    "tiles": ["夏", "に", "家族", "と", "海岸", "を", "散歩しました。"]
+  },
+  {
+    "id": "gap.he-is-famous-writer-many-books",
+    "kind": "gap",
+    "tests": "作家.writer",
+    "sentence": "彼は有名な___で、たくさん本を書きました。",
+    "translation": "He is a famous writer and has written many books.",
+    "answer": "作家",
+    "options": ["作家", "歯", "雨"],
+    "topics": ["work"],
+    "tiles": [
+      "彼",
+      "は",
+      "有名な",
+      "作家",
+      "で、",
+      "たくさん",
+      "本",
+      "を",
+      "書きました。"
+    ]
+  },
+  {
+    "id": "gap.long-ago-kind-king-in-this-country",
+    "kind": "gap",
+    "tests": "王様.king",
+    "sentence": "むかしむかし、この国には優しい___がいました。",
+    "translation": "Long, long ago, there was a kind king in this country.",
+    "answer": "王様",
+    "options": ["王様", "窓", "雨"],
+    "topics": ["people"],
+    "tiles": [
+      "むかしむかし、",
+      "この",
+      "国",
+      "に",
+      "は",
+      "優しい",
+      "王様",
+      "が",
+      "いました。"
+    ]
+  },
+  {
+    "id": "gap.saw-pigs-and-cows-on-farm",
+    "kind": "gap",
+    "tests": "豚.pig",
+    "sentence": "農場で___と牛を見ました。",
+    "translation": "I saw pigs and cows on the farm.",
+    "answer": "豚",
+    "options": ["豚", "雨", "歯"],
+    "topics": ["nature"],
+    "tiles": ["農場", "で", "豚", "と", "牛", "を", "見ました。"]
+  },
+  {
+    "id": "gap.he-told-a-lie-everyone-angry",
+    "kind": "gap",
+    "tests": "嘘.lie-untrue",
+    "sentence": "彼は___をついたので、みんなに怒られました。",
+    "translation": "He told a lie, so everyone got angry with him.",
+    "answer": "嘘",
+    "options": ["嘘", "歯", "雨"],
+    "tiles": [
+      "彼",
+      "は",
+      "嘘",
+      "を",
+      "ついた",
+      "ので、",
+      "みんな",
+      "に",
+      "怒られました。"
+    ]
+  },
+  {
+    "id": "gap.everyone-laughed-at-teachers-joke",
+    "kind": "gap",
+    "tests": "冗談.joke",
+    "sentence": "先生の___を聞いて、みんなが笑いました。",
+    "translation": "Everyone laughed when they heard the teacher's joke.",
+    "answer": "冗談",
+    "options": ["冗談", "歯", "窓"],
+    "tiles": [
+      "先生",
+      "の",
+      "冗談",
+      "を",
+      "聞いて、",
+      "みんな",
+      "が",
+      "笑いました。"
+    ]
+  },
+  {
+    "id": "gap.hole-in-my-sock",
+    "kind": "gap",
+    "tests": "穴.hole",
+    "sentence": "靴下に___が開いてしまいました。",
+    "translation": "A hole has appeared in my sock.",
+    "answer": "穴",
+    "options": ["穴", "雨", "犬"],
+    "topics": ["shopping"],
+    "tiles": ["靴下", "に", "穴", "が", "開いて", "しまいました。"]
+  },
+  {
+    "id": "gap.exercise-said-good-for-brain",
+    "kind": "gap",
+    "tests": "脳.brain",
+    "sentence": "運動すると、___によいと言われています。",
+    "translation": "Exercise is said to be good for the brain.",
+    "answer": "脳",
+    "options": ["脳", "橋", "窓"],
+    "topics": ["body"],
+    "tiles": [
+      "運動",
+      "すると、",
+      "脳",
+      "に",
+      "よい",
+      "と",
+      "言われて",
+      "います。"
+    ]
+  },
+  {
+    "id": "gap.because-of-storm-plane-did-not-fly",
+    "kind": "gap",
+    "tests": "嵐.storm",
+    "sentence": "___のため、飛行機は飛びませんでした。",
+    "translation": "Because of the storm, the plane did not fly.",
+    "answer": "嵐",
+    "options": ["嵐", "歯", "犬"],
+    "topics": ["travel"],
+    "tiles": ["嵐", "のため、", "飛行機", "は", "飛びませんでした。"]
+  },
+  {
+    "id": "gap.after-rain-ground-still-wet",
+    "kind": "gap",
+    "tests": "地面.ground",
+    "sentence": "雨のあと、___がまだぬれています。",
+    "translation": "After the rain, the ground is still wet.",
+    "answer": "地面",
+    "options": ["地面", "歯", "名前"],
+    "topics": ["nature"],
+    "tiles": ["雨", "の", "あと、", "地面", "が", "まだ", "ぬれて", "います。"]
+  },
+  {
+    "id": "gap.in-the-evening-shadow-of-tree-gets-long",
+    "kind": "gap",
+    "tests": "影.shadow",
+    "sentence": "夕方になると、木の___が長くなります。",
+    "translation": "In the evening, the shadow of the tree gets long.",
+    "answer": "影",
+    "options": ["影", "歯", "値段"],
+    "topics": ["nature"],
+    "tiles": [
+      "夕方",
+      "に",
+      "なると、",
+      "木",
+      "の",
+      "影",
+      "が",
+      "長く",
+      "なります。"
+    ]
+  },
+  {
+    "id": "gap.sister-wore-blue-dress-at-wedding",
+    "kind": "gap",
+    "tests": "ドレス.dress-clothing",
+    "sentence": "結婚式で、姉は青い___を着ました。",
+    "translation": "My older sister wore a blue dress at the wedding.",
+    "answer": "ドレス",
+    "options": ["ドレス", "歯", "橋"],
+    "topics": ["shopping"],
+    "tiles": [
+      "結婚式",
+      "で、",
+      "姉",
+      "は",
+      "青い",
+      "ドレス",
+      "を",
+      "着ました。"
+    ]
+  },
+  {
+    "id": "gap.summer-holiday-part-time-earned-money",
+    "kind": "gap",
+    "tests": "稼ぐ.to-earn-money",
+    "sentence": "夏休みにアルバイトをして、お金を___。",
+    "translation": "I did a part-time job in the summer holidays and earned money.",
+    "answer": "稼ぎました",
+    "options": ["稼ぎました", "眠りました", "笑いました"],
+    "topics": ["work"],
+    "tiles": [
+      "夏休み",
+      "に",
+      "アルバイト",
+      "を",
+      "して、",
+      "お金",
+      "を",
+      "稼ぎ",
+      "ました。"
+    ]
+  },
+  {
+    "id": "gap.please-line-up-here-in-order",
+    "kind": "gap",
+    "tests": "並ぶ.to-queue",
+    "sentence": "順番に、ここに___ください。",
+    "translation": "Please line up here in order.",
+    "answer": "並んで",
+    "options": ["並んで", "洗って", "眠って"],
+    "topics": ["town"],
+    "tiles": ["順番", "に、", "ここ", "に", "並んで", "ください。"]
+  },
+  {
+    "id": "gap.please-enjoy-your-trip",
+    "kind": "gap",
+    "tests": "楽しむ.to-enjoy",
+    "sentence": "旅行を___ください。",
+    "translation": "Please enjoy your trip.",
+    "answer": "楽しんで",
+    "options": ["楽しんで", "洗って", "眠って"],
+    "topics": ["travel"],
+    "tiles": ["旅行", "を", "楽しんで", "ください。"]
+  },
+  {
+    "id": "gap.celebrated-friends-birthday",
+    "kind": "gap",
+    "tests": "祝う.to-celebrate",
+    "sentence": "友達の誕生日を___。",
+    "translation": "We celebrated my friend's birthday.",
+    "answer": "祝いました",
+    "options": ["祝いました", "食べました", "洗いました"],
+    "tiles": ["友達", "の", "誕生日", "を", "祝い", "ました。"]
+  },
+  {
+    "id": "gap.he-stole-my-wallet",
+    "kind": "gap",
+    "tests": "盗む.to-steal",
+    "sentence": "彼は私の財布を___。",
+    "translation": "He stole my wallet.",
+    "answer": "盗みました",
+    "options": ["盗みました", "食べました", "眠りました"],
+    "tiles": ["彼", "は", "私", "の", "財布", "を", "盗み", "ました。"]
   }
 ]

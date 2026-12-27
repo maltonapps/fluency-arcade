@@ -1248,5 +1248,53 @@
   {
     "itemId": "笔.pen",
     "note": "笔 is any writing tool: pen, pencil or brush. A ballpoint is 圆珠笔."
+  },
+  {
+    "itemId": "阿姨.aunt",
+    "note": "阿姨 is mum's sister, and also a polite word for any woman of mum's age."
+  },
+  {
+    "itemId": "爷爷.grandpa-father-s-father",
+    "note": "爷爷 is your father's father. Your mother's father is 外公."
+  },
+  {
+    "itemId": "接.to-pick-up-someone",
+    "note": "接 is to pick someone up or to answer: 接电话. Picking up from the ground is 捡."
+  },
+  {
+    "itemId": "终于.finally",
+    "note": "终于 is at last, after a long wait or effort. 最后 means last in order, or finally in a list."
+  },
+  {
+    "itemId": "逛.to-stroll",
+    "note": "逛 is to wander around for fun, as in 逛街 (go shopping). It has no fixed goal."
+  },
+  {
+    "itemId": "商量.to-discuss",
+    "note": "商量 is to talk it over to decide together. 谈 is just to talk."
+  },
+  {
+    "itemId": "收拾.to-tidy-up",
+    "note": "收拾 is to clear up a mess: 收拾房间, 收拾行李 (pack). 整理 puts things in order."
+  },
+  {
+    "itemId": "整理.to-tidy-up",
+    "note": "整理 is to put things in order, such as files or notes. 收拾 is to clear a mess."
+  },
+  {
+    "itemId": "感谢.to-thank",
+    "note": "感谢 is more formal than 谢谢: 感谢您的帮助. With friends, say 谢谢."
+  },
+  {
+    "itemId": "比较.relatively",
+    "note": "比较 before an adjective means fairly: 比较贵. It is also the verb to compare."
+  },
+  {
+    "itemId": "小说.novel",
+    "note": "小说 is a novel or other fiction. A comic book is 漫画."
+  },
+  {
+    "itemId": "起飞.to-take-off-plane",
+    "note": "起飞 is a plane taking off. Landing is 降落."
   }
 ]

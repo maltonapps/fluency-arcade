@@ -6602,5 +6602,110 @@
     "answer": "편해서",
     "options": ["편해서", "무서워서", "느려서"],
     "topics": ["body", "home"]
+  },
+  {
+    "id": "gap.train-leaves-from-platform-3",
+    "kind": "gap",
+    "tests": "승강장.platform",
+    "sentence": "기차는 3번 ___에서 출발해요.",
+    "translation": "The train leaves from platform 3.",
+    "answer": "승강장",
+    "options": ["승강장", "부엌", "침대"],
+    "orders": ["3번 승강장에서 기차는 출발해요."],
+    "topics": ["travel", "town"]
+  },
+  {
+    "id": "gap.wearing-ring-on-left-hand",
+    "kind": "gap",
+    "tests": "반지.ring",
+    "sentence": "저는 왼손에 ___를 끼고 있어요.",
+    "translation": "I am wearing a ring on my left hand.",
+    "answer": "반지",
+    "options": ["반지", "가방", "모자"],
+    "orders": ["왼손에 저는 반지를 끼고 있어요."],
+    "topics": ["body", "shopping"]
+  },
+  {
+    "id": "gap.cow-gives-milk-on-farm",
+    "kind": "gap",
+    "tests": "소.cow",
+    "sentence": "농장에서 ___가 우유를 줘요.",
+    "translation": "On the farm, the cow gives milk.",
+    "answer": "소",
+    "options": ["소", "의자", "모자"],
+    "orders": ["소가 농장에서 우유를 줘요."],
+    "topics": ["nature"]
+  },
+  {
+    "id": "gap.police-caught-thief-on-street",
+    "kind": "gap",
+    "tests": "도둑.thief",
+    "sentence": "경찰이 길에서 ___을 잡았어요.",
+    "translation": "The police caught a thief on the street.",
+    "answer": "도둑",
+    "options": ["도둑", "책상", "신발"],
+    "orders": ["길에서 경찰이 도둑을 잡았어요."],
+    "topics": ["town"]
+  },
+  {
+    "id": "gap.post-office-beside-bank",
+    "kind": "gap",
+    "tests": "옆.beside",
+    "sentence": "우체국은 은행 ___에 있어요.",
+    "translation": "The post office is beside the bank.",
+    "answer": "옆",
+    "options": ["옆", "얼굴", "다리"],
+    "orders": ["은행 옆에 우체국은 있어요."],
+    "topics": ["town"]
+  },
+  {
+    "id": "gap.foot-hurts-too-much-cannot-walk",
+    "kind": "gap",
+    "tests": "너무.too-much",
+    "sentence": "발이 ___ 아파서 걸을 수 없어요.",
+    "translation": "My foot hurts too much, so I can't walk.",
+    "answer": "너무",
+    "options": ["너무", "먼저", "그리고"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.sorry-i-will-go-first",
+    "kind": "gap",
+    "tests": "먼저.first",
+    "sentence": "죄송하지만 저는 ___ 갈게요.",
+    "translation": "Sorry, but I'll go first.",
+    "answer": "먼저",
+    "options": ["먼저", "너무", "특히"]
+  },
+  {
+    "id": "gap.cut-cake-in-half",
+    "kind": "gap",
+    "tests": "반.half",
+    "sentence": "케이크를 ___으로 잘랐어요.",
+    "translation": "I cut the cake in half.",
+    "answer": "반",
+    "options": ["반", "밥", "집"],
+    "orders": ["반으로 케이크를 잘랐어요."],
+    "topics": ["food"]
+  },
+  {
+    "id": "gap.want-to-build-small-house-in-countryside",
+    "kind": "gap",
+    "tests": "짓다.build",
+    "sentence": "저는 시골에 작은 집을 ___ 싶어요.",
+    "translation": "I want to build a small house in the countryside.",
+    "answer": "짓고",
+    "options": ["짓고", "먹고", "입고"],
+    "topics": ["home"]
+  },
+  {
+    "id": "gap.shop-owner-is-honest-person",
+    "kind": "gap",
+    "tests": "정직하다.honest",
+    "sentence": "그 가게 주인은 ___ 사람이에요.",
+    "translation": "The owner of that shop is an honest person.",
+    "answer": "정직한",
+    "options": ["정직한", "넓은", "매운"],
+    "topics": ["people", "shopping"]
   }
 ]

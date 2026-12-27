@@ -5453,5 +5453,175 @@
     "answer": "wąska",
     "options": ["wąska", "głodna", "późna"],
     "topics": ["town"]
-  }
+  },
+{
+  "id": "gap.this-year-was-very-warm",
+  "kind": "gap",
+  "tests": "rok.year",
+  "sentence": "Ten ___ był bardzo ciepły.",
+  "translation": "This year was very warm.",
+  "answer": "rok",
+  "options": ["rok", "zupa", "noga"],
+  "topics": ["nature"]
+},
+{
+  "id": "gap.five-minutes-until-train-departure",
+  "kind": "gap",
+  "tests": "odjazd.departure",
+  "sentence": "Do ___ pociągu zostało pięć minut.",
+  "translation": "There are five minutes left until the train leaves.",
+  "answer": "odjazdu",
+  "options": ["odjazdu", "kawy", "mydła"],
+  "topics": ["travel"]
+},
+{
+  "id": "gap.train-ten-minutes-delay",
+  "kind": "gap",
+  "tests": "opóźnienie.delay",
+  "sentence": "Pociąg ma dziesięć minut ___.",
+  "translation": "The train is ten minutes late.",
+  "answer": "opóźnienia",
+  "options": ["opóźnienia", "okien", "ryb"],
+  "topics": ["travel"]
+},
+{
+  "id": "gap.mayor-works-in-town-hall",
+  "kind": "gap",
+  "tests": "ratusz.town-hall",
+  "sentence": "Burmistrz pracuje w ___.",
+  "translation": "The mayor works in the town hall.",
+  "answer": "ratuszu",
+  "options": ["ratuszu", "szklance", "chmurze"],
+  "topics": ["town", "work"]
+},
+{
+  "id": "gap.children-play-on-square-in-front-of-church",
+  "kind": "gap",
+  "tests": "plac.square-in-a-town",
+  "sentence": "Dzieci bawią się na ___ przed kościołem.",
+  "translation": "The children play on the square in front of the church.",
+  "answer": "placu",
+  "options": ["placu", "kolanie", "szyi"],
+  "topics": ["town"]
+},
+{
+  "id": "gap.our-team-won-the-match",
+  "kind": "gap",
+  "tests": "drużyna.team",
+  "sentence": "Nasza ___ wygrała mecz.",
+  "translation": "Our team won the match.",
+  "answer": "drużyna",
+  "options": ["drużyna", "książka", "chmura"],
+  "topics": ["free-time"]
+},
+{
+  "id": "gap.brother-plays-football-every-weekend",
+  "kind": "gap",
+  "tests": "piłka-nożna.football",
+  "sentence": "Mój brat gra w ___ w każdy weekend.",
+  "translation": "My brother plays football every weekend.",
+  "answer": "piłkę nożną",
+  "options": ["piłkę nożną", "kolację", "zupę"],
+  "topics": ["free-time"]
+},
+{
+  "id": "gap.my-colleague-from-work-lives-nearby",
+  "kind": "gap",
+  "tests": "kolega.colleague",
+  "sentence": "Mój ___ z pracy mieszka niedaleko.",
+  "translation": "My colleague from work lives nearby.",
+  "answer": "kolega",
+  "options": ["kolega", "siostra", "babcia"],
+  "topics": ["people", "work"]
+},
+{
+  "id": "gap.this-writer-already-wrote-three-books",
+  "kind": "gap",
+  "tests": "pisarz.writer",
+  "sentence": "Ten ___ napisał już trzy książki.",
+  "translation": "This writer has already written three books.",
+  "answer": "pisarz",
+  "options": ["pisarz", "stół", "kwiat"],
+  "topics": ["people"]
+},
+{
+  "id": "gap.one-rule-shoes-stay-by-the-door",
+  "kind": "gap",
+  "tests": "zasada.rule",
+  "sentence": "W naszym domu obowiązuje jedna ___: buty zostają przy drzwiach.",
+  "translation": "In our house there is one rule: shoes stay by the door.",
+  "answer": "zasada",
+  "options": ["zasada", "zupa", "noga"],
+  "topics": ["home"]
+},
+{
+  "id": "gap.what-is-your-height",
+  "kind": "gap",
+  "tests": "wzrost.height-of-a-person",
+  "sentence": "Jaki masz ___?",
+  "translation": "What is your height?",
+  "answer": "wzrost",
+  "options": ["wzrost", "ręka", "głowa"],
+  "topics": ["body"]
+},
+{
+  "id": "gap.daughter-likes-to-draw-horses",
+  "kind": "gap",
+  "tests": "rysować.to-draw",
+  "sentence": "Moja córka lubi ___ konie.",
+  "translation": "My daughter likes to draw horses.",
+  "answer": "rysować",
+  "options": ["rysować", "spać", "biegać"],
+  "topics": ["free-time"]
+},
+{
+  "id": "gap.singer-must-practise-her-voice-every-day",
+  "kind": "gap",
+  "tests": "ćwiczyć.to-practise",
+  "sentence": "Piosenkarka musi codziennie ___ głos.",
+  "translation": "The singer has to practise her voice every day.",
+  "answer": "ćwiczyć",
+  "options": ["ćwiczyć", "parkować", "gotować"],
+  "topics": ["body", "free-time"]
+},
+{
+  "id": "gap.bought-thick-sweater-not-thin-shirt",
+  "kind": "gap",
+  "tests": "cienki.thin-not-thick",
+  "sentence": "Na zimę kupiłem gruby sweter, a nie ___ koszulę.",
+  "translation": "For winter I bought a thick sweater, not a thin shirt.",
+  "answer": "cienką",
+  "options": ["cienką", "chorą", "głodną"],
+  "topics": ["shopping"]
+},
+{
+  "id": "gap.seller-is-honest-always-tells-truth",
+  "kind": "gap",
+  "tests": "uczciwy.honest",
+  "sentence": "Sprzedawca jest bardzo ___ i zawsze mówi prawdę.",
+  "translation": "The seller is very honest and always tells the truth.",
+  "answer": "uczciwy",
+  "options": ["uczciwy", "mokry", "pusty"],
+  "topics": ["shopping", "people"]
+},
+{
+  "id": "gap.please-fill-in-this-form-at-reception",
+  "kind": "gap",
+  "tests": "formularz.form-to-fill-in",
+  "sentence": "Proszę wypełnić ten ___ i oddać go w recepcji.",
+  "translation": "Please fill in this form and hand it in at reception.",
+  "answer": "formularz",
+  "options": ["formularz", "ołówek", "kierunek"],
+  "topics": ["travel"]
+},
+{
+  "id": "gap.grandparents-live-in-the-countryside",
+  "kind": "gap",
+  "tests": "wieś.countryside",
+  "sentence": "Moi dziadkowie mieszkają na ___.",
+  "translation": "My grandparents live in the countryside.",
+  "answer": "wsi",
+  "options": ["wsi", "szafie", "lodówce"],
+  "topics": ["nature"]
+}
 ]

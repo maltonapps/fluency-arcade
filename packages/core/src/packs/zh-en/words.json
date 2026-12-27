@@ -11928,5 +11928,290 @@
     "base": ["perfect"],
     "tier": 3,
     "wordType": "adjective"
+  },
+  {
+    "id": "胳膊.arm",
+    "kind": "word",
+    "target": "胳膊",
+    "reading": "gēbo",
+    "base": ["arm"],
+    "tier": 3,
+    "topics": ["body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "心脏.heart-the-organ",
+    "kind": "word",
+    "target": "心脏",
+    "reading": "xīnzàng",
+    "base": ["heart (the organ)"],
+    "tier": 3,
+    "topics": ["body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "胸.chest-part-of-the-body",
+    "kind": "word",
+    "target": "胸",
+    "reading": "xiōng",
+    "base": ["chest (part of the body)"],
+    "tier": 3,
+    "topics": ["body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "大脑.brain",
+    "kind": "word",
+    "target": "大脑",
+    "reading": "dànǎo",
+    "base": ["brain"],
+    "tier": 3,
+    "topics": ["body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "伤口.wound",
+    "kind": "word",
+    "target": "伤口",
+    "reading": "shāngkǒu",
+    "base": ["wound"],
+    "tier": 3,
+    "topics": ["body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "天空.sky",
+    "kind": "word",
+    "target": "天空",
+    "reading": "tiānkōng",
+    "base": ["sky"],
+    "tier": 3,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "星星.star-in-the-sky",
+    "kind": "word",
+    "target": "星星",
+    "reading": "xīngxing",
+    "base": ["star (in the sky)"],
+    "tier": 3,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "石头.stone",
+    "kind": "word",
+    "target": "石头",
+    "reading": "shítou",
+    "base": ["stone"],
+    "tier": 3,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "岛.island",
+    "kind": "word",
+    "target": "岛",
+    "reading": "dǎo",
+    "base": ["island"],
+    "tier": 3,
+    "topics": ["nature", "travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "牛.cow",
+    "kind": "word",
+    "target": "牛",
+    "reading": "niú",
+    "base": ["cow"],
+    "tier": 3,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "翅膀.wing",
+    "kind": "word",
+    "target": "翅膀",
+    "reading": "chìbǎng",
+    "base": ["wing"],
+    "tier": 3,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "口袋.pocket",
+    "kind": "word",
+    "target": "口袋",
+    "reading": "kǒudai",
+    "base": ["pocket"],
+    "tier": 3,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "肥皂.soap",
+    "kind": "word",
+    "target": "肥皂",
+    "reading": "féizào",
+    "base": ["soap"],
+    "tier": 3,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "机器.machine",
+    "kind": "word",
+    "target": "机器",
+    "reading": "jīqì",
+    "base": ["machine"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "洞.hole",
+    "kind": "word",
+    "target": "洞",
+    "reading": "dòng",
+    "base": ["hole"],
+    "tier": 3,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "教堂.church",
+    "kind": "word",
+    "target": "教堂",
+    "reading": "jiàotáng",
+    "base": ["church"],
+    "tier": 3,
+    "topics": ["town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "足球.football",
+    "kind": "word",
+    "target": "足球",
+    "reading": "zúqiú",
+    "base": ["football"],
+    "tier": 3,
+    "topics": ["free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "英雄.hero",
+    "kind": "word",
+    "target": "英雄",
+    "reading": "yīngxióng",
+    "base": ["hero"],
+    "tier": 3,
+    "topics": ["people"],
+    "wordType": "noun"
+  },
+  {
+    "id": "女王.queen",
+    "kind": "word",
+    "target": "女王",
+    "reading": "nǚwáng",
+    "base": ["queen"],
+    "tier": 3,
+    "topics": ["people"],
+    "wordType": "noun"
+  },
+  {
+    "id": "运气.luck",
+    "kind": "word",
+    "target": "运气",
+    "reading": "yùnqi",
+    "base": ["luck"],
+    "tier": 3,
+    "wordType": "noun"
+  },
+  {
+    "id": "早.early",
+    "kind": "word",
+    "target": "早",
+    "reading": "zǎo",
+    "base": ["early"],
+    "tier": 3,
+    "wordType": "adjective"
+  },
+  {
+    "id": "强.strong-powerful",
+    "kind": "word",
+    "target": "强",
+    "reading": "qiáng",
+    "base": ["strong (powerful)"],
+    "tier": 3,
+    "wordType": "adjective"
+  },
+  {
+    "id": "弱.weak",
+    "kind": "word",
+    "target": "弱",
+    "reading": "ruò",
+    "base": ["weak"],
+    "tier": 3,
+    "wordType": "adjective"
+  },
+  {
+    "id": "救.to-rescue",
+    "kind": "word",
+    "target": "救",
+    "reading": "jiù",
+    "base": ["to rescue"],
+    "tier": 3,
+    "wordType": "verb"
+  },
+  {
+    "id": "摸.to-touch",
+    "kind": "word",
+    "target": "摸",
+    "reading": "mō",
+    "base": ["to touch"],
+    "tier": 3,
+    "topics": ["body"],
+    "wordType": "verb"
+  },
+  {
+    "id": "庆祝.to-celebrate",
+    "kind": "word",
+    "target": "庆祝",
+    "reading": "qìngzhù",
+    "base": ["to celebrate"],
+    "tier": 3,
+    "topics": ["free-time"],
+    "wordType": "verb"
+  },
+  {
+    "id": "打招呼.to-greet",
+    "kind": "word",
+    "target": "打招呼",
+    "reading": "dǎ zhāohu",
+    "base": ["to greet"],
+    "tier": 3,
+    "topics": ["people"],
+    "wordType": "verb"
+  },
+  {
+    "id": "受伤.to-be-injured",
+    "kind": "word",
+    "target": "受伤",
+    "reading": "shòushāng",
+    "base": ["to be injured"],
+    "tier": 3,
+    "topics": ["body"],
+    "wordType": "verb"
+  },
+  {
+    "id": "事故.accident",
+    "kind": "word",
+    "target": "事故",
+    "reading": "shìgù",
+    "base": ["accident"],
+    "tier": 3,
+    "topics": ["town"],
+    "wordType": "noun"
   }
 ]

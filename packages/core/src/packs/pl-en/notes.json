@@ -1162,5 +1162,49 @@
   {
     "itemId": "czapka.cap",
     "note": "Czapka is a cap or a woolly hat. A hat with a brim is kapelusz."
-  }
+  },
+{
+  "itemId": "kolega.colleague",
+  "note": "Kolega is a colleague or casual friend. A close friend is przyjaciel."
+},
+{
+  "itemId": "nazwisko.surname",
+  "note": "Nazwisko is your surname. Imię is your first name."
+},
+{
+  "itemId": "łódź.boat",
+  "note": "Łódź is a small boat. A big ship is statek. Łódź is also a city."
+},
+{
+  "itemId": "lód.ice",
+  "note": "Lód is frozen water. The ice cream you eat is lody, always plural."
+},
+{
+  "itemId": "tort.layer-cake",
+  "note": "Tort is a big cream cake for parties. Ciasto is cake in general."
+},
+{
+  "itemId": "drugi.second-in-order",
+  "note": "Drugi is 'second' in order. A second of time is sekunda."
+},
+{
+  "itemId": "kasa.checkout",
+  "note": "Kasa is the till where you pay. Money itself is pieniądze."
+},
+{
+  "itemId": "działać.to-function",
+  "note": "Działać is how a machine works. For a person's job, say pracować."
+},
+{
+  "itemId": "twardy.hard",
+  "note": "Twardy is hard to touch, like bread. 'Hard' as in 'push hard' is mocno."
+},
+{
+  "itemId": "przystojny.handsome",
+  "note": "Przystojny describes a good-looking man. For a woman use ładna or piękna."
+},
+{
+  "itemId": "plac.square-in-a-town",
+  "note": "Plac is a town square. The old market square of a town is rynek."
+}
 ]

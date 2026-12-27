@@ -470,5 +470,96 @@
       "Would you take a picture of me?"
     ],
     "tier": 3
+  },
+  {
+    "id": "phrase.what-time-is-it",
+    "kind": "phrase",
+    "target": "请问，现在几点了？",
+    "base": ["What time is it?", "Excuse me, what time is it?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.when-next-train-leave",
+    "kind": "phrase",
+    "target": "请问，下一班火车几点开？",
+    "base": ["When does the next train leave?"],
+    "tier": 3
+  },
+  {
+    "id": "phrase.room-available",
+    "kind": "phrase",
+    "target": "请问，还有空房间吗？",
+    "base": ["Do you have a room available?", "Do you have any rooms free?"],
+    "tier": 3
+  },
+  {
+    "id": "phrase.i-have-a-headache",
+    "kind": "phrase",
+    "target": "我头疼。",
+    "base": ["I have a headache."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.just-a-moment",
+    "kind": "phrase",
+    "target": "请稍等。",
+    "base": ["Just a moment, please.", "Please wait a moment."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.i-dont-know",
+    "kind": "phrase",
+    "target": "我不知道。",
+    "base": ["I don't know."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.sorry-im-late",
+    "kind": "phrase",
+    "target": "对不起，我迟到了。",
+    "base": ["Sorry I'm late.", "I'm sorry, I'm late."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.enjoy-your-meal",
+    "kind": "phrase",
+    "target": "请慢用。",
+    "base": ["Enjoy your meal.", "Please enjoy."],
+    "tier": 3
+  },
+  {
+    "id": "phrase.congratulations",
+    "kind": "phrase",
+    "target": "恭喜你！",
+    "base": ["Congratulations!"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.happy-birthday",
+    "kind": "phrase",
+    "target": "生日快乐！",
+    "base": ["Happy birthday!"],
+    "tier": 1
+  },
+  {
+    "id": "phrase.good-luck",
+    "kind": "phrase",
+    "target": "祝你好运！",
+    "base": ["Good luck!"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.get-well-soon",
+    "kind": "phrase",
+    "target": "祝你早日康复。",
+    "base": ["Get well soon.", "I hope you recover soon."],
+    "tier": 3
+  },
+  {
+    "id": "phrase.long-time-no-see",
+    "kind": "phrase",
+    "target": "好久不见！",
+    "base": ["Long time no see."],
+    "tier": 2
   }
 ]
