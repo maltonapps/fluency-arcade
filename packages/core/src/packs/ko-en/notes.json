@@ -1329,5 +1329,93 @@
   {
     "itemId": "배달하다.to-deliver",
     "note": "배달하다 is to deliver food or goods to a home: 음식을 배달해요."
+  },
+  {
+    "itemId": "사회.society",
+    "note": "사회 is society as a whole; 회사 is a company: the same two syllables reversed."
+  },
+  {
+    "itemId": "지역.region",
+    "note": "지역 is a region or local area: 이 지역 (this area); 동네 is your own neighbourhood."
+  },
+  {
+    "itemId": "역할.role",
+    "note": "역할 is the role or part someone plays: 중요한 역할 (an important role)."
+  },
+  {
+    "itemId": "능력.ability",
+    "note": "능력 is ability or capacity: 일할 능력 (the ability to work)."
+  },
+  {
+    "itemId": "순간.moment",
+    "note": "순간 is a moment in time, a split second: 그 순간 (at that moment)."
+  },
+  {
+    "itemId": "목적.purpose",
+    "note": "목적 is a purpose or aim: 여행의 목적; the destination is 목적지."
+  },
+  {
+    "itemId": "이웃.neighbor",
+    "note": "이웃 are the neighbours, the people next door; 동네 is the neighbourhood."
+  },
+  {
+    "itemId": "순서.order",
+    "note": "순서 is order in a sequence: 순서대로 (in order); an order to buy is 주문."
+  },
+  {
+    "itemId": "과정.process",
+    "note": "과정 is a process, a series of steps; it also means a course of study."
+  },
+  {
+    "itemId": "기업.company",
+    "note": "기업 is a business as an organisation, often big; 회사 is the everyday company."
+  },
+  {
+    "itemId": "분야.field",
+    "note": "분야 is a field of work or study: 이 분야에서 (in this field)."
+  },
+  {
+    "itemId": "평가.evaluation",
+    "note": "평가 is judging the value of something, like a review or a grade."
+  },
+  {
+    "itemId": "한계.limit",
+    "note": "한계 is the limit something can reach: 한계에 도달하다 (to reach the limit)."
+  },
+  {
+    "itemId": "손해.loss",
+    "note": "손해 is a loss or damage: 손해를 보다 means to lose out."
+  },
+  {
+    "itemId": "고르다.choose",
+    "note": "고르다 is to pick one from several; the noun for the choice is 선택."
+  },
+  {
+    "itemId": "나누다.share",
+    "note": "나누다 is to share or to divide: 사과를 나누다 (share or split an apple)."
+  },
+  {
+    "itemId": "깨닫다.realize",
+    "note": "깨닫다 is to realise something suddenly, often a truth; 알다 is just to know."
+  },
+  {
+    "itemId": "미루다.put-off",
+    "note": "미루다 is to put something off until later: 숙제를 미루다."
+  },
+  {
+    "itemId": "깎다.discount",
+    "note": "깎다 also means to peel or cut: 사과를 깎다; for a price, 가격을 깎다."
+  },
+  {
+    "itemId": "승객.passenger",
+    "note": "승객 is a passenger on a bus, train or plane; 손님 is a customer or guest."
+  },
+  {
+    "itemId": "빌려주다.lend",
+    "note": "빌려주다 is to lend; 빌리다 is to borrow: 책을 빌려주세요."
+  },
+  {
+    "itemId": "물결.wave",
+    "note": "물결 is a small ripple on water; 파도 is a big wave at sea."
   }
 ]

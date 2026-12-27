@@ -1426,5 +1426,53 @@
   {
     "itemId": "捕まえる.to-catch-a-person-or-animal",
     "note": "捕まえる catches what runs or flies: 犬を捕まえる. For a cold, say 風邪をひく."
+  },
+  {
+    "itemId": "客.customer",
+    "note": "客 is a customer or guest who comes to you; お客さん is the polite form."
+  },
+  {
+    "itemId": "用事.errand",
+    "note": "用事 is something you have to do: 用事があります means I have things to do."
+  },
+  {
+    "itemId": "専門.speciality",
+    "note": "専門 is your field of expertise or major: 専門は経済です."
+  },
+  {
+    "itemId": "近所.neighbourhood",
+    "note": "近所 is the area right around your home; 町 is the whole town."
+  },
+  {
+    "itemId": "受付.reception-desk",
+    "note": "受付 is the desk where you check in or sign up, in a company or hospital."
+  },
+  {
+    "itemId": "仲間.companion",
+    "note": "仲間 are people in the same group or team; 友達 are friends."
+  },
+  {
+    "itemId": "部下.subordinate",
+    "note": "部下 is someone below you at work; your boss above you is 上司."
+  },
+  {
+    "itemId": "場合.case-situation",
+    "note": "場合 is a case or situation: 雨の場合 means in case of rain."
+  },
+  {
+    "itemId": "畑.field-for-crops",
+    "note": "畑 is a dry field for vegetables; 田んぼ is a flooded rice field."
+  },
+  {
+    "itemId": "加える.to-add",
+    "note": "加える is to add to what is there: 塩を加える. Adding numbers is 足す."
+  },
+  {
+    "itemId": "通う.to-commute",
+    "note": "通う is going somewhere regularly: 学校に通う. 行く is one single trip."
+  },
+  {
+    "itemId": "必ず.certainly",
+    "note": "必ず is without fail, a firm promise; きっと is surely, a hope or guess."
   }
 ]

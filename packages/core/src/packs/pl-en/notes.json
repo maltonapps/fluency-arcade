@@ -1254,5 +1254,49 @@
   {
     "itemId": "nisko.low",
     "note": "Nisko is the adverb: lecimy nisko. The adjective is niski (low, short)."
+  },
+  {
+    "itemId": "boleć.to-hurt",
+    "note": "Boleć has the sore part as subject: Boli mnie głowa (my head hurts)."
+  },
+  {
+    "itemId": "kieszeń.pocket",
+    "note": "Kieszeń is a pocket in clothes and is feminine: w kieszeni (in the pocket)."
+  },
+  {
+    "itemId": "granica.border",
+    "note": "Granica is a border between countries and also a limit: granica wieku."
+  },
+  {
+    "itemId": "schody.stairs",
+    "note": "Schody is always plural: te schody; one single step is stopień."
+  },
+  {
+    "itemId": "worek.sack",
+    "note": "Worek is a big sack or bin bag; torba is a bag you carry."
+  },
+  {
+    "itemId": "kurtka.jacket",
+    "note": "Kurtka is a jacket for cold or rain; płaszcz is a longer coat."
+  },
+  {
+    "itemId": "uczeń.pupil",
+    "note": "Uczeń is a school pupil; a university student is student."
+  },
+  {
+    "itemId": "wakacje.holidays",
+    "note": "Wakacje is always plural: długie wakacje; it is the school or summer holiday."
+  },
+  {
+    "itemId": "palić.to-smoke",
+    "note": "Palić is to smoke (palić papierosy) and to burn (palić drewno)."
+  },
+  {
+    "itemId": "zarabiać.to-earn",
+    "note": "Zarabiać is to earn money for work; winning a prize is wygrać."
+  },
+  {
+    "itemId": "dziura.hole",
+    "note": "Dziura is a hole in a thing: dziura w skarpetce; a dug pit is dół."
   }
 ]

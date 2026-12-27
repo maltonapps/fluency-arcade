@@ -1000,5 +1000,26 @@
     "target": "Bitte bringen Sie mich zu dieser Adresse.",
     "base": ["Please take me to this address."],
     "tier": 3
+  },
+  {
+    "id": "phrase.could-you-give-me-a-discount",
+    "kind": "phrase",
+    "target": "Könnten Sie mir einen Rabatt geben?",
+    "base": ["Could you give me a discount?"],
+    "tier": 3
+  },
+  {
+    "id": "phrase.whats-the-next-station",
+    "kind": "phrase",
+    "target": "Welche Station kommt als Nächstes?",
+    "base": ["What's the next station?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.happy-new-year",
+    "kind": "phrase",
+    "target": "Frohes neues Jahr!",
+    "base": ["Happy New Year!"],
+    "tier": 1
   }
 ]

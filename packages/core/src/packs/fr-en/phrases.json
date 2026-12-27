@@ -610,5 +610,33 @@
     "target": "D'où venez-vous ?",
     "base": ["Where are you from?"],
     "tier": 2
+  },
+  {
+    "id": "phrase.can-i-exchange-it",
+    "kind": "phrase",
+    "target": "Je peux l'échanger ?",
+    "base": ["Can I exchange it?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.give-me-a-discount",
+    "kind": "phrase",
+    "target": "Vous pouvez me faire une remise ?",
+    "base": ["Could you give me a discount?"],
+    "tier": 3
+  },
+  {
+    "id": "phrase.next-station",
+    "kind": "phrase",
+    "target": "Quelle est la prochaine station ?",
+    "base": ["What's the next station?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.happy-new-year",
+    "kind": "phrase",
+    "target": "Bonne année !",
+    "base": ["Happy New Year!"],
+    "tier": 1
   }
 ]

@@ -624,5 +624,26 @@
     "target": "¡Feliz Año Nuevo!",
     "base": ["Happy New Year!"],
     "tier": 1
+  },
+  {
+    "id": "phrase.can-i-exchange-it",
+    "kind": "phrase",
+    "target": "¿Puedo cambiarlo?",
+    "base": ["Can I exchange it?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.whats-the-next-station",
+    "kind": "phrase",
+    "target": "¿Cuál es la próxima estación?",
+    "base": ["What's the next station?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.where-are-you-from",
+    "kind": "phrase",
+    "target": "¿De dónde es usted?",
+    "base": ["Where are you from?"],
+    "tier": 1
   }
 ]

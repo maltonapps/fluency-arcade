@@ -612,5 +612,26 @@
     "target": "知りません。",
     "base": ["I don't know."],
     "tier": 1
+  },
+  {
+    "id": "phrase.im-tired",
+    "kind": "phrase",
+    "target": "疲れました。",
+    "base": ["I'm tired."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.im-cold",
+    "kind": "phrase",
+    "target": "寒いです。",
+    "base": ["I'm cold.", "It's cold."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.whats-your-name",
+    "kind": "phrase",
+    "target": "お名前は何ですか？",
+    "base": ["What's your name?"],
+    "tier": 1
   }
 ]

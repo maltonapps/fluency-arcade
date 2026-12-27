@@ -13778,5 +13778,266 @@
     "target": "zurückgeben",
     "base": ["to give back", "to return (give back)"],
     "tier": 2
+  },
+  {
+    "id": "die-karotte.carrot",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "die Karotte",
+    "base": ["carrot"],
+    "tier": 1,
+    "topics": ["food"]
+  },
+  {
+    "id": "die-gurke.cucumber",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "die Gurke",
+    "base": ["cucumber"],
+    "tier": 2,
+    "topics": ["food"]
+  },
+  {
+    "id": "die-paprika.pepper-vegetable",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "die Paprika",
+    "base": ["pepper (the vegetable)", "bell pepper"],
+    "tier": 2,
+    "topics": ["food"]
+  },
+  {
+    "id": "der-pilz.mushroom",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "der Pilz",
+    "base": ["mushroom"],
+    "tier": 2,
+    "topics": ["food"]
+  },
+  {
+    "id": "der-knoblauch.garlic",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "der Knoblauch",
+    "base": ["garlic"],
+    "tier": 2,
+    "topics": ["food"]
+  },
+  {
+    "id": "die-birne.pear",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "die Birne",
+    "base": ["pear"],
+    "tier": 1,
+    "topics": ["food"]
+  },
+  {
+    "id": "die-kirsche.cherry",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "die Kirsche",
+    "base": ["cherry"],
+    "tier": 2,
+    "topics": ["food"]
+  },
+  {
+    "id": "der-honig.honey",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "der Honig",
+    "base": ["honey"],
+    "tier": 2,
+    "topics": ["food"]
+  },
+  {
+    "id": "das-mehl.flour",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "das Mehl",
+    "base": ["flour"],
+    "tier": 2,
+    "topics": ["food"]
+  },
+  {
+    "id": "der-knochen.bone",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "der Knochen",
+    "base": ["bone"],
+    "tier": 2,
+    "topics": ["body"]
+  },
+  {
+    "id": "der-muskel.muscle",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "der Muskel",
+    "base": ["muscle"],
+    "tier": 2,
+    "topics": ["body"]
+  },
+  {
+    "id": "die-lippe.lip",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "die Lippe",
+    "base": ["lip"],
+    "tier": 1,
+    "topics": ["body"]
+  },
+  {
+    "id": "die-stirn.forehead",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "die Stirn",
+    "base": ["forehead"],
+    "tier": 2,
+    "topics": ["body"]
+  },
+  {
+    "id": "das-kinn.chin",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "das Kinn",
+    "base": ["chin"],
+    "tier": 2,
+    "topics": ["body"]
+  },
+  {
+    "id": "der-krankenwagen.ambulance",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "der Krankenwagen",
+    "base": ["ambulance"],
+    "tier": 2,
+    "topics": ["body", "town"]
+  },
+  {
+    "id": "der-gürtel.belt",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "der Gürtel",
+    "base": ["belt (clothing)"],
+    "tier": 2,
+    "topics": ["shopping"]
+  },
+  {
+    "id": "der-schal.scarf",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "der Schal",
+    "base": ["scarf"],
+    "tier": 1,
+    "topics": ["shopping"]
+  },
+  {
+    "id": "der-handschuh.glove",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "der Handschuh",
+    "base": ["glove"],
+    "tier": 1,
+    "topics": ["shopping"]
+  },
+  {
+    "id": "der-rucksack.backpack",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "der Rucksack",
+    "base": ["backpack", "rucksack"],
+    "tier": 1,
+    "topics": ["travel"]
+  },
+  {
+    "id": "der-vorhang.curtain",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "der Vorhang",
+    "base": ["curtain"],
+    "tier": 2,
+    "topics": ["home"]
+  },
+  {
+    "id": "die-schere.scissors",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "die Schere",
+    "base": ["scissors"],
+    "tier": 2,
+    "topics": ["home"]
+  },
+  {
+    "id": "die-kerze.candle",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "die Kerze",
+    "base": ["candle"],
+    "tier": 2,
+    "topics": ["home"]
+  },
+  {
+    "id": "das-kaninchen.rabbit",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "das Kaninchen",
+    "base": ["rabbit"],
+    "tier": 1,
+    "topics": ["nature"]
+  },
+  {
+    "id": "der-elefant.elephant",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "der Elefant",
+    "base": ["elephant"],
+    "tier": 1,
+    "topics": ["nature"]
+  },
+  {
+    "id": "der-schmetterling.butterfly",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "der Schmetterling",
+    "base": ["butterfly"],
+    "tier": 2,
+    "topics": ["nature"]
+  },
+  {
+    "id": "die-spinne.spider",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "die Spinne",
+    "base": ["spider"],
+    "tier": 2,
+    "topics": ["nature"]
+  },
+  {
+    "id": "die-schlange.snake",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "die Schlange",
+    "base": ["snake"],
+    "tier": 2,
+    "topics": ["nature"]
+  },
+  {
+    "id": "der-friseur.hairdresser",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "der Friseur",
+    "base": ["hairdresser"],
+    "tier": 2,
+    "topics": ["work", "body"]
+  },
+  {
+    "id": "faul.lazy",
+    "kind": "word",
+    "wordType": "adjective",
+    "target": "faul",
+    "base": ["lazy"],
+    "tier": 2,
+    "topics": ["people"]
   }
 ]

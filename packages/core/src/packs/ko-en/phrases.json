@@ -649,5 +649,40 @@
     "target": "빨리 나으세요.",
     "base": ["Get well soon."],
     "tier": 2
+  },
+  {
+    "id": "phrase.whats-your-name",
+    "kind": "phrase",
+    "target": "이름이 뭐예요?",
+    "base": ["What's your name?"],
+    "tier": 1
+  },
+  {
+    "id": "phrase.cheers",
+    "kind": "phrase",
+    "target": "건배!",
+    "base": ["Cheers!"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.happy-new-year",
+    "kind": "phrase",
+    "target": "새해 복 많이 받으세요!",
+    "base": ["Happy New Year!"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.im-hungry",
+    "kind": "phrase",
+    "target": "배고파요.",
+    "base": ["I'm hungry."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.im-thirsty",
+    "kind": "phrase",
+    "target": "목말라요.",
+    "base": ["I'm thirsty."],
+    "tier": 1
   }
 ]

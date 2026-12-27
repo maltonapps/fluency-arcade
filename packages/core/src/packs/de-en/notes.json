@@ -1518,5 +1518,69 @@
   {
     "itemId": "die-zahl.number",
     "note": "Die Zahl is a number as a figure or amount; die Nummer is one in a list or on a door."
+  },
+  {
+    "itemId": "beide.both",
+    "note": "Beide means both: beide Kinder. Both … and is sowohl … als auch."
+  },
+  {
+    "itemId": "kaum.hardly",
+    "note": "Kaum is already negative: Ich habe kaum Zeit. Do not add nicht."
+  },
+  {
+    "itemId": "damals.back-then",
+    "note": "Damals is back then, in the past: Damals war ich jung. Dann is then, next."
+  },
+  {
+    "itemId": "trotzdem.nevertheless",
+    "note": "Trotzdem puts the verb right after it: Es regnet, trotzdem gehe ich raus."
+  },
+  {
+    "itemId": "damit.so-that",
+    "note": "Damit (so that) sends the verb to the end: ..., damit er es versteht. Dass is just that."
+  },
+  {
+    "itemId": "sobald.as-soon-as",
+    "note": "Sobald sends the verb to the end: Sobald ich da bin, rufe ich an."
+  },
+  {
+    "itemId": "innen.inside",
+    "note": "Innen is the inner side of something; drinnen is indoors, inside the house."
+  },
+  {
+    "itemId": "fremd.foreign",
+    "note": "Fremd is unfamiliar (ein fremder Mann, a stranger); from another country is ausländisch."
+  },
+  {
+    "itemId": "bunt.colourful",
+    "note": "Bunt is many colours at once; farbig just means in colour, not black and white."
+  },
+  {
+    "itemId": "das-stück.piece",
+    "note": "Das Stück is a piece (ein Stück Kuchen) and also a play at the theatre."
+  },
+  {
+    "itemId": "stattfinden.to-take-place",
+    "note": "Stattfinden is for events and splits: Das Konzert findet am Samstag statt."
+  },
+  {
+    "itemId": "verbringen.to-spend",
+    "note": "Verbringen is to spend time; spending money is ausgeben."
+  },
+  {
+    "itemId": "kostenlos.free",
+    "note": "Kostenlos is free of charge; frei is free as in a free seat or a free person."
+  },
+  {
+    "itemId": "die-decke.blanket",
+    "note": "Die Decke is a blanket and also a ceiling; context tells you which."
+  },
+  {
+    "itemId": "eng.narrow",
+    "note": "Eng is tight (eine enge Hose); schmal is narrow in width (ein schmales Gesicht)."
+  },
+  {
+    "itemId": "die-schlange.snake",
+    "note": "Die Schlange is a snake and also a queue: in der Schlange stehen."
   }
 ]

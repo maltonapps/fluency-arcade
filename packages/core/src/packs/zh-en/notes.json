@@ -1352,5 +1352,57 @@
   {
     "itemId": "断.to-break",
     "note": "断 is to snap in two: 绳子断了. 坏 is broken or out of order."
+  },
+  {
+    "itemId": "表示.to-express-show",
+    "note": "表示 is to show a meaning or feeling in words or action: 表示感谢 (to express thanks)."
+  },
+  {
+    "itemId": "打扫.to-clean",
+    "note": "打扫 is to clean a place by sweeping and tidying: 打扫房间; 洗 is to wash."
+  },
+  {
+    "itemId": "附近.nearby",
+    "note": "附近 is the area near a place: 学校附近 (near the school)."
+  },
+  {
+    "itemId": "根据.according-to",
+    "note": "根据 is according to: 根据天气预报 (according to the forecast)."
+  },
+  {
+    "itemId": "认真.serious",
+    "note": "认真 is serious as in earnest: 认真学习. A serious problem is 严重."
+  },
+  {
+    "itemId": "最近.recently",
+    "note": "最近 is recently (最近很忙) and also nearest: 最近的地铁站."
+  },
+  {
+    "itemId": "按时.on-time",
+    "note": "按时 is on time by the schedule: 按时吃药. 及时 is in time, at the right moment."
+  },
+  {
+    "itemId": "及时.in-time",
+    "note": "及时 is just in time: 及时赶到 (arrive in time). 按时 is by the schedule."
+  },
+  {
+    "itemId": "来得及.in-time",
+    "note": "来得及 means there is still time: 还来得及吗? The opposite is 来不及."
+  },
+  {
+    "itemId": "成绩.results-marks",
+    "note": "成绩 is a mark or result at school or in sport; 分数 is the score itself."
+  },
+  {
+    "itemId": "合适.suitable",
+    "note": "合适 is right for a person or time: 这个很合适. 适合 is to suit: 适合你."
+  },
+  {
+    "itemId": "俩.two-people",
+    "note": "俩 already includes the number two, so no measure word follows: 我们俩."
+  },
+  {
+    "itemId": "恐怕.i-m-afraid",
+    "note": "恐怕 is a polite I'm afraid, often before bad news: 恐怕来不及了."
   }
 ]

@@ -610,5 +610,19 @@
     "target": "Jak się Pan nazywa?",
     "base": ["What's your name?"],
     "tier": 1
+  },
+  {
+    "id": "phrase.happy-new-year",
+    "kind": "phrase",
+    "target": "Szczęśliwego Nowego Roku!",
+    "base": ["Happy New Year!"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.im-exhausted",
+    "kind": "phrase",
+    "target": "Padam z nóg.",
+    "base": ["I'm exhausted.", "I'm worn out."],
+    "tier": 3
   }
 ]
