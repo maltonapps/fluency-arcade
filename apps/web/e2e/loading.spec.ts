@@ -494,10 +494,14 @@ signedIn(
     await expect(trouble.getByRole("listitem")).toHaveCount(2);
 
     // The page's own skeleton: the shell ends before the cards while premium is on sale (#1435).
-    const cards = await findingBoxes(page, words);
+    const [card, spots] = await findingBoxes(page, words);
 
     await showProgressSkeleton(page, await progressSource(page));
-    expect(await findingBoxes(page, words)).toEqual(cards);
+    const [cardLoading, spotsLoading] = await findingBoxes(page, words);
+
+    expect(cardLoading).toEqual(card);
+    // WEAK SPOTS has only the parts this account has, so not its height.
+    expect({ ...spotsLoading, height: spots.height }).toEqual(spots);
   },
 );
 

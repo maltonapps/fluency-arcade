@@ -76,7 +76,15 @@ async function goBack(page: Page, by: "BACK" | "Escape") {
 
 test.describe("a free account with something to work on", () => {
   test.beforeEach(async ({ signedIn }) => {
-    await seedHistory(signedIn.id, everyFinding(await loadPack(PACK)), PACK);
+    // Past its first week, or EACH DAY shows the week's squares and has no lanes to lock.
+    await seedHistory(
+      signedIn.id,
+      [
+        { daysAgo: 20, rounds: [right(WORDS[30])] },
+        ...everyFinding(await loadPack(PACK)),
+      ],
+      PACK,
+    );
   });
 
   test("the Progress page keeps each premium part's place, locked, beside the free ones", async ({
@@ -183,7 +191,8 @@ test.describe("a free account with something to work on", () => {
     const wordbook = await (await page.request.get("/wordbook")).text();
 
     expect(wordbook).not.toMatch(/averageMs\\?":\d/);
-    expect(wordbook).not.toMatch(/weakWay|weakTopic|slowest/);
+    // The weak spots' own data, not the interface texts named after them.
+    expect(wordbook).not.toMatch(/(weakWay|weakTopic|mixedUp|slowest)\\?":\{/);
   });
 
   test("with premium nothing is locked", async ({ page, signedIn }) => {
