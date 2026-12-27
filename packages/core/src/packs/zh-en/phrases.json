@@ -561,5 +561,61 @@
     "target": "好久不见！",
     "base": ["Long time no see."],
     "tier": 2
+  },
+  {
+    "id": "phrase.im-hungry",
+    "kind": "phrase",
+    "target": "我饿了。",
+    "base": ["I'm hungry."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.im-thirsty",
+    "kind": "phrase",
+    "target": "我渴了。",
+    "base": ["I'm thirsty."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.im-tired",
+    "kind": "phrase",
+    "target": "我累了。",
+    "base": ["I'm tired."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.im-cold",
+    "kind": "phrase",
+    "target": "我很冷。",
+    "base": ["I'm cold."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.is-this-seat-free",
+    "kind": "phrase",
+    "target": "这里有人吗？",
+    "base": ["Is this seat free?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.discount",
+    "kind": "phrase",
+    "target": "能便宜一点儿吗？",
+    "base": ["Could you give me a discount?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.cheers",
+    "kind": "phrase",
+    "target": "干杯！",
+    "base": ["Cheers!"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.happy-new-year",
+    "kind": "phrase",
+    "target": "新年快乐！",
+    "base": ["Happy New Year!"],
+    "tier": 1
   }
 ]

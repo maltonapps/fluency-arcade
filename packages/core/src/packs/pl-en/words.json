@@ -10248,5 +10248,252 @@
   "tier": 3,
   "topics": ["people"],
   "wordType": "adjective"
-}
+},
+  {
+    "id": "drewno.wood",
+    "kind": "word",
+    "target": "drewno",
+    "base": ["wood (material)"],
+    "tier": 2,
+    "topics": ["nature", "home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "lew.lion",
+    "kind": "word",
+    "target": "lew",
+    "base": ["lion"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "lampa.lamp",
+    "kind": "word",
+    "target": "lampa",
+    "base": ["lamp"],
+    "tier": 1,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "olej.cooking-oil",
+    "kind": "word",
+    "target": "olej",
+    "base": ["oil (for cooking)"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "wieprzowina.pork",
+    "kind": "word",
+    "target": "wieprzowina",
+    "base": ["pork"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "czasopismo.magazine",
+    "kind": "word",
+    "target": "czasopismo",
+    "base": ["magazine"],
+    "tier": 2,
+    "topics": ["free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "umowa.contract",
+    "kind": "word",
+    "target": "umowa",
+    "base": ["contract", "agreement"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "zaproszenie.invitation",
+    "kind": "word",
+    "target": "zaproszenie",
+    "base": ["invitation"],
+    "tier": 2,
+    "topics": ["people"],
+    "wordType": "noun"
+  },
+  {
+    "id": "łokieć.elbow",
+    "kind": "word",
+    "target": "łokieć",
+    "base": ["elbow"],
+    "tier": 2,
+    "topics": ["body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "sprzedawca.shop-assistant",
+    "kind": "word",
+    "target": "sprzedawca",
+    "base": ["shop assistant", "seller"],
+    "tier": 2,
+    "topics": ["shopping", "work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "autor.author",
+    "kind": "word",
+    "target": "autor",
+    "base": ["author"],
+    "tier": 2,
+    "topics": ["people", "free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "krewny.relative",
+    "kind": "word",
+    "target": "krewny",
+    "targetAlt": ["krewna"],
+    "base": ["relative (family member)"],
+    "tier": 3,
+    "topics": ["people"],
+    "wordType": "noun"
+  },
+  {
+    "id": "zwyczaj.custom",
+    "kind": "word",
+    "target": "zwyczaj",
+    "base": ["custom", "tradition"],
+    "tier": 3,
+    "topics": ["people"],
+    "wordType": "noun"
+  },
+  {
+    "id": "wrażenie.impression",
+    "kind": "word",
+    "target": "wrażenie",
+    "base": ["impression"],
+    "tier": 3,
+    "wordType": "noun"
+  },
+  {
+    "id": "zawód.occupation",
+    "kind": "word",
+    "target": "zawód",
+    "base": ["occupation", "profession"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "pensja.salary",
+    "kind": "word",
+    "target": "pensja",
+    "base": ["salary"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "rząd.government",
+    "kind": "word",
+    "target": "rząd",
+    "base": ["government"],
+    "tier": 3,
+    "topics": ["town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "rosnąć.to-grow",
+    "kind": "word",
+    "target": "rosnąć",
+    "base": ["to grow (get bigger)"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "verb"
+  },
+  {
+    "id": "liczyć.to-count",
+    "kind": "word",
+    "target": "liczyć",
+    "base": ["to count"],
+    "tier": 2,
+    "wordType": "verb"
+  },
+  {
+    "id": "malować.to-paint",
+    "kind": "word",
+    "target": "malować",
+    "base": ["to paint"],
+    "tier": 2,
+    "topics": ["free-time"],
+    "wordType": "verb"
+  },
+  {
+    "id": "wspinać-się.to-climb",
+    "kind": "word",
+    "target": "wspinać się",
+    "targetAlt": ["wspiąć się"],
+    "base": ["to climb"],
+    "tier": 3,
+    "topics": ["free-time"],
+    "wordType": "verb"
+  },
+  {
+    "id": "ten-sam.the-same",
+    "kind": "word",
+    "target": "ten sam",
+    "targetAlt": ["ta sama", "to samo"],
+    "base": ["the same"],
+    "tier": 2,
+    "wordType": "adjective"
+  },
+  {
+    "id": "gorzki.bitter",
+    "kind": "word",
+    "target": "gorzki",
+    "targetAlt": ["gorzka"],
+    "base": ["bitter"],
+    "tier": 3,
+    "topics": ["food"],
+    "wordType": "adjective"
+  },
+  {
+    "id": "wesoły.cheerful",
+    "kind": "word",
+    "target": "wesoły",
+    "targetAlt": ["wesoła"],
+    "base": ["cheerful"],
+    "tier": 2,
+    "topics": ["people"],
+    "wordType": "adjective"
+  },
+  {
+    "id": "szczupły.slim",
+    "kind": "word",
+    "target": "szczupły",
+    "targetAlt": ["szczupła"],
+    "base": ["slim", "slender"],
+    "tier": 3,
+    "topics": ["body"],
+    "wordType": "adjective"
+  },
+  {
+    "id": "inteligentny.intelligent",
+    "kind": "word",
+    "target": "inteligentny",
+    "targetAlt": ["inteligentna"],
+    "base": ["intelligent"],
+    "tier": 2,
+    "topics": ["people"],
+    "wordType": "adjective"
+  },
+  {
+    "id": "możliwy.possible",
+    "kind": "word",
+    "target": "możliwy",
+    "targetAlt": ["możliwa"],
+    "base": ["possible"],
+    "tier": 2,
+    "wordType": "adjective"
+  }
 ]

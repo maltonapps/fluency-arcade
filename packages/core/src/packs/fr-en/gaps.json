@@ -4904,5 +4904,125 @@
     "answer": "nerveux",
     "options": ["nerveux", "jaune", "carré"],
     "topics": ["work"]
+  },
+  {
+    "id": "gap.cafe-between-bank-and-station",
+    "kind": "gap",
+    "tests": "entre.between",
+    "sentence": "Le café est ___ la banque et la gare.",
+    "translation": "The café is between the bank and the station.",
+    "answer": "entre",
+    "options": ["entre", "sans", "pendant"],
+    "topics": ["town"]
+  },
+  {
+    "id": "gap.doctor-listens-heart-and-chest",
+    "kind": "gap",
+    "tests": "la-poitrine.chest-body",
+    "sentence": "Le médecin écoute mon cœur et ma ___.",
+    "translation": "The doctor listens to my heart and my chest.",
+    "answer": "poitrine",
+    "options": ["poitrine", "cheville", "joue"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.no-smoking-on-train",
+    "kind": "gap",
+    "tests": "fumer.to-smoke",
+    "sentence": "Il est interdit de ___ dans le train.",
+    "translation": "It is forbidden to smoke on the train.",
+    "answer": "fumer",
+    "options": ["fumer", "nager", "voler"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.phone-needs-charger",
+    "kind": "gap",
+    "tests": "le-chargeur.charger",
+    "sentence": "Mon téléphone n'a plus de batterie : j'ai besoin de mon ___.",
+    "translation": "My phone has no battery left: I need my charger.",
+    "answer": "chargeur",
+    "options": ["chargeur", "chapeau", "fromage"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.exchange-sweater-for-another",
+    "kind": "gap",
+    "tests": "échanger.to-exchange",
+    "sentence": "Puis-je ___ ce pull contre un autre ?",
+    "translation": "Can I exchange this sweater for another one?",
+    "answer": "échanger",
+    "options": ["échanger", "laver", "couper"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.marc-drives-carefully",
+    "kind": "gap",
+    "tests": "prudent.careful",
+    "sentence": "Marc conduit doucement parce qu'il est très ___.",
+    "translation": "Marc drives slowly because he is very careful.",
+    "answer": "prudent",
+    "options": ["prudent", "carré", "jaune"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.child-fills-bucket-with-sand",
+    "kind": "gap",
+    "tests": "le-seau.bucket",
+    "sentence": "L'enfant remplit son ___ de sable à la plage.",
+    "translation": "The child fills his bucket with sand at the beach.",
+    "answer": "seau",
+    "options": ["seau", "livre", "bureau"],
+    "topics": ["free-time"]
+  },
+  {
+    "id": "gap.no-seat-so-i-stay-standing",
+    "kind": "gap",
+    "tests": "debout.standing",
+    "sentence": "Il n'y a plus de place assise, donc je reste ___.",
+    "translation": "There are no seats left, so I stay standing.",
+    "answer": "debout",
+    "options": ["debout", "sans", "hier"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.actually-he-is-very-sociable",
+    "kind": "gap",
+    "tests": "en-fait.actually",
+    "sentence": "Je pensais qu'il était timide, mais ___, il est très sociable.",
+    "translation": "I thought he was shy, but actually he is very sociable.",
+    "answer": "en fait",
+    "options": ["en fait", "pendant", "sans"],
+    "topics": ["people"]
+  },
+  {
+    "id": "gap.road-completely-closed-snow",
+    "kind": "gap",
+    "tests": "complètement.completely",
+    "sentence": "La route est ___ fermée à cause de la neige.",
+    "translation": "The road is completely closed because of the snow.",
+    "answer": "complètement",
+    "options": ["complètement", "hier", "dans"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.she-paints-landscapes",
+    "kind": "gap",
+    "tests": "peindre.to-paint",
+    "sentence": "Elle aime ___ des paysages à l'aquarelle.",
+    "translation": "She likes to paint landscapes in watercolour.",
+    "answer": "peindre",
+    "options": ["peindre", "voyager", "couper"],
+    "topics": ["free-time"]
+  },
+  {
+    "id": "gap.pharmacy-next-to-post-office",
+    "kind": "gap",
+    "tests": "à-côté-de.next-to",
+    "sentence": "La pharmacie est ___ la poste.",
+    "translation": "The pharmacy is next to the post office.",
+    "answer": "à côté de",
+    "options": ["à côté de", "pendant", "depuis"],
+    "topics": ["town", "shopping"]
   }
 ]

@@ -542,5 +542,75 @@
     "target": "お久しぶりです。",
     "base": ["Long time no see."],
     "tier": 2
+  },
+  {
+    "id": "phrase.hungry",
+    "kind": "phrase",
+    "target": "お腹が空きました。",
+    "base": ["I'm hungry."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.thirsty",
+    "kind": "phrase",
+    "target": "喉が渇きました。",
+    "base": ["I'm thirsty."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.full",
+    "kind": "phrase",
+    "target": "お腹がいっぱいです。",
+    "base": ["I'm full."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.seat-free",
+    "kind": "phrase",
+    "target": "この席は空いていますか。",
+    "base": ["Is this seat free?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.exchange",
+    "kind": "phrase",
+    "target": "交換できますか。",
+    "base": ["Can I exchange it?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.discount",
+    "kind": "phrase",
+    "target": "安くしてもらえませんか。",
+    "base": ["Could you give me a discount?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.next-station",
+    "kind": "phrase",
+    "target": "次の駅はどこですか。",
+    "base": ["What's the next station?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.cheers",
+    "kind": "phrase",
+    "target": "乾杯！",
+    "base": ["Cheers!"],
+    "tier": 1
+  },
+  {
+    "id": "phrase.happy-new-year",
+    "kind": "phrase",
+    "target": "明けましておめでとうございます。",
+    "base": ["Happy New Year!"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.dont-know",
+    "kind": "phrase",
+    "target": "知りません。",
+    "base": ["I don't know."],
+    "tier": 1
   }
 ]
