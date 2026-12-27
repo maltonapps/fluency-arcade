@@ -5803,5 +5803,155 @@
     "answer": "samej",
     "options": ["samej", "sama", "samą"],
     "topics": ["town"]
+  },
+  {
+    "id": "gap.ambulance-after-accident",
+    "kind": "gap",
+    "tests": "karetka.ambulance",
+    "sentence": "Po wypadku przyjechała ___ i zabrała rannego do szpitala.",
+    "translation": "After the accident an ambulance came and took the injured man to the hospital.",
+    "answer": "karetka",
+    "options": ["karetka", "książka", "szafa"],
+    "topics": ["town", "body"]
+  },
+  {
+    "id": "gap.grandma-kissed-cheek",
+    "kind": "gap",
+    "tests": "policzek.cheek",
+    "sentence": "Babcia pocałowała mnie w ___.",
+    "translation": "Grandma kissed me on the cheek.",
+    "answer": "policzek",
+    "options": ["policzek", "okno", "stół"],
+    "topics": ["body", "people"]
+  },
+  {
+    "id": "gap.mother-checks-fever-forehead",
+    "kind": "gap",
+    "tests": "czoło.forehead",
+    "sentence": "Mama sprawdziła, czy mam gorączkę, dotykając mojego ___.",
+    "translation": "Mum checked whether I had a fever by touching my forehead.",
+    "answer": "czoła",
+    "options": ["czoła", "okna", "stołu"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.fever-cough-flu",
+    "kind": "gap",
+    "tests": "grypa.flu",
+    "sentence": "Mam gorączkę i kaszel, chyba mam ___.",
+    "translation": "I have a fever and a cough, I think I have the flu.",
+    "answer": "grypę",
+    "options": ["grypę", "książkę", "szafę"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.cut-paper-scissors",
+    "kind": "gap",
+    "tests": "nożyczki.scissors",
+    "sentence": "Do cięcia papieru potrzebuję ___.",
+    "translation": "To cut paper I need scissors.",
+    "answer": "nożyczek",
+    "options": ["nożyczek", "książek", "szaf"],
+    "topics": ["home"]
+  },
+  {
+    "id": "gap.trip-small-backpack",
+    "kind": "gap",
+    "tests": "plecak.backpack",
+    "sentence": "Na wycieczkę zabieram mały ___ z kanapkami.",
+    "translation": "On the trip I take a small backpack with sandwiches.",
+    "answer": "plecak",
+    "options": ["plecak", "dach", "kapelusz"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.anna-wears-red-skirt",
+    "kind": "gap",
+    "tests": "spódnica.skirt",
+    "sentence": "Anna ma na sobie czerwoną ___ i białą bluzkę.",
+    "translation": "Anna is wearing a red skirt and a white blouse.",
+    "answer": "spódnicę",
+    "options": ["spódnicę", "książkę", "szafę"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.cold-put-on-scarf",
+    "kind": "gap",
+    "tests": "szalik.scarf",
+    "sentence": "Jest zimno, więc zakładam ciepły ___.",
+    "translation": "It is cold, so I put on a warm scarf.",
+    "answer": "szalik",
+    "options": ["szalik", "stół", "ogród"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.bees-make-honey",
+    "kind": "gap",
+    "tests": "pszczoła.bee",
+    "sentence": "Te ___ robią miód w ulu.",
+    "translation": "These bees make honey in the hive.",
+    "answer": "pszczoły",
+    "options": ["pszczoły", "żaby", "motyle"],
+    "topics": ["nature"]
+  },
+  {
+    "id": "gap.sea-big-wave-ship",
+    "kind": "gap",
+    "tests": "fala.wave-sea",
+    "sentence": "Na morzu była duża ___ i statek się kołysał.",
+    "translation": "There was a big wave at sea and the ship rocked.",
+    "answer": "fala",
+    "options": ["fala", "ulica", "szafa"],
+    "topics": ["nature", "travel"]
+  },
+  {
+    "id": "gap.fire-call-firefighters",
+    "kind": "gap",
+    "tests": "strażak.firefighter",
+    "sentence": "Kiedy jest pożar, dzwonimy po ___.",
+    "translation": "When there is a fire, we call the firefighters.",
+    "answer": "strażaków",
+    "options": ["strażaków", "fryzjerów", "kucharzy"],
+    "topics": ["town", "work"]
+  },
+  {
+    "id": "gap.haircut-at-hairdresser",
+    "kind": "gap",
+    "tests": "fryzjer.hairdresser",
+    "sentence": "Idę do ___, bo potrzebuję nowej fryzury.",
+    "translation": "I am going to the hairdresser's because I need a new hairstyle.",
+    "answer": "fryzjera",
+    "options": ["fryzjera", "piekarza", "lekarza"],
+    "topics": ["body", "work"]
+  },
+  {
+    "id": "gap.cat-lazy-sleeps-all-day",
+    "kind": "gap",
+    "tests": "leniwy.lazy",
+    "sentence": "Mój kot jest bardzo ___ i śpi cały dzień.",
+    "translation": "My cat is very lazy and sleeps all day.",
+    "answer": "leniwy",
+    "options": ["leniwy", "kwaśny", "szeroki"],
+    "topics": ["people"]
+  },
+  {
+    "id": "gap.rabbits-eat-carrots",
+    "kind": "gap",
+    "tests": "marchewka.carrot",
+    "sentence": "Króliki lubią jeść ___.",
+    "translation": "Rabbits like to eat carrots.",
+    "answer": "marchewkę",
+    "options": ["marchewkę", "książkę", "szafę"],
+    "topics": ["food", "nature"]
+  },
+  {
+    "id": "gap.cake-needs-flour",
+    "kind": "gap",
+    "tests": "mąka.flour",
+    "sentence": "Do ciasta potrzebuję jajek, cukru i ___.",
+    "translation": "For the cake I need eggs, sugar and flour.",
+    "answer": "mąki",
+    "options": ["mąki", "szafy", "książki"],
+    "topics": ["food"]
   }
 ]

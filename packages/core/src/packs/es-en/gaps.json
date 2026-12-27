@@ -5394,5 +5394,105 @@
     "answer": "partido",
     "options": ["partido", "cubo", "cargador"],
     "topics": ["free-time"]
+  },
+  {
+    "id": "gap.fever-because-flu",
+    "kind": "gap",
+    "tests": "la-gripe.flu",
+    "sentence": "Tengo fiebre porque tengo la ___.",
+    "translation": "I have a fever because I have the flu.",
+    "answer": "gripe",
+    "options": ["gripe", "falda", "rana"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.mother-kiss-cheek",
+    "kind": "gap",
+    "tests": "la-mejilla.cheek",
+    "sentence": "Mi madre me dio un beso en la ___.",
+    "translation": "My mother gave me a kiss on the cheek.",
+    "answer": "mejilla",
+    "options": ["mejilla", "cortina", "abeja"],
+    "topics": ["body", "people"]
+  },
+  {
+    "id": "gap.trip-small-backpack",
+    "kind": "gap",
+    "tests": "la-mochila.backpack",
+    "sentence": "Para el viaje llevo la ropa en una ___ pequeña.",
+    "translation": "For the trip I carry my clothes in a small backpack.",
+    "answer": "mochila",
+    "options": ["mochila", "mermelada", "terremoto"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.accident-ambulance-arrived",
+    "kind": "gap",
+    "tests": "la-ambulancia.ambulance",
+    "sentence": "Hubo un accidente y llegó una ___ enseguida.",
+    "translation": "There was an accident and an ambulance arrived at once.",
+    "answer": "ambulancia",
+    "options": ["ambulancia", "bufanda", "mermelada"],
+    "topics": ["town", "body"]
+  },
+  {
+    "id": "gap.bees-make-honey",
+    "kind": "gap",
+    "tests": "la-abeja.bee",
+    "sentence": "Las ___ hacen miel.",
+    "translation": "Bees make honey.",
+    "answer": "abejas",
+    "options": ["abejas", "ranas", "ovejas"],
+    "topics": ["nature"]
+  },
+  {
+    "id": "gap.cold-scarf-neck",
+    "kind": "gap",
+    "tests": "la-bufanda.scarf",
+    "sentence": "Hace mucho frío, así que llevo una ___ al cuello.",
+    "translation": "It is very cold, so I wear a scarf around my neck.",
+    "answer": "bufanda",
+    "options": ["bufanda", "falda", "cebolla"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.sheep-gives-wool",
+    "kind": "gap",
+    "tests": "la-oveja.sheep",
+    "sentence": "La ___ nos da lana.",
+    "translation": "The sheep gives us wool.",
+    "answer": "oveja",
+    "options": ["oveja", "rana", "mariposa"],
+    "topics": ["nature"]
+  },
+  {
+    "id": "gap.cry-cutting-onion",
+    "kind": "gap",
+    "tests": "la-cebolla.onion",
+    "sentence": "Lloro cuando corto la ___.",
+    "translation": "I cry when I cut the onion.",
+    "answer": "cebolla",
+    "options": ["cebolla", "fresa", "lechuga"],
+    "topics": ["food"]
+  },
+  {
+    "id": "gap.lemonade-water-sugar-lemon",
+    "kind": "gap",
+    "tests": "el-limón.lemon",
+    "sentence": "Para hacer limonada necesitas agua, azúcar y ___.",
+    "translation": "To make lemonade you need water, sugar and lemon.",
+    "answer": "limón",
+    "options": ["limón", "harina", "ajo"],
+    "topics": ["food"]
+  },
+  {
+    "id": "gap.who-is-that-girl",
+    "kind": "gap",
+    "tests": "quién.who",
+    "sentence": "¿___ es esa chica? Es mi prima.",
+    "translation": "Who is that girl? She is my cousin.",
+    "answer": "Quién",
+    "options": ["Quién", "Dónde", "Por"],
+    "topics": ["people"]
   }
 ]

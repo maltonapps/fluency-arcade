@@ -14412,5 +14412,283 @@
     "base": ["fake"],
     "tier": 3,
     "wordType": "noun"
+  },
+  {
+    "id": "나.i-casual",
+    "kind": "word",
+    "target": "나",
+    "base": ["I (casual)"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "저.i-polite",
+    "kind": "word",
+    "target": "저",
+    "base": ["I (polite)"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "너.you-casual",
+    "kind": "word",
+    "target": "너",
+    "base": ["you (casual)"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "우리.we",
+    "kind": "word",
+    "target": "우리",
+    "base": ["we", "our"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "누구.who",
+    "kind": "word",
+    "target": "누구",
+    "base": ["who"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "어떻게.how",
+    "kind": "word",
+    "target": "어떻게",
+    "base": ["how"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "네.yes",
+    "kind": "word",
+    "target": "네",
+    "base": ["yes (polite)", "yes"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "아니요.no",
+    "kind": "word",
+    "target": "아니요",
+    "base": ["no"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "더.more",
+    "kind": "word",
+    "target": "더",
+    "base": ["more", "more (additional)"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "되다.become",
+    "kind": "word",
+    "target": "되다",
+    "base": ["to become", "to turn into"],
+    "tier": 2,
+    "wordType": "verb"
+  },
+  {
+    "id": "놓치다.miss-bus",
+    "kind": "word",
+    "target": "놓치다",
+    "base": ["to miss (a bus, a chance)"],
+    "tier": 2,
+    "topics": ["travel"],
+    "wordType": "verb"
+  },
+  {
+    "id": "게으르다.lazy",
+    "kind": "word",
+    "target": "게으르다",
+    "base": ["lazy"],
+    "tier": 2,
+    "topics": ["people"],
+    "wordType": "adjective"
+  },
+  {
+    "id": "당근.carrot",
+    "kind": "word",
+    "target": "당근",
+    "base": ["carrot"],
+    "tier": 1,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "버섯.mushroom",
+    "kind": "word",
+    "target": "버섯",
+    "base": ["mushroom"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "꿀.honey",
+    "kind": "word",
+    "target": "꿀",
+    "base": ["honey"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "곰.bear",
+    "kind": "word",
+    "target": "곰",
+    "base": ["bear (animal)"],
+    "tier": 1,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "토끼.rabbit",
+    "kind": "word",
+    "target": "토끼",
+    "base": ["rabbit"],
+    "tier": 1,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "코끼리.elephant",
+    "kind": "word",
+    "target": "코끼리",
+    "base": ["elephant"],
+    "tier": 1,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "뱀.snake",
+    "kind": "word",
+    "target": "뱀",
+    "base": ["snake"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "벌.bee",
+    "kind": "word",
+    "target": "벌",
+    "base": ["bee"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "나비.butterfly",
+    "kind": "word",
+    "target": "나비",
+    "base": ["butterfly"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "지진.earthquake",
+    "kind": "word",
+    "target": "지진",
+    "base": ["earthquake"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "턱.chin",
+    "kind": "word",
+    "target": "턱",
+    "base": ["chin", "jaw"],
+    "tier": 2,
+    "topics": ["body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "손톱.fingernail",
+    "kind": "word",
+    "target": "손톱",
+    "base": ["fingernail"],
+    "tier": 2,
+    "topics": ["body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "장갑.glove",
+    "kind": "word",
+    "target": "장갑",
+    "base": ["gloves", "glove"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "목도리.scarf",
+    "kind": "word",
+    "target": "목도리",
+    "base": ["scarf"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "냄비.cooking-pot",
+    "kind": "word",
+    "target": "냄비",
+    "base": ["pot (for cooking)"],
+    "tier": 2,
+    "topics": ["home", "food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "커튼.curtain",
+    "kind": "word",
+    "target": "커튼",
+    "base": ["curtain"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "가위.scissors",
+    "kind": "word",
+    "target": "가위",
+    "base": ["scissors"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "구급차.ambulance",
+    "kind": "word",
+    "target": "구급차",
+    "base": ["ambulance"],
+    "tier": 2,
+    "topics": ["body", "town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "소방관.firefighter",
+    "kind": "word",
+    "target": "소방관",
+    "base": ["firefighter"],
+    "tier": 2,
+    "topics": ["work", "town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "사촌.cousin",
+    "kind": "word",
+    "target": "사촌",
+    "base": ["cousin"],
+    "tier": 2,
+    "topics": ["people"],
+    "wordType": "noun"
   }
 ]

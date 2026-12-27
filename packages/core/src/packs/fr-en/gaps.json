@@ -5024,5 +5024,115 @@
     "answer": "à côté de",
     "options": ["à côté de", "pendant", "depuis"],
     "topics": ["town", "shopping"]
+  },
+  {
+    "id": "gap.fever-must-be-flu",
+    "kind": "gap",
+    "tests": "la-grippe.flu",
+    "sentence": "Il a de la fièvre : c'est sûrement la ___.",
+    "translation": "He has a fever: it is surely the flu.",
+    "answer": "grippe",
+    "options": ["grippe", "jupe", "grenouille"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.she-wears-red-skirt",
+    "kind": "gap",
+    "tests": "la-jupe.skirt",
+    "sentence": "Elle porte une ___ rouge et un pull blanc.",
+    "translation": "She is wearing a red skirt and a white jumper.",
+    "answer": "jupe",
+    "options": ["jupe", "ambulance", "grenouille"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.scissors-cut-paper",
+    "kind": "gap",
+    "tests": "les-ciseaux.scissors",
+    "sentence": "Pour couper le papier, j'utilise des ___.",
+    "translation": "To cut paper, I use scissors.",
+    "answer": "ciseaux",
+    "options": ["ciseaux", "lèvres", "ananas"],
+    "topics": ["home"]
+  },
+  {
+    "id": "gap.bees-make-honey",
+    "kind": "gap",
+    "tests": "l'abeille.bee",
+    "sentence": "Les ___ font du miel.",
+    "translation": "Bees make honey.",
+    "answer": "abeilles",
+    "options": ["abeilles", "grenouilles", "farines"],
+    "topics": ["nature"]
+  },
+  {
+    "id": "gap.cake-needs-flour",
+    "kind": "gap",
+    "tests": "la-farine.flour",
+    "sentence": "Pour faire un gâteau, il faut des œufs, du sucre et de la ___.",
+    "translation": "To make a cake, you need eggs, sugar and flour.",
+    "answer": "farine",
+    "options": ["farine", "ambulance", "écharpe"],
+    "topics": ["food"]
+  },
+  {
+    "id": "gap.cries-cutting-onion",
+    "kind": "gap",
+    "tests": "l'oignon.onion",
+    "sentence": "Elle pleure parce qu'elle coupe un ___.",
+    "translation": "She is crying because she is cutting an onion.",
+    "answer": "oignon",
+    "options": ["oignon", "stylo", "livre"],
+    "topics": ["food"]
+  },
+  {
+    "id": "gap.small-beard-on-chin",
+    "kind": "gap",
+    "tests": "le-menton.chin",
+    "sentence": "Il a une petite barbe sur le ___.",
+    "translation": "He has a little beard on his chin.",
+    "answer": "menton",
+    "options": ["menton", "front", "dos"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.after-accident-ambulance",
+    "kind": "gap",
+    "tests": "l'ambulance.ambulance",
+    "sentence": "Après l'accident, l'___ est arrivée en dix minutes.",
+    "translation": "After the accident, the ambulance arrived in ten minutes.",
+    "answer": "ambulance",
+    "options": ["ambulance", "écharpe", "abeille"],
+    "topics": ["town", "body"]
+  },
+  {
+    "id": "gap.how-are-you-doing",
+    "kind": "gap",
+    "tests": "comment.how",
+    "sentence": "___ vas-tu ? Je vais bien.",
+    "translation": "How are you? I am fine.",
+    "answer": "Comment",
+    "options": ["Comment", "Qui", "Pourquoi"],
+    "topics": ["people"]
+  },
+  {
+    "id": "gap.who-is-that-girl",
+    "kind": "gap",
+    "tests": "qui.who",
+    "sentence": "___ est cette fille ? C'est ma cousine.",
+    "translation": "Who is that girl? She is my cousin.",
+    "answer": "Qui",
+    "options": ["Qui", "Pourquoi", "Combien"],
+    "topics": ["people"]
+  },
+  {
+    "id": "gap.like-coffee-yes-love-it",
+    "kind": "gap",
+    "tests": "oui.yes",
+    "sentence": "Tu aimes le café ? — ___, j'adore ça.",
+    "translation": "Do you like coffee? — Yes, I love it.",
+    "answer": "Oui",
+    "options": ["Oui", "Non", "Qui"],
+    "topics": ["food"]
   }
 ]

@@ -1245,5 +1245,41 @@
   {
     "itemId": "el-fregadero.sink",
     "note": "El fregadero is the kitchen sink; a bathroom sink is el lavabo."
+  },
+  {
+    "itemId": "el-piso.floor",
+    "note": "El piso is a flat in Spain; in Latin America it's un apartamento or departamento."
+  },
+  {
+    "itemId": "el-hogar.home",
+    "note": "El hogar is home as family life; la casa is the building you live in."
+  },
+  {
+    "itemId": "despertar.to-wake",
+    "note": "Despertar wakes someone else; to wake yourself up is despertarse."
+  },
+  {
+    "itemId": "la-esquina.corner",
+    "note": "La esquina is an outer corner, like a street corner; el rincón is an inner one."
+  },
+  {
+    "itemId": "la-mascota.pet",
+    "note": "La mascota is a pet (Tengo una mascota); it can also be a team's mascot."
+  },
+  {
+    "itemId": "presentar.to-introduce",
+    "note": "Presentar introduces a person; to give a gift is regalar, not presentar."
+  },
+  {
+    "itemId": "el-plato.plate",
+    "note": "El plato is a plate and also a dish of food: el plato del día."
+  },
+  {
+    "itemId": "la-taza.cup",
+    "note": "La taza is a cup or mug with a handle; el vaso is a glass with none."
+  },
+  {
+    "itemId": "cuál.which",
+    "note": "Cuál es often means what is where English says what: ¿Cuál es tu nombre?"
   }
 ]

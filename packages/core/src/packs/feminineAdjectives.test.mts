@@ -138,7 +138,7 @@ const PL: Record<string, string> = Object.fromEntries(
   ciemny specjalny szybki zaskoczony ulubiony zazdrosny główny zamknięty bogaty żywy krótki niebieski uroczy
   pusty twardy ogromny zakochany dzisiejszy podobny otwarty zdrowy świeży spokojny zielony fałszywy wygodny
   młodszy nudny gruby ostry głęboki angielski rozczarowany mrożony miły drogi tani
-  gorzki wesoły szczupły inteligentny możliwy krewny
+  gorzki wesoły szczupły inteligentny możliwy krewny leniwy
   wąski kwaśny smaczny żółty brudny pyszny ciepły szeroki miękki cienki uczciwy nieśmiały`
     .split(/\s+/)
     .map((m) => [m, m.replace(/(y|(?<=[kg])i)$/, "a").replace(/i$/, "ia")]),
@@ -171,6 +171,7 @@ const packs = [
       "pronto",
       "despacio",
       "incluso",
+      "cómo",
     ],
   },
   {
@@ -180,7 +181,7 @@ const packs = [
     matching: frMatching,
     feminine: FR,
     masculineEnding: /(eux|if|el|er|et|é|al|on)$/,
-    notAdjectives: ["hier", "environ"],
+    notAdjectives: ["hier", "environ", "non"],
   },
   {
     name: "pl-en",
@@ -193,7 +194,7 @@ const packs = [
     notAdjectives:
       `i ty my wy oni czy jeśli pani kiedy żeby nigdy dzięki przy wtedy trzy ani drzwi między dopóki
       czyli cztery niestety wszyscy jakby włosy powoli urodziny śmieci plecy zakupy żonaty lody okulary schody
-      pierogi`.split(/\s+/),
+      pierogi nożyczki`.split(/\s+/),
   },
 ];
 

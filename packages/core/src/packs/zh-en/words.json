@@ -12492,5 +12492,275 @@
     "base": ["scary", "frightening"],
     "tier": 3,
     "wordType": "adjective"
+  },
+  {
+    "id": "胡萝卜.carrot",
+    "kind": "word",
+    "target": "胡萝卜",
+    "reading": "húluóbo",
+    "base": ["carrot"],
+    "tier": 3,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "洋葱.onion",
+    "kind": "word",
+    "target": "洋葱",
+    "reading": "yángcōng",
+    "base": ["onion"],
+    "tier": 3,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "黄瓜.cucumber",
+    "kind": "word",
+    "target": "黄瓜",
+    "reading": "huángguā",
+    "base": ["cucumber"],
+    "tier": 3,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "蘑菇.mushroom",
+    "kind": "word",
+    "target": "蘑菇",
+    "reading": "mógu",
+    "base": ["mushroom"],
+    "tier": 3,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "草莓.strawberry",
+    "kind": "word",
+    "target": "草莓",
+    "reading": "cǎoméi",
+    "base": ["strawberry"],
+    "tier": 3,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "柠檬.lemon",
+    "kind": "word",
+    "target": "柠檬",
+    "reading": "níngméng",
+    "base": ["lemon"],
+    "tier": 3,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "蜂蜜.honey",
+    "kind": "word",
+    "target": "蜂蜜",
+    "reading": "fēngmì",
+    "base": ["honey"],
+    "tier": 3,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "骨头.bone",
+    "kind": "word",
+    "target": "骨头",
+    "reading": "gǔtou",
+    "base": ["bone"],
+    "tier": 3,
+    "topics": ["body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "嘴唇.lip",
+    "kind": "word",
+    "target": "嘴唇",
+    "reading": "zuǐchún",
+    "base": ["lip", "lips"],
+    "tier": 3,
+    "topics": ["body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "下巴.chin",
+    "kind": "word",
+    "target": "下巴",
+    "reading": "xiàba",
+    "base": ["chin"],
+    "tier": 3,
+    "topics": ["body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "额头.forehead",
+    "kind": "word",
+    "target": "额头",
+    "reading": "étóu",
+    "base": ["forehead"],
+    "tier": 3,
+    "topics": ["body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "指甲.fingernail",
+    "kind": "word",
+    "target": "指甲",
+    "reading": "zhǐjia",
+    "base": ["fingernail", "nail (on a finger or toe)"],
+    "tier": 3,
+    "topics": ["body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "救护车.ambulance",
+    "kind": "word",
+    "target": "救护车",
+    "reading": "jiùhùchē",
+    "base": ["ambulance"],
+    "tier": 3,
+    "topics": ["body", "town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "手套.glove",
+    "kind": "word",
+    "target": "手套",
+    "reading": "shǒutào",
+    "base": ["glove", "gloves"],
+    "tier": 3,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "背包.backpack",
+    "kind": "word",
+    "target": "背包",
+    "reading": "bēibāo",
+    "base": ["backpack", "rucksack"],
+    "tier": 3,
+    "topics": ["travel", "shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "锅.cooking-pot",
+    "kind": "word",
+    "target": "锅",
+    "reading": "guō",
+    "base": ["pot (for cooking)"],
+    "tier": 3,
+    "topics": ["home", "food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "剪刀.scissors",
+    "kind": "word",
+    "target": "剪刀",
+    "reading": "jiǎndāo",
+    "base": ["scissors"],
+    "tier": 3,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "窗帘.curtain",
+    "kind": "word",
+    "target": "窗帘",
+    "reading": "chuānglián",
+    "base": ["curtain"],
+    "tier": 3,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "兔子.rabbit",
+    "kind": "word",
+    "target": "兔子",
+    "reading": "tùzi",
+    "base": ["rabbit"],
+    "tier": 3,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "大象.elephant",
+    "kind": "word",
+    "target": "大象",
+    "reading": "dàxiàng",
+    "base": ["elephant"],
+    "tier": 3,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "蛇.snake",
+    "kind": "word",
+    "target": "蛇",
+    "reading": "shé",
+    "base": ["snake"],
+    "tier": 3,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "蝴蝶.butterfly",
+    "kind": "word",
+    "target": "蝴蝶",
+    "reading": "húdié",
+    "base": ["butterfly"],
+    "tier": 3,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "蜜蜂.bee",
+    "kind": "word",
+    "target": "蜜蜂",
+    "reading": "mìfēng",
+    "base": ["bee"],
+    "tier": 3,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "地震.earthquake",
+    "kind": "word",
+    "target": "地震",
+    "reading": "dìzhèn",
+    "base": ["earthquake"],
+    "tier": 3,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "吉他.guitar",
+    "kind": "word",
+    "target": "吉他",
+    "reading": "jítā",
+    "base": ["guitar"],
+    "tier": 3,
+    "topics": ["free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "农民.farmer",
+    "kind": "word",
+    "target": "农民",
+    "reading": "nóngmín",
+    "base": ["farmer"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "工程师.engineer",
+    "kind": "word",
+    "target": "工程师",
+    "reading": "gōngchéngshī",
+    "base": ["engineer"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "noun"
   }
 ]

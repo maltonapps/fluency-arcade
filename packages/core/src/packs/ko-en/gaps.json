@@ -6807,5 +6807,105 @@
     "answer": "축제",
     "options": ["축제", "케이크", "담요"],
     "topics": ["free-time", "town"]
+  },
+  {
+    "id": "gap.accident-ambulance-came",
+    "kind": "gap",
+    "tests": "구급차.ambulance",
+    "sentence": "사고가 나서 ___가 왔어요.",
+    "translation": "There was an accident, so an ambulance came.",
+    "answer": "구급차",
+    "options": ["구급차", "의자", "우유"],
+    "topics": ["town", "body"]
+  },
+  {
+    "id": "gap.nails-long-cut",
+    "kind": "gap",
+    "tests": "손톱.fingernail",
+    "sentence": "___이 길어서 잘랐어요.",
+    "translation": "My nails were long, so I cut them.",
+    "answer": "손톱",
+    "options": ["손톱", "눈", "밥"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.cold-wore-gloves",
+    "kind": "gap",
+    "tests": "장갑.glove",
+    "sentence": "추워서 ___을 꼈어요.",
+    "translation": "It was cold, so I put on gloves.",
+    "answer": "장갑",
+    "options": ["장갑", "우산", "신발"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.winter-scarf-neck",
+    "kind": "gap",
+    "tests": "목도리.scarf",
+    "sentence": "겨울에는 목에 ___를 해요.",
+    "translation": "In winter I wear a scarf around my neck.",
+    "answer": "목도리",
+    "options": ["목도리", "우유", "포도"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.boil-ramen-in-pot",
+    "kind": "gap",
+    "tests": "냄비.cooking-pot",
+    "sentence": "___에 라면을 끓여요.",
+    "translation": "I boil ramen in a pot.",
+    "answer": "냄비",
+    "options": ["냄비", "가방", "신발"],
+    "topics": ["home", "food"]
+  },
+  {
+    "id": "gap.sunny-drew-curtains",
+    "kind": "gap",
+    "tests": "커튼.curtain",
+    "sentence": "햇빛이 강해서 ___을 쳤어요.",
+    "translation": "The sunlight was strong, so I drew the curtains.",
+    "answer": "커튼",
+    "options": ["커튼", "신발", "책"],
+    "topics": ["home"]
+  },
+  {
+    "id": "gap.cut-paper-scissors",
+    "kind": "gap",
+    "tests": "가위.scissors",
+    "sentence": "종이를 ___로 잘라요.",
+    "translation": "I cut paper with scissors.",
+    "answer": "가위",
+    "options": ["가위", "우유", "포도"],
+    "topics": ["home"]
+  },
+  {
+    "id": "gap.bee-collects-honey",
+    "kind": "gap",
+    "tests": "벌.bee",
+    "sentence": "___이 꽃에서 꿀을 모아요.",
+    "translation": "A bee collects honey from the flowers.",
+    "answer": "벌",
+    "options": ["벌", "뱀", "곰"],
+    "topics": ["nature"]
+  },
+  {
+    "id": "gap.earthquake-building-shook",
+    "kind": "gap",
+    "tests": "지진.earthquake",
+    "sentence": "___이 나서 건물이 흔들렸어요.",
+    "translation": "There was an earthquake, so the building shook.",
+    "answer": "지진",
+    "options": ["지진", "눈", "밥"],
+    "topics": ["nature"]
+  },
+  {
+    "id": "gap.fire-called-firefighters",
+    "kind": "gap",
+    "tests": "소방관.firefighter",
+    "sentence": "불이 나서 ___에게 전화했어요.",
+    "translation": "There was a fire, so I called the firefighters.",
+    "answer": "소방관",
+    "options": ["소방관", "우유", "신발"],
+    "topics": ["town", "work"]
   }
 ]

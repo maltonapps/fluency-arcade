@@ -617,5 +617,26 @@
     "target": "新年快乐！",
     "base": ["Happy New Year!"],
     "tier": 1
+  },
+  {
+    "id": "phrase.im-full",
+    "kind": "phrase",
+    "target": "我吃饱了。",
+    "base": ["I'm full."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.can-i-exchange-it",
+    "kind": "phrase",
+    "target": "这个可以换吗？",
+    "base": ["Can I exchange it?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.whats-your-name",
+    "kind": "phrase",
+    "target": "请问，你叫什么名字？",
+    "base": ["What's your name?"],
+    "tier": 1
   }
 ]
