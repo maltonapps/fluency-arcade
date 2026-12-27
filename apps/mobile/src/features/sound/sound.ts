@@ -107,7 +107,8 @@ const UI_GAP_MS = 60;
 const players = new Map<SoundName, AudioPlayer>();
 let lastUi: number | null = null;
 
-function warn(error: unknown) {
+/** Logs a sound that failed, in a development build only. */
+export function warn(error: unknown) {
   if (__DEV__) {
     console.warn("[sound]", error);
   }

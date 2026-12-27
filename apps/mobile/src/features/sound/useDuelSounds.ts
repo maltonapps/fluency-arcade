@@ -19,8 +19,8 @@ const sameView = <V extends object>(a: V | null, b: V) =>
  * Plays a game's sound effects (ADR 0016): each change in what the game
  * shows plays the sounds `pick` chooses for it (core's `duelSounds`, or an
  * arcade game's own, as Ticket office's), once. All of them (`names`) load
- * as the game opens. A side effect at the screen,
- * so the reducer and the controllers' timing stay as they are.
+ * as the game opens. A side effect at the screen, so the reducer and the
+ * controllers' timing stay as they are.
  */
 export function useDuelSounds<V extends object>(
   view: V,

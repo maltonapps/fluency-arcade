@@ -3,18 +3,26 @@ import { type AudioPlayer, createAudioPlayer } from "expo-audio";
 import { useEffect } from "react";
 
 import { useSettings } from "@/features/settings/SettingsProvider";
+import { warn } from "@/features/sound/sound";
 
 import beat from "../../../../assets/sounds/beat.wav";
 
 let player: AudioPlayer | null = null;
 
-/** The loop's player, made once for the app, the first time it is needed, as the sound effects' are (`sound.ts`). */
-function loopPlayer(): AudioPlayer {
-  if (!player) {
+/** The loop's player, made once for the app, the first time it is needed, as the sound effects' are (`sound.ts`); null when the device can't make one. */
+function loopPlayer(): AudioPlayer | null {
+  if (player) {
+    return player;
+  }
+
+  try {
     player = createAudioPlayer(beat);
     player.loop = true;
     // Faster like a tape, not stretched: a stretched drum smears.
     player.shouldCorrectPitch = false;
+  } catch (error) {
+    // No audio on this device: the round plays without its drum.
+    warn(error);
   }
 
   return player;
@@ -35,7 +43,7 @@ export function useBeatLoop(on: boolean, fuseMs: number) {
 
   useEffect(() => {
     if (soundOn) {
-      loopPlayer().setPlaybackRate(beatLoopRate(fuseMs));
+      loopPlayer()?.setPlaybackRate(beatLoopRate(fuseMs));
     }
   }, [soundOn, fuseMs]);
 
@@ -46,8 +54,8 @@ export function useBeatLoop(on: boolean, fuseMs: number) {
 
     const loop = loopPlayer();
 
-    loop.play();
+    loop?.play();
 
-    return () => loop.pause();
+    return () => loop?.pause();
   }, [playing]);
 }
