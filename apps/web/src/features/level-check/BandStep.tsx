@@ -1,9 +1,10 @@
 "use client";
 
 import type { Tile } from "@fluency-arcade/core/features/level-check/tiles";
+import { wordLetters } from "@fluency-arcade/core/features/level-check/wordLetters";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
-import { useId } from "react";
+import { type CSSProperties, Fragment, useId } from "react";
 
 import { Button } from "../../components/ui/Button";
 
@@ -23,6 +24,20 @@ export function Tick() {
         d="M5 0h1v1h-1zM4 1h1v1h-1zM3 2h1v1h-1zM0 2h1v1h-1zM1 3h1v1h-1zM2 3h1v2h-1z"
       />
     </svg>
+  );
+}
+
+/** A tile's entry: it wraps between its words, and none is split, at a hyphen or in a script without spaces (#1447). */
+function TileText({ text }: { text: string }) {
+  return (
+    <span>
+      {text.split(" ").map((word, i) => (
+        <Fragment key={i}>
+          {i > 0 && " "}
+          <span className={l.tileWord}>{word}</span>
+        </Fragment>
+      ))}
+    </span>
   );
 }
 
@@ -79,11 +94,12 @@ export function BandStep({
               aria-pressed={on}
               lang={target.code}
               dir={target.dir}
+              style={{ "--letters": wordLetters(tile.text) } as CSSProperties}
               // eslint-disable-next-line jsx-a11y/no-autofocus -- focus moves to each new band's first tile, as it does to each new prompt (docs/standards/ui-and-accessibility.md section 6).
               autoFocus={i === 0}
               onClick={() => onToggle(tile.id)}
             >
-              {tile.text}
+              <TileText text={tile.text} />
               {on && <Tick />}
             </Button>
           );
