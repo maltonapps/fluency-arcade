@@ -33,6 +33,9 @@ import {
   type AppArcadeGame,
 } from "../../game/minigames/mobileMinigames.ts";
 
+/** The account the server has said has played, by its id (#1440). */
+export type PlayedBy = `played:${string}`;
+
 /** What the device remembers: the language, the game settings, sound, the level check's and the word lessons done, nothing else. */
 export interface StoredSettings {
   /** The chosen language pack; null until one is chosen, which shows the language step. */
@@ -46,8 +49,13 @@ export interface StoredSettings {
   sound: "on" | "off";
   /** Story mode's difficulty, the one last picked on a scene page. */
   storyDifficulty: StoryDifficulty;
-  /** "done" once this device has finished or skipped the level check (#792, ADR 0032): the first screen never shows it again. */
-  levelCheck: "done" | null;
+  /**
+   * "done" once this device has finished or skipped the level check (#792,
+   * ADR 0032): the first screen never shows it again. Until then, the last
+   * account the server said has played, which opens on the hub without asking
+   * again (#1440); any other account is still asked about.
+   */
+  levelCheck: "done" | PlayedBy | null;
   /** How many arcade game overs may still nudge the difficulty after a level check: `LEVEL_CHECK.nudgeGames` at its end, one less each. */
   levelNudges: number;
   /** Each arcade game's own difficulty, once the player has changed it on its ready screen; until then it plays `difficulty`. */
@@ -102,6 +110,9 @@ export function withLevelResult(
     levelNudges: LEVEL_CHECK.nudgeGames,
   };
 }
+
+const isPlayedBy = (value: string | null): value is PlayedBy =>
+  value != null && /^played:./.test(value);
 
 /** The nudge counts the device can hold, "0" to "5". */
 const NUDGE_COUNTS = Array.from(
@@ -158,7 +169,10 @@ export function parseSettings(stored: StoredStrings): StoredSettings {
     sound: stored.sound === "off" ? "off" : "on",
     storyDifficulty:
       STORY_DIFFICULTIES.find((d) => d === stored.storyDifficulty) ?? "easy",
-    levelCheck: stored.levelCheck === "done" ? "done" : null,
+    levelCheck:
+      stored.levelCheck === "done" || isPlayedBy(stored.levelCheck)
+        ? stored.levelCheck
+        : null,
     levelNudges:
       NUDGE_COUNTS.find((n) => String(n) === stored.levelNudges) ?? 0,
     ownDifficulty,
