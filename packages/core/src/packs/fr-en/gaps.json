@@ -4932,7 +4932,7 @@
     "sentence": "Il est interdit de ___ dans le train.",
     "translation": "It is forbidden to smoke on the train.",
     "answer": "fumer",
-    "options": ["fumer", "nager", "voler"],
+    "options": ["fumer", "neiger", "pleuvoir"],
     "topics": ["travel"]
   },
   {
@@ -4962,7 +4962,7 @@
     "sentence": "Marc conduit doucement parce qu'il est très ___.",
     "translation": "Marc drives slowly because he is very careful.",
     "answer": "prudent",
-    "options": ["prudent", "carré", "jaune"],
+    "options": ["prudent", "bleu", "jaune"],
     "topics": ["travel"]
   },
   {
