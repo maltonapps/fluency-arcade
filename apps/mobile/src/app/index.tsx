@@ -1,10 +1,15 @@
 import { useQuery } from "@tanstack/react-query";
-import { Suspense } from "react";
+import { Suspense, useEffect, useEffectEvent } from "react";
 
 import { Screen } from "@/components/Screen";
+import { authClient } from "@/features/account/authClient";
 import { Hub } from "@/features/hub/Hub";
 import { LanguageStep } from "@/features/language/LanguageStep";
-import { asksPlayed, firstScreen } from "@/features/level-check/firstScreen";
+import {
+  asksPlayed,
+  firstScreen,
+  levelCheckToKeep,
+} from "@/features/level-check/firstScreen";
 import { LevelCheck } from "@/features/level-check/LevelCheck";
 import { playedQuery } from "@/features/level-check/levelQueries";
 import { useSettings } from "@/features/settings/SettingsProvider";
@@ -16,19 +21,30 @@ const LOADING = <Screen>{null}</Screen>;
  * The first screen: the language step until a language is chosen, then the
  * level check for an account with no game yet on a device that hasn't had
  * it (`firstScreen`), else the hub. Finishing or skipping the check
- * remembers it, which shows the hub.
+ * remembers it, which shows the hub. An account the server says has played
+ * is remembered too, so its next opening shows the hub at once (#1440).
  */
 export default function Home() {
-  const { packId, levelCheck } = useSettings();
+  const { packId, levelCheck, keepPlayed } = useSettings();
+  const { data: session } = authClient.useSession();
+  const opening = { packId, levelCheck, accountId: session?.user.id ?? null };
   const { data, isError } = useQuery({
-    ...playedQuery,
-    enabled: asksPlayed({ packId, levelCheck }),
+    ...playedQuery(opening.accountId),
+    enabled: asksPlayed(opening),
   });
-  const screen = firstScreen({
-    packId,
-    levelCheck,
+  const asked = {
+    ...opening,
     played: isError ? "failed" : (data ?? "loading"),
-  });
+  } as const;
+  const screen = firstScreen(asked);
+  const toKeep = levelCheckToKeep(asked);
+  const keep = useEffectEvent(keepPlayed);
+
+  useEffect(() => {
+    if (toKeep) {
+      keep(toKeep);
+    }
+  }, [toKeep]);
 
   // packId is null only on the language step; checked again for its type.
   if (screen === "language" || packId == null) {
