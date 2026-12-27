@@ -42,7 +42,7 @@ export function LessonBar({
       }
       title={
         <h1
-          className={`${n.areaTitle} ${n.areaStudy} ${c.topicStrip}`}
+          className={`${n.areaTitle} ${n.areaStudy} ${n.titleOwnRow} ${c.topicStrip}`}
           style={
             {
               "--chars": Math.max(1, graphemes(lesson?.name ?? "").length),

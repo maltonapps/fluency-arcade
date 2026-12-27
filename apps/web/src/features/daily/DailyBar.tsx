@@ -70,9 +70,7 @@ export function DailyTopBar({
     <TopBar
       lead={lead}
       title={
-        <h1 className={`${n.areaTitle} ${n.areaDaily} ${n.areaTitleInline}`}>
-          {t("daily.tag")}
-        </h1>
+        <h1 className={`${n.areaTitle} ${n.areaDaily}`}>{t("daily.tag")}</h1>
       }
       status={status}
       account={null}

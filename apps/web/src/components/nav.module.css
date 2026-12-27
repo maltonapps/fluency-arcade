@@ -266,12 +266,30 @@
   box-shadow: calc(6px * var(--s)) calc(6px * var(--s)) 0 #000;
 }
 
-/* Too narrow for one row (a phone, a tablet narrower than the board's): the
-   strip drops to a full-width row of its own under the bar. The
-   tablet-portrait board's bar is 736px wide (640px at 1.15); below 720px
-   BACK, the strip and a guest's corner no longer fit side by side. */
+/* A phone, or a tablet narrower than the board's (its bar is 736px wide, 640px
+   at 1.15): the title stays in the bar, smaller, beside `<` (round 77). */
 @container bar (width < 720px) {
   .areaTitle {
+    height: 44px;
+    padding: 0 14px;
+    font-size: 16px;
+    letter-spacing: 3px;
+    box-shadow: 5px 5px 0 #000;
+  }
+}
+
+/* A phone narrower than 360px: smaller again, so TERMS OF SERVICE fits (#1404). */
+@container bar (width < 328px) {
+  .areaTitle {
+    font-size: 14px;
+    letter-spacing: 1px;
+  }
+}
+
+/* The exception: a title too long for the bar (a lesson's topic, a scene's
+   name, a flashcard session's deck) drops to a full-width row under it. */
+@container bar (width < 720px) {
+  .titleOwnRow {
     grid-row: 2;
     grid-column: 1 / -1;
     justify-content: center;
@@ -281,21 +299,8 @@
     /* Room for its shadow, so it lines up with the panels under it. */
     margin-inline-end: 6px;
     font-size: calc(18px * var(--s));
-  }
-}
-
-/* The account page's short title stays in the bar on a phone too, beside
-   `<` (board AcPageAPagePhone). */
-@container bar (width < 720px) {
-  .areaTitleInline {
-    grid-row: 1;
-    grid-column: 2;
-    height: 44px;
-    padding: 0 14px;
-    margin-inline-end: 0;
-    font-size: 16px;
-    letter-spacing: 3px;
-    box-shadow: 5px 5px 0 #000;
+    letter-spacing: calc(4px * var(--s));
+    box-shadow: calc(6px * var(--s)) calc(6px * var(--s)) 0 #000;
   }
 }
 

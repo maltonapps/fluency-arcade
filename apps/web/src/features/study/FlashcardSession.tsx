@@ -118,7 +118,11 @@ function SessionBar({
           &lt;<span className={n.backLabel}> {t("nav.back")}</span>
         </Button>
       }
-      title={<h1 className={`${n.areaTitle} ${n.areaStudy}`}>{title}</h1>}
+      title={
+        <h1 className={`${n.areaTitle} ${n.areaStudy} ${n.titleOwnRow}`}>
+          {title}
+        </h1>
+      }
       status={
         count && (
           <span

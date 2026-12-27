@@ -89,8 +89,8 @@
   height: calc(14px * var(--s));
 }
 
-/* A phone: WORDBOOK shows its chevron alone. */
-@media (width < 600px) {
+/* A phone or a narrow tablet, where PRACTISE's title is in the bar too: WORDBOOK shows its chevron alone. */
+@container bar (width < 720px) {
   .wordbookLabel {
     position: absolute;
     width: 1px;
@@ -102,5 +102,13 @@
 
   .wordbookLink {
     padding: 0 calc(10px * var(--s));
+  }
+}
+
+/* A phone narrower than 390px: PRACTISE's title needs the chevron's room; the
+   Wordbook is one BACK away (#1404). */
+@container bar (width < 358px) {
+  .wordbookLink {
+    display: none;
   }
 }
