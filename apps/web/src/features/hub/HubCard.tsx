@@ -7,25 +7,34 @@ import n from "../../components/nav.module.css";
 export interface CardFace {
   name: string;
   icon: ReactNode;
+  /** In the chevron's place: TRAINING's padlock. */
+  mark?: ReactNode;
+}
+
+/** The chevron at a card's end. */
+export function CardChevron() {
+  return (
+    <svg
+      viewBox="0 0 3 5"
+      className={n.cardChevron}
+      shapeRendering="crispEdges"
+      aria-hidden="true"
+    >
+      <path
+        fill="currentColor"
+        d="M0 0h1v1h-1zM1 1h1v1h-1zM2 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z"
+      />
+    </svg>
+  );
 }
 
 /** A card's insides, the same whether the card is a link, locked or waiting. */
-export function HubCardFace({ icon, name }: CardFace) {
+export function HubCardFace({ icon, name, mark = <CardChevron /> }: CardFace) {
   return (
     <>
       {icon}
       <span className={n.cardName}>{name}</span>
-      <svg
-        viewBox="0 0 3 5"
-        className={n.cardChevron}
-        shapeRendering="crispEdges"
-        aria-hidden="true"
-      >
-        <path
-          fill="currentColor"
-          d="M0 0h1v1h-1zM1 1h1v1h-1zM2 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z"
-        />
-      </svg>
+      {mark}
     </>
   );
 }

@@ -29,9 +29,12 @@ const PLAY_PATH = "M0 0h1v8h-1zM1 1h1v6h-1zM2 2h1v4h-1zM3 3h1v2h-1z";
  */
 export async function HubCards({
   daily,
+  training,
   hub,
 }: {
   daily: ReactNode;
+  /** Daily training's card, sharing DAILY's place (#1436); none while premium isn't on sale (ADR 0040). */
+  training: ReactNode;
   /** Story mode (null for a pack without it); none in the fallback. */
   hub?: { story: StoryHub | null };
 }) {
@@ -58,7 +61,14 @@ export async function HubCards({
           </svg>
         }
       />
-      {daily}
+      {training ? (
+        <div className={n.cardPair}>
+          {daily}
+          {training}
+        </div>
+      ) : (
+        daily
+      )}
       <div className={n.cardPair}>
         <HubCard
           href="/study/lessons"
