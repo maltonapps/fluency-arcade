@@ -16,9 +16,6 @@ import { colors, fonts } from "@/theme/theme";
 
 import { CLOCK_PX, HUD_TYPE, raceHudLayout, WIDEST_WPM } from "./raceHudLayout";
 
-/** Two figures, as most bests have: the room held for one not read yet. */
-const UNREAD_BEST = 10;
-
 /** How far the HUD's text may grow, and its layout: a tablet's row always has room. */
 function useHudLayout() {
   const t = useTranslations();
@@ -67,14 +64,7 @@ export function RaceHud({
     !tablet && styles.phoneValue,
     narrow && styles.narrowValue,
   ];
-  const best = (
-    <CappedText
-      maxScale={maxScale}
-      style={[styles.best, state.best == null && styles.unread]}
-    >
-      {t("race.best", { n: state.best ?? UNREAD_BEST })}
-    </CappedText>
-  );
+  const best = <BestLine best={state.best} maxScale={maxScale} />;
 
   return (
     <HudRow>
@@ -130,6 +120,34 @@ export function RaceHud({
   );
 }
 
+/** The account's best, unseen until it is read, in the room the widest takes, so its figures never move the row. */
+function BestLine({
+  best,
+  maxScale,
+}: {
+  best: number | null;
+  maxScale: number;
+}) {
+  const t = useTranslations();
+
+  return (
+    <View>
+      <CappedText
+        maxScale={maxScale}
+        style={[styles.best, styles.unseen, styles.widest]}
+      >
+        {t("race.best", { n: WIDEST_WPM })}
+      </CappedText>
+      <CappedText
+        maxScale={maxScale}
+        style={[styles.best, best == null && styles.unseen]}
+      >
+        {t("race.best", { n: best ?? 0 })}
+      </CappedText>
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
   left: { flex: 1 },
   stats: {
@@ -163,8 +181,9 @@ const styles = StyleSheet.create({
     color: colors.muted,
     textAlign: "right",
   },
-  // Not read yet: unseen, and unheard by screen readers.
-  unread: { opacity: 0 },
+  // Unseen, and unheard by screen readers.
+  unseen: { opacity: 0 },
+  widest: { height: 0 },
   phoneValue: { fontSize: HUD_TYPE.wide.value, lineHeight: 26 },
   narrowValue: { fontSize: HUD_TYPE.narrow.value, lineHeight: 24 },
   // As wide as 100%, so the row doesn't move as the accuracy changes.
