@@ -7,6 +7,7 @@ import { withoutClarifier } from "@fluency-arcade/core/lib/matching";
 import { loadPack } from "@fluency-arcade/core/packs/index";
 import { expect, type Page } from "@playwright/test";
 
+import { animationsEnded } from "./fixtures/animations";
 import { chip, setChip } from "./fixtures/chips";
 import { band, fastForwardTo, gameOver, hearts } from "./fixtures/duel";
 import { PACK, test } from "./fixtures/guest";
@@ -370,16 +371,9 @@ const clueLayout = (page: Page) =>
  * during the jolt could look 16px off their list (#1439).
  */
 const joltEnded = (page: Page) =>
-  page
-    .getByRole("main")
-    .locator("ol")
-    .evaluate((list) =>
-      Promise.all(
-        (list.closest("main > div")?.getAnimations() ?? []).map(
-          (a) => a.finished,
-        ),
-      ),
-    );
+  animationsEnded(
+    page.locator("main > div").filter({ has: page.locator("ol") }),
+  );
 
 // The answers under the pot are an order slip on a phone (#1377); a desktop's boxes keep the same rules.
 for (const difficulty of ["easy", "normal", "hard"] as const) {

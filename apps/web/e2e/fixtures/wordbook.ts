@@ -2,6 +2,7 @@ import type { Label } from "@fluency-arcade/core/features/wordbook/itemLabel";
 import { en } from "@fluency-arcade/core/i18n/en";
 import type { Page } from "@playwright/test";
 
+import { animationsEnded } from "./animations";
 import { expectHydrated } from "./hydration";
 import { escapeRegExp, t } from "./text";
 
@@ -44,11 +45,7 @@ export async function openRow(page: Page, start: string) {
     `[id="${await row.getAttribute("aria-controls")}"]`,
   );
 
-  await details.evaluate((el) =>
-    Promise.all(
-      (el.parentElement?.getAnimations() ?? []).map((a) => a.finished),
-    ),
-  );
+  await animationsEnded(details.locator("xpath=.."));
 }
 
 /** A speed lanes chart in the opened row's BY GAME, by a pattern its name matches ("Word Strike to Spanish, typical speed …"). */
