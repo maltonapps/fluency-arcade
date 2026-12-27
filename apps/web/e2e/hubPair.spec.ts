@@ -66,20 +66,27 @@ test("the hub's LESSONS and WORDBOOK open for a guest, and BACK and Escape come 
   }
 });
 
-test("BACK and Escape from PRACTISE and the Gallery go to the Wordbook, and from a scene's PRACTISE to the scene", async ({
-  page,
-}) => {
-  for (const url of ["/study/session", "/wordbook/gallery"]) {
+// One page load each: a load that cuts off BACK's own request makes Next.js load BACK's page over it.
+for (const [name, url] of [
+  ["PRACTISE", "/study/session"],
+  ["the Gallery", "/wordbook/gallery"],
+] as const) {
+  test(`BACK from ${name} goes to the Wordbook`, async ({ page }) => {
     await page.goto(url);
     await back(page, "/wordbook");
+  });
+
+  test(`Escape from ${name} goes to the Wordbook`, async ({ page }) => {
     await page.goto(url);
     await expectHydrated(
       page.getByRole("link", { name: en.nav.backAria, exact: true }),
     );
     await page.keyboard.press("Escape");
     await expect(page).toHaveURL("/wordbook");
-  }
+  });
+}
 
+test("BACK from a scene's PRACTISE goes to the scene", async ({ page }) => {
   await page.goto("/study/session?scene=cafe");
   await back(page, "/story/cafe");
 });
