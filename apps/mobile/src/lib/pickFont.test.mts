@@ -6,7 +6,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { PICK_FONT } from "../game/minigames/listening/answerRoom.ts";
+import { PICK_FONT } from "../game/minigames/shared/choiceFit.ts";
 import { longestWord, pickFont } from "./pickFont.ts";
 
 describe("pickFont", () => {
