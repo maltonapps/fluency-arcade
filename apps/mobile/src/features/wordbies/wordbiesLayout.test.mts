@@ -1,6 +1,6 @@
 /**
  * Unit tests for how the app draws a Wordbies run: the walk's steps, how high a word tag sits in a scene the keyboard has made
- * short, room for a tag's answer line (#685), and the app going to the background pausing the run.
+ * short, room for a tag's answer line (#685), every pack's words whole on a tag (#1417), and the app going to the background pausing the run.
  *
  *   pnpm test
  */
@@ -8,7 +8,16 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import { maskedAnswer } from "@fluency-arcade/core/features/wordbies/wordbiesHints";
+import { buildRound } from "@fluency-arcade/core/game/minigames/word-strike/wordStrikeRounds";
+import type { LangText } from "@fluency-arcade/core/game/types";
+import { graphemes } from "@fluency-arcade/core/lib/graphemes";
+import {
+  askableWords,
+  listPacks,
+  loadPack,
+} from "@fluency-arcade/core/packs/index";
 
+import { ems } from "../../lib/ems.ts";
 import { ART } from "../../lib/pixelSteps.ts";
 import {
   GROUND,
@@ -21,6 +30,7 @@ import {
   TAG_LIFT,
   tagBottom,
   walkSteps,
+  wholeWordFont,
 } from "./wordbiesLayout.ts";
 
 describe("walkSteps", () => {
@@ -105,6 +115,72 @@ describe("a tag with its answer line", () => {
 
   it("is never bigger than the full size", () => {
     assert.ok(hintFont("_") <= HINT.font);
+  });
+});
+
+describe("a tag's words", () => {
+  // The tag's room inside its padding and edges.
+  const room = TAG.maxWidth - 2 * (TAG.padX + TAG.edge);
+  /** How wide `text` draws at `font`, estimated. */
+  const drawn = (text: string, font: number) =>
+    graphemes(text).reduce((w, g) => w + ems(g) * font, 0);
+  /** The parts of `text` that read as one word: Japanese and Chinese wrap between any two characters, and a hyphen ends a line. */
+  const words = (text: string) =>
+    text
+      .replaceAll(
+        /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/gu,
+        " ",
+      )
+      .replaceAll("-", "- ")
+      .split(" ");
+
+  /** Every text a tag shows in every course, both directions: each prompt and each answer. */
+  async function tagTexts(): Promise<LangText[]> {
+    const packs = await Promise.all(listPacks().map(({ id }) => loadPack(id)));
+
+    return packs.flatMap((pack) =>
+      (["toTarget", "toBase"] as const).flatMap((direction) =>
+        askableWords(pack).flatMap((word) => {
+          const { prompt, reveal } = buildRound(
+            pack,
+            { direction, difficulty: "normal" },
+            word,
+          );
+
+          return [prompt, reveal];
+        }),
+      ),
+    );
+  }
+
+  it("stay whole in every pack and both directions, and keep their size when they fit at it", async () => {
+    const lines = (await tagTexts()).flatMap(({ text, reading }) => [
+      { text, most: TAG.font },
+      ...(reading ? [{ text: reading, most: TAG.readingFont }] : []),
+    ]);
+
+    assert.ok(lines.length > 1000);
+
+    for (const { text, most } of lines) {
+      const font = wholeWordFont(text, most);
+      const widest = (size: number) =>
+        Math.max(...words(text).map((word) => drawn(word, size)));
+
+      assert.ok(widest(font) <= room, `${text} at ${font}`);
+      assert.ok(font >= HINT.minFont, text);
+      // Just small enough: a size up doesn't fit, unless it is already full size.
+      assert.ok(font === most || widest(font + 1) > room, `${text}: ${font}`);
+    }
+  });
+
+  it("shrink to the longest word, not the whole text", () => {
+    assert.equal(wholeWordFont("das Vorstellungsgespräch", TAG.font), 8);
+    assert.equal(wholeWordFont("to go out for a long walk", TAG.font), 15);
+  });
+
+  it("keep their size when they can wrap after a hyphen or between Japanese or Chinese characters", () => {
+    assert.equal(wholeWordFont("le petit-déjeuner", TAG.font), 15);
+    assert.equal(wholeWordFont("ショッピングモール", TAG.font), 15);
   });
 });
 
