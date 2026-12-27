@@ -12,7 +12,10 @@ import type {
   TrainingSet,
 } from "@fluency-arcade/core/features/training/training";
 
+import type { DuelRecord } from "@/server/duelSchema";
+
 import {
+  finishedSetOf,
   startTrainingOf,
   type TrainingDeps,
   trainingOf,
@@ -188,5 +191,69 @@ describe("startTrainingOf", () => {
     assert.equal(await start(deps, null), null);
     assert.equal(await start(none.deps, input), null);
     assert.equal(rows.size + none.rows.size, 0);
+  });
+});
+
+describe("finishedSetOf", () => {
+  const AFTER_MIDNIGHT = new Date("2026-12-28T00:01:00Z");
+
+  /** The duel that plays the day's first set, "mix", to its end. */
+  const played = (day: string, over: Partial<DuelRecord> = {}): DuelRecord => ({
+    id: "5b0c8f7e-3c1a-4d2b-9f6e-1a2b3c4d5e6f",
+    packId: "es-en",
+    minigameId: "multiple-choice",
+    direction: null,
+    mode: "solo",
+    score: 10,
+    stageReached: 1,
+    durationMs: 5000,
+    training: { day, set: 0 },
+    rounds: [
+      {
+        itemId: "mix",
+        promptId: "mix.toTarget",
+        promptKind: "toTarget",
+        outcome: "correct",
+        given: "mix",
+        answerMs: 1200,
+        stage: 1,
+        atMs: 1500,
+      },
+    ],
+    ...over,
+  });
+
+  it("finishes a set dealt before midnight under its own day, and the new day still deals its own", async () => {
+    const { deps, rows } = account({ premium: true });
+
+    await start(deps, input);
+    // The player passes midnight with the set on, then finishes it.
+    assert.deepEqual(await finishedSetOf(deps, "u1", played(TODAY)), {
+      day: TODAY,
+      place: 0,
+      right: ["mix"],
+    });
+
+    const next = await trainingOf(deps, "u1", "es-en", AFTER_MIDNIGHT);
+
+    assert.equal(next.kept, null);
+    assert.equal((await start(deps, input, AFTER_MIDNIGHT))?.day, "2026-12-28");
+    assert.deepEqual([...rows.keys()], [`es-en ${TODAY}`, "es-en 2026-12-28"]);
+    // Both days have one now: the late finish is still the first day's.
+    assert.equal((await finishedSetOf(deps, "u1", played(TODAY)))?.day, TODAY);
+  });
+
+  it("finishes nothing for a duel of no training, another game, or a day never dealt", async () => {
+    const { deps } = account();
+
+    await start(deps, input);
+
+    for (const duel of [
+      played(TODAY, { training: null }),
+      played(TODAY, { minigameId: "gap-guard" }),
+      played("2026-12-26"),
+    ]) {
+      assert.equal(await finishedSetOf(deps, "u1", duel), null);
+    }
   });
 });

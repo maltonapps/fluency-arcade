@@ -3,6 +3,7 @@ import { utcDay } from "@fluency-arcade/core/features/daily/daily";
 import type { Premium } from "@fluency-arcade/core/features/premium/premium";
 import {
   mayTrain,
+  setResult,
   type Training,
   type TrainingMixes,
   type TrainingSet,
@@ -10,6 +11,8 @@ import {
 } from "@fluency-arcade/core/features/training/training";
 import { isPackId } from "@fluency-arcade/core/packs/index";
 import { z } from "zod";
+
+import type { DuelRecord } from "@/server/duelSchema";
 
 /** The reads and the one write behind a training, passed in so its rules can be tested without a database (`data/training.ts` passes the real ones). */
 export type TrainingDeps = {
@@ -131,4 +134,25 @@ export async function startTrainingOf(
   const dealt = await deps.readSets(userId, packId, day);
 
   return dealt && { day, sets: dealt };
+}
+
+/**
+ * The set of a training a duel finished: its place, its words right and the
+ * day it was dealt, though that may be over by now. Null when the duel
+ * finished none.
+ */
+export async function finishedSetOf(
+  { readSets }: Pick<TrainingDeps, "readSets">,
+  userId: string,
+  { packId, minigameId, direction, rounds, training }: DuelRecord,
+): Promise<{ day: string; place: number; right: string[] } | null> {
+  if (!training) {
+    return null;
+  }
+
+  const { day, set: place } = training;
+  const set = (await readSets(userId, packId, day))?.at(place);
+  const right = set && setResult(set, { game: minigameId, direction, rounds });
+
+  return right ? { day, place, right } : null;
 }

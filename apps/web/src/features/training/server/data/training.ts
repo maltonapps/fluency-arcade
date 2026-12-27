@@ -3,7 +3,6 @@ import {
   utcDay,
 } from "@fluency-arcade/core/features/daily/daily";
 import {
-  setResult,
   trainingDone,
   type TrainingMixes,
   type TrainingSet,
@@ -21,7 +20,7 @@ import { getDb } from "@/server/db";
 import type { DuelRecord } from "@/server/duelSchema";
 import { training, user } from "@/server/schema";
 
-import type { TrainingDeps } from "../trainingOf";
+import { finishedSetOf, type TrainingDeps } from "../trainingOf";
 
 import "server-only";
 
@@ -138,24 +137,13 @@ export async function loadTrainingDone(
  * result, and the day it was dealt, though it may be over by now.
  */
 export async function finishedSet(userId: string, d: DuelRecord) {
-  if (!d.training) {
+  const finished = await finishedSetOf({ readSets }, userId, d);
+
+  if (!finished) {
     return null;
   }
 
-  const { day, set: place } = d.training;
-  const set = (await readSets(userId, d.packId, day))?.at(place);
-  const right =
-    set &&
-    setResult(set, {
-      game: d.minigameId,
-      direction: d.direction,
-      rounds: d.rounds,
-    });
-
-  if (!right) {
-    return null;
-  }
-
+  const { day, place, right } = finished;
   const write = getDb()
     .update(training)
     .set({
