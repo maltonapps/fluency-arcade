@@ -26,6 +26,6 @@ export const config = {
   // Vercel's own paths, the metadata files at the app's root and what
   // `public/` holds (its unit test lists the folder) skip the proxy.
   matcher: [
-    "/((?!(?:api|_next|_vercel|__nextjs[^/]*|opengraph-image[^/]*|icon\\.png|apple-icon\\.png|robots\\.txt|sitemap\\.xml|manifest\\.webmanifest|brand|sounds|vendor|[^/]*\\.svg)(?:/|$)).*)",
+    "/((?!(?:api|_next|_vercel|__nextjs[^/]*|opengraph-image[^/]*|icon\\.png|apple-icon\\.png|robots\\.txt|ads\\.txt|app-ads\\.txt|sitemap\\.xml|manifest\\.webmanifest|brand|sounds|vendor|[^/]*\\.svg)(?:/|$)).*)",
   ],
 };
