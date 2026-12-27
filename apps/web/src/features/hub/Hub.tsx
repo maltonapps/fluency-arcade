@@ -45,7 +45,11 @@ export function HubScreen({
           hub={{ story: hub.story }}
           training={
             hub.training && (
-              <TrainingCard state={hub.training} mark={<TrainingMark />} />
+              <TrainingCard
+                state={hub.training}
+                /* Reads premium, never cached: on any other card it would make the browser load the whole hub again on every way back. */
+                mark={hub.training === "ready" && <TrainingMark />}
+              />
             )
           }
           daily={

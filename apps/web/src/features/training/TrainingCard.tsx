@@ -32,7 +32,8 @@ export function TrainingCardFrame() {
 /**
  * The hub's TRAINING card (#1436, round 80), beside DAILY and muted like it
  * once today's is done. A guest's has the padlock and asks to sign in; an
- * account's opens the training, `mark` its chevron or its padlock.
+ * account's opens the training, `mark` its chevron or its padlock (only
+ * this card shows it).
  */
 export function TrainingCard({
   state,
