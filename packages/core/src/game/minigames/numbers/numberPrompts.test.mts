@@ -22,6 +22,7 @@ import {
   type SaidPrompt,
   sampleNumberRound,
   shownAnswer,
+  shownGiven,
   startNumberDraw,
 } from "./numberPrompts.ts";
 
@@ -327,6 +328,32 @@ describe("shownAnswer", () => {
   it("shows a sum or a price as its bare digits", () => {
     assert.equal(shownAnswer("sum", "12"), "12");
     assert.equal(shownAnswer("price", "3000"), "3000");
+  });
+});
+
+describe("shownGiven", () => {
+  const round = (number: "time" | "price", options?: string[]) => ({
+    promptId: "n1",
+    number,
+    options,
+  });
+
+  it("draws a typed answer as the ticket shows it", () => {
+    assert.equal(shownGiven({ round: round("time"), given: "0345" }), "03:45");
+    assert.equal(shownGiven({ round: round("price"), given: "3000" }), "3000");
+  });
+
+  it("keeps a picked answer as it was shown", () => {
+    const picks = ["03:45", "04:45", "03:15", "05:45"];
+
+    assert.equal(
+      shownGiven({ round: round("time", picks), given: "04:45" }),
+      "04:45",
+    );
+  });
+
+  it("has nothing for a round that timed out", () => {
+    assert.equal(shownGiven({ round: round("time") }), undefined);
   });
 });
 

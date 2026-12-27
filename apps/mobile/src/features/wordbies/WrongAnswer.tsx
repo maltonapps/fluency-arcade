@@ -1,8 +1,9 @@
 import { WORDBIES } from "@fluency-arcade/core/config/game";
-import { useEffect, useState } from "react";
+import { type ComponentProps, useEffect, useState } from "react";
 import { Animated, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
+import { LangText } from "@/components/LangText";
 import { stepRange } from "@/lib/pixelSteps";
 import { useAnnounce } from "@/lib/useAnnounce";
 import { BORDER, colors, fonts } from "@/theme/theme";
@@ -36,6 +37,27 @@ export function useShake(wrongKey: number, still: boolean) {
   }, [shake, wrongKey, still]);
 
   return shake;
+}
+
+/** The wrong answer struck over the input while the stun locks it (round 68), whole however long; the field under it already takes the next one. */
+export function StruckAnswer({
+  t,
+}: Pick<ComponentProps<typeof LangText>, "t">) {
+  return (
+    <View
+      pointerEvents="none"
+      accessibilityElementsHidden
+      importantForAccessibility="no-hide-descendants"
+      style={styles.struckBox}
+    >
+      <LangText
+        t={t}
+        numberOfLines={1}
+        adjustsFontSizeToFit
+        style={styles.struck}
+      />
+    </View>
+  );
 }
 
 /** The stun draining away under the input; mounted for each wrong answer, gone once the stun is over. */
@@ -97,6 +119,19 @@ export function Locked() {
 }
 
 const styles = StyleSheet.create({
+  // Inside the input's edges, its text in the input's place (`WordbiesInput`).
+  struckBox: {
+    position: "absolute",
+    inset: BORDER,
+    justifyContent: "center",
+    paddingHorizontal: 14,
+    backgroundColor: colors.wrongPale,
+  },
+  struck: {
+    fontSize: 20,
+    color: colors.wrongInk,
+    textDecorationLine: "line-through",
+  },
   // The stun draining away under the input, from its left edge.
   lockBar: {
     position: "absolute",

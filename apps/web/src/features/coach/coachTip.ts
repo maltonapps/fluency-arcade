@@ -3,12 +3,10 @@
  * account already keeps. Pure, so the server and the tests share it.
  */
 
-import { COACH } from "@fluency-arcade/core/config/game";
 import {
   ARCADE_GAMES,
   type ArcadeGame,
 } from "@fluency-arcade/core/features/arcade/arcadeGames";
-import type { CoachPart } from "@fluency-arcade/core/features/coach/coachParts";
 import { dayBefore } from "@fluency-arcade/core/features/daily/daily";
 import {
   anyLessonDone,
@@ -153,12 +151,3 @@ export const guestTip = (lessons: {
 
 /** One key per tip and its numbers, so a new tip or number plays the arrival again. */
 export const tipKey = (tip: object) => `coach:${JSON.stringify(tip)}`;
-
-/**
- * Whether a hub tip keeps its button beside it in the phone's strip
- * (`COACH.besideChars`). Only the copy counts, not the pack word, so the
- * choice is the same before and after the pack's words load.
- */
-export const fitsBeside = (text: readonly CoachPart[]) =>
-  text.reduce((n, p) => n + (typeof p === "string" ? p.length : 0), 0) <=
-  COACH.besideChars;

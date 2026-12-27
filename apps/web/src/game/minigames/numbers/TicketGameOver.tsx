@@ -7,7 +7,7 @@ import {
 } from "@fluency-arcade/core/game/duel";
 import {
   numberKindOf,
-  shownAnswer,
+  shownGiven,
 } from "@fluency-arcade/core/game/minigames/numbers/numberPrompts";
 import { travellerAt } from "@fluency-arcade/core/game/minigames/numbers/ticketOffice";
 import type { PlayedRound } from "@fluency-arcade/core/game/types";
@@ -60,11 +60,7 @@ function TicketRows({ rounds }: { rounds: PlayedRound[] }) {
                 miss={{
                   ...played,
                   reason: played.reason,
-                  // Typed answers are kept as bare digits; a pick as it was shown.
-                  given:
-                    played.given && !round.options
-                      ? shownAnswer(kind, played.given)
-                      : played.given,
+                  given: shownGiven(played),
                 }}
               />
             )}

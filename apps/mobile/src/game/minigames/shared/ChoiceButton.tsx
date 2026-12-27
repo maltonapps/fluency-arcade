@@ -1,3 +1,4 @@
+import { CROSS_ROWS, TICK_ROWS } from "@fluency-arcade/core/config/pixelArt";
 import type { ChoiceMark } from "@fluency-arcade/core/game/minigames/shared/choiceMark";
 import type { ComponentProps } from "react";
 import {
@@ -5,10 +6,12 @@ import {
   type StyleProp,
   StyleSheet,
   type TextStyle,
+  View,
   type ViewStyle,
 } from "react-native";
 
 import { LangText } from "@/components/LangText";
+import { PixelArt } from "@/components/ui/PixelArt";
 import { useAnswerSizes } from "@/lib/useAnswerSizes";
 import { BORDER, colors, pixelShadow } from "@/theme/theme";
 
@@ -16,12 +19,13 @@ import { BORDER, colors, pixelShadow } from "@/theme/theme";
 const MARK_COLOR: Record<ChoiceMark, string> = {
   right: colors.player,
   wrong: colors.rival,
-  reveal: colors.accent,
+  reveal: colors.player,
 };
 
 /**
  * One answer to pick, as the web's `ChoiceButton`: a pixel box with its
- * word, on its mark's colour once judged. Its word is shrunk to one line
+ * word, on its mark's colour once judged (round 68): a wrong pick struck on
+ * red with a cross, the right answer shown beside it teal with a tick. Its word is shrunk to one line
  * (two with a reading) unless `fitted`, set to a size worked out to fit
  * (Dance-off's EASY), which wraps only between words. As tall as an
  * answer box (#1306).
@@ -60,11 +64,22 @@ export function ChoiceButton({
       ]}
     >
       <LangText
+        // Mounted afresh once struck: Android doesn't add the strike to a text already drawn.
+        key={mark === "wrong" ? "struck" : "plain"}
         t={t}
         numberOfLines={fitted ? undefined : t.reading == null ? 1 : 2}
         adjustsFontSizeToFit={!fitted}
-        style={[styles.text, textStyle]}
+        style={[styles.text, textStyle, mark === "wrong" && styles.struck]}
       />
+      {(mark === "wrong" || mark === "reveal") && (
+        <View style={styles.badge}>
+          <PixelArt
+            rows={mark === "wrong" ? CROSS_ROWS : TICK_ROWS}
+            px={1.5}
+            color={colors.ink}
+          />
+        </View>
+      )}
     </Pressable>
   );
 }
@@ -84,4 +99,18 @@ const styles = StyleSheet.create({
   },
   pressed: { transform: [{ translateX: 2 }, { translateY: 2 }] },
   text: { fontSize: 24, color: colors.ink, textAlign: "center" },
+  struck: { textDecorationLine: "line-through" },
+  // On the corner, over the border and the gaps around it: 4 points in from the top, short of the word, and 4 out at the side, all the room Dance-off's strip has.
+  badge: {
+    position: "absolute",
+    top: -12 - BORDER,
+    end: -4 - BORDER,
+    alignItems: "center",
+    justifyContent: "center",
+    width: 20,
+    height: 20,
+    backgroundColor: colors.board,
+    borderWidth: 3,
+    borderColor: colors.ink,
+  },
 });

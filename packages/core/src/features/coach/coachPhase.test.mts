@@ -10,6 +10,7 @@ import { COACH } from "../../config/game.ts";
 import {
   charMs,
   firstPhase,
+  fitsBeside,
   phaseStep,
   tipChars,
   typedChars,
@@ -124,5 +125,22 @@ describe("typedSplit", () => {
       ["", "Try "],
       ["", "gato"],
     ]);
+  });
+});
+
+describe("fitsBeside", () => {
+  it("keeps the button beside a short tip and puts it under a long one", () => {
+    assert.equal(fitsBeside(["Sign in and I'll keep your stats."]), true);
+    assert.equal(fitsBeside(["x".repeat(80)]), false);
+  });
+
+  it("doesn't count the pack word, so loading it never moves the button", () => {
+    const copy = "y".repeat(40);
+    const word = (text: string) => ({ text, lang: "ko", dir: "ltr" as const });
+
+    assert.equal(
+      fitsBeside([copy, word("a")]),
+      fitsBeside([copy, word("abcdefghijklmnop")]),
+    );
   });
 });

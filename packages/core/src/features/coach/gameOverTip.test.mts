@@ -7,7 +7,11 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { type GameOverGame, gameOverTip } from "./gameOverTip.ts";
+import {
+  type GameOverGame,
+  gameOverTip,
+  opensWordbook,
+} from "./gameOverTip.ts";
 
 const right = (itemId: string) => ({ itemId, right: true });
 const miss = (itemId: string) => ({ itemId, right: false });
@@ -155,5 +159,33 @@ describe("gameOverTip for a game that keeps no word history", () => {
     assert.deepEqual(gameOverTip(unkept([miss("a")]), null), {
       kind: "guest",
     });
+  });
+});
+
+describe("opensWordbook", () => {
+  const tipFor = (rounds: GameOverGame["rounds"], newBest = false) =>
+    gameOverTip({ ...game(rounds), newBest }, { again: 2 });
+
+  it("gives a tip about a miss, and the general one, the Wordbook's button", () => {
+    assert.equal(opensWordbook(tipFor([miss("a")])), true);
+    assert.equal(opensWordbook(tipFor([miss("again")])), true);
+    assert.equal(opensWordbook(tipFor([right("a")])), true);
+  });
+
+  it("gives a cheer none", () => {
+    assert.equal(opensWordbook(tipFor([miss("a")], true)), false);
+    assert.equal(
+      opensWordbook({ kind: "daily", right: 5, total: 5, streak: 2 }),
+      false,
+    );
+  });
+
+  it("gives a game that keeps no word history none", () => {
+    assert.equal(opensWordbook(gameOverTip(unkept([miss("a")]), {})), false);
+  });
+
+  it("gives a guest, who has no Wordbook, none", () => {
+    assert.equal(opensWordbook(gameOverTip(game([miss("a")]), null)), false);
+    assert.equal(opensWordbook(gameOverTip(game([right("a")]), null)), false);
   });
 });

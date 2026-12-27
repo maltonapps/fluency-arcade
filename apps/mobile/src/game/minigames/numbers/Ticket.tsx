@@ -157,7 +157,7 @@ function TicketAnswer({
     <View
       role="group"
       aria-label={t(`numbers.answerLabel.${numberKindOf(controls.round)}`)}
-      style={styles.picks}
+      style={[styles.picks, styles.badgeRoom]}
     >
       <ChoiceControls {...controls} compact />
     </View>
@@ -237,6 +237,8 @@ function Lift({ on, children }: { on: boolean; children: ReactNode }) {
 const styles = StyleSheet.create({
   spot: { alignSelf: "stretch" },
   picks: { alignSelf: "stretch" },
+  // With the ticket's own gap, a judged pick's badge stays clear of the question over it.
+  badgeRoom: { paddingTop: 6 },
   stamp: {
     paddingHorizontal: 8,
     paddingVertical: 3,

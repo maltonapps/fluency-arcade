@@ -69,6 +69,15 @@ export const tipChars = (text: readonly CoachPart[]) =>
     0,
   );
 
+/**
+ * Whether a tip keeps its button beside it in a phone's strip
+ * (`COACH.besideChars`). Only the copy counts, not the pack word, so the
+ * choice is the same before and after the pack's words load.
+ */
+export const fitsBeside = (text: readonly CoachPart[]) =>
+  text.reduce((n, p) => n + (typeof p === "string" ? p.length : 0), 0) <=
+  COACH.besideChars;
+
 /** Each piece of a tip split where `typed` characters in have shown: the part typed, and the rest. */
 export function typedSplit(
   text: readonly CoachPart[],

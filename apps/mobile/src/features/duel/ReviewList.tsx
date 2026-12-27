@@ -1,18 +1,15 @@
-import {
-  CLOCK_ROWS,
-  CROSS_ROWS,
-  TICK_ROWS,
-} from "@fluency-arcade/core/config/pixelArt";
 import { reviewAsked } from "@fluency-arcade/core/game/duel";
 import type { Miss, Round } from "@fluency-arcade/core/game/types";
 import { StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { LangText } from "@/components/LangText";
-import { PixelArt } from "@/components/ui/PixelArt";
 import { colors, fonts } from "@/theme/theme";
 
-const ICON_PX = 2;
+import { MarkLine, MissLine, ReviewHeading } from "./ReviewParts";
+
+/** The accepted answer's line height. */
+const ANSWER_LINE = 31;
 
 /** The rounds lost, each as what was asked, the accepted answer and what the player did. */
 export function ReviewList({ misses }: { misses: Miss[] }) {
@@ -20,9 +17,7 @@ export function ReviewList({ misses }: { misses: Miss[] }) {
 
   return (
     <View>
-      <Text accessibilityRole="header" style={styles.heading}>
-        {t("toReview")}
-      </Text>
+      <ReviewHeading>{t("toReview")}</ReviewHeading>
       {/* Index keys: the list is fixed while shown. */}
       {misses.map((miss, i) => (
         <MissRow key={i} miss={miss} />
@@ -32,48 +27,16 @@ export function ReviewList({ misses }: { misses: Miss[] }) {
 }
 
 function MissRow({ miss }: { miss: Miss }) {
-  const t = useTranslations();
   const { round } = miss;
   const asked = reviewAsked(round);
 
   return (
     <View style={styles.row}>
       {asked && <LangText t={asked} style={styles.asked} />}
-      <View style={styles.line}>
-        <View style={styles.icon}>
-          <PixelArt rows={TICK_ROWS} px={ICON_PX} color={colors.playerInk} />
-        </View>
+      <MarkLine mark="tick" lineHeight={ANSWER_LINE}>
         <Answer round={round} />
-      </View>
-      {miss.reason === "timeout" ? (
-        <View style={styles.line}>
-          <View style={styles.icon}>
-            <PixelArt rows={CLOCK_ROWS} px={ICON_PX} color={colors.muted} />
-          </View>
-          <Text style={styles.slow}>{t("tooSlowShort")}</Text>
-        </View>
-      ) : (
-        miss.given != null && (
-          <View style={styles.line}>
-            <View style={styles.icon}>
-              <PixelArt
-                rows={CROSS_ROWS}
-                px={ICON_PX}
-                color={colors.wrongInk}
-              />
-            </View>
-            <LangText
-              t={{
-                text: miss.given,
-                lang: round.answerLang.code,
-                dir: round.answerLang.dir,
-              }}
-              accessibilityLabel={`${t("youAnswered")} ${miss.given}`}
-              style={styles.given}
-            />
-          </View>
-        )
-      )}
+      </MarkLine>
+      <MissLine miss={miss} />
     </View>
   );
 }
@@ -97,13 +60,6 @@ function Answer({ round }: { round: Round }) {
 }
 
 const styles = StyleSheet.create({
-  heading: {
-    marginBottom: 4,
-    fontFamily: fonts.pixelBold,
-    fontSize: 14,
-    letterSpacing: 2,
-    color: colors.muted,
-  },
   row: {
     gap: 4,
     paddingVertical: 14,
@@ -112,22 +68,12 @@ const styles = StyleSheet.create({
   },
   // What was asked lines up with the text beside the icons.
   asked: { paddingLeft: 22, fontSize: 17, lineHeight: 22, color: colors.muted },
-  line: { flexDirection: "row", alignItems: "flex-start", gap: 8 },
-  icon: { paddingTop: 8 },
   answer: {
     flex: 1,
     fontFamily: fonts.words,
     fontSize: 24,
-    lineHeight: 31,
+    lineHeight: ANSWER_LINE,
     color: colors.ink,
   },
   piece: { backgroundColor: colors.player },
-  given: { flex: 1, fontSize: 21, lineHeight: 28, color: colors.wrongInk },
-  slow: {
-    paddingTop: 3,
-    fontFamily: fonts.pixel,
-    fontSize: 17,
-    letterSpacing: 1,
-    color: colors.muted,
-  },
 });

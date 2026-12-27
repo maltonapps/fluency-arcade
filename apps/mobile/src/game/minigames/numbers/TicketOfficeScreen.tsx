@@ -24,6 +24,7 @@ import { useSoloDuel } from "@/game/useSoloDuel";
 import { ClosedOffice } from "./ClosedOffice";
 import { numbersRules } from "./numbersRules";
 import { TicketOffice } from "./TicketOffice";
+import { ticketReview } from "./TicketReview";
 
 const SOUNDS = { pick: ticketOfficeSounds, names: TICKET_OFFICE_DUEL_SOUNDS };
 
@@ -90,6 +91,7 @@ export function TicketOfficeScreen({
                   right={served}
                 />
               }
+              review={ticketReview(state, pack)}
             />
           </>
         ) : (

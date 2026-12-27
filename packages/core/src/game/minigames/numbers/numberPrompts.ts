@@ -275,13 +275,25 @@ export const shownAnswer = (kind: NumberKind, digits: string): string =>
     : `${digits.slice(0, 2)}${NUMBER_SEPARATOR[kind]}${digits.slice(2)}`;
 
 /** A Numbers round's kind, which sets its boxes; any other round is a bug, so it throws. */
-export function numberKindOf(round: Round): NumberKind {
+export function numberKindOf(
+  round: Pick<Round, "promptId" | "number">,
+): NumberKind {
   if (!round.number) {
     throw new Error(`Round ${round.promptId} is not a number prompt`);
   }
 
   return round.number;
 }
+
+/** What was answered, as the ticket showed it: a typed answer is kept as bare digits, a pick as it was shown. */
+export const shownGiven = ({
+  round,
+  given,
+}: {
+  round: Pick<Round, "promptId" | "number" | "options">;
+  given?: string;
+}): string | undefined =>
+  given && !round.options ? shownAnswer(numberKindOf(round), given) : given;
 
 /**
  * How Ticket office's difficulty plays (#1248): EASY picks from four at its
