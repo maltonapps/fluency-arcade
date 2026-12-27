@@ -498,7 +498,8 @@ for (const lang of INTERFACE_LANG_CODES) {
       const region = (name: string) => page.getByRole("region", { name });
       const trouble = region(text("wordbook.focus.troubleTitle"));
       const spots = region(text("wordbook.focus.weakSpots"));
-      const sides = ["x", "y", "width", "height"] as const;
+      // Not their place down the page: in some languages the first week's tags over them wrap (#1346).
+      const sides = ["x", "width", "height"] as const;
 
       await expect(trouble.getByRole("listitem")).toHaveCount(5);
       await expect(spots.getByRole("group")).toHaveCount(4);

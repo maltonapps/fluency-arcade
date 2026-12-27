@@ -13,6 +13,7 @@ import phrases from "@fluency-arcade/core/packs/es-en/phrases.json";
 import words from "@fluency-arcade/core/packs/es-en/words.json";
 import { askableWords } from "@fluency-arcade/core/packs/index";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
+import { sql } from "drizzle-orm";
 
 import { totalsByItem } from "../../src/features/wordbook/itemTotals";
 import * as schema from "../../src/server/schema";
@@ -212,7 +213,7 @@ export function everyFinding(pack: LanguagePack): SeedDuel[] {
   ]);
 }
 
-/** Stores the duels, oldest first, with their rounds and the item stats they add up to, in PACK unless another pack is given. */
+/** Stores the duels, oldest first, with their rounds and the item stats they add up to, in PACK unless another pack is given. A second call adds to the first: its duels are the later ones. */
 export async function seedHistory(
   userId: string,
   duels: SeedDuel[],
@@ -268,6 +269,24 @@ export async function seedHistory(
     ),
     testDb
       .insert(schema.itemStat)
-      .values(totalsByItem(played).map((t) => ({ userId, packId, ...t }))),
+      .values(totalsByItem(played).map((t) => ({ userId, packId, ...t })))
+      .onConflictDoUpdate({
+        target: [
+          schema.itemStat.userId,
+          schema.itemStat.packId,
+          schema.itemStat.itemId,
+          schema.itemStat.promptKind,
+        ],
+        // As the app adds a duel's totals (`addItemStats`, which is server-only).
+        set: {
+          right: sql`${schema.itemStat.right} + excluded.right`,
+          wrong: sql`${schema.itemStat.wrong} + excluded.wrong`,
+          timeouts: sql`${schema.itemStat.timeouts} + excluded.timeouts`,
+          streak: sql`case when excluded.last_missed_at is null then ${schema.itemStat.streak} + excluded.streak else excluded.streak end`,
+          lastOutcome: sql`excluded.last_outcome`,
+          lastSeenAt: sql`excluded.last_seen_at`,
+          lastMissedAt: sql`coalesce(excluded.last_missed_at, ${schema.itemStat.lastMissedAt})`,
+        },
+      }),
   ]);
 }

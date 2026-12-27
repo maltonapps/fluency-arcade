@@ -456,7 +456,7 @@ test("TROUBLE WORDS and WEAK SPOTS share the row on a desktop and stack on a pho
 
   // Mixed up twice, missed too few times to be trouble words.
   await seedHistory(signedIn.id, [
-    { daysAgo: 1, rounds: [wrong(a, b.target), wrong(b, a.target)] },
+    { daysAgo: 5, rounds: [wrong(a, b.target), wrong(b, a.target)] },
   ]);
   await openProgress(page);
   await expect(trouble(page)).toHaveCount(0);
