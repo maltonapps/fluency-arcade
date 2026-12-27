@@ -5,7 +5,7 @@ import { currentUserId } from "@/server/auth";
 
 /**
  * The signed-in account's study shelf in one pack, for the mobile app's
- * study mode (#780): the same read as the web's `/study`, and with `?deck=`
+ * study mode (#780): the same read as the web's `/study/session`, and with `?deck=`
  * WEAK SPOTS' linked deck (#1213).
  */
 export const GET = studyShelfGet({

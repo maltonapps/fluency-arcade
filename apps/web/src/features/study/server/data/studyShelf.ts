@@ -30,10 +30,9 @@ import { readLastGame } from "./lastGame";
 import "server-only";
 
 /**
- * An account's study screen in one pack (#764), as `/study` and the hub's
- * STUDY card show it and the mobile app reads it (`GET
- * /api/packs/[packId]/study`, #780). Null for a pack the server doesn't
- * know.
+ * An account's study screen in one pack (#764), as `/study/session`
+ * shows it and the mobile app reads it (`GET /api/packs/[packId]/study`,
+ * #780). Null for a pack the server doesn't know.
  */
 export async function readStudyShelf(
   userId: string,
@@ -90,7 +89,7 @@ export async function readStudyShelf(
 
 /**
  * The signed-in account's study screen in one pack (`readStudyShelf`), for
- * `/study`. Null for a guest or a pack the server doesn't know. Kept like
+ * `/study/session`. Null for a guest or a pack the server doesn't know. Kept like
  * the Wordbook (`WORDBOOK_TAG`), so a session recorded brings the counts up
  * to date.
  */
