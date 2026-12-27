@@ -193,17 +193,31 @@ describe("lockBoards", () => {
 });
 
 describe("withoutTimes", () => {
-  it("leaves each word's average time out of every group", () => {
-    const entry = { itemId: "a", averageMs: 2411 };
+  it("leaves each word's average time and too-slow count out of every group, the misses still adding up", () => {
+    const entry = {
+      itemId: "a",
+      averageMs: 2411,
+      misses: 6,
+      timeouts: 3,
+      kinds: [
+        { kind: "toTarget", right: 4, wrong: 1, timeouts: 2, run: 0 },
+        { kind: "gap", right: 1, wrong: 2, timeouts: 1, run: 1 },
+      ],
+    };
+    const sent = {
+      itemId: "a",
+      averageMs: null,
+      misses: 6,
+      timeouts: 0,
+      kinds: [
+        { kind: "toTarget", right: 4, wrong: 3, timeouts: 0, run: 0 },
+        { kind: "gap", right: 1, wrong: 3, timeouts: 0, run: 1 },
+      ],
+    };
     const groups = { due: [entry], learning: [], new: [], solid: [entry] };
 
     assert.deepEqual(withoutTimes({ groups, whole: true }), {
-      groups: {
-        due: [{ itemId: "a", averageMs: null }],
-        learning: [],
-        new: [],
-        solid: [{ itemId: "a", averageMs: null }],
-      },
+      groups: { due: [sent], learning: [], new: [], solid: [sent] },
       whole: true,
     });
   });

@@ -152,4 +152,46 @@ describe("wordbookGet", () => {
       spots: ["weakTopic", "weakWay", "mixedUp", "slow"],
     });
   });
+
+  it("sends a free account nothing its too-slow answers can be worked out from", async () => {
+    const [entry] = WORDBOOK.book.groups.due;
+    const GET = wordbookGet({
+      currentUserId: signedIn,
+      readStatsLock: locked,
+      readAppWordbook: () =>
+        Promise.resolve({
+          ...WORDBOOK,
+          book: {
+            ...WORDBOOK.book,
+            groups: {
+              ...WORDBOOK.book.groups,
+              due: [
+                {
+                  ...entry,
+                  kinds: [
+                    {
+                      kind: "toTarget",
+                      right: 1,
+                      wrong: 2,
+                      timeouts: 3,
+                      run: 0,
+                    },
+                  ],
+                  misses: 5,
+                  timeouts: 3,
+                },
+              ],
+            },
+          },
+        }),
+    });
+    const res = await GET(get("/api/packs/es-en/wordbook"), ctx("es-en"));
+    const [word] = appWordbookFromJson(await res.json())?.book.groups.due ?? [];
+
+    assert.equal(word.misses, 5);
+    assert.equal(word.timeouts, 0);
+    assert.deepEqual(word.kinds, [
+      { kind: "toTarget", right: 1, wrong: 5, timeouts: 0, run: 0 },
+    ]);
+  });
 });

@@ -77,7 +77,7 @@ async function readBook(...args: Parameters<typeof loadWordbookGroups>) {
   try {
     const book = await loadWordbookGroups(...args);
 
-    // It shows no answer time, which is premium (#1435), so none goes to the browser.
+    // It shows no answer time and no too-slow count, which are premium (#1435), so none goes to the browser.
     return book && withoutTimes(book);
   } catch (error) {
     // The Book shows the load-failed line and RETRY; the cause goes to the server log.
