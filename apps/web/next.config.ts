@@ -47,14 +47,15 @@ const nextConfig: NextConfig = {
         permanent: true,
       })),
       { source: "/play", destination: "/arcade", permanent: true },
-      // Study mode moved under the study hub (#1220): a link that picks a deck still opens the options board on it.
+      // The STUDY menu is gone (#1416): a link that picks a deck opens the options board on it, any other lands on the hub.
       ...["missed", "scene", "deck"].map((key) => ({
         source: "/study",
         has: [{ type: "query" as const, key }],
         destination: "/study/session",
-        // Not cached by browsers, so the study hub can be taken back out.
+        // Not cached by browsers, so `/study` can be a page again.
         permanent: false,
       })),
+      { source: "/study", destination: "/", permanent: false },
     ];
   },
 };

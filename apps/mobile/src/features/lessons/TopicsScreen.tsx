@@ -70,11 +70,7 @@ export function TopicsScreen({ pack }: { pack: PackShell }) {
 
   return (
     <Screen>
-      <AreaHeader
-        title={t("lessons.title")}
-        strip={colors.player}
-        back="/study"
-      />
+      <AreaHeader title={t("lessons.title")} strip={colors.player} />
       <ScrollView
         accessibilityLabel={t("lessons.topicsLabel")}
         style={styles.scroll}

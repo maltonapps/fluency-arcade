@@ -56,6 +56,17 @@ describe("arrowTarget", () => {
     assert.equal(from("topLeft", "ArrowUp"), undefined);
   });
 
+  it("moves to the first of two tiles as near as each other, whatever part of a pixel they are off by", () => {
+    // The hub's DAILY beside LESSONS over WORDBOOK (#1416).
+    const items = [
+      box("daily", 0, 0, 80, 100),
+      box("lessons", 100, 0, 80, 45),
+      box("wordbook", 100, 54.98, 80, 45),
+    ];
+
+    assert.equal(from("daily", "ArrowRight", items), "lessons");
+  });
+
   it("moves sideways only to a tile more beside than above or below", () => {
     const items = [box("topLeft", 0, 0), box("farBelow", 100, 200)];
 

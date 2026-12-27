@@ -91,8 +91,12 @@ test("with a word due PRACTISE opens on DUE, and once nothing is due on NEW WORD
   page,
   signedIn,
 }) => {
+  // BACK from PRACTISE goes to the Wordbook (#1416).
   const toWordbook = async () => {
-    const link = page.getByRole("link", { name: en.study.wordbook });
+    const link = page.getByRole("link", {
+      name: en.nav.backAria,
+      exact: true,
+    });
 
     await expectHydrated(link);
     await link.click();

@@ -2956,7 +2956,7 @@ test("a story row keeps its line and word counts on one line on a phone", async 
   expect(await scrollsSideways(page)).toBe(false);
 });
 
-for (const path of ["/arcade", "/study", "/study/lessons", "/story"]) {
+for (const path of ["/arcade", "/study/lessons", "/story"]) {
   test(`${path}'s title sits in the top bar beside BACK on a phone (round 77)`, async ({
     page,
   }) => {
@@ -2981,7 +2981,6 @@ for (const path of ["/arcade", "/study", "/study/lessons", "/story"]) {
 // Every page whose title is the same whatever it opens. PRACTISE and the legal pages were left on the strip when the others moved (#1404).
 const TITLED_PAGES = [
   "/arcade",
-  "/study",
   "/study/session",
   "/study/lessons",
   "/story",
@@ -3274,25 +3273,6 @@ test("a French guest's PRACTISE keeps its corner inside the bar on a narrow tabl
   }
 });
 
-test("the STUDY menu's cards start right under the top bar on a phone (round 77)", async ({
-  page,
-}) => {
-  await page.goto("/study");
-
-  const back = await page
-    .getByRole("link", { name: en.nav.backAria, exact: true })
-    .boundingBox();
-  const first = await page
-    .getByRole("navigation", { name: en.study.hubLabel })
-    .getByRole("link")
-    .first()
-    .boundingBox();
-
-  expect((first?.y ?? 0) - ((back?.y ?? 0) + (back?.height ?? 0))).toBeLessThan(
-    32,
-  );
-});
-
 test("a guest's story list has one SIGN IN, and a locked scene shows only its lock (round 77)", async ({
   page,
 }) => {
@@ -3444,9 +3424,15 @@ test("the yellow menu buttons share one size on a phone, the not-found page's wi
 
     await page.goto(path);
 
-    const button = page
-      .getByRole("main")
-      .getByRole(role, { name, exact: true });
+    // On the hub the button is Stik's: a card there is called LESSONS too.
+    const within =
+      path === "/"
+        ? hubCoach(
+            page,
+            role === "button" ? en.coach.guest : en.coach.firstWords,
+          )
+        : page.getByRole("main");
+    const button = within.getByRole(role, { name, exact: true });
 
     await expect(button).toBeVisible();
     sizes.push(await buttonSize(button));

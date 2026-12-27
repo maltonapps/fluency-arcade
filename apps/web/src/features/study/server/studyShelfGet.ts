@@ -14,7 +14,7 @@ const deckSchema = z.enum(FOCUS_SETS).optional();
 
 /**
  * The study shelf route's GET, for the mobile app (#780): the signed-in
- * account's decks in the pack, the same read as the web's `/study`
+ * account's decks in the pack, the same read as the web's `/study/session`
  * (`loadStudyShelf`), and with `?deck=mixed` or `?deck=slow` (#1213) FOCUS
  * TODAY's linked deck as `focusDeck`, the words the web's `?deck=` link
  * opens on (`readFocusDeck`). The session and the reads are passed in so it

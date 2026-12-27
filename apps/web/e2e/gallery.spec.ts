@@ -108,14 +108,12 @@ test("a picture opens by keyboard with its topic's three counts, and STUDY opens
   await expect(option(page, en.study.board.topic)).toHaveValue(TOPIC);
 });
 
-/** The gallery opened from the study hub's card, as a player comes to it: its frames mount in the browser. */
-async function openFromStudyHub(page: Page) {
-  const card = page
-    .getByRole("navigation", { name: en.study.hubLabel })
-    .getByRole("link", { name: en.gallery.title, exact: true });
+/** The gallery opened from the Wordbook's GALLERY, as a player comes to it: its frames mount in the browser. */
+async function openFromWordbook(page: Page) {
+  const link = page.getByRole("link", { name: en.gallery.title, exact: true });
 
-  await expectHydrated(card);
-  await card.click();
+  await expectHydrated(link);
+  await link.click();
   await expect(page).toHaveURL("/wordbook/gallery");
   await expectHydrated(frame(page).getByRole("button"));
 }
@@ -195,8 +193,8 @@ test("a new account's frames are blank; the next visit draws the new pixels in a
   await expect(plusses(page)).toHaveCount(0);
 
   await meetWords(signedIn.id);
-  await page.goto("/study");
-  await openFromStudyHub(page);
+  await page.goto("/wordbook");
+  await openFromWordbook(page);
 
   await expect(plus).toBeVisible();
   await expect(
@@ -220,8 +218,8 @@ test("a new account's frames are blank; the next visit draws the new pixels in a
 
   // Left by a link and opened again: seen now, so nothing is new or draws in.
   await page.getByRole("link", { name: en.nav.backAria, exact: true }).click();
-  await expect(page).toHaveURL("/study");
-  await openFromStudyHub(page);
+  await expect(page).toHaveURL("/wordbook");
+  await openFromWordbook(page);
   await expect(metPicture(page, words)).toBeVisible();
   await expect(plusses(page)).toHaveCount(0);
   await expect(drawnIn(page)).toHaveCount(0);
@@ -258,8 +256,8 @@ test("a second account in the same browser starts on its own first visit", async
   const second = await signInNewPlayer(context, baseURL ?? "");
 
   await meetWords(second.id);
-  await page.goto("/study");
-  await openFromStudyHub(page);
+  await page.goto("/wordbook");
+  await openFromWordbook(page);
 
   // A first visit draws at once, with no +n.
   await expect(metPicture(page, words)).toBeVisible();
@@ -273,8 +271,8 @@ test("with less motion asked for, new pixels are counted but don't draw in", asy
   await page.emulateMedia({ reducedMotion: "reduce" });
   await firstVisit(page, signedIn.id);
   await meetWords(signedIn.id);
-  await page.goto("/study");
-  await openFromStudyHub(page);
+  await page.goto("/wordbook");
+  await openFromWordbook(page);
 
   await expect(frame(page).getByText(/^\+\d+$/)).toBeVisible();
   expect(await drawing(page)).toBe(0);

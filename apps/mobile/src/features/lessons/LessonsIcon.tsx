@@ -35,7 +35,7 @@ const TODO_ROWS = [
 /** An icon pixel: half the other cards' 6, as its grid is twice as fine. */
 const PX = 3;
 
-/** The study hub's LESSONS card (#1342): a word card over five lesson squares, three done and two faint. */
+/** The hub's LESSONS card (#1342): a word card over five lesson squares, three done and two faint. */
 export function LessonsIcon() {
   return (
     <View>

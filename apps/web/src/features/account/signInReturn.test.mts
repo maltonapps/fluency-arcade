@@ -13,7 +13,7 @@ const back = (href: string) =>
 
 describe("signInReturn", () => {
   it("is the page's path when it has no query", () => {
-    assert.equal(back("/study"), "/study");
+    assert.equal(back("/wordbook"), "/wordbook");
   });
 
   it("keeps a scene's deck", () => {

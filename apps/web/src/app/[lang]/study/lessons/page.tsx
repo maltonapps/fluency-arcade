@@ -21,12 +21,12 @@ import { loadScreen } from "@/server/data/screen";
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations();
 
-  // What it shows is the browser's own progress: kept out of search, as the study hub is.
+  // What it shows is the browser's own progress: kept out of search.
   return { title: t("lessons.pageTitle"), robots: { index: false } };
 }
 
 /**
- * The topics screen of word lessons (#1299), the study hub's LESSONS card:
+ * The topics screen of word lessons (#1299), the hub's LESSONS card:
  * a tile per topic under the shared top bar, open to guests. The shell is
  * static, the ten topics' tiles with their squares' room empty; the tiles
  * stream in once the chosen pack is read, and their squares fill in from

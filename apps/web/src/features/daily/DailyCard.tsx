@@ -69,7 +69,7 @@ export function DailyCardFrame() {
 }
 
 /**
- * The hub's fourth card: the daily challenge, with the streak's day in its
+ * The hub's DAILY card: the daily challenge, with the streak's day in its
  * corner, muted once today's is done until the next one. `status` is read
  * with the page, at `serverNow` by the server's clock; null for a guest.
  */

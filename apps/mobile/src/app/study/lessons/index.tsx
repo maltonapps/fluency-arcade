@@ -4,7 +4,7 @@ import { Redirect } from "expo-router";
 import { TopicsScreen } from "@/features/lessons/TopicsScreen";
 import { useSettings } from "@/features/settings/SettingsProvider";
 
-/** The topics screen of word lessons (#1342), the study hub's LESSONS card. */
+/** The topics screen of word lessons (#1342), the hub's LESSONS card. */
 export default function LessonsPage() {
   const { packId } = useSettings();
 

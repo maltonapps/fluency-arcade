@@ -456,7 +456,6 @@ export const en = {
     arcade: "ARCADE",
     /** The ARCADE page's title. */
     arcadeTitle: "Arcade",
-    study: "STUDY",
     story: "STORY",
     /** A page's skeleton, for screen readers while the page loads. */
     loading: "LOADING…",
@@ -1019,20 +1018,16 @@ export const en = {
       body: "Someone, maybe you, tried to make a {game} account with this email, but it already has one. Sign in the way you did before, or use FORGOT PASSWORD? on the sign-in panel to add a password:\n\n{link}\n\nIf it wasn't you, you can ignore this email.",
     },
   },
-  /** The study hub at `/study` (#1220), and study mode at `/study/session` (#764, round 58 option A · Deck shelf): the study sets as decks, then flashcard sessions. */
+  /** Study mode at `/study/session` (#764, round 58 option A · Deck shelf): the study sets as decks, then flashcard sessions. */
   study: {
     pageTitle: "Study",
-    /** The study hub's cards, PRACTISE and WORDBOOK (#1220). */
-    hubLabel: "Study menu",
-    title: "STUDY",
-    /** The study hub's card that opens study mode's options board, and the board's title (#1344): the menu is STUDY, so its card is not. */
+    /** The options board's title (#1344), as the Wordbook's button that opens it. */
     practise: "PRACTISE",
     /** A session's title strip: STUDY and the study set. */
     sessionTitle: "STUDY · {set}",
     /** The Wordbook's game filter and BY GAME rows name flashcard answers so. */
     flashcards: "Flashcards",
-    wordbook: "WORDBOOK",
-    /** The icon button after WORDBOOK that downloads every Wordbook item as an Anki deck (.apkg): its name and tooltip. */
+    /** The top bar's icon button that downloads every Wordbook item as an Anki deck (.apkg): its name and tooltip. */
     ankiExport: "Export to Anki",
     /** The export button's name while the deck is being made. */
     ankiExporting: "Exporting to Anki…",
@@ -1116,7 +1111,7 @@ export const en = {
   /** Word lessons at `/study/lessons` (#1299): a topic's words five at a time, met and then drilled. */
   lessons: {
     pageTitle: "Lessons",
-    /** The study hub's card and the topics screen's title strip. */
+    /** The hub's card and the topics screen's title strip. */
     title: "LESSONS",
     /** The topics screen's tiles, named for screen readers. */
     topicsLabel: "Topics",

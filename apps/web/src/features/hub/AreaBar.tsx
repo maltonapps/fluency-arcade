@@ -10,10 +10,9 @@ import { TopBar } from "../../components/TopBar";
 
 import n from "../../components/nav.module.css";
 
-/** A screen under the shared top bar: the ARCADE page, the study hub (the hub's Study card), study mode and the word lessons' topics screen, story mode's scene list, the Wordbook with its Progress page and word stats pages, the gallery, the account page, or a legal page (Credits among them). */
+/** A screen under the shared top bar: the ARCADE page, study mode and the word lessons' topics screen, story mode's scene list, the Wordbook with its Progress page and word stats pages, the gallery, the account page, or a legal page (Credits among them). */
 export type BarScreen =
   | "arcade"
-  | "studyHub"
   | "study"
   | "lessons"
   | "story"
@@ -37,7 +36,6 @@ const BAR_TITLE_MAX = 17;
 function screens(t: Translator) {
   return {
     arcade: { name: t("nav.arcade"), strip: n.areaArcade },
-    studyHub: { name: t("study.title"), strip: n.areaStudy },
     study: {
       name: t("study.practise"),
       strip: `${n.areaStudy} ${n.titleOwnRowTablet}`,
@@ -72,19 +70,17 @@ function screens(t: Translator) {
 
 /** Where BACK goes from a screen another screen opens; the hub for the rest. */
 const PARENTS: Partial<Record<BarScreen, string>> = {
-  study: "/study",
-  lessons: "/study",
-  wordbook: "/study",
+  study: "/wordbook",
   progress: "/wordbook",
   wordStats: "/wordbook",
-  gallery: "/study",
+  gallery: "/wordbook",
 };
 
 /**
  * An area screen's top bar (board LayoutSet): BACK (`<` alone on a phone),
  * the screen's title strip in its colour beside it, the sound button and
  * the account. BACK goes to the hub, or to the screen that opens this
- * one: the study hub for study mode, the Wordbook (#1220) and the gallery (#1292), the Wordbook for its Progress page; a story mode `scene`'s page names its scene in the strip,
+ * one: the Wordbook for study mode, the gallery and its Progress page (#1416); a story mode `scene`'s page names its scene in the strip,
  * and it or study mode opened from a scene goes back where `scene` says (a
  * scene page's fallback holds BACK inert, `back` null). Escape goes back too, unless a menu or dialog is open (it
  * closes that instead) or the player is typing.
@@ -101,7 +97,7 @@ export async function AreaBar({
   scene?: { name?: string; back: string | null };
   /** Where BACK goes when it isn't the screen's own place: a word stats page's Wordbook list. */
   back?: string;
-  /** Shown just before the corner: study mode's WORDBOOK and Anki export. */
+  /** Shown just before the corner: study mode's Anki export. */
   status?: ReactNode;
   /** The `AccountCorner`; undefined in a page's fallback, before the account is read; null on a page that reads no account. */
   account?: ReactNode;
