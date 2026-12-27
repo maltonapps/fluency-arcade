@@ -284,6 +284,8 @@ test.describe("fr-en, on a narrow phone", () => {
 
           const text = range.getBoundingClientRect();
           const box = tile.getBoundingClientRect();
+          // Its place in the grid, whatever a tap scrolls.
+          const grid = tile.parentElement?.getBoundingClientRect() ?? box;
 
           return {
             text: tile.textContent,
@@ -292,7 +294,9 @@ test.describe("fr-en, on a narrow phone", () => {
               text.width > 0 &&
               text.left >= box.left &&
               text.right <= box.right,
-            tile: [box.x, box.y, box.width, box.height],
+            tile: [box.x - grid.x, box.y - grid.y, box.width, box.height].map(
+              Math.round,
+            ),
           };
         }),
       );
