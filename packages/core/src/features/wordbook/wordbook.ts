@@ -76,7 +76,7 @@ export type WordbookGroups = {
 
 /** What the rounds say to work on (#661), for PRACTISE and the Progress page's TROUBLE WORDS and WEAK SPOTS: the DUE items PRACTISE picks from, the average answer time, the trouble words, the weakest topic (#1033), the weak way (#592), and the words mixed up and slow (#1212). */
 export type FocusToday = {
-  /** Every DUE item, lowest recall chance first; the browser keeps the ones its search and filters match. */
+  /** Every DUE item, lowest recall chance first. */
   due: DueItem[];
   /** The account's average answer time (`answerTimeMs`). */
   answerMs: number;
