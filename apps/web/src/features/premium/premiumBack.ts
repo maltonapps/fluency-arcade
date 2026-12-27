@@ -3,6 +3,15 @@ const PATH = "/premium";
 /** Where BACK goes with no page named, or one that isn't ours. */
 const HUB = "/";
 
+/** A path as the browser reads it, so "//example.com" and "/\\example.com" are seen as another site; null for one it can't read. */
+function readPath(path: string) {
+  try {
+    return new URL(path, "http://site.invalid");
+  } catch {
+    return null;
+  }
+}
+
 /**
  * Where the premium screen's BACK goes: the page its link named (`?from=`),
  * its query too. Anyone can write that parameter, so only a path on this site
@@ -13,8 +22,7 @@ export function premiumBack(from: string | string[] | null | undefined) {
     return HUB;
   }
 
-  // The browser's own reading, so "//example.com" and "/\example.com" are seen as another site.
-  const url = URL.parse(from, "http://site.invalid");
+  const url = readPath(from);
 
   if (url?.host !== "site.invalid" || url.pathname === PATH) {
     return HUB;
@@ -25,7 +33,7 @@ export function premiumBack(from: string | string[] | null | undefined) {
 
 /** The premium screen, opened from `page` (its path and query); from the screen itself, BACK stays where it was. */
 export function premiumHref(page: string) {
-  const url = URL.parse(page, "http://site.invalid");
+  const url = readPath(page);
   const from =
     url?.pathname === PATH ? premiumBack(url.searchParams.get("from")) : page;
 
