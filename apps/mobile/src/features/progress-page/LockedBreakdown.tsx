@@ -1,12 +1,13 @@
 import { rowKeys } from "@fluency-arcade/core/features/progress-page/breakdown";
 import { rowName } from "@fluency-arcade/core/features/progress-page/rowName";
 import { getPackShell } from "@fluency-arcade/core/packs/index";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, useWindowDimensions, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { LockedPress } from "@/features/premium/LockedPress";
 import { lockedStyles } from "@/features/premium/lockedStyles";
 import { LockIcon } from "@/features/premium/LockIcon";
+import { isNarrow } from "@/lib/narrowText";
 import { colors, fonts } from "@/theme/theme";
 
 import { progressStyles as p } from "./progressStyles";
@@ -24,6 +25,8 @@ const ROWS = rowKeys("skill", { topics: [], grammar: [], groups: [] }).slice(
 export function LockedBreakdown({ packId }: { packId: string }) {
   const t = useTranslations();
   const pack = getPackShell(packId);
+  const { width, fontScale } = useWindowDimensions();
+  const narrow = isNarrow(width, fontScale);
 
   return (
     <View style={styles.breakdown}>
@@ -36,9 +39,15 @@ export function LockedBreakdown({ packId }: { packId: string }) {
           const name = k.by === "grammar" ? "" : rowName(k, pack, t).name;
 
           return (
-            <LockedPress key={k.key} name={name} style={styles.card}>
-              <View style={styles.top}>
-                <Text style={styles.name}>{name}</Text>
+            <LockedPress
+              key={k.key}
+              name={name}
+              style={[styles.card, narrow && styles.cardNarrow]}
+            >
+              <View style={[styles.top, narrow && styles.topNarrow]}>
+                <Text style={[styles.name, narrow && styles.nameNarrow]}>
+                  {name}
+                </Text>
                 <LockIcon />
               </View>
               <View style={[lockedStyles.ghost, { width: BLOCKS[i] }]} />
@@ -64,6 +73,10 @@ const styles = StyleSheet.create({
     borderWidth: 3,
     borderColor: colors.ink,
   },
+  // So a long word type (PRZYMIOTNIKI) keeps one line beside its lock.
+  cardNarrow: { paddingHorizontal: 10 },
+  topNarrow: { gap: 4 },
+  nameNarrow: { fontSize: 12, letterSpacing: 0 },
   top: {
     flexDirection: "row",
     alignItems: "flex-start",

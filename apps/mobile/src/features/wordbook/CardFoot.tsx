@@ -42,9 +42,7 @@ export function CardFoot({
           hitSlop={MORE_SLOP}
           style={[styles.more, styles.lockedMore]}
         >
-          <Text style={[styles.moreText, styles.lockedText]}>
-            {t("wordStats.more")}
-          </Text>
+          <Text style={styles.moreText}>{t("wordStats.more")}</Text>
           <LockIcon />
         </LockedPress>
       ) : (
@@ -80,7 +78,6 @@ const styles = StyleSheet.create({
   },
   more: { marginLeft: "auto" },
   lockedMore: { flexDirection: "row", alignItems: "center", gap: 8 },
-  lockedText: { color: colors.muted },
   moreText: {
     fontFamily: fonts.pixelBold,
     fontSize: 12,

@@ -114,7 +114,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 4,
     backgroundColor: colors.board,
   },
-  optionLocked: { flexDirection: "row", gap: 6 },
+  // Closer than the others, so MIESIĄCE keeps one line beside its lock at 320dp.
+  optionLocked: { flexDirection: "row", gap: 4, paddingHorizontal: 3 },
   optionOn: { backgroundColor: colors.player },
   label: {
     fontFamily: fonts.pixel,

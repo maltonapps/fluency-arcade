@@ -98,9 +98,8 @@
 
 /* A locked window (round 80): its lock after its name. */
 .switch .switchLocked {
-  display: flex;
+  grid-auto-flow: column;
   gap: 8px;
-  align-items: center;
   justify-content: center;
   color: var(--board);
 }

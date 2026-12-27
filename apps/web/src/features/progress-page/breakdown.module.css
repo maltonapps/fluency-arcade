@@ -496,6 +496,17 @@
 /* ---------- Under 340px: an opened card's charts one across ---------- */
 
 @container progress (width < 340px) {
+  /* A long word type (PRZYMIOTNIKI) keeps one line beside its lock. */
+  .lockedCards .lockedCard {
+    padding: 14px 10px;
+    font-size: 12px;
+    letter-spacing: 0;
+  }
+
+  .lockedName {
+    gap: 4px;
+  }
+
   .charts {
     grid-template-columns: minmax(0, 1fr);
   }
