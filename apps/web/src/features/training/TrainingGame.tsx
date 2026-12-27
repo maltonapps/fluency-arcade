@@ -60,9 +60,14 @@ export function TrainingGame({
           state={state}
           progress={<TrainingBar parts={trainingSquares(state)} />}
         />
-        {state.phase !== "gameOver" && (
+        {/* The last word stays on the board while its set is saved. */}
+        {!isUnsaved(state) && (
           <DuelBoard
-            state={state}
+            state={
+              state.phase === "gameOver"
+                ? { ...state, phase: "resolving" }
+                : state
+            }
             pack={pack}
             minigame={minigame}
             fuseLit={fuseLit}
