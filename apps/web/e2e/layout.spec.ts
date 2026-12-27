@@ -60,7 +60,7 @@ import { expectHydrated } from "./fixtures/hydration";
 import { choosePractice, seedPractice } from "./fixtures/practice";
 import { allGood, hitBand, liveTile, onBoard, tiles } from "./fixtures/redPen";
 import { test as signedIn, testDb } from "./fixtures/signedIn";
-import { openStudy, option, pickOption, startStudy } from "./fixtures/study";
+import { option, pickOption, startStudy } from "./fixtures/study";
 import { textIn } from "./fixtures/text";
 import { openRow, openWordbook, wordRow } from "./fixtures/wordbook";
 
@@ -3084,8 +3084,9 @@ signedIn(
       .getByText(word.base[0], { exact: true });
 
     await seedHistory(player.id, [{ daysAgo: 1, rounds: [wrong(word)] }]);
-    await page.setViewportSize({ width: 320, height: 568 });
-    await openStudy(page);
+    // The pack `seedHistory` keeps the word in.
+    await openInPack(page, PRACTICE_PACK, "/study/session");
+    await expectHydrated(option(page, en.study.board.deck));
     await expect(startStudy(page, 1)).toBeInViewport({ ratio: 1 });
     await expect(firstCard).toBeHidden();
     await pickOption(page, en.study.board.deck, en.study.sets.new);
@@ -3121,7 +3122,8 @@ for (const lang of INTERFACE_LANG_CODES) {
       await expectHydrated(deck);
       await deck.selectOption("new");
 
-      const height = (await boxOf(deck)).height;
+      // The whole row: the last one has no line under it, so its menu is taller.
+      const { height } = await boxOf(deck.locator(".."));
 
       expect(height).toBeGreaterThan(0);
 
@@ -3143,7 +3145,10 @@ for (const lang of INTERFACE_LANG_CODES) {
 
         for (const value of values) {
           await row.selectOption(value);
-          expect((await boxOf(row)).height, value).toBeCloseTo(height, 0);
+          expect((await boxOf(row.locator(".."))).height, value).toBeCloseTo(
+            height,
+            0,
+          );
           expect(
             await row
               .locator("..")

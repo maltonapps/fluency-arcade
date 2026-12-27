@@ -55,4 +55,7 @@ export async function pickOption(page: Page, label: string, value: string) {
 
 /** START, reading STUDY N. */
 export const startStudy = (page: Page, n: number) =>
-  page.getByRole("button", { name: t("study.studyCount", { n }) });
+  page.getByRole("button", {
+    name: t("study.studyCount", { n }),
+    exact: true,
+  });
