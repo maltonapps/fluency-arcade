@@ -59,7 +59,8 @@ export function AreaFallback({
         className={`${n.screen} ${
           screen === "wordbook" ||
           screen === "progress" ||
-          screen === "wordStats"
+          screen === "wordStats" ||
+          screen === "premium"
             ? n.wordbookFrame
             : ""
         }`}

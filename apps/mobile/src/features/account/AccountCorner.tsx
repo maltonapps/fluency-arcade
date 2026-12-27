@@ -2,6 +2,7 @@ import { type ComponentRef, useRef, useState } from "react";
 import { Modal, Pressable, StyleSheet, View } from "react-native";
 import { useLocale, useTranslations } from "use-intl";
 
+import { usePremium } from "@/features/premium/usePremium";
 import { BORDER, colors, pixelShadow } from "@/theme/theme";
 
 import { AccountInitial } from "./AccountInitial";
@@ -21,6 +22,8 @@ export function AccountCorner({ packId }: { packId: string }) {
   const t = useTranslations();
   const lang = useLocale();
   const { data } = authClient.useSession();
+  // Read with the hub, so the menu opens with its row in place.
+  const premiumShown = usePremium().data?.onSale === true;
   const button = useRef<ComponentRef<typeof View>>(null);
   // Where the menu opens, measured from the button; null while closed.
   const [at, setAt] = useState<{ top: number; right: number } | null>(null);
@@ -74,7 +77,12 @@ export function AccountCorner({ packId }: { packId: string }) {
             accessibilityLanguage={lang}
             style={[styles.menu, { top: at.top, left: at.right - MENU_WIDTH }]}
           >
-            <AccountMenu name={name} packId={packId} onClose={close} />
+            <AccountMenu
+              name={name}
+              packId={packId}
+              premiumShown={premiumShown}
+              onClose={close}
+            />
           </View>
         )}
       </Modal>

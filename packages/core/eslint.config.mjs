@@ -1,6 +1,12 @@
 import { defineConfig } from "eslint/config";
 
-import { base, last, typed } from "../../eslint.config.mjs";
+import {
+  base,
+  last,
+  NO_URL_PARSE,
+  RE_EXPORTS,
+  typed,
+} from "../../eslint.config.mjs";
 
 const rule =
   "Core is plain TypeScript the web app and the mobile app both run (ADR 0025): ";
@@ -71,6 +77,14 @@ const NO_TO_SORTED = {
     "Core also runs in the mobile app on Hermes, which has no Array.prototype.toSorted: sort a copy ([...list].sort) or an array the chain just made.",
 };
 
+/** Hermes reads `narrowSymbol` as `symbol` on both platforms (its `getNameStyle` and `PlatformIntlApple.mm`), so a price reads "29,99 USD". */
+const NO_NARROW_SYMBOL = {
+  selector:
+    "Property[key.name='currencyDisplay'] > Literal[value='narrowSymbol']",
+  message:
+    "Core also runs in the mobile app on Hermes, which reads narrowSymbol as symbol (29,99 USD): write the sign as planPrices does.",
+};
+
 const NODE_GLOBALS = [
   "process",
   "Buffer",
@@ -91,7 +105,8 @@ export default defineConfig([
     rules: {
       "no-restricted-imports": ["error", { patterns: APP_CODE }],
       "no-restricted-globals": ["error", ...DOM_GLOBALS],
-      "no-restricted-properties": ["error", ...HERMES_MISSING],
+      "no-restricted-properties": ["error", NO_URL_PARSE, ...HERMES_MISSING],
+      "no-restricted-syntax": ["error", ...RE_EXPORTS, NO_NARROW_SYMBOL],
     },
   },
   {
@@ -111,7 +126,12 @@ export default defineConfig([
         },
       ],
       "no-restricted-globals": ["error", ...DOM_GLOBALS, ...NODE_GLOBALS],
-      "no-restricted-properties": ["error", ...HERMES_MISSING, NO_TO_SORTED],
+      "no-restricted-properties": [
+        "error",
+        NO_URL_PARSE,
+        ...HERMES_MISSING,
+        NO_TO_SORTED,
+      ],
     },
   },
   ...last,

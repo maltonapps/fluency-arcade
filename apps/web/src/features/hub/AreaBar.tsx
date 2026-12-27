@@ -10,7 +10,7 @@ import { TopBar } from "../../components/TopBar";
 
 import n from "../../components/nav.module.css";
 
-/** A screen under the shared top bar: the ARCADE page, study mode and the word lessons' topics screen, story mode's scene list, the Wordbook with its Progress page and word stats pages, the gallery, the account page, or a legal page (Credits among them). */
+/** A screen under the shared top bar: the ARCADE page, study mode and the word lessons' topics screen, story mode's scene list, the Wordbook with its Progress page and word stats pages, the gallery, the account page, the premium screen, or a legal page (Credits among them). */
 export type BarScreen =
   | "arcade"
   | "study"
@@ -21,6 +21,7 @@ export type BarScreen =
   | "wordStats"
   | "gallery"
   | "account"
+  | "premium"
   | "privacy"
   | "terms"
   | "credits";
@@ -50,6 +51,7 @@ function screens(t: Translator) {
       name: t("account.page.title"),
       strip: n.areaLegal,
     },
+    premium: { name: t("premium.title"), strip: n.areaPremium },
     privacy: {
       name: t("legal.privacyTitle").toUpperCase(),
       strip: n.areaLegal,
@@ -95,7 +97,7 @@ export async function AreaBar({
   screen: BarScreen;
   /** Opened from a story mode scene (#594): where BACK goes (null while a scene page's fallback waits), and on the scene's own pages its name, in story mode's strip. */
   scene?: { name?: string; back: string | null };
-  /** Where BACK goes when it isn't the screen's own place: a word stats page's Wordbook list. */
+  /** Where BACK goes when it isn't the screen's own place: a word stats page's Wordbook list, or the page the premium screen was opened from. */
   back?: string;
   /** Shown just before the corner: study mode's Anki export. */
   status?: ReactNode;

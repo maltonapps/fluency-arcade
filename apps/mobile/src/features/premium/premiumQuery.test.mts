@@ -57,6 +57,27 @@ describe("premiumQuery", () => {
     client.clear();
   });
 
+  it("reads the plan too, and still answers when it isn't sent or can't be read", async () => {
+    const full = {
+      ...YES,
+      trialUsed: true,
+      plan: {
+        period: "monthly",
+        until: "2027-01-27T12:00:00.000Z",
+        store: "google",
+        renews: false,
+      },
+    };
+    const client = newClient();
+    const odd = { ...YES, plan: { ...full.plan, store: "amazon" } };
+    const query = premiumQuery("u1", fakeServer(full, YES, odd).call);
+
+    assert.deepEqual(await client.query(query), full);
+    assert.deepEqual(await client.query(query), YES);
+    assert.deepEqual(await client.query(query), YES);
+    client.clear();
+  });
+
   it("keeps the last answer when the next read fails", async () => {
     const server = fakeServer(YES, null, { error: "not premium" });
     const client = newClient();
