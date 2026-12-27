@@ -10,6 +10,8 @@
  * With `--runs`, the history is instead a few items on runs (misses in a row) for the Wordbook's
  * RUN filter: 5 words missed 3 times in a row, 5 twice and 5 once, each typed in the base
  * language, and one gap sentence's item missed 3 times in a row in Gap Guard.
+ *
+ * The account has premium for a year; with `--no-premium` it has none.
  */
 import { randomBytes, randomUUID } from "node:crypto";
 
@@ -36,6 +38,7 @@ import { totalsByItem } from "../src/features/wordbook/itemTotals.ts";
 import {
   duel,
   itemStat,
+  premium,
   roundResult,
   session,
   user,
@@ -49,6 +52,7 @@ const NAME = "Demo Player";
 /** Better Auth's session cookie on plain http (no __Secure- prefix). */
 const COOKIE = "better-auth.session_token";
 const SESSION_DAYS = 7;
+const PREMIUM_DAYS = 365;
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 const fail = (message: string): never => {
@@ -162,6 +166,7 @@ const duels: {
   rounds: Round[];
 }[] = [];
 const RUNS_ONLY = process.argv.includes("--runs");
+const PREMIUM = !process.argv.includes("--no-premium");
 
 if (RUNS_ONLY) {
   // Each day's outcome per run length; a right answer ends the misses before it.
@@ -448,6 +453,20 @@ await db.batch([
   db
     .insert(itemStat)
     .values(stats.map((t) => ({ userId, packId: DEFAULT_PACK_ID, ...t }))),
+  ...(PREMIUM
+    ? [
+        db.insert(premium).values({
+          userId,
+          active: true,
+          until: new Date(now + PREMIUM_DAYS * DAY_MS),
+          plan: "yearly",
+          store: "web",
+          renews: true,
+          trial: "used",
+          heardAt: new Date(now),
+        }),
+      ]
+    : []),
 ]);
 
 // Signed the way Better Auth signs its cookies: token, a dot, base64 HMAC-SHA256 of the token.
@@ -486,7 +505,7 @@ for (const [key, log] of logs) {
 const onRun = (n: number) =>
   [...longest.values()].filter((run) => run >= n).length;
 
-console.log(`✓ ${NAME} (${EMAIL}): ${duels.length} duels, ${played.length} rounds, ${missed} missed items in ${DEFAULT_PACK_ID}; ${onRun(2)} on a run of 2+, ${onRun(3)} of 3+.
+console.log(`✓ ${NAME} (${EMAIL}): ${duels.length} duels, ${played.length} rounds, ${missed} missed items in ${DEFAULT_PACK_ID}; ${onRun(2)} on a run of 2+, ${onRun(3)} of 3+; ${PREMIUM ? "premium" : "no premium"}.
 
 Set this cookie for localhost in the demo browser (it lasts ${SESSION_DAYS} days):
   ${COOKIE}=${value}`);
