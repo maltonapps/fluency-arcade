@@ -38,6 +38,7 @@ import {
   wrong,
 } from "./fixtures/history";
 import { expectHydrated } from "./fixtures/hydration";
+import { givePremium } from "./fixtures/premium";
 import { test as signedIn } from "./fixtures/signedIn";
 import {
   optionLine,
@@ -220,21 +221,37 @@ guest("ARCADE: the cards don't move", async ({ page, browser }) => {
   await expectNoShift(page, browser, "/arcade", [list]);
 });
 
-signedIn(
-  "PREMIUM: the plans' board doesn't move",
+/** The premium screen's second board: the plans, or YOUR PLAN. */
+const plansBoard = (page: Page) => page.getByRole("main").locator("section");
+
+for (const [name, row, sides] of [
+  ["no premium", null, undefined],
+  ["a used trial", { until: new Date(0) }, undefined],
+  // The tallest contents, whose room the skeleton holds.
+  ["premium", {}, ALL_SIDES],
+] as const) {
+  signedIn(
+    `PREMIUM: the plans' board doesn't move for an account with ${name}`,
+    async ({ page, browser, signedIn: player }) => {
+      if (row) {
+        await givePremium(player.id, row);
+      }
+
+      await page.goto("/premium");
+      await expect(page.locator("[inert]")).toHaveCount(0);
+      await expectNoShift(page, browser, "/premium", [
+        { at: plansBoard(page), sides },
+      ]);
+    },
+  );
+}
+
+guest(
+  "PREMIUM: a guest's plans' board doesn't move",
   async ({ page, browser }) => {
     await page.goto("/premium");
     await expect(page.locator("[inert]")).toHaveCount(0);
-
-    await expectNoShift(page, browser, "/premium", [
-      {
-        at: page
-          .getByRole("main")
-          .locator("section")
-          .filter({ has: page.getByRole("radio") }),
-        sides: ALL_SIDES,
-      },
-    ]);
+    await expectNoShift(page, browser, "/premium", [plansBoard(page)]);
   },
 );
 

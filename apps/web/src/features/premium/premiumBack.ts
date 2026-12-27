@@ -3,7 +3,7 @@ const PATH = "/premium";
 /** Where BACK goes with no page named, or one that isn't ours. */
 const HUB = "/";
 
-/** A path as the browser reads it, so "//example.com" and "/\\example.com" are seen as another site; null for one it can't read. */
+/** A path as the browser reads it, so "//example.com" and "/\example.com" are seen as another site; null for one it can't read. */
 function readPath(path: string) {
   try {
     return new URL(path, "http://site.invalid");

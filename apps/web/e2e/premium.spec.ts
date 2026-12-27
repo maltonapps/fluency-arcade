@@ -13,6 +13,7 @@ import * as schema from "../src/server/schema";
 import { test as guest } from "./fixtures/guest";
 import { expectHydrated } from "./fixtures/hydration";
 import { LIVE_SITE_URL } from "./fixtures/liveSite";
+import { givePremium, type PremiumRow } from "./fixtures/premium";
 import {
   accountChip,
   PLAYER_NAME,
@@ -24,27 +25,6 @@ import { t } from "./fixtures/text";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const text = en.premium;
-
-type PremiumRow = typeof schema.premium.$inferInsert;
-
-/** Gives the account a premium row: a yearly plan bought on the website, renewing in 90 days, unless `row` says otherwise. */
-async function givePremium(userId: string, row: Partial<PremiumRow> = {}) {
-  const until = new Date(Date.now() + 90 * DAY_MS);
-
-  await testDb.insert(schema.premium).values({
-    userId,
-    active: true,
-    until,
-    plan: "yearly",
-    store: "web",
-    renews: true,
-    trial: "used",
-    heardAt: new Date(),
-    ...row,
-  });
-
-  return row.until ?? until;
-}
 
 /** The menu's rows, in order, once it is open. */
 async function menuRows(page: Page) {
