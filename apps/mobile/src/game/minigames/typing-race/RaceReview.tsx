@@ -1,4 +1,3 @@
-import { CROSS_ROWS } from "@fluency-arcade/core/config/pixelArt";
 import {
   missMeaning,
   typedLetters,
@@ -10,10 +9,14 @@ import { StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { LangText } from "@/components/LangText";
-import { PixelArt } from "@/components/ui/PixelArt";
+import { MarkLine, ReviewHeading } from "@/features/duel/ReviewParts";
 import { colors, fonts } from "@/theme/theme";
 
-/** The mistyped words at game over: each word, what was typed with its wrong letters red, and its meaning. */
+/** The line heights of a word and of what was typed. */
+const SHOWN_LINE = 29;
+const TYPED_LINE = 24;
+
+/** The mistyped words at game over: each word after a tick, what was typed struck with its wrong letters red (round 68), and its meaning. */
 export function RaceReview({
   misses,
   pack,
@@ -26,17 +29,14 @@ export function RaceReview({
 
   return (
     <View>
-      <Text accessibilityRole="header" style={styles.heading}>
-        {t("toReview")}
-      </Text>
+      <ReviewHeading>{t("toReview")}</ReviewHeading>
       {/* Index keys: the list is fixed while shown. */}
       {misses.map((miss, i) => (
         <View key={i} style={styles.row}>
-          <LangText t={langText(target, miss.shown)} style={styles.shown} />
-          <View style={styles.line}>
-            <View style={styles.icon}>
-              <PixelArt rows={CROSS_ROWS} px={2} color={colors.wrongInk} />
-            </View>
+          <MarkLine mark="tick" lineHeight={SHOWN_LINE}>
+            <LangText t={langText(target, miss.shown)} style={styles.shown} />
+          </MarkLine>
+          <MarkLine mark="cross" lineHeight={TYPED_LINE}>
             <Text
               accessibilityLanguage={target.code}
               accessibilityLabel={`${t("youAnswered")} ${miss.typed}`}
@@ -49,7 +49,7 @@ export function RaceReview({
                 </Text>
               ))}
             </Text>
-          </View>
+          </MarkLine>
           <LangText
             t={langText(base, missMeaning(pack, miss))}
             style={styles.meaning}
@@ -61,28 +61,27 @@ export function RaceReview({
 }
 
 const styles = StyleSheet.create({
-  heading: {
-    marginBottom: 4,
-    fontFamily: fonts.pixelBold,
-    fontSize: 14,
-    letterSpacing: 2,
-    color: colors.muted,
-  },
   row: {
     gap: 2,
     paddingVertical: 12,
     borderTopWidth: 4,
     borderColor: colors.track,
   },
-  shown: { fontSize: 23, lineHeight: 29, color: colors.ink },
-  line: { flexDirection: "row", alignItems: "flex-start", gap: 8 },
-  icon: { paddingTop: 7 },
+  shown: {
+    flex: 1,
+    fontSize: 23,
+    lineHeight: SHOWN_LINE,
+    color: colors.ink,
+  },
   typed: {
     flex: 1,
     fontFamily: fonts.words,
     fontSize: 18,
-    lineHeight: 24,
+    lineHeight: TYPED_LINE,
     color: colors.ink,
+    textDecorationLine: "line-through",
+    // An iPhone's; Android strikes each letter in its own ink.
+    textDecorationColor: colors.wrongInk,
   },
   wrong: { color: colors.wrongInk, backgroundColor: colors.wrongPale },
   meaning: { fontSize: 14, lineHeight: 18, color: colors.muted },
