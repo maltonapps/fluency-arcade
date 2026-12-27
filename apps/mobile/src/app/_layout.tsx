@@ -15,6 +15,7 @@ import { type ReactNode, Suspense, useEffect, useState } from "react";
 import { AppState } from "react-native";
 
 import { authClient } from "@/features/account/authClient";
+import { sessionKnown } from "@/features/account/sessionKnown";
 import { feedbackIntegration } from "@/features/feedback/feedbackIntegration";
 import { signedOutScreen } from "@/features/level-check/firstScreen";
 import { useDailyReminder } from "@/features/reminder/useDailyReminder";
@@ -84,9 +85,9 @@ function Ready() {
  * drop the others from the back stack, so signing out can't go back to the
  * hub and signing in leaves no language step behind it. A new screen goes
  * in the signed-in list. The stack is always drawn, as Expo Router's
- * authentication guide does: only the splash waits for the first read of
- * the stored session, so a later read (the app back in front) never
- * redraws the screens.
+ * authentication guide does: only the splash waits, for the session stored
+ * on the phone or, with none, the server's first answer (`sessionKnown`), so
+ * a later read (the app back in front) never redraws the screens.
  *
  * Every way back (the on-screen BACK, the swipe from the left edge,
  * Android's back button) pops one screen. Screens with a game running turn
@@ -112,7 +113,7 @@ function Screens() {
 
   return (
     <>
-      {!isPending && <Ready />}
+      {sessionKnown({ data, isPending }) && <Ready />}
       <Stack
         screenOptions={{
           headerShown: false,
