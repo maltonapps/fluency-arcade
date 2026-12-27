@@ -4,7 +4,7 @@
  * functions, the same in every app; relative imports keep it loadable by
  * `node --test`.
  */
-import { RULES, WORDBIES, WORDBIES_ID } from "../../config/game.ts";
+import { RULES, WORDBIES } from "../../config/game.ts";
 import type { PlayedRound, ReadyAction, Round } from "../../game/types.ts";
 import {
   NOT_SAVED_YET,
@@ -36,11 +36,6 @@ export interface Wordbie {
   /** Whether its tag fills in the answer's letters as it nears Stik (`hintLetters`): typed on NORMAL only (#1252). */
   fillsIn: boolean;
 }
-
-/** An account's Wordbies best in a pack, from its best scores there; 0 before its first run. */
-export const wordbiesBest = (
-  bests: Readonly<Record<string, number>>,
-): number => (Object.hasOwn(bests, WORDBIES_ID) ? bests[WORDBIES_ID] : 0);
 
 /** When a Wordbie reaches Stik. */
 export const arrivesAt = (w: Wordbie) => w.spawnAt + w.walkMs;
@@ -122,6 +117,8 @@ export interface WordbiesState extends SavedGame {
 }
 
 export type WordbiesAction =
+  /** The account's best, read after the ready screen showed (the app). */
+  | { type: "loadBest"; best: number | null }
   /** START, or play again after game over, played as the ready screen's difficulty sets. */
   | { type: "countdown"; mode: WordbiesMode }
   | { type: "tick" }
@@ -307,6 +304,9 @@ export function wordbiesReducer(
   action: WordbiesAction,
 ): WordbiesState {
   switch (action.type) {
+    case "loadBest":
+      return { ...state, best: action.best };
+
     case "countdown":
       return {
         ...initialWordbies(state.best),
