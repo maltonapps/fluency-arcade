@@ -7,6 +7,7 @@ import { InScreen } from "@/components/InScreen";
 import { AreaFallback } from "@/components/ScreenFallbacks";
 import { shownPackId } from "@/features/language/packCookie";
 import { readChosenPack } from "@/features/language/server/chosenPack";
+import { withoutTimes } from "@/features/premium/server/lockedStats";
 import { Book } from "@/features/wordbook/Book";
 import { BookSkeleton } from "@/features/wordbook/BookSkeleton";
 import {
@@ -74,7 +75,10 @@ async function Page({
 
 async function readBook(...args: Parameters<typeof loadWordbookGroups>) {
   try {
-    return await loadWordbookGroups(...args);
+    const book = await loadWordbookGroups(...args);
+
+    // It shows no answer time, which is premium (#1435), so none goes to the browser.
+    return book && withoutTimes(book);
   } catch (error) {
     // The Book shows the load-failed line and RETRY; the cause goes to the server log.
     console.error(error);
@@ -83,9 +87,12 @@ async function readBook(...args: Parameters<typeof loadWordbookGroups>) {
   }
 }
 
+/** What PROGRESS shows; the Progress page's findings, part of them premium (#1435), stay on the server. */
 async function readBoards(packId: string) {
   try {
-    return await loadWordbookBoards(packId);
+    const boards = await loadWordbookBoards(packId);
+
+    return boards && { weeks: boards.weeks, due: boards.today?.due ?? [] };
   } catch (error) {
     // The Wordbook shows without PROGRESS; the cause goes to the server log.
     console.error(error);

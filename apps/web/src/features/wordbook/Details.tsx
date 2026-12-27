@@ -13,13 +13,18 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 
+import { LockIcon } from "@/components/icons/LockIcon";
+import { LockedLink } from "@/features/premium/LockedLink";
+
 import { ByGame } from "./ByGame";
 import { LabelTag } from "./LabelTag";
+import { LockedByGame } from "./LockedByGame";
 import { useRevealOpen } from "./useRevealOpen";
 import { clockIcon } from "./WordbookIcons";
-import { listOf, wordStatsPath } from "./wordStatsPageUrl";
+import { listBack, listOf, wordStatsPath } from "./wordStatsPageUrl";
 import { StatsKey } from "./WordStatsParts";
 
+import l from "../premium/locked.module.css";
 import w from "./wordbook.module.css";
 import c from "./wordCard.module.css";
 
@@ -27,7 +32,7 @@ import c from "./wordCard.module.css";
  * An opened row (round 55, M3 · final; BY GAME's charts round 72 v2, B): a white card in the row's lavender
  * frame with its label, the chance it is answered right today and when it
  * comes back, four facts, then BY GAME, and MORE › to its word stats page
- * in the footer beside the key. It opens once the round log's part
+ * in the footer beside the key; both are locked for a free account (#1435). It opens once the round log's part
  * (`detail`) has arrived or failed, so it opens at its final height and never
  * grows.
  */
@@ -49,8 +54,9 @@ export function Details({
   const lang = useLocale();
   const reveal = useRevealOpen();
   // MORE › carries the list it was opened from, so the page's BACK returns to it.
-  const search = useSearchParams();
+  const list = listOf(useSearchParams().toString());
   const ready = detail === "failed" ? null : detail;
+  const locked = ready?.locked;
 
   // RIGHT, FIRST SEEN and LAST PLAYED are the row's own item stats, so they
   // show even when the round log's part failed.
@@ -98,18 +104,54 @@ export function Details({
           {ready && ready.lanes.games.length > 0 && (
             <ByGame pack={pack} lanes={ready.lanes} />
           )}
-          <div className={c.foot}>
-            {ready && ready.lanes.games.length > 0 && <StatsKey />}
-            <Link
-              href={wordStatsPath(entry.itemId, listOf(search.toString()))}
-              className={c.more}
-              aria-label={t("wordStats.moreAria")}
-            >
-              {t("wordStats.more")} <span aria-hidden="true">›</span>
-            </Link>
-          </div>
+          {locked && locked.games.length > 0 && (
+            <LockedByGame
+              pack={pack}
+              games={locked.games}
+              from={listBack(list)}
+            />
+          )}
+          <Foot itemId={entry.itemId} list={list} detail={ready} />
         </div>
       </div>
+    </div>
+  );
+}
+
+/** The key to BY GAME's charts, and MORE › to the word stats page, locked for a free account. */
+function Foot({
+  itemId,
+  list,
+  detail,
+}: {
+  itemId: string;
+  /** The Wordbook list the row is open on. */
+  list: string;
+  /** Null when the round log's part failed. */
+  detail: WordbookDetail | null;
+}) {
+  const t = useTranslations();
+
+  return (
+    <div className={c.foot}>
+      {detail && detail.lanes.games.length > 0 && <StatsKey />}
+      {detail?.locked ? (
+        <LockedLink
+          name={t("wordStats.moreAria")}
+          from={listBack(list)}
+          className={`${c.more} ${c.lockedMore}`}
+        >
+          {t("wordStats.more")} <LockIcon className={l.lock} />
+        </LockedLink>
+      ) : (
+        <Link
+          href={wordStatsPath(itemId, list)}
+          className={c.more}
+          aria-label={t("wordStats.moreAria")}
+        >
+          {t("wordStats.more")} <span aria-hidden="true">›</span>
+        </Link>
+      )}
     </div>
   );
 }

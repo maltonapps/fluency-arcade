@@ -208,6 +208,10 @@
   color: var(--wrong-ink);
 }
 
+.lockedWay {
+  color: var(--ink);
+}
+
 /* The row's speed lanes chart (`LaneChart`, 72px high). */
 .chart {
   min-width: 0;
@@ -257,6 +261,12 @@
 
 .more:hover {
   text-decoration: underline;
+}
+
+.lockedMore {
+  display: flex;
+  gap: 8px;
+  align-items: center;
 }
 
 /* ---------- Narrow ---------- */
