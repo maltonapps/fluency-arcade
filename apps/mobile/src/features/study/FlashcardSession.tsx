@@ -56,6 +56,7 @@ export function FlashcardSession({
       <AreaHeader
         title={t("study.sessionTitle", { set: setName })}
         strip={colors.player}
+        ownRow
         onBack={onBack}
         backLabel={t("study.backAria")}
         status={item && <CardCount {...count} />}

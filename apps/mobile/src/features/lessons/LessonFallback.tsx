@@ -21,6 +21,7 @@ export function LessonFallback({ topic }: { topic: Topic }) {
       <AreaHeader
         title={t(`topics.names.${topic}`)}
         strip={colors.player}
+        ownRow
         onBack={() => goBack(router, "/study/lessons")}
       />
       <View style={[lessonLayout.scroll, lessonLayout.body]}>

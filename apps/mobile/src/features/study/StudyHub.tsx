@@ -39,7 +39,7 @@ export function StudyHub() {
 
   return (
     <Screen>
-      <AreaHeader title={t("study.title")} strip={colors.player} inBar />
+      <AreaHeader title={t("study.title")} strip={colors.player} />
       <ScrollView
         accessibilityLabel={t("study.hubLabel")}
         contentContainerStyle={styles.cards}

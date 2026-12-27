@@ -69,15 +69,9 @@ export function Lesson({
       <AreaHeader
         title={t(`topics.names.${topic}`)}
         strip={colors.player}
+        ownRow
         onBack={leave}
-        status={
-          <Text
-            accessibilityLabel={t("lessons.lesson", { n, of })}
-            style={styles.count}
-          >
-            {t("lessons.lessonShort", { n, of })}
-          </Text>
-        }
+        status={<LessonCount n={n} of={of} />}
       />
       {state.step === "meet" && (
         <MeetWords
@@ -105,6 +99,20 @@ export function Lesson({
         />
       )}
     </Screen>
+  );
+}
+
+/** The lesson's number of the topic's lessons, n/m, in the bar. */
+function LessonCount({ n, of }: { n: number; of: number }) {
+  const t = useTranslations();
+
+  return (
+    <Text
+      accessibilityLabel={t("lessons.lesson", { n, of })}
+      style={styles.count}
+    >
+      {t("lessons.lessonShort", { n, of })}
+    </Text>
   );
 }
 

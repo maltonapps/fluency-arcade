@@ -54,6 +54,7 @@ export function WordsScreen({
       <AreaHeader
         title={scene.name.toUpperCase()}
         strip={colors.rival}
+        ownRow
         back={`/story/${scene.id}`}
       />
       <ScrollView contentContainerStyle={styles.body}>
