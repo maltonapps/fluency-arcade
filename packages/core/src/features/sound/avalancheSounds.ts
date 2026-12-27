@@ -12,7 +12,20 @@ import {
 import type { RaceState } from "../../game/minigames/typing-race/race.ts";
 import { gameOverSound } from "../duel/gameSave.ts";
 import { duelSounds, type SoundView } from "./duelSounds.ts";
-import { type SoundName, WORD_RIGHT_STEPS } from "./soundBank.ts";
+import {
+  AVALANCHE_SOUND_NAMES,
+  type SoundName,
+  WORD_RIGHT_STEPS,
+} from "./soundBank.ts";
+
+/** Every sound a run can play (`avalancheSounds`), for an app that loads a game's sounds ahead. */
+export const AVALANCHE_RUN_SOUNDS: readonly SoundName[] = [
+  "count",
+  "go",
+  ...AVALANCHE_SOUND_NAMES,
+  "win",
+  "lose",
+];
 
 /** The slice of a run that its sounds follow. */
 export interface AvalancheSoundView {

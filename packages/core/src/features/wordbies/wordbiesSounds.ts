@@ -4,10 +4,26 @@
  */
 import { gameOverSound } from "../duel/gameSave.ts";
 import { comboStep } from "../sound/comboPitch.ts";
-import { RIGHT_STEPS, type SoundName } from "../sound/soundBank.ts";
+import {
+  RIGHT_STEPS,
+  type SoundName,
+  WORDBIES_SOUND_NAMES,
+} from "../sound/soundBank.ts";
 import type { WordbiesState } from "./wordbies.ts";
 import { closeAt } from "./wordbiesDanger.ts";
 import { knockoutPoints } from "./wordbiesHints.ts";
+
+/** Every sound a run can play (`wordbiesSounds`), for an app that loads a game's sounds ahead. */
+export const WORDBIES_RUN_SOUNDS: readonly SoundName[] = [
+  "count",
+  "go",
+  "right",
+  ...WORDBIES_SOUND_NAMES,
+  "heartBreak",
+  "stageClear",
+  "win",
+  "lose",
+];
 
 /** A knockout's coin: a +0 one's duller coin, or a step higher for each knockout of the combo, staying on the top step. */
 function knockoutSound(state: WordbiesState): SoundName | null {

@@ -10,6 +10,33 @@ import { comboStep } from "./comboPitch.ts";
 import { duelSounds, soloResult, type SoundView } from "./duelSounds.ts";
 import { PAID_STEPS, RIGHT_STEPS, type SoundName } from "./soundBank.ts";
 
+/** Every sound a Dance-off can play (`danceOffSounds`), for an app that loads a game's sounds ahead. */
+export const DANCE_OFF_DUEL_SOUNDS: readonly SoundName[] = [
+  "count",
+  "go",
+  ...RIGHT_STEPS,
+  "comeback",
+  "stageClear",
+  "heartBreak",
+  "scratch",
+  "win",
+  "lose",
+];
+
+/** Every sound Ticket office can play (`ticketOfficeSounds`, `printSound`), as `DANCE_OFF_DUEL_SOUNDS`. */
+export const TICKET_OFFICE_DUEL_SOUNDS: readonly SoundName[] = [
+  "count",
+  "go",
+  "ding",
+  "printTick",
+  "tick",
+  ...PAID_STEPS,
+  "voided",
+  "rushHour",
+  "win",
+  "lose",
+];
+
 /** The slice of an arcade duel that its sounds follow. */
 export interface ArcadeSoundView extends SoundView {
   /** Right answers in a row, counting the last one. */

@@ -17,7 +17,7 @@ import {
   type WordbiesState,
 } from "./wordbies.ts";
 import { wordbiesMode } from "./wordbiesMode.ts";
-import { wordbiesSounds } from "./wordbiesSounds.ts";
+import { WORDBIES_RUN_SOUNDS, wordbiesSounds } from "./wordbiesSounds.ts";
 
 const round = (id: string): Round => ({
   itemId: id,
@@ -71,6 +71,29 @@ const ko = (hit: number, at: number): WordbiesAction => ({
 
 describe("wordbiesSounds", () => {
   const playing = play({ type: "start", at: 0 });
+
+  it("plays only the sounds in WORDBIES_RUN_SOUNDS, and each of them", () => {
+    const over = { ...playing, phase: "gameOver" as const };
+    const played = [
+      ...wordbiesSounds(initialWordbies(), play()),
+      ...wordbiesSounds({ ...play(), count: 1 }, { ...play(), count: 0 }),
+      ...[1, 2, 3, 4].flatMap((combo) =>
+        wordbiesSounds(playing, knockedOut(combo, 1_000, combo)),
+      ),
+      ...wordbiesSounds(playing, knockedOut(1, WALK / 2, 0)),
+      ...wordbiesSounds(playing, { ...playing, wrongKey: 1 }),
+      ...wordbiesSounds(playing, { ...playing, wave: 2 }),
+      ...heard(
+        spawn("a", 0),
+        { type: "clock", at: WALK * WORDBIES.dangerFrom },
+        { type: "clock", at: WALK },
+      ).flat(),
+      ...wordbiesSounds(playing, over),
+      ...wordbiesSounds(playing, { ...over, newBest: true }),
+    ];
+
+    assert.deepEqual(new Set(WORDBIES_RUN_SOUNDS), new Set(played));
+  });
 
   it("counts down 3, 2, 1, then GO", () => {
     const counting = wordbiesReducer(initialWordbies(), {

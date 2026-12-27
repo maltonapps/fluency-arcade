@@ -1,9 +1,12 @@
 import {
   isUiSound,
-  SOUND_NAMES,
   type SoundName,
 } from "@fluency-arcade/core/features/sound/soundBank";
-import { createAudioPlayer, setAudioModeAsync } from "expo-audio";
+import {
+  type AudioPlayer,
+  createAudioPlayer,
+  setAudioModeAsync,
+} from "expo-audio";
 
 import caught from "../../../assets/sounds/caught.wav";
 import click from "../../../assets/sounds/click.wav";
@@ -49,7 +52,9 @@ import wordRight5 from "../../../assets/sounds/wordRight5.wav";
 /*
  * The app's sound effects and UI sounds (ADR 0016): core's note table,
  * rendered to WAV files by `scripts/renderSounds.mts`, each played by its own
- * player so it starts at once.
+ * player so it starts at once. A player takes about 10 ms to make, so none is
+ * made as the app starts (#1426): a game's are made on its ready screen
+ * (`loadSounds`), any other the first time it plays.
  */
 
 /** Each bundled sound's file. */
@@ -99,12 +104,11 @@ const FILES: Record<SoundName, number> = {
 /** At most one UI sound starts in this window; the rest are dropped, so mashing a button ticks instead of buzzing. */
 const UI_GAP_MS = 60;
 
-const players = new Map<SoundName, ReturnType<typeof createAudioPlayer>>(
-  SOUND_NAMES.map((name) => [name, createAudioPlayer(FILES[name])]),
-);
+const players = new Map<SoundName, AudioPlayer>();
 let lastUi: number | null = null;
 
-function warn(error: unknown) {
+/** Logs a sound that failed, in a development build only. */
+export function warn(error: unknown) {
   if (__DEV__) {
     console.warn("[sound]", error);
   }
@@ -125,12 +129,37 @@ async function startAmbientSession() {
 
 void startAmbientSession();
 
-async function restart(name: SoundName) {
-  const player = players.get(name);
+/** A sound's player, made the first time it is asked for. */
+function playerOf(name: SoundName): AudioPlayer {
+  const made = players.get(name);
 
+  if (made) {
+    return made;
+  }
+
+  const player = createAudioPlayer(FILES[name]);
+
+  players.set(name, player);
+
+  return player;
+}
+
+/** Makes the players of sounds about to be needed, so none plays late. */
+export function loadSounds(names: readonly SoundName[]) {
   try {
-    await player?.seekTo(0);
-    player?.play();
+    names.forEach(playerOf);
+  } catch (error) {
+    // No audio on this device: the game plays silently.
+    warn(error);
+  }
+}
+
+async function restart(name: SoundName) {
+  try {
+    const player = playerOf(name);
+
+    await player.seekTo(0);
+    player.play();
   } catch (error) {
     // No audio on this device: the game plays silently.
     warn(error);
