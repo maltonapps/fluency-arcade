@@ -14,6 +14,17 @@ import { startWordbiesDraw } from "./wordbiesDraw.ts";
 
 const es = await loadPack("es-en");
 const opts = { direction: "toTarget", difficulty: "easy" } as const;
+/**
+ * 20 tier 1 words, two sets of 10, no two on one prompt card: words that
+ * share a meaning share a card, so a set with such a pair deals only 9.
+ */
+const twoSets = {
+  ...es,
+  words: promptCards(es, opts, askableWords(es))
+    .map(([word]) => word)
+    .filter((w) => w.tier === 1)
+    .slice(0, 20),
+};
 const tierOf = (itemId: string) => {
   const item = findItem(es, itemId);
 
@@ -38,7 +49,7 @@ describe("startWordbiesDraw", () => {
   });
 
   it("keeps one set for three waves, then draws the next without the words already dealt", () => {
-    const draw = startWordbiesDraw(es, {
+    const draw = startWordbiesDraw(twoSets, {
       ...opts,
       arcade: { book: [], level: 1 },
     });
@@ -60,13 +71,15 @@ describe("startWordbiesDraw", () => {
   });
 
   it("starts the run's words again once every one has been dealt", () => {
-    const draw = startWordbiesDraw(es, {
+    // Tier 2 words as well, which a guest's run must not go on to.
+    const tier2 = askableWords(es).filter((w) => w.tier === 2);
+    const pack = { ...es, words: [...twoSets.words, ...tier2] };
+    const draw = startWordbiesDraw(pack, {
       ...opts,
       arcade: { book: null, level: 1 },
     });
-    const common = askableWords(es).filter((w) => w.tier === 1).length;
 
-    deal(draw, common * 4);
+    deal(draw, twoSets.words.length * 4);
     draw.atWave(4);
     assert.equal(tierOf(draw.next().itemId), 1);
   });
