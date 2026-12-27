@@ -3424,9 +3424,15 @@ test("the yellow menu buttons share one size on a phone, the not-found page's wi
 
     await page.goto(path);
 
-    const button = page
-      .getByRole("main")
-      .getByRole(role, { name, exact: true });
+    // On the hub the button is Stik's: a card there is called LESSONS too.
+    const within =
+      path === "/"
+        ? hubCoach(
+            page,
+            role === "button" ? en.coach.guest : en.coach.firstWords,
+          )
+        : page.getByRole("main");
+    const button = within.getByRole(role, { name, exact: true });
 
     await expect(button).toBeVisible();
     sizes.push(await buttonSize(button));
