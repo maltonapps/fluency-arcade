@@ -26,8 +26,8 @@ const GuestMenuButton = dynamic(
 
 /**
  * The top bar's account corner: for a guest, SIGN IN from tablet up and a
- * person button opening SOUND, LANGUAGE and SIGN IN on a phone (CSS shows
- * one); for an account, the account chip with the account menu's
+ * person button opening SOUND, PREMIUM while it shows, LANGUAGE and SIGN IN
+ * on a phone (CSS shows one); for an account, the account chip with the account menu's
  * shortcuts, SOUND and SIGN OUT, which on a phone is the account's initial.
  */
 function AccountCorner({
