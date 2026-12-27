@@ -28,8 +28,8 @@ export type BarScreen =
 
 /**
  * The most letters a title has beside `<` and the corner on a 320px phone; a
- * longer one (a word's stats and the legal pages in some languages) keeps a
- * full-width row under the bar.
+ * longer one (a word's stats in some languages) keeps a full-width row under
+ * the bar.
  */
 const BAR_TITLE_MAX = 17;
 
@@ -38,7 +38,10 @@ function screens(t: Translator) {
   return {
     arcade: { name: t("nav.arcade"), strip: n.areaArcade },
     studyHub: { name: t("study.title"), strip: n.areaStudy },
-    study: { name: t("study.practise"), strip: n.areaStudy },
+    study: {
+      name: t("study.practise"),
+      strip: `${n.areaStudy} ${n.titleOwnRowTablet}`,
+    },
     lessons: { name: t("lessons.title"), strip: n.areaStudy },
     story: { name: t("story.title"), strip: n.areaStory },
     wordbook: { name: t("wordbook.title"), strip: n.areaStudy },

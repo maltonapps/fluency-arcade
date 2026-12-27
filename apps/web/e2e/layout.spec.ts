@@ -2969,6 +2969,32 @@ for (const lang of INTERFACE_LANG_CODES) {
   );
 }
 
+// RETOUR, S'ENTRAÎNER and SE CONNECTER are too wide for one row there (#1404).
+test("a French guest's PRACTISE keeps its corner inside the bar on a narrow tablet", async ({
+  page,
+}) => {
+  await openInPack(page, "en-fr", "/study/session");
+
+  const bar = page.getByRole("banner");
+  const signIn = bar.getByRole("button").last();
+
+  await expect(signIn).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+
+  for (const width of [600, 640, 700]) {
+    await page.setViewportSize({ width, height: 960 });
+
+    const edge = await boxOf(bar);
+    const corner = await boxOf(signIn);
+
+    expect(
+      corner.x + corner.width,
+      `at ${String(width)}px`,
+    ).toBeLessThanOrEqual(edge.x + edge.width + 1);
+    expect(await scrollsSideways(page)).toBe(false);
+  }
+});
+
 test("the STUDY menu's cards start right under the top bar on a phone (round 77)", async ({
   page,
 }) => {

@@ -287,20 +287,43 @@
 }
 
 /* The exception: a title too long for the bar (a lesson's topic, a scene's
-   name, a flashcard session's deck) drops to a full-width row under it. */
+   name, a flashcard session's deck) drops to a full-width row under it, onto
+   two lines when the row is too short for it. */
 @container bar (width < 720px) {
   .titleOwnRow {
     grid-row: 2;
     grid-column: 1 / -1;
     justify-content: center;
-    height: calc(40px * var(--s));
-    padding: 0;
+    height: auto;
+    min-height: calc(40px * var(--s));
+    padding: 4px 0;
 
     /* Room for its shadow, so it lines up with the panels under it. */
     margin-inline-end: 6px;
     font-size: calc(18px * var(--s));
+    line-height: 1.1;
+    text-align: center;
     letter-spacing: calc(4px * var(--s));
+    white-space: normal;
     box-shadow: calc(6px * var(--s)) calc(6px * var(--s)) 0 #000;
+  }
+}
+
+/* PRACTISE on a narrow tablet, where WORDBOOK, SOUND and the account's name
+   fill the bar: its title has its own row there, and only there. */
+@media (width >= 600px) {
+  @container bar (width < 720px) {
+    .titleOwnRowTablet {
+      grid-row: 2;
+      grid-column: 1 / -1;
+      justify-content: center;
+      height: calc(40px * var(--s));
+      padding: 0;
+      margin-inline-end: 6px;
+      font-size: calc(18px * var(--s));
+      letter-spacing: calc(4px * var(--s));
+      box-shadow: calc(6px * var(--s)) calc(6px * var(--s)) 0 #000;
+    }
   }
 }
 
