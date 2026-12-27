@@ -1,3 +1,4 @@
+import { graphemes } from "@fluency-arcade/core/lib/graphemes";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
@@ -25,24 +26,31 @@ export type BarScreen =
   | "terms"
   | "credits";
 
-/** A short title's strip stays in the top bar on a phone, beside `<` (round 77), as ACCOUNT's does. */
-const inBar = (strip: string) => `${strip} ${n.areaTitleInline}`;
+/**
+ * The most letters a title has beside `<` and the corner on a 320px phone; a
+ * longer one (a word's stats in some languages) keeps a full-width row under
+ * the bar.
+ */
+const BAR_TITLE_MAX = 17;
 
 /** Each screen's title and title strip colour. */
 function screens(t: Translator) {
   return {
-    arcade: { name: t("nav.arcade"), strip: inBar(n.areaArcade) },
-    studyHub: { name: t("study.title"), strip: inBar(n.areaStudy) },
-    study: { name: t("study.practise"), strip: n.areaStudy },
-    lessons: { name: t("lessons.title"), strip: inBar(n.areaStudy) },
+    arcade: { name: t("nav.arcade"), strip: n.areaArcade },
+    studyHub: { name: t("study.title"), strip: n.areaStudy },
+    study: {
+      name: t("study.practise"),
+      strip: `${n.areaStudy} ${n.titleOwnRowTablet}`,
+    },
+    lessons: { name: t("lessons.title"), strip: n.areaStudy },
     story: { name: t("story.title"), strip: n.areaStory },
-    wordbook: { name: t("wordbook.title"), strip: inBar(n.areaStudy) },
-    progress: { name: t("progressPage.title"), strip: inBar(n.areaStudy) },
+    wordbook: { name: t("wordbook.title"), strip: n.areaStudy },
+    progress: { name: t("progressPage.title"), strip: n.areaStudy },
     wordStats: { name: t("wordStats.title"), strip: n.areaStudy },
-    gallery: { name: t("gallery.title"), strip: inBar(n.areaStudy) },
+    gallery: { name: t("gallery.title"), strip: n.areaStudy },
     account: {
       name: t("account.page.title"),
-      strip: inBar(n.areaLegal),
+      strip: n.areaLegal,
     },
     privacy: {
       name: t("legal.privacyTitle").toUpperCase(),
@@ -100,12 +108,10 @@ export async function AreaBar({
 }) {
   const t = await getTranslations();
   const shown = screens(t)[screen];
-  // The scene list's STORY sits in the bar on a phone; a scene's name is too long for it.
-  const { name, strip } = scene?.name
-    ? { ...shown, name: scene.name }
-    : screen === "story"
-      ? { ...shown, strip: inBar(shown.strip) }
-      : shown;
+  const { name, strip } = scene?.name ? { ...shown, name: scene.name } : shown;
+  // A scene's name always has its own row, so its page's fallback, which doesn't know the name, matches.
+  const ownRow =
+    scene?.name !== undefined || graphemes(name).length > BAR_TITLE_MAX;
   const back = scene ? scene.back : (backTo ?? PARENTS[screen] ?? "/");
   // Every screen's button reads BACK (#1347); a word stats page's says where to for screen readers.
   const backLabel = {
@@ -129,7 +135,13 @@ export async function AreaBar({
           </>
         )
       }
-      title={<h1 className={`${n.areaTitle} ${strip}`}>{name}</h1>}
+      title={
+        <h1
+          className={`${n.areaTitle} ${strip} ${ownRow ? n.titleOwnRow : ""}`}
+        >
+          {name}
+        </h1>
+      }
       status={status}
       account={account}
     />

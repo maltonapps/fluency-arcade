@@ -1,10 +1,18 @@
 import { useRouter } from "expo-router";
 import type { ReactNode } from "react";
-import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import {
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  useWindowDimensions,
+  View,
+} from "react-native";
 import { useTranslations } from "use-intl";
 
 import { AreaHeader } from "@/components/AreaHeader";
 import { PixelArt } from "@/components/ui/PixelArt";
+import { useTablet } from "@/lib/useTablet";
 import { colors, fonts } from "@/theme/theme";
 
 import { CHEVRON_ROWS } from "./boardArt";
@@ -12,8 +20,11 @@ import { CHEVRON_ROWS } from "./boardArt";
 /** YOUR SESSION's width beside the board on a landscape tablet (the web's 320px). */
 const SESSION_WIDTH = 320;
 
+/** The narrowest phone whose bar has room for WORDBOOK's chevron beside PRACTISE in every language. */
+const CHEVRON_WIDTH = 390;
+
 /**
- * The board's screen: the top (BACK, WORDBOOK, sound, PRACTISE), the board
+ * The board's screen: the top (BACK, PRACTISE, WORDBOOK, sound), the board
  * scrolling if it must, and YOUR SESSION under or beside it on a tablet
  * (`panel`) or START pinned to the bottom on a phone (`pinned`).
  */
@@ -49,18 +60,29 @@ export function BoardScreen({
   );
 }
 
-/** WORDBOOK in the top bar, beside the sound button. */
+/**
+ * WORDBOOK in the top bar, beside the sound button: its chevron alone on a
+ * phone, and nothing on a narrow one, where PRACTISE needs the room and the
+ * Wordbook is one BACK away (#1404), as on the web.
+ */
 function WordbookLink() {
   const t = useTranslations();
   const router = useRouter();
+  const { width } = useWindowDimensions();
+  const tablet = useTablet();
+
+  if (width < CHEVRON_WIDTH) {
+    return null;
+  }
 
   return (
     <Pressable
       accessibilityRole="link"
+      accessibilityLabel={t("study.wordbook")}
       onPress={() => router.push("/wordbook")}
       style={({ pressed }) => [styles.wordbook, pressed && styles.pressed]}
     >
-      <Text style={styles.wordbookText}>{t("study.wordbook")}</Text>
+      {tablet && <Text style={styles.wordbookText}>{t("study.wordbook")}</Text>}
       <PixelArt rows={CHEVRON_ROWS} px={2} color={colors.board} />
     </Pressable>
   );
@@ -75,7 +97,9 @@ const styles = StyleSheet.create({
   wordbook: {
     flexDirection: "row",
     alignItems: "center",
+    justifyContent: "center",
     gap: 8,
+    minWidth: 44,
     minHeight: 44,
     paddingHorizontal: 12,
     borderWidth: 3,
