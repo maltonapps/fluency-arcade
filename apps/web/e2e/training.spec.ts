@@ -457,7 +457,7 @@ for (const lang of INTERFACE_LANG_CODES) {
           day: utcDay(new Date()),
           sets: [
             { ...SETS[0], itemIds: ids, right: ids.slice(3) },
-            { ...SETS[1], itemIds: ids.slice(0, 6), right: ids.slice(0, 5) },
+            { ...SETS[1], itemIds: ids, right: ids },
             {
               ...SETS[2],
               reason: { kind: "topic", topic: longest },

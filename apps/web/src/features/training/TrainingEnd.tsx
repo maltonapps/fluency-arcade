@@ -1,8 +1,8 @@
 "use client";
 
 import type { TrainingSet } from "@fluency-arcade/core/features/training/training";
+import type { FirstWords } from "@fluency-arcade/core/features/training/trainingCards";
 import { trainingSetName } from "@fluency-arcade/core/features/training/trainingSetName";
-import type { LangText } from "@fluency-arcade/core/game/types";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useRef } from "react";
@@ -16,13 +16,13 @@ import { TrainingBar } from "./TrainingBar";
 import s from "./training.module.css";
 
 /** A training with every set finished: its sets, and the trouble words right this time. */
-export type FinishedTraining = { sets: TrainingSet[]; words: LangText[] };
+export type FinishedTraining = { sets: TrainingSet[]; atLast: FirstWords };
 
 const rightOf = ({ right }: TrainingSet) => right?.length ?? 0;
 const sum = (counts: number[]) => counts.reduce((a, b) => a + b, 0);
 
 /** Today's training done (round 80, boards training-end-*): the total right, a line for each set, RIGHT AT LAST and the way back to the menu. */
-export function TrainingEnd({ sets, words }: FinishedTraining) {
+export function TrainingEnd({ sets, atLast }: FinishedTraining) {
   const t = useTranslations();
   const { pack } = useMenuScreen();
   const menu = useRef<HTMLAnchorElement>(null);
@@ -63,15 +63,16 @@ export function TrainingEnd({ sets, words }: FinishedTraining) {
             </li>
           ))}
         </ul>
-        {words.length > 0 && (
+        {atLast.words.length > 0 && (
           <div className={s.atLast}>
             <h3 className={s.atLastTitle}>{t("training.rightAtLast")}</h3>
             <ul className={s.atLastWords}>
-              {words.map((word, i) => (
+              {atLast.words.map((word, i) => (
                 <li key={i} className={s.atLastWord}>
                   <LangSpan t={word} />
                 </li>
               ))}
+              {atLast.more > 0 && <li className={s.more}>+{atLast.more}</li>}
             </ul>
           </div>
         )}

@@ -1,11 +1,10 @@
 "use client";
 
 import {
-  rightAtLast,
   setsLeft,
   type Training,
 } from "@fluency-arcade/core/features/training/training";
-import { trainingWords } from "@fluency-arcade/core/features/training/trainingCards";
+import { rightAtLastWords } from "@fluency-arcade/core/features/training/trainingCards";
 import { useRouter } from "next/navigation";
 import {
   createContext,
@@ -134,7 +133,7 @@ export function TrainingRun({ children }: { children: ReactNode }) {
           run && !next && pack
             ? {
                 sets: run.sets,
-                words: trainingWords(pack, rightAtLast(run.sets)),
+                atLast: rightAtLastWords(pack, run.sets),
               }
             : null,
         start,

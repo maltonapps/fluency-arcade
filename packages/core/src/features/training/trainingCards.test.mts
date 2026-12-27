@@ -8,7 +8,7 @@ import { describe, it } from "node:test";
 
 import { askableWords, loadPack } from "../../packs/index.ts";
 import type { TrainingSet } from "./training.ts";
-import { trainingCard } from "./trainingCards.ts";
+import { rightAtLastWords, trainingCard } from "./trainingCards.ts";
 
 const pack = await loadPack("es-en");
 const words = askableWords(pack).slice(0, 5);
@@ -55,5 +55,26 @@ describe("trainingCard", () => {
 
     assert.equal(shown.length, 1);
     assert.equal(more, 0);
+  });
+});
+
+describe("rightAtLastWords", () => {
+  it("names the first trouble words right, and how many more", () => {
+    const ids = words.map((w) => w.id);
+    const { words: shown, more } = rightAtLastWords(pack, [
+      { ...set, reason: { kind: "due" }, right: ids },
+      {
+        ...set,
+        reason: { kind: "trouble" },
+        itemIds: ids,
+        right: ids.slice(1),
+      },
+    ]);
+
+    assert.deepEqual(
+      shown.map((w) => w.text),
+      words.slice(1, 4).map((w) => w.target),
+    );
+    assert.equal(more, 1);
   });
 });
