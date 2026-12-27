@@ -1,18 +1,8 @@
 /*
- * FOCUS TODAY and PROGRESS over the Wordbook's list (round 52, option A):
- * two boards on the grid, stacked FOCUS TODAY first, side by side on a
- * desktop with PROGRESS on the left, as the board draws them.
+ * PROGRESS, first on the Wordbook (round 79, option A): one white board on
+ * the grid over the list, its counts, its charts and its two buttons one
+ * under the other, the charts beside the counts on a desktop.
  */
-
-.band {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: calc(22px * var(--s));
-  align-items: stretch;
-
-  /* Room for the boards' shadows, as the panel under them has. */
-  margin-bottom: calc(22px * var(--s));
-}
 
 .board {
   --focus-shadow: 8px;
@@ -22,21 +12,13 @@
   gap: calc(16px * var(--s));
   min-width: 0;
   padding: calc(18px * var(--s)) calc(20px * var(--s));
+
+  /* The gap to the list, with the board's shadow in it. */
+  margin-bottom: calc(22px * var(--s));
   color: var(--ink);
   background: var(--board);
   border: var(--border);
   box-shadow: 8px 8px 0 #000;
-}
-
-.focus {
-  gap: calc(14px * var(--s));
-}
-
-/* FOCUS TODAY's two groups, PRACTISE with the trouble words and the smaller
-   parts: one list on a phone and tablet, a column each on a desktop. */
-.focusMain,
-.focusSide {
-  display: contents;
 }
 
 .boardHead {
@@ -59,15 +41,12 @@
   letter-spacing: 1px;
 }
 
-/* Sentences: the new account's line, the first week's line. */
+/* The first week's line. */
 .text {
   margin: 0;
   font-family: var(--font-words);
   font-size: calc(16px * var(--s));
   line-height: 1.4;
-}
-
-.muted {
   color: #4a4060;
 }
 
@@ -77,246 +56,24 @@
   letter-spacing: 2px;
 }
 
-/* FOCUS TODAY's smaller buttons: white, as ALL PROGRESS is, so PRACTISE is
-   the board's one gold button (round 77). Named inside its board, so it wins
-   over the gold button's own file whichever loads last. */
-.board .action {
-  gap: 10px;
-  align-self: flex-start;
-  min-height: 44px;
-  font-size: calc(16px * var(--s));
-  background: var(--board);
-}
-
-.board .action:disabled {
-  cursor: not-allowed;
-  opacity: 0.5;
-}
-
-/* ---------- FOCUS TODAY (round 56, option F) ---------- */
-
-.part {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-/* DUE TODAY keeps one height in every state: its heading, PRACTISE and its shadow. */
-.due {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  min-height: calc(102px * var(--s));
-}
-
-.partTitle {
-  margin: 0;
-  font-weight: 400;
-}
-
-.practise,
-.dueOff {
-  gap: 14px;
-  min-height: calc(76px * var(--s));
-  padding: 0 18px;
-  text-align: start;
-}
-
-.practiseText {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.practiseName {
-  font-size: calc(18px * var(--s));
-  font-weight: 700;
-  letter-spacing: 2px;
-}
-
-.practiseMeta {
-  font-size: calc(13px * var(--s));
-  font-weight: 400;
-  letter-spacing: 1px;
-}
-
-/* PRACTISE with too few items: a dashed block, not a button to press. */
-.dueOff {
-  --focus-shadow: 0px;
-
-  display: flex;
-  align-items: center;
-  font-family: inherit;
-  color: var(--ink);
-  cursor: not-allowed;
-  background: var(--track);
-  border: 4px dashed var(--muted);
-}
-
-.dueOff .practiseName {
-  color: var(--muted);
-}
-
-.dueOffLine {
-  font-family: var(--font-words);
-  font-size: calc(16px * var(--s));
-  letter-spacing: 0;
-}
-
-/* Five rows tall whatever it holds, so nothing jumps. */
-.troubleBox {
-  display: flex;
-  flex-direction: column;
-  height: calc(5 * 48px * var(--s) + 14px);
-  background: #fff;
-  border: 3px solid var(--ink);
-}
-
-.troubleList {
-  padding: 0;
-  margin: 0;
-  list-style: none;
-}
-
-.troubleRow {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  height: calc(48px * var(--s));
-  padding: 0 12px;
-  border-bottom: 2px solid var(--track);
-}
-
-/* The fifth row sits on the box's own border. */
-.troubleRow:nth-child(5) {
-  border-bottom: 0;
-}
-
-.troubleWord {
-  display: flex;
-  flex: 1 1 auto;
-  flex-direction: column;
-  gap: 1px;
-  min-width: 0;
-}
-
-.troubleTarget,
-.troubleMeaning {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  font-family: var(--font-words);
-  line-height: 1.2;
-  white-space: nowrap;
-}
-
-.troubleTarget {
-  font-size: calc(18px * var(--s));
-}
-
-.troubleMeaning {
-  font-size: calc(14px * var(--s));
-  color: var(--muted);
-}
-
-.troubleStat {
-  display: flex;
-  flex: none;
-  flex-direction: column;
-  gap: 2px;
-  align-items: flex-end;
-}
-
-.troubleRight {
-  font-size: calc(13px * var(--s));
-  font-weight: 700;
-  letter-spacing: 1px;
-}
-
-.troubleMissed {
-  font-size: calc(11px * var(--s));
-  color: var(--muted);
-  letter-spacing: 1px;
-}
-
-/* The room of a line a row or a chart doesn't have: only a desktop holds it. */
+/* The room of a line a chart doesn't have: only a desktop holds it. */
 .heldRoom {
   display: none;
   visibility: hidden;
 }
 
-.noTrouble {
-  padding: 0 18px;
-  margin: auto 0;
-  font-family: var(--font-words);
-  font-size: calc(15px * var(--s));
-  line-height: 1.4;
-  color: #4a4060;
-  text-align: center;
-}
+/* ---------- The counts ---------- */
 
-/* WEAKEST TOPIC and TRIPS YOU UP: a name over its figure line, and PLAY. */
-.weakRow {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 52px;
-}
-
-.weakTopic {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-}
-
-/* A long name or figure line wraps, never cut off; on a narrow phone the row holds two lines of each (below). */
-.weakName {
-  font-size: calc(16px * var(--s));
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: 1px;
-}
-
-.weakSolid {
-  font-size: calc(12px * var(--s));
-  line-height: 1.2;
-  color: var(--muted);
-  letter-spacing: 1px;
-}
-
-.board .weakRow .action {
-  flex: none;
-  align-self: center;
-}
-
-/* MIXED UP (#1212): two words with their meanings, which may wrap; the row, the skeleton's too, holds two lines of them (three on a narrow phone, below). */
-.pairRow {
-  min-height: calc(2 * 1.2 * 16px * var(--s) + 4px + 1.2 * 12px * var(--s));
-}
-
-.pairWords {
-  font-family: var(--font-words);
-  font-weight: 400;
-  letter-spacing: 0;
-}
-
-.pairMeaning {
-  font-size: calc(13px * var(--s));
-  color: var(--muted);
-}
-
-/* RIGHT BUT SLOW's slowest word, in its figure line. */
-.slowWord {
-  font-family: var(--font-words);
-  letter-spacing: 0;
-}
-
-/* ---------- PROGRESS ---------- */
-
+/* A tile is never narrower than its label's longest word (APRENDIENDO), the
+   others giving it the room. Names and numbers share rows, so the numbers
+   stay in line where only some names wrap. */
 .counts {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: auto 1fr;
+  grid-template-columns: minmax(min-content, 1.9fr) repeat(
+      3,
+      minmax(min-content, 1fr)
+    );
   gap: 8px;
 }
 
@@ -334,12 +91,73 @@
   border: 3px solid var(--ink);
 }
 
+/* A name too long for its meter's line goes under it. */
 .countName {
   display: flex;
-  gap: 6px;
+  flex-wrap: wrap;
+  gap: 4px 6px;
   align-items: center;
   font-size: calc(12px * var(--s));
   letter-spacing: 1px;
+}
+
+/* The three narrower tiles. */
+.count:not(.dueTile) {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 2;
+  align-items: start;
+}
+
+.count:not(.dueTile) .countName {
+  letter-spacing: 0;
+}
+
+/* DUE's tile: its count, the link, with PRACTISE beside it. */
+.count.dueTile {
+  flex-direction: row;
+  grid-row: span 2;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline-end: 16px;
+}
+
+.dueCount {
+  --focus-shadow: 0px;
+  --focus-border: 0px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* PRACTISE, GALLERY and ALL PROGRESS: small white buttons. */
+.practise,
+.moreLink {
+  --focus-shadow: 4px;
+  --focus-border: 3px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  font-size: calc(14px * var(--s));
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 2px;
+  text-decoration: none;
+  background: var(--board);
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.practise {
+  flex: none;
+  padding: 0 16px;
 }
 
 .countN {
@@ -348,9 +166,8 @@
   line-height: 1;
 }
 
-/* PROGRESS's due tomorrow line, under the DUE count; its height kept when empty. */
+/* The due tomorrow line, under the DUE count. */
 .tomorrow {
-  min-height: calc(12px * var(--s));
   font-size: calc(12px * var(--s));
   line-height: 1;
   color: var(--muted);
@@ -432,35 +249,27 @@
   text-align: end;
 }
 
-/* The way to the Progress page (board Pg53Entry). */
-.allProgress {
-  --focus-shadow: 4px;
-  --focus-border: 3px;
+/* ---------- GALLERY and ALL PROGRESS ---------- */
 
+.more {
   display: flex;
-  gap: 10px;
-  align-items: center;
-  align-self: flex-end;
-  justify-content: center;
-  min-height: 44px;
-  padding: 0 18px;
-  font-size: calc(14px * var(--s));
-  font-weight: 700;
-  color: var(--ink);
-  letter-spacing: 2px;
-  text-decoration: none;
-  background: var(--board);
-  border: 3px solid var(--ink);
-  box-shadow: 4px 4px 0 var(--ink);
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: flex-end;
 }
 
-.allProgressIcon {
+.moreLink {
+  gap: 10px;
+  padding: 0 18px;
+}
+
+.moreIcon {
   width: 8px;
   height: 14px;
   transform: scaleX(-1);
 }
 
-/* ---------- Loading: flat blocks where the numbers, bars and trouble words go ---------- */
+/* ---------- Loading: flat blocks where the numbers and bars go ---------- */
 
 .block {
   display: block;
@@ -473,165 +282,51 @@
   background: rgb(42 36 64 / 12%);
 }
 
-.tomorrowBlock {
-  width: 88px;
-  height: calc(12px * var(--s));
-}
-
 /* A figure's or label's own text, holding its room until the real one comes. */
 .unseen {
   color: transparent;
 }
 
-/* PRACTISE and its shadow. */
-.dueBlock {
-  height: calc(80px * var(--s));
+/* The due tomorrow line with none: its room alone. */
+.empty {
+  visibility: hidden;
 }
 
-.wordBlock {
-  max-width: 40%;
-  height: calc(18px * var(--s));
-}
-
-.meaningBlock {
-  max-width: 80%;
-  height: calc(13px * var(--s));
-  margin-top: 4px;
-}
-
-.nameBlock {
-  width: 150px;
-  max-width: 100%;
-  height: calc(16px * var(--s));
-}
-
-.solidBlock {
-  width: 100px;
-  height: calc(12px * var(--s));
-}
-
-/* ---------- Desktop: side by side, PROGRESS on the left ---------- */
+/* ---------- Desktop: the charts beside the counts ---------- */
 
 /* Breakpoint from the layouts in globals.css. */
 @media (width >= 1200px) {
-  /* PROGRESS as tall as its content, and the wider column to FOCUS TODAY,
-     so the list starts on the first screen (round 77). */
-  .band {
-    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-    gap: calc(28px * var(--s));
-    align-items: start;
-  }
-
-  .progress {
-    grid-row: 1;
-    grid-column: 1;
-  }
-
-  .focus {
+  .board {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-row: 1;
-    grid-column: 2;
-    column-gap: calc(28px * var(--s));
-    align-items: start;
+    gap: calc(14px * var(--s)) calc(32px * var(--s));
   }
 
-  .focus > .boardHead {
-    grid-column: 1 / -1;
-  }
-
-  .focusMain,
-  .focusSide {
-    display: flex;
-    flex-direction: column;
-    gap: calc(14px * var(--s));
-    min-width: 0;
-  }
-
-  /* Its column is narrow: less room at the sides keeps PRACTISE's second line whole. */
-  .practise,
-  .dueOff {
-    gap: 10px;
-    padding: 0 12px;
-  }
-
-  /* A trouble word reads as MIXED UP does: its meaning after it, wrapping
-     when long and never cut, and its figures on their own line under both.
-     The box grows with its rows. */
-  .troubleBox {
-    height: auto;
-    min-height: calc(5 * 46px * var(--s) + 14px);
-  }
-
-  .troubleRow {
-    flex-direction: column;
-    gap: 2px;
-    align-items: flex-start;
-    justify-content: center;
-    height: auto;
-    min-height: calc(46px * var(--s));
-    padding-block: 4px;
-  }
-
-  .troubleWord {
-    display: block;
-    flex: none;
-    width: 100%;
-
-    /* One line's height, so the skeleton's blocks take as much as words. */
-    min-height: calc(22px * var(--s));
-    line-height: 1.2;
-  }
-
-  .troubleTarget,
-  .troubleMeaning {
-    overflow: visible;
-    overflow-wrap: anywhere;
-    white-space: normal;
-  }
-
-  .troubleStat {
-    flex-flow: row wrap;
-    gap: 0 10px;
-    align-items: baseline;
-  }
-
-  .troubleMeaning {
-    margin-inline-start: 4px;
-  }
-
-  .heldRoom {
-    display: block;
-  }
-
-  /* Close set, so both figures share a line in most languages. */
-  .troubleRight,
-  .troubleMissed {
-    line-height: 1.2;
-    letter-spacing: 0;
-  }
-
-  /* The skeleton's word and meaning, side by side as the loaded row's. */
-  .wordBlock,
-  .meaningBlock {
-    display: inline-block;
-    max-width: 45%;
-    margin-block: 0;
-    margin-inline-end: 6px;
-  }
-
-  /* More of the row for a name beside its button. */
-  .board .weakRow .action {
-    padding-inline: 14px;
-  }
-
-  /* With no smaller parts PRACTISE and the trouble words take the width. */
-  .focusMain:last-child {
+  .boardHead {
     grid-column: 1 / -1;
   }
 
   .counts {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: none;
+    grid-template-columns: repeat(3, minmax(min-content, 1fr));
+    grid-row: 2;
+    grid-column: 1;
+  }
+
+  .dueTile {
+    grid-column: 1 / -1;
+  }
+
+  .charts,
+  .text {
+    grid-row: 2 / 4;
+    grid-column: 2;
+  }
+
+  .more {
+    grid-row: 3;
+    grid-column: 1;
+    justify-content: flex-start;
   }
 
   /* A chart's name, figure and change each keep a line, so its height never
@@ -641,26 +336,31 @@
     align-items: flex-start;
   }
 
+  .heldRoom {
+    display: block;
+  }
+
   /* The charts are narrower here: the labels under them keep to one line. */
   .axis {
     letter-spacing: 0;
   }
 }
 
-/* ---------- Phone ---------- */
+/* ---------- Phone and small tablet: DUE on its own row, the other three under it ---------- */
 
-/* Below 420px the longest way name (ENGLISH TO JAPANESE) and figure line wrap: the row, the skeleton's too, holds two lines of each. */
-@media (width < 420px) {
-  .weakRow {
-    min-height: calc(
-      2 * 1.2 * 16px * var(--s) + 4px + 2 * 1.2 * 12px * var(--s)
-    );
+/* Up to 720px, where one row has no room for the longest names and PRACTISE. */
+@media (width < 720px) {
+  .counts {
+    grid-template-rows: none;
+    grid-template-columns: repeat(3, minmax(min-content, 1fr));
   }
 
-  .pairRow {
-    min-height: calc(3 * 1.2 * 16px * var(--s) + 4px + 1.2 * 12px * var(--s));
+  .dueTile {
+    grid-column: 1 / -1;
   }
 }
+
+/* ---------- Phone: the smaller sizes ---------- */
 
 @media (width < 600px) {
   .board {
@@ -668,48 +368,73 @@
     padding: 16px;
   }
 
-  .counts {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .count {
     padding: 6px 8px 8px;
+  }
+
+  .count:not(.dueTile) {
+    padding-inline: 6px;
   }
 
   .countName {
     font-size: 11px;
   }
 
-  .tomorrow {
-    min-height: 11px;
-    font-size: 11px;
+  .count:not(.dueTile) .countName {
+    column-gap: 4px;
+    font-size: 10.5px;
   }
 
-  .tomorrowBlock {
-    height: 11px;
+  .tomorrow {
+    font-size: 11px;
   }
 
   .countN {
     font-size: 22px;
   }
 
-  .allProgress {
-    align-self: stretch;
+  .countBlock {
+    height: 22px;
+  }
+
+  .practise {
+    font-size: 14px;
+  }
+
+  .moreLink {
+    flex: 1 1 auto;
+    padding: 0 10px;
+    letter-spacing: 1px;
   }
 
   .charts {
     gap: 14px;
   }
 
-  .changeDown {
-    font-size: calc(13px * var(--s));
-    font-weight: 700;
-    color: var(--wrong-ink);
+  .bars {
+    height: 40px;
+  }
+}
+
+/* Under 350px a name goes under its meter, and PRACTISE leaves DUE's longest name (PENDIENTES) its room. */
+@media (width < 350px) {
+  .count.dueTile {
+    gap: 8px;
+    padding-inline-end: 12px;
+  }
+
+  .dueTile .countName {
+    letter-spacing: 0;
+  }
+
+  .practise {
+    padding: 0 10px;
     letter-spacing: 1px;
   }
 
-  .bars {
-    height: 40px;
+  .count:not(.dueTile) .countName {
+    flex-flow: column;
+    align-items: flex-start;
   }
 }
 

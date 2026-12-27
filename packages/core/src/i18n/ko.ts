@@ -1030,27 +1030,15 @@ export const ko = {
     title: "단어장",
     pageTitle: "단어장",
     focus: {
-      title: "오늘의 집중",
       kinds: {
         gap: "빈칸 문장",
         matching: "짝 맞추기",
       },
       practise: "연습",
-      nothingLessons:
-        "아직 연습할 게 없어요. 단어를 몇 개 배우면 연습할 만한 것이 매일 여기에 나와요.",
-      dueTitle: "오늘 복습",
-      practiseDue: "복습 {n, number}개 연습",
-      dueMeta: "약 {min, number}분{tomorrow, plural, =0 {} other { · 내일 +#}}",
-      practiseDueAria:
-        "복습할 것 {n, plural, other {#개}} 연습, 약 {min, plural, other {#분}}.{tomorrow, plural, =0 {} other { 내일 #개가 더 있어요.}}",
-      dueOff:
-        "{n, plural, =0 {지금 복습할 것 없음.} other {복습 #개.}}{tomorrow, plural, =0 {} other { 내일 +#.}}",
-      dueOffAria:
-        "연습: {n, plural, =0 {지금 복습할 것 없음} other {복습 #개, 연습하려면 {need}개 필요}}.{tomorrow, plural, =0 {} other { 내일 #개가 더 있어요.}}",
       troubleTitle: "어려운 단어 · 전체 기간",
       troubleRight: "{total, number}개 중 {right, number}개 정답",
       troubleMissed: "최근 {n, number}번 틀림",
-      noTrouble: "아직 어려운 단어가 없어요. 자꾸 틀리는 단어가 여기에 나와요.",
+      weakSpots: "약점",
       weakTopicTitle: "가장 약한 주제",
       weakTopicSolid: "{total, number}개 중 {solid, number}개 탄탄함",
       weakTopicStudyAria: "공부: {name}",

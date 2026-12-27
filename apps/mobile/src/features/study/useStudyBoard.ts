@@ -32,7 +32,7 @@ import { useAskedChoices } from "./useAskedChoices";
 /**
  * The deck a link opened study mode on, as on the web: SCENE, a story mode
  * scene's words (its STUDY step), or a game over's missed words (STUDY
- * MISSED, #966), LAST GAME's in place of the shelf's, or FOCUS TODAY's
+ * MISSED, #966), LAST GAME's in place of the shelf's, or WEAK SPOTS'
  * MIXED UP or RIGHT BUT SLOW (#1213), whose words the deal works out again.
  * Its name (the scene's, where the words were missed, or the deck's) and
  * what it deals as each exercise.

@@ -42,7 +42,7 @@ export function openingWay(
 }
 
 /**
- * What the Wordbook's PRACTISE N DUE hands study mode (#1090, #1329): DUE
+ * What the Wordbook's PRACTISE hands study mode (#1090, #1329): DUE
  * on BOTH, so the board holds the cards due either way, as the button
  * counts them, not only those due the way the latest misses were in; and
  * that way as the single direction, which a drill (it has no BOTH) plays

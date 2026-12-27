@@ -74,7 +74,7 @@ export type WordbookGroups = {
   at: Date;
 };
 
-/** FOCUS TODAY (#661): the DUE items PRACTISE picks from, the answer time ABOUT N MIN reads, the trouble words, the weakest topic (#1033), the weak way (#592), and the words mixed up and slow (#1212). */
+/** What the rounds say to work on (#661), for PRACTISE and the Progress page's TROUBLE WORDS and WEAK SPOTS: the DUE items PRACTISE picks from, the average answer time, the trouble words, the weakest topic (#1033), the weak way (#592), and the words mixed up and slow (#1212). */
 export type FocusToday = {
   /** Every DUE item, lowest recall chance first; the browser keeps the ones its search and filters match. */
   due: DueItem[];
@@ -95,7 +95,7 @@ export type FocusToday = {
 /** RIGHT BUT SLOW's row: the slow words' count and the slowest of them. */
 export type SlowWords = { count: number; slowest: SlowWord };
 
-/** What FOCUS TODAY and PROGRESS show over the Wordbook's list, besides the label counts the list has. */
+/** What PROGRESS shows over the Wordbook's list besides the label counts the list has, and what the Progress page's findings do. */
 export type WordbookBoards = {
   /** PROGRESS's weeks, oldest first; one in the account's first week. */
   weeks: ProgressWeek[];

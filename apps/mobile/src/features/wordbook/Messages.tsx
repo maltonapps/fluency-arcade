@@ -1,3 +1,4 @@
+import { useRouter } from "expo-router";
 import { StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
@@ -14,7 +15,8 @@ export function Message({
 }: {
   title: string;
   text: string;
-  action?: { label: string; onPress: () => void };
+  /** GOLD for a page's one main action, else a quiet outline. */
+  action?: { label: string; onPress: () => void; gold?: boolean };
 }) {
   return (
     <View style={styles.message}>
@@ -25,11 +27,11 @@ export function Message({
       <Text style={styles.text}>{text}</Text>
       {action && (
         <PixelButton
-          variant="quiet"
+          variant={action.gold ? "primary" : "quiet"}
           label={action.label}
           onPress={action.onPress}
-          style={styles.plain}
-          labelStyle={styles.plainLabel}
+          style={!action.gold && styles.plain}
+          labelStyle={action.gold ? styles.goldLabel : styles.plainLabel}
         />
       )}
     </View>
@@ -45,14 +47,20 @@ export function Empty() {
   );
 }
 
-/** A Wordbook with nothing in it, under FOCUS TODAY, whose LESSONS opens word lessons (#1342). */
+/** A Wordbook with nothing in it, over PROGRESS: LESSONS opens word lessons, where a word is shown before it is asked (#1342). */
 export function EmptyBook() {
   const t = useTranslations();
+  const router = useRouter();
 
   return (
     <Message
       title={t("wordbook.emptyTitle")}
       text={t("wordbook.emptyBodyLessons")}
+      action={{
+        label: t("lessons.title"),
+        onPress: () => router.push("/study/lessons"),
+        gold: true,
+      }}
     />
   );
 }
@@ -106,5 +114,6 @@ const styles = StyleSheet.create({
     textAlign: "center",
   },
   plain: { borderColor: colors.ink },
+  goldLabel: { fontSize: 18 },
   plainLabel: { color: colors.ink },
 });

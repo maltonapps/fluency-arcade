@@ -26,7 +26,7 @@ import {
   TO_TARGET,
 } from "./fixtures/study";
 import { escapeRegExp, t } from "./fixtures/text";
-import { duePractise, openWordbook } from "./fixtures/wordbook";
+import { openWordbook, practise } from "./fixtures/wordbook";
 
 /**
  * Study mode's options board (#1090): DECK, LEVEL, DIRECTION, SIZE and
@@ -371,7 +371,7 @@ test("TYPE's arrows skip the drills a deck has too few words for", async ({
   await expect(startStudy(page, missed.length)).toBeVisible();
 });
 
-test("the Wordbook's PRACTISE N DUE opens study mode on DUE and BOTH, and a drill plays in the way it counted", async ({
+test("the Wordbook's PRACTISE opens study mode on DUE and BOTH, and a drill plays in the way it counted", async ({
   page,
   signedIn,
 }) => {
@@ -381,7 +381,7 @@ test("the Wordbook's PRACTISE N DUE opens study mode on DUE and BOTH, and a dril
     { daysAgo: 1, rounds: missed.map((w) => wrong(w)) },
   ]);
   await openWordbook(page);
-  await duePractise(page, missed.length).click();
+  await practise(page).click();
   await expect(page).toHaveURL("/study/session?deck=due");
 
   const deckRow = option(page, deck);
@@ -433,7 +433,7 @@ const asked = gaps.filter((g) => !("retired" in g && g.retired));
 const withGap = WORDS.filter((w) => asked.some((g) => g.tests === w.id));
 const withoutGap = WORDS.filter((w) => !withGap.includes(w));
 
-test("PRACTISE N DUE opens on BOTH when most misses are Gap Guard's (#1394)", async ({
+test("PRACTISE opens on BOTH when most misses are Gap Guard's (#1394)", async ({
   page,
   signedIn,
 }) => {
@@ -452,7 +452,7 @@ test("PRACTISE N DUE opens on BOTH when most misses are Gap Guard's (#1394)", as
     { daysAgo: 1, rounds: typed.map((w) => wrong(w)) },
   ]);
   await openWordbook(page);
-  await duePractise(page, gapMissed.length + typed.length).click();
+  await practise(page).click();
   await expect(page).toHaveURL("/study/session?deck=due");
   await expect(option(page, direction)).toContainText(en.study.board.both);
 });

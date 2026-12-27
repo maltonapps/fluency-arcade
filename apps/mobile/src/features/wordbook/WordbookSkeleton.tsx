@@ -3,29 +3,19 @@ import { useTranslations } from "use-intl";
 
 import { colors } from "@/theme/theme";
 
-import { boardStyles } from "./boardStyles";
-import { focusStyles } from "./focusStyles";
 import { KindSwitch } from "./KindSwitch";
 import { Panel } from "./Panel";
 import { ProgressBoard } from "./ProgressBoard";
 
 /** Each skeleton row's word block widths, so the column doesn't read as one bar. */
 const WIDTHS = [96, 72, 120, 84, 64] as const;
-/** Trouble word and meaning widths, as round 56's loading board draws them. */
-const TROUBLE = [
-  [70, 210],
-  [84, 150],
-  [64, 230],
-  [76, 140],
-  [56, 190],
-] as const;
 
 /**
  * The Wordbook while the pack's words and the account's Wordbook load
- * (boards Wb52 and Wb56FPhone, loading): FOCUS TODAY and PROGRESS with
- * their headings and flat blocks where PRACTISE, the trouble words and the
- * numbers go, in the board's own sizes (`focusStyles`), then the panel with the tools' and rows'
- * blocks under WORDS / PHRASES, drawn as WORDS. No spinner; hidden from screen readers but for one LOADING… line.
+ * (board Wb52, loading): PROGRESS with its names and flat blocks where the
+ * numbers go, then the panel with the tools' and rows' blocks under WORDS /
+ * PHRASES, drawn as WORDS. No spinner; hidden from screen readers but for
+ * one LOADING… line.
  */
 export function WordbookSkeleton() {
   const t = useTranslations();
@@ -44,7 +34,6 @@ export function WordbookSkeleton() {
         importantForAccessibility="no-hide-descendants"
         style={styles.skeleton}
       >
-        <FocusSkeleton />
         <ProgressBoard loaded={null} />
         <Panel>
           <KindSwitch />
@@ -70,89 +59,11 @@ export function WordbookSkeleton() {
   );
 }
 
-/** WEAKEST TOPIC's, TRIPS YOU UP's, MIXED UP's or RIGHT BUT SLOW's caption, blocks for its name and figure line, and its button's, in the part's row (`row`: TRIPS YOU UP's or MIXED UP's taller one). */
-function NamePart({
-  caption,
-  row,
-}: {
-  caption: string;
-  row?: "trips" | "pair";
-}) {
-  return (
-    <View style={focusStyles.part}>
-      <Text style={boardStyles.caption}>{caption}</Text>
-      <View
-        style={[
-          focusStyles.weakRow,
-          row === "trips" && focusStyles.tripsRow,
-          row === "pair" && focusStyles.pairRow,
-        ]}
-      >
-        <View style={focusStyles.weakTopic}>
-          <View style={[styles.block, styles.weakName]} />
-          <View style={[styles.block, styles.weakSolid]} />
-        </View>
-        <View style={[styles.block, styles.play]} />
-      </View>
-    </View>
-  );
-}
-
-/** FOCUS TODAY while it loads: its headings, PRACTISE's block, the trouble words' rows of blocks, and the weakest topic's, TRIPS YOU UP's, MIXED UP's and RIGHT BUT SLOW's, their buttons included. */
-function FocusSkeleton() {
-  const t = useTranslations();
-
-  return (
-    <View style={boardStyles.board}>
-      <Text style={boardStyles.title}>{t("wordbook.focus.title")}</Text>
-      <View style={focusStyles.due}>
-        <Text style={boardStyles.caption}>{t("wordbook.focus.dueTitle")}</Text>
-        <View style={focusStyles.dueBlock} />
-      </View>
-      <View style={focusStyles.part}>
-        <Text style={boardStyles.caption}>
-          {t("wordbook.focus.troubleTitle")}
-        </Text>
-        <View style={focusStyles.troubleBox}>
-          {TROUBLE.map(([word, meaning], i) => (
-            <View
-              key={word}
-              style={[
-                focusStyles.troubleRow,
-                i === TROUBLE.length - 1 && focusStyles.lastRow,
-              ]}
-            >
-              <View style={focusStyles.troubleWord}>
-                <View style={[styles.block, styles.word, { width: word }]} />
-                <View
-                  style={[styles.block, styles.meaning, { width: meaning }]}
-                />
-              </View>
-              <View style={[styles.block, styles.stat]} />
-            </View>
-          ))}
-        </View>
-      </View>
-      <NamePart caption={t("wordbook.focus.weakTopicTitle")} />
-      <NamePart caption={t("wordbook.focus.tripsTitle")} row="trips" />
-      <NamePart caption={t("wordbook.focus.mixedTitle")} row="pair" />
-      <NamePart caption={t("wordbook.focus.slowTitle")} />
-    </View>
-  );
-}
-
 const styles = StyleSheet.create({
   // Read out, not shown: the blocks are what a sighted player sees.
   status: { position: "absolute", width: 1, height: 1, opacity: 0 },
   skeleton: { gap: 16 },
   block: { backgroundColor: colors.track },
-  word: { maxWidth: "40%", height: 18 },
-  meaning: { maxWidth: "80%", height: 13, marginTop: 4 },
-  stat: { width: 90, height: 13 },
-  weakName: { width: 150, maxWidth: "100%", height: 16 },
-  weakSolid: { width: 100, height: 12 },
-  // PLAY's size, as PRACTISE's block stands for PRACTISE.
-  play: { width: 96, height: 44 },
   tools: { flexDirection: "row", gap: 8, padding: 12, paddingBottom: 0 },
   search: { flex: 1, height: 44 },
   filter: { width: 120, height: 44 },

@@ -4,10 +4,10 @@ import { StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { PixelButton } from "@/components/ui/PixelButton";
+import { boardStyles } from "@/features/wordbook/boardStyles";
 import { useInFlight } from "@/lib/useInFlight";
 
-import { boardStyles } from "./boardStyles";
-import { focusStyles } from "./focusStyles";
+import { findingsStyles } from "./findingsStyles";
 
 /** WEAKEST TOPIC, as the web's (#1033): the topic's name over its SOLID words, and STUDY, which opens study mode on it (#1245). */
 export function WeakestTopic({
@@ -21,20 +21,20 @@ export function WeakestTopic({
   // One push a press: a double tap would open study mode twice.
   const opening = useInFlight<true>();
 
-  // Back on the Wordbook, STUDY opens study mode again.
+  // Back on the Progress page, STUDY opens study mode again.
   useFocusEffect(opening.stop);
 
   return (
-    <View style={focusStyles.part}>
+    <View style={findingsStyles.part}>
       <Text accessibilityRole="header" style={boardStyles.caption}>
         {t("wordbook.focus.weakTopicTitle")}
       </Text>
-      <View style={focusStyles.weakRow}>
-        <View style={focusStyles.weakTopic}>
-          <Text numberOfLines={2} style={focusStyles.weakName}>
+      <View style={findingsStyles.weakRow}>
+        <View style={findingsStyles.weakTopic}>
+          <Text numberOfLines={2} style={findingsStyles.weakName}>
             {name}
           </Text>
-          <Text style={focusStyles.weakSolid}>
+          <Text style={findingsStyles.weakSolid}>
             {t("wordbook.focus.weakTopicSolid", { solid, total })}
           </Text>
         </View>
@@ -48,8 +48,8 @@ export function WeakestTopic({
               router.push({ pathname: "/study/session", params: { topic } });
             }
           }}
-          style={[focusStyles.action, styles.play]}
-          labelStyle={focusStyles.actionLabel}
+          style={[findingsStyles.action, styles.play]}
+          labelStyle={findingsStyles.actionLabel}
         />
       </View>
     </View>

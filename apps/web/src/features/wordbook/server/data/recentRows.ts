@@ -16,7 +16,7 @@ export type RecentRow = WayRow & MixRow & SlowRow;
  * An account's rounds in one pack over TRIPS YOU UP's last days (#592),
  * each with its duel's game and how it was answered (#1210), and the
  * answer given and its time, which MIXED UP and RIGHT BUT SLOW read
- * (#1212): FOCUS TODAY and their two decks.
+ * (#1212): WEAK SPOTS and their two decks.
  */
 export function readRecentRows(
   userId: string,

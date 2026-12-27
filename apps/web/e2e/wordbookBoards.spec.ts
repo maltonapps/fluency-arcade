@@ -1,7 +1,4 @@
-import {
-  PRACTICE_MIN_MISSED,
-  SETTING_KEYS,
-} from "@fluency-arcade/core/config/game";
+import { SETTING_KEYS } from "@fluency-arcade/core/config/game";
 import { gameSettingKey } from "@fluency-arcade/core/features/arcade/arcadeGames";
 import {
   offeredTopics,
@@ -9,7 +6,7 @@ import {
 } from "@fluency-arcade/core/game/minigames/shared/topicWords";
 import { en } from "@fluency-arcade/core/i18n/en";
 import { loadPack } from "@fluency-arcade/core/packs/index";
-import { expect, type Page } from "@playwright/test";
+import { expect, type Locator, type Page } from "@playwright/test";
 
 import { chip, chipName } from "./fixtures/chips";
 import { isGold } from "./fixtures/colour";
@@ -20,64 +17,138 @@ import { test } from "./fixtures/signedIn";
 import { openStudy, option, startStudy } from "./fixtures/study";
 import { t } from "./fixtures/text";
 import {
-  duePractise,
   group,
+  openProgress,
   openWordbook,
+  practise,
   wordbookReady,
   wordRow,
 } from "./fixtures/wordbook";
 
 /**
- * FOCUS TODAY and PROGRESS over the Wordbook's list (#599, #661): a new
- * account's first week, the trouble words, the weakest topic and its STUDY
- * into study mode on that topic (#1245), TRIPS YOU UP and its PLAY with the settings it
- * saves (#592), MIXED UP and RIGHT BUT SLOW and their STUDY decks (#1212), DUE TODAY
- * following the search,
- * PROGRESS's counts jumping to their groups over its weekly charts, and
- * the charts' oldest bar named by its own week.
+ * PROGRESS over the Wordbook's list (#599, #1414): a new account's NO WORDS
+ * YET and first week, PRACTISE beside the DUE count, the counts jumping to
+ * their groups over the weekly charts, and the charts' oldest bar named by
+ * its own week. And what the rounds say to work on, on the Progress page:
+ * TROUBLE WORDS, and WEAK SPOTS' weakest topic with its STUDY on that topic
+ * (#1245), TRIPS YOU UP and its PLAY with the settings it saves (#592), and
+ * MIXED UP and RIGHT BUT SLOW with their STUDY decks (#1212).
  */
 
 /** Wordbies' remembered difficulty. */
 const DIFFICULTY_KEY = gameSettingKey(SETTING_KEYS.difficulty, "wordbies");
 
-const focus = (page: Page) =>
-  page.getByRole("region", { name: en.wordbook.focus.title });
+const trouble = (page: Page) =>
+  page.getByRole("region", { name: en.wordbook.focus.troubleTitle });
+const spots = (page: Page) =>
+  page.getByRole("region", { name: en.wordbook.focus.weakSpots });
 const progress = (page: Page) =>
   page.getByRole("region", { name: en.wordbook.progress.title });
 
-test("a new account sees its first week and nothing to practise yet", async ({
+test("a new account sees NO WORDS YET with LESSONS first, then PROGRESS at zero with PRACTISE, which opens on NEW WORDS", async ({
   page,
 }) => {
   await page.goto("/wordbook");
+
+  // In <main>: while the page streams in, React holds a second copy hidden outside it.
+  const main = page.getByRole("main");
+  const empty = main.getByText(en.wordbook.emptyBodyLessons);
+  // Word lessons first (#1325): the page's one LESSONS, its one gold button.
+  const lessons = page.getByRole("link", { name: en.lessons.title });
+
+  await expect(lessons).toHaveCount(1);
+  await expect(lessons).toHaveAttribute("href", "/study/lessons");
+  expect(await isGold(lessons)).toBe(true);
 
   await expect(progress(page)).toContainText(en.wordbook.progress.firstWeek);
   await expect(
     progress(page).getByText(en.wordbook.progress.firstWeekBody),
   ).toBeVisible();
-  await expect(
-    focus(page).getByText(en.wordbook.focus.nothingLessons),
-  ).toBeVisible();
 
-  for (const name of [
-    en.wordbook.focus.weakTopicTitle,
-    en.wordbook.focus.tripsTitle,
-    en.wordbook.focus.mixedTitle,
-    en.wordbook.focus.slowTitle,
-  ]) {
-    await expect(focus(page).getByRole("group", { name })).toHaveCount(0);
-  }
+  const [emptyBox, progressBox] = await Promise.all([
+    empty.boundingBox(),
+    progress(page).boundingBox(),
+  ]);
 
-  // Word lessons first (#1325), from FOCUS TODAY alone: NO WORDS YET leaves its own button out.
-  await expect(
-    focus(page).getByRole("link", { name: en.lessons.title }),
-  ).toHaveAttribute("href", "/study/lessons");
-  // In <main>: while the page streams in, React holds a second copy hidden outside it.
-  await expect(
-    page.getByRole("main").getByText(en.wordbook.emptyBodyLessons),
-  ).toBeVisible();
-  await expect(page.getByRole("link", { name: en.lessons.title })).toHaveCount(
-    1,
+  expect(emptyBox?.y).toBeLessThan(progressBox?.y ?? 0);
+
+  await expectHydrated(practise(page));
+  await practise(page).click();
+  await expect(page).toHaveURL("/study/session?deck=new");
+  await expect(option(page, en.study.board.deck)).toContainText(
+    en.study.sets.new,
   );
+});
+
+test("a new account's Progress page has no TROUBLE WORDS and no WEAK SPOTS", async ({
+  page,
+}) => {
+  await openProgress(page);
+
+  await expect(trouble(page)).toHaveCount(0);
+  await expect(spots(page)).toHaveCount(0);
+});
+
+test("with a word due PRACTISE opens on DUE, and once nothing is due on NEW WORDS", async ({
+  page,
+  signedIn,
+}) => {
+  const deck = option(page, en.study.board.deck);
+  const toWordbook = async () => {
+    const link = page.getByRole("link", { name: en.study.wordbook });
+
+    await expectHydrated(link);
+    await link.click();
+    await expect(page).toHaveURL("/wordbook");
+    await wordbookReady(page);
+  };
+
+  // One word is enough: PRACTISE is never off (#1414).
+  await seedHistory(signedIn.id, [{ daysAgo: 1, rounds: [wrong(WORDS[0])] }]);
+  // Plain study mode first: Next keeps its page's state from here on.
+  await openStudy(page);
+  await toWordbook();
+
+  // The count and PRACTISE are two links, the first to the list's DUE group.
+  const count = progress(page).getByRole("link", {
+    name: t("wordbook.progress.countAria", { n: 1, label: "due" }),
+  });
+
+  await expect(count).toHaveAttribute("href", /#group-due$/);
+  await expect(count.getByRole("link")).toHaveCount(0);
+  expect(await isGold(practise(page))).toBe(false);
+
+  await practise(page).click();
+  await expect(page).toHaveURL("/study/session?deck=due");
+  await expect(startStudy(page, 1)).toBeVisible();
+  await expect(deck).toContainText(en.study.sets.due);
+
+  // Right just now, so nothing is due.
+  await seedHistory(signedIn.id, [
+    { daysAgo: 0, rounds: [right(WORDS[0]), right(WORDS[0])] },
+  ]);
+  await openWordbook(page);
+  await expectHydrated(practise(page));
+  await practise(page).click();
+  await expect(page).toHaveURL("/study/session?deck=new");
+  await expect(deck).toContainText(en.study.sets.new);
+});
+
+test("GALLERY and ALL PROGRESS sit under PROGRESS", async ({
+  page,
+  signedIn,
+}) => {
+  await seedHistory(signedIn.id, [{ daysAgo: 1, rounds: [right(WORDS[0])] }]);
+  await openWordbook(page);
+
+  await expect(
+    progress(page).getByRole("link", { name: en.gallery.title }),
+  ).toHaveAttribute("href", "/wordbook/gallery");
+  await expect(
+    progress(page).getByRole("link", {
+      name: en.wordbook.progress.allProgress,
+    }),
+  ).toHaveAttribute("href", "/wordbook/progress");
 });
 
 // Lessons hold words only (#1325): PHRASES with none keeps the line about playing, in a Wordbook that has words.
@@ -103,23 +174,21 @@ test("trouble words list the items the account keeps missing, over all time", as
   page,
   signedIn,
 }) => {
-  const [trouble, fine] = [WORDS[5], WORDS[6]];
+  const [missed, fine] = [WORDS[5], WORDS[6]];
 
   await seedHistory(signedIn.id, [
-    { daysAgo: 20, rounds: [right(trouble), right(fine)] },
+    { daysAgo: 20, rounds: [right(missed), right(fine)] },
     ...[3, 2, 1].map((daysAgo) => ({
       daysAgo,
-      rounds: [wrong(trouble), right(fine)],
+      rounds: [wrong(missed), right(fine)],
     })),
   ]);
-  await openWordbook(page);
+  await openProgress(page);
 
-  const rows = focus(page)
-    .getByRole("group", { name: en.wordbook.focus.troubleTitle })
-    .getByRole("listitem");
+  const rows = trouble(page).getByRole("listitem");
 
   await expect(rows).toHaveCount(1);
-  await expect(rows).toContainText(trouble.target);
+  await expect(rows).toContainText(missed.target);
   await expect(rows).toContainText(
     t("wordbook.focus.troubleRight", { right: 1, total: 4 }),
   );
@@ -154,9 +223,9 @@ test("WEAKEST TOPIC is the played topic with the lowest SOLID share, and STUDY o
       ],
     },
   ]);
-  await openWordbook(page);
+  await openProgress(page);
 
-  const part = focus(page).getByRole("group", {
+  const part = spots(page).getByRole("group", {
     name: en.wordbook.focus.weakTopicTitle,
   });
   const name = en.topics.names[weak.topic];
@@ -203,14 +272,12 @@ test("WEAKEST TOPIC waits while one topic holds every answered word, one of them
   expect(rounds).toHaveLength(2);
   // One topic played, and missed: nothing to be weaker than yet (#1339).
   await seedHistory(signedIn.id, [{ daysAgo: 1, rounds }]);
-  await openWordbook(page);
+  await openProgress(page);
 
-  // The board has loaded: its trouble words are in.
+  // The page has loaded: the trouble words are in.
+  await expect(trouble(page)).toBeVisible();
   await expect(
-    focus(page).getByRole("group", { name: en.wordbook.focus.troubleTitle }),
-  ).toBeVisible();
-  await expect(
-    focus(page).getByRole("group", {
+    spots(page).getByRole("group", {
       name: en.wordbook.focus.weakTopicTitle,
     }),
   ).toHaveCount(0);
@@ -237,9 +304,9 @@ test("TRIPS YOU UP names the weak way with both shares, and PLAY opens Wordbies 
       rounds: words.map(toBase),
     },
   ]);
-  await openWordbook(page);
+  await openProgress(page);
 
-  const part = focus(page).getByRole("group", {
+  const part = spots(page).getByRole("group", {
     name: en.wordbook.focus.tripsTitle,
   });
   const { base, target } = pack.meta;
@@ -282,13 +349,13 @@ test("TRIPS YOU UP names TYPING when typed trails picked on the same words, and 
     },
     { daysAgo: 1, minigameId: "multiple-choice", rounds: words.map(right) },
   ]);
-  await openWordbook(page);
+  await openProgress(page);
   await page.evaluate(
     ([key]) => localStorage.setItem(key, "easy"),
     [DIFFICULTY_KEY],
   );
 
-  const part = focus(page).getByRole("group", {
+  const part = spots(page).getByRole("group", {
     name: en.wordbook.focus.tripsTitle,
   });
   const name = en.wordbook.focus.ways.typing;
@@ -345,9 +412,9 @@ test("MIXED UP shows the pair mixed up most, and STUDY opens study mode on every
       ],
     },
   ]);
-  await openWordbook(page);
+  await openProgress(page);
 
-  const part = focus(page).getByRole("group", {
+  const part = spots(page).getByRole("group", {
     name: en.wordbook.focus.mixedTitle,
   });
 
@@ -356,7 +423,7 @@ test("MIXED UP shows the pair mixed up most, and STUDY opens study mode on every
   await expect(part).toContainText(a.base[0]);
   await expect(part).toContainText(t("wordbook.focus.mixedTimes", { n: 4 }));
   await expect(
-    focus(page).getByRole("group", { name: en.wordbook.focus.slowTitle }),
+    spots(page).getByRole("group", { name: en.wordbook.focus.slowTitle }),
   ).toHaveCount(0);
 
   const study = part.getByRole("link", {
@@ -381,99 +448,64 @@ test("MIXED UP shows the pair mixed up most, and STUDY opens study mode on every
   ).toBeVisible();
 });
 
-test("with study mode opened before, MIXED UP's quiet STUDY and the gold PRACTISE N DUE, side by side on a desktop, each open their own deck", async ({
+test("TROUBLE WORDS and WEAK SPOTS share the row on a desktop and stack on a phone, one alone takes the width, and the window switch keeps them", async ({
   page,
   signedIn,
-  isMobile,
 }) => {
-  const [a, b, ...rest] = WORDS.slice(0, PRACTICE_MIN_MISSED);
-  const deck = option(page, en.study.board.deck);
-  /** The study screen's WORDBOOK, to the Wordbook once it takes a tap. */
-  const toWordbook = async () => {
-    const link = page.getByRole("link", { name: en.study.wordbook });
+  const [a, b] = WORDS;
 
-    await expectHydrated(link);
-    await link.click();
-    await expect(page).toHaveURL("/wordbook");
-    await wordbookReady(page);
-  };
-
-  // Every word was missed, so all are due, enough to PRACTISE; a and b are mixed up.
+  // Mixed up twice, missed too few times to be trouble words.
   await seedHistory(signedIn.id, [
-    {
-      daysAgo: 1,
-      rounds: [
-        wrong(a, b.target),
-        wrong(b, a.target),
-        ...rest.map((w) => wrong(w)),
-      ],
-    },
+    { daysAgo: 1, rounds: [wrong(a, b.target), wrong(b, a.target)] },
   ]);
-  // Plain study mode first: Next keeps its page's state from here on.
-  await openStudy(page);
-  await expect(deck).toContainText(en.study.sets.due);
-  await toWordbook();
+  await openProgress(page);
+  await expect(trouble(page)).toHaveCount(0);
 
-  const study = focus(page)
-    .getByRole("group", { name: en.wordbook.focus.mixedTitle })
-    .getByRole("link");
+  const coverageCard = page.getByRole("region", {
+    name: en.progressPage.coverage.name,
+  });
+  const box = (at: Locator) =>
+    at.evaluate((el) => {
+      const { left, right, top } = el.getBoundingClientRect();
 
-  await expectHydrated(study);
+      return { left, right, top };
+    });
+  const [alone, coverage] = [await box(spots(page)), await box(coverageCard)];
 
-  // PRACTISE is the page's one gold button (#1349).
-  const practise = duePractise(page, PRACTICE_MIN_MISSED);
+  expect(alone.right).toBeCloseTo(coverage.right, 0);
+  expect(alone.top).toBeLessThan(coverage.top);
 
-  expect(await isGold(practise)).toBe(true);
-  expect(await isGold(study)).toBe(false);
+  // Missed again and again: trouble words too.
+  await seedHistory(
+    signedIn.id,
+    [4, 3, 2].map((daysAgo) => ({ daysAgo, rounds: [wrong(a), wrong(b)] })),
+  );
+  await openProgress(page);
 
-  // On a desktop PROGRESS is on the left, FOCUS TODAY's parts sit beside PRACTISE, and the list starts on the first screen.
-  if (!isMobile) {
-    const [counts, main, side, search] = await Promise.all(
-      [progress(page), practise, study, page.getByRole("searchbox")].map((at) =>
-        at.boundingBox(),
-      ),
-    );
+  for (const [width, beside] of [
+    [1280, true],
+    [1180, true],
+    [820, false],
+    [390, false],
+  ] as const) {
+    await page.setViewportSize({ width, height: 900 });
+    const [left, right] = [await box(trouble(page)), await box(spots(page))];
 
-    expect((counts?.x ?? 0) + (counts?.width ?? 0)).toBeLessThan(main?.x ?? 0);
-    expect((main?.x ?? 0) + (main?.width ?? 0)).toBeLessThan(side?.x ?? 0);
-    await expect(page.getByRole("searchbox")).toBeInViewport({ ratio: 1 });
-    expect(search?.y).toBeGreaterThan(side?.y ?? 0);
+    expect(left.top === right.top).toBe(beside);
+    expect(left.right < right.left).toBe(beside);
   }
 
-  await study.click();
-  await expect(page).toHaveURL(/\/study\/session\?deck=mixed$/);
-  await expectHydrated(startStudy(page, 2));
-  await expect(deck).toContainText(en.study.sets.mixed);
-  await toWordbook();
-  await expectHydrated(duePractise(page, PRACTICE_MIN_MISSED));
-  await duePractise(page, PRACTICE_MIN_MISSED).click();
-  await expect(page).toHaveURL("/study/session?deck=due");
-  await expectHydrated(startStudy(page, PRACTICE_MIN_MISSED));
-  await expect(deck).toContainText(en.study.sets.due);
-});
+  const allTime = page.getByRole("link", {
+    name: en.progressPage.windows.all,
+    exact: true,
+  });
 
-test("PRACTISE N DUE's minutes are for every DUE item it counts, past one session's 20 (#1329)", async ({
-  page,
-  signedIn,
-}) => {
-  // 25 words missed, so 25 are due, 5 more than one session asks.
-  const due = 25;
-
-  await seedHistory(signedIn.id, [
-    { daysAgo: 1, rounds: WORDS.slice(0, due).map((w) => wrong(w)) },
-  ]);
-  await openWordbook(page);
-
-  // No right answer to average, so 5 s each: 125 s is 3 minutes; one
-  // session's 20 would be 100 s, 2 minutes.
-  const practise = duePractise(page, due, 3);
-
-  await expect(practise).toContainText(
-    t("wordbook.focus.practiseDue", { n: due }),
-  );
-  await expect(practise).toContainText(
-    t("wordbook.focus.dueMeta", { min: 3, tomorrow: 0 }),
-  );
+  await expectHydrated(allTime);
+  await allTime.click();
+  await expect(page).toHaveURL(/window=all/);
+  await expect(page.locator("main [inert]")).toHaveCount(0);
+  await expect(trouble(page).getByRole("listitem")).toHaveCount(2);
+  await expect(spots(page)).toBeVisible();
 });
 
 test("RIGHT BUT SLOW counts the words known but slow, and STUDY opens study mode on them", async ({
@@ -494,9 +526,9 @@ test("RIGHT BUT SLOW counts the words known but slow, and STUDY opens study mode
       ],
     },
   ]);
-  await openWordbook(page);
+  await openProgress(page);
 
-  const part = focus(page).getByRole("group", {
+  const part = spots(page).getByRole("group", {
     name: en.wordbook.focus.slowTitle,
   });
 
@@ -504,7 +536,7 @@ test("RIGHT BUT SLOW counts the words known but slow, and STUDY opens study mode
   await expect(part).toContainText(slowest.target);
   await expect(part).toContainText(t("wordbook.seconds", { n: "5.0" }));
   await expect(
-    focus(page).getByRole("group", { name: en.wordbook.focus.mixedTitle }),
+    spots(page).getByRole("group", { name: en.wordbook.focus.mixedTitle }),
   ).toHaveCount(0);
 
   const study = part.getByRole("link", {
@@ -562,11 +594,9 @@ test("on the narrowest desktop a trouble word shows whole, with its figures insi
       rounds: long.map((w) => wrong(w)),
     })),
   );
-  await openWordbook(page);
+  await openProgress(page);
 
-  const rows = focus(page)
-    .getByRole("group", { name: en.wordbook.focus.troubleTitle })
-    .getByRole("listitem");
+  const rows = trouble(page).getByRole("listitem");
 
   await expect(rows).toHaveCount(long.length);
 
@@ -665,7 +695,7 @@ test("PROGRESS's two weekly bars read last week and this week", async ({
   );
 });
 
-test("DUE TODAY counts the DUE items and PROGRESS the ones due tomorrow, both following the search", async ({
+test("PROGRESS counts every DUE item, and the ones due tomorrow follow the search", async ({
   page,
   signedIn,
 }) => {
@@ -681,32 +711,14 @@ test("DUE TODAY counts the DUE items and PROGRESS the ones due tomorrow, both fo
   ]);
   await openWordbook(page);
 
-  // Too few for a practice duel: the disabled block shows the counts, and
-  // only its accessible name says why (#944).
-  const dueOff = (n: number, tomorrow: number) =>
-    focus(page).getByRole("button", {
-      name: t("wordbook.focus.dueOffAria", {
-        n,
-        need: PRACTICE_MIN_MISSED,
-        tomorrow,
-      }),
-    });
   const dueTomorrow = (n: number) =>
     progress(page).getByText(t("wordbook.progress.tomorrow", { n }));
 
-  await expect(dueOff(2, 1)).toBeDisabled();
-  await expect(dueOff(2, 1)).toContainText(
-    t("wordbook.focus.dueOff", { n: 2, tomorrow: 1 }),
-  );
   await expect(dueTomorrow(1)).toBeVisible();
   await expect(
     progress(page).getByRole("link", {
       name: t("wordbook.progress.dueTomorrowAria", { n: 2, tomorrow: 1 }),
     }),
-  ).toBeVisible();
-  // No item has been missed often enough to be a trouble word.
-  await expect(
-    focus(page).getByText(en.wordbook.focus.noTrouble),
   ).toBeVisible();
 
   const search = page.getByRole("searchbox", { name: en.wordbook.search });
@@ -714,14 +726,13 @@ test("DUE TODAY counts the DUE items and PROGRESS the ones due tomorrow, both fo
   await expectHydrated(search);
   await search.fill("love");
   await expect(dueTomorrow(1)).toBeVisible();
-  await expect(dueOff(0, 1)).toBeVisible();
 
   await search.fill("brother");
-  await expect(dueOff(1, 0)).toBeVisible();
   await expect(progress(page)).not.toContainText(/TOMORROW/);
-  // Trouble words ignore the search.
   await expect(
-    focus(page).getByText(en.wordbook.focus.noTrouble),
+    progress(page).getByRole("link", {
+      name: t("wordbook.progress.countAria", { n: 2, label: "due" }),
+    }),
   ).toBeVisible();
 });
 

@@ -26,7 +26,7 @@ import { Study } from "@/features/study/Study";
 import type { LinkedSet } from "@/features/study/useStudyBoard";
 import { minigameName } from "@/game/minigames/minigameName";
 
-/** The links study mode reads: a scene's STUDY step, STUDY MISSED's items and game, or the Wordbook's PRACTISE N DUE, MIXED UP's and RIGHT BUT SLOW's STUDY. */
+/** The links study mode reads: a scene's STUDY step, STUDY MISSED's items and game, or MIXED UP's and RIGHT BUT SLOW's STUDY on the Progress page. */
 type Params = Partial<
   Record<"scene" | "missed" | "from" | "deck", string | string[] | undefined>
 >;
@@ -35,9 +35,10 @@ type Params = Partial<
  * Study mode (#780), at `/study/session` under the study hub (#1220), with a linked deck when a link opened it on one: a
  * game over's STUDY MISSED (`?missed=&from=`, #966) or a story mode
  * scene's STUDY step (`?scene=`), DECK opening on it (#1094). From the
- * Wordbook's PRACTISE N DUE (`?deck=due`, as the web's), DECK opens on DUE;
- * from FOCUS TODAY's MIXED UP or RIGHT BUT SLOW (`?deck=mixed`,
- * `?deck=slow`, #1213), on that deck, which `Study` reads with the shelf.
+ * Progress page's MIXED UP or RIGHT BUT SLOW (`?deck=mixed`,
+ * `?deck=slow`, #1213), it opens on that deck, which `Study` reads with the
+ * shelf; from the Wordbook's PRACTISE (#1414) as with no link, on DUE when
+ * anything is due, else NEW WORDS.
  */
 export default function StudyPage() {
   const params = useLocalSearchParams<Params>();
@@ -84,13 +85,12 @@ function StudyFor({ packId, params }: { packId: string; params: Params }) {
         }
       : null;
 
-  // `?deck=due`, from the Wordbook's PRACTISE N DUE: DECK opens on DUE.
   return (
     <Study
       pack={pack}
       linked={linked}
       focus={focusSetOfParam(params.deck)}
-      opening={linked ? linked.set : params.deck === "due" ? "due" : null}
+      opening={linked?.set ?? null}
     />
   );
 }

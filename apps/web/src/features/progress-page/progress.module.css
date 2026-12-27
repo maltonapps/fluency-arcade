@@ -388,7 +388,9 @@
     align-items: baseline;
   }
 
+  /* Equal tabs while they fit; a long name (TODO EL TIEMPO) takes room from the others. */
   .switch {
+    grid-template-columns: repeat(3, minmax(max-content, 1fr));
     margin-inline-start: auto;
   }
 }

@@ -1,5 +1,5 @@
 /**
- * Unit tests for FOCUS TODAY's RIGHT BUT SLOW (#1212, rules from #591): the
+ * Unit tests for WEAK SPOTS' RIGHT BUT SLOW (#1212, rules from #591): the
  * words the player knows but answers slowly, over the last 30 days.
  *
  *   pnpm test

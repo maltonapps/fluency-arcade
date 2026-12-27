@@ -63,7 +63,7 @@ export interface StoryRun {
  *
  * A practice duel (accounts only) deals only the items in `practice` (the
  * missed items, read with the page so they are there before START, or
- * FOCUS TODAY's focus items), any tier, and keeps
+ * a study deck's items), any tier, and keeps
  * no best score; its rounds still go into word history.
  *
  * A daily challenge (accounts only) asks the day's fixed set in order and ends

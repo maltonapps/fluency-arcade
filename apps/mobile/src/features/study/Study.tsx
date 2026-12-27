@@ -27,7 +27,7 @@ import { useStudyRun } from "./useStudyRun";
  * flashcard session once START deals one (`useStudyRun`); a drill opens
  * its practice round over it. While the shelf is read the board's skeleton
  * stands in its place. The edge swipe is off while a session is shown, so
- * it is left only by BACK, to the board. FOCUS TODAY's deck (`focus`,
+ * it is left only by BACK, to the board. WEAK SPOTS' deck (`focus`,
  * #1213) is read with the shelf and, with words, is the linked deck DECK
  * opens on; with none, as on the web, the board opens as it would unlinked.
  */

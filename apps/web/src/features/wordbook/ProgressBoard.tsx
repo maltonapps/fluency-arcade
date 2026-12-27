@@ -1,5 +1,6 @@
 "use client";
 
+import type { DueItem } from "@fluency-arcade/core/features/wordbook/dueToday";
 import {
   type Label,
   LABELS,
@@ -9,39 +10,42 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useId } from "react";
 
-import { ChevronIcon } from "../../components/icons/ChevronIcon";
-import { progressHref } from "../progress-page/progressUrl";
+import { DueCount } from "./DueCount";
+import { DueTomorrow } from "./DueTomorrow";
 import { LABEL_CLASS, LabelMeter } from "./GroupHead";
 import { ProgressCharts } from "./ProgressCharts";
+import { ProgressLinks } from "./ProgressLinks";
 
 import b from "./boards.module.css";
 
 /**
- * PROGRESS (board Wb52Progress): one count per label in the list's order,
- * each a link to its group (`countHref`) while it has items, over the SOLID ITEMS and RIGHT ANSWERS charts.
- * In the account's first week, a line takes the charts' place. ALL PROGRESS
- * under them opens the Progress page (board Pg53Entry). Under the DUE count,
- * how many items come due tomorrow (#603).
+ * PROGRESS, first on the Wordbook (round 79, option A; board Wb52Progress):
+ * one count per label in the list's order, each a link to its group
+ * (`countHref`) while it has items, DUE's wider with PRACTISE beside it and
+ * how many items come due tomorrow under it (#603), then the SOLID ITEMS and
+ * RIGHT ANSWERS charts, beside the counts on a desktop, and GALLERY and ALL
+ * PROGRESS. In the account's first week, a line takes the charts' place.
  */
 export function ProgressBoard({
   counts,
   countHref,
   tomorrow,
-  weeks,
+  boards: { weeks, today },
 }: {
+  /** Every item's label counts, both kinds. */
   counts: Record<Label, number>;
   /** Where a label's count leads: its group, on this list or the other kind's; null while the search or filters hide it. */
   countHref: (label: Label) => string | null;
   /** Items coming due tomorrow, following the search and filters; null while they load. */
   tomorrow: number | null;
-  weeks: WordbookBoards["weeks"];
+  boards: WordbookBoards;
 }) {
   const t = useTranslations();
   const id = useId();
   const firstWeek = weeks.length <= 1;
 
   return (
-    <section aria-labelledby={id} className={`${b.board} ${b.progress}`}>
+    <section aria-labelledby={id} className={b.board}>
       <div className={b.boardHead}>
         <h2 id={id} className={b.title}>
           {t("wordbook.progress.title")}
@@ -60,43 +64,40 @@ export function ProgressBoard({
             n={counts[label]}
             href={countHref(label)}
             tomorrow={tomorrow}
+            due={today?.due ?? []}
           />
         ))}
       </div>
       {firstWeek ? (
-        <p className={`${b.text} ${b.muted}`}>
-          {t("wordbook.progress.firstWeekBody")}
-        </p>
+        <p className={b.text}>{t("wordbook.progress.firstWeekBody")}</p>
       ) : (
         <ProgressCharts weeks={weeks} />
       )}
-      <Link href={progressHref("4w")} className={b.allProgress}>
-        {t("wordbook.progress.allProgress")}
-        <ChevronIcon className={b.allProgressIcon} />
-      </Link>
+      <ProgressLinks />
     </section>
   );
 }
 
-/**
- * One label's count, a link to its group while it has items and the group is listed. DUE's always
- * keeps the line under it, so nothing moves: "+n TOMORROW", empty at 0, a
- * block while `tomorrow` loads (null). Other labels leave `tomorrow` unused.
- */
+/** One label's count, a link to its group while it has items and the group is listed. Only DUE's reads `tomorrow` and `due`. */
 function LabelCount({
   label,
   n,
   href,
   tomorrow,
+  due,
 }: {
   label: Label;
   n: number;
   href: string | null;
   tomorrow: number | null;
+  due: readonly DueItem[];
 }) {
   const t = useTranslations();
   const name = t(`wordbook.labels.${label}`);
-  const className = `${b.count} ${LABEL_CLASS[label]}`;
+  const isDue = label === "due";
+  const tile = `${b.count} ${LABEL_CLASS[label]}`;
+  // DUE's link is the count alone, beside PRACTISE in its tile.
+  const className = isDue ? b.dueCount : tile;
 
   const inner = (
     <>
@@ -105,34 +106,33 @@ function LabelCount({
         {name}
       </span>
       <span className={b.countN}>{n}</span>
-      {label === "due" && (
-        <span className={b.tomorrow}>
-          {tomorrow === null ? (
-            <span className={`${b.block} ${b.tomorrowBlock}`} />
-          ) : (
-            tomorrow > 0 && t("wordbook.progress.tomorrow", { n: tomorrow })
-          )}
-        </span>
-      )}
+      {isDue && <DueTomorrow tomorrow={tomorrow} />}
     </>
   );
 
-  // A label with no items, or whose group the search or filters hide, has no group to jump to.
-  if (n === 0 || href === null) {
-    return <span className={className}>{inner}</span>;
-  }
+  const count =
+    // A label with no items, or whose group the search or filters hide, has no group to jump to.
+    n === 0 || href === null ? (
+      <span className={className}>{inner}</span>
+    ) : (
+      <Link
+        href={href}
+        className={className}
+        aria-label={
+          isDue && tomorrow
+            ? t("wordbook.progress.dueTomorrowAria", { n, tomorrow })
+            : t("wordbook.progress.countAria", { n, label: name.toLowerCase() })
+        }
+      >
+        {inner}
+      </Link>
+    );
 
-  return (
-    <Link
-      href={href}
-      className={className}
-      aria-label={
-        label === "due" && tomorrow
-          ? t("wordbook.progress.dueTomorrowAria", { n, tomorrow })
-          : t("wordbook.progress.countAria", { n, label: name.toLowerCase() })
-      }
-    >
-      {inner}
-    </Link>
+  return isDue ? (
+    <DueCount className={tile} due={due}>
+      {count}
+    </DueCount>
+  ) : (
+    count
   );
 }

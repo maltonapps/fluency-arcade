@@ -1,5 +1,4 @@
 import type { ShownBreakdown } from "@fluency-arcade/core/features/progress-page/breakdown";
-import type { Progress } from "@fluency-arcade/core/features/progress-page/progressJson";
 import type {
   ProgressSeries,
   ProgressWindow,
@@ -11,10 +10,7 @@ import { useLocale, useTranslations } from "use-intl";
 
 import { colors, fonts } from "@/theme/theme";
 
-import { CoverageCard } from "./CoverageCard";
-import { FiguresCard } from "./FiguresCard";
 import { HelpButton } from "./HelpButton";
-import { LanesCard } from "./LanesCard";
 import { WindowSwitch } from "./WindowSwitch";
 
 /** How long the account has played the pack: a flat block while loading. */
@@ -79,38 +75,6 @@ export function ProgressHead({
       </View>
       <WindowSwitch window={window} />
     </View>
-  );
-}
-
-/**
- * The Progress page's figures for one pack (round 73, option B's phone
- * board; the web's `ProgressView`; the head over them is `ProgressHead`,
- * BREAKDOWN under them `BreakdownTable`): the figure rings, the lanes and
- * PACK COVERAGE. While `progress` loads (null) every name is in place,
- * the rings are tracks and the numbers and lanes flat blocks, so nothing
- * moves when they arrive.
- */
-export function ProgressView({
-  window,
-  progress,
-}: {
-  window: ProgressWindow;
-  /** Null while loading. */
-  progress: Progress | null;
-}) {
-  const series = progress?.series ?? null;
-  const coverage = progress?.coverage ?? null;
-
-  return (
-    <>
-      <FiguresCard
-        window={window}
-        series={series}
-        total={coverage?.reduce((n, c) => n + c.size, 0) ?? 0}
-      />
-      <LanesCard window={window} series={series} />
-      <CoverageCard coverage={coverage} />
-    </>
   );
 }
 

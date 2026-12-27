@@ -5,7 +5,7 @@ import { currentUserId } from "@/server/auth";
 /**
  * The signed-in account's Wordbook in one pack, for the mobile app and the
  * arcade games' word mix (#1247): every item grouped by
- * label, with FOCUS TODAY and PROGRESS (#600). An opened row's stats come
+ * label, with PROGRESS's figures and what to work on (#600). An opened row's stats come
  * from `words/[itemId]/stats`, the web's own route.
  */
 export const GET = wordbookGet({ currentUserId, readAppWordbook });

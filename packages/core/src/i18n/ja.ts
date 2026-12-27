@@ -1035,28 +1035,15 @@ export const ja = {
     title: "単語帳",
     pageTitle: "単語帳",
     focus: {
-      title: "今日の重点",
       kinds: {
         gap: "穴埋め文",
         matching: "ペアさがし",
       },
       practise: "練習",
-      nothingLessons:
-        "まだ練習するものがありません。単語をいくつか覚えると、練習したいものが毎日ここに表示されます。",
-      dueTitle: "今日が復習の時期",
-      practiseDue: "{n, number}個を練習",
-      dueMeta: "約{min, number}分{tomorrow, plural, =0 {} other {・明日+#個}}",
-      practiseDueAria:
-        "復習の時期の{n, plural, other {#個}}を練習、約{min, plural, other {#分}}。{tomorrow, plural, =0 {} other {明日さらに#個が復習の時期です。}}",
-      dueOff:
-        "{n, plural, =0 {今は復習の時期のものはありません。} other {#個が復習の時期です。}}{tomorrow, plural, =0 {} other {明日+#個。}}",
-      dueOffAria:
-        "練習：{n, plural, =0 {今は復習の時期のものはありません} other {#個が復習の時期ですが、練習には{need}個必要です}}。{tomorrow, plural, =0 {} other {明日さらに#個が復習の時期です。}}",
       troubleTitle: "苦手な単語・通算",
       troubleRight: "{total, number}問中{right, number}問正解",
       troubleMissed: "直近{n, number}回まちがえた",
-      noTrouble:
-        "苦手な単語はまだありません。まちがえ続けている単語がここに表示されます。",
+      weakSpots: "苦手なところ",
       weakTopicTitle: "いちばん苦手なトピック",
       weakTopicSolid: "{total, number}個中{solid, number}個が定着",
       weakTopicStudyAria: "学習：{name}",

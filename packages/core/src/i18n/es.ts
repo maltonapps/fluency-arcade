@@ -1023,26 +1023,12 @@ export const es = {
     title: "CUADERNO",
     pageTitle: "Cuaderno",
     focus: {
-      title: "ENFOQUE DE HOY",
       kinds: { gap: "Frases con huecos", matching: "Unir parejas" },
       practise: "PRACTICAR",
-      nothingLessons:
-        "Aún no hay nada que practicar. Aprende unas palabras y las que valga la pena practicar aparecerán aquí cada día.",
-      dueTitle: "PENDIENTES DE HOY",
-      practiseDue: "PRACTICAR {n, number} PENDIENTES",
-      dueMeta:
-        "UNOS {min, number} MIN{tomorrow, plural, =0 {} other { · +# MAÑANA}}",
-      practiseDueAria:
-        "Practicar {n, plural, one {# elemento pendiente} other {# elementos pendientes}}, unos {min, plural, one {# minuto} other {# minutos}}.{tomorrow, plural, =0 {} one { Mañana toca repasar # más.} other { Mañana toca repasar # más.}}",
-      dueOff:
-        "{n, plural, =0 {Nada pendiente ahora mismo.} other {# pendientes.}}{tomorrow, plural, =0 {} other { +# mañana.}}",
-      dueOffAria:
-        "PRACTICAR: {n, plural, =0 {no hay nada pendiente ahora mismo} other {# pendientes, y practicar necesita {need}}}.{tomorrow, plural, =0 {} one { Mañana toca repasar # más.} other { Mañana toca repasar # más.}}",
       troubleTitle: "PALABRAS DIFÍCILES · TODO EL TIEMPO",
       troubleRight: "{right, number} DE {total, number} BIEN",
       troubleMissed: "FALLASTE LAS ÚLTIMAS {n, number}",
-      noTrouble:
-        "Aún no hay palabras difíciles. Las palabras que sigues fallando aparecen aquí.",
+      weakSpots: "PUNTOS DÉBILES",
       weakTopicTitle: "TEMA MÁS FLOJO",
       weakTopicSolid: "{solid, number} DE {total, number} SABIDAS",
       weakTopicStudyAria: "Estudiar: {name}",

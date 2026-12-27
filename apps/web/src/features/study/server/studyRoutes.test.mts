@@ -162,7 +162,7 @@ describe("studyShelfGet", () => {
     assert.equal(res.status, 404);
   });
 
-  it("adds FOCUS TODAY's deck the app asks for, read for the account in the pack (#1213)", async () => {
+  it("adds WEAK SPOTS' deck the app asks for, read for the account in the pack (#1213)", async () => {
     const asked: unknown[] = [];
     const GET = studyShelfGet({
       currentUserId: signedIn,
@@ -180,7 +180,7 @@ describe("studyShelfGet", () => {
     assert.deepEqual(asked, [["u1", "es-en", "slow"]]);
   });
 
-  it("answers 400 for a deck that isn't one of FOCUS TODAY's, without reading", async () => {
+  it("answers 400 for a deck that isn't one of WEAK SPOTS', without reading", async () => {
     const GET = studyShelfGet({
       currentUserId: signedIn,
       readStudyShelf: () => assert.fail("not a deck"),

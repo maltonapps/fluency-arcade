@@ -42,7 +42,7 @@ async function readLabelled(
 }
 
 /**
- * FOCUS TODAY and PROGRESS for an account in one pack (#599, #661, #1033, #592, #1212), for the
+ * PROGRESS and the findings for an account in one pack (#599, #661, #1033, #592, #1212), for the
  * `/wordbook` page and the mobile app's Wordbook route (#691), worked out
  * from its round log on read with the Wordbook's labels: nothing is stored.
  * `answers` is the log when the caller has already started that read. The

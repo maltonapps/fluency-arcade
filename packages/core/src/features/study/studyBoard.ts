@@ -40,7 +40,7 @@ export const BOARD_ROWS = [
 ] as const;
 export type BoardRow = (typeof BOARD_ROWS)[number];
 
-/** The deck a link opened the screen on: a story mode scene's, a game over's missed words (LAST GAME's, over the shelf's), or FOCUS TODAY's mixed-up or slow words (#1212). */
+/** The deck a link opened the screen on: a story mode scene's, a game over's missed words (LAST GAME's, over the shelf's), or WEAK SPOTS' mixed-up or slow words (#1212). */
 type BoardLink = {
   set: "scene" | "missed" | "mixed" | "slow";
   deck: StudyDeck;

@@ -1,5 +1,5 @@
 /**
- * FOCUS TODAY's trouble words (#661): the items an account keeps missing,
+ * The Progress page's trouble words (#661): the items an account keeps missing,
  * over all time and every game and tier. Worked out from the round log on
  * read.
  */
@@ -36,7 +36,7 @@ function tally(itemId: string, answers: readonly AnswerRow[]): Ranked {
 }
 
 /**
- * Up to `max` items (FOCUS TODAY's `WORDBOOK.troubleWords`; every one for
+ * Up to `max` items (the Progress page's `WORDBOOK.troubleWords`; every one for
  * study mode's TROUBLE WORDS) among `rows` answered
  * `WORDBOOK.troubleAnswers` times or more (Typing race aside) with
  * `WORDBOOK.troubleRight` of them or fewer right: the worst share right

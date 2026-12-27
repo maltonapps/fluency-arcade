@@ -10,10 +10,8 @@ import type { PackShell } from "@fluency-arcade/core/packs/types";
 import { getLocale } from "next-intl/server";
 import { getTranslations } from "next-intl/server";
 
-import { CoverageCard } from "./CoverageCard";
 import { FiguresCard } from "./FiguresCard";
 import { HelpButton } from "./HelpButton";
-import { LanesCard } from "./LanesCard";
 import { WindowSwitch } from "./WindowSwitch";
 
 import p from "./progress.module.css";
@@ -98,14 +96,12 @@ async function Help({ by, pack }: { by: ShownBreakdown; pack: PackShell }) {
 }
 
 /**
- * The Progress page's figures for one pack (round 73, option B; BREAKDOWN
- * under them is `BreakdownTable`): the pack, the ? button and the window
- * switch, then the figure rings, the lanes beside PACK COVERAGE (under it
- * below tablet landscape). While `progress` loads (null) every name is in
- * place, the rings are tracks and the numbers and lanes flat blocks, so
- * nothing moves when they arrive.
+ * The top of the Progress page for one pack (round 73, option B): the pack,
+ * the ? button and the window switch, then the figure rings. While
+ * `progress` loads (null) every name is in place, the rings are tracks and
+ * the numbers flat blocks, so nothing moves when they arrive.
  */
-export function ProgressView({
+export function ProgressFigures({
   language,
   pack,
   window,
@@ -122,7 +118,6 @@ export function ProgressView({
   progress: Progress | null;
 }) {
   const series = progress?.series ?? null;
-  const coverage = progress?.coverage ?? null;
 
   return (
     <>
@@ -141,12 +136,8 @@ export function ProgressView({
       <FiguresCard
         window={window}
         series={series}
-        total={coverage?.reduce((n, c) => n + c.size, 0) ?? 0}
+        total={progress?.coverage.reduce((n, c) => n + c.size, 0) ?? 0}
       />
-      <div className={p.row}>
-        <LanesCard window={window} series={series} />
-        <CoverageCard coverage={coverage} />
-      </div>
     </>
   );
 }

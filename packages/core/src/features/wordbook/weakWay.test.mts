@@ -1,5 +1,5 @@
 /**
- * Unit tests for FOCUS TODAY's TRIPS YOU UP (#592): the one way of
+ * Unit tests for WEAK SPOTS' TRIPS YOU UP (#592): the one way of
  * answering the player is weakest at, over the last 30 days.
  *
  *   pnpm test

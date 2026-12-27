@@ -1,0 +1,339 @@
+/*
+ * TROUBLE WORDS and WEAK SPOTS under the Progress page's rings (round 79,
+ * #1414): two white cards, side by side where the lanes sit beside PACK
+ * COVERAGE, one under the other on a narrower page. The layout breaks on
+ * the page's own width (the `progress` container in progress.module.css).
+ */
+
+.findings {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: calc(14px * var(--s));
+  min-width: 0;
+  padding: calc(18px * var(--s)) calc(20px * var(--s));
+  color: var(--ink);
+  background: var(--board);
+  border: var(--border);
+  box-shadow: 8px 8px 0 #000;
+}
+
+.title {
+  margin: 0;
+  font-size: calc(15px * var(--s));
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+/* ---------- TROUBLE WORDS ---------- */
+
+.troubleBox {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  background: #fff;
+  border: 3px solid var(--ink);
+}
+
+/* The figures at the end of the row; a long word or meaning wraps and the row grows. */
+.troubleRow {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-height: calc(48px * var(--s));
+  padding: 3px 12px;
+  border-bottom: 2px solid var(--track);
+}
+
+/* The last row sits on the box's own border. */
+.troubleRow:last-child {
+  border-bottom: 0;
+}
+
+.troubleWord {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.troubleTarget,
+.troubleMeaning {
+  font-family: var(--font-words);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.troubleTarget {
+  font-size: calc(18px * var(--s));
+}
+
+.troubleMeaning {
+  font-size: calc(14px * var(--s));
+  color: var(--muted);
+}
+
+.troubleStat {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 2px;
+  align-items: flex-end;
+}
+
+.troubleRight {
+  font-size: calc(13px * var(--s));
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 1px;
+}
+
+.troubleMissed {
+  font-size: calc(11px * var(--s));
+  line-height: 1.2;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+/* The room of a line a row doesn't have: not held beside the word, where it changes no height. */
+.held {
+  display: none;
+  visibility: hidden;
+}
+
+/* ---------- WEAK SPOTS ---------- */
+
+.part {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.caption {
+  margin: 0;
+  font-size: calc(12px * var(--s));
+  font-weight: 400;
+  color: var(--muted);
+  letter-spacing: 2px;
+}
+
+/* A name over its figure line, and STUDY or PLAY. */
+.weakRow {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 52px;
+}
+
+.weakTopic {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+/* A long name or figure line wraps, never cut off; on a narrow phone the row holds two lines of each (below). */
+.weakName {
+  font-size: calc(16px * var(--s));
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 1px;
+}
+
+.weakSolid {
+  font-size: calc(12px * var(--s));
+  line-height: 1.2;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+/* MIXED UP (#1212): two words with their meanings, which may wrap; the row, the skeleton's too, holds two lines of them (three on a narrow phone, below). */
+.pairRow {
+  min-height: calc(2 * 1.2 * 16px * var(--s) + 4px + 1.2 * 12px * var(--s));
+}
+
+.pairWords {
+  font-family: var(--font-words);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.pairMeaning {
+  font-size: calc(13px * var(--s));
+  color: var(--muted);
+}
+
+/* RIGHT BUT SLOW's slowest word, in its figure line. */
+.slowWord {
+  font-family: var(--font-words);
+  letter-spacing: 0;
+}
+
+/* STUDY and PLAY: white, as every quiet button on the boards (round 77). */
+.action {
+  --focus-shadow: 4px;
+
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 calc(24px * var(--s));
+  font-size: calc(16px * var(--s));
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 2px;
+  text-decoration: none;
+  background: var(--board);
+  border: var(--border);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+/* ---------- Loading: flat blocks where the words and figures go ---------- */
+
+/* A figure's own text, holding its room until the real one comes. */
+.unseen {
+  color: transparent;
+}
+
+.wordBlock {
+  max-width: 40%;
+  height: calc(1.2 * 18px * var(--s));
+}
+
+.meaningBlock {
+  max-width: 80%;
+  height: calc(1.2 * 14px * var(--s));
+}
+
+.nameBlock {
+  width: 150px;
+  max-width: 100%;
+  height: calc(16px * var(--s));
+}
+
+.figureBlock {
+  width: 100px;
+  height: calc(12px * var(--s));
+}
+
+/* ---------- Side by side ---------- */
+
+@container progress (width >= 900px) {
+  .findings {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* One card alone takes the width. */
+  .card:only-child {
+    grid-column: 1 / -1;
+  }
+
+  /* More of the row for a name beside its button. */
+  .action {
+    padding-inline: calc(14px * var(--s));
+  }
+}
+
+/* A desktop's page: a trouble word reads as MIXED UP does, its meaning
+   after it and its figures on their own line under both. */
+@container progress (width >= 1100px) {
+  .troubleRow {
+    flex-direction: column;
+    gap: 2px;
+    align-items: flex-start;
+    justify-content: center;
+    padding-block: 4px;
+  }
+
+  .troubleWord {
+    display: block;
+    flex: none;
+    width: 100%;
+
+    /* One line's height, so the skeleton's blocks take as much as words. */
+    min-height: calc(22px * var(--s));
+    line-height: 1.2;
+  }
+
+  .troubleStat {
+    flex-flow: row wrap;
+    gap: 0 10px;
+    align-items: baseline;
+  }
+
+  .troubleMeaning {
+    margin-inline-start: 4px;
+  }
+
+  .held {
+    display: block;
+  }
+
+  /* Close set, so both figures share a line in most languages. */
+  .troubleRight,
+  .troubleMissed {
+    letter-spacing: 0;
+  }
+
+  /* The skeleton's word and meaning, side by side as the loaded row's. */
+  .wordBlock,
+  .meaningBlock {
+    display: inline-block;
+    max-width: 45%;
+    height: calc(16px * var(--s));
+    margin-inline-end: 6px;
+  }
+}
+
+/* ---------- Narrow: each line of a trouble word under the last ---------- */
+
+@container progress (width < 560px) {
+  .troubleRow {
+    flex-direction: column;
+    gap: 3px;
+    align-items: stretch;
+    padding-block: 8px;
+  }
+
+  .troubleStat {
+    align-items: flex-start;
+  }
+
+  .held {
+    display: block;
+  }
+}
+
+/* A phone under 420px wide, whose page is under 390px: the longest way name (ENGLISH TO JAPANESE) and figure line wrap, so the row, the skeleton's too, holds two lines of each. */
+@container progress (width < 390px) {
+  .weakRow {
+    min-height: calc(
+      2 * 1.2 * 16px * var(--s) + 4px + 2 * 1.2 * 12px * var(--s)
+    );
+  }
+
+  .pairRow {
+    min-height: calc(3 * 1.2 * 16px * var(--s) + 4px + 1.2 * 12px * var(--s));
+  }
+}
+
+/* ---------- Phone: the smaller sizes ---------- */
+
+@media (width < 600px) {
+  .card {
+    gap: 12px;
+    padding: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Nothing here moves. */
+}

@@ -2,24 +2,24 @@ import { secondsText } from "@fluency-arcade/core/features/wordbook/rowText";
 import type { SlowWords } from "@fluency-arcade/core/features/wordbook/wordbook";
 import { langText } from "@fluency-arcade/core/game/types";
 import { findItem } from "@fluency-arcade/core/packs/index";
+import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useId } from "react";
 
 import { LangSpan } from "../../components/LangSpan";
-import { useBook } from "./useBook";
 
-import b from "./boards.module.css";
-import w from "./wordbook.module.css";
+import f from "./findings.module.css";
 
 /** RIGHT BUT SLOW (#1212): how many words are known but slow, over the slowest and its typical time, and STUDY, which opens study mode on them. */
 export function RightButSlow({
+  pack,
   slow: { count, slowest },
 }: {
+  pack: LanguagePack;
   slow: SlowWords;
 }) {
   const t = useTranslations();
-  const { pack } = useBook();
   const id = useId();
   const item = findItem(pack, slowest.itemId);
 
@@ -28,21 +28,21 @@ export function RightButSlow({
   }
 
   return (
-    <div role="group" aria-labelledby={id} className={b.part}>
-      <h3 id={id} className={`${b.caption} ${b.partTitle}`}>
+    <div role="group" aria-labelledby={id} className={f.part}>
+      <h3 id={id} className={f.caption}>
         {t("wordbook.focus.slowTitle")}
       </h3>
-      <div className={b.weakRow}>
-        <span className={b.weakTopic}>
-          <span className={b.weakName}>
+      <div className={f.weakRow}>
+        <span className={f.weakTopic}>
+          <span className={f.weakName}>
             {t("wordbook.focus.slowCount", { n: count })}
           </span>
-          <span className={b.weakSolid}>
+          <span className={f.weakSolid}>
             {t.rich("wordbook.focus.slowest", {
               word: () => (
                 <LangSpan
                   t={langText(pack.meta.target, item.target)}
-                  className={b.slowWord}
+                  className={f.slowWord}
                 />
               ),
               seconds: secondsText(slowest.typicalMs, t),
@@ -52,7 +52,7 @@ export function RightButSlow({
         <Link
           href="/study/session?deck=slow"
           aria-label={t("wordbook.focus.slowStudyAria", { n: count })}
-          className={`${w.gold} ${b.action}`}
+          className={f.action}
         >
           {t("study.study")}
         </Link>

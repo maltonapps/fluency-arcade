@@ -1,5 +1,5 @@
 /**
- * Unit tests for FOCUS TODAY's weakest topic (#1033): the played offered
+ * Unit tests for WEAK SPOTS' weakest topic (#1033): the played offered
  * topic with the lowest SOLID share, once the answered words are not all one
  * topic's (#1339).
  *

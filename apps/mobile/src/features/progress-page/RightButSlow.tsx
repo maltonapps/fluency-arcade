@@ -9,11 +9,11 @@ import { useTranslations } from "use-intl";
 
 import { LangText } from "@/components/LangText";
 import { PixelButton } from "@/components/ui/PixelButton";
+import { boardStyles } from "@/features/wordbook/boardStyles";
 import { useInFlight } from "@/lib/useInFlight";
 import { fonts } from "@/theme/theme";
 
-import { boardStyles } from "./boardStyles";
-import { focusStyles } from "./focusStyles";
+import { findingsStyles } from "./findingsStyles";
 
 /** RIGHT BUT SLOW, as the web's (#1212, #1213): how many words are known but slow, over the slowest and its typical time, and STUDY, which opens study mode on them. */
 export function RightButSlow({
@@ -28,7 +28,7 @@ export function RightButSlow({
   // One push a press: a double tap would open study mode twice.
   const opening = useInFlight<true>();
 
-  // Back on the Wordbook, STUDY opens study mode again.
+  // Back on the Progress page, STUDY opens study mode again.
   useFocusEffect(opening.stop);
 
   const item = findItem(pack, slowest.itemId);
@@ -38,16 +38,16 @@ export function RightButSlow({
   }
 
   return (
-    <View style={focusStyles.part}>
+    <View style={findingsStyles.part}>
       <Text accessibilityRole="header" style={boardStyles.caption}>
         {t("wordbook.focus.slowTitle")}
       </Text>
-      <View style={focusStyles.weakRow}>
-        <View style={focusStyles.weakTopic}>
-          <Text style={focusStyles.weakName}>
+      <View style={findingsStyles.weakRow}>
+        <View style={findingsStyles.weakTopic}>
+          <Text style={findingsStyles.weakName}>
             {t("wordbook.focus.slowCount", { n: count })}
           </Text>
-          <Text style={focusStyles.weakSolid}>
+          <Text style={findingsStyles.weakSolid}>
             {t.rich("wordbook.focus.slowest", {
               word: () => (
                 <LangText
@@ -70,8 +70,8 @@ export function RightButSlow({
               });
             }
           }}
-          style={[focusStyles.action, styles.study]}
-          labelStyle={focusStyles.actionLabel}
+          style={[findingsStyles.action, styles.study]}
+          labelStyle={findingsStyles.actionLabel}
         />
       </View>
     </View>

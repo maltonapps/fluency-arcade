@@ -41,7 +41,7 @@ import { expectHydrated } from "./fixtures/hydration";
 import { test as signedIn } from "./fixtures/signedIn";
 import { option, studyBoard } from "./fixtures/study";
 import { t, textIn } from "./fixtures/text";
-import { openWordbook } from "./fixtures/wordbook";
+import { openProgress, openWordbook } from "./fixtures/wordbook";
 
 /**
  * Loading states (docs/standards/loading-states.md section 3, #458): each page's skeleton
@@ -412,7 +412,7 @@ for (const size of [
 
 // German wraps TROUBLE WORDS' figures there: its skeleton takes the same lines (#1349).
 signedIn(
-  "Wordbook in German at 1280: the boards and the list under them don't move",
+  "in German at 1280 the Wordbook's PROGRESS and the Progress page's TROUBLE WORDS don't move",
   async ({ page, browser, context, baseURL, signedIn: player }) => {
     const words = textIn("de");
     // Ordinary short words, each on one line with its meaning.
@@ -446,24 +446,29 @@ signedIn(
 
     await expectHydrated(search);
 
-    const focus = page.getByRole("region", {
-      name: words("wordbook.focus.title"),
-    });
     const sides = ["x", "y", "width", "height"] as const;
+    const region = (name: string) => page.getByRole("region", { name });
 
-    await expect(focus.getByRole("listitem")).toHaveCount(short.length);
     await expectNoShift(
       page,
       browser,
       "/wordbook",
+      [{ at: region(words("wordbook.progress.title")), sides }],
+      { status: false },
+    );
+
+    await openProgress(page);
+
+    const trouble = region(words("wordbook.focus.troubleTitle"));
+
+    await expect(trouble.getByRole("listitem")).toHaveCount(short.length);
+    await expectNoShift(
+      page,
+      browser,
+      "/wordbook/progress",
       [
-        { at: focus, sides },
-        {
-          at: page.getByRole("region", {
-            name: words("wordbook.progress.title"),
-          }),
-          sides,
-        },
+        { at: trouble, sides },
+        { at: region(words("wordbook.focus.weakSpots")), nth: 1 },
       ],
       { status: false },
     );
