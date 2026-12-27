@@ -79,3 +79,14 @@ describe("findingsOf", () => {
     );
   });
 });
+
+describe("findingsOf for a free account", () => {
+  it("keeps the first trouble word and says what is locked", () => {
+    const locked = { trouble: 3, spots: ["weakTopic" as const] };
+
+    assert.deepEqual(
+      findingsOf(pack, today({ trouble: [missed(a.id)], locked })),
+      { trouble: [missed(a.id)], spots: null, locked },
+    );
+  });
+});

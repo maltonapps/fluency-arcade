@@ -49,6 +49,9 @@ const ctx = (packId: string, itemId: string) => ({
 });
 
 const request = new Request("http://localhost/api/packs/x/words/y/stats");
+const unlocked = () => Promise.resolve(false);
+/** A free account while premium is on sale. */
+const locked = () => Promise.resolve(true);
 
 describe("wordStatsGet", () => {
   it("answers 200 with the signed-in account's stats for the item, reading the session once", async () => {
@@ -60,6 +63,7 @@ describe("wordStatsGet", () => {
 
         return Promise.resolve("u1");
       },
+      readStatsLock: unlocked,
       loadWordbookItem: (userId, packId, itemId) => {
         asked.push([userId, packId, itemId]);
 
@@ -84,6 +88,7 @@ describe("wordStatsGet", () => {
   it("sends the label and every answer read, which the mobile app reads back as they were", async () => {
     const GET = wordStatsGet({
       currentUserId: () => Promise.resolve("u1"),
+      readStatsLock: unlocked,
       loadWordbookItem: () => Promise.resolve(DETAIL),
     });
     const res = await GET(request, ctx("es-en", "gato.cat"));
@@ -94,6 +99,7 @@ describe("wordStatsGet", () => {
   it("still sends every field the app builds already installed read, BY GAME's games with their answers", async () => {
     const GET = wordStatsGet({
       currentUserId: () => Promise.resolve("u1"),
+      readStatsLock: unlocked,
       loadWordbookItem: () => Promise.resolve(DETAIL),
     });
     const sent: unknown = await (
@@ -139,6 +145,7 @@ describe("wordStatsGet", () => {
     let read = false;
     const GET = wordStatsGet({
       currentUserId: () => Promise.resolve(null),
+      readStatsLock: unlocked,
       loadWordbookItem: () => {
         read = true;
 
@@ -154,6 +161,7 @@ describe("wordStatsGet", () => {
   it("answers 404 for an unknown pack or an item not in the pack", async () => {
     const GET = wordStatsGet({
       currentUserId: () => Promise.resolve("u1"),
+      readStatsLock: unlocked,
       loadWordbookItem: () => Promise.resolve(null),
     });
     const res = await GET(request, ctx("xx-yy", "nope"));
@@ -171,11 +179,52 @@ describe("wordStatsGet", () => {
     for (const { userId, detail } of answers) {
       const GET = wordStatsGet({
         currentUserId: () => Promise.resolve(userId),
+        readStatsLock: unlocked,
         loadWordbookItem: () => Promise.resolve(detail),
       });
       const res = await GET(request, ctx("es-en", "gato.cat"));
 
       assert.equal(res.headers.get("Cache-Control"), "private, no-store");
     }
+  });
+
+  it("sends a free account the facts with no answers or times, in a shape every installed app reads", async () => {
+    const GET = wordStatsGet({
+      currentUserId: () => Promise.resolve("u1"),
+      readStatsLock: locked,
+      loadWordbookItem: () =>
+        Promise.resolve({
+          ...DETAIL,
+          lanes: {
+            ...DETAIL.lanes,
+            games: [
+              {
+                minigame: "word-strike",
+                direction: "toBase",
+                right: 7,
+                total: 11,
+                weak: true,
+                typicalMs: 1633,
+                slots: [{ typicalMs: 1633, misses: 4 }],
+              },
+            ],
+          },
+        }),
+    });
+    const sent = await (await GET(request, ctx("es-en", "gato.cat"))).text();
+
+    assert.doesNotMatch(sent, /1600|1633|timeout|"misses"/);
+
+    const stats: unknown = JSON.parse(sent);
+
+    assert.ok(typeof stats === "object" && stats && "games" in stats);
+    assert.deepEqual(stats.games, []);
+
+    const read = wordStatsFromJson(stats);
+
+    assert.equal(read?.rightInARow, 3);
+    assert.deepEqual(read.locked, {
+      games: [{ minigame: "word-strike", direction: "toBase" }],
+    });
   });
 });

@@ -4,7 +4,7 @@ import type { Label } from "./itemLabel.ts";
 import type { MixedPair } from "./mixedUp.ts";
 import type { ProgressWeek } from "./progressWeeks.ts";
 import type { SlowWord } from "./slowWords.ts";
-import type { WordLanes } from "./speedLanes.ts";
+import type { SpeedGame, WordLanes } from "./speedLanes.ts";
 import type { TroubleWord } from "./troubleWords.ts";
 import type { WeakTopic } from "./weakestTopic.ts";
 import type { WeakWay } from "./weakWay.ts";
@@ -52,6 +52,8 @@ export type WordbookDetail = {
   answers: StatsAnswer[];
   /** BY GAME: one row per game and direction, most answers first, with its speed lanes over ALL TIME. */
   lanes: WordLanes;
+  /** For a free account while premium is on sale (#1435): BY GAME and the word's own stats page are premium, so `answers` and the lanes' games are empty, and these are the games BY GAME names. */
+  locked?: { games: Pick<SpeedGame, "minigame" | "direction">[] };
 };
 
 /** One item in the Wordbook's list: its item stats, with its label and when it was last answered. */
@@ -74,6 +76,13 @@ export type WordbookGroups = {
   at: Date;
 };
 
+/** WEAK SPOTS' parts, in the card's order. */
+export const WEAK_SPOTS = ["weakTopic", "weakWay", "mixedUp", "slow"] as const;
+export type WeakSpot = (typeof WEAK_SPOTS)[number];
+
+/** The findings a free account sees locked (#1435): how many trouble words follow the first, and which weak spots were found. */
+export type LockedFindings = { trouble: number; spots: WeakSpot[] };
+
 /** What the rounds say to work on (#661), for PRACTISE and the Progress page's TROUBLE WORDS and WEAK SPOTS: the DUE items PRACTISE picks from, the average answer time, the trouble words, the weakest topic (#1033), the weak way (#592), and the words mixed up and slow (#1212). */
 export type FocusToday = {
   /** Every DUE item, lowest recall chance first. */
@@ -90,6 +99,8 @@ export type FocusToday = {
   mixedUp: MixedPair | null;
   /** RIGHT BUT SLOW (#1212): how many words are known but slow over the last 30 days, and the slowest; null with none (`slowWords`). */
   slow: SlowWords | null;
+  /** For a free account while premium is on sale: what is left out above, as it is premium. */
+  locked?: LockedFindings;
 };
 
 /** RIGHT BUT SLOW's row: the slow words' count and the slowest of them. */

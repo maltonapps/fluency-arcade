@@ -6,19 +6,18 @@
 import { findItem } from "../../packs/index.ts";
 import type { LanguagePack } from "../../packs/types.ts";
 import type { TroubleWord } from "./troubleWords.ts";
-import type { FocusToday } from "./wordbook.ts";
+import type { FocusToday, LockedFindings, WeakSpot } from "./wordbook.ts";
 
 /** WEAK SPOTS' parts, each null when it has nothing to show. */
-export type WeakSpots = Pick<
-  FocusToday,
-  "weakTopic" | "weakWay" | "mixedUp" | "slow"
->;
+export type WeakSpots = Pick<FocusToday, WeakSpot>;
 
 export type Findings = {
   /** TROUBLE WORDS' rows; none leaves its card out. */
   trouble: TroubleWord[];
   /** Null when every part is, which leaves WEAK SPOTS out. */
   spots: WeakSpots | null;
+  /** For a free account: the parts shown locked, in the rest's place. */
+  locked?: LockedFindings;
 };
 
 /** What the two cards show in `pack`: an item it doesn't have (a server with a newer pack than the app's) is left out. */
@@ -42,5 +41,6 @@ export function findingsOf(
   return {
     trouble: today.trouble.filter((word) => has(word.itemId)),
     spots: Object.values(spots).some((part) => part !== null) ? spots : null,
+    ...(today.locked && { locked: today.locked }),
   };
 }
