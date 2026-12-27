@@ -2,14 +2,13 @@
 
 import { dayDateText } from "@fluency-arcade/core/lib/dayText";
 import { useLocale, useTranslations } from "next-intl";
-import { useSyncExternalStore } from "react";
+
+import { useInBrowser } from "../../lib/useInBrowser";
 
 import s from "./wordStatsPage.module.css";
 
 /** A day on a server-rendered page: when it was (ms), and the server's clock when it read the data. */
 export type ServerDay = { at: number; serverNow: number };
-
-const stay = () => () => {};
 
 /**
  * A day as TODAY or "18 DEC" by the player's calendar, as the opened Wordbook
@@ -19,11 +18,7 @@ const stay = () => () => {};
 export function usePlayerDay({ at, serverNow }: ServerDay): string {
   const t = useTranslations();
   const lang = useLocale();
-  const inBrowser = useSyncExternalStore(
-    stay,
-    () => true,
-    () => false,
-  );
+  const inBrowser = useInBrowser();
 
   return dayDateText(
     new Date(at),

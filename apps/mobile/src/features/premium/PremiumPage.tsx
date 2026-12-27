@@ -1,0 +1,124 @@
+import type { Premium } from "@fluency-arcade/core/features/premium/premium";
+import {
+  finishedFeatures,
+  PREMIUM_FEATURES,
+} from "@fluency-arcade/core/features/premium/premiumFeatures";
+import { Redirect } from "expo-router";
+import { openBrowserAsync } from "expo-web-browser";
+import { ScrollView, StyleSheet, View } from "react-native";
+import { useTranslations } from "use-intl";
+
+import { AreaHeader } from "@/components/AreaHeader";
+import { Screen } from "@/components/Screen";
+import { TextLink } from "@/components/ui/TextLink";
+import { API_URL } from "@/features/account/authClient";
+import { colors } from "@/theme/theme";
+
+import { PremiumList } from "./PremiumList";
+import { PremiumOffer } from "./PremiumOffer";
+import { usePremium } from "./usePremium";
+import { usePremiumLayout } from "./usePremiumLayout";
+import { YourPlan } from "./YourPlan";
+
+/** Restore purchase, for an account without premium, and Terms and Privacy, which open the web app's pages. Restore purchase does nothing until buying is built (#1437). */
+function PremiumLinks({ restore }: { restore: boolean }) {
+  const t = useTranslations();
+  const { styles } = usePremiumLayout();
+  const web = (path: "/terms" | "/privacy") => () =>
+    void openBrowserAsync(`${API_URL}${path}`);
+
+  return (
+    <View style={styles.links}>
+      {restore && (
+        <TextLink
+          label={t("premium.restore")}
+          onPress={() => undefined}
+          labelStyle={styles.link}
+        />
+      )}
+      <TextLink
+        label={t("legal.termsLink")}
+        onPress={web("/terms")}
+        labelStyle={styles.link}
+      />
+      <TextLink
+        label={t("legal.privacyLink")}
+        onPress={web("/privacy")}
+        labelStyle={styles.link}
+      />
+    </View>
+  );
+}
+
+/** The two boards (the web's `PremiumBoards`): what premium has, and the plans or the account's own. The second stands alone while no feature is finished. */
+function PremiumBoards({ premium }: { premium: Premium }) {
+  const { styles, beside } = usePremiumLayout();
+  const features = finishedFeatures(PREMIUM_FEATURES);
+  const alone = features.length === 0;
+
+  return (
+    <ScrollView contentContainerStyle={[page.page, beside && page.beside]}>
+      {!alone && (
+        <PremiumList
+          features={features}
+          style={[
+            // As tall as its lines ask for, and at most the room there is.
+            { maxHeight: features.length * (beside ? 95 : 105) + 20 },
+            beside ? page.listBeside : page.list,
+          ]}
+        />
+      )}
+      <View
+        style={[
+          styles.board,
+          styles.panel,
+          beside && (alone ? page.panelAlone : page.panelBeside),
+        ]}
+      >
+        {premium.premium ? (
+          <YourPlan plan={premium.plan} />
+        ) : (
+          <PremiumOffer trialUsed={premium.trialUsed ?? false} />
+        )}
+        <PremiumLinks restore={!premium.premium} />
+      </View>
+    </ScrollView>
+  );
+}
+
+/**
+ * The premium screen (round 80, option A; the web's `/premium`): what premium
+ * has and its two plans, or the plan of an account that has it. While premium
+ * isn't on sale, or it can't be read, there is no such screen: back to the hub.
+ */
+export function PremiumPage() {
+  const t = useTranslations("premium");
+  const { data: premium, isError } = usePremium();
+
+  if (premium ? !premium.onSale : isError) {
+    return <Redirect href="/" />;
+  }
+
+  return (
+    <Screen>
+      <AreaHeader title={t("title")} strip={colors.accent} />
+      {premium && <PremiumBoards premium={premium} />}
+    </Screen>
+  );
+}
+
+const page = StyleSheet.create({
+  // Room for the boards' shadow.
+  page: {
+    flexGrow: 1,
+    gap: 16,
+    paddingTop: 16,
+    paddingRight: 8,
+    paddingBottom: 8,
+  },
+  beside: { flexDirection: "row", alignItems: "center", gap: 26 },
+  list: { flexGrow: 1 },
+  listBeside: { flex: 1, alignSelf: "stretch" },
+  panelBeside: { width: 350, alignSelf: "stretch" },
+  panelAlone: { width: 400, marginHorizontal: "auto" },
+});

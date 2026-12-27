@@ -10,6 +10,8 @@ Premium (#1423) is sold in the app and on the website and belongs to the account
 
 **One switch.** `PREMIUM_ON_SALE` (`apps/web/src/config/premium.ts`) is false until premium goes on sale. While it is false the live site hides all of premium and no account has it, an active row included; development, previews and browser tests show it (`isProductionSite()`), so no env var is needed. The answer carries `onSale` beside `premium`, so an app already installed shows premium only when the server says so.
 
+**What the premium screen adds (#1434).** The answer also says whether the account has had its free trial (`trialUsed`) and, with premium, its plan: yearly or monthly, when it renews or ends, where it was bought and whether it renews. It holds nothing else the row keeps, and no store's customer or payment id. Both fields are optional for the app, which leaves out what a server doesn't send. `PREMIUM_FEATURES` in core lists what premium has, each with a `finished` flag, and `/premium` and the app's screen show only the finished ones: turning one on is part of building it.
+
 **In the app.** The answer is kept by TanStack Query for as long as the app runs, keyed by the account, and read again when the app comes to the front. While a read loads or the device is offline, the last answer stands. It isn't written to the device, so after a full close with no connection the app doesn't know about premium until it is back online.
 
 **Rejected.** Asking RevenueCat on every read: every page would wait on another service and fail with it. A premium flag on `user`: Better Auth owns that table and sends its fields with the session, whose cookie keeps them for five minutes. An env var for the switch: one more setting to keep right in every environment.

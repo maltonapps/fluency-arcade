@@ -6,6 +6,7 @@ import { shownPackId } from "@/features/language/packCookie";
 
 import { loadDailyStatus } from "../../features/daily/server/data/daily";
 import { readChosenPack } from "../../features/language/server/chosenPack";
+import { premiumOnSale } from "../../features/premium/server/data/premium";
 import { readMissedCount } from "../../features/wordbook/server/data/wordbookItems";
 import { WORDBOOK_TAG } from "../../features/wordbook/server/wordbookPage";
 import { readShownProviders } from "../socialProviders";
@@ -35,6 +36,8 @@ export type ScreenAccount = {
   stats: Promise<AccountStats | null>;
   /** The sign-in providers shown on the sign-in panel and the account page's methods, in order. */
   shownProviders: ProviderId[];
+  /** Whether premium shows: the account menu's PREMIUM row (ADR 0040). */
+  premiumShown: boolean;
 };
 
 /** What a page's Suspense hole reads for its screen: the chosen pack and the account. */
@@ -79,6 +82,7 @@ export async function loadScreen(): Promise<Screen> {
   ]);
 
   const shownProviders = readShownProviders();
+  const premiumShown = premiumOnSale();
 
   if (!user) {
     return {
@@ -87,6 +91,7 @@ export async function loadScreen(): Promise<Screen> {
         user: null,
         stats: Promise.resolve(null),
         shownProviders,
+        premiumShown,
       },
     };
   }
@@ -95,6 +100,6 @@ export async function loadScreen(): Promise<Screen> {
 
   return {
     packId,
-    account: { user, stats, shownProviders },
+    account: { user, stats, shownProviders, premiumShown },
   };
 }

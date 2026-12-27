@@ -792,6 +792,68 @@ export const pl = {
         "Ze względów bezpieczeństwa wyloguj się i zaloguj ponownie, a potem usuń konto.",
     },
   },
+  premium: {
+    title: "PREMIUM",
+    pageTitle: "Premium",
+    featuresAria: "Co daje Premium",
+    features: {
+      noAds: { name: "BEZ REKLAM", body: "Nic między twoimi grami" },
+      dailyTraining: {
+        name: "CODZIENNY TRENING",
+        body: "10 minut z tym, co sprawia ci trudność",
+      },
+      weeklyReport: {
+        name: "RAPORT TYGODNIA",
+        body: "Co lepiej, co gorzej i co dalej",
+      },
+      fullerStats: {
+        name: "PEŁNIEJSZE STATYSTYKI",
+        body: "Cała historia, tempo i słabe punkty",
+      },
+      extraStories: { name: "DODATKOWE HISTORIE", body: "Nowe co miesiąc" },
+      offlinePlay: {
+        name: "GRA OFFLINE",
+        body: "Graj wszędzie, synchronizuj później",
+      },
+      memorySettings: {
+        name: "USTAWIENIA PAMIĘCI",
+        body: "Wybierz, jak trudne są powtórki",
+      },
+    },
+    plansAria: "Wybierz plan",
+    yearly: "ROCZNY",
+    monthly: "MIESIĘCZNY",
+    bestValue: "NAJTANIEJ",
+    perYear: "{price} rocznie",
+    perMonth: "{price} miesięcznie",
+    aMonth: "miesięcznie",
+    tryFree: "{days} DNI ZA DARMO",
+    getPremium: "KUP PREMIUM",
+    terms: {
+      trial: {
+        yearly:
+          "{days} dni za darmo, potem {price} rocznie, dopóki nie anulujesz.",
+        monthly:
+          "{days} dni za darmo, potem {price} miesięcznie, dopóki nie anulujesz.",
+      },
+      noTrial: {
+        yearly: "{price} rocznie. Odnawia się, dopóki nie anulujesz.",
+        monthly: "{price} miesięcznie. Odnawia się, dopóki nie anulujesz.",
+      },
+    },
+    restore: "Przywróć zakup",
+    yourPlan: "TWÓJ PLAN",
+    price: "CENA",
+    renews: "ODNAWIA SIĘ",
+    ends: "KOŃCZY SIĘ",
+    paidThrough: "OPŁACONO PRZEZ",
+    stores: {
+      apple: "App Store",
+      google: "Google Play",
+      web: "Strona",
+    },
+    manage: "ZARZĄDZAJ",
+  },
   feedback: {
     formTitle: "WYŚLIJ OPINIĘ",
     messageLabel: "Co się stało albo jaki masz pomysł?",

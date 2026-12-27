@@ -18,6 +18,20 @@ import tseslint from "typescript-eslint";
 const reExportRule =
   "No re-exports (docs/standards/code-structure.md section 5): import from the file that defines the thing, and rename it there if it needs another name.";
 
+/** The two re-exports a selector can see; a workspace that adds to `no-restricted-syntax` starts from these. */
+export const RE_EXPORTS = [
+  { selector: "ExportAllDeclaration", message: reExportRule },
+  { selector: "ExportNamedDeclaration[source]", message: reExportRule },
+];
+
+/** Safari has it from 18 and Chrome from 126; Next.js supports Safari 16.4 and Chrome 111, and doesn't add it. */
+export const NO_URL_PARSE = {
+  object: "URL",
+  property: "parse",
+  message:
+    "Browsers we support lack URL.parse (docs/standards/correctness-and-types.md section 1): use new URL in a try, or URL.canParse first.",
+};
+
 // `export { a as b }` renames at the export, and `import { a } …; export { a };` passes an import on.
 // ESLint selectors can't compare two names or see where a name comes from, so this one check is code.
 const noReExport = {
@@ -206,11 +220,8 @@ export const base = [
       },
     },
     rules: {
-      "no-restricted-syntax": [
-        "error",
-        { selector: "ExportAllDeclaration", message: reExportRule },
-        { selector: "ExportNamedDeclaration[source]", message: reExportRule },
-      ],
+      "no-restricted-syntax": ["error", ...RE_EXPORTS],
+      "no-restricted-properties": ["error", NO_URL_PARSE],
       "standards/no-re-export": "error",
     },
   },

@@ -2,8 +2,10 @@ import {
   type DailyStatus,
   menuDaily,
 } from "@fluency-arcade/core/features/daily/daily";
+import { CROWN_ART } from "@fluency-arcade/core/features/premium/premiumArt";
 import * as Sentry from "@sentry/nextjs";
 import Link from "next/link";
+import { usePathname, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
@@ -11,7 +13,10 @@ import { AccountIcon } from "../../components/icons/AccountIcon";
 import { EnvelopeIcon } from "../../components/icons/EnvelopeIcon";
 import { FlameIcon } from "../../components/icons/FlameIcon";
 import { LanguageIcon } from "../../components/icons/LanguageIcon";
+import { PixelPicture } from "../../components/icons/PixelPicture";
+import { useScreenAccount } from "../../components/ScreenAccount";
 import { MenuItem } from "../../components/ui/Menu";
+import { premiumHref } from "../premium/premiumBack";
 import { LinkedTick } from "./LinkedTick";
 
 import a from "./account.module.css";
@@ -94,6 +99,26 @@ export function DailyRowFallback() {
       <span className={a.menuRowName}>{t("daily.tag")}</span>
       <span aria-hidden="true">&gt;</span>
     </MenuItem>
+  );
+}
+
+/** PREMIUM: the premium screen, whose BACK comes back to this page. Not there until premium is on sale (ADR 0040). */
+export function PremiumRow() {
+  const t = useTranslations();
+  const { premiumShown } = useScreenAccount();
+  const pathname = usePathname();
+  const query = useSearchParams().toString();
+
+  if (!premiumShown) {
+    return null;
+  }
+
+  return (
+    <LinkRow
+      href={premiumHref(query ? `${pathname}?${query}` : pathname)}
+      icon={<PixelPicture rows={CROWN_ART} className={a.premiumIcon} />}
+      name={t("premium.title")}
+    />
   );
 }
 

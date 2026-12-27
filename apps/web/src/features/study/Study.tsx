@@ -8,29 +8,19 @@ import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
 import { useMenuScreen } from "../../components/MenuScreen";
+import { useInBrowser } from "../../lib/useInBrowser";
 import { FlashcardSession } from "./FlashcardSession";
 import { OptionsBoard } from "./OptionsBoard";
 import { SessionPanel } from "./SessionPanel";
 import type { LinkedSet } from "./studyDealing";
+import { StudySkeleton } from "./StudySkeleton";
 import { useStudyBoard } from "./useStudyBoard";
 import { useStudyDeal } from "./useStudyDeal";
 
 import b from "./board.module.css";
 import s from "./study.module.css";
 
-/**
- * Study mode's screen (#1090): the options board and YOUR SESSION under
- * `bar`, or a flashcard session once START deals one; a drill opens its
- * practice duel on the game page instead, on the same words (#786). A
- * session's `id` keys it, so STUDY MORE deals the same choice again fresh.
- */
-export function Study({
-  topics,
-  shelf,
-  linked,
-  opening,
-  bar,
-}: {
+type StudyProps = {
   /** The topics the pack offers (none: no TOPIC row). */
   topics: readonly Topic[];
   shelf: StudyShelf | null;
@@ -38,11 +28,44 @@ export function Study({
   linked: LinkedSet | null;
   /** The deck a link asks DECK to open on; null for DUE when anything is due, else NEW WORDS. */
   opening: StudySet | null;
-  bar: ReactNode;
-}) {
+};
+
+/**
+ * Study mode's screen (#1090): the options board and YOUR SESSION under
+ * `bar`, or a flashcard session once START deals one; a drill opens its
+ * practice duel on the game page instead, on the same words (#786). While a
+ * full page load hydrates, the remembered TOPIC and LEVEL still read as
+ * their defaults, so an account's skeleton stays until they are known,
+ * unless a link asks for the deck: the deck is picked once, as the board
+ * opens (#1445).
+ */
+export function Study({ bar, ...props }: StudyProps & { bar: ReactNode }) {
+  const deal = useStudyDeal(props.linked);
+  const inBrowser = useInBrowser();
+  const deckKnown = inBrowser || props.opening !== null || props.shelf === null;
+
+  return (
+    <>
+      {!deal.run && bar}
+      {deckKnown ? <StudyVisit {...props} deal={deal} /> : <StudySkeleton />}
+    </>
+  );
+}
+
+/**
+ * The board, or the session it dealt. It stays mounted through a session, so
+ * the board is as it was after it. A session's `id` keys it, so STUDY MORE
+ * deals the same choice again fresh.
+ */
+function StudyVisit({
+  topics,
+  shelf,
+  linked,
+  opening,
+  deal: { run, failed, dealing, deal, close },
+}: StudyProps & { deal: ReturnType<typeof useStudyDeal> }) {
   const t = useTranslations();
   const { pack } = useMenuScreen();
-  const { run, failed, dealing, deal, close } = useStudyDeal(linked);
   const board = useStudyBoard({
     packId: pack.meta.id,
     topics,
@@ -80,21 +103,18 @@ export function Study({
       : t("study.board.way", wayCodes(pack.meta, d));
 
   return (
-    <>
-      {bar}
-      <main className={s.body}>
-        <div className={b.layout}>
-          <OptionsBoard board={board} direction={direction} failed={failed} />
-          <SessionPanel
-            choice={choice}
-            deck={board.deck}
-            answerMs={shelf?.answerMs ?? null}
-            dealing={dealing}
-            onStart={() => deal(choice)}
-          />
-        </div>
-      </main>
-    </>
+    <main className={s.body}>
+      <div className={b.layout}>
+        <OptionsBoard board={board} direction={direction} failed={failed} />
+        <SessionPanel
+          choice={choice}
+          deck={board.deck}
+          answerMs={shelf?.answerMs ?? null}
+          dealing={dealing}
+          onStart={() => deal(choice)}
+        />
+      </div>
+    </main>
   );
 }
 
