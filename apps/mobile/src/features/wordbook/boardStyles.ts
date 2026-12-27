@@ -2,7 +2,7 @@ import { StyleSheet } from "react-native";
 
 import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 
-/** FOCUS TODAY's and PROGRESS's shared parts: the white board on the grid, its heading row and its text (board Wb52, app). */
+/** PROGRESS's white board on the grid, its heading row, its text and its captions, which WEAK SPOTS shares (board Wb52, app). */
 export const boardStyles = StyleSheet.create({
   board: {
     gap: 12,

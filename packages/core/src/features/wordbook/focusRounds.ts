@@ -1,5 +1,5 @@
 /**
- * The rounds FOCUS TODAY's MIXED UP and RIGHT BUT SLOW read (#1212): the
+ * The rounds WEAK SPOTS' MIXED UP and RIGHT BUT SLOW read (#1212): the
  * last days of the round log, translations only.
  */
 import { FLASHCARDS_ID, WORDBOOK } from "../../config/game.ts";

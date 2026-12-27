@@ -26,7 +26,7 @@ import {
   TO_TARGET,
 } from "./fixtures/study";
 import { escapeRegExp, t } from "./fixtures/text";
-import { duePractise, openWordbook } from "./fixtures/wordbook";
+import { openWordbook, practise } from "./fixtures/wordbook";
 
 /**
  * Study mode's options board (#1090): DECK, LEVEL, DIRECTION, SIZE and
@@ -371,7 +371,7 @@ test("TYPE's arrows skip the drills a deck has too few words for", async ({
   await expect(startStudy(page, missed.length)).toBeVisible();
 });
 
-test("the Wordbook's PRACTISE N DUE opens study mode on DUE and BOTH, and a drill plays in the way it counted", async ({
+test("the Wordbook's PRACTISE opens study mode on DUE and BOTH, and a drill plays in the way it counted", async ({
   page,
   signedIn,
 }) => {
@@ -381,7 +381,7 @@ test("the Wordbook's PRACTISE N DUE opens study mode on DUE and BOTH, and a dril
     { daysAgo: 1, rounds: missed.map((w) => wrong(w)) },
   ]);
   await openWordbook(page);
-  await duePractise(page, missed.length).click();
+  await practise(page).click();
   await expect(page).toHaveURL("/study/session?deck=due");
 
   const deckRow = option(page, deck);
@@ -433,7 +433,7 @@ const asked = gaps.filter((g) => !("retired" in g && g.retired));
 const withGap = WORDS.filter((w) => asked.some((g) => g.tests === w.id));
 const withoutGap = WORDS.filter((w) => !withGap.includes(w));
 
-test("PRACTISE N DUE opens on BOTH when most misses are Gap Guard's (#1394)", async ({
+test("PRACTISE opens on BOTH when most misses are Gap Guard's (#1394)", async ({
   page,
   signedIn,
 }) => {
@@ -452,7 +452,7 @@ test("PRACTISE N DUE opens on BOTH when most misses are Gap Guard's (#1394)", as
     { daysAgo: 1, rounds: typed.map((w) => wrong(w)) },
   ]);
   await openWordbook(page);
-  await duePractise(page, gapMissed.length + typed.length).click();
+  await practise(page).click();
   await expect(page).toHaveURL("/study/session?deck=due");
   await expect(option(page, direction)).toContainText(en.study.board.both);
 });
@@ -649,8 +649,16 @@ test("SIZE's slider deals fewer cards", async ({ page, signedIn }) => {
 
 test("Enter on SIZE starts nothing while the deck is empty", async ({
   page,
+  signedIn,
 }) => {
-  await openStudy(page, "/study/session?deck=due");
+  // Due English → target only: DUE is empty once DIRECTION is the other way.
+  await seedHistory(signedIn.id, [{ daysAgo: 1, rounds: [wrong(WORDS[0])] }]);
+  await openStudy(page);
+  await expect(option(page, direction)).toContainText(TO_TARGET);
+  await stepOnce(page, direction);
+  await expect(option(page, direction)).toContainText(en.study.board.both);
+  await stepOnce(page, direction);
+  await expect(option(page, direction)).toContainText(TO_BASE);
   await expect(option(page, deck)).toContainText(en.study.sets.due);
   await expect(page.getByText(en.study.board.nothing)).toBeVisible();
   await option(page, size).getByRole("slider").focus();
@@ -738,6 +746,31 @@ test("TOPIC narrows DUE to its words and deals only them, is remembered, and ALL
   await openStudy(page);
   await topicMenu.selectOption("all");
   await expect(startStudy(page, 5)).toBeVisible();
+});
+
+test("the Wordbook's PRACTISE opens on DUE and TOPIC on ALL when the remembered topic has nothing due, and leaves it remembered (#1414)", async ({
+  page,
+  signedIn,
+}) => {
+  const other = WORDS.filter(
+    (w) => !("topics" in w && w.topics?.includes("food")),
+  )[0];
+
+  await seedHistory(signedIn.id, [{ daysAgo: 1, rounds: [wrong(other)] }]);
+  await openStudy(page);
+
+  const topicMenu = option(page, topic).getByRole("combobox");
+
+  await topicMenu.selectOption("food");
+  await openWordbook(page);
+  await practise(page).click();
+  await expect(page).toHaveURL("/study/session?deck=due");
+  await expect(option(page, deck)).toContainText(en.study.sets.due);
+  await expect(topicMenu).toHaveValue("all");
+  await expect(startStudy(page, 1)).toBeEnabled();
+  // Without the link, the board is on the remembered topic again.
+  await openStudy(page);
+  await expect(topicMenu).toHaveValue("food");
 });
 
 test("a topic link with no new or due words in it opens DECK on a deck that has them", async ({

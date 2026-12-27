@@ -1012,28 +1012,15 @@ export const zh = {
     title: "单词本",
     pageTitle: "单词本",
     focus: {
-      title: "今日重点",
       kinds: {
         gap: "填空句子",
         matching: "配对",
       },
       practise: "练习",
-      nothingLessons:
-        "暂时没有要练习的。学几个单词，值得练习的每天都会显示在这里。",
-      dueTitle: "今天到期",
-      practiseDue: "练习 {n, number} 个到期项目",
-      dueMeta:
-        "约 {min, number} 分钟{tomorrow, plural, =0 {} other { · 明天 +#}}",
-      practiseDueAria:
-        "练习 {n, plural, other {# 个到期项目}}，约 {min, plural, other {# 分钟}}。{tomorrow, plural, =0 {} other {明天还有 # 个到期。}}",
-      dueOff:
-        "{n, plural, =0 {现在没有到期的。} other {# 个到期。}}{tomorrow, plural, =0 {} other {明天 +#。}}",
-      dueOffAria:
-        "练习：{n, plural, =0 {现在没有到期的} other {# 个到期，练习需要 {need} 个}}。{tomorrow, plural, =0 {} other {明天还有 # 个到期。}}",
       troubleTitle: "难词 · 历史累计",
       troubleRight: "答对 {right, number}/{total, number}",
       troubleMissed: "最近 {n, number} 次答错",
-      noTrouble: "还没有难词。你总是答错的词会显示在这里。",
+      weakSpots: "薄弱环节",
       weakTopicTitle: "最弱的主题",
       weakTopicSolid: "已掌握 {solid, number}/{total, number}",
       weakTopicStudyAria: "学习：{name}",

@@ -40,7 +40,7 @@ export const BOARD_ROWS = [
 ] as const;
 export type BoardRow = (typeof BOARD_ROWS)[number];
 
-/** The deck a link opened the screen on: a story mode scene's, a game over's missed words (LAST GAME's, over the shelf's), or FOCUS TODAY's mixed-up or slow words (#1212). */
+/** The deck a link opened the screen on: a story mode scene's, a game over's missed words (LAST GAME's, over the shelf's), or WEAK SPOTS' mixed-up or slow words (#1212). */
 type BoardLink = {
   set: "scene" | "missed" | "mixed" | "slow";
   deck: StudyDeck;
@@ -74,15 +74,27 @@ export const boardTopic = (
 
 /**
  * The topic a visit holds on its own, apart from the remembered TOPIC: ALL
- * when a link opened the board on its own deck (STUDY MISSED, a scene's
- * STUDY), so a topic picked another day doesn't cut those words, and the
+ * when a link opened the board on a deck (STUDY MISSED, a scene's STUDY,
+ * the Wordbook's PRACTISE on DUE), so a topic picked another day doesn't cut those words, and the
  * remembered one is left as it is; null to follow the remembered TOPIC,
- * as with no linked deck or a link that names its own topic (saved).
+ * as with no such link or a link that names its own topic (saved).
  */
 export const linkTopic = (
-  linkedDeck: boolean,
+  asksForDeck: boolean,
   asked: Topic | null,
-): "all" | null => (linkedDeck && !asked ? "all" : null);
+): "all" | null => (asksForDeck && !asked ? "all" : null);
+
+/**
+ * The deck a due link (`?deck=due`, the Wordbook's PRACTISE, #1414) asks
+ * for: DUE when anything is due in any topic, as the count beside PRACTISE
+ * says, or when the shelf couldn't be read; null when nothing is, or for
+ * any other link (`due` false), so the board picks its own.
+ */
+export const dueOpening = (
+  due: boolean,
+  shelf: StudyShelf | null,
+): "due" | null =>
+  due && (!shelf || shelf.dueDecks.both.words > 0) ? "due" : null;
 
 /** A deck narrowed to a topic's words (#1245); the deck itself under ALL (no topic). */
 function topicDeck(deck: StudyDeck, topic: Topic | undefined): DeckCounts {

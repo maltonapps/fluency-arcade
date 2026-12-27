@@ -121,7 +121,7 @@ describe("openingWay", () => {
 });
 
 describe("dueHandOff", () => {
-  it("hands study mode BOTH, and the direction PRACTISE N DUE picked for a drill to fall back to", () => {
+  it("hands study mode BOTH, and the direction PRACTISE picked for a drill to fall back to", () => {
     for (const kind of ["toBase", "toTarget"] as const) {
       assert.deepEqual(dueHandOff(kind), { direction: kind, both: "both" });
     }

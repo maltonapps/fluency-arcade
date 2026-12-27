@@ -1031,26 +1031,12 @@ export const de = {
     title: "VOKABELHEFT",
     pageTitle: "Vokabelheft",
     focus: {
-      title: "FOKUS HEUTE",
       kinds: { gap: "Lückensätze", matching: "Paare finden" },
       practise: "ÜBEN",
-      nothingLessons:
-        "Noch nichts zu üben. Lerne ein paar Wörter, dann erscheinen hier jeden Tag die, die sich zu üben lohnen.",
-      dueTitle: "HEUTE FÄLLIG",
-      practiseDue: "ÜBEN: {n, number} FÄLLIG",
-      dueMeta:
-        "CA. {min, number} MIN{tomorrow, plural, =0 {} other { · +# MORGEN}}",
-      practiseDueAria:
-        "Übe {n, plural, one {# fälligen Eintrag} other {# fällige Einträge}}, etwa {min, plural, one {# Minute} other {# Minuten}}.{tomorrow, plural, =0 {} one { Ein weiterer ist morgen fällig.} other { # weitere sind morgen fällig.}}",
-      dueOff:
-        "{n, plural, =0 {Gerade nichts fällig.} other {# fällig.}}{tomorrow, plural, =0 {} other { +# morgen.}}",
-      dueOffAria:
-        "ÜBEN: {n, plural, =0 {gerade ist nichts fällig} other {# fällig, und zum Üben braucht es {need}}}.{tomorrow, plural, =0 {} one { Ein weiterer ist morgen fällig.} other { # weitere sind morgen fällig.}}",
       troubleTitle: "PROBLEMWÖRTER · INSGESAMT",
       troubleRight: "{right, number} VON {total, number} RICHTIG",
       troubleMissed: "DIE LETZTEN {n, number} VERPASST",
-      noTrouble:
-        "Noch keine Problemwörter. Wörter, die du immer wieder verpasst, erscheinen hier.",
+      weakSpots: "SCHWACHSTELLEN",
       weakTopicTitle: "SCHWÄCHSTES THEMA",
       weakTopicSolid: "{solid, number} VON {total, number} SICHER",
       weakTopicStudyAria: "Lernen: {name}",

@@ -1240,34 +1240,18 @@ export const en = {
   wordbook: {
     title: "WORDBOOK",
     pageTitle: "Wordbook",
-    /** FOCUS TODAY, over the list (board Wb56F): DUE TODAY's PRACTISE and the trouble words. */
+    /** PRACTISE on the DUE count, and what the Progress page's TROUBLE WORDS and WEAK SPOTS cards show (#1414). */
     focus: {
-      title: "FOCUS TODAY",
       /** A prompt kind as players see it, where it isn't a direction ("Korean to English"). */
       kinds: { gap: "Gap sentences", matching: "Matching pairs" },
       practise: "PRACTISE",
-      nothingLessons:
-        "Nothing to practise yet. Learn a few words and the ones worth practising show up here each day.",
-      /** DUE TODAY (board Wb56F): one button over the DUE items. */
-      dueTitle: "DUE TODAY",
-      /** {n} is the DUE count, following the search and filters. */
-      practiseDue: "PRACTISE {n, number} DUE",
-      /** Under PRACTISE N DUE: {min} whole minutes, {tomorrow} the items due tomorrow (left out at 0). */
-      dueMeta:
-        "ABOUT {min, number} MIN{tomorrow, plural, =0 {} other { · +# TOMORROW}}",
-      practiseDueAria:
-        "Practise {n, plural, one {# due item} other {# due items}}, about {min, plural, one {# minute} other {# minutes}}.{tomorrow, plural, =0 {} one { # more is due tomorrow.} other { # more are due tomorrow.}}",
-      /** The disabled block's line: the {n} items due, under the number practice needs. */
-      dueOff:
-        "{n, plural, =0 {Nothing due right now.} other {# due.}}{tomorrow, plural, =0 {} other { +# tomorrow.}}",
-      dueOffAria:
-        "PRACTISE: {n, plural, =0 {nothing is due right now} other {# due, and practice needs {need}}}.{tomorrow, plural, =0 {} one { # more is due tomorrow.} other { # more are due tomorrow.}}",
       /** TROUBLE WORDS: the items the account keeps missing, over all time. */
       troubleTitle: "TROUBLE WORDS · ALL TIME",
       troubleRight: "{right, number} OF {total, number} RIGHT",
       /** Its latest {n} answers (2 or more) were misses. */
       troubleMissed: "MISSED THE LAST {n, number}",
-      noTrouble: "No trouble words yet. Words you keep missing show up here.",
+      /** WEAK SPOTS (#1414): the card holding the four parts below. */
+      weakSpots: "WEAK SPOTS",
       /** WEAKEST TOPIC (#1033): the played topic with the lowest share of its words SOLID. */
       weakTopicTitle: "WEAKEST TOPIC",
       weakTopicSolid: "{solid, number} OF {total, number} SOLID",

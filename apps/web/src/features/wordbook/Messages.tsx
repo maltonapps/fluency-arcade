@@ -57,8 +57,8 @@ export function Empty({ play }: { play: boolean }) {
   );
 }
 
-/** A Wordbook with nothing in it; LESSONS (#1325) unless FOCUS TODAY above already offers it. */
-export function EmptyBook({ lessons }: { lessons: boolean }) {
+/** A Wordbook with nothing in it, and LESSONS (#1325). */
+export function EmptyBook() {
   const t = useTranslations();
 
   return (
@@ -66,11 +66,9 @@ export function EmptyBook({ lessons }: { lessons: boolean }) {
       title={t("wordbook.emptyTitle")}
       text={t("wordbook.emptyBodyLessons")}
     >
-      {lessons && (
-        <Link href="/study/lessons" className={w.gold}>
-          {t("lessons.title")}
-        </Link>
-      )}
+      <Link href="/study/lessons" className={w.gold}>
+        {t("lessons.title")}
+      </Link>
     </Message>
   );
 }

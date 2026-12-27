@@ -6,7 +6,7 @@ import { currentUserId } from "@/server/auth";
 /**
  * The signed-in account's study shelf in one pack, for the mobile app's
  * study mode (#780): the same read as the web's `/study`, and with `?deck=`
- * FOCUS TODAY's linked deck (#1213).
+ * WEAK SPOTS' linked deck (#1213).
  */
 export const GET = studyShelfGet({
   currentUserId,

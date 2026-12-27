@@ -1,5 +1,5 @@
 /**
- * Unit tests for FOCUS TODAY's trouble words (#661): the items an account
+ * Unit tests for the Progress page's trouble words (#661): the items an account
  * keeps missing over all time.
  *
  *   pnpm test

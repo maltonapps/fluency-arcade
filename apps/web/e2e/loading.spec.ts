@@ -29,6 +29,7 @@ import { PACK_COOKIE } from "../src/features/language/packCookie";
 import { chip, chipName } from "./fixtures/chips";
 import { test as guest } from "./fixtures/guest";
 import {
+  everyFinding,
   LONGEST,
   longestTwoGames,
   right,
@@ -41,7 +42,7 @@ import { expectHydrated } from "./fixtures/hydration";
 import { test as signedIn } from "./fixtures/signedIn";
 import { option, studyBoard } from "./fixtures/study";
 import { t, textIn } from "./fixtures/text";
-import { openWordbook } from "./fixtures/wordbook";
+import { openProgress, openWordbook } from "./fixtures/wordbook";
 
 /**
  * Loading states (docs/standards/loading-states.md section 3, #458): each page's skeleton
@@ -412,7 +413,7 @@ for (const size of [
 
 // German wraps TROUBLE WORDS' figures there: its skeleton takes the same lines (#1349).
 signedIn(
-  "Wordbook in German at 1280: the boards and the list under them don't move",
+  "in German at 1280 the Wordbook's PROGRESS and the Progress page's TROUBLE WORDS don't move",
   async ({ page, browser, context, baseURL, signedIn: player }) => {
     const words = textIn("de");
     // Ordinary short words, each on one line with its meaning.
@@ -446,27 +447,118 @@ signedIn(
 
     await expectHydrated(search);
 
-    const focus = page.getByRole("region", {
-      name: words("wordbook.focus.title"),
-    });
     const sides = ["x", "y", "width", "height"] as const;
+    const region = (name: string) => page.getByRole("region", { name });
 
-    await expect(focus.getByRole("listitem")).toHaveCount(short.length);
     await expectNoShift(
       page,
       browser,
       "/wordbook",
+      [{ at: region(words("wordbook.progress.title")), sides }],
+      { status: false },
+    );
+
+    await openProgress(page);
+
+    const trouble = region(words("wordbook.focus.troubleTitle"));
+
+    await expect(trouble.getByRole("listitem")).toHaveCount(short.length);
+    await expectNoShift(
+      page,
+      browser,
+      "/wordbook/progress",
       [
-        { at: focus, sides },
-        {
-          at: page.getByRole("region", {
-            name: words("wordbook.progress.title"),
-          }),
-          sides,
-        },
+        { at: trouble, sides },
+        { at: region(words("wordbook.focus.weakSpots")), nth: 1 },
       ],
       { status: false },
     );
+  },
+);
+
+// At 320 German's TRIPS YOU UP and Spanish's RIGHT BUT SLOW took a line more than their skeleton (#1414).
+for (const lang of INTERFACE_LANG_CODES) {
+  signedIn(
+    `at 320 in ${lang} the Progress page's TROUBLE WORDS and WEAK SPOTS are as tall as while they load`,
+    async ({ page, browser, context, baseURL, signedIn: player }) => {
+      const text = textIn(lang);
+      const packId = coursesFor(lang)[0].id;
+
+      await context.addCookies([
+        { name: PACK_COOKIE, value: packId, url: baseURL },
+      ]);
+      await page.setViewportSize({ width: 320, height: 700 });
+      await seedHistory(
+        player.id,
+        everyFinding(await loadPack(packId)),
+        packId,
+      );
+      await page.goto("/wordbook/progress");
+
+      const region = (name: string) => page.getByRole("region", { name });
+      const trouble = region(text("wordbook.focus.troubleTitle"));
+      const spots = region(text("wordbook.focus.weakSpots"));
+      // Not their place down the page: in some languages the first week's tags over them wrap (#1346).
+      const sides = ["x", "width", "height"] as const;
+
+      await expect(trouble.getByRole("listitem")).toHaveCount(5);
+      await expect(spots.getByRole("group")).toHaveCount(4);
+      await expectNoShift(
+        page,
+        browser,
+        "/wordbook/progress",
+        [
+          { at: trouble, sides },
+          { at: spots, nth: 1, sides },
+        ],
+        { status: false },
+      );
+    },
+  );
+}
+
+// A new account has neither card: what follows them waits for that, so its figures never move up (#1414).
+signedIn(
+  "a new account's EACH DAY, PACK COVERAGE and BREAKDOWN don't move once they show",
+  async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    // Each frame, how far each loaded part is under the head: its skeleton is inert.
+    await page.addInitScript(() => {
+      const seen: Record<string, number[]> = {};
+      const watch = () => {
+        const main = document.querySelector("main");
+
+        for (const id of ["coverage-name", "breakdown-name"]) {
+          const part = main?.querySelector(
+            `:scope > :not([inert]) [aria-labelledby=${id}], :scope > [aria-labelledby=${id}]`,
+          );
+
+          // Nothing has a place while the page is still hidden.
+          if (main && part?.getBoundingClientRect().height) {
+            const y = Math.round(
+              part.getBoundingClientRect().top -
+                main.getBoundingClientRect().top,
+            );
+
+            seen[id] = [...new Set([...(seen[id] ?? []), y])];
+          }
+        }
+
+        requestAnimationFrame(watch);
+      };
+
+      Object.assign(window, { seen });
+      watch();
+    });
+    await page.goto("/wordbook/progress");
+    await expect(page.locator("main [inert]")).toHaveCount(0);
+
+    const seen = await page.evaluate(
+      () => (window as unknown as { seen: Record<string, number[]> }).seen,
+    );
+
+    expect(seen["coverage-name"]).toHaveLength(1);
+    expect(seen["breakdown-name"]).toHaveLength(1);
   },
 );
 

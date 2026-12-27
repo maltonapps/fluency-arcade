@@ -45,7 +45,7 @@ const START: WordbookPlace = {
 
 /**
  * The Wordbook (round 52, option A's app board): BACK and the title in the top bar,
- * then FOCUS TODAY, PROGRESS and the white panel with the search, FILTER and
+ * then PROGRESS and the white panel with the search, FILTER and
  * the items of the chosen kind (WORDS or PHRASES) grouped by label, all in
  * one scroll. Until the pack's words and the account's Wordbook are here, a
  * skeleton in that layout. Changing the kind, the search or a filter shows

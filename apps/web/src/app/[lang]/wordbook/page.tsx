@@ -63,7 +63,7 @@ async function Page({
   // cuts each group to its shown rows itself.
   const whole = isFiltering(loaded.filters);
   // Null for a failed read (a guest never sees the Book), as are the boards,
-  // read with the page so FOCUS TODAY and PROGRESS are in the first render.
+  // read with the page so PROGRESS is in the first render.
   const [book, boards] = await Promise.all([
     readBook(packId, whole ? "all" : loaded.shown, loaded.kind),
     readBoards(packId),
@@ -87,7 +87,7 @@ async function readBoards(packId: string) {
   try {
     return await loadWordbookBoards(packId);
   } catch (error) {
-    // The Wordbook shows without FOCUS TODAY and PROGRESS; the cause goes to the server log.
+    // The Wordbook shows without PROGRESS; the cause goes to the server log.
     console.error(error);
 
     return null;

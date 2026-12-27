@@ -1,3 +1,4 @@
+import { dueOpening } from "@fluency-arcade/core/features/study/studyBoard";
 import type { StudyDirection } from "@fluency-arcade/core/features/study/studyOptions";
 import type {
   FocusSet,
@@ -27,7 +28,7 @@ import { useStudyRun } from "./useStudyRun";
  * flashcard session once START deals one (`useStudyRun`); a drill opens
  * its practice round over it. While the shelf is read the board's skeleton
  * stands in its place. The edge swipe is off while a session is shown, so
- * it is left only by BACK, to the board. FOCUS TODAY's deck (`focus`,
+ * it is left only by BACK, to the board. WEAK SPOTS' deck (`focus`,
  * #1213) is read with the shelf and, with words, is the linked deck DECK
  * opens on; with none, as on the web, the board opens as it would unlinked.
  */
@@ -35,14 +36,14 @@ export function Study({
   pack,
   linked,
   focus,
-  opening,
+  due,
 }: {
   pack: LanguagePack;
   linked: LinkedSet | null;
   /** MIXED UP's or RIGHT BUT SLOW's STUDY (`?deck=mixed`, `?deck=slow`); null for neither. */
   focus: FocusSet | null;
-  /** The deck a link asks DECK to open on; null for DUE when anything is due, else NEW WORDS. */
-  opening: StudySet | null;
+  /** The Wordbook's PRACTISE with something due (`?deck=due`): DECK opens on DUE and TOPIC on ALL. */
+  due: boolean;
 }) {
   const t = useTranslations();
   const { data, isPending, isError } = useQuery(
@@ -54,6 +55,8 @@ export function Study({
     focus && focusDeck && focusDeck.words > 0
       ? { set: focus, name: t(`study.sets.${focus}`), deck: focusDeck }
       : null;
+  const shelf = data?.shelf ?? null;
+  const link = focusLink ?? linked;
 
   return (
     <Screen>
@@ -62,10 +65,10 @@ export function Study({
       ) : (
         <StudyBoard
           pack={pack}
-          shelf={data?.shelf ?? null}
+          shelf={shelf}
           shelfFailed={isError}
-          linked={focusLink ?? linked}
-          opening={focusLink?.set ?? opening}
+          linked={link}
+          opening={link?.set ?? dueOpening(due, shelf)}
           {...layout}
         />
       )}

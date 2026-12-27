@@ -8,11 +8,11 @@ import { useTranslations } from "use-intl";
 
 import { LangText } from "@/components/LangText";
 import { PixelButton } from "@/components/ui/PixelButton";
+import { boardStyles } from "@/features/wordbook/boardStyles";
 import { useInFlight } from "@/lib/useInFlight";
 import { colors, fonts } from "@/theme/theme";
 
-import { boardStyles } from "./boardStyles";
-import { focusStyles } from "./focusStyles";
+import { findingsStyles } from "./findingsStyles";
 
 /** MIXED UP, as the web's (#1212, #1213): the pair mixed up most, each its target word and main meaning, over how many times, and STUDY, which opens study mode on every mixed-up word. */
 export function MixedUp({
@@ -27,7 +27,7 @@ export function MixedUp({
   // One push a press: a double tap would open study mode twice.
   const opening = useInFlight<true>();
 
-  // Back on the Wordbook, STUDY opens study mode again.
+  // Back on the Progress page, STUDY opens study mode again.
   useFocusEffect(opening.stop);
 
   const [a, b] = itemIds.map((itemId) => findItem(pack, itemId));
@@ -45,19 +45,19 @@ export function MixedUp({
   );
 
   return (
-    <View style={focusStyles.part}>
+    <View style={findingsStyles.part}>
       <Text accessibilityRole="header" style={boardStyles.caption}>
         {t("wordbook.focus.mixedTitle")}
       </Text>
-      <View style={[focusStyles.weakRow, focusStyles.pairRow]}>
-        <View style={focusStyles.weakTopic}>
-          <Text style={[focusStyles.weakName, styles.pair]}>
+      <View style={[findingsStyles.weakRow, findingsStyles.pairRow]}>
+        <View style={findingsStyles.weakTopic}>
+          <Text style={[findingsStyles.weakName, styles.pair]}>
             {t.rich("wordbook.focus.mixedPair", {
               a: () => word(a),
               b: () => word(b),
             })}
           </Text>
-          <Text style={focusStyles.weakSolid}>
+          <Text style={findingsStyles.weakSolid}>
             {t("wordbook.focus.mixedTimes", { n: times })}
           </Text>
         </View>
@@ -75,8 +75,8 @@ export function MixedUp({
               });
             }
           }}
-          style={[focusStyles.action, styles.study]}
-          labelStyle={focusStyles.actionLabel}
+          style={[findingsStyles.action, styles.study]}
+          labelStyle={findingsStyles.actionLabel}
         />
       </View>
     </View>

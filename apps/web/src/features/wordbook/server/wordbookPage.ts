@@ -55,7 +55,7 @@ export async function loadWordbookGroups(
 }
 
 /**
- * The signed-in account's FOCUS TODAY and PROGRESS in one pack, for the
+ * The signed-in account's PROGRESS and the findings in one pack, for the
  * `/wordbook` page, kept like `loadWordbookGroups`. Null for a guest or a
  * pack the server doesn't know.
  */
