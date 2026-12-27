@@ -66,7 +66,13 @@ export default defineConfig({
       command: `pnpm start --port ${LIVE_SITE_PORT}`,
       url: LIVE_SITE_URL,
       reuseExistingServer: !process.env.CI,
-      env: { ...serverEnv(LIVE_SITE_URL), VERCEL_ENV: "production" },
+      env: {
+        ...serverEnv(LIVE_SITE_URL),
+        VERCEL_ENV: "production",
+        // The live site's legal pages stop without them (`operatorFrom`).
+        OPERATOR_NAME: "E2E Operator",
+        OPERATOR_EMAIL: "operator@e2e.invalid",
+      },
     },
   ],
 });

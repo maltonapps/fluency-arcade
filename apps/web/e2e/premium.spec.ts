@@ -26,7 +26,7 @@ import { t } from "./fixtures/text";
 const DAY_MS = 24 * 60 * 60 * 1000;
 const text = en.premium;
 
-/** The menu's rows, in order, once it is open. */
+/** The names of the menu's rows, in order, once it is open. */
 async function menuRows(page: Page) {
   const rows = page.getByRole("menu").getByRole("menuitem");
 
@@ -34,17 +34,30 @@ async function menuRows(page: Page) {
     rows.filter({ hasText: en.account.menu.language }),
   ).toBeVisible();
 
-  return rows.allInnerTexts();
+  // A row's text ends with its arrow, on a line of its own.
+  const names = (await rows.allInnerTexts()).map((row) =>
+    row.split("\n")[0].trim(),
+  );
+
+  // Read as whole names, so a check that a row is missing means it is.
+  expect(names).toContain(en.account.menu.language);
+
+  return names;
 }
 
 /** PREMIUM is the row just above LANGUAGE. */
 async function expectRowAboveLanguage(page: Page) {
   const rows = await menuRows(page);
-  const language = rows.findIndex((row) =>
-    row.includes(en.account.menu.language),
-  );
 
-  expect(rows[language - 1]).toBe(text.title);
+  expect(rows[rows.indexOf(en.account.menu.language) - 1]).toBe(text.title);
+}
+
+/** The premium screen has loaded: its skeleton, which holds the same words unseen, is gone. */
+async function expectLoaded(page: Page) {
+  await expect(
+    page.getByRole("heading", { level: 1, name: text.title }),
+  ).toBeVisible();
+  await expect(page.locator("[inert]")).toHaveCount(0);
 }
 
 const backLink = (page: Page) =>
@@ -71,9 +84,7 @@ signedIn(
     await expectRowAboveLanguage(page);
     await page.getByRole("menuitem", { name: text.title }).click();
 
-    await expect(
-      page.getByRole("heading", { level: 1, name: text.title }),
-    ).toBeVisible();
+    await expectLoaded(page);
     await expect(
       goldButton(page, t("premium.tryFree", { days: 7 })),
     ).toBeVisible();
@@ -120,6 +131,7 @@ signedIn(
   async ({ page, signedIn: player }) => {
     await givePremium(player.id, { until: new Date(Date.now() - DAY_MS) });
     await page.goto("/premium");
+    await expectLoaded(page);
 
     await expect(goldButton(page, text.getPremium)).toBeVisible();
     await expect(
@@ -169,6 +181,7 @@ for (const { name, row, plan: planName, price, renews, store } of [
     const until = await givePremium(player.id, row);
 
     await page.goto("/premium");
+    await expectLoaded(page);
     await expect(
       page.getByRole("heading", { level: 2, name: text.yourPlan }),
     ).toBeVisible();
@@ -229,6 +242,8 @@ guestSigningIn(
       await page.goto("/premium?from=/arcade");
     }
 
+    await expectLoaded(page);
+
     await expect(
       page.getByText("Free for 7 days, then $29.99 a year until you cancel."),
     ).toBeVisible();
@@ -273,7 +288,9 @@ signedIn.describe("on the live site, while premium isn't on sale", () => {
       expect(await menuRows(page)).not.toContain(text.title);
 
       await page.goto("/premium");
-      await expect(page.getByText(en.notFound.body)).toBeVisible();
+      await expect(
+        page.getByText(en.notFound.body).filter({ visible: true }),
+      ).toBeVisible();
       await expect(page.getByText(text.yourPlan)).toHaveCount(0);
     },
   );
@@ -300,7 +317,9 @@ guest.describe("on the live site, while premium isn't on sale", () => {
       }
 
       await page.goto("/premium");
-      await expect(page.getByText(en.notFound.body)).toBeVisible();
+      await expect(
+        page.getByText(en.notFound.body).filter({ visible: true }),
+      ).toBeVisible();
     },
   );
 });
