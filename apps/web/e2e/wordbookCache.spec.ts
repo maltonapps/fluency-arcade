@@ -52,29 +52,23 @@ function wordbookLoads(page: Page) {
   return loads;
 }
 
-/** The top bar's BACK, to `to`: the hub, or the study hub from the Wordbook. */
-async function backToHub(page: Page, to = "/") {
+/** The top bar's BACK, to the hub. */
+async function backToHub(page: Page) {
   const back = page.getByRole("link", { name: en.nav.backAria, exact: true });
 
   await expectHydrated(back);
   await back.click();
-  await expect(page).toHaveURL(to);
-
-  if (to === "/") {
-    // The loaded hub, not its loading state: a card tapped as one replaces the other is lost (#1272).
-    await expect(accountChip(page)).toBeVisible();
-  }
+  await expect(page).toHaveURL("/");
+  // The loaded hub, not its loading state: a card tapped as one replaces the other is lost (#1272).
+  await expect(accountChip(page)).toBeVisible();
 }
 
-/** STUDY on the hub, then the study hub's WORDBOOK, once the Wordbook is ready. */
-async function study(page: Page) {
-  const link = page.getByRole("link", { name: new RegExp(en.nav.study) });
-
-  await expectHydrated(link);
-  await link.click();
-  await expect(page).toHaveURL("/study");
-
-  const wordbook = page.getByRole("link", { name: en.study.wordbook });
+/** The hub's WORDBOOK, once the Wordbook is ready. */
+async function wordbookFromHub(page: Page) {
+  const wordbook = page.getByRole("link", {
+    name: en.wordbook.title,
+    exact: true,
+  });
 
   await expectHydrated(wordbook);
   await wordbook.click();
@@ -98,7 +92,6 @@ test("the Wordbook stays cached until a game records words", async ({
   const loads = wordbookLoads(page);
 
   // Wordbook, the ARCADE page, back to the Wordbook.
-  await backToHub(page, "/study");
   await backToHub(page);
   const arcade = page.getByRole("link", { name: new RegExp(en.nav.arcade) });
 
@@ -106,11 +99,10 @@ test("the Wordbook stays cached until a game records words", async ({
   await arcade.click();
   await expect(page).toHaveURL("/arcade");
   await backToHub(page);
-  await study(page);
+  await wordbookFromHub(page);
   expect(loads).toEqual([]);
 
   // A practice duel with a miss, reached without a page load.
-  await backToHub(page, "/study");
   await backToHub(page);
   await choosePractice(page, "word-strike");
   await page.getByRole("button", { name: en.start }).click();

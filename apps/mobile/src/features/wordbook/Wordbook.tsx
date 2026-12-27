@@ -87,7 +87,6 @@ export function Wordbook({ packId }: { packId: string }) {
             <AreaHeader
               title={t("wordbook.title")}
               strip={colors.player}
-              back="/study"
               sound={false}
             />
             <Suspense fallback={<WordbookSkeleton />}>

@@ -37,8 +37,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * Study mode (#764, #1090), at `/study/session` under the study hub
- * (#1220): the shell is static, the top bar over the
+ * Study mode (#764, #1090), at `/study/session` (#1220): the shell is static, the top bar over the
  * options board's skeleton; the screen streams in once the chosen pack,
  * the account and its decks are read (ADR 0018).
  */

@@ -1,30 +1,18 @@
-import { useRouter } from "expo-router";
 import type { ReactNode } from "react";
-import {
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  useWindowDimensions,
-  View,
-} from "react-native";
+import { ScrollView, StyleSheet, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { AreaHeader } from "@/components/AreaHeader";
-import { PixelArt } from "@/components/ui/PixelArt";
 import { useTablet } from "@/lib/useTablet";
-import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
+import { BORDER, colors, pixelShadow } from "@/theme/theme";
 
-import { BOARD_SIZES, CHEVRON_ROWS } from "./boardArt";
+import { BOARD_SIZES } from "./boardArt";
 
 /** YOUR SESSION's width beside the board on a landscape tablet (the web's 340px). */
 const SESSION_WIDTH = 340;
 
-/** The narrowest phone whose bar has room for WORDBOOK's chevron beside PRACTISE in every language. */
-const CHEVRON_WIDTH = 390;
-
 /**
- * The board's screen: the top (BACK, PRACTISE, WORDBOOK, sound), the board,
+ * The board's screen: the top (BACK, PRACTISE, sound), the board,
  * and YOUR SESSION, the first card over ABOUT n MIN and START. On a tablet
  * that is a panel under the board or `beside` it; on a phone the card fills
  * the room under the board, and START stays at the bottom while the rest
@@ -51,8 +39,7 @@ export function BoardScreen({
       <AreaHeader
         title={t("study.practise")}
         strip={colors.player}
-        back="/study"
-        status={<WordbookLink />}
+        back="/wordbook"
       />
       {children}
       <ScrollView
@@ -70,34 +57,6 @@ export function BoardScreen({
       </ScrollView>
       {!tablet && <View style={styles.pinned}>{go}</View>}
     </>
-  );
-}
-
-/**
- * WORDBOOK in the top bar, beside the sound button: its chevron alone on a
- * phone, and nothing on a narrow one, where PRACTISE needs the room and the
- * Wordbook is one BACK away (#1404), as on the web.
- */
-function WordbookLink() {
-  const t = useTranslations();
-  const router = useRouter();
-  const { width } = useWindowDimensions();
-  const tablet = useTablet();
-
-  if (width < CHEVRON_WIDTH) {
-    return null;
-  }
-
-  return (
-    <Pressable
-      accessibilityRole="link"
-      accessibilityLabel={t("study.wordbook")}
-      onPress={() => router.push("/wordbook")}
-      style={({ pressed }) => [styles.wordbook, pressed && styles.pressed]}
-    >
-      {tablet && <Text style={styles.wordbookText}>{t("study.wordbook")}</Text>}
-      <PixelArt rows={CHEVRON_ROWS} px={2} color={colors.board} />
-    </Pressable>
   );
 }
 
@@ -119,22 +78,4 @@ const styles = StyleSheet.create({
   /** YOUR SESSION beside the board: a fixed column, as the web's `.session`. */
   panelBeside: { width: SESSION_WIDTH },
   pinned: { paddingTop: 12, paddingBottom: 4 },
-  wordbook: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 8,
-    minWidth: 44,
-    minHeight: 44,
-    paddingHorizontal: 12,
-    borderWidth: 3,
-    borderColor: colors.line,
-  },
-  pressed: { backgroundColor: colors.tile },
-  wordbookText: {
-    fontFamily: fonts.pixel,
-    fontSize: 13,
-    letterSpacing: 2,
-    color: colors.board,
-  },
 });

@@ -9,6 +9,7 @@ import {
   StoryHubCardWaiting,
 } from "../story/StoryHubCard";
 import { StoryIcon } from "../story/StoryIcons";
+import { LessonSquaresIcon } from "../study/DeckIcons";
 import { HubCard } from "./HubCard";
 import { storyInEveryCourse } from "./server/data/hub";
 
@@ -20,8 +21,8 @@ const PLAY_PATH = "M0 0h1v8h-1zM1 1h1v6h-1zM2 2h1v4h-1zM3 3h1v2h-1z";
 /**
  * The hub's cards (board LayoutCalmHub*): STORY first where the pack has
  * scenes (#594, St57AHub), then the play cards together, ARCADE and
- * `daily` (the daily challenge's card), then STUDY, which opens study
- * mode. Each card is an icon, a name and a chevron, with no line under the
+ * `daily` (the daily challenge's card), then LESSONS and WORDBOOK as a pair
+ * of half-size cards (#1416, round 79). Each card is an icon, a name and a chevron, with no line under the
  * name (Matt, #823). A page's fallback, with no pack or account yet, shows
  * the same cards, STORY waiting where every course of the shell's language
  * has scenes (#1134). The arrow keys move between the cards (`ArrowNav`).
@@ -35,11 +36,6 @@ export async function HubCards({
   hub?: { story: StoryHub | null };
 }) {
   const t = await getTranslations();
-  const study = {
-    className: n.cardStudy,
-    name: t("nav.study"),
-    icon: <BookIcon className={n.cardIcon} />,
-  };
   const storyIcon = <StoryIcon className={n.cardIcon} />;
   const storyWaiting = !hub && (await storyInEveryCourse(await getLocale()));
 
@@ -63,7 +59,20 @@ export async function HubCards({
         }
       />
       {daily}
-      <HubCard href="/study" {...study} />
+      <div className={n.cardPair}>
+        <HubCard
+          href="/study/lessons"
+          className={n.cardStudy}
+          name={t("lessons.title")}
+          icon={<LessonSquaresIcon className={n.cardIcon} />}
+        />
+        <HubCard
+          href="/wordbook"
+          className={n.cardStudy}
+          name={t("wordbook.title")}
+          icon={<BookIcon className={n.cardIcon} />}
+        />
+      </div>
     </ArrowNav>
   );
 }

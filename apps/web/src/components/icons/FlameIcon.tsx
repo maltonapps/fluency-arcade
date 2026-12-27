@@ -1,4 +1,4 @@
-/** The daily streak's pixel flame, in the accent colour with a pale core. */
+/** The daily streak's pixel flame, in the text colour with a pale core. */
 export function FlameIcon({ className }: { className?: string }) {
   return (
     <svg
