@@ -13,6 +13,7 @@ import {
   DailyRowFallback,
   FeedbackRow,
   LanguageRow,
+  PremiumRow,
 } from "./MenuRows";
 import { SoundMenuRow } from "./SoundMenuRow";
 
@@ -22,7 +23,7 @@ import a from "./account.module.css";
  * The account menu's contents (round 47, AcFinalMenu): the account's name,
  * on a phone the SOUND setting
  * (round 54), then shortcuts to the
- * Wordbook, the daily challenge, the language step and
+ * Wordbook, the daily challenge, the premium screen (#1434), the language step and
  * the account page, SEND FEEDBACK (#1109), then SIGN OUT. The Wordbook's
  * missed count and the DAILY row's state stream in after the page (#1162);
  * until then both rows stand without them, the same height.
@@ -65,6 +66,7 @@ export function AccountMenu({
       >
         <StatsRows stats={stats} wordbookHref={wordbookHref} />
       </Suspense>
+      <PremiumRow />
       <LanguageRow />
       <AccountRow />
       <FeedbackRow onClose={onFeedbackClose} />

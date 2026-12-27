@@ -548,6 +548,13 @@
   color: var(--ink);
 }
 
+.premiumIcon {
+  display: block;
+  flex: none;
+  width: calc(18px * var(--s));
+  height: calc(12px * var(--s));
+}
+
 .accountIcon {
   display: block;
   flex: none;
@@ -662,6 +669,11 @@
   .accountIcon {
     width: 18px;
     height: 21px;
+  }
+
+  .premiumIcon {
+    width: 22.5px;
+    height: 15px;
   }
 
   .soundIcon {

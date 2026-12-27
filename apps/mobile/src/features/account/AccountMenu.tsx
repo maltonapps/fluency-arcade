@@ -5,6 +5,7 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { FeedbackRow } from "@/features/feedback/FeedbackRow";
+import { PremiumRow } from "@/features/premium/PremiumRow";
 import { colors, fonts } from "@/theme/theme";
 
 import { AboutRow } from "./About";
@@ -17,7 +18,7 @@ import { SoundMenuRow } from "./SoundMenuRow";
 /**
  * The hub corner's menu (round 54, option B, R54BApp), in the web menu's
  * order: the account's name, SOUND with its OFF / ON switch, WORDBOOK,
- * DAILY, LANGUAGE with the chosen language, ACCOUNT, SEND FEEDBACK, then
+ * DAILY, PREMIUM while it is on sale, LANGUAGE with the chosen language, ACCOUNT, SEND FEEDBACK, then
  * the app's own ABOUT and SIGN OUT. SOUND leaves the menu open so the
  * player sees the switch change, and ABOUT opens its dialog over it; every
  * other row closes it and opens its screen, and signing out lands on
@@ -26,10 +27,13 @@ import { SoundMenuRow } from "./SoundMenuRow";
 export function AccountMenu({
   name,
   packId,
+  premiumShown,
   onClose,
 }: {
   name: string;
   packId: string;
+  /** Whether premium is on sale, so its row shows. */
+  premiumShown: boolean;
   onClose: () => void;
 }) {
   const t = useTranslations();
@@ -73,6 +77,7 @@ export function AccountMenu({
       <SoundMenuRow />
       <WordbookRow packId={packId} onPress={open("/wordbook")} />
       <DailyRow packId={packId} onPress={open("/daily")} />
+      {premiumShown && <PremiumRow onPress={open("/premium")} />}
       <LanguageRow packId={packId} onPress={open("/language")} />
       <AccountRow onPress={open("/account")} />
       <FeedbackRow onClose={onClose} />

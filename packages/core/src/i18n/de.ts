@@ -803,6 +803,66 @@ export const de = {
         "Zur Sicherheit: Melde dich ab und wieder an, dann lösche dein Konto.",
     },
   },
+  premium: {
+    title: "PREMIUM",
+    pageTitle: "Premium",
+    featuresAria: "Das bietet Premium",
+    features: {
+      noAds: { name: "KEINE WERBUNG", body: "Nichts zwischen deinen Spielen" },
+      dailyTraining: {
+        name: "TÄGLICHES TRAINING",
+        body: "10 Minuten für das, was dir schwerfällt",
+      },
+      weeklyReport: {
+        name: "WOCHENBERICHT",
+        body: "Was besser wurde, was nicht, was als Nächstes kommt",
+      },
+      fullerStats: {
+        name: "MEHR STATISTIK",
+        body: "Gesamte Zeit, Tempo und Schwachstellen",
+      },
+      extraStories: { name: "EXTRA-STORYS", body: "Jeden Monat neue" },
+      offlinePlay: {
+        name: "OFFLINE SPIELEN",
+        body: "Überall spielen, später abgleichen",
+      },
+      memorySettings: {
+        name: "WIEDERHOLUNGEN",
+        body: "Wähle, wie stark sie dich fordern",
+      },
+    },
+    plansAria: "Abo wählen",
+    yearly: "JÄHRLICH",
+    monthly: "MONATLICH",
+    bestValue: "GÜNSTIGER",
+    perYear: "{price} im Jahr",
+    perMonth: "{price} im Monat",
+    aMonth: "im Monat",
+    tryFree: "{days} TAGE GRATIS TESTEN",
+    getPremium: "PREMIUM HOLEN",
+    terms: {
+      trial: {
+        yearly: "{days} Tage gratis, dann {price} im Jahr, bis du kündigst.",
+        monthly: "{days} Tage gratis, dann {price} im Monat, bis du kündigst.",
+      },
+      noTrial: {
+        yearly: "{price} im Jahr. Verlängert sich, bis du kündigst.",
+        monthly: "{price} im Monat. Verlängert sich, bis du kündigst.",
+      },
+    },
+    restore: "Kauf wiederherstellen",
+    yourPlan: "DEIN ABO",
+    price: "PREIS",
+    renews: "VERLÄNGERT SICH",
+    ends: "ENDET",
+    paidThrough: "BEZAHLT ÜBER",
+    stores: {
+      apple: "App Store",
+      google: "Google Play",
+      web: "Website",
+    },
+    manage: "VERWALTEN",
+  },
   feedback: {
     formTitle: "FEEDBACK SENDEN",
     messageLabel: "Was ist passiert, oder was ist deine Idee?",
