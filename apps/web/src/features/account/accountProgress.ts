@@ -38,7 +38,7 @@ export const withBests = (
 ): AccountProgress =>
   progress.signedIn ? { ...progress, bests: { packId, scores } } : progress;
 
-/** The best score to show; null for a guest and while the pack's bests are unknown. */
+/** The best a finished score is offered against; null for a guest and while the pack's bests are unknown. */
 export function bestIn(
   progress: AccountProgress,
   packId: string,

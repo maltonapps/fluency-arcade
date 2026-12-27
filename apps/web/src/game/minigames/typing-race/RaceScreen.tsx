@@ -36,6 +36,7 @@ const TYPES_ANSWERS = { typesAnswers: true } as const;
 export function RaceScreen({
   pack,
   difficulty,
+  best,
   book,
   account,
   onMenu,
@@ -53,7 +54,7 @@ export function RaceScreen({
     toReady,
     type,
     enter,
-  } = useRace(pack, difficulty, book, point?.id);
+  } = useRace(pack, difficulty, best, book, point?.id);
   const tip = useKeyboardTip(
     TYPES_ANSWERS,
     answerLang(pack.meta.target),

@@ -33,7 +33,6 @@ import type { LanguagePack, Scene } from "@fluency-arcade/core/packs/types";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useEffectEvent, useReducer, useRef, useState } from "react";
 
-import { getBest } from "@/features/account/progress";
 import {
   loadDueOrOffline,
   loadMissedOrOffline,
@@ -78,6 +77,8 @@ export function useDuel(
   pack: LanguagePack,
   minigame: Minigame,
   opts: MinigameOptions,
+  /** The account's best in this pack and minigame, as the page read it; null for a guest, and for a duel that keeps none. */
+  best: number | null,
   practice: readonly string[] | null = null,
   daily: DailyRun | null = null,
   story: StoryRun | null = null,
@@ -86,8 +87,8 @@ export function useDuel(
   // Neither keeps a best score.
   const noBest = practising || daily != null || story != null;
   // Opens on the ready screen; START runs the countdown, then the first round.
-  const [state, dispatch] = useReducer(duelReducer, undefined, () =>
-    initialDuel(
+  const [state, dispatch] = useReducer(duelReducer, undefined, () => ({
+    ...initialDuel(
       story
         ? storyRound(pack, story.scene, 0, story.difficulty)
         : minigame.sampleRound(pack, opts),
@@ -98,18 +99,11 @@ export function useDuel(
         minigame: minigame.id,
       },
     ),
-  );
+    best,
+  }));
   const { save, retry } = useGameSave(dispatch);
   // Whether this duel's send to word history has finished (also true for a guest, which sends nothing).
   const [settled, setSettled] = useState(false);
-
-  // Best score for this pack + minigame; a practice duel has none.
-  useEffect(() => {
-    dispatch({
-      type: "loadBest",
-      best: noBest ? null : getBest(pack.meta.id, minigame.id),
-    });
-  }, [pack.meta.id, minigame.id, noBest]);
 
   // The duel's draw order; each duel, play again included, starts a fresh one.
   const drawRef = useRef<RoundDraw | null>(null);

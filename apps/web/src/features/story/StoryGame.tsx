@@ -63,6 +63,7 @@ export function StoryGame({
     { direction: "toTarget", difficulty: DEFAULT_DIFFICULTY },
     null,
     null,
+    null,
     { scene, difficulty },
   );
   const tip = useKeyboardTip(minigame, state.round.answerLang, start);

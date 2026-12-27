@@ -39,6 +39,8 @@ interface DuelProps {
   minigame: Minigame;
   direction: Direction;
   difficulty: Difficulty;
+  /** The account's best in this pack and minigame; null for a guest, a practice duel and the daily challenge. */
+  best: number | null;
   /** What an arcade run deals from (#1247), in place of the difficulty's tiers; absent for every other game and a drill. */
   book?: ArcadeBook;
   /** A practice duel's missed items, the only ones it draws; null for any other duel. */
@@ -86,6 +88,7 @@ export function Duel({
   minigame,
   direction,
   difficulty,
+  best,
   book,
   practice,
   daily = null,
@@ -99,7 +102,7 @@ export function Duel({
   const dealt = { direction, difficulty, arcade: book };
   const opts = duelOptions(minigame, pack, dealt);
   const { state, fuseLit, settled, start, retrySave, toReady, submit, spoken } =
-    useDuel(pack, minigame, opts, practice, daily);
+    useDuel(pack, minigame, opts, best, practice, daily);
 
   const tip = useKeyboardTip(minigame, state.round.answerLang, start);
 

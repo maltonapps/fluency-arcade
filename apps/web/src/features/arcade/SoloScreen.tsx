@@ -22,6 +22,7 @@ import {
   useMenuScreen,
 } from "../../components/MenuScreen";
 import { packVars } from "../../components/packVars";
+import { useScreenAccount } from "../../components/ScreenAccount";
 import { PortalRoot } from "../../components/ui/PortalRoot";
 import { Duel } from "../duel/Duel";
 import { StartHeld } from "../duel/ReadyStart";
@@ -68,7 +69,8 @@ function gameSettings(
  * at its ready screen from its ARCADE card, or a practice duel from the
  * hub's and study mode's practice links. BACK goes to the ARCADE page, or
  * to study mode for a drill it started.
- * It suspends until the pack's words arrive, inside the page's Suspense.
+ * It suspends until the pack's words and the account's bests arrive, inside
+ * the page's Suspense.
  */
 export function SoloScreen(props: {
   game: MinigameId;
@@ -92,6 +94,7 @@ function SoloView({
   const router = useRouter();
   const { pack: shell, account, openSignIn } = useMenuScreen();
   const pack = use(loadPack(shell.meta.id));
+  const bests = use(useScreenAccount().stats)?.bests ?? null;
   const minigame = getMinigame(game);
   const difficulty = useGameDifficulty(ownDifficultyGame(game)).value;
   const { direction } = useSoloSettings();
@@ -99,6 +102,8 @@ function SoloView({
   // The duel fits the visible height, so a phone keyboard doesn't push it off screen.
   const visible = useViewportHeight();
   const { run, practice } = useSoloView(pack, direction, missed);
+  // A drill keeps no best; an account with no score in the game yet has 0.
+  const best = practice == null && bests ? (bests[game] ?? 0) : null;
   // A drill deals its own items, not the arcade's.
   const arcade =
     practice == null && dealsArcadeWords(game) ? book.arcade : undefined;
@@ -121,6 +126,7 @@ function SoloView({
             minigame={minigame}
             direction={practice?.direction ?? direction}
             difficulty={difficulty}
+            best={best}
             book={arcade}
             practice={practice?.itemIds ?? null}
             onMenu={back}
@@ -133,6 +139,7 @@ function SoloView({
             key={`${game}-${String(run)}`}
             pack={pack}
             difficulty={difficulty}
+            best={best}
             book={arcade}
             account={account}
             onMenu={back}

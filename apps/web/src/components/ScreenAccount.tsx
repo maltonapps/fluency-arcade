@@ -19,7 +19,7 @@ const ScreenAccountContext = createContext<ScreenAccount | null>(null);
  * What a page's Suspense hole read on the server for every screen under it:
  * the chosen pack (ADR 0011) and the player's account, there in the first
  * render. The account's best scores also go to `progress` once they stream
- * in, which a duel reads when it starts and records new bests through.
+ * in, which a finished game's score is offered as a new best through.
  */
 export function ScreenProvider({
   packId,

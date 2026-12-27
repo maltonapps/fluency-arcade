@@ -53,6 +53,7 @@ export function DailyScreen({ day }: { day: string }) {
           minigame={dailyQuiz}
           direction={DAILY_OPTS.direction}
           difficulty={DAILY_OPTS.difficulty}
+          best={null}
           practice={null}
           daily={run}
           onMenu={() => void backToHub()}
