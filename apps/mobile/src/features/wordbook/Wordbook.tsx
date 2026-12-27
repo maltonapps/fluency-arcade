@@ -10,8 +10,14 @@ import {
   NO_FILTERS,
   type WordbookFilters,
 } from "@fluency-arcade/core/features/wordbook/wordbookFilter";
-import { Suspense, useState } from "react";
-import { ScrollView, View } from "react-native";
+import { useNavigation } from "expo-router";
+import { Suspense, useEffect, useEffectEvent, useState } from "react";
+import {
+  KeyboardAvoidingView,
+  ScrollView,
+  StyleSheet,
+  View,
+} from "react-native";
 import { useTranslations } from "use-intl";
 
 import { AreaHeader } from "@/components/AreaHeader";
@@ -44,54 +50,80 @@ const START: WordbookPlace = {
  * one scroll. Until the pack's words and the account's Wordbook are here, a
  * skeleton in that layout. Changing the kind, the search or a filter shows
  * each group's first rows again; a topic lists WORDS, as only words carry
- * topics. A PROGRESS count scrolls to its group.
+ * topics. A PROGRESS count scrolls to its group. The screen shrinks to stay
+ * above the keyboard, and scrolls the panel to its top as the keyboard opens
+ * and at each letter typed, since fewer results move the page: the search
+ * box and the first results stay in view (#1397).
  */
 export function Wordbook({ packId }: { packId: string }) {
   const t = useTranslations();
   const [place, setPlace] = useState(START);
   const { scroll, content, ...jump } = useGroupJump();
+  const { text } = place.filters;
+  const showSearch = useEffectEvent(jump.toList);
+  const navigation = useNavigation();
+
+  // After the new results are laid out.
+  useEffect(() => {
+    if (text !== "") {
+      showSearch();
+    }
+  }, [text]);
 
   return (
     <Screen>
-      <ScrollView ref={scroll} keyboardShouldPersistTaps="handled">
-        <View ref={content} style={wordbookStyles.page}>
-          <AreaHeader
-            title={t("wordbook.title")}
-            strip={colors.player}
-            inBar
-            back="/study"
-            sound={false}
-          />
-          <Suspense fallback={<WordbookSkeleton />}>
-            <Book
-              packId={packId}
-              place={place}
-              jump={jump}
-              onFilters={(filters) =>
-                setPlace({
-                  shown: FIRST_SHOWN,
-                  kind: kindWith(place.kind, filters),
-                  filters,
-                })
-              }
-              onKind={(kind) => {
-                if (kind !== place.kind) {
-                  setPlace({ ...place, shown: FIRST_SHOWN, kind });
-                }
-              }}
-              onMore={(label) =>
-                setPlace({
-                  ...place,
-                  shown: {
-                    ...place.shown,
-                    [label]: place.shown[label] + WORDBOOK.groupMore,
-                  },
-                })
-              }
+      <KeyboardAvoidingView behavior="padding" style={styles.fill}>
+        <ScrollView
+          ref={scroll}
+          keyboardShouldPersistTaps="handled"
+          onKeyboardDidShow={() => {
+            // Any screen's keyboard calls this, a game's on top of this one too.
+            if (navigation.isFocused()) {
+              jump.toList();
+            }
+          }}
+        >
+          <View ref={content} style={wordbookStyles.page}>
+            <AreaHeader
+              title={t("wordbook.title")}
+              strip={colors.player}
+              inBar
+              back="/study"
+              sound={false}
             />
-          </Suspense>
-        </View>
-      </ScrollView>
+            <Suspense fallback={<WordbookSkeleton />}>
+              <Book
+                packId={packId}
+                place={place}
+                jump={jump}
+                onFilters={(filters) =>
+                  setPlace({
+                    shown: FIRST_SHOWN,
+                    kind: kindWith(place.kind, filters),
+                    filters,
+                  })
+                }
+                onKind={(kind) => {
+                  if (kind !== place.kind) {
+                    setPlace({ ...place, shown: FIRST_SHOWN, kind });
+                  }
+                }}
+                onMore={(label) =>
+                  setPlace({
+                    ...place,
+                    shown: {
+                      ...place.shown,
+                      [label]: place.shown[label] + WORDBOOK.groupMore,
+                    },
+                  })
+                }
+              />
+            </Suspense>
+          </View>
+        </ScrollView>
+      </KeyboardAvoidingView>
     </Screen>
   );
 }
+
+const styles = StyleSheet.create({ fill: { flex: 1 } });

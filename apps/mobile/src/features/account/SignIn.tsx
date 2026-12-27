@@ -1,9 +1,17 @@
+import type { EmailPanel } from "@fluency-arcade/core/features/account/emailPanel";
 import { type ProviderId } from "@fluency-arcade/core/features/account/providers";
 import * as AppleAuthentication from "expo-apple-authentication";
 import { useRouter } from "expo-router";
 import { openBrowserAsync } from "expo-web-browser";
 import { type ReactNode, useState } from "react";
-import { Platform, ScrollView, StyleSheet, Text, View } from "react-native";
+import {
+  Platform,
+  ScrollView,
+  StyleSheet,
+  Text,
+  useWindowDimensions,
+  View,
+} from "react-native";
 import { useTranslations } from "use-intl";
 
 import { Screen } from "@/components/Screen";
@@ -46,6 +54,24 @@ const legalLink = (path: "/terms" | "/privacy") =>
       </Text>
     );
   };
+
+/** Below this width the title takes its smaller size. */
+const NARROW = 360;
+
+/** SIGN IN, or CREATE ACCOUNT while the form is `creating` one (#1397). */
+function Title({ creating }: { creating: boolean }) {
+  const t = useTranslations();
+  const { width } = useWindowDimensions();
+
+  return (
+    <Text
+      accessibilityRole="header"
+      style={[styles.title, width < NARROW && styles.titleNarrow]}
+    >
+      {creating ? t("account.email.titles.signUp") : t("account.panelTitle")}
+    </Text>
+  );
+}
 
 /** The consent line under the providers, with the Terms and the Privacy Policy linked. */
 function Consent() {
@@ -121,6 +147,10 @@ export function SignIn() {
   const router = useRouter();
   const [busy, setBusy] = useState<ProviderId | null>(null);
   const [failed, setFailed] = useState(false);
+  const [panel, setPanel] = useState<EmailPanel>({
+    mode: "signIn",
+    notice: null,
+  });
 
   const choose = async (
     provider: ProviderId,
@@ -160,9 +190,7 @@ export function SignIn() {
         keyboardShouldPersistTaps="handled"
         automaticallyAdjustKeyboardInsets
       >
-        <Text accessibilityRole="header" style={styles.title}>
-          {t("account.panelTitle")}
-        </Text>
+        <Title creating={panel.mode === "signUp"} />
         <Text style={styles.body}>{t("account.appPanelBody")}</Text>
         <View style={styles.providers}>
           {BUTTONS.map(({ provider, native }) => (
@@ -185,7 +213,7 @@ export function SignIn() {
           <Text style={styles.orText}>{t("account.email.or")}</Text>
           <View style={styles.orLine} />
         </View>
-        <EmailSignIn />
+        <EmailSignIn panel={panel} onPanel={setPanel} />
         <Consent />
       </ScrollView>
     </Screen>
@@ -203,6 +231,8 @@ const styles = StyleSheet.create({
     letterSpacing: 3,
     color: colors.board,
   },
+  // Japanese's CREATE ACCOUNT on one line at 320: it would break inside a word.
+  titleNarrow: { fontSize: 30 },
   body: { fontFamily: fonts.words, fontSize: 17, color: colors.board },
   // As wide as the fields and a pixel button's face inside its dark border.
   providers: { gap: 14, marginHorizontal: BORDER },

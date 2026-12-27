@@ -38,6 +38,7 @@ export type EmailNotice =
   | "tooShort"
   | "tooLong"
   | "badEmail"
+  | "noPassword"
   | "linkExpired"
   | "failed";
 
@@ -69,6 +70,32 @@ const NOTICE_OF_CODE: Partial<Record<string, EmailNotice>> = {
   PASSWORD_TOO_LONG: "tooLong",
   INVALID_EMAIL: "badEmail",
 };
+
+/**
+ * What the server takes as an email: Better Auth checks it with zod's
+ * `z.email()`, and this is its pattern, copied as zod stays out of the
+ * browser and the app (`packs/types.ts`). The unit test holds the two
+ * together.
+ */
+const EMAIL =
+  /^(?:[A-Za-z0-9_'+-]+\.)*[A-Za-z0-9_'+-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9-]*\.)+[A-Za-z]{2,}$/;
+
+/**
+ * What stops the form in `mode` before it is sent, or null: an empty or
+ * malformed email, then an empty password where the form has one (#1397).
+ * The server's own answer to these has no code the panel words.
+ */
+export function emailFormProblem(
+  mode: EmailMode,
+  email: string,
+  password: string,
+): EmailNotice | null {
+  if (!EMAIL.test(email.trim())) {
+    return "badEmail";
+  }
+
+  return mode !== "forgot" && password === "" ? "noPassword" : null;
+}
 
 /** Where a request that worked leaves the panel. */
 const DONE: Record<EmailMode, EmailPanel> = {

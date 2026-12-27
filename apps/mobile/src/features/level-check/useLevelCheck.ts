@@ -2,6 +2,7 @@ import { FLASHCARDS_ID } from "@fluency-arcade/core/config/game";
 import {
   askedScript,
   type Band,
+  FIRST_WHERE,
   firstStep,
   levelCheck,
   type LevelCheckAction,
@@ -9,20 +10,23 @@ import {
   SCRIPT_ANSWERS,
   type ScriptAnswer,
   WHERE_ANSWERS,
+  type WhereAnswer,
 } from "@fluency-arcade/core/features/level-check/levelCheck";
 import { loadPack } from "@fluency-arcade/core/packs/index";
 import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { randomUUID } from "expo-crypto";
 import { useNavigation, useRouter } from "expo-router";
-import { use, useReducer } from "react";
+import { use, useReducer, useState } from "react";
 
 import { saveGame } from "@/features/duel/accountSaves";
 import { opensScriptLesson } from "@/features/script/lessonPacks";
 import { useSettings } from "@/features/settings/SettingsProvider";
 import { wordbookQuery } from "@/features/wordbook/wordbookQueries";
+import { useDeviceBack } from "@/lib/useDeviceBack";
 import { useInFlight } from "@/lib/useInFlight";
 
 import { madeUpQuery } from "./levelQueries";
+import { firstOf, withBack } from "./stepHistory";
 import { knownWordsSave, opensTopics } from "./topicFlow";
 
 /**
@@ -32,7 +36,8 @@ import { knownWordsSave, opensTopics } from "./topicFlow";
  * topic bands proved and leaves (`leaving` meanwhile), `begin` starts the
  * bands at WHERE ARE YOU?'s answer (BRAND NEW: EASY and done), `readScript`
  * answers CAN YOU READ …? (NOT YET: as BRAND NEW, then the script lesson
- * where the pack has one, #1046). `onDone` follows every way out. Suspends until
+ * where the pack has one, #1046). Android's back goes to the step before,
+ * its answers kept, and leaves only from the first (#1397). `onDone` follows every way out. Suspends until
  * the pack's words and made-up words have loaded.
  */
 export function useLevelCheck(
@@ -48,14 +53,24 @@ export function useLevelCheck(
   const pack = use(loadPack(packId));
   const { data: madeUp } = useSuspenseQuery(madeUpQuery(packId));
   const deck = { pack, madeUp };
-  const [state, dispatch] = useReducer(
-    (s: LevelCheckState, a: LevelCheckAction) => levelCheck(deck, s, a),
+  const [{ now: state, before }, dispatch] = useReducer(
+    withBack<LevelCheckState, LevelCheckAction>(
+      (s, a) => levelCheck(deck, s, a),
+      ["toggle"],
+    ),
     pack,
-    firstStep,
+    (p) => firstOf(firstStep(p)),
   );
+  // WHERE ARE YOU?'s answer, kept here so it still shows when back returns to it.
+  const [where, setWhere] = useState<WhereAnswer>(FIRST_WHERE);
   const script = askedScript(pack);
   // TOPICS YOU KNOW? comes after the result on a pack that offers topics (#1039).
   const topicsFollow = opensTopics(pack);
+
+  // TOPICS YOU KNOW? goes back through its own steps first (`TopicCheck`).
+  useDeviceBack(before.length > 0 && state.step !== "topics", () =>
+    dispatch("back"),
+  );
 
   /** Sets the level found (none on SKIP) and leaves the check; nothing while a save is leaving, as on the web. */
   const finish = (level: number | null) => {
@@ -144,6 +159,8 @@ export function useLevelCheck(
     state,
     dispatch,
     script,
+    where,
+    setWhere,
     topicsFollow,
     leaving: leaving.busy !== null,
     finish,

@@ -872,6 +872,7 @@ export const en = {
         tooShort: "Use at least 8 characters.",
         tooLong: "That password is too long.",
         badEmail: "That isn't an email address.",
+        noPassword: "Type a password.",
         linkExpired: "That link has run out. Send a new one.",
         failed: "That didn't work. Try again.",
       },

@@ -77,6 +77,13 @@ describe("the level check's steps", () => {
     );
   });
 
+  it("starts the bands once, however often CONTINUE is pressed (#1397)", () => {
+    const begin = { type: "begin", band: 1, seed: "s" } as const;
+    const band = levelCheck(deck, { step: "where" }, begin);
+
+    assert.equal(levelCheck(deck, band, { ...begin, seed: "t" }), band);
+  });
+
   it("answers BRAND NEW after NOT YET: EASY, with no word check", () => {
     assert.equal(SCRIPT_ANSWERS.notYet, "brandNew");
     assert.equal(WHERE_ANSWERS[SCRIPT_ANSWERS.notYet], null);

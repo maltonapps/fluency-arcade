@@ -6,8 +6,11 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
+import { z } from "zod";
+
 import {
   afterEmailRequest,
+  emailFormProblem,
   isEmailMode,
   isProblem,
   keptPassword,
@@ -97,6 +100,54 @@ describe("afterEmailRequest", () => {
       mode: "signIn",
       notice: "failed",
     });
+  });
+});
+
+describe("emailFormProblem", () => {
+  it("names an empty or malformed email", () => {
+    for (const mode of ["signIn", "signUp", "forgot"] as const) {
+      for (const email of ["", "  ", "abc", "abc@", "abc@gmail", "a b@c.com"]) {
+        assert.equal(emailFormProblem(mode, email, "hunter22"), "badEmail");
+      }
+    }
+  });
+
+  it("names an empty password, after the email", () => {
+    assert.equal(emailFormProblem("signIn", "a@b.com", ""), "noPassword");
+    assert.equal(emailFormProblem("signUp", "a@b.com", ""), "noPassword");
+    assert.equal(emailFormProblem("signUp", "abc", ""), "badEmail");
+  });
+
+  it("asks no password of FORGOT PASSWORD?, which has no field for one", () => {
+    assert.equal(emailFormProblem("forgot", "a@b.com", ""), null);
+  });
+
+  it("sends a good email, spaces around it included, and leaves the password's length to the server", () => {
+    assert.equal(emailFormProblem("signIn", " a@b.com ", "x"), null);
+  });
+
+  it("takes exactly the emails the server takes", () => {
+    for (const email of [
+      "first.last+tag@mail.example.co.uk",
+      "o'neil_9@ex-ample.org",
+      "A@B.COM",
+      "a..b@c.com",
+      ".a@c.com",
+      "a.@c.com",
+      "a@b.c",
+      "a@-b.com",
+      "a@b..com",
+      "ä@b.com",
+      "a@bücher.de",
+      "a@b@c.com",
+      "a@gmail,com",
+    ]) {
+      assert.equal(
+        emailFormProblem("signUp", email, "hunter22") === null,
+        z.email().safeParse(email).success,
+        email,
+      );
+    }
   });
 });
 

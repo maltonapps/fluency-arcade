@@ -1,4 +1,5 @@
 import { GAME_NAME } from "@fluency-arcade/core/config/game";
+import { queryOptions } from "@tanstack/react-query";
 import {
   AndroidImportance,
   cancelAllScheduledNotificationsAsync,
@@ -8,7 +9,7 @@ import {
   scheduleNotificationAsync,
   setNotificationChannelAsync,
 } from "expo-notifications";
-import { Platform } from "react-native";
+import { Linking, Platform } from "react-native";
 
 import type { Reminders } from "./reminderMutation";
 
@@ -18,13 +19,23 @@ const CHANNEL = "daily-reminder";
 /** Where a tapped reminder opens the app. */
 export const REMINDER_URL = "/daily";
 
+/** Whether the phone lets the app notify now. It changes outside the app, so it is read again each time the app comes to the front (TanStack Query's focus). */
+export const allowedQuery = queryOptions({
+  queryKey: ["notifications-allowed"],
+  queryFn: async () => (await getPermissionsAsync()).granted,
+  networkMode: "always",
+});
+
 /**
- * Asks for permission to notify, only now, as NOTIFICATIONS is turned on:
- * true once it's granted. Asked again each time, so permission allowed in
- * Settings since counts; refused for good, it says false without a prompt.
+ * Asks for permission to notify, only now, as NOTIFICATIONS is turned on.
+ * Asked again each time, so permission allowed in Settings since counts.
+ * Refused for good, the phone shows no prompt: the app's page in its
+ * settings opens instead ("settings"), where the player can allow it (#1397).
  * Android shows its prompt only once the app has a channel.
  */
-export async function allowReminders(channelName: string): Promise<boolean> {
+export async function allowReminders(
+  channelName: string,
+): Promise<"allowed" | "refused" | "settings"> {
   try {
     if (Platform.OS === "android") {
       await setNotificationChannelAsync(CHANNEL, {
@@ -35,14 +46,20 @@ export async function allowReminders(channelName: string): Promise<boolean> {
 
     const now = await getPermissionsAsync();
 
-    if (now.granted || !now.canAskAgain) {
-      return now.granted;
+    if (now.granted) {
+      return "allowed";
     }
 
-    return (await requestPermissionsAsync()).granted;
+    if (!now.canAskAgain) {
+      await Linking.openSettings();
+
+      return "settings";
+    }
+
+    return (await requestPermissionsAsync()).granted ? "allowed" : "refused";
   } catch {
-    // The prompt couldn't open: the switch stays off.
-    return false;
+    // The prompt or the settings couldn't open: the switch stays off.
+    return "refused";
   }
 }
 

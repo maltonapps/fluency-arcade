@@ -1,8 +1,9 @@
 import { backToReady } from "@fluency-arcade/core/game/back";
 import type { Phase } from "@fluency-arcade/core/game/types";
-import { useEffect, useEffectEvent } from "react";
-import { BackHandler, Keyboard } from "react-native";
+import { Keyboard } from "react-native";
 import { useTranslations } from "use-intl";
+
+import { useDeviceBack } from "@/lib/useDeviceBack";
 
 /**
  * A game's BACK (#1175): in a game with `settings`, from a round or game
@@ -25,21 +26,8 @@ export function useGameBack(
     Keyboard.dismiss();
     toReady();
   };
-  const stepBackFromEffect = useEffectEvent(stepBack);
 
-  useEffect(() => {
-    if (!steps) {
-      return;
-    }
-
-    const sub = BackHandler.addEventListener("hardwareBackPress", () => {
-      stepBackFromEffect();
-
-      return true;
-    });
-
-    return () => sub.remove();
-  }, [steps]);
+  useDeviceBack(steps, stepBack);
 
   return steps
     ? { back: stepBack, label: t("nav.backToReadyAria") }

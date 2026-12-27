@@ -705,6 +705,7 @@ export const pl = {
         tooShort: "Użyj co najmniej 8 znaków.",
         tooLong: "To hasło jest za długie.",
         badEmail: "To nie jest adres e-mail.",
+        noPassword: "Wpisz hasło.",
         linkExpired: "Ten link wygasł. Wyślij nowy.",
         failed: "To się nie udało. Spróbuj ponownie.",
       },
