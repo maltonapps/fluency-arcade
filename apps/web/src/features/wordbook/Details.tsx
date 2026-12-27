@@ -52,7 +52,7 @@ export function Details({
 }) {
   const t = useTranslations();
   const lang = useLocale();
-  const reveal = useRevealOpen();
+  const drawer = useRevealOpen();
   // MORE › carries the list it was opened from, so the page's BACK returns to it.
   const list = listOf(useSearchParams().toString());
   const ready = detail === "failed" ? null : detail;
@@ -84,7 +84,7 @@ export function Details({
   ];
 
   return (
-    <div ref={reveal} className={w.drawer}>
+    <div {...drawer}>
       <div id={id} className={w.details}>
         <div className={c.card}>
           <div className={c.top}>
