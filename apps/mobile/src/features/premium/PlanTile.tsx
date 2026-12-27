@@ -41,7 +41,10 @@ export function PlanTile({
       ]}
     >
       <Text style={styles.planName}>{t(period)}</Text>
-      <Text style={styles.planPrice}>{prices[period]}</Text>
+      {/* A price too long for the tile is set smaller, never broken. */}
+      <Text numberOfLines={1} adjustsFontSizeToFit style={styles.planPrice}>
+        {prices[period]}
+      </Text>
       <Text style={styles.planMonth}>
         {period === "yearly"
           ? t("perMonth", { price: prices.yearlyPerMonth })

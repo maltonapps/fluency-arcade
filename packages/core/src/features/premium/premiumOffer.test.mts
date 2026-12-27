@@ -18,9 +18,50 @@ describe("planPrices", () => {
     assert.deepEqual(shown(planPrices("en")), ["$29.99", "$2.50", "$4.99"]);
   });
 
-  it("is written the language's own way", () => {
-    assert.deepEqual(shown(planPrices("de")), ["29,99 $", "2,50 $", "4,99 $"]);
-    assert.deepEqual(shown(planPrices("ko")), ["$29.99", "$2.50", "$4.99"]);
+  it("is written every interface language's own way, with a plain $", () => {
+    const before = ["$29.99", "$2.50", "$4.99"];
+    const after = ["29,99 $", "2,50 $", "4,99 $"];
+
+    for (const [lang, prices] of [
+      ["en", before],
+      ["ja", before],
+      ["ko", before],
+      ["zh", before],
+      ["de", after],
+      ["es", after],
+      ["fr", after],
+      ["pl", after],
+    ] as const) {
+      assert.deepEqual(shown(planPrices(lang)), prices, lang);
+    }
+  });
+
+  it("doesn't need narrowSymbol, which the app's engine reads as symbol", (t) => {
+    const { NumberFormat } = Intl;
+
+    // Hermes: a narrow symbol asked for is the usual one ("29,99 USD").
+    t.mock.method(
+      Intl,
+      "NumberFormat",
+      function hermes(lang: string, options: Intl.NumberFormatOptions) {
+        return new NumberFormat(lang, {
+          ...options,
+          currencyDisplay: "symbol",
+        });
+      },
+    );
+
+    for (const lang of ["es", "fr", "pl"] as const) {
+      assert.deepEqual(shown(planPrices(lang)), [
+        "29,99 $",
+        "2,50 $",
+        "4,99 $",
+      ]);
+    }
+
+    for (const lang of ["ko", "zh"] as const) {
+      assert.deepEqual(shown(planPrices(lang)), ["$29.99", "$2.50", "$4.99"]);
+    }
   });
 });
 
