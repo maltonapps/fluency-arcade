@@ -59,7 +59,7 @@ const isSlowWords = (v: unknown): v is SlowWords =>
 /** The parts a server from before them leaves out: TRIPS YOU UP (#1211), MIXED UP and RIGHT BUT SLOW (#1212). */
 type Later = "weakWay" | "mixedUp" | "slow";
 
-/** FOCUS TODAY but its later parts (`Later`). */
+/** What to work on but its later parts (`Later`). */
 const isTodayRest = (
   v: unknown,
 ): v is Omit<FocusToday, Later> & Partial<Record<Later, unknown>> =>
@@ -72,7 +72,7 @@ const isTodayRest = (
   (v.weakTopic === null || isWeakTopic(v.weakTopic));
 
 /**
- * FOCUS TODAY, a later part sent null, not at all, or in a shape this core
+ * What to work on, a later part sent null, not at all, or in a shape this core
  * doesn't know (a way a later release adds) read as none, so only that
  * part is left out; undefined when the rest doesn't read.
  */
@@ -89,7 +89,7 @@ function todayFromJson(v: unknown): FocusToday | undefined {
   };
 }
 
-/** FOCUS TODAY and PROGRESS as the mobile app's Wordbook route sends them; null when they don't read. */
+/** PROGRESS and the findings as the mobile app's Wordbook route sends them; null when they don't read. */
 export function boardsFromJson(v: unknown): WordbookBoards | null {
   if (!isRecord(v) || !Array.isArray(v.weeks) || !v.weeks.every(isWeek)) {
     return null;

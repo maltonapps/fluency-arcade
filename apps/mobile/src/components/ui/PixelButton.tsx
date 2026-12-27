@@ -5,7 +5,6 @@ import {
   StyleSheet,
   Text,
   type TextStyle,
-  View,
   type ViewStyle,
 } from "react-native";
 
@@ -15,9 +14,9 @@ import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 /**
  * The app's button: a hard-edged pixel block with an offset shadow.
  * `primary` is the gold action; `quiet` is an outlined control on the dark
- * grid, such as BACK. An `icon` goes before the label, such as PRACTISE's
- * play mark, or alone (PAUSE's bars); with a `detail` too, the two lines
- * stand together beside it (PRACTISE N DUE). A press clicks (ADR 0016), unless it is `silent`.
+ * grid, such as BACK. An `icon` goes before the label, such as STUDY's
+ * play mark, or alone (PAUSE's bars). A press clicks (ADR 0016), unless it is
+ * `silent`.
  */
 export function PixelButton({
   label,
@@ -54,24 +53,6 @@ export function PixelButton({
   hitSlop?: number;
 }) {
   const playSound = usePlaySound();
-  const lines = (
-    <>
-      {label != null && (
-        <Text
-          style={[
-            styles.label,
-            variant === "quiet" && styles.quietLabel,
-            labelStyle,
-          ]}
-        >
-          {label}
-        </Text>
-      )}
-      {detail != null && (
-        <Text style={[styles.detail, detailStyle]}>{detail}</Text>
-      )}
-    </>
-  );
 
   return (
     <Pressable
@@ -97,10 +78,19 @@ export function PixelButton({
       ]}
     >
       {icon}
-      {icon !== undefined && detail != null ? (
-        <View style={styles.lines}>{lines}</View>
-      ) : (
-        lines
+      {label != null && (
+        <Text
+          style={[
+            styles.label,
+            variant === "quiet" && styles.quietLabel,
+            labelStyle,
+          ]}
+        >
+          {label}
+        </Text>
+      )}
+      {detail != null && (
+        <Text style={[styles.detail, detailStyle]}>{detail}</Text>
       )}
     </Pressable>
   );
@@ -123,8 +113,6 @@ const styles = StyleSheet.create({
   quiet: { borderColor: colors.line },
   // The icon before the label, on one line.
   withIcon: { flexDirection: "row", gap: 10 },
-  // Shrinks beside the icon, so a long detail wraps inside the button.
-  lines: { flexShrink: 1, gap: 4 },
   // Pressed in: the block moves onto its shadow.
   pressed: { transform: [{ translateX: 2 }, { translateY: 2 }] },
   disabled: { opacity: 0.55 },

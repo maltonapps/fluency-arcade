@@ -50,6 +50,8 @@ const styles = StyleSheet.create({
     alignSelf: "flex-end",
     justifyContent: "center",
     gap: 10,
+    // A long label (GESAMTER FORTSCHRITT) wraps inside the board.
+    maxWidth: "100%",
     minHeight: 44,
     paddingHorizontal: 18,
     backgroundColor: colors.board,
@@ -63,6 +65,7 @@ const styles = StyleSheet.create({
     boxShadow: "none",
   },
   label: {
+    flexShrink: 1,
     fontFamily: fonts.pixelBold,
     fontSize: 14,
     letterSpacing: 2,

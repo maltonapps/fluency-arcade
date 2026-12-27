@@ -1,8 +1,7 @@
 /**
- * FOCUS TODAY's due today (#661): the DUE items PRACTISE asks, the way its
- * practice duel asks them, and about how long that takes. The server lists
- * the DUE items; the browser picks among the ones its search and filters
- * match.
+ * The DUE items the Wordbook's PRACTISE asks (#661), the way a practice duel
+ * asks them, and the account's average answer time. The server lists the
+ * DUE items; the apps work out the way from them (`practise.ts`).
  */
 import { WORDBOOK } from "../../config/game.ts";
 import type { AnswerRow, TimedAnswerRow } from "../../game/fsrs/dueCards.ts";
@@ -10,7 +9,6 @@ import { gapsByItem } from "../../game/minigames/gap-guard/gapGuardRounds.ts";
 import { practiceWords } from "../../game/minigames/word-strike/wordStrikeRounds.ts";
 import { askableGaps } from "../../packs/index.ts";
 import type { LanguagePack } from "../../packs/types.ts";
-import type { DueForecast } from "./dueForecast.ts";
 import { FOCUS_KINDS, type FocusKind, focusKindOf } from "./focusKinds.ts";
 import type { LabelledItem } from "./wordbookLabels.ts";
 
@@ -19,16 +17,6 @@ export type DueItem = {
   itemId: string;
   recall: number;
   missKind: FocusKind | null;
-};
-
-/** DUE TODAY's numbers, following the search and filters. */
-export type DueNow = {
-  /** The DUE count. */
-  count: number;
-  /** The due tomorrow count. */
-  tomorrow: number;
-  /** The DUE items, lowest recall chance first. */
-  items: DueItem[];
 };
 
 /** Items to practise, in practice order, and the way their practice duel asks them. */
@@ -169,18 +157,3 @@ export function answerTimeMs(
 /** ABOUT N MIN: `items` rounds at `answerMs` each, rounded up to whole minutes, at least 1. */
 export const practiceMinutes = (items: number, answerMs: number) =>
   Math.max(1, Math.ceil((items * answerMs) / 60_000));
-
-/** DUE TODAY's numbers: `due` and `forecast`, kept to the items the search and filters match (`matches`; null while they're off). */
-export function dueNow(
-  due: DueItem[],
-  forecast: DueForecast,
-  matches: readonly { itemId: string }[] | null,
-): DueNow {
-  const ids = matches && new Set(matches.map((m) => m.itemId));
-
-  return {
-    count: forecast.due,
-    tomorrow: forecast.tomorrow,
-    items: ids ? due.filter((d) => ids.has(d.itemId)) : due,
-  };
-}

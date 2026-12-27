@@ -3,8 +3,7 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useId } from "react";
 
-import b from "./boards.module.css";
-import w from "./wordbook.module.css";
+import f from "./findings.module.css";
 
 /** WEAKEST TOPIC (#1033): the topic's name over its SOLID words, and STUDY, which opens study mode on it (#1245). */
 export function WeakestTopic({
@@ -17,14 +16,14 @@ export function WeakestTopic({
   const name = t(`topics.names.${topic}`);
 
   return (
-    <div role="group" aria-labelledby={id} className={b.part}>
-      <h3 id={id} className={`${b.caption} ${b.partTitle}`}>
+    <div role="group" aria-labelledby={id} className={f.part}>
+      <h3 id={id} className={f.caption}>
         {t("wordbook.focus.weakTopicTitle")}
       </h3>
-      <div className={b.weakRow}>
-        <span className={b.weakTopic}>
-          <span className={b.weakName}>{name}</span>
-          <span className={b.weakSolid}>
+      <div className={f.weakRow}>
+        <span className={f.weakTopic}>
+          <span className={f.weakName}>{name}</span>
+          <span className={f.weakSolid}>
             {t("wordbook.focus.weakTopicSolid", { solid, total })}
           </span>
         </span>
@@ -33,7 +32,7 @@ export function WeakestTopic({
           aria-label={t("wordbook.focus.weakTopicStudyAria", {
             name: name.toLowerCase(),
           })}
-          className={`${w.gold} ${b.action}`}
+          className={f.action}
         >
           {t("study.study")}
         </Link>

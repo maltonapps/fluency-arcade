@@ -7,10 +7,13 @@ import type { ProgressWindow } from "@fluency-arcade/core/features/progress-page
 import { getPackShell, loadPack } from "@fluency-arcade/core/packs/index";
 import type { PackShell } from "@fluency-arcade/core/packs/types";
 import { getTranslations } from "next-intl/server";
+import type { ComponentProps } from "react";
 
 import { shownPackId } from "../language/packCookie";
 import { BreakdownTable } from "./BreakdownTable";
-import { ProgressView } from "./ProgressView";
+import { FindingsSkeleton } from "./FindingsSkeleton";
+import { ProgressFigures } from "./ProgressFigures";
+import { ProgressLanes } from "./ProgressLanes";
 
 import styles from "../duel/game.module.css";
 import p from "./progress.module.css";
@@ -56,61 +59,57 @@ export async function BreakdownSkeleton({
 }
 
 /**
- * The Progress page's figures while they load (round 73, option B, loading
- * board): the page itself with no figures, so every name and key is in
- * place, the rings are tracks and the numbers and lanes flat blocks.
- * `shell` is the static page's, before the pack and the URL are read: it
- * stands in its own `<main>`, over BREAKDOWN's skeleton (SKILL, as a first
- * visit), its first six rows: the grammar groups after them
- * differ by pack.
+ * The Progress page's head and rings while they load (round 73, option B,
+ * loading board): the page itself with no figures, so every name is in
+ * place, the rings are tracks and the numbers flat blocks. It has the
+ * page's status line.
  */
-export async function ProgressSkeleton({
-  language = null,
-  pack = getPackShell(shownPackId(null)),
-  window = "4w",
-  by = "skill",
-  shell = false,
-}: {
-  language?: string | null;
-  pack?: PackShell;
-  window?: ProgressWindow;
-  by?: ShownBreakdown;
-  shell?: boolean;
-}) {
+export async function FiguresSkeleton(
+  props: Omit<ComponentProps<typeof ProgressFigures>, "progress">,
+) {
   const t = await getTranslations();
 
-  const skeleton = (
+  return (
     <>
       <p className={styles.srOnly} role="status">
         {t("progressPage.loading")}
       </p>
       <div className={p.skeleton} inert>
-        <ProgressView
-          language={language}
-          pack={pack}
-          window={window}
-          by={by}
-          progress={null}
-        />
+        <ProgressFigures {...props} progress={null} />
       </div>
     </>
   );
+}
 
-  if (!shell) {
-    return skeleton;
-  }
+/** The lanes and PACK COVERAGE while they load, under `FiguresSkeleton`'s status line. */
+export function LanesSkeleton({ window }: { window: ProgressWindow }) {
+  return (
+    <div className={p.skeleton} inert>
+      <ProgressLanes window={window} progress={null} />
+    </div>
+  );
+}
+
+/**
+ * The static page's skeleton, before the pack and the URL are read, in its
+ * own `<main>`: every part's own, at 4 WEEKS and on SKILL, as a first
+ * visit, BREAKDOWN's with its first six rows: the grammar groups after them
+ * differ by pack.
+ */
+export async function ProgressShell() {
+  const packId = shownPackId(null);
+  const pack = getPackShell(packId);
 
   return (
     <main className={p.body}>
-      {skeleton}
+      <FiguresSkeleton language={null} pack={pack} window="4w" by="skill" />
+      <FindingsSkeleton />
+      <LanesSkeleton window="4w" />
       <BreakdownSkeleton
-        window={window}
-        by={by}
+        window="4w"
+        by="skill"
         pack={pack}
-        offered={{
-          ...offeredRows(await loadPack(shownPackId(null))),
-          groups: [],
-        }}
+        offered={{ ...offeredRows(await loadPack(packId)), groups: [] }}
         status={false}
       />
     </main>

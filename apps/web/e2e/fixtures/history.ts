@@ -1,15 +1,19 @@
 import { randomUUID } from "node:crypto";
 
 import type { MinigameId } from "@fluency-arcade/core/game/minigames/shared/ids";
-import type {
-  AnswerBy,
-  PromptKind,
-  Reason,
+import {
+  type AnswerBy,
+  mainMeaning,
+  type PromptKind,
+  type Reason,
 } from "@fluency-arcade/core/game/types";
 import gaps from "@fluency-arcade/core/packs/es-en/gaps.json";
 import grammar from "@fluency-arcade/core/packs/es-en/grammar.json";
 import phrases from "@fluency-arcade/core/packs/es-en/phrases.json";
 import words from "@fluency-arcade/core/packs/es-en/words.json";
+import { askableWords } from "@fluency-arcade/core/packs/index";
+import type { LanguagePack } from "@fluency-arcade/core/packs/types";
+import { sql } from "drizzle-orm";
 
 import { totalsByItem } from "../../src/features/wordbook/itemTotals";
 import * as schema from "../../src/server/schema";
@@ -168,7 +172,48 @@ export const sixWays = (
   { daysAgo, minigameId: "listening", rounds: [right(word)] },
 ];
 
-/** Stores the duels, oldest first, with their rounds and the item stats they add up to, in PACK unless another pack is given. */
+/**
+ * Duels in `pack` that find something for every part of TROUBLE WORDS and
+ * WEAK SPOTS: five words missed four days running into the target language,
+ * two of them given for each other, beside twenty known but slow the other
+ * way. The pack's shortest words, so each fits on one line.
+ */
+export function everyFinding(pack: LanguagePack): SeedDuel[] {
+  const words = askableWords(pack).sort(
+    (a, b) =>
+      a.target.length +
+      mainMeaning(a).length -
+      (b.target.length + mainMeaning(b).length),
+  );
+  const missed = words.slice(0, 5);
+  const [a, b, ...others] = missed;
+  const known = words.slice(5, 25);
+
+  return [4, 3, 2, 1].flatMap((daysAgo): SeedDuel[] => [
+    {
+      daysAgo,
+      answerBy: "type",
+      rounds: [
+        wrong(a, b.target),
+        wrong(b, a.target),
+        ...others.map((w) => wrong(w)),
+      ],
+    },
+    {
+      daysAgo,
+      direction: "toBase",
+      answerBy: "type",
+      rounds: known.map((w) => ({
+        ...right(w),
+        promptKind: "toBase",
+        given: mainMeaning(w),
+        answerMs: 3500,
+      })),
+    },
+  ]);
+}
+
+/** Stores the duels, oldest first, with their rounds and the item stats they add up to, in PACK unless another pack is given. A second call adds to the first: its duels are the later ones. */
 export async function seedHistory(
   userId: string,
   duels: SeedDuel[],
@@ -224,6 +269,24 @@ export async function seedHistory(
     ),
     testDb
       .insert(schema.itemStat)
-      .values(totalsByItem(played).map((t) => ({ userId, packId, ...t }))),
+      .values(totalsByItem(played).map((t) => ({ userId, packId, ...t })))
+      .onConflictDoUpdate({
+        target: [
+          schema.itemStat.userId,
+          schema.itemStat.packId,
+          schema.itemStat.itemId,
+          schema.itemStat.promptKind,
+        ],
+        // As the app adds a duel's totals (`addItemStats`, which is server-only).
+        set: {
+          right: sql`${schema.itemStat.right} + excluded.right`,
+          wrong: sql`${schema.itemStat.wrong} + excluded.wrong`,
+          timeouts: sql`${schema.itemStat.timeouts} + excluded.timeouts`,
+          streak: sql`case when excluded.last_missed_at is null then ${schema.itemStat.streak} + excluded.streak else excluded.streak end`,
+          lastOutcome: sql`excluded.last_outcome`,
+          lastSeenAt: sql`excluded.last_seen_at`,
+          lastMissedAt: sql`coalesce(excluded.last_missed_at, ${schema.itemStat.lastMissedAt})`,
+        },
+      }),
   ]);
 }

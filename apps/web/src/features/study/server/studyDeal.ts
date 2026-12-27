@@ -151,7 +151,7 @@ async function setIds(
   }
 }
 
-/** Each set's session size when the deal names none (an app build from before #1094): DUE and the Wordbook's decks `STUDY.dueSession`, NEW WORDS `STUDY.newSession`, a scene, MISSED and FOCUS TODAY's decks all of theirs. */
+/** Each set's session size when the deal names none (an app build from before #1094): DUE and the Wordbook's decks `STUDY.dueSession`, NEW WORDS `STUDY.newSession`, a scene, MISSED and WEAK SPOTS' decks all of theirs. */
 const SET_SIZES = {
   due: STUDY.dueSession,
   new: STUDY.newSession,

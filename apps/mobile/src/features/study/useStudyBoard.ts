@@ -30,7 +30,7 @@ import { useAskedChoices } from "./useAskedChoices";
 /**
  * The deck a link opened study mode on, as on the web: SCENE, a story mode
  * scene's words (its STUDY step), or a game over's missed words (STUDY
- * MISSED, #966), LAST GAME's in place of the shelf's, or FOCUS TODAY's
+ * MISSED, #966), LAST GAME's in place of the shelf's, or WEAK SPOTS'
  * MIXED UP or RIGHT BUT SLOW (#1213), whose words the deal works out again.
  * Its name (the scene's, where the words were missed, or the deck's) and
  * what it deals as each exercise.
@@ -81,8 +81,8 @@ export function useStudyBoard(
     type: pickType,
     topic: (topic) => settings.setStudyTopic(packId, topic),
   });
-  // A link's own deck opens on ALL for the visit (`linkTopic`).
-  const visitTopic = linkTopic(linked !== null, asked.topic);
+  // The deck a link asks for opens on ALL for the visit (`linkTopic`).
+  const visitTopic = linkTopic(opening !== null, asked.topic);
   // Fixed as the screen opens, from the shelf, the topic and a link's TYPE,
   // so no other row's pick changes it.
   const [{ openedOn, openedTopic }] = useState(() => {

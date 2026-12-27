@@ -260,7 +260,7 @@ export function studyShelfFromJson(v: unknown): StudyShelf | null {
 
 /**
  * The linked deck the study shelf route adds when the app asks for
- * FOCUS TODAY's MIXED UP or RIGHT BUT SLOW (`?deck=mixed`, `?deck=slow`,
+ * WEAK SPOTS' MIXED UP or RIGHT BUT SLOW (`?deck=mixed`, `?deck=slow`,
  * #1213); null when a server from before it sends none, or it doesn't read.
  */
 export function focusDeckFromJson(v: unknown): StudyDeck | null {

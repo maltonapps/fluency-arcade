@@ -16,7 +16,7 @@ import { Wordbies } from "@/features/wordbies/Wordbies";
 import { askedParam } from "@/lib/askedParam";
 import { goBack } from "@/lib/goBack";
 
-/** The params FOCUS TODAY opens Wordbies with: TRIPS YOU UP's `direction` (#1211), or `difficulty` for typing (#1253). */
+/** The params WEAK SPOTS opens Wordbies with: TRIPS YOU UP's `direction` (#1211), or `difficulty` for typing (#1253). */
 type Params = Partial<Record<"direction" | "difficulty", string | string[]>>;
 
 /**

@@ -3,6 +3,7 @@ import {
   missedOfParams,
   studyMissedHref,
 } from "@fluency-arcade/core/features/study/missedLink";
+import { dueOpening } from "@fluency-arcade/core/features/study/studyBoard";
 import { studyDeckOf } from "@fluency-arcade/core/features/study/studyExercises";
 import { missedStudyIds } from "@fluency-arcade/core/features/study/studySets";
 import { offeredTopics } from "@fluency-arcade/core/game/minigames/shared/topicWords";
@@ -71,7 +72,8 @@ async function Shelf({
     loadPack(packId),
   ]);
 
-  // `?deck=due`, from the Wordbook's PRACTISE N DUE (#786): DECK opens on DUE.
+  // `?deck=due`, from the Wordbook's PRACTISE (#1414), opens on DUE when anything
+  // is due; `?deck=new`, its link with nothing due, picks its deck as with no link.
   // `link` is the address's own deck, not `linked`, which a refresh empties (#1315).
   return (
     <StudyScreen
@@ -84,14 +86,14 @@ async function Shelf({
       topics={offeredTopics(pack, "words")}
       shelf={shelf}
       linked={linked}
-      opening={linked ? linked.set : params.deck === "due" ? "due" : null}
+      opening={linked?.set ?? dueOpening(params.deck === "due", shelf)}
     />
   );
 }
 
 /**
  * The deck a link asks for: a game over's STUDY MISSED (`?missed=&from=`,
- * #925), the missed words the pack has, FOCUS TODAY's MIXED UP or RIGHT
+ * #925), the missed words the pack has, WEAK SPOTS' MIXED UP or RIGHT
  * BUT SLOW (`?deck=mixed`, `?deck=slow`, #1212), the account's words, or a
  * story mode scene's STUDY step (`?scene=`), the pack's scene if it has
  * that one. Null for none, or nothing to deal.

@@ -1,5 +1,5 @@
 /**
- * FOCUS TODAY's MIXED UP (#1212, rules from #591): the pairs of words the
+ * WEAK SPOTS' MIXED UP (#1212, rules from #591): the pairs of words the
  * player answers with each other, worked out from the last days of the
  * round log on read; nothing is stored.
  */

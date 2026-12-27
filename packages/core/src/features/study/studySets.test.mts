@@ -131,7 +131,7 @@ describe("troubleStudyIds", () => {
     assert.deepEqual(troubleStudyIds(pack, rows), ["b", "d", "c", "p1", "a"]);
   });
 
-  it("is more than FOCUS TODAY's five when there are more", () => {
+  it("is more than the Progress page's five when there are more", () => {
     const rows = ["a", "b", "c", "d", "e", "p1"].flatMap((id, i) =>
       answers(id, [W, W, W, W], i + 1),
     );

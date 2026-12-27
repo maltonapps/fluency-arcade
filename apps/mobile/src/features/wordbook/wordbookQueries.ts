@@ -24,7 +24,7 @@ import { api, ApiError } from "@/features/account/api";
 
 /**
  * The signed-in account's Wordbook in one pack: every item grouped by label,
- * with FOCUS TODAY and PROGRESS. The app shows each group's first rows and
+ * with PROGRESS and the findings. The app shows each group's first rows and
  * applies the search and filters itself, by the web's rules. Read again
  * when the app comes back to the front (`focusManager` in `_layout.tsx`), so
  * games played on the web show.

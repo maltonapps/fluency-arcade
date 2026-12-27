@@ -9,7 +9,7 @@ import { z } from "zod";
 /** The app keeps the shelf with TanStack Query; no other cache may keep an account's cards. */
 const PRIVATE = { "Cache-Control": "private, no-store" };
 
-/** `?deck=`: FOCUS TODAY's linked deck the app asks for (#1213), or none. */
+/** `?deck=`: WEAK SPOTS' linked deck the app asks for (#1213), or none. */
 const deckSchema = z.enum(FOCUS_SETS).optional();
 
 /**

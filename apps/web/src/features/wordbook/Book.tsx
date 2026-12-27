@@ -6,10 +6,7 @@ import {
   kindList,
   kindOfItem,
 } from "@fluency-arcade/core/features/wordbook/bookKinds";
-import {
-  bookForecast,
-  type DueForecast,
-} from "@fluency-arcade/core/features/wordbook/dueForecast";
+import { bookForecast } from "@fluency-arcade/core/features/wordbook/dueForecast";
 import { itemFacts } from "@fluency-arcade/core/features/wordbook/itemFacts";
 import {
   type Label,
@@ -17,7 +14,6 @@ import {
 } from "@fluency-arcade/core/features/wordbook/itemLabel";
 import { shownGroups } from "@fluency-arcade/core/features/wordbook/shownGroups";
 import type {
-  GroupedEntry,
   WordbookBoards,
   WordbookGroups,
 } from "@fluency-arcade/core/features/wordbook/wordbook";
@@ -26,10 +22,10 @@ import { findItem } from "@fluency-arcade/core/packs/index";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 
-import { Boards } from "./Boards";
 import { Groups } from "./Groups";
 import { ListHead } from "./ListHead";
 import { Empty, EmptyBook, LoadFailed, Message } from "./Messages";
+import { ProgressBoard } from "./ProgressBoard";
 import { useBook } from "./useBook";
 import { useWordbookNav, type WordbookNav } from "./useWordbookNav";
 import { WordbookLink } from "./WordbookLink";
@@ -37,24 +33,12 @@ import { groupAnchor } from "./wordbookUrl";
 
 import w from "./wordbook.module.css";
 
-/**
- * The due counts the boards show: every item's from the server, or the
- * matches' while the search or a filter is on; null while every item is
- * still on its way to filter.
- */
-function forecastOf(
-  book: WordbookGroups,
-  matches: GroupedEntry[] | "loading" | null,
-): DueForecast | null {
-  return matches === "loading" ? null : bookForecast(book, matches);
-}
-
 /** A label's group on this page. */
 const anchorOf = (label: Label) => `#${groupAnchor(label)}`;
 
 /**
- * No words yet: the boards (FOCUS TODAY's LESSONS among them, #1325) over the
- * empty list, which has its own LESSONS only when the boards didn't load.
+ * No words yet: NO WORDS YET with LESSONS (#1325) first, over PROGRESS at
+ * zero (round 79), left out when the boards didn't load.
  */
 function NoWords({
   book,
@@ -65,18 +49,17 @@ function NoWords({
 }) {
   return (
     <>
+      <div className={`${w.panel} ${w.panelFirst}`}>
+        <EmptyBook />
+      </div>
       {boards && (
-        <Boards
+        <ProgressBoard
           counts={book.counts}
           countHref={anchorOf}
-          forecast={forecastOf(book, null)}
-          matches={null}
+          tomorrow={book.tomorrow}
           boards={boards}
         />
       )}
-      <div className={w.panel}>
-        <EmptyBook lessons={!boards} />
-      </div>
     </>
   );
 }
@@ -103,11 +86,11 @@ function NoMatches({ nav }: { nav: WordbookNav }) {
 
 /**
  * One account's Wordbook in one pack, as the URL names it (`wordbookHref`),
- * streamed in from the server: FOCUS TODAY and PROGRESS over one panel, the
+ * streamed in from the server: PROGRESS over one panel, the
  * WORDS / PHRASES switch, search and FILTER over the chosen kind's items
  * grouped by label (`kindList`). Every change is the URL (`useWordbookNav`);
  * the rows are the server's, or the browser's matches of every item through
- * the search and filters (`shownGroups`). The boards cover both kinds.
+ * the search and filters (`shownGroups`). PROGRESS covers both kinds.
  */
 export function Book({
   book,
@@ -115,7 +98,7 @@ export function Book({
 }: {
   /** Null for a failed read. */
   book: KindBook | null;
-  /** FOCUS TODAY and PROGRESS; null for a failed read, which leaves them out. */
+  /** PROGRESS's weeks and DUE items; null for a failed read, which leaves them out. */
   boards: WordbookBoards | null;
 }) {
   const { pack } = useBook();
@@ -140,7 +123,7 @@ export function Book({
     kindOfItem(findItem(pack, itemId)),
   );
   const { groups, matches: found } = shownGroups(list, asked);
-  // Every match of both kinds, for the boards: null when not filtering,
+  // Every match of both kinds, for PROGRESS: null when not filtering,
   // "loading" until every item has arrived to filter.
   const matches =
     isFiltering(filters) && !nav.listed
@@ -160,11 +143,12 @@ export function Book({
   return (
     <>
       {boards && (
-        <Boards
+        <ProgressBoard
           counts={book.counts}
           countHref={countHref}
-          forecast={forecastOf(book, matches)}
-          matches={matches === "loading" ? null : matches}
+          tomorrow={
+            matches === "loading" ? null : bookForecast(book, matches).tomorrow
+          }
           boards={boards}
         />
       )}

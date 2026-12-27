@@ -62,7 +62,7 @@ function hasCard(pack: LanguagePack, itemId: string) {
 
 /**
  * TROUBLE WORDS (#778): every item the Wordbook calls a trouble word
- * (`troubleWords`, with no top-5 cap), worst first as FOCUS TODAY ranks
+ * (`troubleWords`, with no top-5 cap), worst first as the Progress page ranks
  * them, kept to what a flashcard shows. In every prompt kind, so either
  * direction deals them.
  */
@@ -129,16 +129,16 @@ export const SHELF_SETS = [
   "solid",
 ] as const;
 
-/** FOCUS TODAY's linked decks (#1212): MIXED UP's and RIGHT BUT SLOW's, opened by their STUDY at `?deck=mixed` and `?deck=slow`. */
+/** WEAK SPOTS' linked decks (#1212): MIXED UP's and RIGHT BUT SLOW's, opened by their STUDY at `?deck=mixed` and `?deck=slow`. */
 export const FOCUS_SETS = ["mixed", "slow"] as const;
 export type FocusSet = (typeof FOCUS_SETS)[number];
 
-/** A study link's `deck` param read as FOCUS TODAY's deck it names; null for any other, or none. */
+/** A study link's `deck` param read as WEAK SPOTS' deck it names; null for any other, or none. */
 export const focusSetOfParam = (
   deck: string | string[] | undefined,
 ): FocusSet | null => FOCUS_SETS.find((s) => s === deck) ?? null;
 
-/** The study sets the study screen shows as decks, in its order: the shelf's own, then the linked deck's (a link's SCENE or MISSED, or FOCUS TODAY's, `FOCUS_SETS`). */
+/** The study sets the study screen shows as decks, in its order: the shelf's own, then the linked deck's (a link's SCENE or MISSED, or WEAK SPOTS', `FOCUS_SETS`). */
 export const STUDY_SETS = [
   ...SHELF_SETS,
   "scene",

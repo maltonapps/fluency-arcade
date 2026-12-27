@@ -9,11 +9,11 @@ import { StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { PixelButton } from "@/components/ui/PixelButton";
+import { boardStyles } from "@/features/wordbook/boardStyles";
 import { useSpeaks } from "@/game/minigames/listening/useDeviceVoices";
 import { useInFlight } from "@/lib/useInFlight";
 
-import { boardStyles } from "./boardStyles";
-import { focusStyles } from "./focusStyles";
+import { findingsStyles } from "./findingsStyles";
 
 /**
  * Where each weak way's PLAY opens, as the web's, and the game its label
@@ -63,20 +63,20 @@ export function TripsYouUp({
   // One run a press: a double tap would push the game twice.
   const opening = useInFlight<true>();
 
-  // Back on the Wordbook, PLAY opens the game again.
+  // Back on the Progress page, PLAY opens the game again.
   useFocusEffect(opening.stop);
 
   return (
-    <View style={focusStyles.part}>
+    <View style={findingsStyles.part}>
       <Text accessibilityRole="header" style={boardStyles.caption}>
         {t("wordbook.focus.tripsTitle")}
       </Text>
-      <View style={[focusStyles.weakRow, focusStyles.tripsRow]}>
-        <View style={focusStyles.weakTopic}>
-          <Text numberOfLines={2} style={focusStyles.weakName}>
+      <View style={[findingsStyles.weakRow, findingsStyles.longRow]}>
+        <View style={findingsStyles.weakTopic}>
+          <Text numberOfLines={2} style={findingsStyles.weakName}>
             {name.toUpperCase()}
           </Text>
-          <Text numberOfLines={2} style={focusStyles.weakSolid}>
+          <Text numberOfLines={2} style={findingsStyles.weakSolid}>
             {t(
               way === "typing"
                 ? "wordbook.focus.tripsTyping"
@@ -96,8 +96,8 @@ export function TripsYouUp({
               router.push(href);
             }
           }}
-          style={[focusStyles.action, styles.play]}
-          labelStyle={focusStyles.actionLabel}
+          style={[findingsStyles.action, styles.play]}
+          labelStyle={findingsStyles.actionLabel}
         />
       </View>
     </View>

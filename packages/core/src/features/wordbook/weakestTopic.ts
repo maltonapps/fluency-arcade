@@ -1,5 +1,5 @@
 /**
- * FOCUS TODAY's weakest topic (#1033): of the offered topics with a word
+ * WEAK SPOTS' weakest topic (#1033): of the offered topics with a word
  * answered, the one with the lowest share of its words SOLID, read from the
  * same topic words as the Progress page's TOPIC rows (#1003). Worked out from
  * the round log on read; nothing is stored.
