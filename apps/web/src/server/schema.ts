@@ -4,6 +4,10 @@
  * owned by an account (ADR 0006, ADR 0008 for word history); last the challenge ratings every account's answers move (ADR 0024).
  */
 import { ANSWER_BY } from "@fluency-arcade/core/config/game";
+import {
+  PREMIUM_PERIODS,
+  PREMIUM_STORES,
+} from "@fluency-arcade/core/features/premium/premium";
 import { RATINGS } from "@fluency-arcade/core/game/fsrs/cardOf";
 import type {
   Direction,
@@ -44,10 +48,6 @@ export const OUTCOMES = [
 ] as const satisfies readonly Reason[];
 /** How an account's recorded game was played: on its own (solo, daily, practice), against a bot (bot games were removed in #525; their old rows still read), or a story game (#594). */
 export const DUEL_MODES = ["solo", "bot", "story"] as const;
-/** What a premium subscription is paid by: the year or the month. */
-const PREMIUM_PLANS = ["yearly", "monthly"] as const;
-/** Where premium was bought: Apple's or Google's store in the app, or the website. */
-const PREMIUM_STORES = ["apple", "google", "web"] as const;
 /** The account's one free trial: not taken, running now, or over. */
 const PREMIUM_TRIALS = ["unused", "on", "used"] as const;
 
@@ -259,7 +259,7 @@ export const premium = pgTable("premium", {
   active: boolean("active").notNull(),
   /** When the paid time or free trial runs out. */
   until: timestamp("until").notNull(),
-  plan: text("plan", { enum: PREMIUM_PLANS }).notNull(),
+  plan: text("plan", { enum: PREMIUM_PERIODS }).notNull(),
   store: text("store", { enum: PREMIUM_STORES }).notNull(),
   /** False once cancelled: it ends at `until`. */
   renews: boolean("renews").notNull(),

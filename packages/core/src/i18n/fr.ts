@@ -813,6 +813,71 @@ export const fr = {
         "Par sécurité, déconnecte-toi et reconnecte-toi, puis supprime ton compte.",
     },
   },
+  premium: {
+    title: "PREMIUM",
+    pageTitle: "Premium",
+    featuresAria: "Ce que Premium comprend",
+    features: {
+      noAds: { name: "SANS PUBLICITÉ", body: "Rien entre tes parties" },
+      dailyTraining: {
+        name: "ENTRAÎNEMENT DU JOUR",
+        body: "10 minutes sur ce que tu rates",
+      },
+      weeklyReport: {
+        name: "BILAN DE LA SEMAINE",
+        body: "Les progrès, les reculs et la suite",
+      },
+      fullerStats: {
+        name: "PLUS DE STATISTIQUES",
+        body: "Tout l'historique, vitesse et points faibles",
+      },
+      extraStories: {
+        name: "HISTOIRES EN PLUS",
+        body: "De nouvelles chaque mois",
+      },
+      offlinePlay: {
+        name: "JEU HORS LIGNE",
+        body: "Joue partout, synchronise plus tard",
+      },
+      memorySettings: {
+        name: "RÉGLAGES DE MÉMOIRE",
+        body: "Choisis l'exigence des révisions",
+      },
+    },
+    plansAria: "Choisis une formule",
+    yearly: "ANNUEL",
+    monthly: "MENSUEL",
+    bestValue: "MEILLEUR PRIX",
+    perYear: "{price} par an",
+    perMonth: "{price} par mois",
+    aMonth: "par mois",
+    tryFree: "{days} JOURS GRATUITS",
+    getPremium: "PASSER À PREMIUM",
+    terms: {
+      trial: {
+        yearly:
+          "Gratuit pendant {days} jours, puis {price} par an jusqu'à ce que tu annules.",
+        monthly:
+          "Gratuit pendant {days} jours, puis {price} par mois jusqu'à ce que tu annules.",
+      },
+      noTrial: {
+        yearly: "{price} par an. Renouvelé jusqu'à ce que tu annules.",
+        monthly: "{price} par mois. Renouvelé jusqu'à ce que tu annules.",
+      },
+    },
+    restore: "Restaurer l'achat",
+    yourPlan: "TA FORMULE",
+    price: "PRIX",
+    renews: "RENOUVELÉ LE",
+    ends: "SE TERMINE LE",
+    paidThrough: "PAYÉ VIA",
+    stores: {
+      apple: "App Store",
+      google: "Google Play",
+      web: "Site web",
+    },
+    manage: "GÉRER",
+  },
   feedback: {
     formTitle: "ENVOYER UN AVIS",
     messageLabel: "Que s'est-il passé, ou quelle est ton idée ?",

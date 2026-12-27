@@ -972,6 +972,72 @@ export const en = {
         "For safety, sign out and sign in again, then delete your account.",
     },
   },
+  /** The premium screen and its row in the account menu (#1434). */
+  premium: {
+    title: "PREMIUM",
+    /** The browser tab's title. */
+    pageTitle: "Premium",
+    featuresAria: "What premium has",
+    /** What premium has: each feature's name, and what it means for the player. */
+    features: {
+      noAds: { name: "NO ADS", body: "Nothing between your games" },
+      dailyTraining: {
+        name: "DAILY TRAINING",
+        body: "10 minutes on what you get wrong",
+      },
+      weeklyReport: {
+        name: "WEEKLY REPORT",
+        body: "What improved, what slipped, what's next",
+      },
+      fullerStats: {
+        name: "FULLER STATS",
+        body: "All time, speed and weak spots",
+      },
+      extraStories: { name: "EXTRA STORIES", body: "New ones every month" },
+      offlinePlay: { name: "OFFLINE PLAY", body: "Play anywhere, sync later" },
+      memorySettings: {
+        name: "MEMORY SETTINGS",
+        body: "Choose how hard reviews push you",
+      },
+    },
+    plansAria: "Choose a plan",
+    yearly: "YEARLY",
+    monthly: "MONTHLY",
+    /** The badge on YEARLY. */
+    bestValue: "BEST VALUE",
+    perYear: "{price} a year",
+    perMonth: "{price} a month",
+    /** Under MONTHLY's price, which stands alone above it. */
+    aMonth: "a month",
+    tryFree: "TRY {days} DAYS FREE",
+    /** The gold button once the account has had its free trial. */
+    getPremium: "GET PREMIUM",
+    /** The line under the button for the picked plan: with the free trial, and once it is used. */
+    terms: {
+      trial: {
+        yearly: "Free for {days} days, then {price} a year until you cancel.",
+        monthly: "Free for {days} days, then {price} a month until you cancel.",
+      },
+      noTrial: {
+        yearly: "{price} a year. Renews until you cancel.",
+        monthly: "{price} a month. Renews until you cancel.",
+      },
+    },
+    /** The mobile app's: finds a subscription already paid for in the store. */
+    restore: "Restore purchase",
+    yourPlan: "YOUR PLAN",
+    price: "PRICE",
+    /** Before the day of the next payment, or, cancelled, the day premium ends. */
+    renews: "RENEWS",
+    ends: "ENDS",
+    paidThrough: "PAID THROUGH",
+    stores: {
+      apple: "App Store",
+      google: "Google Play",
+      web: "Website",
+    },
+    manage: "MANAGE",
+  },
   /**
    * Sentry's User Feedback form, opened from the account menu (ADR 0020).
    * Sentry reads these once when it starts, so they come from here, not a hook.

@@ -792,6 +792,66 @@ export const es = {
         "Por seguridad, cierra la sesión y vuelve a iniciarla; luego elimina tu cuenta.",
     },
   },
+  premium: {
+    title: "PREMIUM",
+    pageTitle: "Premium",
+    featuresAria: "Qué incluye Premium",
+    features: {
+      noAds: { name: "SIN ANUNCIOS", body: "Nada entre tus partidas" },
+      dailyTraining: {
+        name: "ENTRENO DIARIO",
+        body: "10 minutos con lo que más fallas",
+      },
+      weeklyReport: {
+        name: "INFORME SEMANAL",
+        body: "Qué mejoró, qué empeoró y qué sigue",
+      },
+      fullerStats: {
+        name: "MÁS ESTADÍSTICAS",
+        body: "Todo el historial, velocidad y puntos débiles",
+      },
+      extraStories: { name: "HISTORIAS EXTRA", body: "Nuevas cada mes" },
+      offlinePlay: {
+        name: "JUEGO SIN CONEXIÓN",
+        body: "Juega donde sea y sincroniza después",
+      },
+      memorySettings: {
+        name: "AJUSTES DE MEMORIA",
+        body: "Elige cuánto te exigen los repasos",
+      },
+    },
+    plansAria: "Elige un plan",
+    yearly: "ANUAL",
+    monthly: "MENSUAL",
+    bestValue: "MEJOR PRECIO",
+    perYear: "{price} al año",
+    perMonth: "{price} al mes",
+    aMonth: "al mes",
+    tryFree: "PRUEBA {days} DÍAS GRATIS",
+    getPremium: "HAZTE PREMIUM",
+    terms: {
+      trial: {
+        yearly: "Gratis {days} días, luego {price} al año hasta que canceles.",
+        monthly: "Gratis {days} días, luego {price} al mes hasta que canceles.",
+      },
+      noTrial: {
+        yearly: "{price} al año. Se renueva hasta que canceles.",
+        monthly: "{price} al mes. Se renueva hasta que canceles.",
+      },
+    },
+    restore: "Restaurar compra",
+    yourPlan: "TU PLAN",
+    price: "PRECIO",
+    renews: "SE RENUEVA",
+    ends: "TERMINA",
+    paidThrough: "PAGADO EN",
+    stores: {
+      apple: "App Store",
+      google: "Google Play",
+      web: "Sitio web",
+    },
+    manage: "GESTIONAR",
+  },
   feedback: {
     formTitle: "ENVIAR COMENTARIOS",
     messageLabel: "¿Qué pasó, o cuál es tu idea?",
