@@ -72,11 +72,16 @@ test("a sign answered right, one answered wrong, then game over with the words t
     gameOver(page).getByRole("button", { name: en.start }),
   ).toBeFocused();
   await expect(page.getByRole("heading", { name: en.toReview })).toBeVisible();
-  await expect(gameOver(page).getByText(lost.word).first()).toBeVisible();
+  // The first miss's row, not Stik's tip, which can have the word in it too (#1431).
+  const row = page
+    .getByRole("region", { name: en.toReview })
+    .getByRole("listitem")
+    .nth(0);
+
+  await expect(row).toBeVisible();
+  await expect(row).toContainText(lost.word);
   // The wrong pick is struck, and the fastest sign answered is named.
-  await expect(
-    gameOver(page).getByText(lost.options[lost.wrong]).first(),
-  ).toBeVisible();
+  await expect(row.locator("s")).toHaveText(lost.options[lost.wrong]);
   await expect(gameOver(page).getByText(/FASTEST SIGN/)).toBeVisible();
 });
 
