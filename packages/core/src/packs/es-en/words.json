@@ -10750,5 +10750,193 @@
     "tier": 2,
     "topics": ["body"],
     "wordType": "noun"
+  },
+  {
+    "id": "incluso.even",
+    "kind": "word",
+    "target": "incluso",
+    "base": ["even"],
+    "tier": 2,
+    "wordType": "other"
+  },
+  {
+    "id": "sobre-todo.above-all",
+    "kind": "word",
+    "target": "sobre todo",
+    "base": ["above all", "most of all"],
+    "tier": 3,
+    "wordType": "other"
+  },
+  {
+    "id": "encima.on-top",
+    "kind": "word",
+    "target": "encima",
+    "base": ["on top", "on top of it"],
+    "tier": 2,
+    "wordType": "other"
+  },
+  {
+    "id": "al-lado.beside",
+    "kind": "word",
+    "target": "al lado",
+    "base": ["beside", "next door"],
+    "tier": 2,
+    "topics": ["town"],
+    "wordType": "other"
+  },
+  {
+    "id": "por-eso.thats-why",
+    "kind": "word",
+    "target": "por eso",
+    "base": ["that's why", "for that reason"],
+    "tier": 2,
+    "wordType": "other"
+  },
+  {
+    "id": "la-carne-de-cerdo.pork",
+    "kind": "word",
+    "target": "la carne de cerdo",
+    "base": ["pork"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-alcohol.alcohol",
+    "kind": "word",
+    "target": "el alcohol",
+    "base": ["alcohol"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-papelera.wastepaper-bin",
+    "kind": "word",
+    "target": "la papelera",
+    "base": ["wastepaper bin", "litter bin"],
+    "tier": 3,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-cargador.charger",
+    "kind": "word",
+    "target": "el cargador",
+    "base": ["charger"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-cubo.bucket",
+    "kind": "word",
+    "target": "el cubo",
+    "base": ["bucket"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-partido.match-game",
+    "kind": "word",
+    "target": "el partido",
+    "base": ["match (a game)"],
+    "tier": 2,
+    "topics": ["free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-paciente.patient-doctor",
+    "kind": "word",
+    "target": "el paciente",
+    "targetAlt": ["la paciente"],
+    "base": ["patient (at a doctor's)"],
+    "tier": 3,
+    "topics": ["body", "work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-solución.solution",
+    "kind": "word",
+    "target": "la solución",
+    "base": ["solution"],
+    "tier": 2,
+    "wordType": "noun"
+  },
+  {
+    "id": "la-tecnología.technology",
+    "kind": "word",
+    "target": "la tecnología",
+    "base": ["technology"],
+    "tier": 2,
+    "wordType": "noun"
+  },
+  {
+    "id": "la-educación.education",
+    "kind": "word",
+    "target": "la educación",
+    "base": ["education"],
+    "tier": 2,
+    "wordType": "noun"
+  },
+  {
+    "id": "el-esfuerzo.effort",
+    "kind": "word",
+    "target": "el esfuerzo",
+    "base": ["effort"],
+    "tier": 3,
+    "wordType": "noun"
+  },
+  {
+    "id": "la-actitud.attitude",
+    "kind": "word",
+    "target": "la actitud",
+    "base": ["attitude"],
+    "tier": 3,
+    "wordType": "noun"
+  },
+  {
+    "id": "el-tema.topic",
+    "kind": "word",
+    "target": "el tema",
+    "base": ["topic", "subject (of a talk)"],
+    "tier": 2,
+    "wordType": "noun"
+  },
+  {
+    "id": "agradecer.to-thank",
+    "kind": "word",
+    "target": "agradecer",
+    "base": ["to thank", "to be grateful for"],
+    "tier": 3,
+    "wordType": "verb"
+  },
+  {
+    "id": "desear.to-wish",
+    "kind": "word",
+    "target": "desear",
+    "base": ["to wish", "to desire"],
+    "tier": 2,
+    "wordType": "verb"
+  },
+  {
+    "id": "amargo.bitter",
+    "kind": "word",
+    "target": "amargo",
+    "targetAlt": ["amarga"],
+    "base": ["bitter"],
+    "tier": 3,
+    "topics": ["food"],
+    "wordType": "adjective"
+  },
+  {
+    "id": "cuidadoso.careful",
+    "kind": "word",
+    "target": "cuidadoso",
+    "targetAlt": ["cuidadosa"],
+    "base": ["careful"],
+    "tier": 3,
+    "wordType": "adjective"
   }
 ]

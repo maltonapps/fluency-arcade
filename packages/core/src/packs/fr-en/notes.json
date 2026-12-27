@@ -1344,5 +1344,37 @@
   {
     "itemId": "l'expérience.experience",
     "note": "Une expérience is an experience, and also a science experiment."
+  },
+  {
+    "itemId": "le-copain.friend",
+    "note": "Le copain is a friend, or a boyfriend; la copine is a friend or a girlfriend."
+  },
+  {
+    "itemId": "la-glace.ice",
+    "note": "La glace is ice, ice cream and a mirror."
+  },
+  {
+    "itemId": "la-langue.language",
+    "note": "La langue is the tongue in your mouth as well as a language."
+  },
+  {
+    "itemId": "terrible.terrible",
+    "note": "Terrible is awful; in casual speech c'est terrible can also mean great."
+  },
+  {
+    "itemId": "le-métier.trade",
+    "note": "Le métier is a trade or skilled job; le travail is work in general."
+  },
+  {
+    "itemId": "enregistrer.to-check-in-luggage",
+    "note": "Enregistrer also means to record or to save a file."
+  },
+  {
+    "itemId": "le-tapis.rug",
+    "note": "Le tapis is a rug; un tapis roulant is a conveyor belt or a treadmill."
+  },
+  {
+    "itemId": "la-caisse.checkout",
+    "note": "La caisse is the checkout; it also means a crate or a box."
   }
 ]

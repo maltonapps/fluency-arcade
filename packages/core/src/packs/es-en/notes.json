@@ -1209,5 +1209,41 @@
   {
     "itemId": "grueso.thick",
     "note": "Grueso is thick for solid things (a book, a wall); a thick liquid is espeso."
+  },
+  {
+    "itemId": "servir.to-serve",
+    "note": "Servir para means to be good for: Esto no sirve para nada (It's useless)."
+  },
+  {
+    "itemId": "saludar.to-greet",
+    "note": "Saludar is to greet someone (Saluda a tu tía); a greeting is un saludo."
+  },
+  {
+    "itemId": "facturar.to-check-in-luggage",
+    "note": "Facturar is to check in a bag at the airport; it also means to invoice a client."
+  },
+  {
+    "itemId": "el-efectivo.cash",
+    "note": "En efectivo means in cash; as an adjective, efectivo means effective."
+  },
+  {
+    "itemId": "el-cruce.crossroads",
+    "note": "Un cruce is any road junction; a pedestrian crossing is un paso de peatones."
+  },
+  {
+    "itemId": "la-acera.pavement",
+    "note": "La acera is the pavement beside a road; la calle is the road itself."
+  },
+  {
+    "itemId": "guapo.handsome",
+    "note": "Guapo is good-looking, mostly said of people (guapa for a woman); for things, bonito."
+  },
+  {
+    "itemId": "en-cuanto.as-soon-as",
+    "note": "En cuanto takes the subjunctive for the future: En cuanto llegues, llámame."
+  },
+  {
+    "itemId": "el-fregadero.sink",
+    "note": "El fregadero is the kitchen sink; a bathroom sink is el lavabo."
   }
 ]

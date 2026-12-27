@@ -12213,5 +12213,284 @@
     "tier": 3,
     "topics": ["town"],
     "wordType": "noun"
+  },
+  {
+    "id": "一点儿.a-little",
+    "kind": "word",
+    "target": "一点儿",
+    "reading": "yìdiǎnr",
+    "base": ["a little", "a bit"],
+    "tier": 3,
+    "wordType": "other"
+  },
+  {
+    "id": "从不.never",
+    "kind": "word",
+    "target": "从不",
+    "reading": "cóngbù",
+    "base": ["never"],
+    "tier": 3,
+    "wordType": "other"
+  },
+  {
+    "id": "很快.soon",
+    "kind": "word",
+    "target": "很快",
+    "reading": "hěn kuài",
+    "base": ["soon", "very quickly"],
+    "tier": 3,
+    "wordType": "other"
+  },
+  {
+    "id": "婴儿.baby",
+    "kind": "word",
+    "target": "婴儿",
+    "reading": "yīng'ér",
+    "base": ["baby"],
+    "tier": 3,
+    "topics": ["people"],
+    "wordType": "noun"
+  },
+  {
+    "id": "公寓.flat",
+    "kind": "word",
+    "target": "公寓",
+    "reading": "gōngyù",
+    "base": ["flat (a home)", "apartment"],
+    "tier": 3,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "天花板.ceiling",
+    "kind": "word",
+    "target": "天花板",
+    "reading": "tiānhuābǎn",
+    "base": ["ceiling"],
+    "tier": 3,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "地毯.carpet",
+    "kind": "word",
+    "target": "地毯",
+    "reading": "dìtǎn",
+    "base": ["carpet"],
+    "tier": 3,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "烤箱.oven",
+    "kind": "word",
+    "target": "烤箱",
+    "reading": "kǎoxiāng",
+    "base": ["oven"],
+    "tier": 3,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "平底锅.frying-pan",
+    "kind": "word",
+    "target": "平底锅",
+    "reading": "píngdǐguō",
+    "base": ["frying pan"],
+    "tier": 3,
+    "topics": ["home", "food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "充电器.charger",
+    "kind": "word",
+    "target": "充电器",
+    "reading": "chōngdiànqì",
+    "base": ["charger"],
+    "tier": 3,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "黄油.butter",
+    "kind": "word",
+    "target": "黄油",
+    "reading": "huángyóu",
+    "base": ["butter"],
+    "tier": 3,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "油.cooking-oil",
+    "kind": "word",
+    "target": "油",
+    "reading": "yóu",
+    "base": ["oil (for cooking)"],
+    "tier": 3,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "葡萄酒.wine",
+    "kind": "word",
+    "target": "葡萄酒",
+    "reading": "pútaojiǔ",
+    "base": ["wine"],
+    "tier": 3,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "木头.wood",
+    "kind": "word",
+    "target": "木头",
+    "reading": "mùtou",
+    "base": ["wood (the material)"],
+    "tier": 3,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "厨师.chef",
+    "kind": "word",
+    "target": "厨师",
+    "reading": "chúshī",
+    "base": ["chef", "cook (a professional)"],
+    "tier": 3,
+    "topics": ["work", "food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "导演.film-director",
+    "kind": "word",
+    "target": "导演",
+    "reading": "dǎoyǎn",
+    "base": ["film director", "director (of a film)"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "国王.king",
+    "kind": "word",
+    "target": "国王",
+    "reading": "guówáng",
+    "base": ["king"],
+    "tier": 3,
+    "topics": ["people"],
+    "wordType": "noun"
+  },
+  {
+    "id": "王子.prince",
+    "kind": "word",
+    "target": "王子",
+    "reading": "wángzǐ",
+    "base": ["prince"],
+    "tier": 3,
+    "topics": ["people"],
+    "wordType": "noun"
+  },
+  {
+    "id": "切.to-cut",
+    "kind": "word",
+    "target": "切",
+    "reading": "qiē",
+    "base": ["to cut (with a knife)"],
+    "tier": 3,
+    "topics": ["food"],
+    "wordType": "verb"
+  },
+  {
+    "id": "爬.to-climb",
+    "kind": "word",
+    "target": "爬",
+    "reading": "pá",
+    "base": ["to climb"],
+    "tier": 3,
+    "wordType": "verb"
+  },
+  {
+    "id": "藏.to-hide",
+    "kind": "word",
+    "target": "藏",
+    "reading": "cáng",
+    "base": ["to hide (something away)"],
+    "tier": 3,
+    "wordType": "verb"
+  },
+  {
+    "id": "烧.to-burn",
+    "kind": "word",
+    "target": "烧",
+    "reading": "shāo",
+    "base": ["to burn"],
+    "tier": 3,
+    "wordType": "verb"
+  },
+  {
+    "id": "摔倒.to-fall-over",
+    "kind": "word",
+    "target": "摔倒",
+    "reading": "shuāidǎo",
+    "base": ["to fall over"],
+    "tier": 3,
+    "topics": ["body"],
+    "wordType": "verb"
+  },
+  {
+    "id": "承认.to-admit",
+    "kind": "word",
+    "target": "承认",
+    "reading": "chéngrèn",
+    "base": ["to admit"],
+    "tier": 3,
+    "wordType": "verb"
+  },
+  {
+    "id": "消失.to-disappear",
+    "kind": "word",
+    "target": "消失",
+    "reading": "xiāoshī",
+    "base": ["to disappear"],
+    "tier": 3,
+    "wordType": "verb"
+  },
+  {
+    "id": "逃跑.to-run-away",
+    "kind": "word",
+    "target": "逃跑",
+    "reading": "táopǎo",
+    "base": ["to run away (escape)"],
+    "tier": 3,
+    "wordType": "verb"
+  },
+  {
+    "id": "辞职.to-resign",
+    "kind": "word",
+    "target": "辞职",
+    "reading": "cízhí",
+    "base": ["to resign (from a job)"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "verb"
+  },
+  {
+    "id": "不可能.impossible",
+    "kind": "word",
+    "target": "不可能",
+    "reading": "bù kěnéng",
+    "base": ["impossible"],
+    "tier": 3,
+    "wordType": "adjective"
+  },
+  {
+    "id": "可怕.scary",
+    "kind": "word",
+    "target": "可怕",
+    "reading": "kěpà",
+    "base": ["scary", "frightening"],
+    "tier": 3,
+    "wordType": "adjective"
   }
 ]

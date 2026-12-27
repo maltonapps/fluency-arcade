@@ -1229,5 +1229,105 @@
   {
     "itemId": "환승하다.transfer",
     "note": "환승하다 is to change lines: 2호선으로 환승해요. 갈아타다 is the everyday word."
+  },
+  {
+    "itemId": "하루.day",
+    "note": "하루 is one day as a span: 하루 종일 is all day long."
+  },
+  {
+    "itemId": "행동.behavior",
+    "note": "행동 is how someone acts or behaves; 활동 is being active, like club activities."
+  },
+  {
+    "itemId": "활동.activity",
+    "note": "활동 is activity, like 동아리 활동 (a club). 행동 is a single act or behaviour."
+  },
+  {
+    "itemId": "대회.competition",
+    "note": "대회 is a contest or big event: 노래 대회 is a singing contest."
+  },
+  {
+    "itemId": "작가.writer",
+    "note": "작가 is an author or an artist who makes works. 기자 is a journalist."
+  },
+  {
+    "itemId": "기자.reporter",
+    "note": "기자 writes news for papers, TV or the web. 작가 writes books."
+  },
+  {
+    "itemId": "상품.goods",
+    "note": "상품 is goods for sale in a shop. 제품 is something a maker produced."
+  },
+  {
+    "itemId": "제품.product",
+    "note": "제품 is a made product, like 전자 제품 (electronics). 상품 is goods for sale."
+  },
+  {
+    "itemId": "피부.skin",
+    "note": "피부 is the skin of the body. The skin or peel of a fruit is 껍질."
+  },
+  {
+    "itemId": "상처.wound",
+    "note": "상처 is a wound or a hurt, in the body or the heart: 마음의 상처."
+  },
+  {
+    "itemId": "주머니.pocket",
+    "note": "주머니 is a pocket or a small pouch. 호주머니 is the same pocket."
+  },
+  {
+    "itemId": "보험.insurance",
+    "note": "보험 is insurance: 보험에 들다 is to take out insurance."
+  },
+  {
+    "itemId": "짐.luggage",
+    "note": "짐 is luggage or any load to carry. 짐을 싸다 is to pack."
+  },
+  {
+    "itemId": "주민.resident",
+    "note": "주민 is a resident of an area: 지역 주민. 시민 is a citizen of a city."
+  },
+  {
+    "itemId": "교장.principal",
+    "note": "교장 is the head of a school; you call them 교장 선생님."
+  },
+  {
+    "itemId": "진실.truth",
+    "note": "진실 is the truth, what really is. 사실 is a fact."
+  },
+  {
+    "itemId": "하천.river",
+    "note": "하천 is the formal word for a river or stream. 강 is the everyday word."
+  },
+  {
+    "itemId": "소음.noise",
+    "note": "소음 is unwanted noise, like traffic. 소리 is sound in general."
+  },
+  {
+    "itemId": "외우다.memorize",
+    "note": "외우다 is to learn by heart: 단어를 외워요. 기억하다 is to remember."
+  },
+  {
+    "itemId": "기억하다.remember",
+    "note": "기억하다 is to remember. 외우다 is to learn something by heart."
+  },
+  {
+    "itemId": "건너다.cross",
+    "note": "건너다 is to cross a road or river: 길을 건너요."
+  },
+  {
+    "itemId": "귀엽다.cute",
+    "note": "귀엽다 is cute, for babies, pets and small things. Pretty is 예쁘다."
+  },
+  {
+    "itemId": "마침내.finally",
+    "note": "마침내 is finally, after a long wait: 마침내 도착했어요."
+  },
+  {
+    "itemId": "숲.forest",
+    "note": "숲 is a forest or woods. One tree is 나무."
+  },
+  {
+    "itemId": "배달하다.to-deliver",
+    "note": "배달하다 is to deliver food or goods to a home: 음식을 배달해요."
   }
 ]

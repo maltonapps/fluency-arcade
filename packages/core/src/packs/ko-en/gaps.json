@@ -6707,5 +6707,105 @@
     "answer": "정직한",
     "options": ["정직한", "넓은", "매운"],
     "topics": ["people", "shopping"]
+  },
+  {
+    "id": "gap.covered-with-blanket",
+    "kind": "gap",
+    "tests": "담요.blanket",
+    "sentence": "추워서 ___를 덮었어요.",
+    "translation": "It was cold, so I covered myself with a blanket.",
+    "answer": "담요",
+    "options": ["담요", "포크", "버터"],
+    "topics": ["home"]
+  },
+  {
+    "id": "gap.slept-in-bedroom",
+    "kind": "gap",
+    "tests": "침실.bedroom",
+    "sentence": "침대가 있는 ___에서 잤어요.",
+    "translation": "I slept in the bedroom with the bed.",
+    "answer": "침실",
+    "options": ["침실", "연기", "케이크"],
+    "topics": ["home"]
+  },
+  {
+    "id": "gap.flight-cancelled-storm",
+    "kind": "gap",
+    "tests": "폭풍.storm",
+    "sentence": "___ 때문에 비행기가 취소됐어요.",
+    "translation": "The flight was cancelled because of the storm.",
+    "answer": "폭풍",
+    "options": ["폭풍", "장난감", "농담"],
+    "topics": ["travel", "nature"]
+  },
+  {
+    "id": "gap.introduce-friend-to-parents",
+    "kind": "gap",
+    "tests": "소개하다.to-introduce",
+    "sentence": "친구를 부모님께 ___ 싶어요.",
+    "translation": "I want to introduce my friend to my parents.",
+    "answer": "소개하고",
+    "options": ["소개하고", "사라지고", "틀리고"],
+    "topics": ["people"]
+  },
+  {
+    "id": "gap.fish-is-fresh",
+    "kind": "gap",
+    "tests": "신선하다.fresh",
+    "sentence": "이 생선은 아주 ___.",
+    "translation": "This fish is very fresh.",
+    "answer": "신선해요",
+    "options": ["신선해요", "시끄러워요", "느려요"],
+    "topics": ["food", "shopping"]
+  },
+  {
+    "id": "gap.tells-funny-jokes",
+    "kind": "gap",
+    "tests": "농담.joke",
+    "sentence": "그는 재미있는 ___을 자주 해요.",
+    "translation": "He often tells funny jokes.",
+    "answer": "농담",
+    "options": ["농담", "침실", "월급"],
+    "topics": ["people"]
+  },
+  {
+    "id": "gap.counting-money",
+    "kind": "gap",
+    "tests": "세다.to-count",
+    "sentence": "저는 지금 돈을 ___ 있어요.",
+    "translation": "I'm counting money right now.",
+    "answer": "세고",
+    "options": ["세고", "사라지고", "나타나고"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.greet-teacher-first",
+    "kind": "gap",
+    "tests": "인사하다.to-greet",
+    "sentence": "아침에 선생님을 만나면 먼저 ___.",
+    "translation": "When I meet my teacher in the morning, I greet them first.",
+    "answer": "인사해요",
+    "options": ["인사해요", "사라져요", "틀려요"],
+    "topics": ["people"]
+  },
+  {
+    "id": "gap.hurt-elbow-fell",
+    "kind": "gap",
+    "tests": "팔꿈치.elbow",
+    "sentence": "넘어져서 ___를 다쳤어요.",
+    "translation": "I fell and hurt my elbow.",
+    "answer": "팔꿈치",
+    "options": ["팔꿈치", "포크", "담요"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.festival-in-summer",
+    "kind": "gap",
+    "tests": "축제.festival",
+    "sentence": "여름에 마을에서 ___가 열려요.",
+    "translation": "A festival is held in the village in summer.",
+    "answer": "축제",
+    "options": ["축제", "케이크", "담요"],
+    "topics": ["free-time", "town"]
   }
 ]

@@ -1446,5 +1446,77 @@
   {
     "itemId": "das-Schild.sign",
     "note": "Das Schild is a sign; der Schild is a shield. The article changes the meaning."
+  },
+  {
+    "itemId": "während.during",
+    "note": "Während is a preposition (während des Films) and a conjunction (während er isst)."
+  },
+  {
+    "itemId": "manche.some",
+    "note": "Manche means some but not all: manche Leute. Einige is a few."
+  },
+  {
+    "itemId": "zuletzt.last",
+    "note": "Zuletzt is last in order or at the end; letzte is the adjective: die letzte Seite."
+  },
+  {
+    "itemId": "klug.clever",
+    "note": "Klug is clever in a wise, sensible way; schlau is more cunning or quick."
+  },
+  {
+    "itemId": "vorhaben.to-intend",
+    "note": "Vorhaben is separable: Ich habe morgen viel vor. It means to plan to do."
+  },
+  {
+    "itemId": "einsteigen.to-get-on",
+    "note": "Einsteigen is to get on or in: in den Bus einsteigen. The opposite is aussteigen."
+  },
+  {
+    "itemId": "riechen.to-smell",
+    "note": "Riechen is both to sniff something and to give off a smell: Es riecht gut."
+  },
+  {
+    "itemId": "der-kurs.course",
+    "note": "Der Kurs is a course of lessons, like ein Deutschkurs. A course of a meal is der Gang."
+  },
+  {
+    "itemId": "die-strafe.punishment",
+    "note": "Die Strafe covers punishment and a fine: eine Strafe zahlen is to pay a fine."
+  },
+  {
+    "itemId": "anbieten.to-offer",
+    "note": "Anbieten is separable: Ich biete dir einen Kaffee an."
+  },
+  {
+    "itemId": "verzeihen.to-forgive",
+    "note": "Verzeihen is a bit formal. Verzeih mir is forgive me; for a quick sorry, Entschuldigung."
+  },
+  {
+    "itemId": "zeichnen.to-draw",
+    "note": "Zeichnen is to draw with pen or pencil; to paint with colour is malen."
+  },
+  {
+    "itemId": "putzen.to-clean",
+    "note": "Putzen is to clean by wiping or scrubbing: Zähne putzen, Fenster putzen."
+  },
+  {
+    "itemId": "klettern.to-climb",
+    "note": "Klettern uses hands and feet: auf einen Baum klettern. A hike is wandern."
+  },
+  {
+    "itemId": "das-schaufenster.shop-window",
+    "note": "Das Schaufenster is the shop's display window; ein Schaufensterbummel is window shopping."
+  },
+  {
+    "itemId": "rein.pure",
+    "note": "Rein is pure or clean. Short for herein it means in: Komm rein! is Come in!"
+  },
+  {
+    "itemId": "das-Geräusch.sound",
+    "note": "Das Geräusch is a sound or noise you hear; Lärm is loud, annoying noise."
+  },
+  {
+    "itemId": "die-zahl.number",
+    "note": "Die Zahl is a number as a figure or amount; die Nummer is one in a list or on a door."
   }
 ]

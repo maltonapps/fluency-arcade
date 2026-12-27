@@ -11474,5 +11474,274 @@
     "base": ["clever", "smart (intelligent)"],
     "tier": 3,
     "wordType": "adjective"
+  },
+  {
+    "id": "チョコレート.chocolate",
+    "kind": "word",
+    "target": "チョコレート",
+    "base": ["chocolate"],
+    "tier": 1,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "ジュース.juice",
+    "kind": "word",
+    "target": "ジュース",
+    "base": ["juice"],
+    "tier": 1,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "ワイン.wine",
+    "kind": "word",
+    "target": "ワイン",
+    "base": ["wine"],
+    "tier": 1,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "バター.butter",
+    "kind": "word",
+    "target": "バター",
+    "base": ["butter"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "毛布.blanket",
+    "kind": "word",
+    "target": "毛布",
+    "reading": "もうふ",
+    "base": ["blanket"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "シャワー.shower",
+    "kind": "word",
+    "target": "シャワー",
+    "base": ["shower"],
+    "tier": 1,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "フライパン.frying-pan",
+    "kind": "word",
+    "target": "フライパン",
+    "base": ["frying pan"],
+    "tier": 2,
+    "topics": ["home", "food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "充電器.charger",
+    "kind": "word",
+    "target": "充電器",
+    "reading": "じゅうでんき",
+    "base": ["charger"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "ランプ.lamp",
+    "kind": "word",
+    "target": "ランプ",
+    "base": ["lamp"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "週.week",
+    "kind": "word",
+    "target": "週",
+    "reading": "しゅう",
+    "base": ["week"],
+    "tier": 1,
+    "wordType": "noun"
+  },
+  {
+    "id": "日付.date-on-a-calendar",
+    "kind": "word",
+    "target": "日付",
+    "reading": "ひづけ",
+    "base": ["date (on a calendar)"],
+    "tier": 2,
+    "wordType": "noun"
+  },
+  {
+    "id": "高さ.height",
+    "kind": "word",
+    "target": "高さ",
+    "reading": "たかさ",
+    "base": ["height"],
+    "tier": 2,
+    "wordType": "noun"
+  },
+  {
+    "id": "年齢.age",
+    "kind": "word",
+    "target": "年齢",
+    "reading": "ねんれい",
+    "base": ["age (years old)"],
+    "tier": 2,
+    "topics": ["people"],
+    "wordType": "noun"
+  },
+  {
+    "id": "職業.occupation",
+    "kind": "word",
+    "target": "職業",
+    "reading": "しょくぎょう",
+    "base": ["occupation", "job (type of work)"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "間違い.mistake",
+    "kind": "word",
+    "target": "間違い",
+    "reading": "まちがい",
+    "base": ["mistake"],
+    "tier": 2,
+    "wordType": "noun"
+  },
+  {
+    "id": "運.luck",
+    "kind": "word",
+    "target": "運",
+    "reading": "うん",
+    "base": ["luck"],
+    "tier": 2,
+    "wordType": "noun"
+  },
+  {
+    "id": "チーム.team",
+    "kind": "word",
+    "target": "チーム",
+    "base": ["team"],
+    "tier": 2,
+    "topics": ["free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "敵.enemy",
+    "kind": "word",
+    "target": "敵",
+    "reading": "てき",
+    "base": ["enemy"],
+    "tier": 3,
+    "wordType": "noun"
+  },
+  {
+    "id": "女王.queen",
+    "kind": "word",
+    "target": "女王",
+    "reading": "じょおう",
+    "base": ["queen"],
+    "tier": 2,
+    "topics": ["people"],
+    "wordType": "noun"
+  },
+  {
+    "id": "王子.prince",
+    "kind": "word",
+    "target": "王子",
+    "reading": "おうじ",
+    "base": ["prince"],
+    "tier": 2,
+    "topics": ["people"],
+    "wordType": "noun"
+  },
+  {
+    "id": "ライオン.lion",
+    "kind": "word",
+    "target": "ライオン",
+    "base": ["lion"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "お腹が空く.to-get-hungry",
+    "kind": "word",
+    "target": "お腹が空く",
+    "reading": "おなかがすく",
+    "base": ["to get hungry", "to be hungry"],
+    "tier": 2,
+    "topics": ["food", "body"],
+    "wordType": "verb"
+  },
+  {
+    "id": "交換する.to-exchange",
+    "kind": "word",
+    "target": "交換する",
+    "reading": "こうかんする",
+    "base": ["to exchange (an item)"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "verb"
+  },
+  {
+    "id": "怖がる.to-be-afraid",
+    "kind": "word",
+    "target": "怖がる",
+    "reading": "こわがる",
+    "base": ["to be afraid", "to be scared"],
+    "tier": 3,
+    "wordType": "verb"
+  },
+  {
+    "id": "起こる.to-happen",
+    "kind": "word",
+    "target": "起こる",
+    "reading": "おこる",
+    "base": ["to happen", "to occur"],
+    "tier": 2,
+    "wordType": "verb"
+  },
+  {
+    "id": "快適.comfortable",
+    "kind": "word",
+    "target": "快適",
+    "reading": "かいてき",
+    "base": ["comfortable (pleasant to be in)"],
+    "tier": 3,
+    "wordType": "adjective"
+  },
+  {
+    "id": "可能.possible",
+    "kind": "word",
+    "target": "可能",
+    "reading": "かのう",
+    "base": ["possible"],
+    "tier": 3,
+    "wordType": "adjective"
+  },
+  {
+    "id": "空っぽ.empty",
+    "kind": "word",
+    "target": "空っぽ",
+    "reading": "からっぽ",
+    "base": ["empty (with nothing inside)"],
+    "tier": 3,
+    "wordType": "adjective"
+  },
+  {
+    "id": "残念ながら.unfortunately",
+    "kind": "word",
+    "target": "残念ながら",
+    "reading": "ざんねんながら",
+    "base": ["unfortunately"],
+    "tier": 3,
+    "wordType": "other"
   }
 ]

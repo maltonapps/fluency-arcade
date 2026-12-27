@@ -13588,5 +13588,195 @@
     "target": "schrecklich",
     "base": ["terrible"],
     "tier": 2
+  },
+  {
+    "id": "das-öl.oil",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "das Öl",
+    "base": ["oil (for cooking)"],
+    "tier": 2,
+    "topics": ["food"]
+  },
+  {
+    "id": "das-holz.wood",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "das Holz",
+    "base": ["wood (the material)"],
+    "tier": 2,
+    "topics": ["nature"]
+  },
+  {
+    "id": "das-werkzeug.tool",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "das Werkzeug",
+    "base": ["tool"],
+    "tier": 2,
+    "topics": ["home", "work"]
+  },
+  {
+    "id": "die-steckdose.socket",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "die Steckdose",
+    "base": ["socket (for a plug)"],
+    "tier": 2,
+    "topics": ["home"]
+  },
+  {
+    "id": "das-ladegerät.charger",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "das Ladegerät",
+    "base": ["charger"],
+    "tier": 2,
+    "topics": ["home", "shopping"]
+  },
+  {
+    "id": "die-pfanne.frying-pan",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "die Pfanne",
+    "base": ["frying pan"],
+    "tier": 2,
+    "topics": ["food", "home"]
+  },
+  {
+    "id": "der-ellbogen.elbow",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "der Ellbogen",
+    "base": ["elbow"],
+    "tier": 2,
+    "topics": ["body"]
+  },
+  {
+    "id": "der-bäcker.baker",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "der Bäcker",
+    "base": ["baker (person)"],
+    "tier": 2,
+    "topics": ["food", "work"]
+  },
+  {
+    "id": "der-fußgänger.pedestrian",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "der Fußgänger",
+    "base": ["pedestrian"],
+    "tier": 2,
+    "topics": ["town"]
+  },
+  {
+    "id": "der-autor.author",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "der Autor",
+    "base": ["author"],
+    "tier": 3,
+    "topics": ["work", "free-time"]
+  },
+  {
+    "id": "der-trainer.coach",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "der Trainer",
+    "base": ["coach (in sport)"],
+    "tier": 3,
+    "topics": ["free-time", "work"]
+  },
+  {
+    "id": "die-aufmerksamkeit.attention",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "die Aufmerksamkeit",
+    "base": ["attention"],
+    "tier": 3
+  },
+  {
+    "id": "die-einstellung.attitude",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "die Einstellung",
+    "base": ["attitude (way of thinking)"],
+    "tier": 3
+  },
+  {
+    "id": "die-wirkung.effect",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "die Wirkung",
+    "base": ["effect (result)"],
+    "tier": 3
+  },
+  {
+    "id": "die-gewohnheit.habit",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "die Gewohnheit",
+    "base": ["habit"],
+    "tier": 3
+  },
+  {
+    "id": "der-witz.joke",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "der Witz",
+    "base": ["joke"],
+    "tier": 2,
+    "topics": ["free-time"]
+  },
+  {
+    "id": "der-unterricht.lessons",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "der Unterricht",
+    "base": ["lessons (classes at school)", "teaching (lessons)"],
+    "tier": 3,
+    "topics": ["work"]
+  },
+  {
+    "id": "die-schulden.debts",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "die Schulden",
+    "base": ["debts (money owed)"],
+    "tier": 3,
+    "topics": ["shopping"]
+  },
+  {
+    "id": "verbrennen.to-burn",
+    "kind": "word",
+    "wordType": "verb",
+    "target": "verbrennen",
+    "base": ["to burn (be destroyed by fire)"],
+    "tier": 3
+  },
+  {
+    "id": "fangen.to-catch",
+    "kind": "word",
+    "wordType": "verb",
+    "target": "fangen",
+    "base": ["to catch (a moving thing)"],
+    "tier": 3
+  },
+  {
+    "id": "verbessern.to-improve",
+    "kind": "word",
+    "wordType": "verb",
+    "target": "verbessern",
+    "base": ["to improve (make better)"],
+    "tier": 3
+  },
+  {
+    "id": "zurückgeben.to-give-back",
+    "kind": "word",
+    "wordType": "verb",
+    "target": "zurückgeben",
+    "base": ["to give back", "to return (give back)"],
+    "tier": 2
   }
 ]

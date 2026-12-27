@@ -7169,5 +7169,134 @@
     "answer": "Aussicht",
     "options": ["Aussicht", "Gabel", "Nudel"],
     "topics": ["travel"]
+  },
+  {
+    "id": "gap.phone-flat-need-charger",
+    "kind": "gap",
+    "tests": "das-ladegerät.charger",
+    "sentence": "Mein Handy ist leer, ich brauche ein ___.",
+    "translation": "My phone is dead, I need a charger.",
+    "answer": "Ladegerät",
+    "options": ["Ladegerät", "Messer", "Kissen"],
+    "topics": ["home"]
+  },
+  {
+    "id": "gap.fry-meat-in-pan",
+    "kind": "gap",
+    "tests": "die-pfanne.frying-pan",
+    "sentence": "Ich brate das Fleisch in der ___.",
+    "translation": "I fry the meat in the frying pan.",
+    "answer": "Pfanne",
+    "options": ["Pfanne", "Dusche", "Tasche"],
+    "topics": ["food"]
+  },
+  {
+    "id": "gap.he-hit-elbow-on-table",
+    "kind": "gap",
+    "tests": "der-ellbogen.elbow",
+    "sentence": "Er hat sich den ___ am Tisch gestoßen.",
+    "translation": "He hit his elbow on the table.",
+    "answer": "Ellbogen",
+    "options": ["Ellbogen", "Kuchen", "Regen"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.pedestrians-wait-green",
+    "kind": "gap",
+    "tests": "der-fußgänger.pedestrian",
+    "sentence": "An der Ampel warten die ___ auf Grün.",
+    "translation": "At the traffic light the pedestrians wait for green.",
+    "answer": "Fußgänger",
+    "options": ["Fußgänger", "Fische", "Wolken"],
+    "topics": ["town"]
+  },
+  {
+    "id": "gap.baker-bakes-bread",
+    "kind": "gap",
+    "tests": "der-bäcker.baker",
+    "sentence": "Der ___ backt jeden Morgen frisches Brot.",
+    "translation": "The baker bakes fresh bread every morning.",
+    "answer": "Bäcker",
+    "options": ["Bäcker", "Regen", "Mond"],
+    "topics": ["food", "work"]
+  },
+  {
+    "id": "gap.fry-vegetables-in-hot-oil",
+    "kind": "gap",
+    "tests": "das-öl.oil",
+    "sentence": "Ich brate das Gemüse in heißem ___.",
+    "translation": "I fry the vegetables in hot oil.",
+    "answer": "Öl",
+    "options": ["Öl", "Papier", "Glas"],
+    "topics": ["food"]
+  },
+  {
+    "id": "gap.table-is-made-of-wood",
+    "kind": "gap",
+    "tests": "das-holz.wood",
+    "sentence": "Der Tisch ist aus ___.",
+    "translation": "The table is made of wood.",
+    "answer": "Holz",
+    "options": ["Holz", "Wasser", "Luft"],
+    "topics": ["home"]
+  },
+  {
+    "id": "gap.cable-goes-in-socket",
+    "kind": "gap",
+    "tests": "die-steckdose.socket",
+    "sentence": "Das Kabel gehört in die ___.",
+    "translation": "The cable goes into the socket.",
+    "answer": "Steckdose",
+    "options": ["Steckdose", "Suppe", "Brille"],
+    "topics": ["home"]
+  },
+  {
+    "id": "gap.coach-explains-tactics",
+    "kind": "gap",
+    "tests": "der-trainer.coach",
+    "sentence": "Der ___ erklärt der Mannschaft die Taktik.",
+    "translation": "The coach explains the tactics to the team.",
+    "answer": "Trainer",
+    "options": ["Trainer", "Regen", "Berg"],
+    "topics": ["free-time"]
+  },
+  {
+    "id": "gap.many-debts-at-bank",
+    "kind": "gap",
+    "tests": "die-schulden.debts",
+    "sentence": "Ich habe viele ___ bei der Bank.",
+    "translation": "I have a lot of debts at the bank.",
+    "answer": "Schulden",
+    "options": ["Schulden", "Wolken", "Fische"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.paper-burns-in-fireplace",
+    "kind": "gap",
+    "tests": "verbrennen.to-burn",
+    "sentence": "Das Papier ___ im Kamin.",
+    "translation": "The paper burns in the fireplace.",
+    "answer": "verbrennt",
+    "options": ["verbrennt", "trinkt", "schläft"],
+    "topics": ["home"]
+  },
+  {
+    "id": "gap.must-give-book-back-tomorrow",
+    "kind": "gap",
+    "tests": "zurückgeben.to-give-back",
+    "sentence": "Ich muss das Buch morgen ___.",
+    "translation": "I have to give the book back tomorrow.",
+    "answer": "zurückgeben",
+    "options": ["zurückgeben", "essen", "schlafen"],
+    "topics": ["town"]
+  },
+  {
+    "id": "gap.getting-up-early-good-habit",
+    "kind": "gap",
+    "tests": "die-gewohnheit.habit",
+    "sentence": "Früh aufzustehen ist eine gute ___.",
+    "translation": "Getting up early is a good habit.",
+    "answer": "Gewohnheit",
+    "options": ["Gewohnheit", "Gabel", "Brücke"]
   }
 ]

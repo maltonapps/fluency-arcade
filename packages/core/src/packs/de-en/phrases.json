@@ -937,5 +937,68 @@
     "target": "Ohne Eis, bitte.",
     "base": ["No ice, please."],
     "tier": 1
+  },
+  {
+    "id": "phrase.one-more-please",
+    "kind": "phrase",
+    "target": "Noch eins, bitte.",
+    "base": ["One more, please."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.not-spicy",
+    "kind": "phrase",
+    "target": "Nicht scharf, bitte.",
+    "base": ["Not spicy, please."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.i-dont-eat-meat",
+    "kind": "phrase",
+    "target": "Ich esse kein Fleisch.",
+    "base": ["I don't eat meat."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.just-a-moment",
+    "kind": "phrase",
+    "target": "Einen Moment, bitte.",
+    "base": ["Just a moment, please."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.im-full",
+    "kind": "phrase",
+    "target": "Ich bin satt.",
+    "base": ["I'm full."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.seat-free",
+    "kind": "phrase",
+    "target": "Ist dieser Platz frei?",
+    "base": ["Is this seat free?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.can-i-exchange-it",
+    "kind": "phrase",
+    "target": "Kann ich das umtauschen?",
+    "base": ["Can I exchange it?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.bus-to-station",
+    "kind": "phrase",
+    "target": "Fährt dieser Bus zum Bahnhof?",
+    "base": ["Does this bus go to the station?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.take-me-to-address",
+    "kind": "phrase",
+    "target": "Bitte bringen Sie mich zu dieser Adresse.",
+    "base": ["Please take me to this address."],
+    "tier": 3
   }
 ]
