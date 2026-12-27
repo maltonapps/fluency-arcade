@@ -39,6 +39,7 @@ import {
 } from "./fixtures/history";
 import { expectHydrated } from "./fixtures/hydration";
 import { givePremium } from "./fixtures/premium";
+import { showProgressSkeleton } from "./fixtures/progressSkeleton";
 import { test as signedIn } from "./fixtures/signedIn";
 import {
   optionLine,
@@ -491,57 +492,49 @@ signedIn(
 
     // The first word, and the rest locked in one item (#1435).
     await expect(trouble.getByRole("listitem")).toHaveCount(2);
-    await expectNoShift(
-      page,
-      browser,
-      "/wordbook/progress",
-      [
-        { at: trouble, sides },
-        { at: region(words("wordbook.focus.weakSpots")), nth: 1 },
-      ],
-      { status: false },
-    );
+
+    // The page's own skeleton: the shell ends before the cards while premium is on sale (#1435).
+    const cards = await findingBoxes(page, words);
+
+    await showProgressSkeleton(page, await progressSource(page));
+    expect(await findingBoxes(page, words)).toEqual(cards);
   },
 );
 
-const heightOf = async (at: Locator) =>
-  Math.round((await at.boundingBox())?.height ?? 0);
+/** The Progress page's own source, its skeletons in it. */
+const progressSource = async (page: Page) =>
+  (await page.request.get("/wordbook/progress")).text();
 
-/** How tall TROUBLE WORDS and WEAK SPOTS are in the skeleton a premium account's page streams (`html`, its source), as wide as the loaded cards. */
-async function findingHeights(page: Page, html: string) {
-  return page.evaluate((source) => {
-    const live = document.querySelector("main section");
-    const cards = [
-      ...new DOMParser()
-        .parseFromString(source, "text/html")
-        .querySelectorAll("[inert] section"),
-      // The findings' own, not a free account's locked ones in the shell.
-    ].filter(
-      (card) =>
-        !card.matches("[aria-labelledby], [aria-label]") &&
-        !card.querySelector("a"),
-    );
-    const height = (card: Element) => {
-      const copy = document.importNode(card, true);
+/** Where TROUBLE WORDS and WEAK SPOTS are and their size, to the pixel, on the loaded Progress page or the skeleton set in its place, whose cards have no role to find them by. */
+async function findingBoxes(page: Page, text: ReturnType<typeof textIn>) {
+  const boxes = [];
 
-      live?.after(copy);
+  for (const title of [
+    text("wordbook.focus.troubleTitle"),
+    text("wordbook.focus.weakSpots"),
+  ]) {
+    const box = await page
+      .locator("main section", {
+        has: page.locator("h2", { hasText: title }),
+      })
+      .boundingBox();
 
-      const box = Math.round(copy.getBoundingClientRect().height);
+    boxes.push({
+      x: Math.round(box?.x ?? NaN),
+      y: Math.round(box?.y ?? NaN),
+      width: Math.round(box?.width ?? NaN),
+      height: Math.round(box?.height ?? NaN),
+    });
+  }
 
-      copy.remove();
-
-      return box;
-    };
-
-    return { trouble: height(cards[0]), spots: height(cards[1]) };
-  }, html);
+  return boxes;
 }
 
 // At 320 German's TRIPS YOU UP and Spanish's RIGHT BUT SLOW took a line more than their skeleton (#1414).
 for (const lang of INTERFACE_LANG_CODES) {
   signedIn(
     `at 320 in ${lang} the Progress page's TROUBLE WORDS and WEAK SPOTS are as tall as while they load`,
-    async ({ page, browser, context, baseURL, signedIn: player }) => {
+    async ({ page, context, baseURL, signedIn: player }) => {
       const text = textIn(lang);
       const packId = coursesFor(lang)[0].id;
 
@@ -560,34 +553,29 @@ for (const lang of INTERFACE_LANG_CODES) {
       const trouble = region(text("wordbook.focus.troubleTitle"));
       const spots = region(text("wordbook.focus.weakSpots"));
       // Not their place down the page: in some languages the first week's tags over them wrap (#1346).
-      const sides = ["x", "width", "height"] as const;
+      const sizes = async () =>
+        (await findingBoxes(page, text)).map(({ x, width, height }) => ({
+          x,
+          width,
+          height,
+        }));
+      const expectSkeletonAsTall = async () => {
+        const loaded = await sizes();
 
-      // Locked, for a free account: the shell holds that (#1435).
+        await showProgressSkeleton(page, await progressSource(page));
+        expect(await sizes()).toEqual(loaded);
+      };
+
+      // Locked, for a free account (#1435).
       await expect(trouble.getByRole("listitem")).toHaveCount(2);
       await expect(spots.getByRole("link")).toHaveCount(4);
-      await expectNoShift(
-        page,
-        browser,
-        "/wordbook/progress",
-        [
-          { at: trouble, sides },
-          { at: spots, nth: 1, sides },
-        ],
-        { status: false },
-      );
+      await expectSkeletonAsTall();
 
-      // With premium, the page's own skeleton takes the shell's place once the account is read.
       await givePremium(player.id);
       await openProgress(page);
       await expect(trouble.getByRole("listitem")).toHaveCount(5);
       await expect(spots.getByRole("group")).toHaveCount(4);
-
-      const html = await (await page.request.get("/wordbook/progress")).text();
-
-      expect(await findingHeights(page, html)).toEqual({
-        trouble: await heightOf(trouble),
-        spots: await heightOf(spots),
-      });
+      await expectSkeletonAsTall();
     },
   );
 }

@@ -60,6 +60,7 @@ import {
 import { expectHydrated } from "./fixtures/hydration";
 import { choosePractice, seedPractice } from "./fixtures/practice";
 import { givePremium } from "./fixtures/premium";
+import { showProgressSkeleton } from "./fixtures/progressSkeleton";
 import { allGood, hitBand, liveTile, onBoard, tiles } from "./fixtures/redPen";
 import { test as signedIn, testDb } from "./fixtures/signedIn";
 import { option, pickOption, startStudy } from "./fixtures/study";
@@ -2666,90 +2667,55 @@ signedIn(
       const url = `/wordbook/progress?by=${by}`;
 
       await page.goto(url);
-      // The page's own streamed skeleton, set beside the
-      // loaded table in its view's classes: the first row of each is played.
-      const html = await (await page.request.get(url)).text();
+      await expect(page.locator("main [inert]")).toHaveCount(0);
+      // The first row of each is played.
+      const row = page
+        .locator("main section[aria-labelledby=breakdown-name] li")
+        .first();
+      const heights = async () => {
+        const all = [];
 
-      await page.evaluate((source) => {
-        const live = document.querySelector(
-          "main section[aria-labelledby=breakdown-name]",
-        );
-        const skeleton = new DOMParser()
-          .parseFromString(source, "text/html")
-          .querySelector(
-            // Past the shell's, which holds a free account's locked cards.
-            "[inert] section[aria-labelledby=breakdown-name]:has(nav)",
-          );
-
-        if (live && skeleton) {
-          const copy = document.importNode(skeleton, true);
-          const holder = document.createElement("div");
-
-          copy.className = live.className;
-          holder.inert = true;
-          holder.dataset.skeleton = "";
-          holder.append(copy);
-          live.after(holder);
+        for (const width of [390, 700, 1000, 1280]) {
+          await page.setViewportSize({ width, height: 900 });
+          all.push((await row.boundingBox())?.height);
         }
-      }, html);
 
-      const row = (scope: string) =>
-        page
-          .locator(`${scope} section[aria-labelledby=breakdown-name] li`)
-          .first();
+        return all;
+      };
+      const loaded = await heights();
 
-      for (const width of [390, 700, 1000, 1280]) {
-        await page.setViewportSize({ width, height: 900 });
-        const [loaded, skeleton] = await Promise.all([
-          row("main").boundingBox(),
-          row("[data-skeleton]").boundingBox(),
-        ]);
-
-        expect(skeleton?.height).toBe(loaded?.height);
-      }
+      await showProgressSkeleton(
+        page,
+        await (await page.request.get(url)).text(),
+      );
+      expect(await heights()).toEqual(loaded);
     }
   },
 );
 
-/** The heights of the Progress page's head, figures card and lanes row: the loaded ones, then those of the skeletons streamed in `html`, the page's own source, set beside them. The findings between them, there only with something to work on, are left out. */
-async function figureHeights(page: Page, html: string) {
-  return page.evaluate((source) => {
-    const main = document.querySelector("main");
-    // The shell's own, the first of each: the figures', the findings' and the lanes'.
-    const skeletons = [
-      ...new DOMParser()
-        .parseFromString(source, "text/html")
-        .querySelectorAll("main > [inert]"),
-    ].slice(0, 3);
+/** The heights of the Progress page's head, figures card and lanes row at every layout, of the loaded page or the skeleton set in its place; 0 for a part that isn't there. The findings between them, there only with something to work on, are left out. */
+async function figureHeights(page: Page) {
+  const all = [];
 
-    if (!main || skeletons.length < 3) {
-      return null;
-    }
+  for (const [width, height] of PROGRESS_SIZES) {
+    await page.setViewportSize({ width, height });
+    all.push(
+      await page.locator("main").evaluate((main) => {
+        const parts = [...main.children]
+          .flatMap((el) => (el.matches("[inert]") ? [...el.children] : [el]))
+          .filter((el) => !el.matches("template, [role=status]"));
+        const lanes = parts.find((el) =>
+          el.querySelector("[aria-labelledby=coverage-name]"),
+        );
 
-    const heights = (parts: Element[]) => {
-      const lanes = parts.find((el) =>
-        el.querySelector("[aria-labelledby=coverage-name]"),
-      );
+        return [parts[0], parts[1], lanes].map((el) =>
+          Math.round(el?.getBoundingClientRect().height ?? 0),
+        );
+      }),
+    );
+  }
 
-      return [parts[0], parts[1], lanes].map((el) =>
-        Math.round(el?.getBoundingClientRect().height ?? 0),
-      );
-    };
-    const loaded = heights([...main.children]);
-    const holder = document.createElement("div");
-
-    // The page's own column, so each skeleton is as wide as in the shell.
-    holder.className = main.className;
-    holder.style.padding = "0";
-    holder.setAttribute("data-skeleton", "");
-    holder.append(...skeletons.map((el) => document.importNode(el, true)));
-    main.append(holder);
-
-    return {
-      loaded,
-      skeleton: heights([...holder.children].flatMap((el) => [...el.children])),
-    };
-  }, html);
+  return all;
 }
 
 /**
@@ -2776,19 +2742,15 @@ signedIn(
     const sizes = async () => {
       await page.goto("/wordbook/progress");
       await expect(page.locator("main [inert]")).toHaveCount(0);
-      // Read once for every layout: read again at each, it took most of the test's 30s on a slow runner.
+      const loaded = await figureHeights(page);
       const html = await (await page.request.get("/wordbook/progress")).text();
-      const all = [];
 
-      for (const [width, height] of PROGRESS_SIZES) {
-        await page.setViewportSize({ width, height });
-        all.push(await figureHeights(page, html));
-        await page.locator("main [data-skeleton]").evaluate((el) => {
-          el.remove();
-        });
-      }
+      await showProgressSkeleton(page, html);
+      const skeleton = await figureHeights(page);
 
-      return all;
+      await showProgressSkeleton(page, html, "shell");
+
+      return { loaded, skeleton, shell: await figureHeights(page) };
     };
     // Before a first round, in a first week with rounds, then played for months.
     const none = await sizes();
@@ -2804,10 +2766,12 @@ signedIn(
     const premium = await sizes();
 
     for (const state of [none, firstWeek, played, premium]) {
-      state.forEach((s, i) => {
-        expect(s?.skeleton).toEqual(s?.loaded);
-        expect(s?.loaded).toEqual(played[i]?.loaded);
-      });
+      expect(state.skeleton).toEqual(state.loaded);
+      expect(state.loaded).toEqual(played.loaded);
+      // The shell ends after the figures while premium is on sale (#1435).
+      expect(state.shell).toEqual(
+        state.loaded.map(([head, figures]) => [head, figures, 0]),
+      );
     }
   },
 );
