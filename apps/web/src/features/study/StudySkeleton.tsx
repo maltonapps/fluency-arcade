@@ -7,7 +7,6 @@ import { buttonClass } from "../../components/ui/Button";
 import { RowFace } from "./BoardRows";
 import { AnkiDeckIcon } from "./DeckIcons";
 import { SizeRow } from "./SizeRow";
-import { WordbookLink } from "./StudyBarLinks";
 
 import g from "../duel/game.module.css";
 import b from "./board.module.css";
@@ -84,11 +83,10 @@ export function StudySkeleton() {
   );
 }
 
-/** WORDBOOK and the Anki export's dim frame while the account is read, so the bar doesn't move when they arrive. */
+/** The Anki export's dim frame while the account is read, so the bar doesn't move when it arrives. */
 export function StudyBarSkeleton() {
   return (
-    <span className={s.barLinks}>
-      <WordbookLink />
+    <span className={s.barExport}>
       <span className={s.ankiExport} aria-disabled="true">
         <AnkiDeckIcon />
       </span>

@@ -37,9 +37,9 @@ export function DailyCard({ packId }: { packId: string }) {
   if (!status || stale) {
     return (
       <HubCard
-        icon={<PixelFlame card={{ color: colors.accent }} />}
+        icon={<PixelFlame card={{ color: colors.flame }} />}
         name={t("daily.tag")}
-        edge={colors.accent}
+        edge={colors.flame}
         still
       />
     );
@@ -62,10 +62,10 @@ export function DailyCard({ packId }: { packId: string }) {
 
   return (
     <HubCard
-      icon={<PixelFlame card={{ color: colors.accent }} />}
+      icon={<PixelFlame card={{ color: colors.flame }} />}
       name={t("daily.tag")}
       badge={badge}
-      edge={colors.accent}
+      edge={colors.flame}
       onPress={() => router.push("/daily")}
     />
   );

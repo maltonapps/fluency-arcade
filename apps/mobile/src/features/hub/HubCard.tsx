@@ -5,7 +5,7 @@ import { PixelArt } from "@/components/ui/PixelArt";
 import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 
 /** A card's 3 × 5 chevron: it opens an area. */
-const CHEVRON_ROWS = ["100", "010", "001", "010", "100"] as const;
+export const CHEVRON_ROWS = ["100", "010", "001", "010", "100"] as const;
 
 /**
  * One of the hub's cards: its icon, its name and the chevron, there in

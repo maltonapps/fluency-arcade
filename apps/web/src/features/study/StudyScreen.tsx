@@ -6,12 +6,12 @@ import { MenuScreen } from "../../components/MenuScreen";
 import { MenuAccountCorner } from "../account/AccountCorner";
 import { AreaBar } from "../hub/AreaBar";
 import { Study } from "./Study";
-import { StudyBarLinks } from "./StudyBarLinks";
+import { StudyBarExport } from "./StudyBarExport";
 import type { LinkedSet } from "./studyDealing";
 
 /**
  * `/study/session` (#764, #1090, #1220): the options board under the shared top bar,
- * whose BACK goes to the study hub, with WORDBOOK and the Anki export beside the
+ * whose BACK goes to the Wordbook, with the Anki export beside the
  * corner; a session swaps in its own bar. `shelf` is the account's decks,
  * null for a guest or a failed read.
  */
@@ -49,7 +49,7 @@ export function StudyScreen({
                 ? { back: `/story/${linked.id}` }
                 : undefined
             }
-            status={<StudyBarLinks items={shelf?.items ?? null} />}
+            status={<StudyBarExport items={shelf?.items ?? null} />}
             account={<MenuAccountCorner />}
           />
         }

@@ -9,6 +9,9 @@
   --player: #3dd6c0;
   --rival: #ff4d6d;
   --accent: #ffd23f;
+
+  /* The streak flame's orange: DAILY's card and the week's lit days. */
+  --flame: #ff8a3d;
   --line: #d6c9dd;
 
   /* The night sky behind the Wordbies graveyard, and the ink of its paper tags. */

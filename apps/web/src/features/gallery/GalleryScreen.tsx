@@ -6,7 +6,7 @@ import g from "./gallery.module.css";
 
 /**
  * `/wordbook/gallery` (#1292): the gallery under the shared top bar; BACK
- * goes to the study hub, which opens it. `children` is the page's frames,
+ * goes to the Wordbook, which opens it. `children` is the page's frames,
  * from the server: an account's, or a guest's blank ones under the sign-in ask.
  */
 export function GalleryScreen({ children }: { children: ReactNode }) {

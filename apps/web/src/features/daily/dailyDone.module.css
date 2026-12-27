@@ -126,7 +126,7 @@
 
 /* The streak card and the countdown; the strip's colours: the flame's orange, and the week's days still to come in darker golds. */
 .streak {
-  --day-lit: #ff8a3d;
+  --day-lit: var(--flame);
   --day-later: #ffe27a;
   --day-later-edge: #c9a21c;
   --day-later-ink: #a9861a;

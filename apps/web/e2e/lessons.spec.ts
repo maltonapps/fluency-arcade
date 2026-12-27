@@ -24,7 +24,7 @@ import { test as signedIn, testDb } from "./fixtures/signedIn";
 import { t, textIn } from "./fixtures/text";
 
 /**
- * Word lessons (#1299), on the Korean pack: the study hub's LESSONS card
+ * Word lessons (#1299), on the Korean pack: the hub's LESSONS card
  * opens the topics screen, a topic's tile its next lesson, and a lesson is
  * MEET 5 WORDS, a ten-round drill whose missed round comes back, and LESSON
  * DONE. A done lesson fills its square on the topic's tile, in this browser;
@@ -192,15 +192,14 @@ test("a guest plays a lesson by keyboard: MEET, the drill with a miss that comes
 }) => {
   const all = await lessons();
   const words = all[0];
-  const cards = page
-    .getByRole("navigation", { name: en.study.hubLabel })
-    .getByRole("link");
+  // The hub's card: Stik's tip has a LESSONS of its own.
+  const card = page
+    .getByRole("navigation", { name: en.nav.areasLabel })
+    .getByRole("link", { name: en.lessons.title, exact: true });
 
-  await page.goto("/study");
-  // LESSONS is the study hub's first card.
-  await expect(cards.first()).toHaveAccessibleName(en.lessons.title);
-  await expectHydrated(cards.first());
-  await cards.first().click();
+  await page.goto("/");
+  await expectHydrated(card);
+  await card.click();
   await expect(page).toHaveURL(TOPICS_URL);
   await expect(
     page.getByRole("heading", { name: en.lessons.title, level: 1 }),

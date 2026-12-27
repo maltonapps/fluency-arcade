@@ -218,18 +218,6 @@ guest("ARCADE: the cards don't move", async ({ page, browser }) => {
   await expectNoShift(page, browser, "/arcade", [list]);
 });
 
-guest("Study hub: the cards don't move", async ({ page, browser }) => {
-  await page.goto("/study");
-  const cards = page.getByRole("navigation", { name: en.study.hubLabel });
-
-  await expectHydrated(cards.getByRole("link").first());
-  // The fallback is the same cards, like the hub's, with no LOADING… status.
-  await expectNoShift(page, browser, "/study", [cards], {
-    status: false,
-    scope: "body",
-  });
-});
-
 const ALL_SIDES = ["x", "y", "width", "height"] as const;
 
 // The skeleton can't know the difficulty saved in the browser (#1377). On a phone the agreed looks differ, so the pot may settle there.
@@ -759,19 +747,13 @@ guest(
     // STORY waits in its place, as the hub's cards do for a pack with scenes (#819).
     await expectPainted(hub, en.nav.story);
     await expectPainted(hub, en.nav.arcade);
+    await expectPainted(hub, en.wordbook.title);
     await hub.context().close();
 
     const arcade = await staticShell(page, browser, "/arcade");
 
     await expectPainted(arcade, en.arcadePage.lines.wordbies);
     await arcade.context().close();
-
-    const studyHub = await staticShell(page, browser, "/study", {
-      status: false,
-    });
-
-    await expectPainted(studyHub, en.study.wordbook);
-    await studyHub.context().close();
 
     const study = await staticShell(page, browser, "/study/session");
 
@@ -820,7 +802,17 @@ for (const lang of INTERFACE_LANG_CODES) {
           page,
           browser,
           "/",
-          [{ at: cards, sides: ALL_SIDES }],
+          [
+            { at: cards, sides: ALL_SIDES },
+            // LESSONS and WORDBOOK, the pair of half-size cards (#1416).
+            ...(["lessons.title", "wordbook.title"] as const).map(
+              (name, nth) => ({
+                at: cards.getByRole("link", { name: text(name), exact: true }),
+                nth,
+                sides: ALL_SIDES,
+              }),
+            ),
+          ],
           { status: false, scope: "body", lang },
         );
 
@@ -831,7 +823,8 @@ for (const lang of INTERFACE_LANG_CODES) {
 
         await expect(hub.locator("html")).toHaveAttribute("lang", lang);
         await expectPainted(hub, text("nav.arcade"));
-        await expectPainted(hub, text("nav.study"));
+        await expectPainted(hub, text("lessons.title"));
+        await expectPainted(hub, text("wordbook.title"));
         await hub.context().close();
 
         await page.goto("/arcade");

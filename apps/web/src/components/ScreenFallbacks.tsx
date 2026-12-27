@@ -49,7 +49,7 @@ export function AreaFallback({
 }: {
   screen: BarScreen;
   scene?: boolean;
-  /** The bar's links before the corner, as the loaded screen has them (study mode's WORDBOOK). */
+  /** The bar's links before the corner, as the loaded screen has them (study mode's Anki export). */
   status?: ReactNode;
   children?: ReactNode;
 }) {
