@@ -1,9 +1,13 @@
-import { tipChars } from "@fluency-arcade/core/features/coach/coachPhase";
+import {
+  fitsBeside,
+  tipChars,
+} from "@fluency-arcade/core/features/coach/coachPhase";
 import { lineFor } from "@fluency-arcade/core/features/coach/gameOverLine";
 import {
   type GameOverGame,
   gameOverTip,
   missedIds,
+  opensWordbook,
 } from "@fluency-arcade/core/features/coach/gameOverTip";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useQuery } from "@tanstack/react-query";
@@ -12,9 +16,11 @@ import { useTranslations } from "use-intl";
 
 import { gameOverReadsQuery } from "@/features/duel/accountSaves";
 import { useReduceMotion } from "@/lib/useReduceMotion";
+import { useTablet } from "@/lib/useTablet";
 import { BORDER, colors, pixelShadow } from "@/theme/theme";
 
 import { CoachDots } from "./CoachDots";
+import { OpenWordbook } from "./OpenWordbook";
 import { Stik } from "./Stik";
 import { TypedTip } from "./TypedTip";
 import { useCoachPhase } from "./useCoachPhase";
@@ -22,8 +28,9 @@ import { useCoachPhase } from "./useCoachPhase";
 /**
  * Stik's coach row at game over, one framed panel as on the web: one tip about the game just played, under
  * the result, as on the web. An account's tip names a word it missed (again)
- * or cheers a new best. Laid out at the tip's own
- * size before the account's misses arrive, so the review list never moves.
+ * or cheers a new best; one about a miss, and the general one, has OPEN
+ * WORDBOOK, beside a short tip and under a long one on a phone. Laid out at the tip's own
+ * size, button included, before the account's misses arrive, so the review list never moves.
  * It arrives as on the web: typing dots while Stik waits, then the tip types
  * in and Stik takes its pose; a tap shows the whole tip at once.
  */
@@ -41,6 +48,7 @@ export function GameOverCoach({
 }) {
   const t = useTranslations();
   const reduceMotion = useReduceMotion();
+  const tablet = useTablet();
   const { minigame, startedAt, rounds, newBest } = game;
   const missed = missedIds(rounds);
   const { data } = useQuery(
@@ -56,12 +64,14 @@ export function GameOverCoach({
   const note = "itemId" in tip ? (data?.notes[tip.itemId] ?? null) : null;
   const line = lineFor(tip, pack, startedAt, note, t);
   const key = known ? JSON.stringify(line.tip) : null;
-  const { phase, skip } = useCoachPhase(key, tipChars(line.text));
+  const chars = tipChars(line.text);
+  const { phase, skip } = useCoachPhase(key, chars);
+  const under = !tablet && !fitsBeside(line.text);
   const talking = phase === "typing" || phase === "done";
 
   return (
     <View style={styles.row}>
-      <Stik pose={talking ? line.pose : "wait"} />
+      <Stik pose={talking ? line.pose : "wait"} style={styles.stik} />
       <Pressable
         // A touch shortcut only: screen readers get the whole tip from the start.
         accessible={false}
@@ -69,9 +79,18 @@ export function GameOverCoach({
         accessibilityElementsHidden={!known}
         importantForAccessibility={known ? "auto" : "no-hide-descendants"}
         onPress={skip}
-        style={styles.bubble}
+        style={[styles.bubble, under ? styles.stacked : styles.beside]}
       >
-        <TypedTip key={key} text={line.text} phase={phase} />
+        <View style={!under && styles.text}>
+          <TypedTip key={key} text={line.text} phase={phase} />
+        </View>
+        {opensWordbook(tip) && (
+          <OpenWordbook
+            phase={phase}
+            chars={chars}
+            style={under ? styles.buttonUnder : styles.buttonBeside}
+          />
+        )}
         {(phase === "dots" || phase === "hold") && (
           <CoachDots still={reduceMotion} />
         )}
@@ -94,5 +113,13 @@ const styles = StyleSheet.create({
     borderColor: colors.line,
     boxShadow: pixelShadow(6, colors.line),
   },
-  bubble: { flex: 1 },
+  // On the panel's floor, as the web's.
+  stik: { alignSelf: "flex-end" },
+  bubble: { flex: 1, gap: 12 },
+  stacked: { justifyContent: "center" },
+  // A button too wide to leave the text 7 letters' width goes under it.
+  beside: { flexDirection: "row", flexWrap: "wrap", alignItems: "center" },
+  text: { flexGrow: 1, flexShrink: 1, flexBasis: 7 * 16 },
+  buttonUnder: { alignSelf: "flex-end", maxWidth: "100%" },
+  buttonBeside: { marginStart: "auto", maxWidth: "100%" },
 });
