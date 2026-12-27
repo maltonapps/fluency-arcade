@@ -73,7 +73,7 @@ export type TrainingRound = { itemId: string; outcome: Reason };
  * Whether a round settles its word for the set, so it isn't asked again: any
  * answer, but a wrong pair in Matching pairs leaves the word on its board.
  */
-export const settles = (game: MinigameId, outcome: Reason): boolean =>
+const settles = (game: MinigameId, outcome: Reason): boolean =>
   game !== "matching-pairs" || outcome !== "wrong";
 
 /** Each word's first outcome, in the order they were first asked. */

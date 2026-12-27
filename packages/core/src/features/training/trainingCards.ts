@@ -16,13 +16,15 @@ export type TrainingCard = Pick<TrainingSet, "reason" | "game"> & {
   more: number;
 };
 
-/** Words by what the game shows of them: into the target language that is their meaning. */
-export function trainingCard(
+/** Words by their ids, in the language the player reads them in: the target one, or its meaning. */
+export function trainingWords(
   pack: LanguagePack,
-  { reason, game, direction, itemIds }: TrainingSet,
-): TrainingCard {
+  itemIds: readonly string[],
+  side: "target" | "base" = "target",
+): LangText[] {
   const { target, base } = pack.meta;
-  const words = itemIds.flatMap((id) => {
+
+  return itemIds.flatMap((id) => {
     const item = findItem(pack, id);
 
     if (!item) {
@@ -30,11 +32,23 @@ export function trainingCard(
     }
 
     return [
-      direction === "toTarget"
+      side === "base"
         ? langText(base, mainMeaning(item))
         : targetText(target, item),
     ];
   });
+}
+
+/** A set's words as its game shows them: into the target language that is their meaning. */
+export function trainingCard(
+  pack: LanguagePack,
+  { reason, game, direction, itemIds }: TrainingSet,
+): TrainingCard {
+  const words = trainingWords(
+    pack,
+    itemIds,
+    direction === "toTarget" ? "base" : "target",
+  );
 
   return {
     reason,

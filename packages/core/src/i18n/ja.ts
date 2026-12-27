@@ -540,6 +540,14 @@ export const ja = {
     hearAgain: "もう一度聞く",
     choicesAria: "意味を選ぶ",
   },
+  training: {
+    pageTitle: "トレーニング",
+    title: "トレーニング",
+    locked: "ロック中",
+    done: "トレーニング完了",
+    ofRight: "/ {n, number}問正解",
+    rightAtLast: "やっと正解",
+  },
   coach: {
     guest: "ログインすると、成績を記録しておきます。",
     signIn: "ログイン",
