@@ -1,7 +1,7 @@
 "use client";
 
-import { wordLetters } from "@fluency-arcade/core/features/arcade/nameLetters";
 import type { Tile } from "@fluency-arcade/core/features/level-check/tiles";
+import { wordLetters } from "@fluency-arcade/core/features/level-check/wordLetters";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
 import { type CSSProperties, Fragment, useId } from "react";
