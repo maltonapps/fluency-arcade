@@ -2,10 +2,11 @@ import type { DailyStatus } from "@fluency-arcade/core/features/daily/daily";
 import { dailyItems } from "@fluency-arcade/core/features/daily/dailySet";
 import { loadPack } from "@fluency-arcade/core/packs/index";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Redirect, useRouter } from "expo-router";
-import { Suspense, use, useState } from "react";
+import { Suspense, use, useEffect, useState } from "react";
 
+import { readAfresh } from "@/features/account/readLimit";
 import { DailyWaiting } from "@/features/daily/DailyFrame";
 import { DailyLearn } from "@/features/daily/DailyLearn";
 import { DailyQuiz } from "@/features/daily/DailyQuiz";
@@ -35,18 +36,32 @@ export default function Daily() {
 /**
  * Waits for the pack's words and the account's daily status, read on
  * arrival: a status kept from before may be out of date (a daily finished on
- * the web). BACK works while it waits; a read that fails, or takes too long
- * (`readSignal`), goes back to the hub.
+ * the web). BACK works while it waits; when its own read fails, or takes too
+ * long (`readSignal`), it goes back to the hub, which goes on trying.
  */
 function DailyGate({ packId, onBack }: { packId: string; onBack: () => void }) {
   const pack = use(loadPack(packId));
-  const { data, failureCount, isFetchedAfterMount } = useQuery(
-    dailyQuery(packId),
-  );
+  const queryClient = useQueryClient();
+  const { data, failureCount, isFetchedAfterMount, refetch } = useQuery({
+    ...dailyQuery(packId),
+    // It asks for itself, below.
+    refetchOnMount: false,
+  });
+  // Until then the failures are another screen's: the hub's read may be failing.
+  const [asked, setAsked] = useState(false);
+
+  useEffect(() => {
+    const ask = async () => {
+      await readAfresh(queryClient, dailyQuery(packId).queryKey, refetch);
+      setAsked(true);
+    };
+
+    void ask();
+  }, [queryClient, packId, refetch]);
 
   if (!data || !isFetchedAfterMount) {
-    // Offline: no day to play, so back to the hub, which goes on trying.
-    return failureCount > 0 ? (
+    // Offline: no day to play, so back to the hub.
+    return asked && failureCount > 0 ? (
       <Redirect href="/" />
     ) : (
       <DailyWaiting onBack={onBack} />

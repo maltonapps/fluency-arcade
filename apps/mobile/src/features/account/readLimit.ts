@@ -1,5 +1,7 @@
 import type {
+  QueryClient,
   QueryFunctionContext,
+  QueryKey,
   UseQueryResult,
 } from "@tanstack/react-query";
 
@@ -23,3 +25,19 @@ export const awaitingRead = ({
   failureCount,
 }: Pick<UseQueryResult, "isPending" | "failureCount">) =>
   isPending && failureCount === 0;
+
+/**
+ * Starts a read of this screen's own, with its own time limit and failures:
+ * the query is shared, so another screen's read may already be failing, and
+ * mounting only joins it (#1425). `refetch` alone restarts a read only once
+ * the query has data. The new read has its retries, so the other screens
+ * still get their answer after this one is left.
+ */
+export async function readAfresh(
+  client: QueryClient,
+  queryKey: QueryKey,
+  refetch: () => unknown,
+) {
+  await client.cancelQueries({ queryKey, exact: true });
+  void refetch();
+}
