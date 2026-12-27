@@ -1,4 +1,7 @@
-import { ticketOfficeSounds } from "@fluency-arcade/core/features/sound/arcadeDuelSounds";
+import {
+  TICKET_OFFICE_DUEL_SOUNDS,
+  ticketOfficeSounds,
+} from "@fluency-arcade/core/features/sound/arcadeDuelSounds";
 import { missesOf, padScore } from "@fluency-arcade/core/game/duel";
 import type { Difficulty } from "@fluency-arcade/core/game/types";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
@@ -21,6 +24,8 @@ import { useSoloDuel } from "@/game/useSoloDuel";
 import { ClosedOffice } from "./ClosedOffice";
 import { numbersRules } from "./numbersRules";
 import { TicketOffice } from "./TicketOffice";
+
+const SOUNDS = { pick: ticketOfficeSounds, names: TICKET_OFFICE_DUEL_SOUNDS };
 
 /**
  * Ticket office on the ARCADE list: the ready screen, the rounds and game
@@ -48,7 +53,7 @@ export function TicketOfficeScreen({
       // Number prompts are said in the target language and answered in digits: no direction.
       { direction: "toTarget", difficulty },
       best,
-      { sounds: ticketOfficeSounds },
+      { sounds: SOUNDS },
     );
   const served = state.rounds.length - missesOf(state.rounds).length;
 

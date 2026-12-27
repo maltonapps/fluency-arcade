@@ -1,4 +1,7 @@
-import { danceOffSounds } from "@fluency-arcade/core/features/sound/arcadeDuelSounds";
+import {
+  DANCE_OFF_DUEL_SOUNDS,
+  danceOffSounds,
+} from "@fluency-arcade/core/features/sound/arcadeDuelSounds";
 import { danceAnswerBy } from "@fluency-arcade/core/game/minigames/listening/danceOffRounds";
 import { promptKindsOf } from "@fluency-arcade/core/game/minigames/shared/ids";
 import type { MinigameOptions } from "@fluency-arcade/core/game/types";
@@ -13,6 +16,8 @@ import { useSoloDuel } from "@/game/useSoloDuel";
 
 import { bestQuery } from "./accountSaves";
 import { dueQuery, missedQuery } from "./duelReads";
+
+const DANCE_OFF = { pick: danceOffSounds, names: DANCE_OFF_DUEL_SOUNDS };
 
 /** A duel with what the account has for it, and how its difficulty has it answered. */
 export function useAccountDuel(
@@ -35,7 +40,7 @@ export function useAccountDuel(
   const duel = useSoloDuel(pack, MINIGAME_RULES[minigameId], opts, best, {
     practice,
     account,
-    sounds: dance ? danceOffSounds : undefined,
+    sounds: dance ? DANCE_OFF : undefined,
   });
 
   return { ...duel, answerBy };

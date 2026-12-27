@@ -11,6 +11,7 @@ import {
   type RaceState,
 } from "../../game/minigames/typing-race/race.ts";
 import {
+  AVALANCHE_RUN_SOUNDS,
   avalancheSounds,
   type AvalancheSoundView,
   avalancheSoundView,
@@ -31,6 +32,25 @@ const view = (over: Partial<AvalancheSoundView> = {}): AvalancheSoundView => ({
 /** The sounds as the run goes from `prev` to `prev` with `over` changed. */
 const step = (over: Partial<AvalancheSoundView>, prev = view()) =>
   avalancheSounds(prev, { ...prev, ...over });
+
+describe("AVALANCHE_RUN_SOUNDS", () => {
+  it("holds every sound a run can play, and no others", () => {
+    const counting = view({ phase: "countdown", count: 2 });
+    const played = [
+      step({ count: 1 }, counting),
+      step({ count: 0 }, counting),
+      ...[1, 2, 3, 4, 5].map((streak) => step({ finished: 1, streak })),
+      step({ finished: 1 }),
+      step({ checkpoint: 1 }),
+      step({ rumble: 1 }),
+      step({ caught: true }),
+      step({ phase: "gameOver", result: "win" }),
+      step({ phase: "gameOver", result: "lose" }),
+    ].flat();
+
+    assert.deepEqual(new Set(AVALANCHE_RUN_SOUNDS), new Set(played));
+  });
+});
 
 describe("avalancheSounds", () => {
   it("plays nothing on a first view", () => {

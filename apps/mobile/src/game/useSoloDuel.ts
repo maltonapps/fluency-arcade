@@ -1,5 +1,4 @@
 import { dailyDraw } from "@fluency-arcade/core/features/daily/dailySet";
-import type { DuelSoundPicker } from "@fluency-arcade/core/features/sound/arcadeDuelSounds";
 import {
   startStoryDraw,
   type StoryDifficulty,
@@ -19,7 +18,10 @@ import type {
 import type { LanguagePack, Scene } from "@fluency-arcade/core/packs/types";
 import { useEffect, useEffectEvent, useReducer, useRef } from "react";
 
-import { useSoloDuelSounds } from "@/features/sound/useSoloDuelSounds";
+import {
+  type SoloDuelSounds,
+  useSoloDuelSounds,
+} from "@/features/sound/useSoloDuelSounds";
 
 import { openSoloDuel } from "./openSoloDuel";
 import { useRoundClock } from "./useRoundClock";
@@ -38,7 +40,7 @@ import { useRoundClock } from "./useRoundClock";
  * items the draw works in early (ADR 0027), and `missed`, the items last
  * missed, which a right answer turns into a comeback. `story` makes it a
  * story game (#594): the scene's YOU lines in order, one round each at the
- * difficulty, ending after the last or out of hearts. `sounds` picks its
+ * difficulty, ending after the last or out of hearts. `sounds` is its
  * sound effects: a duel's, unless an arcade game has its own (Ticket
  * office's).
  */
@@ -58,7 +60,7 @@ export function useSoloDuel(
     practice?: readonly string[] | null;
     account?: { due?: readonly string[]; missed?: readonly string[] };
     story?: { scene: Scene; difficulty: StoryDifficulty } | null;
-    sounds?: DuelSoundPicker;
+    sounds?: SoloDuelSounds;
   } = {},
 ) {
   const { due, missed } = account;

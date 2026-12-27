@@ -12,8 +12,11 @@ import { FUSE_SEGMENTS } from "../../config/game.ts";
 import type { Outcome } from "../../game/types.ts";
 import {
   type ArcadeSoundView,
+  DANCE_OFF_DUEL_SOUNDS,
   danceOffSounds,
+  type DuelSoundPicker,
   printSound,
+  TICKET_OFFICE_DUEL_SOUNDS,
   ticketOfficeSounds,
 } from "./arcadeDuelSounds.ts";
 
@@ -49,6 +52,48 @@ const miss = (comboLost: number) =>
     outcome: outcome({ loser: "you", reason: "wrong", points: 0 }),
     comboLost,
   });
+
+/** What `pick` plays over a duel that shows everything one can: the countdown, each step of a combo, a comeback, a new stage, a lost combo, the fuse's last quarter, the next round and each end. */
+const playedBy = (pick: DuelSoundPicker) => {
+  const steps: [ArcadeSoundView, ArcadeSoundView][] = [
+    [
+      view({ phase: "countdown", count: 2 }),
+      view({ phase: "countdown", count: 1 }),
+    ],
+    [view({ phase: "countdown", count: 1 }), view({ phase: "countdown" })],
+    ...[1, 2, 3, 4].map((n): [ArcadeSoundView, ArcadeSoundView] => [
+      view(),
+      right(n),
+    ]),
+    [view(), right(1, { comeback: true })],
+    [view(), right(1, { stageCleared: true })],
+    [view(), miss(2)],
+    [view({ fuseLit: 2 }), view({ fuseLit: 1 })],
+    [right(1), view({ fxKey: 1 })],
+    [view(), view({ phase: "gameOver", result: "win" })],
+    [view(), view({ phase: "gameOver", result: "lose" })],
+  ];
+
+  return steps.flatMap(([prev, next]) => pick(prev, next));
+};
+
+describe("DANCE_OFF_DUEL_SOUNDS", () => {
+  it("holds every sound Dance-off can play, and no others", () => {
+    assert.deepEqual(
+      new Set(DANCE_OFF_DUEL_SOUNDS),
+      new Set(playedBy(danceOffSounds)),
+    );
+  });
+});
+
+describe("TICKET_OFFICE_DUEL_SOUNDS", () => {
+  it("holds every sound Ticket office can play, the printer's tick included, and no others", () => {
+    assert.deepEqual(
+      new Set(TICKET_OFFICE_DUEL_SOUNDS),
+      new Set([...playedBy(ticketOfficeSounds), printSound("", "0")]),
+    );
+  });
+});
 
 describe("danceOffSounds", () => {
   it("plays nothing on a first view", () => {

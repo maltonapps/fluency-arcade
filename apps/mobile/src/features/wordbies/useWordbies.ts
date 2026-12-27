@@ -7,7 +7,10 @@ import {
 } from "@fluency-arcade/core/features/wordbies/wordbies";
 import type { WordbiesDraw } from "@fluency-arcade/core/features/wordbies/wordbiesDraw";
 import { wordbiesMode } from "@fluency-arcade/core/features/wordbies/wordbiesMode";
-import { wordbiesSounds } from "@fluency-arcade/core/features/wordbies/wordbiesSounds";
+import {
+  WORDBIES_RUN_SOUNDS,
+  wordbiesSounds,
+} from "@fluency-arcade/core/features/wordbies/wordbiesSounds";
 import type {
   ArcadeBook,
   Difficulty,
@@ -17,6 +20,7 @@ import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useEffect, useEffectEvent, useReducer, useRef } from "react";
 import { AppState } from "react-native";
 
+import { useLoadSounds } from "@/features/sound/useLoadSounds";
 import { usePlaySound } from "@/features/sound/usePlaySound";
 
 import { runPauseAction } from "./wordbiesLayout";
@@ -161,7 +165,7 @@ export function useWordbies(
   };
 }
 
-/** Plays a run's sounds (ADR 0016): each change in what it shows plays the sounds `wordbiesSounds` picks for it, once, unless sound is off. */
+/** Plays a run's sounds (ADR 0016): each change in what it shows plays the sounds `wordbiesSounds` picks for it, once, unless sound is off. They load as the ready screen opens. */
 function useWordbiesSounds(state: WordbiesState) {
   const play = usePlaySound();
   const prev = useRef<WordbiesState | null>(null);
@@ -172,6 +176,8 @@ function useWordbiesSounds(state: WordbiesState) {
 
     prev.current = next;
   });
+
+  useLoadSounds(WORDBIES_RUN_SOUNDS);
 
   useEffect(() => {
     playFromEffect(state);
