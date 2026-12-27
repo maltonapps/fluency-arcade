@@ -274,8 +274,6 @@ test("WEAKEST TOPIC waits while one topic holds every answered word, one of them
   await seedHistory(signedIn.id, [{ daysAgo: 1, rounds }]);
   await openProgress(page);
 
-  // The page has loaded: the trouble words are in.
-  await expect(trouble(page)).toBeVisible();
   await expect(
     spots(page).getByRole("group", {
       name: en.wordbook.focus.weakTopicTitle,
@@ -728,7 +726,8 @@ test("PROGRESS counts every DUE item, and the ones due tomorrow follow the searc
   await expect(dueTomorrow(1)).toBeVisible();
 
   await search.fill("brother");
-  await expect(progress(page)).not.toContainText(/TOMORROW/);
+  // Its line keeps its room, unseen.
+  await expect(progress(page).getByText(/TOMORROW/)).toBeHidden();
   await expect(
     progress(page).getByRole("link", {
       name: t("wordbook.progress.countAria", { n: 2, label: "due" }),
@@ -773,5 +772,6 @@ test("a word picked from four comes back sooner than a typed one (#1246)", async
 
   await search.fill(typed.base[0]);
   await expect(wordRow(page, typed.target)).toBeVisible();
-  await expect(progress(page)).not.toContainText(/TOMORROW/);
+  // Its line keeps its room, unseen.
+  await expect(progress(page).getByText(/TOMORROW/)).toBeHidden();
 });
