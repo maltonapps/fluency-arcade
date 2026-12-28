@@ -4,7 +4,7 @@ import {
   PREMIUM_FEATURES,
 } from "@fluency-arcade/core/features/premium/premiumFeatures";
 import { type Href, Redirect } from "expo-router";
-import { ScrollView, StyleSheet, View } from "react-native";
+import { Platform, ScrollView, StyleSheet, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { AreaHeader } from "@/components/AreaHeader";
@@ -19,7 +19,7 @@ import { usePremium } from "./usePremium";
 import { usePremiumLayout } from "./usePremiumLayout";
 import { YourPlan } from "./YourPlan";
 
-/** Restore purchase, for an account without premium, and Terms and Privacy, which open the web app's pages. Restore purchase does nothing until buying is built (#1437). */
+/** Restore purchase, for an account without premium in the phone app (the website has none), and Terms and Privacy, which open the web app's pages. Restore purchase does nothing until buying is built (#1437). */
 function PremiumLinks({ restore }: { restore: boolean }) {
   const t = useTranslations();
   const { styles } = usePremiumLayout();
@@ -87,7 +87,7 @@ function PremiumBoards({ premium }: { premium: Premium }) {
         ) : (
           <PremiumOffer trialUsed={premium.trialUsed ?? false} />
         )}
-        <PremiumLinks restore={!premium.premium} />
+        <PremiumLinks restore={!premium.premium && Platform.OS !== "web"} />
       </View>
     </ScrollView>
   );
