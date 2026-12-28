@@ -7,5 +7,5 @@ export default defineConfig([
   ...base,
   typed(import.meta.dirname),
   ...last,
-  globalIgnores([".wrangler/**", "dist/**"]),
+  globalIgnores([".wrangler/**", "dist/**", "worker-configuration.d.ts"]),
 ]);

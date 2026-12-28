@@ -2,6 +2,8 @@ import { premiumFromJson } from "@fluency-arcade/core/features/premium/premium";
 import { premiumAddress } from "@fluency-arcade/core/lib/apiAddresses";
 import { isRecord } from "@fluency-arcade/core/lib/jsonGuards";
 
+import { askThroughEntrance } from "./apiEntrance.ts";
+
 /** A read that takes longer has failed: its part shows RETRY. */
 export const READ_LIMIT_MS = 20_000;
 
@@ -25,7 +27,8 @@ export const mayBeSignedIn = (request: Request) =>
 /**
  * Reads the API as the visitor who made `request`: with their session's
  * cookies, and nothing else of theirs. One is made for each request and keeps nothing, so
- * no answer can reach another visitor.
+ * no answer can reach another visitor. It asks at `apiUrl` (local
+ * development and tests), or with none by the website's own way in.
  */
 export function accountApi(request: Request, apiUrl: string) {
   const cookie = sessionCookies(request);
@@ -35,13 +38,16 @@ export function accountApi(request: Request, apiUrl: string) {
     address: string,
     parse: (json: unknown) => T | null,
   ): Promise<T> {
-    const response = await fetch(new URL(address, apiUrl), {
+    const init: RequestInit = {
       headers: { accept: "application/json", ...(cookie && { cookie }) },
       cache: "no-store",
       // A cookie goes to the API's own address, never where it points.
       redirect: "manual",
       signal: AbortSignal.timeout(READ_LIMIT_MS),
-    });
+    };
+    const response = await (apiUrl
+      ? fetch(new URL(address, apiUrl), init)
+      : askThroughEntrance(request, address, init));
 
     if (!response.ok) {
       await response.body?.cancel();
