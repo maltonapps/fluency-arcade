@@ -3,6 +3,7 @@ import { expect, type Page } from "@playwright/test";
 
 import { PACK } from "../fixtures/guest";
 import { accountChip, test } from "../fixtures/signedIn";
+import { t } from "../fixtures/text";
 
 /** The website the game app was built with (`playwright.gameApp.config.ts`). */
 const WEBSITE_URL = "http://localhost:3387";
@@ -32,6 +33,11 @@ test("a new account by keyboard: the language step, the hub, the arcade list and
   page,
 }) => {
   await page.goto("/");
+
+  // Only a signed-in player's language step has I SPEAK.
+  await expect(
+    button(page, t("account.playerLang.buttonAria", { language: "English" })),
+  ).toBeVisible();
 
   // The arrows move the pick, and Enter on it is CONTINUE.
   await expect(language(page, "Korean")).toBeChecked();
@@ -81,6 +87,7 @@ test("the account menu by keyboard: its rows by the arrows, Home and End, and Es
   await chip.focus();
   await page.keyboard.press("ArrowDown");
   await expect(menu(page)).toBeVisible();
+  await expect(row(page, en.wordbook.title)).toBeFocused();
   await page.keyboard.press("End");
   await expect(row(page, en.account.signOut)).toBeFocused();
   await page.keyboard.press("ArrowUp");
