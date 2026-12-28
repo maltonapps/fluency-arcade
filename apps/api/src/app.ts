@@ -1,4 +1,3 @@
-import { setUpAuth } from "@fluency-arcade/server/auth";
 import * as auth from "@fluency-arcade/server/routes/auth";
 import * as bests from "@fluency-arcade/server/routes/bests";
 import * as breakdown from "@fluency-arcade/server/routes/breakdown";
@@ -23,7 +22,6 @@ import { Hono } from "hono";
 import { methodNotAllowed } from "hono/method-not-allowed";
 
 import { authSecret } from "./authSecret.ts";
-import { reportError } from "./reporter.ts";
 
 /** A route's handlers by method, each taking the request and the parts of its address, as both servers call them. */
 type Route = Partial<
@@ -61,8 +59,10 @@ const ROUTES: Record<string, Route> = {
   "/api/packs/:packId/words/:itemId/stats": wordStats,
 };
 
-// The address is in Cloudflare's own header; a visitor can't send their own value. Without it everyone would share one count of sign-in tries.
-setUpAuth({ addressHeader: "cf-connecting-ip", secret: authSecret });
+/** The words the addresses are made of, by which an error report names its route. */
+export const ADDRESS_WORDS = new Set(
+  Object.keys(ROUTES).flatMap((address) => address.split("/")),
+);
 
 /** The API (ADR 0046): the same answers as today's site at the same addresses, and nothing else. */
 export const app = new Hono();
@@ -93,7 +93,8 @@ app.use(
 app.notFound((c) => c.body(null, 404));
 
 app.onError((error, c) => {
-  reportError(error);
+  // Every logged error goes to Sentry too (`reports.ts`).
+  console.error(error);
 
   return c.body(null, 500);
 });

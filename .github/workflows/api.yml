@@ -7,6 +7,7 @@ on:
   pull_request:
     paths:
       - apps/api/**
+      - apps/site/src/features/account/apiEntrance.ts
       - packages/core/**
       - packages/server/**
       - apps/web/drizzle/**

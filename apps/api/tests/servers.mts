@@ -36,6 +36,36 @@ export const NO_SECRET: Server = {
   log: setting("NO_SECRET_LOG"),
 };
 
+/** The Worker with a parent domain, asked at `www`; `SHARED_PLAY` is the same one, asked at `play`. */
+export const SHARED: Server = {
+  name: "the API at www",
+  url: setting("SHARED_URL"),
+  log: setting("SHARED_LOG"),
+};
+
+export const SHARED_PLAY: Server = {
+  ...SHARED,
+  name: "the API at play",
+  url: setting("SHARED_PLAY_URL"),
+};
+
+/** The Worker whose database never answers. */
+export const FAILING: Server = {
+  name: "the API without its database",
+  url: setting("FAILING_URL"),
+  log: setting("FAILING_LOG"),
+};
+
+/** The website's Worker, which asks `API` for its visitors. */
+export const WEBSITE: Server = {
+  name: "the website",
+  url: setting("WEBSITE_URL"),
+  log: setting("WEBSITE_LOG"),
+};
+
+/** Where a check listens as Sentry and Resend. */
+export const STAND_INS_URL = setting("STAND_INS_URL");
+
 export const SITE: Server = {
   name: "today's site",
   url: setting("SITE_URL"),
@@ -58,7 +88,7 @@ export type Answer = {
 };
 
 /** An address of its own for each client, as both servers limit tries by it: today's site reads the first header, the API Cloudflare's. */
-function newVisitor() {
+export function newVisitor() {
   const address = `10.${[1, 2, 3].map(() => randomInt(1, 255)).join(".")}`;
 
   return { "x-forwarded-for": address, "cf-connecting-ip": address };
@@ -144,6 +174,19 @@ export const inAnyOrder = (body: string) =>
           .map((entry) => JSON.parse(entry) as unknown)
       : value,
   );
+
+/**
+ * Waits for the next ten seconds by the clock, if these are half over: the
+ * Workers' limits count from one ten seconds to the next, so tries on both
+ * sides of the change are never too many.
+ */
+export async function freshLimits() {
+  const left = 10_000 - (Date.now() % 10_000);
+
+  if (left < 5_000) {
+    await sleep(left);
+  }
+}
 
 const EMAIL_WAIT_MS = 10_000;
 

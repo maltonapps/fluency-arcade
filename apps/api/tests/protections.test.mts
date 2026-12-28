@@ -9,9 +9,20 @@ import { createHmac } from "node:crypto";
 import { before, describe, it } from "node:test";
 
 import { duelsAddress } from "@fluency-arcade/core/lib/apiAddresses";
+import { VISITOR_ADDRESS_HEADER } from "@fluency-arcade/core/lib/visitorAddress";
 
 import { newEmail, newPlayer, type Player } from "./players.mts";
-import { API, ask, Client, NO_SECRET, type Server, SITE } from "./servers.mts";
+import {
+  API,
+  ask,
+  Client,
+  freshLimits,
+  newVisitor,
+  NO_SECRET,
+  type Server,
+  SITE,
+  WEBSITE,
+} from "./servers.mts";
 
 /** The secret Better Auth falls back to when it is given none (its `utils/constants`): anyone can read it. */
 const PUBLIC_SECRET = "better-auth-secret-12345678901234567890";
@@ -61,12 +72,91 @@ describe("sign-in tries", () => {
       const client = new Client(server);
       const statuses: number[] = [];
 
+      await freshLimits();
+
       for (let i = 0; i < 4; i++) {
         statuses.push((await from(client)).status);
       }
 
       assert.deepEqual(statuses, [401, 401, 401, 429]);
       assert.equal((await from(new Client(server))).status, 401);
+    });
+  }
+});
+
+/** As many as the local link between two Workers takes: it drops some of a hundred opened at once. */
+const AT_ONCE = 24;
+
+describe("session reads", () => {
+  /** How many reads, one from each of `visitors`, `server` answers and refuses. */
+  async function read(server: Server, visitors: Record<string, string>[]) {
+    await freshLimits();
+
+    const statuses: number[] = [];
+
+    for (let i = 0; i < visitors.length; i += AT_ONCE) {
+      const answers = await Promise.all(
+        visitors
+          .slice(i, i + AT_ONCE)
+          .map((headers) =>
+            ask(server, { path: "/api/auth/get-session" }, "", headers),
+          ),
+      );
+
+      statuses.push(...answers.map(({ status }) => status));
+    }
+
+    return {
+      answered: statuses.filter((status) => status === 200).length,
+      refused: statuses.filter((status) => status === 429).length,
+    };
+  }
+
+  const times = (count: number, headers: () => Record<string, string>) =>
+    Array.from({ length: count }, headers);
+
+  it("through the website count for each player, not for the website", async () => {
+    assert.deepEqual(await read(WEBSITE, times(130, newVisitor)), {
+      answered: 130,
+      refused: 0,
+    });
+  });
+
+  it("through the website are limited to 100 in ten seconds for one player", async () => {
+    const one = newVisitor();
+
+    assert.deepEqual(
+      await read(
+        WEBSITE,
+        times(130, () => one),
+      ),
+      {
+        answered: 100,
+        refused: 30,
+      },
+    );
+  });
+
+  for (const server of [API, WEBSITE]) {
+    it(`aren't given to an outsider who claims other addresses at ${server.name}`, async () => {
+      // Cloudflare writes its own header itself, so an outsider can send any but that one.
+      const { "cf-connecting-ip": own } = newVisitor();
+      const claims = () => {
+        const { "cf-connecting-ip": other } = newVisitor();
+
+        return {
+          "cf-connecting-ip": own,
+          "x-forwarded-for": other,
+          "x-real-ip": other,
+          "true-client-ip": other,
+          [VISITOR_ADDRESS_HEADER]: other,
+        };
+      };
+
+      assert.deepEqual(await read(server, times(130, claims)), {
+        answered: 100,
+        refused: 30,
+      });
     });
   }
 });
