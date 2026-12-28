@@ -8,7 +8,16 @@ import type { MetaDescriptor } from "react-router";
  */
 export function headTags(
   { title, description, alternates, openGraph, twitter }: PageMetadata,
-  { siteName, siteUrl }: { siteName: string; siteUrl: string },
+  {
+    siteName,
+    siteUrl,
+    shareImage,
+  }: {
+    siteName: string;
+    siteUrl: string;
+    /** The sharing image in the page's language; the metadata's address is today's site's. */
+    shareImage: string;
+  },
 ): MetaDescriptor[] {
   const whole = (path: string) => new URL(path, siteUrl).href;
 
@@ -30,7 +39,7 @@ export function headTags(
     { property: "og:url", content: whole(openGraph.url) },
     { property: "og:site_name", content: openGraph.siteName },
     ...openGraph.images.flatMap((image) => [
-      { property: "og:image", content: whole(image.url) },
+      { property: "og:image", content: whole(shareImage) },
       { property: "og:image:type", content: image.type },
       { property: "og:image:width", content: String(image.width) },
       { property: "og:image:height", content: String(image.height) },
@@ -41,7 +50,7 @@ export function headTags(
     { name: "twitter:title", content: twitter.title },
     { name: "twitter:description", content: twitter.description },
     ...twitter.images.flatMap((image) => [
-      { name: "twitter:image", content: whole(image.url) },
+      { name: "twitter:image", content: whole(shareImage) },
       { name: "twitter:image:alt", content: image.alt },
       { name: "twitter:image:type", content: image.type },
       { name: "twitter:image:width", content: String(image.width) },
