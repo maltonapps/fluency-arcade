@@ -1,0 +1,27 @@
+name: Browsers
+description: Start Playwright's browsers in its own Docker image, on port 3300 (PW_TEST_CONNECT_WS_ENDPOINT).
+
+runs:
+  using: composite
+  steps:
+    # Playwright's documented remote setup (https://playwright.dev/docs/docker#remote-connection): the tests
+    # and what they open stay on the runner. The image's version is the installed Playwright's.
+    - name: Start the browsers
+      shell: bash
+      run: |
+        image="mcr.microsoft.com/playwright:v$(pnpm --filter @fluency-arcade/web exec playwright --version | awk '{print $2}')-resolute"
+        if ! timeout 180 docker pull --quiet "$image"; then
+          echo "::error::Couldn't download $image within 3 minutes: Microsoft's registry is slow or down, or has no image for this version."
+          exit 1
+        fi
+        if ! docker run --detach --init --ipc=host --network host --name browsers \
+          --volume "$PWD:$PWD" --workdir "$PWD/apps/web" \
+          "$image" node_modules/.bin/playwright run-server --port 3300 --host 127.0.0.1; then
+          echo "::error::Docker couldn't start the browsers' container from $image."
+          exit 1
+        fi
+        if ! timeout 60 sh -c 'until docker logs browsers 2>&1 | grep -q "Listening on"; do sleep 1; done'; then
+          docker logs browsers
+          echo "::error::Playwright's browser server didn't start within a minute."
+          exit 1
+        fi
