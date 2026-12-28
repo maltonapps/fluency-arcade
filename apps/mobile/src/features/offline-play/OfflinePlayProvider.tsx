@@ -42,6 +42,7 @@ export function OfflinePlayProvider({
       <PersistQueryClientProvider
         client={queryClient}
         persistOptions={saved.persistOptions}
+        onSuccess={saved.restored}
       >
         {accountId != null && <UpToDate accountId={accountId} />}
         {children}

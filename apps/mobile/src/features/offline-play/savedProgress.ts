@@ -19,6 +19,8 @@ interface PhoneStorage {
 export interface SavedProgress {
   /** For `PersistQueryClientProvider`, which restores it and keeps it up to date. */
   persistOptions: Omit<PersistQueryClientOptions, "queryClient">;
+  /** Once it is restored: a best score is otherwise read once per run of the app, so a restored one would hide a newer one. It shows until the new answer is in. */
+  restored: () => Promise<void>;
   /** Turns it on: runs `read`, then saves what the app holds. Rejects, with nothing saved, when either fails or it is turned off meanwhile. */
   save: (read: () => Promise<unknown>) => Promise<void>;
   /** Turns it off and removes it from the phone. */
@@ -91,6 +93,11 @@ export function savedProgress(
 
   return {
     persistOptions: { persister, maxAge: Infinity, dehydrateOptions },
+    restored: () =>
+      queryClient.invalidateQueries({
+        queryKey: ["best"],
+        refetchType: "none",
+      }),
     save: async (read) => {
       const own = (asked += 1);
       const stillAsked = () => {

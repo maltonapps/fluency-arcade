@@ -67,6 +67,7 @@ async function openAgain(
   const saved = savedProgress(client, storage, account, on);
 
   await persistQueryClientRestore(optionsOf(client, saved));
+  await saved.restored();
 
   return client;
 }
@@ -195,6 +196,29 @@ describe("saved progress", () => {
     const opened = await openAgain(storage);
 
     assert.equal(opened.getQueryData(["best", "ko-en", "wordbies"]), 7);
+  });
+
+  it("asks for a best score again, the saved one showing until it is in", async () => {
+    const storage = phone();
+    const client = newClient();
+    const queryKey = ["best", "ko-en", "wordbies"];
+
+    client.setQueryData(queryKey, 7);
+    await savedProgress(client, storage, "a1", false).save(() =>
+      Promise.resolve(),
+    );
+
+    const opened = await openAgain(storage);
+    // As `bestQuery` is read: once per run of the app.
+    const read = () =>
+      opened.query({
+        queryKey,
+        queryFn: () => Promise.resolve(9),
+        staleTime: Infinity,
+      });
+
+    assert.equal(opened.getQueryData(queryKey), 7);
+    assert.equal(await read(), 9);
   });
 
   it("keeps the last answer of a read that has failed since", async () => {

@@ -80,7 +80,8 @@ export const bestQuery = (packId: string, minigameId: string) =>
       return Math.max(client.getQueryData<number>(queryKey) ?? 0, body.best);
     },
     // Read once: the app raises it itself when it saves a new best, so an
-    // older read never replaces a best just saved. Signing out clears it.
+    // older read never replaces a best just saved. Signing out clears it, and
+    // one OFFLINE PLAY restored is read again (`savedProgress`).
     staleTime: Infinity,
   });
 
