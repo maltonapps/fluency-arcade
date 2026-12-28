@@ -269,12 +269,14 @@ signedIn(
 
     const open = `${PLAIN}&open=${encodeURIComponent(missed.id)}`;
     const stats = `/wordbook/stats.data?${new URLSearchParams({ item: missed.id, course: PACK }).toString()}`;
-    const sent = await Promise.all(
+    const [list, row] = await Promise.all(
       [open, stats].map(async (path) => (await page.request.get(path)).text()),
     );
 
-    for (const body of sent) {
-      expect(body).toContain(missed.id);
+    expect(list).toContain(missed.id);
+    expect(row).toContain('"locked"');
+
+    for (const body of [list, row]) {
       expect(body).not.toContain(String(TIME_MS));
     }
 
