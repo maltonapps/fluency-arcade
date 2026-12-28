@@ -50,7 +50,7 @@ For each product decision you take, pick the option you'd recommend and write it
 
 ## Never
 
-- Write to the production database, or run `pnpm db:migrate:prod`. The local `DATABASE_URL` is the `dev` branch of the Neon database: there you may run `pnpm db:migrate` and write test data. A PR's migrations reach prod automatically when Matt merges it: the Migration test tries them on a throwaway branch of prod, and the production build applies them (ADR 0014). They must work with the code that is live now (`docs/standards/architecture-and-data.md` §7).
+- Write to the production database, or run `pnpm db:migrate:prod`. The local `DATABASE_URL` is the development database in Docker, shared by all worktrees (`pnpm db:up` starts it, README: Accounts; the Neon project `fluency-arcade-dev`, separate from prod's, is the fallback): there you may run `pnpm db:migrate` and write test data. A PR's migrations reach prod automatically when Matt merges it: the Migration test tries them on a throwaway branch of prod, and the production build applies them (ADR 0014). They must work with the code that is live now (`docs/standards/architecture-and-data.md` §7).
 - Merge a PR, push to `main`, or force-push.
 - Build an issue that isn't `ready-for-agent`.
 - Open an issue for a new feature. You only open issues for bugs, small polish and pack content, labelled `found-by-bot`, with at most 2 of them open at once. Feature ideas go to Matt as suggestions (see Ideas).
@@ -157,7 +157,7 @@ Fixes for failing Checks after the PR opens aren't reviewed again unless they ar
 
 Matt reviews by watching the demo first, so it has to show the real flow working, end to end, in the real app.
 
-1. Start the dev server in the worker's worktree on a free port: `pnpm dev --port <port>`.
+1. Start the local database (`pnpm db:up`, with Docker running) and the dev server in the worker's worktree on a free port: `pnpm dev --port <port>`.
 2. Open it in Orca's browser from the worker's worktree: `orca tab create --url http://localhost:<port>`. Run every recording command as `orca exec --command "<agent-browser command>"` from the same worktree, so it acts on that worktree's tab.
 3. Record at desktop (`viewport 1280 800`). Record phone (`viewport 390 844`) as well only if the change is phone-specific UI.
    - `record start <dir>/<viewport>.mp4 --cursor --contact-sheet`
@@ -172,7 +172,7 @@ Matt reviews by watching the demo first, so it has to show the real flow working
 
 The demo runs as a **guest** by default. When the Demo flow needs an account, use **Demo Player**, the one account for testing and demoing signed-in flows end to end. Never sign in with a real account or type a password.
 
-- `pnpm db:demo-account` makes it on the `dev` database: Demo Player (`demo@example.invalid`, clearly fake), a 7-day session, and four days of word history in the default language pack (missed items with wrong answers and timeouts, enough for the practice chooser, and BEST items), and premium (`pnpm db:demo-account --no-premium` leaves it out). Running it again replaces the account and its history. It refuses to run unless `DATABASE_URL` is the dev branch's host, so it can never write to prod.
+- `pnpm db:demo-account` makes it on the local database: Demo Player (`demo@example.invalid`, clearly fake), a 7-day session, and four days of word history in the default language pack (missed items with wrong answers and timeouts, enough for the practice chooser, and BEST items), and premium (`pnpm db:demo-account --no-premium` leaves it out). Running it again replaces the account and its history. It refuses to run unless `DATABASE_URL` is the local development database or the Neon dev project, so it can never write to prod.
 - It prints a session cookie. Set it in Orca's browser for your dev server's port: `orca exec --command "cookies set better-auth.session_token <value> --url http://localhost:<port> --http-only --same-site Lax"`, then reload.
 - Navigating resets the viewport, so set it after `goto`. Orca's tab only has keyboard focus after a real `click`; arrow keys on tabs, toggle groups and menus do nothing until then.
 - If something comes up that's on the short list, or outside the issue's scope, the worker asks you and waits. It doesn't guess.
