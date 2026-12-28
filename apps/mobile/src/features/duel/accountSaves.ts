@@ -40,6 +40,7 @@ import { dailyQuery } from "@/features/daily/dailyStatus";
 import { storyQuery } from "@/features/story/storyQueries";
 import { studyShelfKey } from "@/features/study/studyShelfKey";
 import { trainingKey } from "@/features/training/trainingQueries";
+import { wordbookQuery } from "@/features/wordbook/wordbookQueries";
 
 import { readDuelReadsAgain } from "./duelReads";
 import { runSave } from "./runSave";
@@ -218,12 +219,14 @@ async function sendGame(
   }
 }
 
-/** Reads again what a saved game changes: the account's due cards and missed lists, and the study shelf. */
+/** Reads again what a saved game changes: the account's due cards and missed lists, the study shelf, and the Wordbook. */
 async function readAgain(queryClient: QueryClient, packId: string) {
   await readDuelReadsAgain(queryClient, packId);
   // Every game changes the study shelf's decks, and a drill is played over
   // the shelf it came from (#883): read them again for the shelf BACK returns to.
   await queryClient.invalidateQueries({ queryKey: studyShelfKey(packId) });
+  // The Wordbook and the gallery stay mounted under a game (#1455).
+  await queryClient.invalidateQueries(wordbookQuery(packId));
 }
 
 /** `sendGame`, then what it changes read again, for a game with no game over (a flashcard session, a lesson's drill). */

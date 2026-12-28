@@ -1,10 +1,10 @@
 import { PixelRatio, useWindowDimensions, View } from "react-native";
 
+import { wholePixels } from "@/lib/pixelGrid";
 import { useTablet } from "@/lib/useTablet";
 
 import { Rider } from "./Rider";
 import { RoadArt } from "./RoadArt";
-import { wholePixels } from "./roadLayout";
 import { DECORATION, SCENE_BOX, useSceneSize } from "./sceneBox";
 
 /** Game over's strip over the result: the road standing still, Stik's scooter parked on it. */

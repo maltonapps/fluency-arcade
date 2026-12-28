@@ -416,6 +416,8 @@ export const HISTORY_LIMITS = {
   maxAnswerMs: 10 * 60_000,
   /** Longest a duel may last, first prompt to game over or leaving. */
   maxDurationMs: 12 * 60 * 60_000,
+  /** Longest ago a game sent late may have ended (90 days, #1476); an app cuts an older one to this rather than lose the game. */
+  maxAgoMs: 90 * 24 * 60 * 60_000,
 } as const;
 
 /** Items in each pack's daily challenge: the same list for every player on a UTC day. */

@@ -619,5 +619,257 @@
         ]
       }
     ]
+  },
+  "hotel": {
+    "name": "En el hotel",
+    "lines": [
+      {
+        "base": "Buenas tardes. ¿Cuántas noches se queda?",
+        "breakdown": [
+          {
+            "base": "Buenas tardes"
+          },
+          {
+            "base": "¿Cuántas noches"
+          },
+          {
+            "base": "se queda?",
+            "note": "Are you staying usa el presente continuo para una estancia ya prevista"
+          }
+        ]
+      },
+      {
+        "base": "Dos noches, por favor.",
+        "breakdown": [
+          {
+            "base": "Dos noches"
+          },
+          {
+            "base": "por favor"
+          }
+        ]
+      },
+      {
+        "base": "Muy bien. Aquí tiene la llave de su habitación.",
+        "breakdown": [
+          {
+            "base": "Muy bien"
+          },
+          {
+            "base": "Aquí tiene"
+          },
+          {
+            "base": "la llave"
+          },
+          {
+            "base": "de su habitación"
+          }
+        ]
+      },
+      {
+        "base": "Gracias. ¿A qué hora es el desayuno?",
+        "breakdown": [
+          {
+            "base": "Gracias"
+          },
+          {
+            "base": "¿A qué hora"
+          },
+          {
+            "base": "es el desayuno?"
+          }
+        ]
+      },
+      {
+        "base": "El desayuno es de siete a diez.",
+        "breakdown": [
+          {
+            "base": "El desayuno"
+          },
+          {
+            "base": "es"
+          },
+          {
+            "base": "de siete"
+          },
+          {
+            "base": "a diez"
+          }
+        ]
+      },
+      {
+        "base": "¿Dónde está el restaurante?",
+        "breakdown": [
+          {
+            "base": "¿Dónde"
+          },
+          {
+            "base": "está"
+          },
+          {
+            "base": "el restaurante?"
+          }
+        ]
+      },
+      {
+        "base": "El restaurante está aquí, a la izquierda.",
+        "breakdown": [
+          {
+            "base": "El restaurante"
+          },
+          {
+            "base": "está aquí"
+          },
+          {
+            "base": "a la izquierda"
+          }
+        ]
+      },
+      {
+        "base": "Perfecto. Voy a desayunar ahora.",
+        "breakdown": [
+          {
+            "base": "Perfecto"
+          },
+          {
+            "base": "Voy a",
+            "note": "I'm going to + verbo expresa lo que vas a hacer enseguida"
+          },
+          {
+            "base": "desayunar"
+          },
+          {
+            "base": "ahora"
+          }
+        ]
+      }
+    ]
+  },
+  "directions": {
+    "name": "Preguntar el camino",
+    "lines": [
+      {
+        "base": "Hola, ¿puedo ayudarle?",
+        "breakdown": [
+          {
+            "base": "Hola"
+          },
+          {
+            "base": "¿puedo"
+          },
+          {
+            "base": "ayudarle?"
+          }
+        ]
+      },
+      {
+        "base": "Perdone, ¿dónde está la estación?",
+        "breakdown": [
+          {
+            "base": "Perdone"
+          },
+          {
+            "base": "¿dónde está"
+          },
+          {
+            "base": "la estación?"
+          }
+        ]
+      },
+      {
+        "base": "Siga recto y gire a la izquierda.",
+        "breakdown": [
+          {
+            "base": "Siga recto"
+          },
+          {
+            "base": "y gire"
+          },
+          {
+            "base": "a la izquierda"
+          }
+        ]
+      },
+      {
+        "base": "¿Está lejos de aquí?",
+        "breakdown": [
+          {
+            "base": "¿Está lejos"
+          },
+          {
+            "base": "de aquí?"
+          }
+        ]
+      },
+      {
+        "base": "No, está cerca. Son cinco minutos a pie.",
+        "breakdown": [
+          {
+            "base": "No"
+          },
+          {
+            "base": "está cerca"
+          },
+          {
+            "base": "cinco minutos"
+          },
+          {
+            "base": "a pie"
+          }
+        ]
+      },
+      {
+        "base": "Gracias. ¿Hay un banco cerca de aquí?",
+        "breakdown": [
+          {
+            "base": "Gracias"
+          },
+          {
+            "base": "¿Hay",
+            "note": "Is there ...? pregunta si existe algo (hay)"
+          },
+          {
+            "base": "un banco"
+          },
+          {
+            "base": "cerca de aquí?"
+          }
+        ]
+      },
+      {
+        "base": "Sí, el banco está en la esquina, a la derecha.",
+        "breakdown": [
+          {
+            "base": "Sí"
+          },
+          {
+            "base": "el banco está"
+          },
+          {
+            "base": "en la esquina"
+          },
+          {
+            "base": "a la derecha"
+          }
+        ]
+      },
+      {
+        "base": "Perfecto. Voy a caminar ahora. ¡Muchas gracias!",
+        "breakdown": [
+          {
+            "base": "Perfecto"
+          },
+          {
+            "base": "Voy a caminar"
+          },
+          {
+            "base": "ahora"
+          },
+          {
+            "base": "¡Muchas gracias!"
+          }
+        ]
+      }
+    ]
   }
 }

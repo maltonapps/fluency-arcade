@@ -7507,5 +7507,198 @@
     "answer": "Tankstelle",
     "options": ["Tankstelle", "Bäckerei", "Schule"],
     "topics": ["travel", "town"]
+  },
+  {
+    "id": "gap.company-has-two-hundred-employees",
+    "kind": "gap",
+    "tests": "der-mitarbeiter.employee",
+    "sentence": "Meine Firma hat zweihundert ___ in drei Städten.",
+    "translation": "My company has two hundred employees in three cities.",
+    "answer": "Mitarbeiter",
+    "options": [
+      "Mitarbeiter",
+      "Hunde",
+      "Bäume"
+    ],
+    "topics": [
+      "work"
+    ]
+  },
+  {
+    "id": "gap.write-application-send-by-email",
+    "kind": "gap",
+    "tests": "die-bewerbung.job-application",
+    "sentence": "Für die Stelle schreibe ich heute meine ___ und schicke sie per E-Mail.",
+    "translation": "For the position I'm writing my application today and sending it by email.",
+    "answer": "Bewerbung",
+    "options": [
+      "Bewerbung",
+      "Zahnbürste",
+      "Straßenbahn"
+    ],
+    "topics": [
+      "work"
+    ]
+  },
+  {
+    "id": "gap.sign-contract-here",
+    "kind": "gap",
+    "tests": "die-unterschrift.signature",
+    "sentence": "Bitte setzen Sie hier Ihre ___.",
+    "translation": "Please put your signature here.",
+    "answer": "Unterschrift",
+    "options": [
+      "Unterschrift",
+      "Zunge",
+      "Briefmarke"
+    ],
+    "topics": [
+      "work"
+    ]
+  },
+  {
+    "id": "gap.printer-has-no-paper",
+    "kind": "gap",
+    "tests": "der-drucker.printer",
+    "sentence": "Der ___ hat kein Papier mehr, ich kann den Brief nicht ausdrucken.",
+    "translation": "The printer is out of paper, I can't print the letter.",
+    "answer": "Drucker",
+    "options": [
+      "Drucker",
+      "Metzger",
+      "Zahnarzt"
+    ],
+    "topics": [
+      "work"
+    ]
+  },
+  {
+    "id": "gap.works-in-sales-department",
+    "kind": "gap",
+    "tests": "die-abteilung.department",
+    "sentence": "Er arbeitet in der ___ für Verkauf und Marketing.",
+    "translation": "He works in the sales and marketing department.",
+    "answer": "Abteilung",
+    "options": [
+      "Abteilung",
+      "Zahnbürste",
+      "Straßenbahn"
+    ],
+    "topics": [
+      "work"
+    ]
+  },
+  {
+    "id": "gap.lost-job-now-unemployed",
+    "kind": "gap",
+    "tests": "arbeitslos.unemployed",
+    "sentence": "Seit er seine Stelle verloren hat, ist er ___.",
+    "translation": "Since he lost his job, he has been unemployed.",
+    "answer": "arbeitslos",
+    "options": [
+      "arbeitslos",
+      "salzig",
+      "laut"
+    ],
+    "topics": [
+      "work"
+    ]
+  },
+  {
+    "id": "gap.want-to-quit-moving-away",
+    "kind": "gap",
+    "tests": "kündigen.to-resign",
+    "sentence": "Ich will meine Stelle ___, weil ich in eine andere Stadt ziehe.",
+    "translation": "I want to resign from my job because I'm moving to another city.",
+    "answer": "kündigen",
+    "options": [
+      "kündigen",
+      "kochen",
+      "tragen"
+    ],
+    "topics": [
+      "work"
+    ]
+  },
+  {
+    "id": "gap.customs-show-suitcase",
+    "kind": "gap",
+    "tests": "der-zoll.customs",
+    "sentence": "Am Flughafen gehe ich zum ___ und zeige meinen Koffer.",
+    "translation": "At the airport I go to customs and show my suitcase.",
+    "answer": "Zoll",
+    "options": [
+      "Zoll",
+      "Zahnarzt",
+      "Metzger"
+    ],
+    "topics": [
+      "travel"
+    ]
+  },
+  {
+    "id": "gap.long-traffic-jam-late",
+    "kind": "gap",
+    "tests": "der-stau.traffic-jam",
+    "sentence": "Auf der Autobahn gab es einen langen ___, deshalb kam ich zu spät.",
+    "translation": "There was a long traffic jam on the motorway, so I was late.",
+    "answer": "Stau",
+    "options": [
+      "Stau",
+      "Käse",
+      "Montag"
+    ],
+    "topics": [
+      "travel"
+    ]
+  },
+  {
+    "id": "gap.made-driving-licence-last-year",
+    "kind": "gap",
+    "tests": "der-führerschein.driving-licence",
+    "sentence": "Ich fahre schon Auto, denn letztes Jahr habe ich meinen ___ gemacht.",
+    "translation": "I already drive, because last year I got my driving licence.",
+    "answer": "Führerschein",
+    "options": [
+      "Führerschein",
+      "Bildschirm",
+      "Montag"
+    ],
+    "topics": [
+      "travel"
+    ]
+  },
+  {
+    "id": "gap.jacket-button-missing",
+    "kind": "gap",
+    "tests": "der-knopf.button-on-clothes",
+    "sentence": "An meiner Jacke fehlt ein ___, ich muss ihn annähen.",
+    "translation": "A button is missing from my jacket, I have to sew it on.",
+    "answer": "Knopf",
+    "options": [
+      "Knopf",
+      "Bildschirm",
+      "Montag"
+    ],
+    "topics": [
+      "shopping"
+    ]
+  },
+  {
+    "id": "gap.breakfast-roll-with-ham-cheese",
+    "kind": "gap",
+    "tests": "der-schinken.ham",
+    "sentence": "Zum Frühstück esse ich ein Brötchen mit ___ und Käse.",
+    "translation": "For breakfast I eat a roll with ham and cheese.",
+    "answer": "Schinken",
+    "options": [
+      "Schinken",
+      "Zucker",
+      "Seife"
+    ],
+    "topics": [
+      "shopping",
+      "food"
+    ]
   }
 ]

@@ -1,3 +1,4 @@
+import type { LessonsDone } from "@fluency-arcade/core/features/lessons/lessonsDone";
 import { type Topic, TOPICS } from "@fluency-arcade/core/packs/topics";
 import { getTranslations } from "next-intl/server";
 
@@ -20,10 +21,13 @@ import c from "./lessons.module.css";
 export async function TopicsScreen({
   topics,
   script = null,
+  kept = {},
 }: {
   topics: readonly { topic: Topic; lessons: number }[] | null;
   /** The course's script lesson; null for a course with none. */
   script?: TileScript | null;
+  /** The account's done lessons in the pack; none for a guest. */
+  kept?: LessonsDone;
 }) {
   const t = await getTranslations();
 
@@ -33,7 +37,12 @@ export async function TopicsScreen({
         {script && <ScriptTile {...script} />}
         {topics
           ? topics.map(({ topic, lessons }) => (
-              <TopicTile key={topic} topic={topic} lessons={lessons} />
+              <TopicTile
+                key={topic}
+                topic={topic}
+                lessons={lessons}
+                kept={kept}
+              />
             ))
           : TOPICS.map((topic) => (
               <span key={topic} className={c.tile}>

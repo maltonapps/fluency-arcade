@@ -71,12 +71,15 @@ test("signing out returns to the guest view, with the providers to sign in again
   await expect(providerButton("apple")).toBeHidden();
 });
 
-test("deleting the account removes it", async ({
+test("deleting the account removes it, its done lessons included (#1480)", async ({
   page,
   context,
   baseURL,
   signedIn,
 }) => {
+  await testDb
+    .insert(schema.lessonDone)
+    .values({ userId: signedIn.id, packId: PACK, topic: "food", lesson: 1 });
   await page.goto("/account");
 
   const deleteButton = page.getByRole("button", {
@@ -93,6 +96,12 @@ test("deleting the account removes it", async ({
   await expect
     .poll(() => testDb.$count(schema.user, eq(schema.user.id, signedIn.id)))
     .toBe(0);
+  expect(
+    await testDb.$count(
+      schema.lessonDone,
+      eq(schema.lessonDone.userId, signedIn.id),
+    ),
+  ).toBe(0);
 
   // The deleted session's cookie no longer signs anyone in.
   await signIn(context, baseURL ?? "", signedIn.token);
