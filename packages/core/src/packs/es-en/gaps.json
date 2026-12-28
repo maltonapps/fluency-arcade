@@ -5494,5 +5494,105 @@
     "answer": "Quién",
     "options": ["Quién", "Dónde", "Por"],
     "topics": ["people"]
+  },
+  {
+    "id": "gap.forgot-password-cant-log-in",
+    "kind": "gap",
+    "tests": "la-contraseña.password",
+    "sentence": "Olvidé mi ___ y no puedo entrar en mi cuenta.",
+    "translation": "I forgot my password and I can't log in to my account.",
+    "answer": "contraseña",
+    "options": ["contraseña", "ventana", "cuchara"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.plumber-fixed-bathroom-pipe",
+    "kind": "gap",
+    "tests": "el-fontanero.plumber",
+    "sentence": "El ___ arregló la tubería del baño.",
+    "translation": "The plumber fixed the pipe in the bathroom.",
+    "answer": "fontanero",
+    "options": ["fontanero", "cantante", "médico"],
+    "topics": ["work", "home"]
+  },
+  {
+    "id": "gap.phone-fell-screen-broken",
+    "kind": "gap",
+    "tests": "la-pantalla.screen",
+    "sentence": "Mi móvil se cayó y la ___ está rota.",
+    "translation": "My phone fell and the screen is broken.",
+    "answer": "pantalla",
+    "options": ["pantalla", "rodilla", "semana"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.hairdresser-cut-my-hair-short",
+    "kind": "gap",
+    "tests": "el-peluquero.hairdresser",
+    "sentence": "El ___ me cortó el pelo muy corto.",
+    "translation": "The hairdresser cut my hair very short.",
+    "answer": "peluquero",
+    "options": ["peluquero", "panadero", "policía"],
+    "topics": ["body", "shopping"]
+  },
+  {
+    "id": "gap.too-much-salt-soup-salty",
+    "kind": "gap",
+    "tests": "salado.salty",
+    "sentence": "La sopa tiene demasiada sal: está muy ___.",
+    "translation": "The soup has too much salt: it is very salty.",
+    "answer": "salada",
+    "options": ["salada", "dulce", "ancha"],
+    "topics": ["food"]
+  },
+  {
+    "id": "gap.saw-whale-jump-out-of-water",
+    "kind": "gap",
+    "tests": "la-ballena.whale",
+    "sentence": "En el barco vimos una ___ enorme saltar fuera del agua.",
+    "translation": "On the boat we saw a huge whale jump out of the water.",
+    "answer": "ballena",
+    "options": ["ballena", "hormiga", "ardilla"],
+    "topics": ["nature", "travel"]
+  },
+  {
+    "id": "gap.go-post-office-send-parcel",
+    "kind": "gap",
+    "tests": "el-paquete.parcel",
+    "sentence": "Voy a correos para enviar un ___ a mi madre.",
+    "translation": "I am going to the post office to send a parcel to my mother.",
+    "answer": "paquete",
+    "options": ["paquete", "lago", "volcán"],
+    "topics": ["shopping", "town"]
+  },
+  {
+    "id": "gap.chocolate-is-brown",
+    "kind": "gap",
+    "tests": "marrón.brown",
+    "sentence": "El chocolate es de color ___.",
+    "translation": "Chocolate is brown.",
+    "answer": "marrón",
+    "options": ["marrón", "morado", "azul"],
+    "topics": ["food"]
+  },
+  {
+    "id": "gap.type-with-keyboard",
+    "kind": "gap",
+    "tests": "el-teclado.keyboard",
+    "sentence": "Escribo en el ordenador con el ___.",
+    "translation": "I type on the computer with the keyboard.",
+    "answer": "teclado",
+    "options": ["teclado", "tenedor", "plato"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.boil-water-before-pasta",
+    "kind": "gap",
+    "tests": "hervir.to-boil",
+    "sentence": "Hay que ___ el agua antes de echar la pasta.",
+    "translation": "You have to boil the water before adding the pasta.",
+    "answer": "hervir",
+    "options": ["hervir", "dormir", "bailar"],
+    "topics": ["food"]
   }
 ]

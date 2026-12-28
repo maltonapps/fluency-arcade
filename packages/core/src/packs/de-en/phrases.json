@@ -1021,5 +1021,26 @@
     "target": "Frohes neues Jahr!",
     "base": ["Happy New Year!"],
     "tier": 1
+  },
+  {
+    "id": "phrase.what-time-do-you-close",
+    "kind": "phrase",
+    "target": "Wann schließen Sie?",
+    "base": ["What time do you close?", "When do you close?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.is-there-a-pharmacy-near-here",
+    "kind": "phrase",
+    "target": "Gibt es hier in der Nähe eine Apotheke?",
+    "base": ["Is there a pharmacy near here?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.where-can-i-charge-my-phone",
+    "kind": "phrase",
+    "target": "Wo kann ich mein Handy aufladen?",
+    "base": ["Where can I charge my phone?"],
+    "tier": 2
   }
 ]

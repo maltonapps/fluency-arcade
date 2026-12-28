@@ -1582,5 +1582,69 @@
   {
     "itemId": "die-schlange.snake",
     "note": "Die Schlange is a snake and also a queue: in der Schlange stehen."
+  },
+  {
+    "itemId": "geradeaus.straight-ahead",
+    "note": "Geradeaus is straight on along the road; gerade alone is just now or straight."
+  },
+  {
+    "itemId": "die-form.shape",
+    "note": "Die Form is a shape and also a baking tin or mould: die Backform."
+  },
+  {
+    "itemId": "erreichen.to-reach",
+    "note": "Erreichen is to reach a place, a train or a goal; ankommen is to arrive."
+  },
+  {
+    "itemId": "steigen.to-rise",
+    "note": "Steigen is to climb or rise: auf den Berg steigen, die Preise steigen."
+  },
+  {
+    "itemId": "die-heimat.homeland",
+    "note": "Die Heimat is the place you feel is home, where you grew up; das Haus is the building."
+  },
+  {
+    "itemId": "gerecht.fair",
+    "note": "Gerecht is fair and just; the noun die Gerechtigkeit is justice."
+  },
+  {
+    "itemId": "der-gewinn.winnings",
+    "note": "Der Gewinn is profit, and also a prize or the winnings in a game."
+  },
+  {
+    "itemId": "nämlich.namely",
+    "note": "Nämlich gives a reason inside a clause: Ich habe nämlich Hunger. Rarely \"namely\"."
+  },
+  {
+    "itemId": "deshalb.therefore",
+    "note": "Deshalb means that is why; the verb comes right after it: Deshalb bleibe ich."
+  },
+  {
+    "itemId": "obwohl.although",
+    "note": "Obwohl sends the verb to the end: Obwohl es regnet, gehe ich raus."
+  },
+  {
+    "itemId": "nachdem.after",
+    "note": "Nachdem starts a clause; nach takes a noun, and danach means afterwards."
+  },
+  {
+    "itemId": "komisch.strange",
+    "note": "Komisch is odd or strange; lustig is funny, what makes you laugh."
+  },
+  {
+    "itemId": "das-gewitter.thunderstorm",
+    "note": "Das Gewitter is a thunderstorm with lightning; der Sturm is a storm of wind."
+  },
+  {
+    "itemId": "die-kraft.strength",
+    "note": "Die Kraft is physical strength or force; die Macht is power over people."
+  },
+  {
+    "itemId": "der-enkel.grandson",
+    "note": "Der Enkel is a grandson, plural grandchildren; a granddaughter is die Enkelin."
+  },
+  {
+    "itemId": "selbst.oneself",
+    "note": "Selbst after a noun is oneself: ich selbst. Before it, it means even: selbst ich."
   }
 ]

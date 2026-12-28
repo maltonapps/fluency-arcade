@@ -645,5 +645,26 @@
     "target": "¿De dónde es usted?",
     "base": ["Where are you from?"],
     "tier": 1
+  },
+  {
+    "id": "phrase.what-time-do-you-close",
+    "kind": "phrase",
+    "target": "¿A qué hora cierran?",
+    "base": ["What time do you close?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.is-there-a-pharmacy-near-here",
+    "kind": "phrase",
+    "target": "¿Hay una farmacia por aquí?",
+    "base": ["Is there a pharmacy near here?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.where-can-i-charge-my-phone",
+    "kind": "phrase",
+    "target": "¿Dónde puedo cargar el móvil?",
+    "base": ["Where can I charge my phone?"],
+    "tier": 2
   }
 ]

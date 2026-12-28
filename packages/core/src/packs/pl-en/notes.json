@@ -1298,5 +1298,53 @@
   {
     "itemId": "dziura.hole",
     "note": "Dziura is a hole in a thing: dziura w skarpetce; a dug pit is dół."
+  },
+  {
+    "itemId": "stan.state",
+    "note": "Stan is a condition: stan zdrowia is health. Marital status is stan cywilny."
+  },
+  {
+    "itemId": "ratować.to-save",
+    "note": "Ratować is to rescue from danger: ratować życie. Oszczędzać is to save money."
+  },
+  {
+    "itemId": "łapać.to-catch",
+    "note": "Łapać is to catch something moving: łapać piłkę, łapać autobus."
+  },
+  {
+    "itemId": "zasypiać.to-fall-asleep",
+    "note": "Zasypiać is falling asleep; spać is being asleep and budzić się is waking up."
+  },
+  {
+    "itemId": "przechodzić.to-cross",
+    "note": "Przechodzić is to cross or walk past: przechodzić przez ulicę."
+  },
+  {
+    "itemId": "budzić.to-wake-up",
+    "note": "Budzić wakes someone else; budzić się is to wake up yourself."
+  },
+  {
+    "itemId": "tęsknić.to-miss-someone",
+    "note": "Tęsknić takes za and the instrumental: tęsknię za tobą."
+  },
+  {
+    "itemId": "żałować.to-regret",
+    "note": "Żałować takes the genitive: żałuję tego. It is regret, or being sorry."
+  },
+  {
+    "itemId": "zasługiwać.to-deserve",
+    "note": "Zasługiwać takes na and the accusative: zasługuję na nagrodę."
+  },
+  {
+    "itemId": "palec.finger",
+    "note": "Palec is a finger or a toe; add u nogi to be clear it is a toe."
+  },
+  {
+    "itemId": "zdejmować.to-take-off",
+    "note": "Zdejmować takes clothes off; zakładać puts them on."
+  },
+  {
+    "itemId": "para.pair",
+    "note": "Para is a pair or a couple of people, and also steam: para z garnka."
   }
 ]
