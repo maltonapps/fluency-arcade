@@ -48,11 +48,12 @@ const words = (page: Page) => page.locator("[lang='ko'] > div > div");
 const accuracy = (page: Page, n: number) =>
   page.getByRole("img", { name: t("race.accuracyAria", { n }) });
 
-/** The text's first sentence, word by word: a run goes to word history only once it has a whole one. */
-async function firstSentence(page: Page) {
+/** The text's first `count` sentences, word by word. */
+async function sentences(page: Page, count: number) {
   const shown = await words(page).allInnerTexts();
+  const ends = shown.flatMap((word, i) => (/[.?!]$/.test(word) ? [i + 1] : []));
 
-  return shown.slice(0, shown.findIndex((word) => /[.?!]$/.test(word)) + 1);
+  return shown.slice(0, ends.at(count - 1));
 }
 
 /** Opens Avalanche run from its PLAY link and starts it with Enter, as START has the focus; ends at GO. */
@@ -151,7 +152,7 @@ signedIn.describe("signed in", () => {
       await expect.poll(() => loadedFonts(page)).toContain(PIXEL_FONT);
       await watchForWrong(page);
 
-      const [first, second, ...rest] = await firstSentence(page);
+      const [first, second, ...rest] = await sentences(page, 1);
 
       // Muted mid-run: the click leaves the cursor in the box.
       await page.getByRole("switch", { name: en.sound.buttonAria }).click();
@@ -254,7 +255,8 @@ signedIn.describe("signed in", () => {
       await play(page);
       await expect(page.getByText(t("race.best", { n: 77 }))).toBeVisible();
 
-      for (const word of await firstSentence(page)) {
+      // A run goes to word history only once a whole gap sentence is typed, and a few hold two sentences.
+      for (const word of await sentences(page, 2)) {
         await box(page).pressSequentially(`${word} `);
       }
 
