@@ -80,7 +80,12 @@ export function useStudyBoard(
   const asked = useAskedChoices(topics, {
     type: pickType,
     topic: (topic) => settings.setStudyTopic(packId, topic),
+    direction: settings.setStudyDirection,
+    both: settings.setStudyBoth,
   });
+  // A link's DIRECTION shows from the first render too.
+  const remembered = asked.direction ?? settings.studyDirection;
+  const both = asked.both ?? settings.studyBoth;
   // The deck a link asks for opens on ALL for the visit (`linkTopic`).
   const visitTopic = linkTopic(opening !== null, asked.topic);
   // Fixed as the screen opens, from the shelf, the topic and a link's TYPE,
@@ -100,7 +105,7 @@ export function useStudyBoard(
         ? typeOpeningSet(opened, asked.type, {
             shelf,
             link: linked,
-            direction: settings.studyDirection,
+            direction: remembered,
             difficulty: settings.difficulty,
             topic,
           })
@@ -126,8 +131,8 @@ export function useStudyBoard(
     set,
     openedOn,
     wayPicked,
-    remembered: settings.studyDirection,
-    both: settings.studyBoth === "both",
+    remembered,
+    both: both === "both",
     storedType: settings.studyType,
     chosenSize,
     difficulty: settings.difficulty,

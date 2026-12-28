@@ -4,6 +4,7 @@
  * stores those done on it and not yet on the account: all of a guest's.
  */
 import { WORD_LESSON } from "../../config/game.ts";
+import { listPacks } from "../../packs/index.ts";
 import { type Topic, TOPICS } from "../../packs/topics.ts";
 
 /** The lessons done in a pack, by topic: each topic's lesson numbers, in order, each once. A topic with none is left out. */
@@ -19,6 +20,13 @@ export const lessonsDoneKey = (
   account: string | null = null,
 ): string =>
   `word-duel:lessons:${packId}${account === null ? "" : `:${account}`}`;
+
+/** Where a device keeps what it sends `account`, in every pack: the lessons with no name, then the account's own. */
+export const heldKeys = (account: string): { packId: string; key: string }[] =>
+  listPacks().flatMap(({ id }) => [
+    { packId: id, key: lessonsDoneKey(id) },
+    { packId: id, key: lessonsDoneKey(id, account) },
+  ]);
 
 const isLessonNumber = (v: unknown): v is number =>
   typeof v === "number" &&

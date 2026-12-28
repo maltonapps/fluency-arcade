@@ -2,15 +2,12 @@
  * Unit tests for reading the settings the device remembers: the chosen
  * language pack, the difficulty (shared and each arcade game's own), Word
  * Strike's direction, the
- * sound button, story mode's difficulty, the word level (#1247) and the word
- * lessons done (#1342).
+ * sound button, story mode's difficulty and the word level (#1247).
  *
  *   pnpm test
  */
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-
-import { anyLessonDone } from "@fluency-arcade/core/features/lessons/lessonsDone";
 
 import {
   difficultyOf,
@@ -38,7 +35,6 @@ const NONE = {
   },
   wordLevel: null,
   studyTopic: {},
-  lessonsDone: {},
   studyType: null,
   studyBoth: null,
   reminder: null,
@@ -59,7 +55,6 @@ describe("parseSettings", () => {
       ownDifficulty: {},
       wordLevel: 1,
       studyTopic: {},
-      lessonsDone: {},
       studyType: "flashcards",
       studyBoth: "one",
       reminder: "off",
@@ -97,13 +92,11 @@ describe("parseSettings", () => {
           "red-pen": null,
           "road-signs": null,
         },
-        lessonsDone: { "ko-en": '{"food":[1,3],"home":[2]}' },
       }),
       {
         ...stored,
         levelNudges: 3,
         wordLevel: 2,
-        lessonsDone: { "ko-en": { food: [1, 3], home: [2] } },
       },
     );
   });
@@ -207,17 +200,6 @@ describe("parseSettings", () => {
       }).studyTopic,
       {},
     );
-  });
-
-  it("has no lessons done in a pack with none stored, or a value it can't read", () => {
-    const { lessonsDone } = parseSettings({
-      ...NONE,
-      lessonsDone: { "es-en": null, "fr-en": "{oops", "ko-en": '{"food":[2]}' },
-    });
-
-    assert.deepEqual(lessonsDone["ko-en"], { food: [2] });
-    assert.equal(anyLessonDone(lessonsDone["es-en"] ?? {}), false);
-    assert.equal(anyLessonDone(lessonsDone["fr-en"] ?? {}), false);
   });
 
   it("studies Flashcards on one direction for a TYPE or BOTH it doesn't know", () => {

@@ -10,13 +10,12 @@ import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
 import { LangSpan } from "@fluency-arcade/web-ui/components/LangSpan.tsx";
+import { LabelTag } from "@fluency-arcade/web-ui/features/wordbook/LabelTag.tsx";
+import { LastSeen } from "@fluency-arcade/web-ui/features/wordbook/PlayerDay.tsx";
 
-import { MissCross } from "./GameMarker";
-import { LabelTag } from "./LabelTag";
-import { LastSeen } from "./PlayerDay";
 import type { WordStatsData } from "./server/data/wordStatsPage";
 
-import s from "./wordStatsPage.module.css";
+import s from "@fluency-arcade/web-ui/features/wordbook/wordStatsPage.module.css";
 
 /**
  * Targets this long or longer (phrases, a grammar item's forms) are set a
@@ -88,23 +87,5 @@ export function WordStatsHead({
         />
       </p>
     </>
-  );
-}
-
-/** The charts' key: higher is slower, ✕ is a miss. */
-export function StatsKey() {
-  const t = useTranslations();
-
-  return (
-    <p className={s.key}>
-      <span className={s.keyItem}>
-        <span className={s.swatch} />
-        {t("wordStats.keySlower")}
-      </span>
-      <span className={s.keyItem}>
-        <MissCross />
-        {t("wordStats.keyMissed")}
-      </span>
-    </p>
   );
 }

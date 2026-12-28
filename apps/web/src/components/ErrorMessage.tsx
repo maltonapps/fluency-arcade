@@ -3,10 +3,9 @@ import { useTranslations } from "next-intl";
 
 import { SoundButton } from "@/features/sound/SoundButton";
 
+import { ChevronIcon } from "@fluency-arcade/web-ui/components/icons/ChevronIcon.tsx";
 import { buttonClass } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
 import { ErrorStik } from "@fluency-arcade/web-ui/features/coach/Stik.tsx";
-
-import { ChevronIcon } from "./icons/ChevronIcon";
 
 import styles from "../features/duel/game.module.css";
 import e from "./errorMessage.module.css";

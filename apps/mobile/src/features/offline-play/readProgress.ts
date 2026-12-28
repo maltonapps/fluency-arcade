@@ -8,9 +8,11 @@ import { WINDOWS } from "@fluency-arcade/core/features/progress-page/progressSer
 import { loadPack } from "@fluency-arcade/core/packs/index";
 import type { NetworkMode, QueryClient } from "@tanstack/react-query";
 
+import { api } from "@/features/account/api";
 import { bestQuery } from "@/features/duel/bestScore";
 import { dueQuery, missedQuery } from "@/features/duel/duelReads";
 import { missedKindsAsked } from "@/features/duel/missedKinds";
+import { lessonsQuery } from "@/features/lessons/lessonsQuery";
 import { storyQuery } from "@/features/story/storyQueries";
 import {
   breakdownQuery,
@@ -28,10 +30,10 @@ interface ReadHow {
 
 /**
  * Reads the account's progress in one pack, for OFFLINE PLAY to save: the
- * arcade's bests, what its games deal from, the Wordbook, story mode, and the
- * Progress page in every window with BREAKDOWN as it opens. An opened word's
- * stats and BREAKDOWN's other views are saved only once a screen reads them.
- * Rejects when one can't be read.
+ * arcade's bests, what its games deal from, the Wordbook, story mode, the done
+ * word lessons, and the Progress page in every window with BREAKDOWN as it
+ * opens. An opened word's stats and BREAKDOWN's other views are saved only
+ * once a screen reads them. Rejects when one can't be read.
  */
 export async function readProgress(
   client: QueryClient,
@@ -51,6 +53,7 @@ export async function readProgress(
     ),
     client.query({ ...wordbookQuery(packId), ...how }),
     client.query({ ...storyQuery(packId), ...how }),
+    client.query({ ...lessonsQuery(packId, api), ...how }),
     ...WINDOWS.map((window) =>
       client.query({ ...progressQuery(packId, window), ...how }),
     ),

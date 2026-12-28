@@ -5,8 +5,8 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 
 import { buttonClass } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
+import { ToggleGroup } from "@fluency-arcade/web-ui/components/ui/ToggleGroup.tsx";
 
-import { ToggleGroup } from "../../components/ui/ToggleGroup";
 import { storyDifficulty } from "./storySettings";
 
 import s from "./story.module.css";

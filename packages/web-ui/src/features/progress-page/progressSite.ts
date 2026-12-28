@@ -9,7 +9,7 @@ import type { Translator } from "../../i18n/translator.ts";
 export type Practice =
   { deck: "mixed" | "slow" } | { topic: Topic } | { way: WeakWayKind };
 
-type SiteLink = ElementType<ComponentProps<"a"> & { href: string }>;
+export type SiteLink = ElementType<ComponentProps<"a"> & { href: string }>;
 
 /**
  * What a website gives the Progress page it shows: the page's language with

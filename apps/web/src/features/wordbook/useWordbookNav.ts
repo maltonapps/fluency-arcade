@@ -1,40 +1,27 @@
-import { WORDBOOK } from "@fluency-arcade/core/config/game";
-import {
-  type BookKind,
-  kindWith,
-} from "@fluency-arcade/core/features/wordbook/bookKinds";
-import type { Label } from "@fluency-arcade/core/features/wordbook/itemLabel";
+import { kindWith } from "@fluency-arcade/core/features/wordbook/bookKinds";
 import { FIRST_SHOWN } from "@fluency-arcade/core/features/wordbook/shownGroups";
 import type { WordbookGroups } from "@fluency-arcade/core/features/wordbook/wordbook";
 import {
   isFiltering,
-  NO_FILTERS,
   packTiers,
-  type WordbookFilters,
 } from "@fluency-arcade/core/features/wordbook/wordbookFilter";
 import { offeredTopics } from "@fluency-arcade/core/game/minigames/shared/topicWords";
 import { useRouter, useSearchParams } from "next/navigation";
 import { type MouseEvent, useOptimistic, useState, useTransition } from "react";
 
 import { writeMemory } from "@/features/wordbook/wordbookMemory";
+
+import type { WordbookNav } from "@fluency-arcade/web-ui/features/wordbook/wordbookNav.ts";
 import {
-  inPack,
-  type PackOffer,
-  readWordbookUrl,
+  placeLinks,
+  placeOf,
   wordbookHref,
   type WordbookPlace,
-} from "@/features/wordbook/wordbookUrl";
-
+} from "@fluency-arcade/web-ui/features/wordbook/wordbookUrl.ts";
+import { listOf } from "@fluency-arcade/web-ui/features/wordbook/wordStatsPageUrl.ts";
 import { useEscape } from "@fluency-arcade/web-ui/lib/useEscape.ts";
 
 import { useBook } from "./useBook";
-
-/** The URL's place, with a Difficulty or Topic the pack doesn't offer read as ALL. */
-function placeOf(params: URLSearchParams, offer: PackOffer): WordbookPlace {
-  const { shown, kind, filters } = readWordbookUrl(Object.fromEntries(params));
-
-  return { shown, kind, filters: inPack(filters, offer) };
-}
 
 /**
  * The Wordbook's URL (`wordbookHref`): each group's shown rows, WORDS or
@@ -50,15 +37,18 @@ function placeOf(params: URLSearchParams, offer: PackOffer): WordbookPlace {
  * browser's alone, never in the URL: opening one renders nothing on the
  * server, and Escape closes it.
  */
-export function useWordbookNav({ book }: { book: WordbookGroups | null }) {
+export function useWordbookNav({
+  book,
+}: {
+  book: WordbookGroups | null;
+}): WordbookNav {
   const { pack } = useBook();
   const router = useRouter();
   const tiers = packTiers(pack);
   const topics = offeredTopics(pack, "words");
+  const params = useSearchParams();
   const [loading, startLoading] = useTransition();
-  const [asked, setAsked] = useOptimistic(
-    placeOf(useSearchParams(), { tiers, topics }),
-  );
+  const [asked, setAsked] = useOptimistic(placeOf(params, { tiers, topics }));
   const id = pack.meta.id;
   /** Whether the server sent every item, so the browser filters and shows more of them itself. */
   const listed = book?.whole === true;
@@ -102,17 +92,7 @@ export function useWordbookNav({ book }: { book: WordbookGroups | null }) {
     }
   };
 
-  const kindHref = (kind: BookKind) =>
-    wordbookHref({ ...asked, shown: FIRST_SHOWN, kind });
-
-  const moreHref = (label: Label) =>
-    wordbookHref({
-      ...asked,
-      shown: {
-        ...asked.shown,
-        [label]: asked.shown[label] + WORDBOOK.groupMore,
-      },
-    });
+  const links = placeLinks(asked, wordbookHref);
 
   return {
     asked,
@@ -124,36 +104,28 @@ export function useWordbookNav({ book }: { book: WordbookGroups | null }) {
     /** Whether the rows on screen come from every item, filtered in the browser. */
     listed,
     // Typing and filter toggles replace the URL, so Back doesn't step through each one.
-    refine: (filters: WordbookFilters) => {
+    refine: (filters) => {
       go({ shown: FIRST_SHOWN, kind: kindWith(asked.kind, filters), filters });
       writeMemory(id, filters);
     },
-    /** CLEAR FILTERS' link: the plain Wordbook, on the same kind. */
-    clearHref: wordbookHref({
-      shown: FIRST_SHOWN,
-      kind: asked.kind,
-      filters: NO_FILTERS,
-    }),
+    ...links,
     /** Following CLEAR FILTERS forgets the search and filters. */
-    forget: () => writeMemory(id, null),
-    moreHref,
+    onClear: () => writeMemory(id, null),
     /** SHOW 20 MORE's press: while filtered, every match is here already, so it changes only the URL. */
-    onMore: (e: MouseEvent, label: Label) => {
-      stayLocal(e, moreHref(label));
+    onMore: (e, label) => {
+      stayLocal(e, links.moreHref(label));
     },
-    /** The switch's link to a kind: its groups at their first rows, the search and filters kept. */
-    kindHref,
     /** The switch's press: while filtered, both kinds are here already, so it changes only the URL. */
-    onKind: (e: MouseEvent, kind: BookKind) => {
-      stayLocal(e, kindHref(kind));
+    onKind: (e, kind) => {
+      stayLocal(e, links.kindHref(kind));
     },
-    /** The item whose row is open, or null. */
     open,
+    // Only a press opens a row: it is never in the URL.
+    pressed: true,
+    list: listOf(params.toString()),
     /** A row's press: opens it, or closes it when it is the open one. */
     toggle: (itemId: string) => {
       setOpened(open === itemId ? null : { itemId, at: filtersAt });
     },
   };
 }
-
-export type WordbookNav = ReturnType<typeof useWordbookNav>;

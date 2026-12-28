@@ -7,11 +7,18 @@ import {
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 
-import { gameClass, GameMarker } from "./GameMarker";
-import { chipHref, wordStatsHref } from "./wordStatsPageUrl";
+import {
+  gameClass,
+  GameMarker,
+} from "@fluency-arcade/web-ui/features/wordbook/GameMarker.tsx";
+import {
+  chipHref,
+  wordStatsHref,
+} from "@fluency-arcade/web-ui/features/wordbook/wordStatsPageUrl.ts";
+
+import s from "@fluency-arcade/web-ui/features/wordbook/wordStatsPage.module.css";
 
 import d from "../duel/game.module.css";
-import s from "./wordStatsPage.module.css";
 
 /** Where the switch's links lead; left out in the skeleton, whose switch is inert. */
 type Place = {

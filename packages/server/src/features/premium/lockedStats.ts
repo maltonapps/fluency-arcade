@@ -9,10 +9,6 @@ import type { Premium } from "@fluency-arcade/core/features/premium/premium";
 import type { Progress } from "@fluency-arcade/core/features/progress-page/progressJson";
 import type { ProgressWindow } from "@fluency-arcade/core/features/progress-page/progressSeries";
 import {
-  type Label,
-  LABELS,
-} from "@fluency-arcade/core/features/wordbook/itemLabel";
-import {
   WEAK_SPOTS,
   type WordbookBoards,
   type WordbookDetail,
@@ -94,37 +90,6 @@ export function lockBoards({ weeks, today }: WordbookBoards): WordbookBoards {
       },
     },
   };
-}
-
-/**
- * A Wordbook's rows without each word's average answer time and too-slow
- * count, which no Wordbook shows. Its too-slow answers are counted as wrong
- * ones, or the misses less the wrong answers would still tell them.
- */
-export function withoutTimes<
-  E extends {
-    averageMs: number | null;
-    timeouts: number;
-    kinds: { wrong: number; timeouts: number }[];
-  },
-  B extends { groups: Record<Label, E[]> },
->(book: B): B {
-  const groups = { ...book.groups };
-
-  for (const label of LABELS) {
-    groups[label] = groups[label].map((e) => ({
-      ...e,
-      averageMs: null,
-      timeouts: 0,
-      kinds: e.kinds.map((k) => ({
-        ...k,
-        wrong: k.wrong + k.timeouts,
-        timeouts: 0,
-      })),
-    }));
-  }
-
-  return { ...book, groups };
 }
 
 /** An opened row's facts, with the names of BY GAME's games alone. */

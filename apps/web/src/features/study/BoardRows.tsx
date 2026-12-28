@@ -3,8 +3,8 @@
 import type { BoardChoice } from "@fluency-arcade/core/features/study/studyBoard";
 import { type ReactNode, useId } from "react";
 
-import { ChevronDownIcon } from "../../components/icons/ChevronIcon";
-import { Select } from "../../components/ui/Select";
+import { ChevronDownIcon } from "@fluency-arcade/web-ui/components/icons/ChevronIcon.tsx";
+import { Select } from "@fluency-arcade/web-ui/components/ui/Select.tsx";
 
 import b from "./board.module.css";
 

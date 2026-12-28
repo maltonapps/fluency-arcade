@@ -10,11 +10,11 @@ import {
 } from "react";
 
 import { ChoiceButton } from "@/components/ui/ChoiceButton";
-import { useArrowFocus } from "@/lib/useArrowFocus";
 import { FIT_STEPS_CHOICE, useFitText } from "@/lib/useFitText";
 
 import { WordWithReading } from "@fluency-arcade/web-ui/components/LangSpan.tsx";
 import { numberKey } from "@fluency-arcade/web-ui/lib/keys.ts";
+import { useArrowFocus } from "@fluency-arcade/web-ui/lib/useArrowFocus.ts";
 
 import type { ControlsProps } from "../../types";
 

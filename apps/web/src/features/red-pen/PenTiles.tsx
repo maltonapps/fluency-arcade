@@ -5,12 +5,12 @@ import type { LangText, PenSentence } from "@fluency-arcade/core/game/types";
 import { useTranslations } from "next-intl";
 import { useEffect, useEffectEvent, useLayoutEffect, useRef } from "react";
 
-import { useArrowFocus } from "@/lib/useArrowFocus";
 import { useFitHeight } from "@/lib/useFitText";
 
 import { wordBreakStyle } from "@fluency-arcade/web-ui/components/LangSpan.tsx";
 import { Button } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
 import { numberKey } from "@fluency-arcade/web-ui/lib/keys.ts";
+import { useArrowFocus } from "@fluency-arcade/web-ui/lib/useArrowFocus.ts";
 
 import { KeyTag } from "../duel/ReadyStart";
 

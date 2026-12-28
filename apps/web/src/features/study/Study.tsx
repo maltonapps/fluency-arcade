@@ -7,8 +7,9 @@ import type { PackShell } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
+import { useInBrowser } from "@fluency-arcade/web-ui/lib/useInBrowser.ts";
+
 import { useMenuScreen } from "../../components/MenuScreen";
-import { useInBrowser } from "../../lib/useInBrowser";
 import { FlashcardSession } from "./FlashcardSession";
 import { OptionsBoard } from "./OptionsBoard";
 import { SessionPanel } from "./SessionPanel";
