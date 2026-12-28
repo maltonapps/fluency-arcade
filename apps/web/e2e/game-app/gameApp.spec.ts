@@ -3,12 +3,18 @@ import { randomUUID } from "node:crypto";
 import { en } from "@fluency-arcade/core/i18n/en";
 import { expect, type Page } from "@playwright/test";
 import { hashPassword } from "better-auth/crypto";
+import { eq } from "drizzle-orm";
 
 import * as schema from "../../src/server/schema";
 import { fastForwardTo } from "../fixtures/duel";
 import { test as guest } from "../fixtures/guest";
 import { dispatchIme, macKoreanCalls, replayIme } from "../fixtures/macKorean";
-import { PLAYER_NAME, test as signedIn, testDb } from "../fixtures/signedIn";
+import {
+  PLAYER_NAME,
+  signInNewPlayer,
+  test as signedIn,
+  testDb,
+} from "../fixtures/signedIn";
 import { t } from "../fixtures/text";
 
 /** The website's PLAY link to Avalanche run in Korean. */
@@ -121,6 +127,10 @@ signedIn.describe("signed in", () => {
 
       const [first, second] = await words(page).allInnerTexts();
 
+      // Muted mid-run: the click leaves the cursor in the box.
+      await page.getByRole("switch", { name: en.sound.buttonAria }).click();
+      await expect(box(page)).toBeFocused();
+
       // The arrow key can't put the next letter in the wrong place.
       await box(page).pressSequentially(first.slice(0, 1));
       await page.keyboard.press("ArrowLeft");
@@ -129,6 +139,14 @@ signedIn.describe("signed in", () => {
       await expect(box(page)).toBeFocused();
       await expect(accuracy(page, 100)).toBeVisible();
       expect(await wrongSeen(page)).toEqual([]);
+
+      // Undo can't take finished words out of the box, to be counted again by a redo.
+      const held = await box(page).inputValue();
+
+      await page.keyboard.press("ControlOrMeta+z");
+      await page.keyboard.press("ControlOrMeta+Shift+z");
+      await expect(box(page)).toHaveValue(held);
+      await expect(accuracy(page, 100)).toBeVisible();
 
       await box(page).pressSequentially(`나${second}`);
       await page.keyboard.press("Enter");
@@ -161,15 +179,16 @@ signedIn.describe("signed in", () => {
       await watchForWrong(page);
 
       const shown = await words(page).allInnerTexts();
-      // The input method's calls are for Hangul alone: up to the first word with a . or ?.
-      const end = shown.findIndex((word) => !/^[가-힣]+$/u.test(word));
-      const typed = shown.slice(0, Math.min(3, end));
+      const typed = shown.slice(0, 3);
       const type = browserName === "chromium" ? replayIme : dispatchIme;
 
-      expect(typed.length).toBeGreaterThan(0);
-
+      // The input method builds Hangul alone: a word with a . or ? is typed as it is.
       for (const word of typed) {
-        await type(page, macKoreanCalls(word));
+        if (/^[가-힣]+$/u.test(word)) {
+          await type(page, macKoreanCalls(word));
+        } else {
+          await box(page).pressSequentially(`${word} `);
+        }
       }
 
       await expect(
@@ -184,6 +203,64 @@ signedIn.describe("signed in", () => {
       await page.keyboard.press("Enter");
       await expect(accuracy(page, 100)).toBeVisible();
       expect(await wrongSeen(page)).toEqual([]);
+    },
+  );
+
+  signedIn(
+    "another account signed in from another page never sees the last one's best, nor is given its game",
+    async ({ page, context, baseURL, signedIn: first }) => {
+      await testDb.insert(schema.bestScore).values({
+        userId: first.id,
+        packId: "ko-en",
+        minigameId: "typing-race",
+        score: 77,
+      });
+      await play(page);
+      await expect(page.getByText(t("race.best", { n: 77 }))).toBeVisible();
+
+      const [word] = await words(page).allInnerTexts();
+
+      await box(page).pressSequentially(`${word} `);
+
+      // As a sign-out and a sign-in on the website leave it: another session, and no message to this page.
+      await context.clearCookies();
+
+      const second = await signInNewPlayer(context, baseURL ?? "");
+
+      await page.evaluate(() =>
+        document.dispatchEvent(new Event("visibilitychange")),
+      );
+      await expect(page.getByText(t("race.best", { n: 77 }))).toBeHidden();
+
+      await page.goto(PLAY_LINK);
+      await expect(page.getByText(t("race.best", { n: 0 }))).toBeVisible();
+      expect(
+        await testDb
+          .select()
+          .from(schema.duel)
+          .where(eq(schema.duel.userId, second.id)),
+      ).toEqual([]);
+    },
+  );
+
+  signedIn(
+    "HOW TO PLAY is a dialog with its name, and an unknown address is the game's own page with a way back",
+    async ({ page }) => {
+      await page.goto(PLAY_LINK);
+      await page.getByRole("button", { name: en.title.howTo }).click();
+      await expect(
+        page.getByRole("dialog", { name: en.title.howTo }),
+      ).toBeVisible();
+
+      for (const address of ["/nope/x", "/_sitemap"]) {
+        await page.goto(address);
+        await expect(
+          page.getByRole("heading", { name: en.notFound.title }),
+        ).toBeVisible();
+      }
+
+      await page.getByRole("button", { name: en.backToMenu }).click();
+      await expect(page).toHaveURL("/");
     },
   );
 });
