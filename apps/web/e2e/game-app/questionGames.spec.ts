@@ -127,6 +127,7 @@ test("Word Strike: the cursor stays in the box from START on, through a right an
 }) => {
   await open(page, "word-strike");
   await expect(start(page)).toBeFocused();
+  await expect(box(page)).toBeDisabled();
   await page.keyboard.press("Enter");
   await expect(box(page)).toBeFocused();
   await expect(meaning(page)).toBeVisible();

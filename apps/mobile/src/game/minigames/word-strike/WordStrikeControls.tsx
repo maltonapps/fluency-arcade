@@ -72,7 +72,8 @@ export function WordStrikeControls({ round, phase, onSubmit }: ControlsProps) {
   };
 
   // The input is never disabled: Android won't open the keyboard for an input
-  // that turns editable as it takes focus. Before START it just stays empty,
+  // that turns editable as it takes focus. Before START it just stays empty
+  // (a desktop's is disabled, as the website's),
   // and the countdown's typing is cleared by the first prompt.
   const type = (next: string) => {
     if (inGame) {
@@ -91,6 +92,7 @@ export function WordStrikeControls({ round, phase, onSubmit }: ControlsProps) {
           <TypingInput
             ref={inputRef}
             freshKey={inGame ? promptId : undefined}
+            disabled={board !== null && !inGame}
             accessibilityLabel={t("inputLabel")}
             {...langProps(code)}
             value={text}
