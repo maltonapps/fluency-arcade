@@ -30,6 +30,10 @@ The chosen pack moves from `localStorage` to a `wd-pack` cookie (a year, `SameSi
 
 A browser with a pack in the old `word-duel:pack` storage key and no cookie gets it copied to the cookie on its first load (`PackMigration`), and the key is removed, so nobody is asked to pick again. The cookie is a preference the player asked for, so it is strictly necessary and needs no banner; the Privacy Policy says guests now get it. It is still a setting, not progress: ADR 0008 holds.
 
+## Update: done lessons are not a setting (#1480)
+
+Done word lessons were kept per browser like the settings here (#1299). They are progress, and now belong to the account: ADR 0042. The chosen language and the settings, the word level, the difficulties and having had the level check among them, stay on the device.
+
 ## Considered options
 
 - **The pack in the URL** (`/es/play`). Rejected in #247: every link would carry it, and a shared link would switch the friend's language.

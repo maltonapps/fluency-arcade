@@ -31,7 +31,8 @@ export function AccountDataSection() {
         </li>
         <li>
           <strong>Your game data:</strong> your best score for each language and
-          minigame; your daily challenge streak;{" "}
+          minigame; your daily challenge streak; each word lesson you finish
+          (language, topic, lesson number and when we added it);{" "}
           {premiumOnSale() &&
             "each daily training you start (its day, its words and which you got right); "}
           each game you finish or leave part-way (language, minigame, direction,

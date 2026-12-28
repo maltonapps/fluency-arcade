@@ -14,21 +14,28 @@ import {
 import notes from "@fluency-arcade/core/packs/ko-en/notes.json";
 import type { WordItem } from "@fluency-arcade/core/packs/types";
 import { expect, type Page } from "@playwright/test";
+import { getCookies } from "better-auth/cookies";
 import { eq } from "drizzle-orm";
 
-import { duel, roundResult } from "../src/server/schema";
+import { duel, lessonDone, roundResult } from "../src/server/schema";
 import { test } from "./fixtures/guest";
 import { lastSaid } from "./fixtures/heard";
 import { expectHydrated } from "./fixtures/hydration";
-import { test as signedIn, testDb } from "./fixtures/signedIn";
+import {
+  signIn,
+  signInNewPlayer,
+  test as signedIn,
+  testDb,
+} from "./fixtures/signedIn";
 import { t, textIn } from "./fixtures/text";
 
 /**
  * Word lessons (#1299), on the Korean pack: the hub's LESSONS card
  * opens the topics screen, a topic's tile its next lesson, and a lesson is
  * MEET 5 WORDS, a ten-round drill whose missed round comes back, and LESSON
- * DONE. A done lesson fills its square on the topic's tile, in this browser;
- * an account's answers go to its word history.
+ * DONE. A done lesson fills its square on the topic's tile, kept in the
+ * browser for a guest and on the account for a player signed in (#1480),
+ * whose answers go to its word history too.
  */
 const PACK = "ko-en";
 const TOPIC = "food";
@@ -52,12 +59,14 @@ const tile = (page: Page, done: number, of: number) =>
 
 /**
  * Lessons of the topic already done in this browser, kept as the page keeps
- * them. Written once: a later page load leaves what the page added.
+ * them. Written once per tab: a later page load leaves what the page added
+ * or sent.
  */
 const seedDone = (page: Page, done: number[]) =>
   page.addInitScript(
     ([key, value]) => {
-      if (localStorage.getItem(key) == null) {
+      if (sessionStorage.getItem(key) == null) {
+        sessionStorage.setItem(key, "seeded");
         localStorage.setItem(key, value);
       }
     },
@@ -432,20 +441,132 @@ test("a drill left halfway starts again from MEET, and keeps nothing", async ({
 signedIn.describe("signed in", () => {
   signedIn.use({ guestPack: PACK, voiceLang: "ko-KR" });
 
+  const lessonRows = async (userId: string) => {
+    const rows = await testDb
+      .select()
+      .from(lessonDone)
+      .where(eq(lessonDone.userId, userId));
+
+    return rows.map((r) => `${r.packId} ${r.topic} ${String(r.lesson)}`).sort();
+  };
+  const row = (n: number) => `${PACK} ${TOPIC} ${String(n)}`;
+  /** What the browser still holds of the pack's done lessons: an account's own unsent ones, or those with no name. */
+  const held = (page: Page, account?: string) =>
+    page.evaluate(
+      (key) => localStorage.getItem(key),
+      lessonsDoneKey(PACK, account),
+    );
+
   signedIn(
-    "the squares a guest filled stay after signing in, and an account's drill answers go to its word history, with no score",
-    async ({ page, signedIn: player }) => {
+    "a guest's lessons join the account's and leave the browser, which then shows them to no one else; another browser has them all (#1480)",
+    async ({ page, context, browser, baseURL, signedIn: player }) => {
       const all = await lessons();
 
+      await testDb
+        .insert(lessonDone)
+        .values({ userId: player.id, packId: PACK, topic: TOPIC, lesson: 4 });
       // Lessons 1 and 2 were done in this browser before signing in.
       await seedDone(page, [1, 2]);
 
       await page.goto(TOPICS_URL);
-      await expect(tile(page, 2, all.length)).toBeVisible();
-      await expect(tile(page, 2, all.length)).toHaveAttribute(
-        "href",
-        new RegExp(`${TOPIC}\\?n=3$`),
+      await expect(tile(page, 3, all.length)).toBeVisible();
+      await expect
+        .poll(() => lessonRows(player.id))
+        .toEqual([row(1), row(2), row(4)]);
+      await expect.poll(() => held(page)).toBeNull();
+      await expect(tile(page, 3, all.length)).toBeVisible();
+
+      // Only the account has them now: a new browser shows the same, and a topic's address goes by them.
+      const other = await browser.newContext({ baseURL });
+
+      await other.addCookies(await context.cookies());
+      const elsewhere = await other.newPage();
+
+      await elsewhere.goto(TOPICS_URL);
+      await expect(tile(elsewhere, 3, all.length)).toBeVisible();
+      await elsewhere.goto(`${TOPICS_URL}/${TOPIC}`);
+      await expect(elsewhere).toHaveURL(lessonUrl(3));
+      await other.close();
+
+      // The next account on this browser gets none of them, and nor does a guest.
+      const next = await signInNewPlayer(context, baseURL ?? "");
+
+      await page.goto(TOPICS_URL);
+      await expectHydrated(tile(page, 0, all.length));
+      expect(await lessonRows(next.id)).toEqual([]);
+
+      const { name } = getCookies({ baseURL }).sessionToken;
+
+      await context.clearCookies({ name });
+      await page.reload();
+      await expectHydrated(tile(page, 0, all.length));
+      expect(await lessonRows(player.id)).toEqual([row(1), row(2), row(4)]);
+    },
+  );
+
+  signedIn(
+    "a lesson that couldn't be sent waits for its account: another one gets nothing, and it is added once the first is back (#1480)",
+    async ({ page, context, baseURL, signedIn: player }) => {
+      const all = await lessons();
+      let cut = true;
+
+      // The page's server actions, cut off; reads are left alone.
+      await page.route("**/study/lessons**", async (route) => {
+        if (cut && route.request().method() === "POST") {
+          await route.abort();
+        } else {
+          await route.fallback();
+        }
+      });
+
+      await page.goto(lessonUrl(1));
+      await playLesson(page, all[0]);
+      await page.goto(TOPICS_URL);
+      await expect(tile(page, 1, all.length)).toBeVisible();
+      expect(await held(page, player.id)).toBe(
+        JSON.stringify({ [TOPIC]: [1] }),
       );
+      expect(await held(page)).toBeNull();
+      expect(await lessonRows(player.id)).toEqual([]);
+      cut = false;
+
+      // Another account opens LESSONS on this browser. A guest's lesson goes
+      // to it, which shows its send has run; the first account's stays.
+      const next = await signInNewPlayer(context, baseURL ?? "");
+
+      await page.evaluate(
+        ([key, value]) => localStorage.setItem(key, value),
+        [lessonsDoneKey(PACK), JSON.stringify({ [TOPIC]: [5] })],
+      );
+      await page.goto(TOPICS_URL);
+      await expect.poll(() => held(page)).toBeNull();
+      await expect(tile(page, 1, all.length)).toBeVisible();
+      expect(await lessonRows(next.id)).toEqual([row(5)]);
+      expect(await lessonRows(player.id)).toEqual([]);
+      expect(await held(page, player.id)).not.toBeNull();
+
+      // The first is back, and gets it.
+      await signIn(context, baseURL ?? "", player.token);
+      await page.goto(TOPICS_URL);
+      await expect.poll(() => lessonRows(player.id)).toEqual([row(1)]);
+      await expect.poll(() => held(page, player.id)).toBeNull();
+      await expect(tile(page, 1, all.length)).toBeVisible();
+
+      // Held again, as when the server's reply was lost: sent twice, kept once.
+      await page.evaluate(
+        ([key, value]) => localStorage.setItem(key, value),
+        [lessonsDoneKey(PACK, player.id), JSON.stringify({ [TOPIC]: [1, 2] })],
+      );
+      await page.reload();
+      await expect.poll(() => lessonRows(player.id)).toEqual([row(1), row(2)]);
+      await expect(tile(page, 2, all.length)).toBeVisible();
+    },
+  );
+
+  signedIn(
+    "an account's finished lesson goes to the account, and its drill answers to its word history, with no score",
+    async ({ page, signedIn: player }) => {
+      const all = await lessons();
 
       await page.goto(lessonUrl(3));
       await playLesson(page, all[2], 2);
@@ -474,15 +595,13 @@ signedIn.describe("signed in", () => {
         new Set(all[2].map((w) => w.id)),
       );
 
-      // The account's lesson joins the two already kept, under the one key.
-      await page.goto(TOPICS_URL);
-      await expect(tile(page, 3, all.length)).toBeVisible();
-      expect(
-        await page.evaluate(
-          (key) => localStorage.getItem(key),
-          lessonsDoneKey(PACK),
-        ),
-      ).toBe(JSON.stringify({ [TOPIC]: [1, 2, 3] }));
+      await expect.poll(() => lessonRows(player.id)).toEqual([row(3)]);
+      await expect.poll(() => held(page, player.id)).toBeNull();
+
+      // Back by the page's own link, with no reload.
+      await page.keyboard.press("Escape");
+      await expect(page).toHaveURL(TOPICS_URL);
+      await expect(tile(page, 1, all.length)).toBeVisible();
     },
   );
 });
