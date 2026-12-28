@@ -57,6 +57,27 @@ guest(
   },
 );
 
+guest(
+  "sign-in by keyboard: the form's links switch it, with focus on EMAIL",
+  async ({ page }) => {
+    const email = page.getByLabel(en.account.email.email);
+    const title = (name: string) => page.getByRole("heading", { name });
+
+    await page.goto("/sign-in");
+    await button(page, en.account.email.createAccount).press("Enter");
+    await expect(title(en.account.email.titles.signUp)).toBeVisible();
+    await expect(email).toBeFocused();
+
+    await button(page, en.account.email.signIn).press("Enter");
+    await expect(title(en.account.panelTitle)).toBeVisible();
+    await expect(email).toBeFocused();
+
+    await button(page, en.account.email.forgot).press("Space");
+    await expect(button(page, en.account.email.sendLink)).toBeVisible();
+    await expect(email).toBeFocused();
+  },
+);
+
 signedIn(
   "account: Escape closes a dialog, with focus back on what opened it, then goes BACK",
   async ({ page }) => {
@@ -98,6 +119,11 @@ signedIn(
     await page.keyboard.press("ArrowDown");
     await expect(plan(en.premium.monthly)).toBeFocused();
     await expect(plan(en.premium.monthly)).toBeChecked();
+
+    // A real address, which Enter opens.
+    await expect(
+      page.getByRole("link", { name: en.legal.termsLink }),
+    ).toHaveAttribute("href", /\/terms$/);
     await page.keyboard.press("Escape");
     await expect(page).toHaveURL("/account");
 

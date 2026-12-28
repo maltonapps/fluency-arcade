@@ -8,18 +8,19 @@ import {
 
 import { colors, fonts } from "@/theme/theme";
 
-/** A plain underlined link in the words font, tall enough to tap, as in the email sign-in. `labelStyle` sets its size and colour where they differ, as on the web. */
+import { type LinkTarget, textLinkProps } from "./textLinkProps";
+
+/** A plain underlined link in the words font, tall enough to tap, as in the email sign-in: it does something in the app (`onPress`) or opens a page of the website (`path`). `labelStyle` sets its size and colour where they differ, as on the web. */
 export function TextLink({
   label,
-  onPress,
   labelStyle,
+  ...target
 }: {
   label: string;
-  onPress: () => void;
   labelStyle?: StyleProp<TextStyle>;
-}) {
+} & LinkTarget) {
   return (
-    <Pressable accessibilityRole="link" onPress={onPress} style={styles.link}>
+    <Pressable {...textLinkProps(target)} style={styles.link}>
       <Text style={[styles.label, labelStyle]}>{label}</Text>
     </Pressable>
   );

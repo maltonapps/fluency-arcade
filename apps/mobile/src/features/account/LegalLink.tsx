@@ -1,10 +1,9 @@
-import { openBrowserAsync } from "expo-web-browser";
 import type { ReactNode } from "react";
-import { type StyleProp, Text, type TextStyle } from "react-native";
+import { type StyleProp, StyleSheet, Text, type TextStyle } from "react-native";
 
-import { SITE_URL } from "@/config/addresses";
+import { textLinkProps } from "@/components/ui/textLinkProps";
 
-/** A link inside the consent line to one of the website's legal pages, which opens in the browser sheet. A browser's is `LegalLink.web.tsx`. */
+/** A link inside the consent line to one of the website's legal pages. */
 export const LegalLink = ({
   path,
   style,
@@ -14,11 +13,10 @@ export const LegalLink = ({
   style: StyleProp<TextStyle>;
   children: ReactNode;
 }) => (
-  <Text
-    accessibilityRole="link"
-    onPress={() => void openBrowserAsync(`${SITE_URL}${path}`)}
-    style={style}
-  >
+  <Text {...textLinkProps({ path })} style={[style, styles.focus]}>
     {children}
   </Text>
 );
+
+// The focus corners are placed on it.
+const styles = StyleSheet.create({ focus: { position: "relative" } });

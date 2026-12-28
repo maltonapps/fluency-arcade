@@ -4,14 +4,12 @@ import {
   PREMIUM_FEATURES,
 } from "@fluency-arcade/core/features/premium/premiumFeatures";
 import { type Href, Redirect } from "expo-router";
-import { openBrowserAsync } from "expo-web-browser";
 import { ScrollView, StyleSheet, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { AreaHeader } from "@/components/AreaHeader";
 import { Screen } from "@/components/Screen";
 import { TextLink } from "@/components/ui/TextLink";
-import { SITE_URL } from "@/config/addresses";
 import { unanswered } from "@/features/account/readLimit";
 import { colors } from "@/theme/theme";
 
@@ -25,8 +23,6 @@ import { YourPlan } from "./YourPlan";
 function PremiumLinks({ restore }: { restore: boolean }) {
   const t = useTranslations();
   const { styles } = usePremiumLayout();
-  const web = (path: "/terms" | "/privacy") => () =>
-    void openBrowserAsync(`${SITE_URL}${path}`);
 
   return (
     <View style={styles.links}>
@@ -39,12 +35,12 @@ function PremiumLinks({ restore }: { restore: boolean }) {
       )}
       <TextLink
         label={t("legal.termsLink")}
-        onPress={web("/terms")}
+        path="/terms"
         labelStyle={styles.link}
       />
       <TextLink
         label={t("legal.privacyLink")}
-        onPress={web("/privacy")}
+        path="/privacy"
         labelStyle={styles.link}
       />
     </View>
