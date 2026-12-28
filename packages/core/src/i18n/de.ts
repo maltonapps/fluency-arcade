@@ -765,6 +765,7 @@ export const de = {
       body: "Die heutige Challenge wartet. Halte deine Serie am Laufen!",
       channel: "Tägliche Erinnerung",
     },
+    offlinePlayFailed: "Das hat nicht geklappt. Versuche es noch einmal.",
     page: {
       title: "KONTO",
       pageTitle: "Konto",

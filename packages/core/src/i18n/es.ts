@@ -755,6 +755,7 @@ export const es = {
       body: "Tu reto diario te espera. ¡Mantén tu racha!",
       channel: "Recordatorio diario",
     },
+    offlinePlayFailed: "No funcionó. Inténtalo de nuevo.",
     page: {
       title: "CUENTA",
       pageTitle: "Cuenta",

@@ -18,6 +18,7 @@ import { Suspense, use } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
+import { unanswered } from "@/features/account/readLimit";
 import { LoadFailed } from "@/features/wordbook/Messages";
 import { breakdownQuery } from "@/features/wordbook/wordbookQueries";
 
@@ -112,7 +113,7 @@ function PackTable({
 }) {
   const offered = offeredRows(use(loadPack(packId)));
   const shown = readBy({ by }, shownBreakdowns(offered), "skill");
-  const { data, isError, refetch } = useQuery(
+  const { data, refetch, isError, isPaused } = useQuery(
     breakdownQuery(packId, window, shown, offeredIds(offered)),
   );
 
@@ -123,7 +124,7 @@ function PackTable({
       by={shown}
       offered={offered}
       rows={data ?? null}
-      failed={isError ? () => void refetch() : null}
+      failed={unanswered({ isError, isPaused }) ? () => void refetch() : null}
     />
   );
 }

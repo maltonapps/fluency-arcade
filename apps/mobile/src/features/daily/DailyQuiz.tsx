@@ -9,6 +9,7 @@ import { StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { Screen } from "@/components/Screen";
+import { unanswered } from "@/features/account/readLimit";
 import { DuelFrame } from "@/features/duel/DuelFrame";
 import { Hud } from "@/features/duel/Hud";
 import { HurtFlash } from "@/features/duel/HurtFlash";
@@ -65,14 +66,12 @@ export function DailyQuiz({
     onSaveStep,
   );
   // Read again once the run is in (`duelToSave`), so this is the streak after it.
-  const { data, isError } = useQuery(dailyQuery(packId));
+  const { data, isError, isPaused } = useQuery(dailyQuery(packId));
+  const isAfter = state.save === "done" && !unanswered({ isError, isPaused });
   const load =
     state.save === null
       ? undefined
-      : {
-          status:
-            state.save === "done" && !isError ? (data?.status ?? null) : null,
-        };
+      : { status: isAfter ? (data?.status ?? null) : null };
 
   const over = state.phase === "gameOver";
 

@@ -5,6 +5,8 @@ import { useTranslations } from "use-intl";
 import { AreaHeader } from "@/components/AreaHeader";
 import { Screen } from "@/components/Screen";
 import { PixelButton } from "@/components/ui/PixelButton";
+import { OfflinePlayRow } from "@/features/offline-play/OfflinePlayRow";
+import { usePremium } from "@/features/premium/usePremium";
 import { NotificationsRow } from "@/features/reminder/NotificationsRow";
 import { SLOP_44, SLOP_44_ROOM } from "@/lib/tapSlop";
 import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
@@ -18,14 +20,15 @@ import { UsernameDialog } from "./UsernameDialog";
 /**
  * The account page (the web's `AccountSettings`, round 47, option A at
  * phone width): one board with the USERNAME and its CHANGE, the
- * SIGN-IN METHODS and NOTIFICATIONS (round 50, A3), and DELETE ACCOUNT
- * under it. Only a signed-in player
+ * SIGN-IN METHODS, NOTIFICATIONS (round 50, A3) and, while premium is on
+ * sale, OFFLINE PLAY (#1472), and DELETE ACCOUNT under it. Only a signed-in player
  * reaches it (the protected routes); the session is gone only in the moment
  * deleting the account takes.
  */
 export function AccountPage() {
   const t = useTranslations();
   const { data, refetch } = authClient.useSession();
+  const { data: premium } = usePremium();
   const [dialog, setDialog] = useState<"username" | "delete" | null>(null);
 
   if (data == null) {
@@ -71,6 +74,12 @@ export function AccountPage() {
           <SignInMethods email={data.user.email} />
           <View style={styles.rule} />
           <NotificationsRow />
+          {premium?.onSale && (
+            <>
+              <View style={styles.rule} />
+              <OfflinePlayRow locked={!premium.premium} />
+            </>
+          )}
         </View>
         <Text
           accessibilityRole="button"

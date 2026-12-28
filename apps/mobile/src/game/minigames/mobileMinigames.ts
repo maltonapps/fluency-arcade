@@ -10,7 +10,7 @@ import type { RoundRules } from "@fluency-arcade/core/game/types";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 
 /** The minigames the mobile app plays so far, in the web app's registry order. */
-const MINIGAME_IDS = [
+export const MINIGAME_IDS = [
   "word-strike",
   "gap-guard",
   "multiple-choice",

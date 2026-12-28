@@ -12,6 +12,7 @@ import { useWindowDimensions } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { Screen } from "@/components/Screen";
+import { unanswered } from "@/features/account/readLimit";
 import { TABLET_WIDTH } from "@/theme/theme";
 
 import { BoardScreen } from "./BoardScreen";
@@ -47,7 +48,7 @@ export function Study({
   due: boolean;
 }) {
   const t = useTranslations();
-  const { data, isPending, isError } = useQuery(
+  const { data, isPending, isError, isPaused } = useQuery(
     studyShelfQuery(pack.meta.id, focus),
   );
   const layout = useLayout();
@@ -61,13 +62,13 @@ export function Study({
 
   return (
     <Screen>
-      {isPending ? (
+      {isPending && !isPaused ? (
         <StudySkeleton {...layout} />
       ) : (
         <StudyBoard
           pack={pack}
           shelf={shelf}
-          shelfFailed={isError}
+          shelfFailed={unanswered({ isError, isPaused })}
           linked={link}
           opening={link?.set ?? dueOpening(due, shelf)}
           {...layout}

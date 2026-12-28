@@ -935,6 +935,8 @@ export const en = {
       body: "Today's daily is waiting. Keep your streak going!",
       channel: "Daily reminder",
     },
+    /** The account page, when OFFLINE PLAY couldn't be turned on or off (the phone app). */
+    offlinePlayFailed: "That didn't work. Try again.",
     /** The account page, `/account`. */
     page: {
       title: "ACCOUNT",

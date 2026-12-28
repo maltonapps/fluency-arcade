@@ -11,18 +11,20 @@ import { readAfresh } from "./readLimit";
 /**
  * What a screen waits for as it opens, read on arrival: an answer kept from
  * before may be out of date (played on the web since). `failed` once its own
- * read fails, or takes too long (`readSignal`), before there is an answer;
+ * read fails, takes too long (`readSignal`) or is paused with no connection,
+ * before there is an answer;
  * the screen then goes back to the hub, which goes on trying.
  */
 export function useArrivalRead<T, K extends QueryKey>(
   query: UseQueryOptions<T, Error, T, K> & { queryKey: K },
 ): { data: T | undefined; failed: boolean } {
   const queryClient = useQueryClient();
-  const { data, failureCount, isFetchedAfterMount, refetch } = useQuery({
-    ...query,
-    // It asks for itself, below.
-    refetchOnMount: false,
-  });
+  const { data, failureCount, isPaused, isFetchedAfterMount, refetch } =
+    useQuery({
+      ...query,
+      // It asks for itself, below.
+      refetchOnMount: false,
+    });
   // Until then the failures are another screen's: the hub's read may be failing.
   const [asked, setAsked] = useState(false);
   const readNow = useEffectEvent(() =>
@@ -42,6 +44,6 @@ export function useArrivalRead<T, K extends QueryKey>(
 
   return {
     data: read,
-    failed: read === undefined && asked && failureCount > 0,
+    failed: read === undefined && asked && (failureCount > 0 || isPaused),
   };
 }
