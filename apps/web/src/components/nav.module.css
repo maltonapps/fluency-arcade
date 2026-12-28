@@ -1092,9 +1092,6 @@
 
 /* ---------- Legal pages and links ---------- */
 
-/* The Privacy Policy and Terms of Service: plain prose in the words font, a
-   readable column centred under the bar. */
-
 /* The quiet Privacy, Terms and Credits links under the hub cards and the language step. */
 .legalLinks {
   display: flex;
