@@ -20,11 +20,9 @@ import { type Topic, TOPICS } from "@fluency-arcade/core/packs/topics";
 
 /**
  * What a Wordbook URL names: how many rows each label's group shows and
- * which kind of item the list shows (WORDS or PHRASES), which the server
- * loads, and the search and filters the browser applies. The
- * language pack is not in it: the server reads the chosen one from its
- * cookie (ADR 0011). Nor is an open row: opening one is the browser's alone
- * (`useWordbookNav`).
+ * which kind of item the list shows (WORDS or PHRASES), and the search and
+ * filters. The language pack and the open row are not part of it: each site
+ * decides whether its address names them too.
  */
 export type WordbookPlace = {
   shown: Shown;
