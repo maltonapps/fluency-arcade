@@ -1,10 +1,11 @@
 import type { ReactNode } from "react";
-import { StyleSheet, useWindowDimensions, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { AreaHeader } from "@/components/AreaHeader";
 import { Loading } from "@/components/Loading";
 import { Screen } from "@/components/Screen";
+import { useScreenSize } from "@/lib/useScreenSize";
 import { colors, TABLET_WIDTH } from "@/theme/theme";
 
 /** The training's screen around its sets: BACK to the hub, the TRAINING strip and the sound button, over its start or its end. */
@@ -30,7 +31,7 @@ export function TrainingWaiting() {
 
 /** The training's layout: a phone's column, an upright tablet's two columns, or one row, in the middle, on a tablet on its side. */
 export function useTrainingLayout(): "phone" | "tablet" | "wide" {
-  const { width, height } = useWindowDimensions();
+  const { width, height } = useScreenSize();
 
   return width < TABLET_WIDTH ? "phone" : width > height ? "wide" : "tablet";
 }

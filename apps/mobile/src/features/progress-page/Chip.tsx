@@ -71,11 +71,7 @@ export function FirstWeekTag() {
 export function ChipSlot({ children }: { children: ReactNode }) {
   return (
     <View style={styles.slot}>
-      <View
-        accessibilityElementsHidden
-        importantForAccessibility="no-hide-descendants"
-        style={styles.unseen}
-      >
+      <View aria-hidden style={styles.unseen}>
         <FirstWeekTag />
       </View>
       <View style={[StyleSheet.absoluteFill, styles.over]}>{children}</View>

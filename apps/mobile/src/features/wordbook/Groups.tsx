@@ -104,7 +104,7 @@ function Group({
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={`${name}, ${countAria}`}
-        accessibilityState={{ expanded: unfolded }}
+        aria-expanded={unfolded}
         onPress={() => setUnfolded(!unfolded)}
         style={[styles.head, { backgroundColor: LABEL_COLOR[label] }]}
       >

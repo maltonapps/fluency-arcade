@@ -41,8 +41,7 @@ export function Bars({
     <View
       {...(aria === null
         ? {
-            accessibilityElementsHidden: true,
-            importantForAccessibility: "no-hide-descendants" as const,
+            "aria-hidden": true,
           }
         : {
             accessible: true,

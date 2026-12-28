@@ -76,8 +76,7 @@ export function GameOverCoach({
         // A touch shortcut only: screen readers get the whole tip from the start.
         accessible={false}
         // The tip that holds the row's size isn't read out before the real one is in.
-        accessibilityElementsHidden={!known}
-        importantForAccessibility={known ? "auto" : "no-hide-descendants"}
+        aria-hidden={!known}
         onPress={skip}
         style={[styles.bubble, under ? styles.stacked : styles.beside]}
       >

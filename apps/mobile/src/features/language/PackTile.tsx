@@ -1,6 +1,7 @@
 import { getPackShell } from "@fluency-arcade/core/packs/index";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
+import { langProps } from "@/lib/langProps";
 import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 
 import { PackFlag } from "./PackFlag";
@@ -28,7 +29,7 @@ export function PackTile({
   return (
     <Pressable
       accessibilityRole="radio"
-      accessibilityState={{ checked: on }}
+      aria-checked={on}
       accessibilityLabel={target.name}
       onPress={() => onPick(id)}
       style={[styles.tile, { width }, on && styles.tileOn]}
@@ -37,7 +38,7 @@ export function PackTile({
         <PackFlag flag={flag} width={width - 2 * BORDER} />
       </View>
       <Text
-        accessibilityLanguage={target.code}
+        {...langProps(target.code)}
         numberOfLines={1}
         adjustsFontSizeToFit
         style={[

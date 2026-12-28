@@ -1,4 +1,4 @@
-import { Pressable, StyleSheet } from "react-native";
+import { Platform, Pressable, StyleSheet } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { BORDER, colors } from "@/theme/theme";
@@ -29,9 +29,10 @@ export function SoundButton({
 
   return (
     <Pressable
-      accessibilityRole="togglebutton"
+      // A browser has no toggle button role: a switch is its on and off control.
+      accessibilityRole={Platform.OS === "web" ? "switch" : "togglebutton"}
       accessibilityLabel={t("sound.buttonAria")}
-      accessibilityState={{ checked: on }}
+      aria-checked={on}
       onPress={toggle}
       style={({ pressed }) => [
         styles.button,

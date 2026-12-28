@@ -37,8 +37,7 @@ export function PitchLine({
 
   return (
     <View
-      accessibilityElementsHidden
-      importantForAccessibility="no-hide-descendants"
+      aria-hidden
       onLayout={(e) => setBoxWidth(e.nativeEvent.layout.width)}
       style={{ width, height }}
     >

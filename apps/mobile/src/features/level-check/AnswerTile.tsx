@@ -36,7 +36,7 @@ export function AnswerTile({
   return (
     <Pressable
       accessibilityRole="radio"
-      accessibilityState={{ checked: on }}
+      aria-checked={on}
       onPress={() => {
         playSound("toggle");
         onPick();

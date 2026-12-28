@@ -9,10 +9,11 @@ import { slowPips } from "@fluency-arcade/core/features/progress-page/ring";
 import { solidOutOf } from "@fluency-arcade/core/features/progress-page/solidOutOf";
 import type { Label } from "@fluency-arcade/core/features/wordbook/itemLabel";
 import type { ReactNode } from "react";
-import { StyleSheet, Text, useWindowDimensions, View } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { LabelMeter } from "@/features/wordbook/LabelMeter";
+import { useScreenSize } from "@/lib/useScreenSize";
 import { colors, fonts } from "@/theme/theme";
 
 import { Chip } from "./Chip";
@@ -114,7 +115,7 @@ function PointLabel({
  */
 export function useRowLines(spoken: string, row: BreakdownRow | null) {
   const t = useTranslations();
-  const narrow = useWindowDimensions().width < NARROW;
+  const narrow = useScreenSize().width < NARROW;
   const series = row?.series ?? null;
   const first = series?.firstWeek ?? false;
   const week = row?.week ?? null;
@@ -157,11 +158,7 @@ export function useRowLines(spoken: string, row: BreakdownRow | null) {
             <Text numberOfLines={1} style={styles.value}>
               {secondsText(t, series.window.speedMs)}
             </Text>
-            <View
-              accessibilityElementsHidden
-              importantForAccessibility="no-hide-descendants"
-              style={styles.pips}
-            >
+            <View aria-hidden style={styles.pips}>
               {[1, 2, 3, 4, 5].map((k) => (
                 <View
                   key={k}

@@ -59,12 +59,7 @@ export function FindingsSkeleton({ locked }: { locked: boolean }) {
   const words = locked ? TROUBLE.slice(0, 1) : TROUBLE;
 
   return (
-    <View
-      accessibilityElementsHidden
-      importantForAccessibility="no-hide-descendants"
-      pointerEvents="none"
-      style={styles.cards}
-    >
+    <View aria-hidden pointerEvents="none" style={styles.cards}>
       <View style={p.card}>
         <Text style={p.name}>{t("wordbook.focus.troubleTitle")}</Text>
         <View style={f.troubleBox}>

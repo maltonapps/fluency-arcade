@@ -35,10 +35,7 @@ function LaneNames({
       {LANES.map(({ kind, height, premium }) => (
         <View
           key={kind}
-          accessibilityElementsHidden={locked && premium}
-          importantForAccessibility={
-            locked && premium ? "no-hide-descendants" : "auto"
-          }
+          aria-hidden={locked && premium}
           style={[styles.cell, { height }]}
         >
           <Text
@@ -94,11 +91,7 @@ function Lanes({
             />
           );
         })}
-        <View
-          accessibilityElementsHidden
-          importantForAccessibility="no-hide-descendants"
-          style={p.dates}
-        >
+        <View aria-hidden style={p.dates}>
           <Text style={p.dateText}>{ends?.[0]}</Text>
           <Text style={p.dateText}>{ends?.[1]}</Text>
         </View>

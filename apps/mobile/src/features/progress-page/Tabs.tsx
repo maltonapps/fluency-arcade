@@ -56,7 +56,7 @@ export function Tabs<T extends string>({
           <Pressable
             key={o.value}
             accessibilityRole="tab"
-            accessibilityState={{ selected: on }}
+            aria-selected={on}
             // On a card the next line of tabs is too near for more room.
             hitSlop={onCard ? undefined : ROW_SLOP}
             onPress={() => onSelect(o.value)}

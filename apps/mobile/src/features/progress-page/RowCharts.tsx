@@ -68,11 +68,7 @@ function MiniChart({
         </Text>
         {plot !== "firstWeek" && (
           // The plot's own name reads first and last out.
-          <View
-            accessibilityElementsHidden
-            importantForAccessibility="no-hide-descendants"
-            style={styles.ends}
-          >
+          <View aria-hidden style={styles.ends}>
             <Text numberOfLines={1} style={styles.endText}>
               {plot.from}
             </Text>
@@ -96,11 +92,7 @@ function MiniChart({
               height={BARS_H}
             />
           </View>
-          <View
-            accessibilityElementsHidden
-            importantForAccessibility="no-hide-descendants"
-            style={p.dates}
-          >
+          <View aria-hidden style={p.dates}>
             <Text style={p.dateText}>{plot.xStart}</Text>
             <Text style={p.dateText}>{plot.xEnd}</Text>
           </View>

@@ -1,9 +1,10 @@
 import type { BoardChoice } from "@fluency-arcade/core/features/study/studyBoard";
 import { type ReactNode, useState } from "react";
-import { Pressable, StyleSheet, Text, useWindowDimensions } from "react-native";
+import { Pressable, StyleSheet, Text } from "react-native";
 
 import { PixelArt } from "@/components/ui/PixelArt";
 import { usePlaySound } from "@/features/sound/usePlaySound";
+import { useScreenSize } from "@/lib/useScreenSize";
 import { colors, fonts } from "@/theme/theme";
 
 import { BOARD_SIZES, DOWN_ROWS } from "./boardArt";
@@ -14,7 +15,7 @@ const NARROW = 360;
 
 /** A row's label, on its left. */
 export function RowLabel({ label }: { label: string }) {
-  const narrow = useWindowDimensions().width < NARROW;
+  const narrow = useScreenSize().width < NARROW;
 
   return (
     <Text style={[styles.label, narrow && styles.labelNarrow]}>{label}</Text>
@@ -33,7 +34,7 @@ export function RowFace({
   /** The value. */
   children: ReactNode;
 }) {
-  const narrow = useWindowDimensions().width < NARROW;
+  const narrow = useScreenSize().width < NARROW;
 
   return (
     <>
@@ -87,7 +88,7 @@ export function MenuRow<T extends string>({
         accessibilityValue={{
           text: count === undefined ? shown : `${shown} ${count}`,
         }}
-        accessibilityState={{ expanded: open }}
+        aria-expanded={open}
         onPress={() => {
           playSound("click");
           setOpen(true);

@@ -3,6 +3,7 @@ import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { LangText } from "@/components/LangText";
+import { langProps } from "@/lib/langProps";
 import { tapSlop } from "@/lib/tapSlop";
 import { colors, fonts } from "@/theme/theme";
 
@@ -57,8 +58,8 @@ export function PenTile({
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={label}
-      accessibilityLanguage={word.lang}
-      accessibilityState={{ disabled: !live }}
+      {...langProps(word.lang)}
+      aria-disabled={!live}
       disabled={!live}
       hitSlop={Math.max(0, tapSlop(tileHeight))}
       onPress={onTap}

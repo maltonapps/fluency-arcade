@@ -35,8 +35,7 @@ export function Teacher({
 }) {
   return (
     <View
-      accessibilityElementsHidden
-      importantForAccessibility="no-hide-descendants"
+      aria-hidden
       pointerEvents="none"
       style={[styles.part, { bottom: 5 * art, left: 0 }]}
     >

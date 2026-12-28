@@ -1,19 +1,14 @@
 import { dealtFuse, type DuelState } from "@fluency-arcade/core/game/duel";
 import { beatsPerMinute } from "@fluency-arcade/core/game/minigames/listening/danceOff";
 import type { Outcome } from "@fluency-arcade/core/game/types";
-import {
-  Animated,
-  StyleSheet,
-  Text,
-  useWindowDimensions,
-  View,
-} from "react-native";
+import { Animated, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { LangText } from "@/components/LangText";
 import type { Translator } from "@/game/minigames/minigameName";
 import { keyframes } from "@/lib/pixelSteps";
 import { useReduceMotion } from "@/lib/useReduceMotion";
+import { useScreenSize } from "@/lib/useScreenSize";
 import { useSpriteClock } from "@/lib/useSpriteClock";
 import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 
@@ -114,12 +109,7 @@ export function DanceCard({ state }: { state: DuelState }) {
   const sentence = round.promptKind === "gap";
 
   return (
-    <View
-      accessibilityElementsHidden
-      importantForAccessibility="no-hide-descendants"
-      pointerEvents="none"
-      style={styles.cardSlot}
-    >
+    <View aria-hidden pointerEvents="none" style={styles.cardSlot}>
       <View style={styles.cardOffset} />
       <View style={[styles.card, right && styles.cardRight]}>
         {/* The word and meaning wrap, as the web's: Android's fit-to-size
@@ -148,7 +138,7 @@ export function DanceCard({ state }: { state: DuelState }) {
 
 /** POINT!, MISS or LATE, rising into place over Stik; held in place with Reduce Motion. */
 function Pop({ label, color, y }: { label: string; color: string; y: number }) {
-  const { width } = useWindowDimensions();
+  const { width } = useScreenSize();
   // Centred over Stik, or from the screen's edge when the word is wider than that leaves (COMEBACK at 320dp).
   const left = pt(PICTURE.width) / 2 - width / 2 + 4;
   const still = useReduceMotion();
@@ -166,8 +156,7 @@ function Pop({ label, color, y }: { label: string; color: string; y: number }) {
 
   return (
     <Animated.View
-      accessibilityElementsHidden
-      importantForAccessibility="no-hide-descendants"
+      aria-hidden
       style={[
         styles.popSlot,
         {

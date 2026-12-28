@@ -4,7 +4,7 @@ import { useTranslations } from "use-intl";
 
 import { Loading } from "@/components/Loading";
 import { Screen } from "@/components/Screen";
-import { FrameBar } from "@/features/duel/DuelFrame";
+import { FrameBar } from "@/features/duel/FrameBars";
 import { colors, fonts, pixelShadow } from "@/theme/theme";
 
 import { PixelFlame } from "./PixelFlame";

@@ -4,12 +4,7 @@ import {
   type CoachPhase,
 } from "@fluency-arcade/core/features/coach/coachPhase";
 import { useFocusEffect, useRouter } from "expo-router";
-import {
-  Animated,
-  StyleSheet,
-  useWindowDimensions,
-  type ViewStyle,
-} from "react-native";
+import { Animated, StyleSheet, type ViewStyle } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { PixelButton } from "@/components/ui/PixelButton";
@@ -18,6 +13,7 @@ import { isNarrow } from "@/lib/narrowText";
 import { keyframes } from "@/lib/pixelSteps";
 import { SLOP_44, SLOP_44_ROOM } from "@/lib/tapSlop";
 import { useInFlight } from "@/lib/useInFlight";
+import { useScreenSize } from "@/lib/useScreenSize";
 import { useSpriteClock } from "@/lib/useSpriteClock";
 import { useTablet } from "@/lib/useTablet";
 import { colors } from "@/theme/theme";
@@ -44,7 +40,7 @@ export function OpenWordbook({
   const t = useTranslations();
   const router = useRouter();
   const tablet = useTablet();
-  const { width, fontScale } = useWindowDimensions();
+  const { width, fontScale } = useScreenSize();
   // One push a press: a double tap would open the Wordbook twice.
   const opening = useInFlight<true>();
   const done = phase === "done";
@@ -63,8 +59,7 @@ export function OpenWordbook({
   return (
     <Animated.View
       pointerEvents={done ? "auto" : "none"}
-      accessibilityElementsHidden={!done}
-      importantForAccessibility={done ? "auto" : "no-hide-descendants"}
+      aria-hidden={!done}
       style={[
         style,
         SLOP_44_ROOM,

@@ -68,7 +68,7 @@ export function WordbookRow({
     <View>
       <Pressable
         accessibilityRole="button"
-        accessibilityState={{ expanded: open }}
+        aria-expanded={open}
         onPressIn={() => {
           void prefetch();
         }}

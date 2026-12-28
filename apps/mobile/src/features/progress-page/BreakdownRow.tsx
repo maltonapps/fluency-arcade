@@ -138,7 +138,7 @@ export function BreakdownRow({
       {series && row ? (
         <Pressable
           accessibilityRole="button"
-          accessibilityState={{ expanded: open }}
+          aria-expanded={open}
           accessibilityLabel={rowLabel({ ...row, series }, spoken, t)}
           onPress={() => setOpen(!open)}
           style={styles.head}

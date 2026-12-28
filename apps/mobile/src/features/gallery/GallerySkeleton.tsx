@@ -64,11 +64,7 @@ export function GallerySkeleton({
       >
         {t("gallery.loading")}
       </Text>
-      <View
-        accessibilityElementsHidden
-        importantForAccessibility="no-hide-descendants"
-        style={styles.skeleton}
-      >
+      <View aria-hidden style={styles.skeleton}>
         <GalleryHead language={language} done={null} layout={layout} />
         <FrameGrid
           items={Array.from({ length: frames }, (_, i) => i)}

@@ -73,12 +73,7 @@ export function Dust({
 /** The pictures an outcome or a new sentence shows, loaded with the board and never seen, so none comes in late. */
 export function FxSprites({ art }: { art: number }) {
   return (
-    <View
-      accessibilityElementsHidden
-      importantForAccessibility="no-hide-descendants"
-      pointerEvents="none"
-      style={styles.unseen}
-    >
+    <View aria-hidden pointerEvents="none" style={styles.unseen}>
       <Image
         source={ring}
         fadeDuration={0}

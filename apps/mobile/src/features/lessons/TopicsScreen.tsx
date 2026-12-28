@@ -5,12 +5,7 @@ import { TOPICS } from "@fluency-arcade/core/packs/topics";
 import type { PackShell } from "@fluency-arcade/core/packs/types";
 import { useQuery } from "@tanstack/react-query";
 import { type Href, useFocusEffect, useRouter } from "expo-router";
-import {
-  PixelRatio,
-  ScrollView,
-  StyleSheet,
-  useWindowDimensions,
-} from "react-native";
+import { PixelRatio, ScrollView, StyleSheet } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { AreaHeader } from "@/components/AreaHeader";
@@ -22,6 +17,7 @@ import {
 import { SCREEN_SIDES } from "@/features/script/lessonStyles";
 import { useSettings } from "@/features/settings/SettingsProvider";
 import { useInFlight } from "@/lib/useInFlight";
+import { useScreenSize } from "@/lib/useScreenSize";
 import { colors } from "@/theme/theme";
 
 import { SHADOW } from "./lessonLayout";
@@ -44,7 +40,7 @@ const UNREAD = TOPICS.map((topic) => ({ topic, lessons: null }));
 export function TopicsScreen({ pack }: { pack: PackShell }) {
   const t = useTranslations();
   const router = useRouter();
-  const { width } = useWindowDimensions();
+  const { width } = useScreenSize();
   const packId = pack.meta.id;
   const done = useSettings().lessonsDone[packId] ?? {};
   const script = opensScriptLesson(pack) ? askedScript(pack) : null;

@@ -1,13 +1,7 @@
 import { coursesFor } from "@fluency-arcade/core/packs/index";
 import { useFocusEffect, useRouter } from "expo-router";
 import { useState } from "react";
-import {
-  ScrollView,
-  StyleSheet,
-  Text,
-  useWindowDimensions,
-  View,
-} from "react-native";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { Screen } from "@/components/Screen";
@@ -18,6 +12,7 @@ import { useSettings } from "@/features/settings/SettingsProvider";
 import { InterfaceText } from "@/i18n/InterfaceText";
 import { goBack } from "@/lib/goBack";
 import { useInFlight } from "@/lib/useInFlight";
+import { useScreenSize } from "@/lib/useScreenSize";
 import { colors, fonts } from "@/theme/theme";
 
 import { LogoRise } from "./LogoRise";
@@ -69,7 +64,7 @@ function Step({ withBack, courses }: { withBack: boolean; courses: string[] }) {
   const value =
     kept ??
     (packId != null && courses.includes(packId) ? packId : courses.at(0));
-  const { width } = useWindowDimensions();
+  const { width } = useScreenSize();
   const tileWidth = Math.floor(
     (width - SIDES - LIFT - GAP * (COLUMNS - 1)) / COLUMNS,
   );
