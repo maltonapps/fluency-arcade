@@ -277,7 +277,8 @@ signedIn(
     expect(row).toContain('"locked"');
 
     for (const body of [list, row]) {
-      expect(body).not.toContain(String(TIME_MS));
+      // Whole numbers only: a timestamp can hold the same digits.
+      expect(body).not.toMatch(new RegExp(`\\b${String(TIME_MS)}\\b`));
     }
 
     await page.goto(open);
