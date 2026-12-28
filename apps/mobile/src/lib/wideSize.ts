@@ -22,6 +22,8 @@ export interface Wide {
     paddingBottom: number;
     gap?: number;
   };
+  /** The page's room inside its margins, before the step. */
+  inside: number;
   /** Too narrow for a page's bar at its full size: its title is a phone's. */
   shortBar: boolean;
 }
@@ -100,14 +102,15 @@ export function wideSize(
     : kind === "message"
       ? MESSAGE
       : GAME;
-  const bar =
-    Math.min(width, frame.maxWidth * s) - 2 * frame.paddingHorizontal * s;
+  const inside =
+    Math.min(width / s, frame.maxWidth) - 2 * frame.paddingHorizontal;
 
   return {
     s,
     upright,
     zoomed: kind !== "game",
     frame,
-    shortBar: bar < FULL_BAR,
+    inside,
+    shortBar: inside * s < FULL_BAR,
   };
 }
