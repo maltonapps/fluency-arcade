@@ -171,3 +171,56 @@ export async function replayIme(page: Page, calls: ImeCall[]) {
 
   await cdp.detach();
 }
+
+/**
+ * Makes `calls` in the page's focused field with the events Safari sends, for
+ * WebKit, which has no way to drive an input method: each mark replaces the
+ * syllable before it, and a commit ends the composition after its input.
+ */
+export async function dispatchIme(page: Page, calls: ImeCall[]) {
+  await page.evaluate(async (all) => {
+    const input = document.activeElement;
+
+    if (!(input instanceof HTMLInputElement)) {
+      throw new Error("No field has the focus to compose in.");
+    }
+
+    // The browser's own setter, so React sees a change it didn't make.
+    const value = Object.getOwnPropertyDescriptor(
+      HTMLInputElement.prototype,
+      "value",
+    );
+    const compose = (type: string, data: string) =>
+      input.dispatchEvent(new CompositionEvent(type, { data, bubbles: true }));
+    let before = input.value;
+    let composing = false;
+
+    for (const call of all) {
+      const text = "mark" in call ? call.mark : call.commit;
+
+      if (!composing) {
+        before = input.value;
+        compose("compositionstart", "");
+        composing = true;
+      }
+
+      compose("compositionupdate", text);
+      value?.set?.call(input, before + text);
+      input.dispatchEvent(
+        new InputEvent("input", {
+          data: text,
+          bubbles: true,
+          isComposing: true,
+        }),
+      );
+
+      if ("commit" in call) {
+        compose("compositionend", text);
+        composing = false;
+      }
+
+      // Each key is drawn before the next.
+      await new Promise(requestAnimationFrame);
+    }
+  }, calls);
+}

@@ -137,7 +137,7 @@ const TYPED = [
   "src/**/*.{ts,tsx,mts}",
   "scripts/**/*.{ts,mts}",
   "e2e/**/*.ts",
-  "playwright.config.ts",
+  "playwright*.config.ts",
 ];
 
 /** The typed rules' parser settings for the workspace in `dirname`, which holds its tsconfig.json. */
