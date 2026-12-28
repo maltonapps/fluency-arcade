@@ -3,8 +3,14 @@ import { useEffect } from "react";
 
 import { pageToReturnTo } from "./pageToReturnTo";
 
+/** A page's address is a route to Expo Router; an unknown one gets the 404 page. */
+const isRoute = (page: string | null): page is Extract<Href, string> =>
+  page !== null;
+
+const opened = pageToReturnTo(window.location);
+
 /** The page this one was opened at, until it is forgotten. */
-let asked = pageToReturnTo(window.location);
+let asked = isRoute(opened) ? opened : null;
 
 /** The page asked for, for a sign-in that leaves the app and comes back to it; null for the first screen. */
 export const askedPage = () => asked;
@@ -18,5 +24,5 @@ export const forgetAskedPage = () => {
 export function useAskedPage(signedIn: boolean): Href | undefined {
   useEffect(() => (signedIn ? forgetAskedPage : undefined), [signedIn]);
 
-  return (asked ?? undefined) as Href | undefined;
+  return asked ?? undefined;
 }
