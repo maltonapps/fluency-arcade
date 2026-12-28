@@ -120,7 +120,7 @@ test("the search, the kind and the open row are in the address, which opens the 
   await page.keyboard.press("Escape");
   await expect(card(page)).toHaveCount(0);
   await expect(page).toHaveURL(
-    `/wordbook?${new URLSearchParams({ q: missed.target, course: PACK }).toString().replaceAll("+", "%20")}`,
+    `/wordbook?${new URLSearchParams({ q: missed.target, course: PACK }).toString()}`,
   );
 });
 
