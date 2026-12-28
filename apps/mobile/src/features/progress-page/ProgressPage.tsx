@@ -113,6 +113,9 @@ function Part({ still, children }: { still: boolean; children: ReactNode }) {
   );
 }
 
+/** The room for BREAKDOWN's name over its switch, as the web's `.area` has it on a phone: the switch keeps its place even at the top edge. */
+const NAME_ROOM = 60;
+
 /**
  * The Progress page (#606, round 73 option B's phone boards, #1093): BACK
  * to the Wordbook and the title in the top bar, over the window's figures, what
@@ -158,7 +161,7 @@ export function ProgressPage({
               <LockedBreakdown packId={packId} />
             ) : (
               // At least the room, so the page is never too short for where it is scrolled when a breakdown with fewer cards shows (#1484).
-              <View style={{ minHeight: room }}>
+              <View style={{ minHeight: room + NAME_ROOM }}>
                 <BreakdownTable packId={packId} window={window} by={by} />
               </View>
             )}

@@ -539,6 +539,11 @@
 /* ---------- Under 560px: one across, the switch two by two ---------- */
 
 @container progress (width < 560px) {
+  /* The room for BREAKDOWN's name too, which is over the switch here: the switch keeps its place even at the window's top edge. */
+  .area {
+    min-height: calc(100dvh + 60px);
+  }
+
   .lockedCards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
