@@ -1,9 +1,9 @@
 import { DEFAULT_PACK_ID } from "@fluency-arcade/core/config/game";
 import { getPackShell } from "@fluency-arcade/core/packs/index";
+import { packVars } from "@fluency-arcade/web-ui/components/packVars.ts";
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 
-import { packVars } from "../../components/packVars";
 import { AreaBar } from "../hub/AreaBar";
 
 import n from "../../components/nav.module.css";

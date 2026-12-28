@@ -1,0 +1,37 @@
+/* The ARCADE games' pictures: one sheet of seven 128×72 art-pixel pictures side by side. */
+.art {
+  width: 100%;
+  aspect-ratio: 128 / 72;
+  outline: 4px solid var(--night);
+  image-rendering: pixelated;
+  background: url("./cards.png") no-repeat;
+  background-size: 700% 100%;
+}
+
+.artWordbies {
+  background-position: 0 0;
+}
+
+.artAvalanche {
+  background-position: calc(100% / 6) 0;
+}
+
+.artDance {
+  background-position: calc(200% / 6) 0;
+}
+
+.artTicket {
+  background-position: 50% 0;
+}
+
+.artSoup {
+  background-position: calc(400% / 6) 0;
+}
+
+.artPen {
+  background-position: calc(500% / 6) 0;
+}
+
+.artSigns {
+  background-position: 100% 0;
+}

@@ -12,10 +12,13 @@ import {
   tileId,
 } from "@fluency-arcade/core/game/minigames/shared/pickTile";
 import type { LangText, MatchBoard } from "@fluency-arcade/core/game/types";
+import {
+  wordBreakStyle,
+  WordWithReading,
+} from "@fluency-arcade/web-ui/components/LangSpan.tsx";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
-import { wordBreakStyle, WordWithReading } from "@/components/LangSpan";
 import { Button } from "@/components/ui/Button";
 import { useEscape } from "@/lib/useEscape";
 

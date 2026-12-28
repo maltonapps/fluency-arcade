@@ -7,11 +7,11 @@ import {
 } from "@fluency-arcade/core/features/study/studyExercises";
 import { practiceMinutes } from "@fluency-arcade/core/features/wordbook/dueToday";
 import { findItem, loadPack } from "@fluency-arcade/core/packs/index";
+import { WordWithReading } from "@fluency-arcade/web-ui/components/LangSpan.tsx";
 import { useTranslations } from "next-intl";
 import { type CSSProperties, use } from "react";
 
 import { PlayIcon } from "../../components/icons/PlayIcon";
-import { WordWithReading } from "../../components/LangSpan";
 import { useMenuScreen } from "../../components/MenuScreen";
 import { Button } from "../../components/ui/Button";
 

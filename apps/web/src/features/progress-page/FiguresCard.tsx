@@ -6,10 +6,9 @@ import type {
   ProgressSeries,
   ProgressWindow,
 } from "@fluency-arcade/core/features/progress-page/progressSeries";
+import type { Translator } from "@fluency-arcade/web-ui/i18n/translator.ts";
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
-
-import type { Translator } from "@/i18n/translator";
 
 import { Chip, FirstWeekTag } from "./Chip";
 import { LockedMedal, MedalSkeleton } from "./EmptyMedals";

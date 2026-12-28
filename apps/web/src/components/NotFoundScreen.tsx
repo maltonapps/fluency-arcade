@@ -1,11 +1,11 @@
 "use client";
 
 import { getPackShell } from "@fluency-arcade/core/packs/index";
+import { packVars } from "@fluency-arcade/web-ui/components/packVars.ts";
 import { useTranslations } from "next-intl";
 
 import { useChosenPackId } from "../features/language/ChosenPack";
 import { ErrorMessage } from "./ErrorMessage";
-import { packVars } from "./packVars";
 
 import styles from "../features/duel/game.module.css";
 

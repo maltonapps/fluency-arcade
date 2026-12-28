@@ -2,10 +2,10 @@
 
 import { builtSoFar } from "@fluency-arcade/core/game/minigames/sentence-building/sentenceBuildingRounds";
 import type { Outcome, Phase, Round } from "@fluency-arcade/core/game/types";
+import { wordBreakStyle } from "@fluency-arcade/web-ui/components/LangSpan.tsx";
 import { useTranslations } from "next-intl";
 import { useRef } from "react";
 
-import { wordBreakStyle } from "@/components/LangSpan";
 import { Button } from "@/components/ui/Button";
 import { useFitHeight } from "@/lib/useFitText";
 

@@ -5,7 +5,7 @@
 
 /** A window with room for the desktop layout. */
 export interface Wide {
-  /** The website's size step (`--s` in `apps/web/src/app/globals.css`): its desktop sizes are multiplied by it. */
+  /** The website's size step (`--s` in `packages/web-ui/src/globals.css`): its desktop sizes are multiplied by it. */
   s: number;
   /** A tablet held upright, too narrow for the widest rows. */
   upright: boolean;

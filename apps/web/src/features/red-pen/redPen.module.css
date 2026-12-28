@@ -5,15 +5,6 @@
  * eased.
  */
 
-/* The board's colours, for the game and for its small pictures in HOW TO PLAY and on the Learn page. */
-.screen,
-.picture {
-  --slate: #2f6b4f;
-  --tile: #3b7f5f;
-  --tile-edge: #24543e;
-  --chalk: var(--board);
-}
-
 .screen {
   --art: 2px;
   --wood: #b5743a;
@@ -554,55 +545,6 @@
   padding: 0 6px;
   font-size: calc(20px * var(--fit, 1));
   line-height: 1.05;
-}
-
-/* ---------- HOW TO PLAY and the Learn page: the sentence as small tiles ---------- */
-
-.picture {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 3px;
-  align-items: center;
-  justify-content: center;
-  padding: 3px;
-  font-family: var(--font-words);
-  font-size: calc(9px * var(--s));
-  line-height: 1.2;
-  color: var(--chalk);
-  background: var(--slate);
-}
-
-.pictureTile {
-  padding: 0 3px;
-  white-space: nowrap;
-  background: var(--tile);
-  box-shadow: 0 1px 0 var(--tile-edge);
-}
-
-.pictureRinged {
-  outline: 2px solid var(--rival);
-  outline-offset: 1px;
-}
-
-/* The Learn page's sample: the meaning, the sentence at reading size, and the right form under it. */
-.sample {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  align-items: center;
-  font-family: var(--font-words);
-}
-
-.pictureBig {
-  gap: 8px;
-  padding: 14px;
-  font-size: 20px;
-  border: 4px solid var(--ink);
-}
-
-.pictureBig > span {
-  padding: 4px 8px;
-  box-shadow: 0 3px 0 var(--tile-edge);
 }
 
 /* ---------- A tablet and a desktop ---------- */

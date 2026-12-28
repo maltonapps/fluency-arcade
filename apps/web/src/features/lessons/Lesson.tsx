@@ -2,9 +2,9 @@
 
 import type { Topic } from "@fluency-arcade/core/packs/topics";
 import type { WordItem } from "@fluency-arcade/core/packs/types";
+import { packVars } from "@fluency-arcade/web-ui/components/packVars.ts";
 import { useTranslations } from "next-intl";
 
-import { packVars } from "../../components/packVars";
 import { useChosenPack } from "../language/ChosenPack";
 import { LessonBar } from "./LessonBar";
 import { LessonDone } from "./LessonDone";

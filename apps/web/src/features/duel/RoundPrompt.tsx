@@ -1,15 +1,15 @@
 import { FUSE_SEGMENTS } from "@fluency-arcade/core/config/game";
 import type { DuelState } from "@fluency-arcade/core/game/duel";
+import {
+  LangSpan,
+  wordBreakStyle,
+  WordWithReading,
+} from "@fluency-arcade/web-ui/components/LangSpan.tsx";
 import { type ComponentType, useRef } from "react";
 
 import type { PromptFrameProps } from "@/game/types";
 import { FIT_STEPS_PROMPT, useFitText } from "@/lib/useFitText";
 
-import {
-  LangSpan,
-  wordBreakStyle,
-  WordWithReading,
-} from "../../components/LangSpan";
 import { ComebackSparks } from "./ComebackSparks";
 import { FuseBar } from "./FuseBar";
 

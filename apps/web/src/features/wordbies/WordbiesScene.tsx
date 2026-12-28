@@ -15,6 +15,7 @@ import {
   hintAt,
   knockoutPoints,
 } from "@fluency-arcade/core/features/wordbies/wordbiesHints";
+import { LangSpan } from "@fluency-arcade/web-ui/components/LangSpan.tsx";
 import {
   type CSSProperties,
   type ReactNode,
@@ -24,7 +25,6 @@ import {
   useState,
 } from "react";
 
-import { LangSpan } from "../../components/LangSpan";
 import { Stik } from "../coach/Stik.tsx";
 
 import w from "./wordbies.module.css";

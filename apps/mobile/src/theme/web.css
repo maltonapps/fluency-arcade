@@ -6,7 +6,7 @@
   image-rendering: pixelated;
 }
 
-/* Keyboard focus, as the website's (`apps/web/src/app/globals.css`, round 36
+/* Keyboard focus, as the website's (`packages/web-ui/src/globals.css`, round 36
    option C): four teal pixel corners with an ink edge, clear of the control
    and its shadow. Drawn on ::after, so focus never moves anything. */
 :focus-visible {

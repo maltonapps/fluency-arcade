@@ -8,7 +8,7 @@ interface FitElement {
  * Tries each step, largest first, as every element's `--fit`, and keeps the
  * first at which `fits()` passes; falls back to the last. While measuring,
  * each element carries `data-fitting`, which hides the focus corners in and
- * under it (`src/app/globals.css`): they reach past the control, so a focused
+ * under it (`packages/web-ui/src/globals.css`): they reach past the control, so a focused
  * answer would otherwise never fit and drop to the smallest step.
  */
 export function pickFitStep(

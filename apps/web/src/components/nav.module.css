@@ -6,7 +6,7 @@
  * Layout breakpoints (600 and 1200px) come from the layouts in globals.css.
  */
 
-/* On the page of every menu screen: their size step (src/app/globals.css),
+/* On the page of every menu screen: their size step (packages/web-ui/src/globals.css),
    set on the page so the dialogs and menus it opens scale with it. */
 .menuScale {
   --s: var(--s-menu);
@@ -83,38 +83,6 @@
   margin: 0;
 }
 
-.brandLink {
-  --focus-border: 0px;
-
-  display: block;
-  cursor: pointer;
-}
-
-.brandLink:hover .logoBar {
-  filter: brightness(1.15);
-}
-
-/* The logo is pixel art drawn at a whole number of screen pixels per art
-   pixel (--u), so its edges stay crisp; its size is fixed, so nothing shifts
-   while the image loads. */
-.logoBar,
-.logoRise {
-  display: block;
-  flex: none;
-  image-rendering: pixelated;
-  background-repeat: no-repeat;
-}
-
-/* Top bar: the icon and the FLUENCY / ARCADE wordmark, 90×32 art pixels. */
-.logoBar {
-  --u: round(down, calc(2px * var(--s)), 1px);
-
-  width: calc(90 * var(--u));
-  height: calc(32 * var(--u));
-  background-image: url("/brand/logo-bar.png");
-  background-size: 100% 100%;
-}
-
 /* Over the language step's heading: the whole logo with its streak meter,
    92×34 art pixels, rising once through the 12 frames of logo-rise.png. Its
    resting place is the last frame, which is all reduced motion shows.
@@ -122,10 +90,14 @@
 .logoRise {
   --u: round(down, calc(3px * var(--s)), 1px);
 
+  display: block;
+  flex: none;
   align-self: center;
   width: calc(92 * var(--u));
   height: calc(34 * var(--u));
+  image-rendering: pixelated;
   background-image: url("/brand/logo-rise.png");
+  background-repeat: no-repeat;
   background-position: calc(-11 * 92 * var(--u)) 0;
   background-size: calc(12 * 92 * var(--u)) 100%;
   animation: logoRise 1320ms steps(1, end) both;
@@ -133,10 +105,6 @@
 
 /* Browsers without CSS round() draw the logo at the phone-width scale. */
 @supports not (width: round(down, 1px, 1px)) {
-  .logoBar {
-    --u: 2px;
-  }
-
   .logoRise {
     --u: 3px;
   }

@@ -5,6 +5,8 @@ import { missedIds } from "@fluency-arcade/core/features/coach/gameOverTip";
 import type { ArcadeBook, Difficulty } from "@fluency-arcade/core/game/types";
 import { loadPack } from "@fluency-arcade/core/packs/index";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
+import { packVars } from "@fluency-arcade/web-ui/components/packVars.ts";
+import pen from "@fluency-arcade/web-ui/features/red-pen/penPicture.module.css";
 import { useRouter } from "next/navigation";
 import { type ReactNode, use } from "react";
 
@@ -18,7 +20,6 @@ import {
   MenuSignIn,
   useMenuScreen,
 } from "../../components/MenuScreen";
-import { packVars } from "../../components/packVars";
 import { useScreenAccount } from "../../components/ScreenAccount";
 import { PortalRoot } from "../../components/ui/PortalRoot";
 import { PenChips } from "../arcade/GameChips";
@@ -129,7 +130,7 @@ function RedPenRun({
 
   return (
     <main
-      className={`${styles.screen} ${styles.arcadeScreen} ${styles.edgeScreen} ${p.screen}`}
+      className={`${styles.screen} ${styles.arcadeScreen} ${styles.edgeScreen} ${p.screen} ${pen.boardColours}`}
     >
       {hurtKey > 0 && (
         <div key={hurtKey} className={styles.hurtFlash} aria-hidden="true" />

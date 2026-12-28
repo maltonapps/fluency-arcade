@@ -8,6 +8,7 @@ import {
 import { wordbiesBest } from "@fluency-arcade/core/features/wordbies/wordbiesRecord";
 import { gameHref } from "@fluency-arcade/core/game/gamePaths";
 import { loadPack } from "@fluency-arcade/core/packs/index";
+import { packVars } from "@fluency-arcade/web-ui/components/packVars.ts";
 import { useRouter, useSearchParams } from "next/navigation";
 import { use, useEffect } from "react";
 
@@ -18,7 +19,6 @@ import {
 } from "@/features/arcade/soloSettings";
 import { useViewportHeight, viewportVars } from "@/lib/useViewportHeight";
 
-import { packVars } from "../../components/packVars";
 import { useScreenAccount } from "../../components/ScreenAccount";
 import { PortalRoot } from "../../components/ui/PortalRoot";
 import { WordbiesChips } from "../arcade/GameChips";

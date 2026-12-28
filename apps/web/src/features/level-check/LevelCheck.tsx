@@ -6,10 +6,10 @@ import {
   hasScriptLesson,
   loadPack,
 } from "@fluency-arcade/core/packs/index";
+import { packVars } from "@fluency-arcade/web-ui/components/packVars.ts";
 import { useTranslations } from "next-intl";
 import { use } from "react";
 
-import { packVars } from "../../components/packVars";
 import { PortalRoot } from "../../components/ui/PortalRoot";
 import { BandStep } from "./BandStep";
 import { LevelBar } from "./LevelBar";

@@ -1,8 +1,8 @@
 import { grammarRowName } from "@fluency-arcade/core/features/progress-page/rowName";
 import type { GrammarItem, PackShell } from "@fluency-arcade/core/packs/types";
+import { LangSpan } from "@fluency-arcade/web-ui/components/LangSpan.tsx";
 
 import { GrammarForm } from "@/components/GrammarForm";
-import { LangSpan } from "@/components/LangSpan";
 
 import b from "./breakdown.module.css";
 

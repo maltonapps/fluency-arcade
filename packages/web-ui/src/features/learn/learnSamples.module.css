@@ -1,0 +1,49 @@
+/* The samples of the language game pages that draw a game's own piece. */
+
+/* Road signs' sample: a sign and its four answers. */
+.signSample {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+  font-family: var(--font-words);
+}
+
+.sign {
+  padding: 10px 20px;
+  font-size: 26px;
+  color: var(--ink);
+  background: var(--board);
+  border: 4px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.signAnswers {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  gap: 8px 28px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+/* Red pen's sample: the meaning, the sentence at reading size, and the right form under it. */
+.penSample {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  font-family: var(--font-words);
+}
+
+.penSample .penPicture {
+  gap: 8px;
+  padding: 14px;
+  font-size: 20px;
+  border: 4px solid var(--ink);
+}
+
+.penSample .penPicture > span {
+  padding: 4px 8px;
+  box-shadow: 0 3px 0 var(--tile-edge);
+}

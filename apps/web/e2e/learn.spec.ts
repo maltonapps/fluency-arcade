@@ -6,15 +6,15 @@ import {
   listPacks,
   loadPack,
 } from "@fluency-arcade/core/packs/index";
-import { expect, test } from "@playwright/test";
-
-import { PACK_COOKIE } from "../src/features/language/packCookie";
 import {
   learnContent,
   learnCourses,
   learnLang,
   learnPath,
-} from "../src/features/learn/learnPage";
+} from "@fluency-arcade/web-ui/features/learn/learnPage.ts";
+import { expect, test } from "@playwright/test";
+
+import { PACK_COOKIE } from "../src/features/language/packCookie";
 import { textIn } from "./fixtures/text";
 
 const korean = getPackShell("ko-en").meta;

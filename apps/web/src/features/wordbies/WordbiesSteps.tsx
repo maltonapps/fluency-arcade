@@ -12,10 +12,10 @@ import { wordStrikeRules } from "@fluency-arcade/core/game/minigames/word-strike
 import type { Direction, Round } from "@fluency-arcade/core/game/types";
 import { findItem } from "@fluency-arcade/core/packs/index";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
+import { LangSpan } from "@fluency-arcade/web-ui/components/LangSpan.tsx";
 import { useTranslations } from "next-intl";
 
 import { HowToStep } from "@/components/HowToParts";
-import { LangSpan } from "@/components/LangSpan";
 
 import tm from "@/components/title.module.css";
 

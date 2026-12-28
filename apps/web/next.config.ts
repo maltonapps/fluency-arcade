@@ -13,8 +13,8 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   // Workers open their own server at 127.0.0.1; the dev server allows only localhost unless told.
   allowedDevOrigins: ["127.0.0.1"],
-  // The shared game rules, packs and interface text ship as TypeScript source (ADR 0025).
-  transpilePackages: ["@fluency-arcade/core"],
+  // The shared packages ship as TypeScript source (ADR 0025).
+  transpilePackages: ["@fluency-arcade/core", "@fluency-arcade/web-ui"],
   redirects() {
     return [
       // A shell's own address isn't one (ADR 0037): it opens the page at its plain address.

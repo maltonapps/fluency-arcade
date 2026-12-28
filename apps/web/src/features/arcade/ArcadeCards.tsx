@@ -6,10 +6,10 @@ import {
 import { nameLetters } from "@fluency-arcade/core/features/arcade/nameLetters";
 import { padScore } from "@fluency-arcade/core/game/duel";
 import { modeName } from "@fluency-arcade/core/game/modeName";
+import { arcadeArt } from "@fluency-arcade/web-ui/features/arcade/arcadeArt.ts";
 import { getTranslations } from "next-intl/server";
 import type { CSSProperties } from "react";
 
-import { ARCADE_ART } from "./arcadeArt";
 import { ArcadeCard } from "./ArcadeCard";
 import { ArcadeNav } from "./ArcadeNav";
 
@@ -64,7 +64,7 @@ export async function ArcadeCards({
                 <span className={a.key} aria-hidden="true">
                   {i + 1}
                 </span>
-                <span className={`${a.art} ${ARCADE_ART[game]}`} />
+                <span className={`${arcadeArt(game)} ${a.tileArt}`} />
                 <span
                   className={a.name}
                   style={

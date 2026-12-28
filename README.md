@@ -30,8 +30,10 @@ Fluency Arcade turns vocabulary practice into short arcade runs. You pick a lang
 | Path | What lives there |
 | --- | --- |
 | [`apps/web`](apps/web) | The web app (Next.js), deployed on Vercel |
+| [`apps/site`](apps/site) | The new website (React Router on Cloudflare), with the Learn pages; built and tested, not live yet |
 | [`apps/mobile`](apps/mobile) | The iPhone and Android app (Expo) |
 | [`packages/core`](packages/core) | `@fluency-arcade/core`: the game rules, language packs and interface text both apps share |
+| [`packages/web-ui`](packages/web-ui) | `@fluency-arcade/web-ui`: the React parts and styles both websites show |
 | [`docs`](docs) | Standards, decisions (ADRs) and the design record |
 
 ## Getting started
@@ -228,6 +230,18 @@ In Vercel, `BETTER_AUTH_URL` and `BETTER_AUTH_SECRET` have different values for 
 Better Auth's four tables (user, session, account, verification) must keep its field names.
 
 Server actions (in `src/server/` and each feature's `server/` folder) check the session themselves; never trust a user id sent from the browser.
+
+### New website
+
+`apps/site` replaces the web app's public pages when the move off Next.js is done (#1516, ADR 0044). It has the Learn pages so far.
+
+```bash
+pnpm dev:site
+pnpm build:site
+pnpm --filter @fluency-arcade/site preview
+```
+
+`preview` serves the last build in Cloudflare's runtime. No Cloudflare account is needed. `SITE_URL` (the live address) and `PLAY_URL` (the game app's) are settings in `apps/site/wrangler.jsonc`. `pnpm --filter @fluency-arcade/site test:build` compares its pages with the web app's; build both first, the web app with `VERCEL_PROJECT_PRODUCTION_URL=www.fluencyarcade.com pnpm build`. CI does this and runs its browser tests (`.github/workflows/website.yml`).
 
 ### Mobile app
 

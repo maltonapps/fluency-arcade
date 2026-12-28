@@ -7,10 +7,10 @@ import {
   splitTrailingClarifier,
   withoutClarifier,
 } from "@fluency-arcade/core/lib/matching";
+import { WordWithReading } from "@fluency-arcade/web-ui/components/LangSpan.tsx";
 import { useTranslations } from "next-intl";
 
 import { CrossIcon, TickIcon } from "../../components/icons/MarkIcons";
-import { WordWithReading } from "../../components/LangSpan";
 import { useFitClue } from "./useFitClue";
 
 import styles from "../duel/game.module.css";
