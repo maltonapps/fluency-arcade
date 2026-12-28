@@ -23,6 +23,7 @@ import { readChosenPack } from "@/features/language/server/chosenPack";
 import { premiumHref } from "@/features/premium/premiumBack";
 import { premiumOnSale } from "@/features/premium/server/data/premium";
 import { loadStatsLock } from "@/features/premium/server/data/statsLock";
+import { BreakdownCards } from "@/features/progress-page/BreakdownCards";
 import { BreakdownTable } from "@/features/progress-page/BreakdownTable";
 import { Findings } from "@/features/progress-page/Findings";
 import { FindingsSkeleton } from "@/features/progress-page/FindingsSkeleton";
@@ -32,6 +33,7 @@ import { ProgressLanes } from "@/features/progress-page/ProgressLanes";
 import { ProgressScreen } from "@/features/progress-page/ProgressScreen";
 import {
   BreakdownSkeleton,
+  CardsSkeleton,
   FiguresSkeleton,
   LanesSkeleton,
   ProgressShell,
@@ -106,11 +108,7 @@ async function Page({
   // One read for the figures and the lanes, on either side of the findings.
   const progress = readFigures(packId, window, locked);
   const lanesSkeleton = <LanesSkeleton window={window} locked={locked} />;
-  const tableSkeleton = locked ? (
-    <LockedBreakdown pack={pack} />
-  ) : (
-    <BreakdownSkeleton window={window} by={by} pack={pack} offered={offered} />
-  );
+  const shown = { window, by, pack, offered };
 
   return (
     <>
@@ -147,7 +145,11 @@ async function Page({
           <>
             <FindingsSkeleton locked={locked} />
             {lanesSkeleton}
-            {tableSkeleton}
+            {locked ? (
+              <LockedBreakdown pack={pack} />
+            ) : (
+              <BreakdownSkeleton {...shown} />
+            )}
           </>
         }
       >
@@ -155,19 +157,19 @@ async function Page({
         <Suspense key={`lanes:${window}`} fallback={lanesSkeleton}>
           <Lanes window={window} reading={progress} locked={locked} />
         </Suspense>
-        {/* A new breakdown or window shows the table's skeleton; the charts stay. Locked, there is nothing to read. */}
+        {/* Locked, there is nothing to read. */}
         {locked ? (
-          tableSkeleton
+          <LockedBreakdown pack={pack} />
         ) : (
-          <Suspense key={`table:${window}:${by}`} fallback={tableSkeleton}>
-            <Table
-              packId={packId}
-              pack={pack}
-              offered={offered}
-              window={window}
-              by={by}
-            />
-          </Suspense>
+          <BreakdownTable window={window} by={by} offered={offered}>
+            {/* A new breakdown or window shows the cards' skeleton, each closed; the switch and the charts stay. */}
+            <Suspense
+              key={`cards:${window}:${by}`}
+              fallback={<CardsSkeleton {...shown} />}
+            >
+              <Cards packId={packId} {...shown} />
+            </Suspense>
+          </BreakdownTable>
         )}
       </Suspense>
     </>
@@ -224,16 +226,16 @@ async function Found({
   return findings && <Findings pack={pack} findings={findings} />;
 }
 
-async function Table({
+async function Cards({
   packId,
   ...props
-}: Omit<ComponentProps<typeof BreakdownTable>, "rows"> & { packId: string }) {
+}: Omit<ComponentProps<typeof BreakdownCards>, "rows"> & { packId: string }) {
   const rows = await readTable(packId, props.window, props.by);
 
   if (rows === "failed") {
-    return <PageFailed />;
+    return <PageFailed inCard />;
   }
 
   // Null for a guest, who is asked to sign in instead.
-  return rows && <BreakdownTable {...props} rows={rows} />;
+  return rows && <BreakdownCards {...props} rows={rows} />;
 }
