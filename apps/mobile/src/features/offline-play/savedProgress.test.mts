@@ -159,6 +159,7 @@ const READS = [
   ],
   [["breakdown", "ko-en", "4w", "difficulty"], EASY_ROWS],
   [["story", "ko-en"], { cleared: { cafe: "easy" }, notes: { w1: "A note" } }],
+  [["lessons", "ko-en"], { done: { food: [1, 2] } }],
 ] as const;
 
 describe("saved progress", () => {

@@ -15,7 +15,6 @@ import {
   scriptLessonQuery,
 } from "@/features/script/lessonPacks";
 import { SCREEN_SIDES } from "@/features/script/lessonStyles";
-import { useSettings } from "@/features/settings/SettingsProvider";
 import { useInFlight } from "@/lib/useInFlight";
 import { useScreenSize } from "@/lib/useScreenSize";
 import { colors } from "@/theme/theme";
@@ -24,6 +23,7 @@ import { SHADOW } from "./lessonLayout";
 import { topicCountsQuery } from "./lessonQueries";
 import { ScriptTile } from "./ScriptTile";
 import { TopicTile } from "./TopicTile";
+import { useLessonsDone } from "./useLessonsDone";
 
 /** The room between tiles. */
 const GAP = 12;
@@ -34,7 +34,8 @@ const UNREAD = TOPICS.map((topic) => ({ topic, lessons: null }));
 /**
  * The topics screen of word lessons (#1342, the web's #1299): one tile per
  * topic the pack offers, in the topics' order, two across, each opening its
- * next lesson not done, or its first again once all are. A course with a
+ * next lesson not done, or its first again once all are, by the account's
+ * lessons and those this device holds (#1481). A course with a
  * script lesson has its tile first, across the row (#1343).
  */
 export function TopicsScreen({ pack }: { pack: PackShell }) {
@@ -42,7 +43,7 @@ export function TopicsScreen({ pack }: { pack: PackShell }) {
   const router = useRouter();
   const { width } = useScreenSize();
   const packId = pack.meta.id;
-  const done = useSettings().lessonsDone[packId] ?? {};
+  const { done, opens } = useLessonsDone(packId);
   const script = opensScriptLesson(pack) ? askedScript(pack) : null;
   const { data: topics = UNREAD } = useQuery(topicCountsQuery(packId));
   const { data: lesson } = useQuery({
@@ -88,7 +89,7 @@ export function TopicsScreen({ pack }: { pack: PackShell }) {
             done={done[topic]}
             width={tile}
             onPress={
-              lessons == null
+              lessons == null || !opens
                 ? undefined
                 : () =>
                     open(
