@@ -48,7 +48,7 @@ export function GuestPrompt({ onSignIn }: { onSignIn: () => void }) {
 
 /**
  * The load-failed line and RETRY. When it replaces a page whose arrow had
- * focus, that arrow is gone and focus falls to the page; RETRY takes it.
+ * focus, that arrow is gone and focus falls to the page; RETRY takes it, and the page stays where it is.
  * `retrying` dims RETRY, which keeps the focus, while the page is read again.
  */
 export function LoadFailed({
@@ -64,7 +64,7 @@ export function LoadFailed({
 
   useEffect(() => {
     if (document.activeElement === document.body) {
-      retryRef.current?.focus();
+      retryRef.current?.focus({ preventScroll: true });
     }
   }, []);
 
