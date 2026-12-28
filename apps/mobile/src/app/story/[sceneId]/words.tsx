@@ -4,7 +4,8 @@ import { Suspense, use } from "react";
 
 import { Screen } from "@/components/Screen";
 import { useSettings } from "@/features/settings/SettingsProvider";
-import { useScenes } from "@/features/story/storyQueries";
+import { SceneRedirect } from "@/features/story/SceneRedirect";
+import { useOpenScene } from "@/features/story/useOpenScene";
 import { WordsScreen } from "@/features/story/WordsScreen";
 
 /** A scene's WORDS step (#782). */
@@ -23,7 +24,7 @@ export default function WordsPage() {
   );
 }
 
-/** WORDS, once the pack's words and scenes are read; a scene it doesn't have goes back to the list. */
+/** WORDS, once the pack's words and scenes are read; one that can't open goes elsewhere (`useOpenScene`). */
 function Words({
   packId,
   sceneId,
@@ -32,11 +33,13 @@ function Words({
   sceneId: string | string[] | undefined;
 }) {
   const pack = use(loadPack(packId));
-  const scene = useScenes(packId).find((s) => s.id === sceneId);
+  const opened = useOpenScene(packId, sceneId);
 
-  if (!scene) {
-    return <Redirect href="/story" />;
+  if (!opened.scene) {
+    return <SceneRedirect to={opened.elsewhere} />;
   }
+
+  const { scene } = opened;
 
   return <WordsScreen pack={pack} scene={scene} />;
 }

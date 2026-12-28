@@ -11,8 +11,8 @@ export function SceneChip({
   state,
   label,
 }: {
-  /** An account's scene is never locked (ADR 0008: the app has no guests). */
-  state: Exclude<SceneState, "locked">;
+  /** Not a locked scene's, which has the lock in the chip's place. */
+  state: Exclude<SceneState, "locked" | "premium">;
   /** In place of CLEARED: the scene page's CLEARED · EASY. */
   label?: string;
 }) {

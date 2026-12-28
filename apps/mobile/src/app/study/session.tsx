@@ -21,7 +21,7 @@ import { useTranslations } from "use-intl";
 
 import { Screen } from "@/components/Screen";
 import { useSettings } from "@/features/settings/SettingsProvider";
-import { useScenes } from "@/features/story/storyQueries";
+import { useShownScenes } from "@/features/story/useShownScenes";
 import { Study } from "@/features/study/Study";
 import type { LinkedSet } from "@/features/study/useStudyBoard";
 import { minigameName } from "@/game/minigames/minigameName";
@@ -64,7 +64,10 @@ export default function StudyPage() {
 function StudyFor({ packId, params }: { packId: string; params: Params }) {
   const t = useTranslations();
   const pack = use(loadPack(packId));
-  const scene = useScenes(packId).find((s) => s.id === params.scene);
+  // A premium story's words are free to study (#1471).
+  const scene = useShownScenes(packId).scenes.find(
+    (s) => s.id === params.scene,
+  );
   const missed = missedOfParams(params);
   const missedIds = missed ? missedStudyIds(pack, missed.itemIds) : [];
   const linked: LinkedSet | null = missed
