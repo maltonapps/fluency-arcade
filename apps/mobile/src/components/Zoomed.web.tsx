@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { type StyleProp, View, type ViewStyle } from "react-native";
+import { type StyleProp, StyleSheet, View, type ViewStyle } from "react-native";
 
 import { useWide } from "@/lib/WideScreen";
 
@@ -21,10 +21,13 @@ export function Zoomed({
   const wide = useWide();
 
   if (!wide) {
-    return children;
+    // No box of its own, but still a View: a window resized across 600 keeps what the children hold.
+    return <View style={styles.none}>{children}</View>;
   }
 
   const zoom = fits ? `min(${String(wide.s)}, var(--s-fit, 9))` : wide.s;
 
   return <View style={[{ zoom } as ViewStyle, style]}>{children}</View>;
 }
+
+const styles = StyleSheet.create({ none: { display: "contents" } });
