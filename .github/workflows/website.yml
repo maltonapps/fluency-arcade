@@ -30,6 +30,10 @@ jobs:
     name: Website build and pages
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      # Placeholders the legal pages of both sites name: a build of the website fails without them.
+      OPERATOR_NAME: CI Operator
+      OPERATOR_EMAIL: operator@ci.invalid
     steps:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/setup

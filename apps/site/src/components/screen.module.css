@@ -1,0 +1,161 @@
+/*
+ * The page frame and the top bar of a screen (design canvas round 25,
+ * LayoutSet and its boards), as today's site has them in its nav.module.css
+ * and game.module.css. A copy, on purpose: sharing them with today's site
+ * made Next.js merge its CSS files, and the hub load 11 KB more. Today's
+ * goes at the switch (ADR 0044).
+ * Pixel rules: 4px borders, square corners, unblurred offset shadows, no motion.
+ * Layout breakpoints (600 and 1200px) come from the layouts in globals.css.
+ */
+
+/* A whole page: the game's fonts on it. */
+.page {
+  --font-ui: var(--font-pixel), var(--font-words), sans-serif;
+
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  font-family: var(--font-ui);
+}
+
+/* On the page of every menu screen: their size step (globals.css),
+   set on the page so the dialogs and menus it opens scale with it. */
+.menuScale {
+  --s: var(--s-menu);
+}
+
+/* The page frame of the menu screens: its content is capped at --frame-max. */
+.screen {
+  --frame-max: 1152px;
+  --frame-pad-x: 40px;
+
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: calc(22px * var(--s));
+  width: 100%;
+  max-width: calc((var(--frame-max) + 2 * var(--frame-pad-x)) * var(--s));
+
+  /* Fills the screen; a short window scrolls instead of squashing the panels. */
+  min-height: max(100dvh, calc(560px * var(--s)));
+  padding: calc(28px * var(--s)) calc(var(--frame-pad-x) * var(--s))
+    calc(32px * var(--s));
+  margin-inline: auto;
+  color: var(--board);
+}
+
+/* Tablet landscape. */
+@media (600px <= width < 1200px) {
+  .screen {
+    --frame-max: 1060px;
+  }
+}
+
+/* Tablet portrait. */
+@media (600px <= width < 1200px) and (orientation: portrait) {
+  .screen {
+    --frame-max: 640px;
+    --frame-pad-x: 28px;
+  }
+}
+
+/* Phone. */
+@media (width < 600px) {
+  .screen {
+    gap: 16px;
+    max-width: none;
+    min-height: 100dvh;
+    padding: 16px 16px 20px;
+  }
+}
+
+/* ---------- Top bar ---------- */
+
+/* BACK and an area's title strip, or the brand, on the left; the corner
+   (the sound button and the account) on the right. */
+.bar {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  gap: 16px calc(10px * var(--s));
+  align-items: center;
+  container: bar / inline-size;
+}
+
+.barLead {
+  display: flex;
+  grid-row: 1;
+  grid-column: 1;
+  min-width: 0;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: calc(44px * var(--s));
+  min-height: calc(44px * var(--s));
+  padding: 0 calc(14px * var(--s));
+  font-size: calc(16px * var(--s));
+  color: var(--board);
+  letter-spacing: 1px;
+  white-space: pre;
+  text-decoration: none;
+  border: 4px solid var(--line);
+}
+
+.back:hover {
+  border-color: var(--accent);
+}
+
+/* An area's heading: its name on a strip of the area's colour, beside BACK. */
+.areaTitle {
+  display: flex;
+  grid-row: 1;
+  grid-column: 2;
+  align-items: center;
+  height: calc(44px * var(--s));
+  padding: 0 calc(22px * var(--s));
+  margin: 0;
+  font-size: calc(20px * var(--s));
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: calc(4px * var(--s));
+  white-space: nowrap;
+  box-shadow: calc(6px * var(--s)) calc(6px * var(--s)) 0 #000;
+}
+
+/* A phone, or a tablet narrower than the board's (its bar is 736px wide, 640px
+   at 1.15): the title stays in the bar, smaller, beside `<` (round 77). */
+@container bar (width < 720px) {
+  .areaTitle {
+    height: 44px;
+    padding: 0 14px;
+    font-size: 16px;
+    letter-spacing: 3px;
+    box-shadow: 5px 5px 0 #000;
+  }
+}
+
+/* A phone narrower than 360px: smaller again, so TERMS OF SERVICE fits (#1404). */
+@container bar (width < 328px) {
+  .areaTitle {
+    font-size: 14px;
+    letter-spacing: 1px;
+  }
+}
+
+/* The legal pages and the account page share the lilac. */
+.areaLegal {
+  background: var(--line);
+}
+
+/* The top bar on a phone: BACK shrinks to "<". */
+@media (width < 600px) {
+  .back {
+    padding: 0;
+  }
+
+  .backLabel {
+    display: none;
+  }
+}

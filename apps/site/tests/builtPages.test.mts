@@ -3,6 +3,7 @@
  * and pages, with no JavaScript. It reads both apps' builds, so it runs
  * after them, not with the unit tests:
  *
+ *   export OPERATOR_NAME="Test Operator" OPERATOR_EMAIL=operator@test.invalid
  *   VERCEL_PROJECT_PRODUCTION_URL=www.fluencyarcade.com pnpm build
  *   pnpm --filter @fluency-arcade/site build
  *   pnpm --filter @fluency-arcade/site test:build
@@ -12,7 +13,13 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { before, describe, it } from "node:test";
 
-import { interfaceLangInfo } from "@fluency-arcade/core/i18n/interfaceLangs";
+import { PREMIUM_ON_SALE } from "@fluency-arcade/core/config/premium";
+import { en } from "@fluency-arcade/core/i18n/en";
+import {
+  INTERFACE_LANG_CODES,
+  interfaceLangInfo,
+} from "@fluency-arcade/core/i18n/interfaceLangs";
+import { FONT_CREDITS } from "@fluency-arcade/web-ui/features/legal/creditLists.ts";
 import { learnGamePaths } from "@fluency-arcade/web-ui/features/learn/learnGamePage.ts";
 import {
   type LearnCourse,
@@ -26,6 +33,15 @@ const SITE = join(import.meta.dirname, "../build/client");
 /** Next.js's prerendered pages: a Learn page is served from the default language's shell. */
 const TODAY = join(import.meta.dirname, "../../web/.next/server/app");
 
+/** The website's own library list: today's site runs others, so the two lists differ. */
+const libraries = JSON.parse(
+  readFileSync(
+    join(import.meta.dirname, "../src/features/legal/libraryCredits.json"),
+    "utf8",
+  ),
+) as { name: string }[];
+
+const legalPaths = ["/privacy", "/terms", "/credits"];
 const paths = [...learnPaths(), ...(await learnGamePaths())];
 /** A course's language page and its game pages. */
 const pagesOf = (course: LearnCourse) =>
@@ -78,6 +94,115 @@ const values = (html: string, attribute: "href" | "lang") =>
 const links = (html: string) =>
   values(html, "href").filter((href) => !href.startsWith(PLAY));
 
+/** A page's `og:image`: the sharing image in the page's language. */
+const shareImage = (html: string) =>
+  /property="og:image" content="https:\/\/www\.fluencyarcade\.com([^"]*)"/.exec(
+    html,
+  )?.[1];
+
+/** Today's head tags, with the image in the page's language where today's is always the English one. */
+const todaysTags = (path: string, lang: string) =>
+  headTags(todaysPage(path)).map((tag) =>
+    tag.replace("/opengraph-image", `/share/${lang}.png`),
+  );
+
+/** A Credits page's words without its library list, and the list. */
+function splitLibraries(said: string[]) {
+  const start = said.indexOf(en.legal.creditsLibraries) + 1;
+  const end = said.indexOf(en.legal.creditsFonts);
+
+  assert.ok(start > 0 && end > start);
+
+  return {
+    rest: [...said.slice(0, start), ...said.slice(end)],
+    listed: said.slice(start, end),
+  };
+}
+
+/** Today's page as the live site says it: without its sound button, and without premium until it is on sale (a local build shows it). */
+const todaysLegalWords = (path: string) =>
+  words(todaysPage(path))
+    .filter((line) => line !== `[${en.sound.buttonAria}]`)
+    .map((line) =>
+      PREMIUM_ON_SALE
+        ? line
+        : line.replace(/each daily training you start \([^)]*\); ?/, ""),
+    )
+    .filter(Boolean);
+
+describe("the built legal pages", () => {
+  it("has today's head tags", () => {
+    for (const path of legalPaths) {
+      const today = todaysTags(path, "en");
+
+      assert.ok(today.length > 20, path);
+      assert.deepEqual(headTags(newPage(path)), today, path);
+    }
+  });
+
+  it("says what today's says, the Credits' libraries aside", () => {
+    for (const path of ["/privacy", "/terms"]) {
+      const today = todaysLegalWords(path);
+
+      assert.ok(today.length > 30, path);
+      assert.deepEqual(words(newPage(path)), today, path);
+    }
+
+    assert.deepEqual(
+      splitLibraries(words(newPage("/credits"))).rest,
+      splitLibraries(todaysLegalWords("/credits")).rest,
+    );
+  });
+
+  it("credits its own libraries, and every font", () => {
+    const said = words(newPage("/credits"));
+    const { listed } = splitLibraries(said);
+
+    for (const { name } of libraries) {
+      assert.ok(listed.includes(name), name);
+    }
+
+    for (const { family } of FONT_CREDITS) {
+      assert.ok(said.includes(family), family);
+    }
+  });
+
+  it("links where today's do", () => {
+    for (const path of ["/privacy", "/terms"]) {
+      assert.deepEqual(links(newPage(path)), links(todaysPage(path)), path);
+    }
+  });
+
+  it("keeps the section the app stores link to", () => {
+    assert.match(newPage("/privacy"), /<h2 id="deleting-your-data"/);
+  });
+});
+
+describe("the sharing images", () => {
+  it("has one for each interface language, the size the tags say", () => {
+    for (const lang of INTERFACE_LANG_CODES) {
+      const png = readFileSync(join(SITE, "share", `${lang}.png`));
+
+      assert.deepEqual(
+        [png.readUInt32BE(16), png.readUInt32BE(20)],
+        [1200, 630],
+      );
+    }
+  });
+
+  it("is in each page's own language", () => {
+    for (const course of learnCourses()) {
+      for (const path of pagesOf(course)) {
+        assert.equal(
+          shareImage(newPage(path)),
+          `/share/${learnLang(course)}.png`,
+          path,
+        );
+      }
+    }
+  });
+});
+
 describe("the built Learn pages", () => {
   before(() => {
     assert.ok(existsSync(SITE), "Build the website first");
@@ -85,11 +210,13 @@ describe("the built Learn pages", () => {
   });
 
   it("has today's head tags on every page", () => {
-    for (const path of paths) {
-      const today = headTags(todaysPage(path));
+    for (const course of learnCourses()) {
+      for (const path of pagesOf(course)) {
+        const today = todaysTags(path, learnLang(course));
 
-      assert.ok(today.length > 20, path);
-      assert.deepEqual(headTags(newPage(path)), today, path);
+        assert.ok(today.length > 20, path);
+        assert.deepEqual(headTags(newPage(path)), today, path);
+      }
     }
   });
 
@@ -163,19 +290,19 @@ describe("the built Learn pages", () => {
   });
 
   it("sends no JavaScript", () => {
-    for (const path of paths) {
+    for (const path of [...legalPaths, ...paths]) {
       assert.doesNotMatch(newPage(path), /<script|\.js"/, path);
     }
   });
 
-  it("lists in the sitemap today's Learn pages, in the same order", () => {
+  it("lists in the sitemap today's pages it has, in the same order", () => {
     const locations = (xml: string) =>
       [...xml.matchAll(/<loc>([^<]*)<\/loc>/g)].map(([, url]) => url);
     const today = locations(
       readFileSync(join(TODAY, "sitemap.xml.body"), "utf8"),
-    ).filter((url) => url.includes("/learn/"));
+    ).filter((url) => !/\.com\/(arcade)?$/.test(url));
 
-    assert.equal(today.length, paths.length);
+    assert.equal(today.length, legalPaths.length + paths.length);
     assert.deepEqual(
       locations(readFileSync(join(SITE, "sitemap.xml"), "utf8")),
       today,
