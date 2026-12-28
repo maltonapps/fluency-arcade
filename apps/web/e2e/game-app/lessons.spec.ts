@@ -32,6 +32,12 @@ async function onAccount(userId: string) {
   return rows.map((row) => row.lesson).sort((a, b) => a - b);
 }
 
+/** Presses a button of the lesson as a player who has read the step: one pressed within a double tap's time of it showing is ignored (`useSettledPress`). */
+async function press(page: Page, name: string) {
+  await page.clock.runFor(300);
+  await page.getByRole("button", { name, exact: true }).click();
+}
+
 /** Plays the drill with every pick right, to LESSON DONE. */
 async function playDrill(page: Page, words: readonly WordItem[]) {
   const of = 2 * WORD_LESSON.words;
@@ -54,12 +60,7 @@ async function playDrill(page: Page, words: readonly WordItem[]) {
       throw new Error(`No word of the lesson is the prompt "${card}"`);
     }
 
-    await page
-      .getByRole("button", {
-        name: wordRound ? mainMeaning(word) : word.target,
-        exact: true,
-      })
-      .click();
+    await press(page, wordRound ? mainMeaning(word) : word.target);
   }
 
   await fastForwardTo(
@@ -101,9 +102,10 @@ signedIn(
     // The next one not done, by both.
     await tile(page, 2, lessons.length).click();
     await expect(page).toHaveURL(`/study/lessons/${TOPIC}?n=3`);
-    await page
-      .getByRole("button", { name: en.lessons.start, exact: true })
-      .click();
+    await expect(
+      page.getByRole("button", { name: en.lessons.start, exact: true }),
+    ).toBeVisible();
+    await press(page, en.lessons.start);
     await playDrill(page, lessons[2]);
     await expect.poll(() => onAccount(player.id)).toEqual([1, 2, 3]);
 
