@@ -156,6 +156,9 @@ async function started(server: ChildProcess, url: string, log: string) {
   }
 }
 
+/** Each Worker's local state, its limits' counts included, in a place of its own: two that start at once on one lock each other out. */
+const persistTo = (name: string) => `--persist-to=${join(logs, "state", name)}`;
+
 const portOf = (url: string) => `--port=${new URL(url).port}`;
 
 /** Runs the bundle a deploy would upload, as it is. Wrangler gives a Worker its settings from a file. Only the first has the name the website looks for. */
@@ -183,6 +186,7 @@ function startApi(
       "--no-bundle",
       `--name=${name}`,
       portOf(url),
+      persistTo(name),
       "--inspector-port=0",
       `--env-file=${file}`,
       "--show-interactive-dev-session=false",
@@ -199,6 +203,7 @@ const startWebsite = () =>
       "dev",
       "--config=tests/website/wrangler.jsonc",
       portOf(WEBSITE_URL),
+      persistTo("website"),
       "--inspector-port=0",
       "--show-interactive-dev-session=false",
     ],
