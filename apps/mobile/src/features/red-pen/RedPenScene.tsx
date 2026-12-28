@@ -1,5 +1,11 @@
 import type { RedPenState } from "@fluency-arcade/core/features/red-pen/redPenRun";
-import { type ReactNode, useState } from "react";
+import {
+  type ComponentRef,
+  type ReactNode,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import {
   PixelRatio,
   StyleSheet,
@@ -32,16 +38,25 @@ export function RedPenScene({
   const [size, setSize] = useState<{ width: number; height: number } | null>(
     null,
   );
+  const scene = useRef<ComponentRef<typeof View>>(null);
+  const measured = (width: number, height: number) =>
+    setSize({ width, height: height - BORDER });
   const screen = { screenHeight, scale: PixelRatio.get(), tablet };
   const layout = size && boardLayout({ ...size, ...screen });
 
+  // Before the first frame, so the scene never opens empty; `onLayout` keeps it right after.
+  useLayoutEffect(() => {
+    scene.current?.measure((_x, _y, width, height) => measured(width, height));
+  }, []);
+
   return (
     <View
+      ref={scene}
       style={[styles.scene, { minHeight: sceneMin(screen) + BORDER }]}
       onLayout={(e) => {
         const { width, height } = e.nativeEvent.layout;
 
-        setSize({ width, height: height - BORDER });
+        measured(width, height);
       }}
     >
       {size && layout && (
