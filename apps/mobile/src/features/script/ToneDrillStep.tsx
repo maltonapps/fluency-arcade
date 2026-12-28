@@ -78,7 +78,7 @@ export function ToneDrillStep({
               key={`${String(state.round)}:${tone.syllable}`}
               accessibilityRole="button"
               accessibilityLabel={t("script.tonePick", { n: i + 1 })}
-              accessibilityState={{ disabled: result != null }}
+              aria-disabled={result != null}
               disabled={result != null}
               onPress={() => onAnswer(option)}
               style={({ pressed }) => [

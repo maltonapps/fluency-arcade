@@ -2,12 +2,7 @@ import { seenKey } from "@fluency-arcade/core/features/gallery/seenPaint";
 import { getPackShell, loadPack } from "@fluency-arcade/core/packs/index";
 import { useQuery } from "@tanstack/react-query";
 import { Suspense, use, useState } from "react";
-import {
-  PixelRatio,
-  ScrollView,
-  useWindowDimensions,
-  View,
-} from "react-native";
+import { PixelRatio, ScrollView, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { AreaHeader } from "@/components/AreaHeader";
@@ -17,6 +12,7 @@ import { LoadFailed } from "@/features/wordbook/Messages";
 import { Panel } from "@/features/wordbook/Panel";
 import { wordbookQuery } from "@/features/wordbook/wordbookQueries";
 import { wordbookStyles } from "@/features/wordbook/wordbookStyles";
+import { useScreenSize } from "@/lib/useScreenSize";
 import { colors } from "@/theme/theme";
 
 import { bookTopics } from "./bookTopics";
@@ -79,7 +75,7 @@ export function GalleryPage({
   userId: string;
 }) {
   const t = useTranslations();
-  const { width } = useWindowDimensions();
+  const { width } = useScreenSize();
   const storeKey = seenKey(userId, packId);
   const [stored] = useState(() => storedSeen(storeKey));
   const shared = {

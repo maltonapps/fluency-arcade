@@ -1,12 +1,8 @@
 import { useState } from "react";
-import {
-  PixelRatio,
-  StyleSheet,
-  useWindowDimensions,
-  View,
-} from "react-native";
+import { PixelRatio, StyleSheet, View } from "react-native";
 
 import { wholePixels } from "@/lib/pixelGrid";
+import { useScreenSize } from "@/lib/useScreenSize";
 import { useTablet } from "@/lib/useTablet";
 import { BORDER, colors } from "@/theme/theme";
 
@@ -16,15 +12,14 @@ import { StikAndPen } from "./Teacher";
 /** Game over's strip over the result: the classroom without its board, Stik wincing in the middle with his pen. */
 export function RedPenStrip() {
   const tablet = useTablet();
-  const { width: screen } = useWindowDimensions();
+  const { width: screen } = useScreenSize();
   // Drawn from the first frame at the screen's width, then its own.
   const [width, setWidth] = useState(screen);
   const art = wholePixels(tablet ? 3 : 2, PixelRatio.get());
 
   return (
     <View
-      accessibilityElementsHidden
-      importantForAccessibility="no-hide-descendants"
+      aria-hidden
       onLayout={(e) => setWidth(e.nativeEvent.layout.width)}
       style={[styles.strip, { height: tablet ? 192 : 128 }]}
     >

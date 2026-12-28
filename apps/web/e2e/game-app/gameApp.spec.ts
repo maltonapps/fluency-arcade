@@ -1,0 +1,315 @@
+import { randomUUID } from "node:crypto";
+
+import { en } from "@fluency-arcade/core/i18n/en";
+import {
+  bestAddress,
+  duelsAddress,
+} from "@fluency-arcade/core/lib/apiAddresses";
+import { expect, type Page } from "@playwright/test";
+import { hashPassword } from "better-auth/crypto";
+import { eq } from "drizzle-orm";
+
+import * as schema from "../../src/server/schema";
+import { fastForwardTo } from "../fixtures/duel";
+import { test as guest } from "../fixtures/guest";
+import { dispatchIme, macKoreanCalls, replayIme } from "../fixtures/macKorean";
+import {
+  PLAYER_NAME,
+  signInNewPlayer,
+  test as signedIn,
+  testDb,
+} from "../fixtures/signedIn";
+import { t } from "../fixtures/text";
+
+/** The website's PLAY link to Avalanche run in Korean. */
+const PLAY_LINK = "/?course=ko-en&game=avalanche-run";
+
+/** What a wrong letter is written in: `colors.wrongInk` in `apps/mobile/src/theme/theme.ts`, which draws it. */
+const WRONG_INK = "rgb(184, 32, 63)";
+
+/** `fonts.pixelBold` in the same file. */
+const PIXEL_FONT = "PixelifySans_700Bold";
+
+const voiceLang = "ko-KR";
+
+const start = (page: Page) =>
+  page.getByRole("button", { name: en.start, exact: true });
+
+/** The box the text is typed in. */
+const box = (page: Page) =>
+  page.getByRole("textbox", { name: en.race.inputLabel });
+
+/** The text's words, each in an element of its own; none before GO. */
+const words = (page: Page) => page.locator("[lang='ko'] > div > div");
+
+const accuracy = (page: Page, n: number) =>
+  page.getByRole("img", { name: t("race.accuracyAria", { n }) });
+
+/** The text's first sentence, word by word: a run goes to word history only once it has a whole one. */
+async function firstSentence(page: Page) {
+  const shown = await words(page).allInnerTexts();
+
+  return shown.slice(0, shown.findIndex((word) => /[.?!]$/.test(word)) + 1);
+}
+
+/** Opens Avalanche run from its PLAY link and starts it with Enter, as START has the focus; ends at GO. */
+async function play(page: Page) {
+  await page.goto(PLAY_LINK);
+  await expect(start(page)).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(words(page).first()).toBeVisible();
+  await expect(box(page)).toBeFocused();
+}
+
+/** Keeps in `window.e2eWrong` every letter the page draws as wrong from now on, however briefly. */
+const watchForWrong = (page: Page) =>
+  page.evaluate((ink) => {
+    const wrong: string[] = [];
+
+    Object.assign(window, { e2eWrong: wrong });
+    new MutationObserver(() => {
+      for (const el of document.querySelectorAll("[lang='ko'] *")) {
+        if (getComputedStyle(el).color === ink) {
+          wrong.push(el.textContent);
+        }
+      }
+    }).observe(document.body, {
+      subtree: true,
+      childList: true,
+      characterData: true,
+      attributes: true,
+    });
+  }, WRONG_INK);
+
+/** The fonts the page has loaded; a missing stylesheet leaves the text in the browser's own. */
+const loadedFonts = (page: Page) =>
+  page.evaluate(() =>
+    [...document.fonts]
+      .filter((font) => font.status === "loaded")
+      .map((font) => font.family.replaceAll('"', "")),
+  );
+
+const wrongSeen = (page: Page) =>
+  page.evaluate(() => (window as unknown as { e2eWrong: string[] }).e2eWrong);
+
+guest.describe("signed out", () => {
+  guest.use({ voiceLang });
+
+  guest(
+    "a PLAY link asks for a sign-in, then opens its game, and the session is only in the cookie",
+    async ({ page, context }) => {
+      const id = randomUUID();
+      const email = `${id}@e2e.invalid`;
+      const password = "first-pass-1";
+
+      await testDb
+        .insert(schema.user)
+        .values({ id, name: PLAYER_NAME, email, emailVerified: true });
+      await testDb.insert(schema.account).values({
+        id: randomUUID(),
+        accountId: id,
+        providerId: "credential",
+        userId: id,
+        password: await hashPassword(password),
+      });
+
+      await page.goto(PLAY_LINK);
+      await page.getByLabel(en.account.email.email).fill(email);
+      await page.getByLabel(en.account.email.password).fill(password);
+      await page.keyboard.press("Enter");
+      await expect(start(page)).toBeFocused();
+
+      const session = (await context.cookies()).find((cookie) =>
+        cookie.name.endsWith("session_token"),
+      );
+      const token = decodeURIComponent(session?.value ?? "").split(".")[0];
+      const stored = await page.evaluate(() =>
+        JSON.stringify([localStorage, sessionStorage]),
+      );
+
+      expect(session?.httpOnly).toBe(true);
+      expect(token).not.toBe("");
+      expect(stored).not.toContain(token);
+
+      // Still signed in on the next visit.
+      await page.reload();
+      await expect(start(page)).toBeFocused();
+    },
+  );
+});
+
+signedIn.describe("signed in", () => {
+  signedIn.use({ voiceLang });
+
+  signedIn(
+    "a round of Avalanche run: Enter keeps the cursor in the box, the game is saved and START plays again",
+    async ({ page }) => {
+      await play(page);
+      await expect.poll(() => loadedFonts(page)).toContain(PIXEL_FONT);
+      await watchForWrong(page);
+
+      const [first, second, ...rest] = await firstSentence(page);
+
+      // Muted mid-run: the click leaves the cursor in the box.
+      await page.getByRole("switch", { name: en.sound.buttonAria }).click();
+      await expect(box(page)).toBeFocused();
+
+      // The arrow key can't put the next letter in the wrong place.
+      await box(page).pressSequentially(first.slice(0, 1));
+      await page.keyboard.press("ArrowLeft");
+      await box(page).pressSequentially(first.slice(1));
+      await page.keyboard.press("Enter");
+      await expect(box(page)).toBeFocused();
+      await expect(accuracy(page, 100)).toBeVisible();
+      expect(await wrongSeen(page)).toEqual([]);
+
+      // Undo can't take finished words out of the box, to be counted again by a redo.
+      const held = await box(page).inputValue();
+
+      await page.keyboard.press("ControlOrMeta+z");
+      await page.keyboard.press("ControlOrMeta+Shift+z");
+      await expect(box(page)).toHaveValue(held);
+      await expect(accuracy(page, 100)).toBeVisible();
+
+      await box(page).pressSequentially(`나${second}`);
+      await page.keyboard.press("Enter");
+      await expect(box(page)).toBeFocused();
+      await expect(accuracy(page, 50)).toBeVisible();
+      expect(await wrongSeen(page)).not.toEqual([]);
+
+      for (const word of rest) {
+        await box(page).pressSequentially(`${word} `);
+      }
+
+      // Nothing more typed: the snow catches Stik.
+      const history = page.waitForResponse(
+        (answer) =>
+          answer.url().endsWith(duelsAddress()) &&
+          answer.request().method() === "POST",
+      );
+      const best = page.waitForResponse(
+        (answer) =>
+          answer.url().endsWith(bestAddress("ko-en", "typing-race")) &&
+          answer.request().method() === "PUT",
+      );
+
+      await fastForwardTo(page, page.getByText(en.gameOver));
+      expect((await history).ok()).toBe(true);
+      expect((await best).ok()).toBe(true);
+      await expect(page.getByText(en.newBest)).toBeVisible();
+      await expect(start(page)).toBeFocused();
+
+      await page.keyboard.press("Enter");
+      await expect(box(page)).toBeFocused();
+      await expect(page.getByText(/^BEST [1-9]\d* WPM$/)).toBeVisible();
+    },
+  );
+
+  signedIn(
+    "a syllable being built is never marked wrong, and its Space finishes the word once",
+    async ({ page, browserName }) => {
+      await play(page);
+      await watchForWrong(page);
+
+      const shown = await words(page).allInnerTexts();
+      const typed = shown.slice(0, 3);
+      const type = browserName === "chromium" ? replayIme : dispatchIme;
+
+      // The input method builds Hangul alone: a word with a . or ? is typed as it is.
+      for (const word of typed) {
+        if (/^[가-힣]+$/u.test(word)) {
+          await type(page, macKoreanCalls(word));
+        } else {
+          await box(page).pressSequentially(`${word} `);
+        }
+      }
+
+      await expect(
+        page.getByRole("img", {
+          name: /^[1-9]\d* words? per minute$/,
+        }),
+      ).toBeVisible();
+      expect(await wrongSeen(page)).toEqual([]);
+
+      // Each word was finished, and only once: the next one takes the next word's first letter.
+      await box(page).pressSequentially(shown[typed.length]);
+      await page.keyboard.press("Enter");
+      await expect(accuracy(page, 100)).toBeVisible();
+      expect(await wrongSeen(page)).toEqual([]);
+    },
+  );
+
+  signedIn(
+    "another account signed in from another page never sees the last one's best, nor is given its game",
+    async ({ page, context, baseURL, signedIn: first }) => {
+      await testDb.insert(schema.bestScore).values({
+        userId: first.id,
+        packId: "ko-en",
+        minigameId: "typing-race",
+        score: 77,
+      });
+      await play(page);
+      await expect(page.getByText(t("race.best", { n: 77 }))).toBeVisible();
+
+      for (const word of await firstSentence(page)) {
+        await box(page).pressSequentially(`${word} `);
+      }
+
+      const sent: string[] = [];
+
+      page.on("request", (request) => {
+        if (
+          request.method() === "POST" &&
+          request.url().endsWith(duelsAddress())
+        ) {
+          sent.push(request.postData() ?? "");
+        }
+      });
+
+      // As a sign-out and a sign-in on the website leave it: another session, and no message to this page.
+      await context.clearCookies();
+
+      const second = await signInNewPlayer(context, baseURL ?? "");
+
+      // Before the game left part way is sent, the page asks whose session it would go with.
+      const asked = page.waitForResponse(/disableCookieCache=true/);
+
+      await page.evaluate(() =>
+        document.dispatchEvent(new Event("visibilitychange")),
+      );
+      await expect(page.getByText(t("race.best", { n: 77 }))).toBeHidden();
+      await asked;
+
+      await page.goto(PLAY_LINK);
+      await expect(page.getByText(t("race.best", { n: 0 }))).toBeVisible();
+      expect(sent).toEqual([]);
+      expect(
+        await testDb
+          .select()
+          .from(schema.duel)
+          .where(eq(schema.duel.userId, second.id)),
+      ).toEqual([]);
+    },
+  );
+
+  signedIn(
+    "HOW TO PLAY is a dialog with its name, and an unknown address is the game's own page with a way back",
+    async ({ page }) => {
+      await page.goto(PLAY_LINK);
+      await page.getByRole("button", { name: en.title.howTo }).click();
+      await expect(
+        page.getByRole("dialog", { name: en.title.howTo }),
+      ).toBeVisible();
+
+      for (const address of ["/nope/x", "/_sitemap"]) {
+        await page.goto(address);
+        await expect(
+          page.getByRole("heading", { name: en.notFound.title }),
+        ).toBeVisible();
+      }
+
+      await page.getByRole("button", { name: en.backToMenu }).click();
+      await expect(page).toHaveURL("/");
+    },
+  );
+});

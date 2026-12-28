@@ -7,6 +7,7 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { ComebackSparks } from "@/features/duel/ComebackSparks";
+import { langProps } from "@/lib/langProps";
 import { useReduceMotion } from "@/lib/useReduceMotion";
 import { colors, fonts } from "@/theme/theme";
 
@@ -69,8 +70,8 @@ export function BuiltSentence({
         <View key={placed[k]} style={[styles.slot, joined]}>
           <Pressable
             accessibilityRole="button"
-            accessibilityLanguage={code}
-            accessibilityState={{ disabled: !live }}
+            {...langProps(code)}
+            aria-disabled={!live}
             disabled={!live}
             onPress={() => onTakeBack(placed[k])}
             style={[styles.word, mark && styles.settled]}

@@ -65,7 +65,7 @@ export function ListeningReplay({
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={replayAria ?? t("listening.replayAria")}
-        accessibilityState={{ disabled: !canSay }}
+        aria-disabled={!canSay}
         disabled={!canSay}
         onPress={say}
         hitSlop={slop}
@@ -82,7 +82,7 @@ export function ListeningReplay({
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={t("listening.slowerAria")}
-        accessibilityState={{ disabled: !canSay }}
+        aria-disabled={!canSay}
         disabled={!canSay}
         onPress={saySlower}
         hitSlop={slop}

@@ -1,9 +1,10 @@
 import { DIFFICULTIES } from "@fluency-arcade/core/config/game";
 import type { TierCoverage } from "@fluency-arcade/core/features/progress-page/packCoverage";
 import { tierName } from "@fluency-arcade/core/features/wordbook/filterNames";
-import { StyleSheet, Text, useWindowDimensions, View } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
+import { useScreenSize } from "@/lib/useScreenSize";
 import { colors, fonts } from "@/theme/theme";
 
 import { progressStyles as p } from "./progressStyles";
@@ -25,7 +26,7 @@ function Tier({
   tier: TierCoverage | null;
 }) {
   const t = useTranslations();
-  const narrow = useWindowDimensions().width < NARROW;
+  const narrow = useScreenSize().width < NARROW;
 
   return (
     <View style={styles.tier}>
@@ -121,11 +122,7 @@ export function CoverageCard({
         <Text accessibilityRole="header" style={p.name}>
           {t("progressPage.coverage.name")}
         </Text>
-        <View
-          accessibilityElementsHidden
-          importantForAccessibility="no-hide-descendants"
-          style={styles.key}
-        >
+        <View aria-hidden style={styles.key}>
           <Swatch seen={false} label={t("progressPage.names.solid")} />
           <Swatch seen label={t("progressPage.names.seen")} />
         </View>

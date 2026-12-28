@@ -2,8 +2,6 @@
  * Keys every screen shares, as plain functions so they can be tested with
  * `node --test`.
  */
-import type { Phase } from "@fluency-arcade/core/game/types";
-
 /** Where keys belong to something else: typing, or an open menu or dialog, which handles its own. */
 const OWNS_KEYS = 'input, textarea, select, [role="menu"], [role="dialog"]';
 
@@ -52,11 +50,3 @@ export function numberKey(e: KeyPress, count: number): number | undefined {
 
   return n <= count ? n : undefined;
 }
-
-/**
- * Whether Escape is BACK in a duel: on the ready screen and at game over.
- * During the countdown and a live round it does nothing, because BACK ends
- * the run without asking and a stray Escape shouldn't throw a round away.
- */
-export const leavesOnEscape = (phase: Phase): boolean =>
-  phase === "idle" || phase === "gameOver";

@@ -30,4 +30,15 @@ describe("the hidden input's fresh text", () => {
   it("brings no finished word back when the player deletes into it", () => {
     assert.deepEqual(freshText("hol", 5), { fresh: "", used: 3 });
   });
+
+  it("uses up no word while a syllable is being built, so the word isn't lost", () => {
+    // A Mac's Korean keyboard commits Space with the syllable: "국 ".
+    const building = freshText("한국 ", 0, "국 ");
+
+    assert.deepEqual(building, { fresh: "한국 ", used: 0 });
+    assert.deepEqual(freshText("한국 ", building.used), {
+      fresh: "한국 ",
+      used: 3,
+    });
+  });
 });

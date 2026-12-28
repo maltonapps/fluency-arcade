@@ -78,8 +78,7 @@ export function DanceScene({
 
   return (
     <View
-      accessibilityElementsHidden={!banded}
-      importantForAccessibility={banded ? "auto" : "no-hide-descendants"}
+      aria-hidden={!banded}
       style={[styles.scene, over && styles.sceneOver]}
     >
       <Image source={wall} resizeMode="stretch" style={styles.wall} />

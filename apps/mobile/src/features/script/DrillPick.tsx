@@ -27,7 +27,7 @@ export function DrillPick({
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityState={{ disabled: mark != null }}
+      aria-disabled={mark != null}
       disabled={mark != null}
       onPress={onPress}
       style={({ pressed }) => [

@@ -1,7 +1,7 @@
 import type { RedPenState } from "@fluency-arcade/core/features/red-pen/redPenRun";
 import type { PackShell } from "@fluency-arcade/core/packs/types";
 import { useState } from "react";
-import { StyleSheet, useWindowDimensions, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { PixelButton } from "@/components/ui/PixelButton";
@@ -9,6 +9,7 @@ import { FeedbackBand } from "@/features/duel/FeedbackBand";
 import { ChoiceControls } from "@/game/minigames/shared/ChoiceControls";
 import { useAnnounce } from "@/lib/useAnnounce";
 import { useAnswerSizes } from "@/lib/useAnswerSizes";
+import { useScreenSize } from "@/lib/useScreenSize";
 import { useTablet } from "@/lib/useTablet";
 import { BORDER, colors, pixelShadow } from "@/theme/theme";
 
@@ -30,7 +31,7 @@ function FixOptions({
 }) {
   const t = useTranslations();
   const { height, gap } = useAnswerSizes();
-  const { fontScale } = useWindowDimensions();
+  const { fontScale } = useScreenSize();
   const { round, phase, outcome } = state;
 
   useAnnounce(t("redPen.fixAria"));

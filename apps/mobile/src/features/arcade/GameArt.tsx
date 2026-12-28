@@ -38,11 +38,7 @@ export function GameArt({
   sizes: TileSizes;
 }) {
   return (
-    <View
-      accessibilityElementsHidden
-      importantForAccessibility="no-hide-descendants"
-      style={[styles.screen, { width: room }]}
-    >
+    <View aria-hidden style={[styles.screen, { width: room }]}>
       <Image source={ART[game]} fadeDuration={0} style={art} />
     </View>
   );

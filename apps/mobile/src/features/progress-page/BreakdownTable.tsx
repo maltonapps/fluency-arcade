@@ -88,11 +88,7 @@ function Table({
           >
             {t("progressPage.loading")}
           </Text>
-          <View
-            accessibilityElementsHidden
-            importantForAccessibility="no-hide-descendants"
-            pointerEvents="none"
-          >
+          <View aria-hidden pointerEvents="none">
             <Rows {...shared} rows={null} />
           </View>
         </>

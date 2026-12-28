@@ -28,11 +28,7 @@ const METER: Record<Label, readonly (keyof typeof SQUARE)[]> = {
 /** A label's three squares, as its group header and its PROGRESS count show them; hidden from screen readers. */
 export function LabelMeter({ label, size }: { label: Label; size: number }) {
   return (
-    <View
-      accessibilityElementsHidden
-      importantForAccessibility="no-hide-descendants"
-      style={styles.meter}
-    >
+    <View aria-hidden style={styles.meter}>
       {METER[label].map((square, i) => (
         <View
           // Fixed while shown: always three squares.

@@ -6,6 +6,7 @@ import {
 } from "@fluency-arcade/core/game/minigames/typing-race/raceWord";
 import { StyleSheet, Text, type TextStyle, View } from "react-native";
 
+import { useWide } from "@/lib/WideScreen";
 import { colors, fonts } from "@/theme/theme";
 
 /** A word's letters are set at this size, on a line this tall. */
@@ -103,10 +104,21 @@ function CurrentWord({
   size: TextSize;
   onTop: (top: number) => void;
 }) {
+  // The website's desktop strip is closer round the word, on a gold line.
+  const wide = useWide();
+
   return (
     <View
       onLayout={(e) => onTop(e.nativeEvent.layout.y)}
-      style={[styles.current, { height: size.lineHeight }]}
+      style={[
+        styles.current,
+        { height: size.lineHeight },
+        wide && {
+          height: 1.2 * size.fontSize,
+          marginVertical: (size.lineHeight - 1.2 * size.fontSize) / 2,
+          boxShadow: `0 4px 0 ${colors.accent}`,
+        },
+      ]}
     >
       <Letters marks={marks.slice(0, caret)} size={size} />
       <View style={[styles.caret, { height: size.fontSize }]} />

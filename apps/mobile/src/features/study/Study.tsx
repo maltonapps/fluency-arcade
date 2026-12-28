@@ -8,11 +8,11 @@ import type { StudyShelf } from "@fluency-arcade/core/features/study/studyShelf"
 import type { LanguagePack, PackShell } from "@fluency-arcade/core/packs/types";
 import { useQuery } from "@tanstack/react-query";
 import { Stack } from "expo-router";
-import { useWindowDimensions } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { Screen } from "@/components/Screen";
 import { unanswered } from "@/features/account/readLimit";
+import { useScreenSize } from "@/lib/useScreenSize";
 import { TABLET_WIDTH } from "@/theme/theme";
 
 import { BoardScreen } from "./BoardScreen";
@@ -80,7 +80,7 @@ export function Study({
 
 /** The screen's layout: a tablet's (YOUR SESSION a panel) and, in landscape, the panel beside the board. */
 function useLayout() {
-  const { width, height } = useWindowDimensions();
+  const { width, height } = useScreenSize();
   const wide = width >= TABLET_WIDTH;
 
   return { wide, beside: wide && width > height };

@@ -49,11 +49,7 @@ export function StudySkeleton({
     <BoardScreen
       beside={beside}
       board={
-        <View
-          accessible
-          accessibilityLabel={t("nav.loading")}
-          accessibilityState={{ busy: true }}
-        >
+        <View accessible accessibilityLabel={t("nav.loading")} aria-busy>
           <View
             importantForAccessibility="no-hide-descendants"
             pointerEvents="none"

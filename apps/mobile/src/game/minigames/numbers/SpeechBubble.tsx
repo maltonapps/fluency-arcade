@@ -166,7 +166,7 @@ function Sayings({
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={t("listening.slowerAria")}
-          accessibilityState={{ disabled: !canSay }}
+          aria-disabled={!canSay}
           disabled={!canSay}
           onPress={saySlower}
           style={({ pressed }) => [styles.say, pressed && styles.pressed]}
@@ -179,7 +179,7 @@ function Sayings({
         accessibilityLabel={
           voiceless ? undefined : t(`numbers.replayAria.${kind}`)
         }
-        accessibilityState={{ disabled: !canSay }}
+        aria-disabled={!canSay}
         disabled={!canSay}
         onPress={say}
         style={({ pressed }) => [styles.say, pressed && styles.pressed]}

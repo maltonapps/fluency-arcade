@@ -17,8 +17,7 @@ export function SpeakerMark({ size }: { size: number }) {
 
   return (
     <View
-      accessibilityElementsHidden
-      importantForAccessibility="no-hide-descendants"
+      aria-hidden
       style={[
         styles.speaker,
         {

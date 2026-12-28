@@ -44,12 +44,7 @@ export function useFits(count: number) {
 /** Copies laid out over the part, unseen and out of reach, to measure. */
 export function Unseen({ children }: { children: ReactNode }) {
   return (
-    <View
-      pointerEvents="none"
-      accessibilityElementsHidden
-      importantForAccessibility="no-hide-descendants"
-      style={styles.unseen}
-    >
+    <View pointerEvents="none" aria-hidden style={styles.unseen}>
       {children}
     </View>
   );
@@ -159,7 +154,7 @@ function UndoButton({
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={t("listening.undoAria")}
-      accessibilityState={{ disabled: !canUndo }}
+      aria-disabled={!canUndo}
       disabled={!canUndo}
       onPress={onUndo}
       // As tall as the box; wider into it, as its other sides are the box's edges.

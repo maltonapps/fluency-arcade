@@ -37,7 +37,8 @@ export function ChoiceDialog<T extends string>({
               <Pressable
                 key={choice.value}
                 accessibilityRole="radio"
-                accessibilityState={{ checked: on, disabled: !choice.open }}
+                aria-checked={on}
+                aria-disabled={!choice.open}
                 disabled={!choice.open}
                 onPress={() => {
                   playSound("toggle");

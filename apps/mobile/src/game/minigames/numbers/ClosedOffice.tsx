@@ -24,11 +24,7 @@ export function ClosedOffice({ state }: { state: DuelState }) {
   const { castSeed, rounds } = state;
 
   return (
-    <View
-      accessibilityElementsHidden
-      importantForAccessibility="no-hide-descendants"
-      style={styles.scene}
-    >
+    <View aria-hidden style={styles.scene}>
       <Platform
         floor={FLOOR.closed}
         shutter

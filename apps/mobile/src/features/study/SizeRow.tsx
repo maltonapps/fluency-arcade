@@ -62,10 +62,7 @@ export function SizeRow({
         maximumTrackTintColor={colors.line}
         thumbTintColor={off ? colors.line : colors.player}
       />
-      <View
-        accessibilityElementsHidden
-        importantForAccessibility="no-hide-descendants"
-      >
+      <View aria-hidden>
         {/* The greatest size, unseen, holds the room, so the slider keeps its width as it moves. */}
         <Text style={[styles.sizeValue, styles.sizeRoom]}>
           {format.number(max)}

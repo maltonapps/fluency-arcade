@@ -7,7 +7,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { leavesOnEscape, numberKey } from "./keys.ts";
+import { numberKey } from "./keys.ts";
 
 const press = (key: string, held: Partial<Record<string, boolean>> = {}) => ({
   key,
@@ -45,18 +45,5 @@ describe("numberKey", () => {
 
   it("ignores a held key's repeats", () => {
     assert.equal(numberKey(press("2", { repeat: true }), 4), undefined);
-  });
-});
-
-describe("leavesOnEscape", () => {
-  it("goes back from the ready screen and game over", () => {
-    assert.equal(leavesOnEscape("idle"), true);
-    assert.equal(leavesOnEscape("gameOver"), true);
-  });
-
-  it("does nothing during the countdown and a live round", () => {
-    assert.equal(leavesOnEscape("countdown"), false);
-    assert.equal(leavesOnEscape("playing"), false);
-    assert.equal(leavesOnEscape("resolving"), false);
   });
 });

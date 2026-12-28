@@ -76,8 +76,7 @@ export function Stik({
     // opening it.
     <Pressable
       accessible={false}
-      accessibilityElementsHidden
-      importantForAccessibility="no-hide-descendants"
+      aria-hidden
       focusable={false}
       onPress={() => {
         setTap({

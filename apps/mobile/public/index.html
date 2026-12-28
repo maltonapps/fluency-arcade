@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#2a2440" />
+    <title>Fluency Arcade</title>
+    <link rel="icon" href="/icon.png" />
+    <!-- The pixel font is in the first thing drawn. -->
+    <link
+      rel="preload"
+      href="/fonts/PixelifySans_700Bold.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <style>
+      /* react-native-web's page: the app fills the window and scrolls inside itself. */
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        overflow: hidden;
+        background: #2a2440;
+      }
+      #root {
+        display: flex;
+        flex: 1;
+        height: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"></div>
+  </body>
+</html>

@@ -1,13 +1,14 @@
 import { rowKeys } from "@fluency-arcade/core/features/progress-page/breakdown";
 import { rowName } from "@fluency-arcade/core/features/progress-page/rowName";
 import { getPackShell } from "@fluency-arcade/core/packs/index";
-import { StyleSheet, Text, useWindowDimensions, View } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { LockedPress } from "@/features/premium/LockedPress";
 import { lockedStyles } from "@/features/premium/lockedStyles";
 import { LockIcon } from "@/features/premium/LockIcon";
 import { isNarrow } from "@/lib/narrowText";
+import { useScreenSize } from "@/lib/useScreenSize";
 import { colors, fonts } from "@/theme/theme";
 
 import { progressStyles as p } from "./progressStyles";
@@ -25,7 +26,7 @@ const ROWS = rowKeys("skill", { topics: [], grammar: [], groups: [] }).slice(
 export function LockedBreakdown({ packId }: { packId: string }) {
   const t = useTranslations();
   const pack = getPackShell(packId);
-  const { width, fontScale } = useWindowDimensions();
+  const { width, fontScale } = useScreenSize();
   const narrow = isNarrow(width, fontScale);
 
   return (

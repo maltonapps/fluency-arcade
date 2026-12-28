@@ -59,7 +59,7 @@ export function BandStep({
             <Pressable
               key={tile.id}
               accessibilityRole="button"
-              accessibilityState={{ selected: on }}
+              aria-selected={on}
               onPress={() => {
                 playSound("toggle");
                 onToggle(tile.id);

@@ -55,12 +55,7 @@ export function WordbiesScene({
       }}
       style={styles.scene}
     >
-      <Image
-        source={graveyard}
-        accessibilityElementsHidden
-        importantForAccessibility="no"
-        style={styles.graveyard}
-      />
+      <Image source={graveyard} aria-hidden style={styles.graveyard} />
       <Stik
         key={banded ? `wave-${state.wave}` : `hurt-${state.hurtKey}`}
         pose={banded ? "right" : state.hurtKey > 0 ? "miss" : "idle"}

@@ -10,13 +10,7 @@ import {
   targetText,
 } from "@fluency-arcade/core/game/types";
 import type { PackShell, WordItem } from "@fluency-arcade/core/packs/types";
-import {
-  ScrollView,
-  StyleSheet,
-  Text,
-  useWindowDimensions,
-  View,
-} from "react-native";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { LangText } from "@/components/LangText";
@@ -25,6 +19,7 @@ import { SCREEN_SIDES } from "@/features/script/lessonStyles";
 import { pickFont } from "@/lib/pickFont";
 import { useAnnounce } from "@/lib/useAnnounce";
 import { useAnswerSizes } from "@/lib/useAnswerSizes";
+import { useScreenSize } from "@/lib/useScreenSize";
 import { BORDER, colors } from "@/theme/theme";
 
 import { lessonLayout, SHADOW } from "./lessonLayout";
@@ -54,7 +49,7 @@ export function LessonDrill({
   onPick: (wordId: string) => void;
 }) {
   const t = useTranslations();
-  const { width, fontScale } = useWindowDimensions();
+  const { width, fontScale } = useScreenSize();
   const { height, gap } = useAnswerSizes();
   const { target, base } = pack.meta;
   const round = state.rounds.at(state.round);

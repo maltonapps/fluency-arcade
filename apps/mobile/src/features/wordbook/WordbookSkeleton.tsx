@@ -29,11 +29,7 @@ export function WordbookSkeleton() {
       >
         {t("wordbook.loading")}
       </Text>
-      <View
-        accessibilityElementsHidden
-        importantForAccessibility="no-hide-descendants"
-        style={styles.skeleton}
-      >
+      <View aria-hidden style={styles.skeleton}>
         <ProgressBoard loaded={null} />
         <Panel>
           <KindSwitch />

@@ -122,8 +122,7 @@ export function Knockout({
 
   return (
     <View
-      accessibilityElementsHidden
-      importantForAccessibility="no-hide-descendants"
+      aria-hidden
       style={[
         styles.walker,
         { transform: [{ translateX: heldX(wordbie, at, scene) }] },
@@ -168,8 +167,7 @@ export function Miss({
 
   return (
     <Animated.View
-      accessibilityElementsHidden
-      importantForAccessibility="no-hide-descendants"
+      aria-hidden
       style={[
         styles.walker,
         styles.missed,

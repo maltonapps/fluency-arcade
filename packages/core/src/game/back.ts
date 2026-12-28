@@ -7,3 +7,11 @@ import type { Phase } from "./types.ts";
  */
 export const backToReady = (phase: Phase, settings: boolean): boolean =>
   settings && phase !== "idle";
+
+/**
+ * Whether Escape is BACK in a duel: on the ready screen and at game over.
+ * During the countdown and a live round it does nothing, because BACK ends
+ * the run without asking and a stray Escape shouldn't throw a round away.
+ */
+export const leavesOnEscape = (phase: Phase): boolean =>
+  phase === "idle" || phase === "gameOver";

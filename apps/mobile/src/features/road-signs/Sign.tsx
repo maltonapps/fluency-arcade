@@ -1,9 +1,10 @@
 import type { LangText as LangTextValue } from "@fluency-arcade/core/game/types";
 import type { ReactNode } from "react";
-import { Animated, StyleSheet, useWindowDimensions, View } from "react-native";
+import { Animated, StyleSheet, View } from "react-native";
 
 import { LangText } from "@/components/LangText";
 import { useReduceMotion } from "@/lib/useReduceMotion";
+import { useScreenSize } from "@/lib/useScreenSize";
 import { useSpriteClock } from "@/lib/useSpriteClock";
 import { colors, pixelShadow } from "@/theme/theme";
 
@@ -89,7 +90,7 @@ export function PassingSign({
   art: number;
 }) {
   const reduceMotion = useReduceMotion();
-  const { fontScale } = useWindowDimensions();
+  const { fontScale } = useScreenSize();
   const { ms, inputRange, across, shown } = signRide(signMs);
   // With Reduce Motion its clock still runs: it is what takes the sign away.
   const clock = useSpriteClock({ ms, still: false, once: true });

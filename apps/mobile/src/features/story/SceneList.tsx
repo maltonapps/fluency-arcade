@@ -1,12 +1,13 @@
 import { sceneStates } from "@fluency-arcade/core/features/story/sceneList";
 import type { Scene } from "@fluency-arcade/core/packs/types";
 import { useQuery } from "@tanstack/react-query";
-import { ScrollView, StyleSheet, useWindowDimensions } from "react-native";
+import { ScrollView, StyleSheet } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { AreaHeader } from "@/components/AreaHeader";
 import { Screen } from "@/components/Screen";
 import { longestWord } from "@/lib/pickFont";
+import { useScreenSize } from "@/lib/useScreenSize";
 import { colors } from "@/theme/theme";
 
 import { SCENE_NAME, SceneCard } from "./SceneCard";
@@ -32,7 +33,7 @@ export function SceneList({
   const t = useTranslations();
   const { data } = useQuery(storyQuery(packId));
   const states = sceneStates(scenes, data?.cleared ?? {}, hasPremium);
-  const { fontScale } = useWindowDimensions();
+  const { fontScale } = useScreenSize();
   const textWidth =
     fontScale *
     longestWord(

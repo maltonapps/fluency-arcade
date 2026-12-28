@@ -9,12 +9,13 @@ import {
   targetText,
 } from "@fluency-arcade/core/game/types";
 import type { PackShell } from "@fluency-arcade/core/packs/types";
-import { StyleSheet, useWindowDimensions, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 
 import { LangText } from "@/components/LangText";
 import { PANEL_PAD, SCREEN_SIDES } from "@/features/script/lessonStyles";
 import { Squares } from "@/features/script/Squares";
 import { pickFont } from "@/lib/pickFont";
+import { useScreenSize } from "@/lib/useScreenSize";
 import { BORDER, colors } from "@/theme/theme";
 
 import { lessonLayout, SHADOW } from "./lessonLayout";
@@ -37,7 +38,7 @@ export function PromptCard({
   round: LessonRound;
   pack: PackShell;
 }) {
-  const { width, fontScale } = useWindowDimensions();
+  const { width, fontScale } = useScreenSize();
   const { target, base } = pack.meta;
   const { reading, ...prompt } =
     round.kind === "toBase"

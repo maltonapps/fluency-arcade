@@ -37,6 +37,7 @@ export function TopicsStep({
   const t = useTranslations();
   const playSound = usePlaySound();
   const full = picked.length >= LEVEL_CHECK.maxTopics;
+  const heading = t("levelCheck.topicsHeading");
 
   return (
     <>
@@ -44,12 +45,9 @@ export function TopicsStep({
         accessibilityRole="header"
         style={[levelStyles.heading, levelStyles.screenHeading]}
       >
-        {t("levelCheck.topicsHeading")}
+        {heading}
       </Text>
-      <View
-        accessibilityLabel={t("levelCheck.topicsHeading")}
-        style={tileStyles.tiles}
-      >
+      <View accessibilityLabel={heading} style={tileStyles.tiles}>
         {offered.map((topic) => {
           const on = picked.includes(topic);
           const disabled = full && !on;
@@ -58,7 +56,8 @@ export function TopicsStep({
             <Pressable
               key={topic}
               accessibilityRole="button"
-              accessibilityState={{ selected: on, disabled }}
+              aria-selected={on}
+              aria-disabled={disabled}
               disabled={disabled}
               onPress={() => {
                 playSound("toggle");

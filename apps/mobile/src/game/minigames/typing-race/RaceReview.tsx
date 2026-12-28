@@ -10,6 +10,8 @@ import { useTranslations } from "use-intl";
 
 import { LangText } from "@/components/LangText";
 import { MarkLine, ReviewHeading } from "@/features/duel/ReviewParts";
+import { langProps } from "@/lib/langProps";
+import { useWide } from "@/lib/WideScreen";
 import { colors, fonts } from "@/theme/theme";
 
 /** The line heights of a word and of what was typed. */
@@ -26,41 +28,58 @@ export function RaceReview({
 }) {
   const t = useTranslations();
   const { target, base } = pack.meta;
+  const wide = useWide();
 
   return (
     <View>
       <ReviewHeading>{t("toReview")}</ReviewHeading>
       {/* Index keys: the list is fixed while shown. */}
-      {misses.map((miss, i) => (
-        <View key={i} style={styles.row}>
-          <MarkLine mark="tick" lineHeight={SHOWN_LINE}>
-            <LangText t={langText(target, miss.shown)} style={styles.shown} />
-          </MarkLine>
-          <MarkLine mark="cross" lineHeight={TYPED_LINE}>
-            <Text
-              accessibilityLanguage={target.code}
-              accessibilityLabel={`${t("youAnswered")} ${miss.typed}`}
-              style={[styles.typed, { writingDirection: target.dir }]}
-            >
-              {/* Index keys: a word's letters keep their places. */}
-              {typedLetters(miss.shown, miss.typed).map(({ ch, right }, j) => (
-                <Text key={j} style={right ? null : styles.wrong}>
-                  {ch}
+      <View style={wide && styles.columns}>
+        {misses.map((miss, i) => (
+          <View
+            key={i}
+            style={wide && [styles.column, wide.upright && styles.half]}
+          >
+            <View style={styles.row}>
+              <MarkLine mark="tick" lineHeight={SHOWN_LINE}>
+                <LangText
+                  t={langText(target, miss.shown)}
+                  style={styles.shown}
+                />
+              </MarkLine>
+              <MarkLine mark="cross" lineHeight={TYPED_LINE}>
+                <Text
+                  {...langProps(target.code)}
+                  accessibilityLabel={`${t("youAnswered")} ${miss.typed}`}
+                  style={[styles.typed, { writingDirection: target.dir }]}
+                >
+                  {/* Index keys: a word's letters keep their places. */}
+                  {typedLetters(miss.shown, miss.typed).map(
+                    ({ ch, right }, j) => (
+                      <Text key={j} style={right ? null : styles.wrong}>
+                        {ch}
+                      </Text>
+                    ),
+                  )}
                 </Text>
-              ))}
-            </Text>
-          </MarkLine>
-          <LangText
-            t={langText(base, missMeaning(pack, miss))}
-            style={styles.meaning}
-          />
-        </View>
-      ))}
+              </MarkLine>
+              <LangText
+                t={langText(base, missMeaning(pack, miss))}
+                style={styles.meaning}
+              />
+            </View>
+          </View>
+        ))}
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
+  // A desktop's list: three across, two on a tablet held upright, 24 apart.
+  columns: { flexDirection: "row", flexWrap: "wrap", marginHorizontal: -12 },
+  column: { width: "33.33%", paddingHorizontal: 12 },
+  half: { width: "50%" },
   row: {
     gap: 2,
     paddingVertical: 12,

@@ -36,7 +36,7 @@ export function LetterTile({
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityState={{ selected: on }}
+      aria-selected={on}
       accessibilityLabel={
         letter.meaning == null
           ? t("script.letter", { letter: letter.letter, sound: letter.sound })

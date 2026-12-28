@@ -122,11 +122,7 @@ export function Ticket({
         )}
       </Lift>
       {paid === false && (
-        <View
-          accessibilityElementsHidden
-          importantForAccessibility="no-hide-descendants"
-          style={[styles.itWas, folded && styles.foldedItWas]}
-        >
+        <View aria-hidden style={[styles.itWas, folded && styles.foldedItWas]}>
           {outcome?.reason === "timeout" && (
             <View style={styles.tooSlow}>
               <PixelArt rows={CLOCK_ROWS} px={ICON_PX} color={colors.muted} />

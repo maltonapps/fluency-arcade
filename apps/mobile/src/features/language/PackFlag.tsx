@@ -20,8 +20,7 @@ export function PackFlag({
 
   return (
     <View
-      accessibilityElementsHidden
-      importantForAccessibility="no-hide-descendants"
+      aria-hidden
       style={{
         width: FLAG_GRID.width * cell,
         height: FLAG_GRID.height * cell,

@@ -47,7 +47,7 @@ export function TonesStep({
           <Pressable
             key={tone.syllable}
             accessibilityRole="button"
-            accessibilityState={{ selected: i === picked }}
+            aria-selected={i === picked}
             accessibilityLabel={t("script.toneLabel", {
               n: i + 1,
               syllable: tone.syllable,

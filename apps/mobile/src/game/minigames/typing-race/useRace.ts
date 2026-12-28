@@ -16,7 +16,8 @@ import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useEffectEvent, useReducer, useRef, useState } from "react";
 
-import { bestQuery, raceToSave } from "@/features/duel/accountSaves";
+import { raceToSave } from "@/features/duel/accountSaves";
+import { bestQuery } from "@/features/duel/bestScore";
 import { missedQuery } from "@/features/duel/duelReads";
 import { useSaveGame } from "@/features/duel/useSaveGame";
 
@@ -34,6 +35,8 @@ export function useRace(
   difficulty: Difficulty,
   /** What the run deals from (#1247). */
   book: ArcadeBook,
+  /** The grammar point a PLAY link asked for, dealing only its sentences. */
+  grammar?: string,
 ) {
   const [state, dispatch] = useReducer(raceReducer, undefined, initialRace);
   // The clock's last tick (`performance.now()`): one clock for the HUD, the scene and its sounds.
@@ -78,7 +81,7 @@ export function useRace(
 
   // GO: a fresh draw and clock, and the first stretch of text.
   const begin = useEffectEvent(() => {
-    const draw = raceDraw(pack, { difficulty, arcade: book }, missed);
+    const draw = raceDraw(pack, { difficulty, arcade: book, grammar }, missed);
 
     drawRef.current = draw;
     dispatch({
@@ -150,16 +153,15 @@ export function useRace(
     dispatch({ type: "ready" });
   };
 
-  /** What the input holds now. More text is dealt whenever the run is low on it. */
-  const type = (value: string) => {
+  /** What the input holds now, and the syllable still being built in it. More text is dealt whenever the run is low on it. */
+  const type = (value: string, composing: string) => {
     const draw = drawRef.current;
 
-    // React Native doesn't say which syllable a keyboard is still composing.
-    if (draw && runsLow(state, value, "")) {
+    if (draw && runsLow(state, value, composing)) {
       dispatch({ type: "deal", pieces: dealAhead(draw, RACE.wordsAhead) });
     }
 
-    dispatch({ type: "input", value, composing: "", at: performance.now() });
+    dispatch({ type: "input", value, composing, at: performance.now() });
   };
 
   /** Enter finishes the word typed so far, as Space does. */

@@ -54,11 +54,7 @@ function Chart({
             />
           ))}
         </View>
-        <View
-          style={styles.axis}
-          accessibilityElementsHidden
-          importantForAccessibility="no-hide-descendants"
-        >
+        <View style={styles.axis} aria-hidden>
           <Text style={styles.axisText}>
             {t("wordbook.progress.weeksAgo", { n: heights.length - 1 })}
           </Text>

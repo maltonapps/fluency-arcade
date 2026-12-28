@@ -46,11 +46,7 @@ export function StreakFlame({
   });
 
   return (
-    <View
-      accessibilityElementsHidden
-      importantForAccessibility="no-hide-descendants"
-      style={styles.frame}
-    >
+    <View aria-hidden style={styles.frame}>
       {dim ? (
         <Image
           source={flameGrey}

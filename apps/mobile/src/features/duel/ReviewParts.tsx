@@ -10,6 +10,7 @@ import { useTranslations } from "use-intl";
 
 import { LangText } from "@/components/LangText";
 import { PixelArt } from "@/components/ui/PixelArt";
+import { langProps } from "@/lib/langProps";
 import { colors, fonts } from "@/theme/theme";
 
 /** The marks are 7 art pixels square, 2 points each. */
@@ -56,7 +57,7 @@ export function ReviewFold({
     <>
       <Pressable
         accessibilityRole="button"
-        accessibilityState={{ expanded: open }}
+        aria-expanded={open}
         onPress={() => setOpen(!open)}
         style={styles.fold}
       >
@@ -129,7 +130,7 @@ export function ReviewAnswer({
 
   return (
     <Text
-      accessibilityLanguage={t.lang}
+      {...langProps(t.lang)}
       style={[styles.answer, { writingDirection: t.dir }]}
     >
       {piece.before}

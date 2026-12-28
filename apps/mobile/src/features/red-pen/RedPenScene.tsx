@@ -6,13 +6,9 @@ import {
   useRef,
   useState,
 } from "react";
-import {
-  PixelRatio,
-  StyleSheet,
-  useWindowDimensions,
-  View,
-} from "react-native";
+import { PixelRatio, StyleSheet, View } from "react-native";
 
+import { useScreenSize } from "@/lib/useScreenSize";
 import { useTablet } from "@/lib/useTablet";
 import { BORDER, colors } from "@/theme/theme";
 
@@ -34,7 +30,7 @@ export function RedPenScene({
   children: (layout: BoardLayout) => ReactNode;
 }) {
   const tablet = useTablet();
-  const { height: screenHeight } = useWindowDimensions();
+  const { height: screenHeight } = useScreenSize();
   const [size, setSize] = useState<{ width: number; height: number } | null>(
     null,
   );

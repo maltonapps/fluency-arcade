@@ -13,11 +13,7 @@ const DOT_STAGGER_MS = 150;
 /** The coach's typing dots while the tip loads, each rising and darkening in turn; still with Reduce Motion. */
 export function CoachDots({ still }: { still: boolean }) {
   return (
-    <View
-      accessibilityElementsHidden
-      importantForAccessibility="no-hide-descendants"
-      style={styles.dots}
-    >
+    <View aria-hidden style={styles.dots}>
       {[0, 1, 2].map((i) => (
         <Dot key={i} delayMs={i * DOT_STAGGER_MS} still={still} />
       ))}

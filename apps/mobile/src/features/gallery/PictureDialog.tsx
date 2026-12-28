@@ -6,17 +6,11 @@ import {
   paintedCells,
   wordStates,
 } from "@fluency-arcade/core/features/gallery/paintedCells";
-import {
-  PixelRatio,
-  ScrollView,
-  StyleSheet,
-  Text,
-  useWindowDimensions,
-  View,
-} from "react-native";
+import { PixelRatio, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { PixelDialog } from "@/components/ui/PixelDialog";
+import { useScreenSize } from "@/lib/useScreenSize";
 import { colors, fonts } from "@/theme/theme";
 
 import { bigCell, dialogWidth } from "./galleryLayout";
@@ -47,7 +41,7 @@ export function PictureDialog({
   onClose: () => void;
 }) {
   const t = useTranslations();
-  const { width } = useWindowDimensions();
+  const { width } = useScreenSize();
   const cell = bigCell({ width, scale: PixelRatio.get() });
   const counts = wordStates(at);
 

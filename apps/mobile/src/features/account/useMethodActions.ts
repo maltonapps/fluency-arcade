@@ -14,13 +14,19 @@ import { useInFlight } from "@/lib/useInFlight";
 import { accountsQuery } from "./accountQueries";
 import { authClient } from "./authClient";
 import type { LinkFailure } from "./linkFailure";
-import { linkNatively } from "./nativeSignIn";
-import type { NativeProvider } from "./signInButtons";
+import { linkWith, refusedLink } from "./providerSignIn";
 
 /** Why the last LINK or UNLINK didn't happen, and of which method. */
 export type MethodFailure =
   | { action: "unlink"; method: SignInMethod; failure: FreshSessionFailure }
   | { action: "link"; provider: ProviderId; failure: LinkFailure };
+
+/** A LINK the provider refused on its own page, which came back here. */
+function cameBackFailed(): MethodFailure | null {
+  const provider = refusedLink();
+
+  return provider && { action: "link", provider, failure: "failed" };
+}
 
 /**
  * LINK and UNLINK on the account page's sign-in methods, one at a time, as
@@ -32,7 +38,7 @@ export function useMethodActions() {
   const queryClient = useQueryClient();
   // The method being linked or unlinked; one at a time.
   const { busy, start, stop } = useInFlight<SignInMethod>();
-  const [failed, setFailed] = useState<MethodFailure | null>(null);
+  const [failed, setFailed] = useState<MethodFailure | null>(cameBackFailed);
 
   const run = async (
     method: SignInMethod,
@@ -48,12 +54,12 @@ export function useMethodActions() {
     stop();
   };
 
-  const link = (provider: NativeProvider) =>
+  const link = (provider: ProviderId) =>
     run(provider, async () => {
       let failure: LinkFailure | null;
 
       try {
-        failure = await linkNatively(provider);
+        failure = await linkWith(provider);
       } catch {
         // Offline, or the sheet failed: the same line as a refused link.
         failure = "failed";
