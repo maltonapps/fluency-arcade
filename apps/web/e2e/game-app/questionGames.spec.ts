@@ -92,6 +92,10 @@ test("Gap Guard by keyboard: from START to game over, saved, and START again", a
 test("Multiple choice: Escape is BACK on the ready screen but never in a round, and Enter picks the option with the focus", async ({
   page,
 }) => {
+  // Each round's way round is random: under 0.5, all ask for the Spanish.
+  await page.addInitScript(() => {
+    Math.random = () => 0.1;
+  });
   await open(page, "multiple-choice");
   await expect(start(page)).toBeFocused();
   await page.keyboard.press("Enter");
