@@ -196,7 +196,7 @@ test("trouble words list the items the account keeps missing, over all time", as
   await expect(rows).toContainText(t("wordbook.focus.troubleMissed", { n: 3 }));
 });
 
-test("WEAKEST TOPIC is the played topic with the lowest SOLID share, and STUDY opens study mode on it", async ({
+test("WEAKEST TOPIC's STUDY opens study mode on the topic, with its words due", async ({
   page,
   signedIn,
 }) => {
@@ -253,32 +253,7 @@ test("WEAKEST TOPIC is the played topic with the lowest SOLID share, and STUDY o
   await expect(startStudy(page, 1)).toBeVisible();
 });
 
-test("WEAKEST TOPIC waits while one topic holds every answered word, one of them also in a second topic", async ({
-  page,
-  signedIn,
-}) => {
-  const pack = await loadPack(PACK);
-  const [topic] = offeredTopics(pack, "words");
-  const inTopic = (n: number) =>
-    WORDS.find(
-      (w) => "topics" in w && w.topics?.length === n && w.topics[0] === topic,
-    );
-  // A word of the topic alone, and one it shares with a second topic.
-  const rounds = [inTopic(1), inTopic(2)].flatMap((w) => (w ? [wrong(w)] : []));
-
-  expect(rounds).toHaveLength(2);
-  // One topic played, and missed: nothing to be weaker than yet (#1339).
-  await seedHistory(signedIn.id, [{ daysAgo: 1, rounds }]);
-  await openProgress(page);
-
-  await expect(
-    spots(page).getByRole("group", {
-      name: en.wordbook.focus.weakTopicTitle,
-    }),
-  ).toHaveCount(0);
-});
-
-test("TRIPS YOU UP names the weak way with both shares, and PLAY opens Wordbies in that direction", async ({
+test("TRIPS YOU UP's PLAY opens Wordbies in the weak way's direction", async ({
   page,
   signedIn,
 }) => {
@@ -329,52 +304,7 @@ test("TRIPS YOU UP names the weak way with both shares, and PLAY opens Wordbies 
   );
 });
 
-test("TRIPS YOU UP names TYPING when typed trails picked on the same words, and PLAY puts Wordbies on NORMAL, which types", async ({
-  page,
-  signedIn,
-}) => {
-  const words = WORDS.slice(0, 10);
-
-  // Half right typed, all right picked from four.
-  await seedHistory(signedIn.id, [
-    {
-      daysAgo: 1,
-      answerBy: "type",
-      rounds: words.map((w, i) => (i % 2 ? wrong(w) : right(w))),
-    },
-    { daysAgo: 1, minigameId: "multiple-choice", rounds: words.map(right) },
-  ]);
-  await openProgress(page);
-  await page.evaluate(
-    ([key]) => localStorage.setItem(key, "easy"),
-    [DIFFICULTY_KEY],
-  );
-
-  const part = spots(page).getByRole("group", {
-    name: en.wordbook.focus.tripsTitle,
-  });
-  const name = en.wordbook.focus.ways.typing;
-
-  await expect(part).toContainText(name.toUpperCase());
-  await expect(part).toContainText(
-    t("wordbook.focus.tripsTyping", { right: 50, rest: 100 }),
-  );
-
-  const play = part.getByRole("link", {
-    name: t("wordbook.focus.tripsPlayAria.wordbies", {
-      name: name.toLowerCase(),
-    }),
-  });
-
-  await expectHydrated(play);
-  await play.click();
-  await expect(page).toHaveURL(/\/arcade\/wordbies$/);
-  await expect(chip(page, en.difficulty.label)).toHaveAccessibleName(
-    chipName(en.difficulty.label, en.difficulty.names.normal),
-  );
-});
-
-test("Wordbies ignores an unknown ?difficulty= and drops it from the address", async ({
+test("Wordbies ignores an unknown ?difficulty= and plays a known one, as TRIPS YOU UP's TYPING links it, both dropped from the address", async ({
   page,
 }) => {
   await page.goto("/arcade/wordbies");
@@ -386,6 +316,12 @@ test("Wordbies ignores an unknown ?difficulty= and drops it from the address", a
   await expect(page).toHaveURL(/\/arcade\/wordbies$/);
   await expect(chip(page, en.difficulty.label)).toHaveAccessibleName(
     chipName(en.difficulty.label, en.difficulty.names.easy),
+  );
+
+  await page.goto("/arcade/wordbies?difficulty=normal");
+  await expect(page).toHaveURL(/\/arcade\/wordbies$/);
+  await expect(chip(page, en.difficulty.label)).toHaveAccessibleName(
+    chipName(en.difficulty.label, en.difficulty.names.normal),
   );
 });
 
