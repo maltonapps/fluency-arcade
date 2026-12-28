@@ -10,6 +10,7 @@ import { describe, it } from "node:test";
 import {
   anyLessonDone,
   doneIn,
+  heldKeys,
   joinLessons,
   lessonsDoneKey,
   lessonsDoneOf,
@@ -46,6 +47,23 @@ describe("the stored done lessons", () => {
       parseLessonsDone('{"food":[3,"2",1,1.5,0,-1,null,3,1e99,2]}'),
       { food: [1, 2, 3] },
     );
+  });
+});
+
+describe("the lessons a device sends an account", () => {
+  it("are, in every pack, those with no name and then its own, and never another's", () => {
+    const keys = heldKeys("a");
+    const ofPack = (id: string) =>
+      keys.filter((k) => k.packId === id).map((k) => k.key);
+
+    assert.deepEqual(ofPack("ko-en"), [
+      "word-duel:lessons:ko-en",
+      "word-duel:lessons:ko-en:a",
+    ]);
+    assert.deepEqual(ofPack("en-ko"), [
+      "word-duel:lessons:en-ko",
+      "word-duel:lessons:en-ko:a",
+    ]);
   });
 });
 

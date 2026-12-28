@@ -8,10 +8,6 @@ import {
   WORD_LEVELS,
 } from "@fluency-arcade/core/config/game";
 import {
-  type LessonsDone,
-  parseLessonsDone,
-} from "@fluency-arcade/core/features/lessons/lessonsDone";
-import {
   difficultyForLevel,
   wordLevelFor,
 } from "@fluency-arcade/core/features/level-check/levelCheck";
@@ -36,7 +32,7 @@ import {
 /** The account the server has said has played, by its id (#1440). */
 export type PlayedBy = `played:${string}`;
 
-/** What the device remembers: the language, the game settings, sound, the level check's and the word lessons done, nothing else. */
+/** What the device remembers: the language, the game settings, sound and the level check's, nothing else. */
 export interface StoredSettings {
   /** The chosen language pack; null until one is chosen, which shows the language step. */
   packId: string | null;
@@ -64,8 +60,6 @@ export interface StoredSettings {
   wordLevel: WordLevel;
   /** The study screen's TOPIC in each pack (#1245), by pack id; a pack left out studies ALL. */
   studyTopic: Partial<Record<string, Topic>>;
-  /** The word lessons done on this device (#1342), by pack id, whoever is signed in; a pack left out has none. */
-  lessonsDone: Partial<Record<string, LessonsDone>>;
   /** The study screen's TYPE (#1094), one for every deck, Flashcards until picked. */
   studyType: StudyExercise;
   /** Whether the study screen's DIRECTION is on BOTH; off, it is `studyDirection`, the last single direction. */
@@ -77,7 +71,7 @@ export interface StoredSettings {
 }
 
 /** The settings kept for each game or each pack apart, under their own keys. */
-export type GameSettings = "ownDifficulty" | "studyTopic" | "lessonsDone";
+export type GameSettings = "ownDifficulty" | "studyTopic";
 
 /** The settings as the device keeps them: strings, or null for one never stored. */
 export type StoredStrings = Record<
@@ -86,7 +80,6 @@ export type StoredStrings = Record<
 > & {
   ownDifficulty: Record<AppArcadeGame, string | null>;
   studyTopic: Partial<Record<string, string | null>>;
-  lessonsDone: Partial<Record<string, string | null>>;
 };
 
 /** The difficulty a game plays at: its own once set there, else the shared one. */
@@ -134,7 +127,6 @@ const NUDGE_COUNTS = Array.from(
 export function parseSettings(stored: StoredStrings): StoredSettings {
   const ownDifficulty: StoredSettings["ownDifficulty"] = {};
   const studyTopic: StoredSettings["studyTopic"] = {};
-  const lessonsDone: StoredSettings["lessonsDone"] = {};
 
   for (const game of APP_ARCADE_GAMES) {
     const own = DIFFICULTIES.find((d) => d === stored.ownDifficulty[game]);
@@ -149,12 +141,6 @@ export function parseSettings(stored: StoredStrings): StoredSettings {
 
     if (topic) {
       studyTopic[packId] = topic;
-    }
-  }
-
-  for (const [packId, kept] of Object.entries(stored.lessonsDone)) {
-    if (kept != null) {
-      lessonsDone[packId] = parseLessonsDone(kept);
     }
   }
 
@@ -180,7 +166,6 @@ export function parseSettings(stored: StoredStrings): StoredSettings {
     ownDifficulty,
     wordLevel: WORD_LEVELS.find((l) => String(l) === stored.wordLevel) ?? 1,
     studyTopic,
-    lessonsDone,
     studyType:
       STUDY_EXERCISES.find((e) => e === stored.studyType) ?? "flashcards",
     studyBoth: stored.studyBoth === "both" ? "both" : "one",

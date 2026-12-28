@@ -1,3 +1,4 @@
+import { lessonsReadFromJson } from "@fluency-arcade/core/features/lessons/lessonsJson";
 import { premiumFromJson } from "@fluency-arcade/core/features/premium/premium";
 import {
   rowKeys,
@@ -57,6 +58,7 @@ const SAVED = new Map<unknown, (answer: unknown, key: QueryKey) => unknown>([
   ["progress", progressFromJson],
   ["breakdown", breakdownOf],
   ["story", checked(isStoryRead)],
+  ["lessons", lessonsReadFromJson],
 ]);
 
 export const SAVED_NAMES = [...SAVED.keys()];

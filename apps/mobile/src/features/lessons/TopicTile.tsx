@@ -33,7 +33,7 @@ export function TopicTile({
   topic: Topic;
   /** How many lessons the topic has; null until known. */
   lessons: number | null;
-  /** The topic's lessons done on this device. */
+  /** The topic's lessons done. */
   done: readonly number[] | undefined;
   width: number;
   onPress?: () => void;

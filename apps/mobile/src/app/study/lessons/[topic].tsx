@@ -7,11 +7,13 @@ import { Suspense } from "react";
 import { Lesson } from "@/features/lessons/Lesson";
 import { LessonFallback } from "@/features/lessons/LessonFallback";
 import { topicLessonsQuery } from "@/features/lessons/lessonQueries";
+import { topicHref } from "@/features/lessons/lessonsShown";
+import { useLessonsDone } from "@/features/lessons/useLessonsDone";
 import { useSettings } from "@/features/settings/SettingsProvider";
 
 /**
  * A word lesson (#1342): `/study/lessons/<topic>?n=3` is the topic's third
- * lesson. An unknown topic or number goes to the topics screen.
+ * lesson, and without `n` its next one not done. An unknown topic or number goes to the topics screen.
  */
 export default function LessonPage() {
   const { packId } = useSettings();
@@ -29,8 +31,24 @@ export default function LessonPage() {
 
   return (
     <Suspense fallback={<LessonFallback topic={topic} />}>
-      <LessonOf packId={packId} topic={topic} n={params.n ?? ""} />
+      {params.n === undefined ? (
+        <NextLesson packId={packId} topic={topic} />
+      ) : (
+        <LessonOf packId={packId} topic={topic} n={params.n} />
+      )}
     </Suspense>
+  );
+}
+
+/** Goes on to the topic's next lesson not done, in this address's place, once it is known (the web's `OpenNextLesson`). */
+function NextLesson({ packId, topic }: { packId: string; topic: Topic }) {
+  const { data } = useSuspenseQuery(topicLessonsQuery(packId, topic));
+  const shown = useLessonsDone(packId);
+
+  return shown.opens ? (
+    <Redirect href={topicHref(topic, data.lessons.length, shown)} />
+  ) : (
+    <LessonFallback topic={topic} />
   );
 }
 

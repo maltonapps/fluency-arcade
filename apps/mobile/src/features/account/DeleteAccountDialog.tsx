@@ -1,7 +1,5 @@
-import {
-  type FreshSessionFailure,
-  freshSessionFailureOf,
-} from "@fluency-arcade/core/features/account/freshSession";
+import type { FreshSessionFailure } from "@fluency-arcade/core/features/account/freshSession";
+import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
@@ -9,6 +7,7 @@ import { useTranslations } from "use-intl";
 import { PixelButton } from "@/components/ui/PixelButton";
 import { PixelDialog } from "@/components/ui/PixelDialog";
 import { Stik } from "@/features/coach/Stik";
+import { deviceLessons } from "@/features/lessons/deviceLessons";
 import { useDropReads } from "@/features/offline-play/useOfflinePlay";
 import { useSettings } from "@/features/settings/SettingsProvider";
 import { isNarrow } from "@/lib/narrowText";
@@ -19,20 +18,22 @@ import { colors, fonts } from "@/theme/theme";
 
 import { accountStyles } from "./accountStyles";
 import { authClient } from "./authClient";
+import { deleteAccount } from "./deleteAccount";
 import { DialogCancel } from "./DialogCancel";
 
 /**
  * Asks before deleting the account, opened from the account page (the
  * web's `DeleteAccountDialog`), with Stik wincing beside the warning, or
  * above it on a narrow phone, where beside him a long word would break. On
- * success the account is gone: nothing it read stays in the app, and the
- * protected routes land on sign-in. On failure it stays open and says why,
- * with the account untouched.
+ * success the account is gone: nothing it read, nor a lesson it hadn't sent,
+ * stays in the app, and the protected routes land on sign-in. On failure it
+ * stays open and says why, with the account untouched.
  */
 export function DeleteAccountDialog({ onClose }: { onClose: () => void }) {
   const t = useTranslations();
   const wide = useWide();
   const { width, fontScale } = useScreenSize();
+  const queryClient = useQueryClient();
   const dropReads = useDropReads();
   const { setOfflinePlay } = useSettings();
   const accountId = authClient.useSession().data?.user.id;
@@ -45,28 +46,23 @@ export function DeleteAccountDialog({ onClose }: { onClose: () => void }) {
     }
 
     setFailure(null);
-    let result: FreshSessionFailure | null;
 
-    try {
-      // Better Auth reports a refused delete in `error`, not by throwing.
-      const { error } = await authClient.deleteUser();
+    const result = await deleteAccount(
+      () => authClient.deleteUser(),
+      async () => {
+        // As signing out does, and the phone forgets the account had OFFLINE PLAY on, and its unsent lessons.
+        await dropReads();
 
-      result = error ? freshSessionFailureOf(error.code) : null;
-    } catch {
-      // Offline: the account is untouched.
-      result = "failed";
-    }
+        if (accountId != null) {
+          setOfflinePlay(accountId, false);
+          await deviceLessons.forget(queryClient, accountId);
+        }
+      },
+    );
 
     if (result) {
       stop();
       setFailure(result);
-    } else {
-      // As signing out does, and the phone forgets the account had OFFLINE PLAY on.
-      await dropReads();
-
-      if (accountId != null) {
-        setOfflinePlay(accountId, false);
-      }
     }
   };
 
