@@ -5,6 +5,8 @@ import { useTranslations } from "use-intl";
 
 import { colors } from "@/theme/theme";
 
+import { useBoardStyles } from "./boardStyles";
+
 /** The fuse under the prompt. It burns in from both ends toward the middle. */
 export function FuseBar({
   lit,
@@ -14,6 +16,7 @@ export function FuseBar({
   style?: StyleProp<ViewStyle>;
 }) {
   const t = useTranslations();
+  const board = useBoardStyles();
 
   return (
     <View
@@ -21,7 +24,7 @@ export function FuseBar({
       accessibilityRole="progressbar"
       accessibilityLabel={t("timeLeftAria")}
       accessibilityValue={{ min: 0, max: FUSE_SEGMENTS, now: lit }}
-      style={[styles.fuse, style]}
+      style={[styles.fuse, board?.fuse, style]}
     >
       {/* Index keys: the segments are fixed while shown. */}
       {Array.from({ length: FUSE_SEGMENTS }, (_, i) => (

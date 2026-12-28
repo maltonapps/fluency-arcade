@@ -1,10 +1,11 @@
 import { CROSS_ROWS, TICK_ROWS } from "@fluency-arcade/core/config/pixelArt";
 import type { ChoiceMark } from "@fluency-arcade/core/game/minigames/shared/choiceMark";
-import type { ComponentProps } from "react";
+import type { ComponentProps, ComponentRef, Ref } from "react";
 import {
   Pressable,
   type StyleProp,
   StyleSheet,
+  Text,
   type TextStyle,
   View,
   type ViewStyle,
@@ -13,7 +14,9 @@ import {
 import { LangText } from "@/components/LangText";
 import { PixelArt } from "@/components/ui/PixelArt";
 import { useAnswerSizes } from "@/lib/useAnswerSizes";
-import { BORDER, colors, pixelShadow } from "@/theme/theme";
+import { useKey } from "@/lib/useKey";
+import { useWide } from "@/lib/WideScreen";
+import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 
 /** Marks after an answer: the pick right or wrong, and the answer shown. */
 const MARK_COLOR: Record<ChoiceMark, string> = {
@@ -28,9 +31,12 @@ const MARK_COLOR: Record<ChoiceMark, string> = {
  * red with a cross, the right answer shown beside it teal with a tick. Its word is shrunk to one line
  * (two with a reading) unless `fitted`, set to a size worked out to fit
  * (Dance-off's EASY), which wraps only between words. As tall as an
- * answer box (#1306). `barred` greys one that can't be picked.
+ * answer box (#1306). `barred` greys one that can't be picked. On a desktop
+ * its `keyNumber` is in its corner, and that key picks it.
  */
 export function ChoiceButton({
+  ref,
+  keyNumber,
   t,
   mark,
   disabled,
@@ -40,6 +46,8 @@ export function ChoiceButton({
   style,
   textStyle,
 }: {
+  ref?: Ref<ComponentRef<typeof View>>;
+  keyNumber?: number;
   t: ComponentProps<typeof LangText>["t"];
   mark: ChoiceMark | undefined;
   disabled: boolean;
@@ -50,27 +58,40 @@ export function ChoiceButton({
   textStyle?: StyleProp<TextStyle>;
 }) {
   const { height } = useAnswerSizes();
+  const wide = useWide();
+  const keyed = wide !== null && keyNumber !== undefined;
+
+  useKey(String(keyNumber), onPress, keyed && !disabled);
 
   return (
     <Pressable
+      ref={ref}
       accessibilityRole="button"
       aria-disabled={disabled}
       disabled={disabled}
       onPress={onPress}
-      style={({ pressed }) => [
+      style={({ pressed, hovered }) => [
         styles.choice,
         { minHeight: height },
+        wide && styles.wide,
+        wide && hovered && !disabled && styles.wideHover,
         style,
         barred && styles.barred,
         mark && { backgroundColor: MARK_COLOR[mark] },
         pressed && styles.pressed,
       ]}
     >
+      {keyed && (
+        <Text aria-hidden style={styles.key}>
+          {keyNumber}
+        </Text>
+      )}
       <LangText
         // Mounted afresh once struck: Android doesn't add the strike to a text already drawn.
         key={mark === "wrong" ? "struck" : "plain"}
         t={t}
-        numberOfLines={fitted ? undefined : t.reading == null ? 1 : 2}
+        // A browser can't shrink a text itself, only cut it short.
+        numberOfLines={fitted || wide ? undefined : t.reading == null ? 1 : 2}
         adjustsFontSizeToFit={!fitted}
         style={[
           styles.text,
@@ -80,11 +101,17 @@ export function ChoiceButton({
         ]}
       />
       {(mark === "wrong" || mark === "reveal") && (
-        <View style={styles.badge}>
+        <View style={[styles.badge, wide && styles.wideBadge]}>
           <PixelArt
             rows={mark === "wrong" ? CROSS_ROWS : TICK_ROWS}
-            px={1.5}
-            color={colors.ink}
+            px={wide ? 12 / 7 : 1.5}
+            color={
+              wide
+                ? mark === "wrong"
+                  ? colors.wrongInk
+                  : colors.playerInk
+                : colors.ink
+            }
           />
         </View>
       )}
@@ -105,6 +132,22 @@ const styles = StyleSheet.create({
     borderColor: colors.ink,
     boxShadow: pixelShadow(4, colors.ink),
   },
+  // The website's desktop look.
+  wide: {
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    backgroundColor: colors.white,
+  },
+  wideHover: { backgroundColor: colors.board },
+  key: {
+    position: "absolute",
+    top: 2,
+    start: 5,
+    fontFamily: fonts.pixel,
+    fontSize: 11,
+    color: colors.muted,
+  },
+  wideBadge: { top: -9, end: -9, width: 24, height: 24 },
   pressed: { transform: [{ translateX: 2 }, { translateY: 2 }] },
   text: { fontSize: 24, color: colors.ink, textAlign: "center" },
   // As a disabled ALL GOOD (the web's `.choiceBarred`).

@@ -13,6 +13,7 @@ import { useTranslations } from "use-intl";
 import { useTablet } from "@/lib/useTablet";
 import { colors, fonts } from "@/theme/theme";
 
+import { useBoardStyles } from "./boardStyles";
 import { PointsTag } from "./PointsTag";
 
 /**
@@ -33,7 +34,8 @@ export function HudScore({
 }) {
   const t = useTranslations();
   const tablet = useTablet();
-  const bestStyle = tablet ? styles.best : [styles.best, styles.phoneBest];
+  const board = useBoardStyles();
+  const bestStyle = [styles.best, !tablet && styles.phoneBest, board?.best];
   const { outcome, phase, score, fxKey } = state;
   const kind =
     state.dailyTotal != null
@@ -63,7 +65,7 @@ export function HudScore({
         <PointsTag
           key={fxKey}
           label={t("pointsLabel", { points: scored })}
-          style={!tablet && styles.phoneTag}
+          style={tablet ? board?.points : styles.phoneTag}
         />
       )}
     </>
@@ -85,7 +87,7 @@ export function HudScore({
         {tablet && tag}
         <Text
           accessibilityLabel={`${t("score")} ${score}`}
-          style={[styles.score, !tablet && styles.phoneScore]}
+          style={[styles.score, !tablet && styles.phoneScore, board?.score]}
         >
           {padScore(score)}
         </Text>

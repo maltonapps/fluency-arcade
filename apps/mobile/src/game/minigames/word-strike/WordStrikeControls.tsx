@@ -5,6 +5,7 @@ import { useTranslations } from "use-intl";
 
 import { PixelButton } from "@/components/ui/PixelButton";
 import { type TypingField, TypingInput } from "@/components/ui/TypingInput";
+import { useBoardStyles } from "@/features/duel/boardStyles";
 import type { ControlsProps } from "@/game/controlsProps";
 import { answerInput, PLAIN_TEXT } from "@/game/minigames/shared/answerInput";
 import { langProps } from "@/lib/langProps";
@@ -13,6 +14,7 @@ import { useAnnounce } from "@/lib/useAnnounce";
 import { useAnswerSizes } from "@/lib/useAnswerSizes";
 import { useReduceMotion } from "@/lib/useReduceMotion";
 import { useSpriteClock } from "@/lib/useSpriteClock";
+import { useWide } from "@/lib/WideScreen";
 import { colors, fonts } from "@/theme/theme";
 
 /** The web keyboard's `shake`: 300 ms side to side, settled from 83%. */
@@ -26,6 +28,7 @@ const SHAKE_X = [0, -6, 6, -4, 4, 0, 0];
 export function WordStrikeControls({ round, phase, onSubmit }: ControlsProps) {
   const t = useTranslations();
   const { height, gap } = useAnswerSizes();
+  const board = useBoardStyles();
   const inputRef = useRef<TypingField>(null);
   // What is typed for this prompt, and how many answers were caught on the
   // wrong keyboard; a new prompt starts empty at 0.
@@ -69,7 +72,8 @@ export function WordStrikeControls({ round, phase, onSubmit }: ControlsProps) {
   };
 
   // The input is never disabled: Android won't open the keyboard for an input
-  // that turns editable as it takes focus. Before START it just stays empty,
+  // that turns editable as it takes focus. Before START it just stays empty
+  // (a desktop's is disabled, as the website's),
   // and the countdown's typing is cleared by the first prompt.
   const type = (next: string) => {
     if (inGame) {
@@ -88,6 +92,7 @@ export function WordStrikeControls({ round, phase, onSubmit }: ControlsProps) {
           <TypingInput
             ref={inputRef}
             freshKey={inGame ? promptId : undefined}
+            disabled={board !== null && !inGame}
             accessibilityLabel={t("inputLabel")}
             {...langProps(code)}
             value={text}
@@ -95,7 +100,7 @@ export function WordStrikeControls({ round, phase, onSubmit }: ControlsProps) {
             // The keyboard's own text: a fast typist's Enter can land before the last letter is in state.
             onSubmitEditing={(e) => submit(e.nativeEvent.text)}
             placeholder={t("hintTypeIn", { language })}
-            placeholderTextColor={colors.muted}
+            placeholderTextColor={board?.placeholder ?? colors.muted}
             // START AGAIN mounts the input mid-game: the native prop opens the keyboard with it.
             autoFocus={inGame}
             {...PLAIN_TEXT}
@@ -103,6 +108,7 @@ export function WordStrikeControls({ round, phase, onSubmit }: ControlsProps) {
               answerInput,
               styles.input,
               { height, writingDirection: dir },
+              board?.input,
             ]}
           />
         </ShakeField>
@@ -113,15 +119,26 @@ export function WordStrikeControls({ round, phase, onSubmit }: ControlsProps) {
           disabled={phase !== "playing"}
           onPress={() => submit(text)}
           // As tall as the box beside it.
-          style={[styles.go, { minHeight: height }]}
+          style={[styles.go, { minHeight: height }, board?.send]}
+          labelStyle={board?.sendLabel}
         />
       </View>
-      {hint && (
-        <Text accessibilityLiveRegion="polite" style={styles.hint}>
-          {hint}
-        </Text>
-      )}
+      {hint && <KeyboardHint hint={hint} />}
     </View>
+  );
+}
+
+/** Under the answer row: the answer was typed on the wrong keyboard. */
+function KeyboardHint({ hint }: { hint: string }) {
+  const wide = useWide() !== null;
+
+  return (
+    <Text
+      accessibilityLiveRegion="polite"
+      style={[styles.hint, wide && styles.wideHint]}
+    >
+      {hint}
+    </Text>
   );
 }
 
@@ -165,4 +182,5 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: colors.wrongInk,
   },
+  wideHint: { marginTop: 8 },
 });

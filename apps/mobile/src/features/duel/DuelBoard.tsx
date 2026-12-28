@@ -3,6 +3,7 @@ import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import type { ComponentType, ReactNode } from "react";
 import { StyleSheet, View } from "react-native";
 
+import { Zoomed } from "@/components/Zoomed";
 import { ReadyLayer } from "@/features/arcade/ReadyLayer";
 import type { ControlsProps, PlayAreaProps } from "@/game/controlsProps";
 import { ListeningPlayArea } from "@/game/minigames/listening/ListeningPlayArea";
@@ -13,6 +14,7 @@ import { ChoiceControls } from "@/game/minigames/shared/ChoiceControls";
 import { WordStrikeControls } from "@/game/minigames/word-strike/WordStrikeControls";
 import { BORDER, colors } from "@/theme/theme";
 
+import { useBoardStyles } from "./boardStyles";
 import { PromptBoard } from "./PromptBoard";
 
 /**
@@ -62,6 +64,7 @@ export function DuelBoard({
   /** An arcade game's row under START (`ReadyChips`): START then sits in its ready layer over the board. */
   ready?: ReactNode;
 }) {
+  const board = useBoardStyles();
   const { Controls, PlayArea, scene } = VIEWS[minigameId];
   // A play area shows from its first round: the board holds START and the countdown alone, unless it is a scene.
   const waiting = state.phase === "idle" || state.phase === "countdown";
@@ -84,7 +87,7 @@ export function DuelBoard({
   }
 
   return (
-    <>
+    <Zoomed style={styles.zoomed}>
       <PromptBoard
         state={state}
         pack={pack}
@@ -92,7 +95,7 @@ export function DuelBoard({
         onStart={ready ? undefined : onStart}
       />
       {Controls && (
-        <View style={styles.strip}>
+        <View style={[styles.strip, board?.strip]}>
           <Controls
             round={state.round}
             phase={state.phase}
@@ -105,11 +108,12 @@ export function DuelBoard({
       {ready && state.phase === "idle" && (
         <ReadyLayer onStart={onStart} settings={ready} />
       )}
-    </>
+    </Zoomed>
   );
 }
 
 const styles = StyleSheet.create({
+  zoomed: { flex: 1 },
   strip: {
     paddingHorizontal: 16,
     paddingTop: 14,

@@ -51,7 +51,7 @@ export function GameOverHeader({
         accessibilityRole="header"
         style={[
           styles.title,
-          wide && (inRow ? styles.rowTitle : styles.wideTitle),
+          wide && (overList ? styles.listTitle : styles.aloneTitle),
         ]}
       >
         {t("gameOver")}
@@ -64,7 +64,7 @@ export function GameOverHeader({
           verdict={verdict}
           newBest={toldBest(state)}
         />
-        <NotSaved save={state.save} onRetry={onRetrySave} />
+        <NotSaved start={inRow} save={state.save} onRetry={onRetrySave} />
         {resultLine != null && (
           <Text style={styles.resultLine}>{resultLine}</Text>
         )}
@@ -106,8 +106,8 @@ const styles = StyleSheet.create({
     color: colors.ink,
     textAlign: "center",
   },
-  wideTitle: { fontSize: 60, lineHeight: 64 },
-  rowTitle: { fontSize: 46, lineHeight: 50 },
+  aloneTitle: { fontSize: 60, lineHeight: 64 },
+  listTitle: { fontSize: 46, lineHeight: 50 },
   // The score's look (`ScoreRow`).
   resultLine: {
     fontFamily: fonts.pixel,

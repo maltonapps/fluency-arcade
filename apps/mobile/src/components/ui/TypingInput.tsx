@@ -24,6 +24,8 @@ export type TypingInputProps = Omit<
   unseen?: boolean;
   /** A new prompt: a browser puts the cursor back in the box, which a click on GO took. A phone's stays. */
   freshKey?: string;
+  /** A browser's alone: dimmed, and never takes the focus. */
+  disabled?: boolean;
 };
 
 /**
@@ -36,6 +38,7 @@ export function TypingInput({
   onChangeText,
   unseen = false,
   freshKey: _freshKey,
+  disabled: _disabled,
   ...props
 }: TypingInputProps) {
   const field = useRef<TypingField>(null);
