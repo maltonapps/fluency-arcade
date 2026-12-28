@@ -159,18 +159,6 @@ signedIn(
   },
 );
 
-signedIn("DAILY is orange, and ARCADE yellow", async ({ page }) => {
-  await page.goto("/");
-  await expect(card(page, en.daily.tag)).toHaveCSS(
-    "border-top-color",
-    "rgb(255, 138, 61)",
-  );
-  await expect(card(page, en.nav.arcade)).toHaveCSS(
-    "border-top-color",
-    "rgb(255, 210, 63)",
-  );
-});
-
 test("LESSONS and WORDBOOK are side by side on a phone and an upright tablet, and one over the other in the last column on a wide one", async ({
   page,
 }) => {

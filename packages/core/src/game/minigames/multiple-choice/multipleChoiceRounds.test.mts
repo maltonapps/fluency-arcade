@@ -9,6 +9,7 @@ import { describe, it } from "node:test";
 import { RULES } from "../../../config/game.ts";
 import { editDistance } from "../../../lib/editDistance.ts";
 import { isAcceptedAnswer, normalizeAnswer } from "../../../lib/matching.ts";
+import { seededRandom } from "../../../lib/random.ts";
 import { askableWords, listPacks, loadPack } from "../../../packs/index.ts";
 import type { LanguagePack, WordItem } from "../../../packs/types.ts";
 import type { Direction } from "../../types.ts";
@@ -18,6 +19,7 @@ import {
 } from "../word-strike/wordStrikeRounds.ts";
 import {
   buildChoiceRound,
+  choiceRound,
   choicesRead,
   distractors,
   multipleChoiceRules,
@@ -35,9 +37,9 @@ function checkRound(
   pack: LanguagePack,
   word: WordItem,
   direction: Direction,
-  random: boolean,
+  random: (() => number) | null,
 ) {
-  const round = buildChoiceRound(pack, word, direction, random);
+  const round = choiceRound(pack, word, direction, random, () => true);
   const options = round.options ?? [];
   const lang = round.answerLang.code;
   const label = `${pack.meta.id} ${word.id} ${direction}`;
@@ -61,19 +63,85 @@ function checkRound(
   );
 }
 
-describe("buildChoiceRound", () => {
+/** How many of a pack's words are checked shuffled too: shuffling every word took most of `pnpm test` (#1506). */
+const SHUFFLED_WORDS = 50;
+
+/** `count` of the items, evenly spaced, the first and last included; all of them when there are no more. */
+const evenlySpaced = <T,>(items: readonly T[], count: number): T[] =>
+  items.length <= count
+    ? [...items]
+    : Array.from(
+        { length: count },
+        (_, i) => items[Math.round((i * (items.length - 1)) / (count - 1))],
+      );
+
+/** Checks every askable word both ways in the pack's order, and a sample shuffled twice, by a seed so a failure repeats. */
+function checkPack(pack: LanguagePack) {
+  const words = askableWords(pack);
+
+  for (const direction of DIRECTIONS) {
+    for (const word of words) {
+      checkRound(pack, word, direction, null);
+    }
+
+    for (const word of evenlySpaced(words, SHUFFLED_WORDS)) {
+      const random = seededRandom(`${word.id} ${direction}`);
+
+      checkRound(pack, word, direction, random);
+      checkRound(pack, word, direction, random);
+    }
+  }
+}
+
+describe("evenlySpaced", () => {
+  it("takes the first, the last and the items evenly between", () => {
+    const items = Array.from({ length: 101 }, (_, i) => i);
+
+    assert.deepEqual(evenlySpaced(items, 5), [0, 25, 50, 75, 100]);
+    assert.equal(new Set(evenlySpaced(items, 50)).size, 50);
+  });
+
+  it("takes every item when there are no more than asked for", () => {
+    assert.deepEqual(evenlySpaced([1, 2, 3], 3), [1, 2, 3]);
+    assert.deepEqual(evenlySpaced([1, 2], 3), [1, 2]);
+  });
+});
+
+describe("choiceRound", () => {
   for (const pack of packs) {
     it(`${pack.meta.id}: every word has distinct options with exactly one right answer, both ways`, () => {
-      for (const word of askableWords(pack)) {
-        for (const direction of DIRECTIONS) {
-          for (const random of [false, true, true]) {
-            checkRound(pack, word, direction, random);
-          }
-        }
-      }
+      checkPack(pack);
     });
   }
 
+  it("fails that check for one ambiguous word, outside the shuffled sample too", () => {
+    const words = Array.from({ length: 120 }, (_, i): WordItem => ({
+      kind: "word",
+      wordType: "noun",
+      id: `w${String(i)}`,
+      tier: 1,
+      target: `target ${String(i)}`,
+      base: [`meaning ${String(i)}`],
+    }));
+    const pack: LanguagePack = { ...packs[0], words };
+    const vague = words[60];
+
+    assert.ok(!evenlySpaced(words, SHUFFLED_WORDS).includes(vague));
+    checkPack(pack);
+
+    // It also means what every other word means, so no wrong option is left.
+    const ambiguous = { ...vague, base: words.flatMap((w) => w.base) };
+
+    assert.throws(() => {
+      checkPack({
+        ...pack,
+        words: words.map((w) => (w === vague ? ambiguous : w)),
+      });
+    }, /w60 to(Target|Base)/);
+  });
+});
+
+describe("buildChoiceRound", () => {
   it("asks the shown item in the direction given", () => {
     const pack = packs[0];
     const word = askableWords(pack)[0];
@@ -393,7 +461,7 @@ describe("distractors", () => {
 
     for (const word of askableWords(small)) {
       for (const direction of DIRECTIONS) {
-        checkRound(small, word, direction, true);
+        checkRound(small, word, direction, Math.random);
       }
     }
   });

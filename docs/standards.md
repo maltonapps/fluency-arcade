@@ -14,7 +14,7 @@ The rules live in grouped files under `docs/standards/`:
 - [`architecture-and-data.md`](standards/architecture-and-data.md): ADRs, no language specifics, the pack registry, interface text, outcomes, matching, guest first, the database and migrations.
 - [`mobile-and-core.md`](standards/mobile-and-core.md): which rules the mobile app follows and how, and core as plain TypeScript.
 - [`formatting-and-naming.md`](standards/formatting-and-naming.md): Prettier, imports, one way to write each thing, names, blank lines, CSS order and accessibility lint.
-- [`testing.md`](standards/testing.md): unit tests written first, E2E and phone layout tests, and the checks before review.
+- [`testing.md`](standards/testing.md): unit tests written first, which test to write, E2E and phone layout tests, and the checks before review.
 
 A new rule goes in the group it belongs to, sharpening an existing rule rather than adding a near-duplicate; a new group file starts when none fits.
 

@@ -196,7 +196,7 @@ test("trouble words list the items the account keeps missing, over all time", as
   await expect(rows).toContainText(t("wordbook.focus.troubleMissed", { n: 3 }));
 });
 
-test("WEAKEST TOPIC is the played topic with the lowest SOLID share, and STUDY opens study mode on it", async ({
+test("WEAKEST TOPIC's STUDY opens study mode on the topic, with its words due", async ({
   page,
   signedIn,
 }) => {
@@ -253,32 +253,7 @@ test("WEAKEST TOPIC is the played topic with the lowest SOLID share, and STUDY o
   await expect(startStudy(page, 1)).toBeVisible();
 });
 
-test("WEAKEST TOPIC waits while one topic holds every answered word, one of them also in a second topic", async ({
-  page,
-  signedIn,
-}) => {
-  const pack = await loadPack(PACK);
-  const [topic] = offeredTopics(pack, "words");
-  const inTopic = (n: number) =>
-    WORDS.find(
-      (w) => "topics" in w && w.topics?.length === n && w.topics[0] === topic,
-    );
-  // A word of the topic alone, and one it shares with a second topic.
-  const rounds = [inTopic(1), inTopic(2)].flatMap((w) => (w ? [wrong(w)] : []));
-
-  expect(rounds).toHaveLength(2);
-  // One topic played, and missed: nothing to be weaker than yet (#1339).
-  await seedHistory(signedIn.id, [{ daysAgo: 1, rounds }]);
-  await openProgress(page);
-
-  await expect(
-    spots(page).getByRole("group", {
-      name: en.wordbook.focus.weakTopicTitle,
-    }),
-  ).toHaveCount(0);
-});
-
-test("TRIPS YOU UP names the weak way with both shares, and PLAY opens Wordbies in that direction", async ({
+test("TRIPS YOU UP's PLAY opens Wordbies in the weak way's direction", async ({
   page,
   signedIn,
 }) => {

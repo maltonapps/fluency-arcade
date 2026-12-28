@@ -19,7 +19,7 @@
     "check:packs": "pnpm --filter @fluency-arcade/core check:packs",
     "packs:ids": "pnpm --filter @fluency-arcade/core packs:ids",
     "credits:libraries": "pnpm --filter @fluency-arcade/web credits:libraries",
-    "test": "pnpm -r test",
+    "test": "pnpm -r --workspace-concurrency=1 test",
     "test:e2e": "pnpm --filter @fluency-arcade/web test:e2e",
     "db:generate": "pnpm --filter @fluency-arcade/web db:generate",
     "db:migrate": "pnpm --filter @fluency-arcade/web db:migrate",
