@@ -2,13 +2,16 @@
 
 import { useTranslations } from "next-intl";
 
-import { StatsKey, WordStatsFrame } from "./WordStatsParts";
+import { StatsKey } from "@fluency-arcade/web-ui/features/wordbook/StatsKey.tsx";
+
+import { WordStatsFrame } from "./WordStatsParts";
 import { RangeSwitch } from "./WordStatsSwitches";
 
+import w from "@fluency-arcade/web-ui/features/wordbook/wordbook.module.css";
+import c from "@fluency-arcade/web-ui/features/wordbook/wordCard.module.css";
+import s from "@fluency-arcade/web-ui/features/wordbook/wordStatsPage.module.css";
+
 import d from "../duel/game.module.css";
-import w from "./wordbook.module.css";
-import c from "./wordCard.module.css";
-import s from "./wordStatsPage.module.css";
 
 /** A head block's text: one letter, drawn in the block's colour, so the block takes its line's height in the loaded text's font. */
 const BLANK = "x";

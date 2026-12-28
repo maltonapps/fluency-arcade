@@ -11,7 +11,7 @@ import {
 import { useLocale, useTranslations } from "next-intl";
 import { type ReactNode, useState } from "react";
 
-import { ToggleGroup } from "../../components/ui/ToggleGroup";
+import { ToggleGroup } from "@fluency-arcade/web-ui/components/ui/ToggleGroup.tsx";
 
 import p from "./premium.module.css";
 

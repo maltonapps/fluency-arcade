@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 
-import { useArrowFocus } from "@/lib/useArrowFocus";
+import { useArrowFocus } from "@fluency-arcade/web-ui/lib/useArrowFocus.ts";
 
 import type { ControlsProps } from "../../types";
 

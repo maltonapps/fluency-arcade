@@ -15,13 +15,13 @@ import {
 } from "react";
 
 import { enterHub } from "@/features/language/server/packChoice";
-import { useArrowFocus } from "@/lib/useArrowFocus";
 
 import { packVars } from "@fluency-arcade/web-ui/components/packVars.ts";
 import { Button } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
 import { PortalRoot } from "@fluency-arcade/web-ui/components/ui/PortalRoot.tsx";
+import { ToggleGroup } from "@fluency-arcade/web-ui/components/ui/ToggleGroup.tsx";
+import { useArrowFocus } from "@fluency-arcade/web-ui/lib/useArrowFocus.ts";
 
-import { ToggleGroup } from "../../components/ui/ToggleGroup";
 import { useChosenPackId } from "./ChosenPack";
 import { PackTile, TileRoom, TILES_FULL_SIZE } from "./TileRoom";
 

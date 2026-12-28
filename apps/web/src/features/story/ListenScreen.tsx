@@ -9,6 +9,7 @@ import { useEffect, useId, useState } from "react";
 
 import { SoundButton } from "@/features/sound/SoundButton";
 
+import { ChevronIcon } from "@fluency-arcade/web-ui/components/icons/ChevronIcon.tsx";
 import { SpeakerIcon } from "@fluency-arcade/web-ui/components/icons/SpeakerIcon.tsx";
 import {
   LangSpan,
@@ -21,7 +22,6 @@ import {
 } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
 import { PortalRoot } from "@fluency-arcade/web-ui/components/ui/PortalRoot.tsx";
 
-import { ChevronIcon } from "../../components/icons/ChevronIcon";
 import { NamePlate } from "../duel/NamePlate";
 import { useChosenPack } from "../language/ChosenPack";
 import { LineBreakdown } from "./LineBreakdown";

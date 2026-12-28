@@ -1,7 +1,7 @@
+import { ChevronIcon } from "@fluency-arcade/web-ui/components/icons/ChevronIcon.tsx";
 import { SpeakerIcon } from "@fluency-arcade/web-ui/components/icons/SpeakerIcon.tsx";
 import type { Translator } from "@fluency-arcade/web-ui/i18n/translator.ts";
 
-import { ChevronIcon } from "../../components/icons/ChevronIcon";
 import { Skeleton } from "../../components/Skeleton";
 
 import u from "@fluency-arcade/web-ui/components/ui/ui.module.css";

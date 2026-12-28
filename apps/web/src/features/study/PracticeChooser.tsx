@@ -18,7 +18,7 @@ import { Dialog } from "@fluency-arcade/web-ui/components/ui/Dialog.tsx";
 import { DirectionLabel } from "../../components/DirectionLabel";
 import { usePracticeWays } from "./usePracticeWays";
 
-import w from "../wordbook/wordbook.module.css";
+import w from "@fluency-arcade/web-ui/features/wordbook/wordbook.module.css";
 
 /**
  * The practice chooser for PRACTISE MISSED WORDS in Stik's hub tip: every way to practise the account's missed

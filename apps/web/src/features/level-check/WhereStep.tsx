@@ -11,8 +11,7 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 
 import { Button } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
-
-import { ToggleGroup } from "../../components/ui/ToggleGroup";
+import { ToggleGroup } from "@fluency-arcade/web-ui/components/ui/ToggleGroup.tsx";
 
 import l from "./level.module.css";
 
