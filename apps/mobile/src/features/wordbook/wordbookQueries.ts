@@ -18,6 +18,12 @@ import {
   appWordbookFromJson,
   wordStatsFromJson,
 } from "@fluency-arcade/core/features/wordbook/wordbookJson";
+import {
+  breakdownAddress,
+  progressAddress,
+  wordbookAddress,
+  wordStatsAddress,
+} from "@fluency-arcade/core/lib/apiAddresses";
 import { queryOptions } from "@tanstack/react-query";
 
 import { api, ApiError } from "@/features/account/api";
@@ -35,10 +41,9 @@ export const wordbookQuery = (packId: string) =>
   queryOptions({
     queryKey: ["wordbook", packId],
     queryFn: async (context): Promise<AppWordbook> => {
-      const response = await api(
-        `/api/packs/${encodeURIComponent(packId)}/wordbook`,
-        { signal: readSignal(context) },
-      );
+      const response = await api(wordbookAddress(packId), {
+        signal: readSignal(context),
+      });
       const book = appWordbookFromJson(await response.json());
 
       if (!book) {
@@ -60,9 +65,7 @@ export const wordStatsQuery = (packId: string, itemId: string) =>
       failures < 3 && !(error instanceof ApiError && error.status < 500),
     queryKey: ["word-stats", packId, itemId],
     queryFn: async (): Promise<WordbookDetail> => {
-      const response = await api(
-        `/api/packs/${encodeURIComponent(packId)}/words/${encodeURIComponent(itemId)}/stats`,
-      );
+      const response = await api(wordStatsAddress(packId, itemId));
       const stats = wordStatsFromJson(await response.json());
 
       if (!stats) {
@@ -82,9 +85,7 @@ export const progressQuery = (packId: string, window: ProgressWindow) =>
   queryOptions({
     queryKey: ["progress", packId, window],
     queryFn: async (): Promise<Progress> => {
-      const response = await api(
-        `/api/packs/${encodeURIComponent(packId)}/progress?window=${window}`,
-      );
+      const response = await api(progressAddress(packId, window));
       const progress = progressFromJson(await response.json());
 
       if (!progress) {
@@ -112,9 +113,7 @@ export const breakdownQuery = (
   queryOptions({
     queryKey: ["breakdown", packId, window, by],
     queryFn: async (): Promise<BreakdownRow[]> => {
-      const response = await api(
-        `/api/packs/${encodeURIComponent(packId)}/progress/breakdown?window=${window}&by=${by}`,
-      );
+      const response = await api(breakdownAddress(packId, window, by));
       const rows = breakdownFromJson(
         await response.json(),
         rowKeys(by, offered),

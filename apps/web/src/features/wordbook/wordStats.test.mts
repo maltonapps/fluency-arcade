@@ -6,16 +6,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { retryWordStats, WordStatsError, wordStatsUrl } from "./wordStats.ts";
-
-describe("wordStatsUrl", () => {
-  it("names the pack and the word in the path, escaped", () => {
-    assert.equal(
-      wordStatsUrl("ko-en", "사람.person"),
-      "/api/packs/ko-en/words/%EC%82%AC%EB%9E%8C.person/stats",
-    );
-  });
-});
+import { retryWordStats, WordStatsError } from "./wordStats.ts";
 
 describe("retryWordStats", () => {
   it("retries a dropped connection or a server error once", () => {

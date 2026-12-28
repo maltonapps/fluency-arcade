@@ -29,6 +29,11 @@ import { raceRecord } from "@fluency-arcade/core/game/minigames/typing-race/race
 import { raceSave } from "@fluency-arcade/core/game/minigames/typing-race/raceSave";
 import type { AnswerBy, Direction } from "@fluency-arcade/core/game/types";
 import {
+  bestAddress,
+  duelsAddress,
+  gameOverAddress,
+} from "@fluency-arcade/core/lib/apiAddresses";
+import {
   type QueryClient,
   queryOptions,
   skipToken,
@@ -55,9 +60,6 @@ export type DuelMeta = {
   answerBy?: AnswerBy;
 };
 
-const bestPath = (packId: string, minigameId: string) =>
-  `/api/packs/${encodeURIComponent(packId)}/bests/${encodeURIComponent(minigameId)}`;
-
 /**
  * The account's best score in one minigame of a pack, 0 with none yet, as
  * it was when the app first asked.
@@ -66,7 +68,7 @@ export const bestQuery = (packId: string, minigameId: string) =>
   queryOptions({
     queryKey: ["best", packId, minigameId],
     queryFn: async (): Promise<number> => {
-      const response = await api(bestPath(packId, minigameId));
+      const response = await api(bestAddress(packId, minigameId));
       const body: unknown = await response.json();
 
       if (
@@ -112,12 +114,7 @@ export const gameOverReadsQuery = (
       missed.length > 0
         ? async (): Promise<GameOverReads> => {
             try {
-              const query = missed
-                .map((id) => `item=${encodeURIComponent(id)}`)
-                .join("&");
-              const response = await api(
-                `/api/packs/${encodeURIComponent(packId)}/game-over?${query}`,
-              );
+              const response = await api(gameOverAddress(packId, missed));
               const body: unknown = await response.json();
 
               return isGameOverReads(body) ? body : NO_READS;
@@ -182,7 +179,7 @@ async function sendGame(
     }
 
     if (game.record) {
-      await api("/api/duels", {
+      await api(duelsAddress(), {
         method: "POST",
         body: JSON.stringify(game.record),
       });
@@ -191,7 +188,7 @@ async function sendGame(
     if (offerBest) {
       const { packId, minigameId } = meta;
 
-      await api(bestPath(packId, minigameId), {
+      await api(bestAddress(packId, minigameId), {
         method: "PUT",
         body: JSON.stringify({ score }),
       });

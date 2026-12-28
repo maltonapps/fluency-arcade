@@ -3,6 +3,7 @@ import {
   type InterfaceLang,
   interfaceLangInfo,
 } from "@fluency-arcade/core/i18n/interfaceLangs";
+import { playerLangAddress } from "@fluency-arcade/core/lib/apiAddresses";
 import { useState } from "react";
 import {
   type StyleProp,
@@ -49,7 +50,7 @@ const SPEECH_ROWS = [
 /** Saves the account's player language through the server's I SPEAK route: whether it was saved. */
 async function changePlayerLang(lang: InterfaceLang): Promise<boolean> {
   try {
-    const response = await api("/api/account/player-lang", {
+    const response = await api(playerLangAddress(), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ lang }),

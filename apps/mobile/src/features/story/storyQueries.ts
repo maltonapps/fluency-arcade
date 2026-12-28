@@ -2,6 +2,7 @@ import {
   isStoryRead,
   type StoryRead,
 } from "@fluency-arcade/core/features/story/storyRead";
+import { storyAddress } from "@fluency-arcade/core/lib/apiAddresses";
 import { loadScenes } from "@fluency-arcade/core/packs/index";
 import type { Scene } from "@fluency-arcade/core/packs/types";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
@@ -28,9 +29,7 @@ export const storyQuery = (packId: string) =>
   queryOptions({
     queryKey: ["story", packId],
     queryFn: async (): Promise<StoryRead> => {
-      const response = await api(
-        `/api/packs/${encodeURIComponent(packId)}/story`,
-      );
+      const response = await api(storyAddress(packId));
       const body: unknown = await response.json();
 
       if (!isStoryRead(body)) {

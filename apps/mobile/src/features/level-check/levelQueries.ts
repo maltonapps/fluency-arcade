@@ -1,3 +1,4 @@
+import { duelsAddress } from "@fluency-arcade/core/lib/apiAddresses";
 import { loadMadeUp } from "@fluency-arcade/core/packs/index";
 import { queryOptions } from "@tanstack/react-query";
 
@@ -20,7 +21,7 @@ export const playedQuery = (accountId: string | null) =>
   queryOptions({
     queryKey: ["played", accountId],
     queryFn: async (): Promise<boolean> => {
-      const body: unknown = await (await api("/api/duels")).json();
+      const body: unknown = await (await api(duelsAddress())).json();
 
       if (!isPlayed(body)) {
         throw new Error("Not a played answer");

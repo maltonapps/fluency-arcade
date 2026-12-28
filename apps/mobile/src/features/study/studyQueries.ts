@@ -22,6 +22,10 @@ import type {
 } from "@fluency-arcade/core/features/study/studySets";
 import type { StudyShelf } from "@fluency-arcade/core/features/study/studyShelf";
 import type { Difficulty } from "@fluency-arcade/core/game/types";
+import {
+  studyAddress,
+  studyDealAddress,
+} from "@fluency-arcade/core/lib/apiAddresses";
 import type { Topic } from "@fluency-arcade/core/packs/topics";
 import { type QueryClient, queryOptions } from "@tanstack/react-query";
 import { randomUUID } from "expo-crypto";
@@ -30,9 +34,6 @@ import { api } from "@/features/account/api";
 import { saveGame } from "@/features/duel/accountSaves";
 
 import { studyShelfKey } from "./studyShelfKey";
-
-const studyPath = (packId: string) =>
-  `/api/packs/${encodeURIComponent(packId)}/study`;
 
 /**
  * The account's study shelf in one pack (#780): every deck the options
@@ -50,9 +51,7 @@ export const studyShelfQuery = (packId: string, deck: FocusSet | null) =>
       focusDeck: StudyDeck | null;
     }> => {
       const json: unknown = await (
-        await api(
-          deck ? `${studyPath(packId)}?deck=${deck}` : studyPath(packId),
-        )
+        await api(studyAddress(packId, deck))
       ).json();
       const shelf = studyShelfFromJson(json);
 
@@ -85,7 +84,7 @@ export async function dealStudy(
   packId: string,
   deal: Deal,
 ): Promise<StudyCard[]> {
-  const response = await api(`${studyPath(packId)}/deal`, {
+  const response = await api(studyDealAddress(packId), {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(deal),
