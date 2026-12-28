@@ -20,15 +20,23 @@ const APP_SCHEME = "fluencyarcade://";
 /** Where Apple's sign-in page posts back from. */
 const APPLE_ORIGIN = "https://appleid.apple.com";
 
-let addressHeader: string | undefined;
+type Host = {
+  /** The header that carries the visitor's address, which repeated sign-in tries are counted by. */
+  addressHeader: string;
+  /** The secret sessions are signed with; throws when there is none. */
+  secret: () => string;
+};
+
+let host: Host | undefined;
 
 /**
- * Called once as an app's server starts, when it isn't `x-forwarded-for`
- * that carries the visitor's address: Better Auth counts repeated sign-in
- * tries by it.
+ * Called once as a server starts that isn't Next.js. Better Auth limits
+ * sign-in tries, refuses its own public secret and hides its error page only
+ * where `NODE_ENV` says production, which Next.js sets as it runs and other
+ * hosts may not: here they are on whatever it says.
  */
-export function setUpAuth(options: { addressHeader: string }) {
-  addressHeader = options.addressHeader;
+export function setUpAuth(options: Host) {
+  host = options;
 }
 
 function create() {
@@ -62,8 +70,11 @@ function create() {
     // Apple returns to the callback with a form POST from its own origin
     // (`form_post`), which Better Auth refuses unless that origin is trusted.
     trustedOrigins: [APP_SCHEME, APPLE_ORIGIN],
-    ...(addressHeader && {
-      advanced: { ipAddress: { ipAddressHeaders: [addressHeader] } },
+    ...(host && {
+      secret: host.secret(),
+      rateLimit: { enabled: true },
+      onAPIError: { errorURL: "/" },
+      advanced: { ipAddress: { ipAddressHeaders: [host.addressHeader] } },
     }),
     // Session reads trust a signed copy of the session in a cookie for up to
     // 5 minutes instead of asking the database each time, so a revoked

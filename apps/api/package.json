@@ -7,7 +7,7 @@
     "node": "26.x"
   },
   "scripts": {
-    "dev": "wrangler dev --env-file ../web/.env.local --port 8787 --var BETTER_AUTH_URL:http://localhost:8787",
+    "dev": "wrangler dev --env-file ../web/.env.local --port 8787 --var BETTER_AUTH_URL:http://localhost:8787 LOCAL_API:true",
     "build": "wrangler deploy --dry-run --minify --outdir dist",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",

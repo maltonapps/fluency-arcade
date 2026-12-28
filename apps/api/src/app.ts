@@ -22,6 +22,7 @@ import * as wordStats from "@fluency-arcade/server/routes/wordStats";
 import { Hono } from "hono";
 import { methodNotAllowed } from "hono/method-not-allowed";
 
+import { authSecret } from "./authSecret.ts";
 import { reportError } from "./reporter.ts";
 
 /** A route's handlers by method, each taking the request and the parts of its address, as both servers call them. */
@@ -60,8 +61,8 @@ const ROUTES: Record<string, Route> = {
   "/api/packs/:packId/words/:itemId/stats": wordStats,
 };
 
-// Cloudflare's own header; a visitor can't send their own value. Without it everyone would share one count of sign-in tries.
-setUpAuth({ addressHeader: "cf-connecting-ip" });
+// The address is in Cloudflare's own header; a visitor can't send their own value. Without it everyone would share one count of sign-in tries.
+setUpAuth({ addressHeader: "cf-connecting-ip", secret: authSecret });
 
 /** The API (ADR 0046): the same answers as today's site at the same addresses, and nothing else. */
 export const app = new Hono();
@@ -73,6 +74,12 @@ app.use(async (c, next) => {
   if (!c.res.headers.has("Cache-Control")) {
     c.header("Cache-Control", "private, no-store");
   }
+});
+
+// Every address refuses without a secret, not only those that read the session.
+app.use(async (_, next) => {
+  authSecret();
+  await next();
 });
 
 app.use(

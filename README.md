@@ -246,9 +246,9 @@ pnpm db:up
 pnpm dev:api
 ```
 
-It listens on http://localhost:8787 and takes its settings from `apps/web/.env.local`, today's site's (Accounts, Local setup), so it uses the same local development database. Emails aren't sent: their links are in its output.
+It listens on http://localhost:8787 and takes its settings from `apps/web/.env.local`, today's site's (Accounts, Local setup), so it uses the same local development database. Only this command runs without a `BETTER_AUTH_SECRET`: anywhere else the API then answers every request with an empty 500. Emails aren't sent: their links are in its output.
 
-`pnpm test:api` runs its checks with Docker running, in about a minute: it starts the browser tests' throwaway database, the Worker (port 8788) and a production build of today's site (port 3389), and compares their answers to every request the phone app makes, then checks that a duel is saved whole and once, that accounts stay apart, and sign-in from sign-up to deletion. Name a file to run one: `pnpm test:api tests/saves.test.mts`. `pnpm build:api` bundles the Worker and prints its size; it uploads nothing.
+`pnpm test:api` runs its checks with Docker running, in about a minute: it starts the browser tests' throwaway database, the built Worker (port 8788), a second one with no sign-in secret (port 8790) and a production build of today's site (port 3389), and compares their answers to every request the phone app makes, then checks that a duel is saved whole and once, that accounts stay apart, sign-in from sign-up to deletion, and sign-in's protections. Name a file to run one: `pnpm test:api tests/saves.test.mts`. `pnpm build:api` bundles the Worker and prints its size; it uploads nothing.
 
 ### New website
 

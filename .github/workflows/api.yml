@@ -38,8 +38,5 @@ jobs:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/setup
 
-      - name: Build the Worker
-        run: pnpm build:api
-
-      - name: Check it against today's site
+      - name: Build the Worker and check it against today's site
         run: pnpm test:api

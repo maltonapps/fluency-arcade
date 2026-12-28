@@ -1,6 +1,6 @@
 /**
  * The API's checks (#1520): starts the browser tests' throwaway database in
- * Docker (ADR 0021), applies the migrations to it, runs the Worker in
+ * Docker (ADR 0021), applies the migrations to it, runs the built Worker in
  * Cloudflare's local runtime and today's site's production build on it, asks
  * both (`tests/`), and removes the database again, even when a check fails.
  * Never reaches Neon's cloud, prod or a Cloudflare account.
@@ -29,6 +29,8 @@ const WEB = join(ROOT, "../web");
 const COMPOSE_FILE = "e2e/compose.yml";
 const API_URL = "http://localhost:8788";
 const SITE_URL = "http://localhost:3389";
+/** A second Worker, given no sign-in secret. */
+const NO_SECRET_URL = "http://localhost:8790";
 
 /** How long a server may take to answer once it is started. */
 const START_WAIT_MS = 60_000;
@@ -48,6 +50,7 @@ const SETTINGS = {
 const logs = mkdtempSync(join(tmpdir(), "api-checks-"));
 const API_LOG = join(logs, "api.log");
 const SITE_LOG = join(logs, "site.log");
+const NO_SECRET_LOG = join(logs, "no-secret.log");
 
 const running = new Set<ChildProcess>();
 
@@ -137,13 +140,13 @@ async function started(server: ChildProcess, url: string, log: string) {
   }
 }
 
-function startApi() {
-  // A file, as `wrangler dev` gives a Worker its settings from one and not from its own environment.
-  const settings = join(logs, "api.env");
+/** Runs the bundle a deploy would upload, as it is. Wrangler gives a Worker its settings from a file. */
+function startApi(url: string, log: string, settings: Record<string, string>) {
+  const file = `${log}.env`;
 
   writeFileSync(
-    settings,
-    Object.entries({ ...SETTINGS, BETTER_AUTH_URL: API_URL })
+    file,
+    Object.entries({ ...settings, BETTER_AUTH_URL: url })
       .map(([name, value]) => `${name}="${value}"\n`)
       .join(""),
   );
@@ -153,12 +156,14 @@ function startApi() {
     [
       "wrangler",
       "dev",
-      `--port=${new URL(API_URL).port}`,
+      "dist/index.js",
+      "--no-bundle",
+      `--port=${new URL(url).port}`,
       "--inspector-port=0",
-      `--env-file=${settings}`,
+      `--env-file=${file}`,
       "--show-interactive-dev-session=false",
     ],
-    { log: API_LOG },
+    { log },
   );
 }
 
@@ -176,11 +181,20 @@ async function check() {
     return 1;
   }
 
-  const api = startApi();
+  if ((await run(ROOT, ["pnpm", "build"])) !== 0) {
+    return 1;
+  }
+
+  const api = startApi(API_URL, API_LOG, SETTINGS);
+  const refusing = startApi(NO_SECRET_URL, NO_SECRET_LOG, {
+    ...SETTINGS,
+    BETTER_AUTH_SECRET: "",
+  });
   const site = startSite();
 
   await Promise.all([
     started(api, API_URL, API_LOG),
+    started(refusing, NO_SECRET_URL, NO_SECRET_LOG),
     started(site, SITE_URL, SITE_LOG),
   ]);
 
@@ -189,11 +203,19 @@ async function check() {
   return run(
     ROOT,
     ["node", "--test", ...(files.length ? files : ["tests/*.test.mts"])],
-    { API_URL, API_LOG, SITE_URL, SITE_LOG },
+    {
+      API_URL,
+      API_LOG,
+      NO_SECRET_URL,
+      NO_SECRET_LOG,
+      SITE_URL,
+      SITE_LOG,
+      BETTER_AUTH_SECRET: SETTINGS.BETTER_AUTH_SECRET,
+    },
   );
 }
 
-for (const url of [API_URL, SITE_URL]) {
+for (const url of [API_URL, NO_SECRET_URL, SITE_URL]) {
   if (await isTaken(url)) {
     console.error(`✗ Something already runs at ${url}: stop it first.`);
     process.exit(1);

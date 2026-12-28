@@ -8,13 +8,19 @@
 import assert from "node:assert/strict";
 import { readdirSync } from "node:fs";
 import { join } from "node:path";
-import { describe, it } from "node:test";
+import { beforeEach, describe, it } from "node:test";
 
 import { getAuth } from "@fluency-arcade/server/auth";
 
 import { app } from "./app.ts";
 
-delete process.env.DATABASE_URL;
+const SECRET = "a placeholder for the unit tests, not a secret";
+
+beforeEach(() => {
+  delete process.env.DATABASE_URL;
+  delete process.env.LOCAL_API;
+  process.env.BETTER_AUTH_SECRET = SECRET;
+});
 
 const NO_STORE = "private, no-store";
 
@@ -88,12 +94,43 @@ describe("an answer", () => {
   });
 });
 
-describe("sign-in's limit on repeated tries", () => {
-  it("counts by the address Cloudflare names", () => {
+describe("without a sign-in secret", () => {
+  for (const path of ["/api/auth/get-session", "/api/duels", "/api/nope"]) {
+    it(`${path} is an empty 500`, async (t) => {
+      const logged = t.mock.method(console, "error", () => {});
+
+      process.env.BETTER_AUTH_SECRET = "";
+
+      const response = await app.request(path);
+
+      assert.equal(response.status, 500);
+      assert.equal(await response.text(), "");
+      assert.match(String(logged.mock.calls[0]?.arguments[0]), /SECRET/);
+    });
+  }
+
+  it("the local command still answers", async () => {
+    delete process.env.BETTER_AUTH_SECRET;
+    process.env.LOCAL_API = "true";
+
+    assert.equal((await app.request("/api/nope")).status, 404);
+  });
+});
+
+describe("sign-in's setup", () => {
+  it("names its secret and its limits itself, whatever NODE_ENV says", () => {
     process.env.DATABASE_URL = "postgresql://nobody@db.invalid/none";
 
-    assert.deepEqual(getAuth().options.advanced, {
-      ipAddress: { ipAddressHeaders: ["cf-connecting-ip"] },
-    });
+    const { secret, rateLimit, onAPIError, advanced } = getAuth().options;
+
+    assert.deepEqual(
+      { secret, rateLimit, onAPIError, advanced },
+      {
+        secret: SECRET,
+        rateLimit: { enabled: true },
+        onAPIError: { errorURL: "/" },
+        advanced: { ipAddress: { ipAddressHeaders: ["cf-connecting-ip"] } },
+      },
+    );
   });
 });

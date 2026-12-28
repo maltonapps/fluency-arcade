@@ -29,6 +29,13 @@ export const API: Server = {
   log: setting("API_LOG"),
 };
 
+/** The Worker with no `BETTER_AUTH_SECRET`. */
+export const NO_SECRET: Server = {
+  name: "the API without a secret",
+  url: setting("NO_SECRET_URL"),
+  log: setting("NO_SECRET_LOG"),
+};
+
 export const SITE: Server = {
   name: "today's site",
   url: setting("SITE_URL"),
@@ -50,9 +57,12 @@ export type Answer = {
   body: string;
 };
 
-/** An address of its own for each client: a production build limits sign-in tries by it. */
-const someAddress = () =>
-  `10.${[1, 2, 3].map(() => randomInt(1, 255)).join(".")}`;
+/** An address of its own for each client, as both servers limit tries by it: today's site reads the first header, the API Cloudflare's. */
+function newVisitor() {
+  const address = `10.${[1, 2, 3].map(() => randomInt(1, 255)).join(".")}`;
+
+  return { "x-forwarded-for": address, "cf-connecting-ip": address };
+}
 
 /** A browser or, with `app`, the installed phone app: it keeps the cookies it is given and sends them back. */
 export class Client {
@@ -63,7 +73,7 @@ export class Client {
   constructor(server: Server, { app = false } = {}) {
     this.server = server;
     this.identity = {
-      "x-forwarded-for": someAddress(),
+      ...newVisitor(),
       ...(app ? { "expo-origin": "fluencyarcade://" } : { origin: server.url }),
     };
   }
@@ -101,7 +111,7 @@ export async function ask(
   server: Server,
   { method = "GET", path, body }: Asked,
   cookie = "",
-  headers: Record<string, string> = {},
+  headers: Record<string, string> = newVisitor(),
 ): Promise<Answer> {
   const response = await fetch(new URL(path, server.url), {
     method,
