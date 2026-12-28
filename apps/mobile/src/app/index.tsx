@@ -15,6 +15,7 @@ import { LevelCheck } from "@/features/level-check/LevelCheck";
 import { playedQuery } from "@/features/level-check/levelQueries";
 import { useLinkedGame } from "@/features/play-link/startLink";
 import { useSettings } from "@/features/settings/SettingsProvider";
+import { WideScreen } from "@/lib/WideScreen";
 
 /** The hub's loading state: the dark grid alone, as every screen has while it loads. */
 const LOADING = <Screen>{null}</Screen>;
@@ -57,7 +58,11 @@ function FirstScreen() {
 
   // packId is null only on the language step; checked again for its type.
   if (screen === "language" || packId == null) {
-    return <LanguageStep />;
+    return (
+      <WideScreen frame="menu">
+        <LanguageStep />
+      </WideScreen>
+    );
   }
 
   if (screen === "loading") {
@@ -69,6 +74,8 @@ function FirstScreen() {
       <LevelCheck packId={packId} place="first" />
     </Suspense>
   ) : (
-    <Hub packId={packId} />
+    <WideScreen frame="menu">
+      <Hub packId={packId} />
+    </WideScreen>
   );
 }
