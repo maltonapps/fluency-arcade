@@ -30,4 +30,47 @@ describe("wideSize", () => {
     assert.equal(wideSize(1024, 768)?.upright, false);
     assert.equal(wideSize(1200, 1600)?.upright, false);
   });
+
+  it("steps a menu page as the website's --s-menu does", () => {
+    const step = (width: number, height: number) =>
+      wideSize(width, height, "menu")?.s;
+
+    assert.equal(step(1024, 768), 1);
+    assert.equal(step(768, 1024), 1.15);
+    assert.equal(step(1280, 759), 1);
+    assert.equal(step(1280, 800), 1.25);
+    assert.equal(step(1440, 900), 1.25);
+    assert.equal(step(1920, 1080), 1.5);
+    assert.equal(step(2560, 1440), 1.8);
+  });
+
+  it("caps a menu page's frame lower on a tablet, and lower still upright", () => {
+    const widest = (width: number, height: number) =>
+      wideSize(width, height, "menu")?.frame.maxWidth;
+
+    assert.equal(widest(1280, 800), 1232);
+    assert.equal(widest(1199, 800), 1140);
+    assert.equal(widest(1199, 1600), 696);
+  });
+
+  it("caps the Wordbook's frame lower on a desktop alone", () => {
+    const widest = (width: number, height: number) =>
+      wideSize(width, height, "wordbook")?.frame.maxWidth;
+
+    assert.equal(widest(1280, 800), 1144);
+    assert.equal(widest(1199, 800), 1140);
+    assert.equal(widest(1199, 1600), 696);
+    assert.equal(wideSize(1920, 1080, "wordbook")?.s, 1.5);
+  });
+
+  it("has a short bar while the page leaves a title less than 720 pixels", () => {
+    const short = (width: number, height: number) =>
+      wideSize(width, height, "menu")?.shortBar;
+
+    assert.equal(short(799, 600), true);
+    assert.equal(short(800, 600), false);
+    // An upright tablet: its margins are larger, at a larger step.
+    assert.equal(short(768, 1024), true);
+    assert.equal(short(1024, 1366), false);
+  });
 });

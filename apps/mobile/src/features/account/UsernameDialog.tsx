@@ -10,12 +10,13 @@ import { useTranslations } from "use-intl";
 
 import { PixelButton } from "@/components/ui/PixelButton";
 import { PixelDialog } from "@/components/ui/PixelDialog";
-import { SLOP_44 } from "@/lib/tapSlop";
 import { useInFlight } from "@/lib/useInFlight";
-import { BORDER, colors, fonts } from "@/theme/theme";
+import { useWide } from "@/lib/WideScreen";
+import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 
 import { accountStyles } from "./accountStyles";
 import { api } from "./api";
+import { DialogCancel } from "./DialogCancel";
 
 /** Saves the account's username through the server's username route: null once saved, else why not. */
 async function changeUsername(
@@ -52,6 +53,7 @@ export function UsernameDialog({
   onClose: () => void;
 }) {
   const t = useTranslations();
+  const wide = useWide();
   const [typed, setTyped] = useState(username);
   const { busy: saving, start, stop } = useInFlight<true>();
   const [failure, setFailure] = useState<UsernameFailure | null>(null);
@@ -72,7 +74,11 @@ export function UsernameDialog({
   };
 
   return (
-    <PixelDialog title={t("account.username.title")} onClose={onClose}>
+    <PixelDialog
+      title={t("account.username.title")}
+      wideWidth={480}
+      onClose={onClose}
+    >
       <View style={styles.body}>
         <TextInput
           accessibilityLabel={t("account.username.label")}
@@ -95,14 +101,10 @@ export function UsernameDialog({
           </Text>
         )}
         <View style={accountStyles.actions}>
-          <PixelButton
-            variant="quiet"
-            label={t("account.username.cancel")}
+          <DialogCancel
+            of="username"
             disabled={saving != null}
             onPress={onClose}
-            style={accountStyles.outlined}
-            hitSlop={SLOP_44}
-            labelStyle={accountStyles.outlinedLabel}
           />
           <PixelButton
             label={
@@ -112,7 +114,8 @@ export function UsernameDialog({
             }
             disabled={saving != null}
             onPress={() => void save()}
-            labelStyle={styles.saveLabel}
+            style={wide && styles.wideSave}
+            labelStyle={[styles.saveLabel, wide && styles.wideSaveLabel]}
           />
         </View>
       </View>
@@ -134,4 +137,9 @@ const styles = StyleSheet.create({
   },
   problem: { fontFamily: fonts.words, fontSize: 15, color: colors.rivalInk },
   saveLabel: { fontSize: 16 },
+  wideSave: {
+    paddingHorizontal: 26,
+    boxShadow: pixelShadow(4, colors.ink),
+  },
+  wideSaveLabel: { fontSize: 18 },
 });

@@ -19,7 +19,6 @@ import { PixelButton } from "@/components/ui/PixelButton";
 import { PixelDialog } from "@/components/ui/PixelDialog";
 import { ToggleRow } from "@/components/ui/ToggleRow";
 import { usePlayerLang } from "@/features/language/usePlayerLang";
-import { SLOP_44 } from "@/lib/tapSlop";
 import { unlessBusy } from "@/lib/unlessBusy";
 import { useInFlight } from "@/lib/useInFlight";
 import { colors, fonts } from "@/theme/theme";
@@ -27,6 +26,7 @@ import { colors, fonts } from "@/theme/theme";
 import { accountStyles } from "./accountStyles";
 import { api } from "./api";
 import { authClient } from "./authClient";
+import { DialogCancel } from "./DialogCancel";
 
 /** The web's `SpeakingIcon`: a pixel head in profile, and its speech in gold. */
 const HEAD_ROWS = [
@@ -131,14 +131,10 @@ function PlayerLangDialog({
           </Text>
         )}
         <View style={accountStyles.actions}>
-          <PixelButton
-            variant="quiet"
-            label={t("account.playerLang.cancel")}
+          <DialogCancel
+            of="playerLang"
             disabled={saving != null}
             onPress={onClose}
-            style={accountStyles.outlined}
-            hitSlop={SLOP_44}
-            labelStyle={accountStyles.outlinedLabel}
           />
           <PixelButton
             label={

@@ -7,6 +7,7 @@ import { useTranslations } from "use-intl";
 import { Screen } from "@/components/Screen";
 import { PixelButton } from "@/components/ui/PixelButton";
 import { DuelFrame, HudRow } from "@/features/duel/DuelFrame";
+import { useKey } from "@/lib/useKey";
 import { colors, fonts } from "@/theme/theme";
 
 import { LineSquares } from "./LineSquares";
@@ -41,6 +42,8 @@ export function ListenScreen({
   const t = useTranslations();
   const listen = useSceneListen(scene, target);
   const { mark } = useStorySteps();
+
+  useKey("Escape", onBack);
 
   // Only while it is in view: left open under another screen, it would tick the step of a course chosen there.
   useFocusEffect(() => {

@@ -1,6 +1,5 @@
+import { arrowTarget } from "@fluency-arcade/core/lib/arrowFocus";
 import { type RefObject, useEffect } from "react";
-
-import { arrowTarget } from "./arrowFocus";
 
 /** What the arrow keys move between, unless a screen names its own. */
 const CONTROLS = "button, a[href]";

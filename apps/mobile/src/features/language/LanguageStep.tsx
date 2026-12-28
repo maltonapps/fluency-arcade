@@ -4,6 +4,7 @@ import { useState } from "react";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
+import { PageBack } from "@/components/PageBack";
 import { Screen } from "@/components/Screen";
 import { PixelButton } from "@/components/ui/PixelButton";
 import { authClient } from "@/features/account/authClient";
@@ -94,13 +95,7 @@ function Step({ withBack, courses }: { withBack: boolean; courses: string[] }) {
       {(withBack || signedIn) && (
         <View style={styles.top}>
           {withBack && (
-            <PixelButton
-              variant="quiet"
-              label="<"
-              accessibilityLabel={t("nav.backAria")}
-              onPress={() => goBack(router, "/")}
-              style={styles.back}
-            />
+            <PageBack onPress={() => goBack(router, "/")} style={styles.back} />
           )}
           {signedIn && <PlayerLangButton style={styles.playerLang} />}
         </View>

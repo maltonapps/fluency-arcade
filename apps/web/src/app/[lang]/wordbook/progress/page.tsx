@@ -1,3 +1,4 @@
+import { premiumHref } from "@fluency-arcade/core/features/premium/premiumBack";
 import { breakdownsOf } from "@fluency-arcade/core/features/progress-page/breakdown";
 import {
   offeredIds,
@@ -21,7 +22,6 @@ import { InScreen } from "@/components/InScreen";
 import { AreaFallback } from "@/components/ScreenFallbacks";
 import { shownPackId } from "@/features/language/packCookie";
 import { readChosenPack } from "@/features/language/server/chosenPack";
-import { premiumHref } from "@/features/premium/premiumBack";
 import { loadStatsLock } from "@/features/premium/server/data/statsLockPage";
 import { BreakdownCards } from "@/features/progress-page/BreakdownCards";
 import { BreakdownTable } from "@/features/progress-page/BreakdownTable";

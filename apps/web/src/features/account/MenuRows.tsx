@@ -3,6 +3,7 @@ import {
   menuDaily,
 } from "@fluency-arcade/core/features/daily/daily";
 import { CROWN_ART } from "@fluency-arcade/core/features/premium/premiumArt";
+import { premiumHref } from "@fluency-arcade/core/features/premium/premiumBack";
 import * as Sentry from "@sentry/nextjs";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
@@ -16,7 +17,6 @@ import { LanguageIcon } from "../../components/icons/LanguageIcon";
 import { PixelPicture } from "../../components/icons/PixelPicture";
 import { useScreenAccount } from "../../components/ScreenAccount";
 import { MenuItem } from "../../components/ui/Menu";
-import { premiumHref } from "../premium/premiumBack";
 import { LinkedTick } from "./LinkedTick";
 
 import a from "./account.module.css";

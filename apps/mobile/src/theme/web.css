@@ -74,3 +74,14 @@ input[data-unseen]:focus-visible {
     --s-fit: 0.8;
   }
 }
+
+/* A desktop dialog's backdrop, as the website's (`ui.module.css`, .overlay). */
+[data-dialog-backdrop] {
+  backdrop-filter: blur(4px);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  [data-dialog-backdrop] {
+    backdrop-filter: none;
+  }
+}
