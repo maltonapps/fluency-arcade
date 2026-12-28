@@ -1,5 +1,5 @@
 import type { ProgressSquare } from "@fluency-arcade/core/game/progressSquares";
-import { StyleSheet, View } from "react-native";
+import { type StyleProp, StyleSheet, View, type ViewStyle } from "react-native";
 
 import { colors } from "@/theme/theme";
 
@@ -14,20 +14,22 @@ const SQUARE_COLOR: Record<LineSquare, string> = {
   toCome: colors.track,
 };
 
-/** One square per line of the scene (boards St57BListen, St57BEasy, St57BOver). */
+/** One square per line of the scene (boards St57BListen, St57BEasy, St57BOver), or per word of a training's set. */
 export function LineSquares({
   states,
   label,
+  style,
 }: {
   states: readonly LineSquare[];
   label: string;
+  style?: StyleProp<ViewStyle>;
 }) {
   return (
     <View
       accessible
       accessibilityRole="image"
       accessibilityLabel={label}
-      style={styles.squares}
+      style={[styles.squares, style]}
     >
       {/* Index keys: fixed while shown, one square per line of the scene. */}
       {states.map((state, i) => (
