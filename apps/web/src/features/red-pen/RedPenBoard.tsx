@@ -3,12 +3,12 @@
 import { FUSE_SEGMENTS } from "@fluency-arcade/core/config/game";
 import type { RedPenState } from "@fluency-arcade/core/features/red-pen/redPenRun";
 import { missesOf } from "@fluency-arcade/core/game/duel";
+import { LangSpan } from "@fluency-arcade/web-ui/components/LangSpan.tsx";
 import { useTranslations } from "next-intl";
 import type { CSSProperties } from "react";
 
 import { ArcadeCountdown } from "@/features/duel/ArcadeCountdown";
 
-import { LangSpan } from "../../components/LangSpan";
 import { PenTiles } from "./PenTiles";
 
 import game from "../duel/game.module.css";

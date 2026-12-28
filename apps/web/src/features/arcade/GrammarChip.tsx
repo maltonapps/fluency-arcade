@@ -3,11 +3,11 @@ import type {
   GrammarItem,
   LanguagePack,
 } from "@fluency-arcade/core/packs/types";
+import { LangSpan } from "@fluency-arcade/web-ui/components/LangSpan.tsx";
 import { useTranslations } from "next-intl";
 import { use } from "react";
 
 import { GrammarForm } from "../../components/GrammarForm";
-import { LangSpan } from "../../components/LangSpan";
 import { Button } from "../../components/ui/Button";
 import { FocusStart } from "../duel/ReadyStart";
 

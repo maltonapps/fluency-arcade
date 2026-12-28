@@ -3,10 +3,10 @@ import type { TroubleWord } from "@fluency-arcade/core/features/wordbook/trouble
 import { langText, mainMeaning } from "@fluency-arcade/core/game/types";
 import { findItem } from "@fluency-arcade/core/packs/index";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
+import { LangSpan } from "@fluency-arcade/web-ui/components/LangSpan.tsx";
 import { useTranslations } from "next-intl";
 import { useId } from "react";
 
-import { LangSpan } from "../../components/LangSpan";
 import { LockedTrouble } from "./LockedFindings";
 
 import f from "./findings.module.css";

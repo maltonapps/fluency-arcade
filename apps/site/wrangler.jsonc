@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "fluency-arcade-site",
+  "main": "./src/worker.ts",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+  // A prerendered page is a file at <address>/index.html; without this its address redirects to one with a slash at the end.
+  "assets": { "html_handling": "drop-trailing-slash" },
+  "vars": {
+    // The live website: canonical addresses and the sitemap name it, and only it lets search engines in.
+    "SITE_URL": "https://www.fluencyarcade.com",
+    // The game app, where PLAY leads.
+    "PLAY_URL": "https://play.fluencyarcade.com",
+  },
+}

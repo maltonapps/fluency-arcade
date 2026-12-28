@@ -14,7 +14,7 @@ import { INTL_TIME_ZONE } from "@/i18n/interfaceLang";
 
 import styles from "@/features/duel/game.module.css";
 
-import "./globals.css";
+import "@fluency-arcade/web-ui/globals.css";
 
 function Message() {
   const t = useTranslations();

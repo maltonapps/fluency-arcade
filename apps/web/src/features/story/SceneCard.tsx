@@ -3,11 +3,11 @@
 import type { SceneState } from "@fluency-arcade/core/features/story/sceneList";
 import { langText } from "@fluency-arcade/core/game/types";
 import type { Scene } from "@fluency-arcade/core/packs/types";
+import { LangSpan } from "@fluency-arcade/web-ui/components/LangSpan.tsx";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 
 import { LockIcon } from "../../components/icons/LockIcon";
-import { LangSpan } from "../../components/LangSpan";
 import { useMenuScreen } from "../../components/MenuScreen";
 import { Button } from "../../components/ui/Button";
 import { LockedLink } from "../premium/LockedLink";

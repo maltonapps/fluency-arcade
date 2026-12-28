@@ -1,0 +1,35 @@
+/* A Red pen sentence as small chalk tiles: HOW TO PLAY's steps and the Learn page's sample. */
+
+/* The board's colours, for the game too. */
+.boardColours {
+  --slate: #2f6b4f;
+  --tile: #3b7f5f;
+  --tile-edge: #24543e;
+  --chalk: var(--board);
+}
+
+.picture {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  align-items: center;
+  justify-content: center;
+  padding: 3px;
+  font-family: var(--font-words);
+  font-size: calc(9px * var(--s));
+  line-height: 1.2;
+  color: var(--chalk);
+  background: var(--slate);
+}
+
+.pictureTile {
+  padding: 0 3px;
+  white-space: nowrap;
+  background: var(--tile);
+  box-shadow: 0 1px 0 var(--tile-edge);
+}
+
+.pictureRinged {
+  outline: 2px solid var(--rival);
+  outline-offset: 1px;
+}

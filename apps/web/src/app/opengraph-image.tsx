@@ -2,10 +2,10 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
 import { DEFAULT_INTERFACE_LANG } from "@fluency-arcade/core/i18n/interfaceLangs";
+import { SHARE_CARD } from "@fluency-arcade/web-ui/lib/seo.ts";
 import { ImageResponse } from "next/og";
 
 import { siteCopy } from "@/config/site";
-import { SHARE_CARD } from "@/lib/seo";
 
 /**
  * The share card for every page (link previews, Open Graph and Twitter/X):

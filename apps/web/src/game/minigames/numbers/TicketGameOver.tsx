@@ -11,11 +11,14 @@ import {
 } from "@fluency-arcade/core/game/minigames/numbers/numberPrompts";
 import { travellerAt } from "@fluency-arcade/core/game/minigames/numbers/ticketOffice";
 import type { PlayedRound } from "@fluency-arcade/core/game/types";
+import {
+  LangSpan,
+  wordBreakStyle,
+} from "@fluency-arcade/web-ui/components/LangSpan.tsx";
 import { useTranslations } from "next-intl";
 import { useId } from "react";
 
 import { TickIcon } from "@/components/icons/MarkIcons";
-import { LangSpan, wordBreakStyle } from "@/components/LangSpan";
 import { Stik } from "@/features/coach/Stik.tsx";
 import { NewBest } from "@/features/duel/NewBest";
 import { MissLine } from "@/features/duel/ReviewList";

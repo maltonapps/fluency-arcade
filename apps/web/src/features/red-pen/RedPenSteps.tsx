@@ -1,11 +1,10 @@
 import { samplePenRound } from "@fluency-arcade/core/features/red-pen/redPenRounds";
 import type { Difficulty } from "@fluency-arcade/core/game/types";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
+import { PenPicture } from "@fluency-arcade/web-ui/features/red-pen/PenPicture.tsx";
 import { useTranslations } from "next-intl";
 
 import { HowToStep } from "@/components/HowToParts";
-
-import { PenPicture } from "./PenPicture";
 
 import tm from "@/components/title.module.css";
 

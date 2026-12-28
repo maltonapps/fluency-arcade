@@ -9,11 +9,14 @@ import { missedStudyIds } from "@fluency-arcade/core/features/study/studySets";
 import { missesOf, padScore } from "@fluency-arcade/core/game/duel";
 import type { Miss, Round } from "@fluency-arcade/core/game/types";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
+import {
+  LangSpan,
+  wordBreakStyle,
+} from "@fluency-arcade/web-ui/components/LangSpan.tsx";
 import { useTranslations } from "next-intl";
 import { useId } from "react";
 
 import { CrossIcon, TickIcon } from "../../components/icons/MarkIcons";
-import { LangSpan, wordBreakStyle } from "../../components/LangSpan";
 import { GameOverCoach } from "../coach/GameOverCoach";
 import { duelCoachGame } from "../duel/duelCoachGame";
 import { GameOverPanel } from "../duel/GameOverPanel";

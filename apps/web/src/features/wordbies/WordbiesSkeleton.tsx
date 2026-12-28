@@ -1,6 +1,5 @@
 import { initialWordbies } from "@fluency-arcade/core/features/wordbies/wordbies";
-
-import type { Translator } from "@/i18n/translator";
+import type { Translator } from "@fluency-arcade/web-ui/i18n/translator.ts";
 
 import { Skeleton } from "../../components/Skeleton";
 import { ModeBarSkeleton } from "../duel/DuelSkeleton";

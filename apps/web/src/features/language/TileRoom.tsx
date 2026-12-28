@@ -1,9 +1,9 @@
 import { INTERFACE_LANG_CODES } from "@fluency-arcade/core/i18n/interfaceLangs";
 import { coursesFor, getPackShell } from "@fluency-arcade/core/packs/index";
+import { packVars } from "@fluency-arcade/web-ui/components/packVars.ts";
 import type { ReactNode } from "react";
 
 import { PackFlag } from "../../components/PackFlag";
-import { packVars } from "../../components/packVars";
 
 import n from "../../components/nav.module.css";
 import u from "../../components/ui/ui.module.css";

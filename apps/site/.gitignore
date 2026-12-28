@@ -1,0 +1,5 @@
+# React Router's build and route types, Wrangler's local state and its generated types.
+build/
+.react-router/
+.wrangler/
+worker-configuration.d.ts

@@ -6,15 +6,18 @@ import {
 import { ticketHowToSteps } from "@fluency-arcade/core/game/minigames/numbers/ticketOffice";
 import { HAS_CONTENT } from "@fluency-arcade/core/game/minigames/shared/content";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
+import {
+  LangSpan,
+  wordBreakStyle,
+} from "@fluency-arcade/web-ui/components/LangSpan.tsx";
+import { numberSayer } from "@fluency-arcade/web-ui/game/minigames/numbers/sayNumber.ts";
 import { useTranslations } from "next-intl";
 
 import { HowToStep } from "@/components/HowToParts";
-import { LangSpan, wordBreakStyle } from "@/components/LangSpan";
 
 import { ListenIcon } from "../../../components/icons/ListenIcon";
 import type { Minigame, ShowcaseProps } from "../../types";
 import { Cells } from "./AnswerBoxes";
-import { numberSayer } from "./sayNumber";
 import { TicketResult, ticketReview } from "./TicketGameOver";
 import { TicketOffice } from "./TicketOffice";
 

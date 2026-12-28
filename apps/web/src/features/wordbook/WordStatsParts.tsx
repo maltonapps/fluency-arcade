@@ -6,10 +6,10 @@ import {
   targetText,
 } from "@fluency-arcade/core/game/types";
 import type { Item, PackShell } from "@fluency-arcade/core/packs/types";
+import { LangSpan } from "@fluency-arcade/web-ui/components/LangSpan.tsx";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
-import { LangSpan } from "../../components/LangSpan";
 import { MissCross } from "./GameMarker";
 import { LabelTag } from "./LabelTag";
 import { LastSeen } from "./PlayerDay";

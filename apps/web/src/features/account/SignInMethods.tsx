@@ -5,11 +5,11 @@ import {
   type ProviderId,
   type SignInMethod,
 } from "@fluency-arcade/core/features/account/providers";
+import type { Translator } from "@fluency-arcade/web-ui/i18n/translator.ts";
 import { useTranslations } from "next-intl";
 import { useId } from "react";
 
 import type { LinkResult } from "@/features/account/useAccount";
-import type { Translator } from "@/i18n/translator";
 
 import { ProviderMark } from "../../components/icons/ProviderMark";
 import { useScreenAccount } from "../../components/ScreenAccount";

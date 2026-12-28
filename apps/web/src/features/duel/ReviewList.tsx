@@ -1,5 +1,10 @@
 import { reviewAsked } from "@fluency-arcade/core/game/duel";
 import type { Miss, Round } from "@fluency-arcade/core/game/types";
+import {
+  LangSpan,
+  wordBreakStyle,
+  WordWithReading,
+} from "@fluency-arcade/web-ui/components/LangSpan.tsx";
 import { useTranslations } from "next-intl";
 
 import {
@@ -7,11 +12,6 @@ import {
   CrossIcon,
   TickIcon,
 } from "../../components/icons/MarkIcons";
-import {
-  LangSpan,
-  wordBreakStyle,
-  WordWithReading,
-} from "../../components/LangSpan";
 
 import game from "./game.module.css";
 import styles from "./gameOver.module.css";

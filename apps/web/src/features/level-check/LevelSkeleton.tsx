@@ -8,9 +8,9 @@ import {
   type WhereAnswer,
 } from "@fluency-arcade/core/features/level-check/levelCheck";
 import type { PackShell } from "@fluency-arcade/core/packs/types";
+import { packVars } from "@fluency-arcade/web-ui/components/packVars.ts";
 import { getTranslations } from "next-intl/server";
 
-import { packVars } from "../../components/packVars";
 import { Bar, Skeleton } from "../../components/Skeleton";
 import { ScriptTileContent } from "./ScriptTileContent";
 

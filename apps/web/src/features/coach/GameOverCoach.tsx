@@ -9,6 +9,7 @@ import {
 } from "@fluency-arcade/core/features/coach/gameOverTip";
 import type { MinigameId } from "@fluency-arcade/core/game/minigames/shared/ids";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
+import type { Translator } from "@fluency-arcade/web-ui/i18n/translator.ts";
 import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
@@ -16,7 +17,6 @@ import type { ReactNode } from "react";
 
 import { gameOverReadsQuery } from "@/features/coach/gameOverReads";
 import type { DailyLoad } from "@/features/daily/useDailyStatus";
-import type { Translator } from "@/i18n/translator";
 
 import { BookIcon } from "../../components/icons/BookIcon";
 import { Button } from "../../components/ui/Button";

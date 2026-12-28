@@ -1,3 +1,4 @@
+import { indexedMetadata } from "@fluency-arcade/web-ui/lib/seo.ts";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
@@ -8,7 +9,6 @@ import { Skeleton } from "@/components/Skeleton";
 import { siteCopy } from "@/config/site";
 import { ArcadeCards } from "@/features/arcade/ArcadeCards";
 import { AreaScreen } from "@/features/hub/AreaScreen";
-import { indexedMetadata } from "@/lib/seo";
 import { loadScreen } from "@/server/data/screen";
 
 export async function generateMetadata(): Promise<Metadata> {

@@ -5,10 +5,13 @@ import {
   targetText,
 } from "@fluency-arcade/core/game/types";
 import type { PackShell } from "@fluency-arcade/core/packs/types";
+import {
+  LangSpan,
+  wordBreakStyle,
+} from "@fluency-arcade/web-ui/components/LangSpan.tsx";
 import { useTranslations } from "next-intl";
 
 import { SpeakerIcon } from "../../components/icons/SpeakerIcon";
-import { LangSpan, wordBreakStyle } from "../../components/LangSpan";
 import { Button } from "../../components/ui/Button";
 
 import l from "./dailyLearn.module.css";

@@ -5,6 +5,7 @@ import {
   type Training,
 } from "@fluency-arcade/core/features/training/training";
 import { rightAtLastWords } from "@fluency-arcade/core/features/training/trainingCards";
+import { packVars } from "@fluency-arcade/web-ui/components/packVars.ts";
 import { useRouter } from "next/navigation";
 import {
   createContext,
@@ -15,7 +16,6 @@ import {
   useTransition,
 } from "react";
 
-import { packVars } from "@/components/packVars";
 import { PortalRoot } from "@/components/ui/PortalRoot";
 import { useWordLevel } from "@/features/arcade/arcadeBook";
 import { duelsSent } from "@/features/duel/history";

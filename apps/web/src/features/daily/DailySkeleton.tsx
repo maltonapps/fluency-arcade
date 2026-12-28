@@ -1,6 +1,5 @@
 import { DAILY_ITEMS } from "@fluency-arcade/core/config/game";
-
-import type { Translator } from "@/i18n/translator";
+import type { Translator } from "@fluency-arcade/web-ui/i18n/translator.ts";
 
 import { Skeleton } from "../../components/Skeleton";
 import { DailyTopBar } from "./DailyBar";

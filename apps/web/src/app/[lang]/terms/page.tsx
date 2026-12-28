@@ -1,4 +1,5 @@
 import { GAME_NAME } from "@fluency-arcade/core/config/game";
+import { indexedMetadata } from "@fluency-arcade/web-ui/lib/seo.ts";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
@@ -6,7 +7,6 @@ import type { ReactNode } from "react";
 
 import { OPERATOR, siteCopy } from "@/config/site";
 import { LegalScreen } from "@/features/legal/LegalScreen";
-import { indexedMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations();

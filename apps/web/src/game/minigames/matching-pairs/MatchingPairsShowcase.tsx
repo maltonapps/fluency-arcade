@@ -3,10 +3,10 @@ import {
   sampleBoard,
 } from "@fluency-arcade/core/game/minigames/matching-pairs/matchingPairsRounds";
 import type { MatchBoard } from "@fluency-arcade/core/game/types";
+import { wordBreakStyle } from "@fluency-arcade/web-ui/components/LangSpan.tsx";
 import { useTranslations } from "next-intl";
 
 import { HowToStep, PreviewFuse } from "@/components/HowToParts";
-import { wordBreakStyle } from "@/components/LangSpan";
 
 import type { ShowcaseProps } from "../../types";
 

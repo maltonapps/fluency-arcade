@@ -1,4 +1,4 @@
-import type { Translator } from "@/i18n/translator";
+import type { Translator } from "@fluency-arcade/web-ui/i18n/translator.ts";
 
 import { ChevronIcon } from "../../components/icons/ChevronIcon";
 import { SpeakerIcon } from "../../components/icons/SpeakerIcon";

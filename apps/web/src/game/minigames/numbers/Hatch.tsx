@@ -8,9 +8,12 @@ import {
   travellerFace,
 } from "@fluency-arcade/core/game/minigames/numbers/ticketOffice";
 import type { LangText, NumberKind } from "@fluency-arcade/core/game/types";
+import {
+  LangSpan,
+  wordBreakStyle,
+} from "@fluency-arcade/web-ui/components/LangSpan.tsx";
 import { useTranslations } from "next-intl";
 
-import { LangSpan, wordBreakStyle } from "@/components/LangSpan";
 import { Button } from "@/components/ui/Button";
 
 import { ListenIcon } from "../../../components/icons/ListenIcon";

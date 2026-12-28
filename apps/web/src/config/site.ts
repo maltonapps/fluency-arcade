@@ -1,10 +1,10 @@
 import { GAME_NAME } from "@fluency-arcade/core/config/game";
 import type { InterfaceLang } from "@fluency-arcade/core/i18n/interfaceLangs";
 import { coursesFor } from "@fluency-arcade/core/packs/index";
+import { seoCopy } from "@fluency-arcade/web-ui/lib/seo.ts";
 import { getLocale, getTranslations } from "next-intl/server";
 
 import { operatorFrom } from "@/features/legal/operator";
-import { seoCopy } from "@/lib/seo";
 
 import "server-only";
 

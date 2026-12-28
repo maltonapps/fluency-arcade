@@ -3,10 +3,10 @@
 import { ROAD_SIGNS } from "@fluency-arcade/core/config/roadSigns";
 import type { RoadSignsState } from "@fluency-arcade/core/features/road-signs/roadSigns";
 import type { PackShell } from "@fluency-arcade/core/packs/types";
+import { LangSpan } from "@fluency-arcade/web-ui/components/LangSpan.tsx";
 import { useFormatter, useTranslations } from "next-intl";
 import type { CSSProperties } from "react";
 
-import { LangSpan } from "@/components/LangSpan";
 import { ArcadeCountdown } from "@/features/duel/ArcadeCountdown";
 
 import { FeedbackBand } from "../duel/FeedbackBand";
