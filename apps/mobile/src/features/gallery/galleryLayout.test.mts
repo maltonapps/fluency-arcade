@@ -31,6 +31,12 @@ describe("galleryLayout", () => {
     assert.equal(galleryLayout({ width: 1280, scale: 2 }).cell, 12);
   });
 
+  it("sets STUDY closer in a phone's frames, not in a tablet's two", () => {
+    assert.equal(galleryLayout({ width: 320, scale: 3 }).closeStudy, true);
+    assert.equal(galleryLayout({ width: 430, scale: 3 }).closeStudy, true);
+    assert.equal(galleryLayout({ width: 768, scale: 2 }).closeStudy, false);
+  });
+
   it("fits every width from 300 to 1366, each picture pixel a whole number of device pixels", () => {
     for (const scale of SCALES) {
       for (let width = 300; width <= 1366; width++) {

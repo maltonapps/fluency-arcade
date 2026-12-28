@@ -45,9 +45,13 @@ export const galleryStyles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    gap: 8,
+    // At a phone's largest text sizes `+n` goes under STUDY rather than past the frame.
+    flexWrap: "wrap",
+    columnGap: 4,
   },
   study: { minHeight: 44, paddingHorizontal: 14, paddingVertical: 0 },
   studyLabel: { fontFamily: fonts.pixelBold, fontSize: 14 },
+  closeStudy: { paddingHorizontal: 6 },
+  closeLabel: { letterSpacing: 1 },
   block: { backgroundColor: colors.squareFaint },
 });

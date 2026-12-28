@@ -81,6 +81,8 @@ const styles = StyleSheet.create({
   // Wraps beside the ×, which stays in the head on a narrow phone.
   title: {
     flexShrink: 1,
+    // A title of two lines keeps clear of the border; one is no taller than the ×.
+    paddingVertical: 8,
     fontFamily: fonts.pixelBold,
     fontSize: 20,
     letterSpacing: 3,

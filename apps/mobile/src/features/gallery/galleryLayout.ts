@@ -35,6 +35,9 @@ const STEPS = [
 /** Narrower than every step. */
 const LEAST = { columns: 2, cell: 6, text: 11, gap: 8, rowGap: 24 } as const;
 
+/** Up to this size of text a frame is a phone's: STUDY is set closer, so the longest (ESTUDIAR) leaves `+256` its room beside it. */
+const CLOSE_TEXT = 12;
+
 /** From this much width the language and the pictures done share a line. */
 const HEAD_ROW = 552;
 
@@ -57,6 +60,7 @@ export function galleryLayout({
     text: step.text,
     gap: step.gap,
     rowGap: step.rowGap,
+    closeStudy: step.text <= CLOSE_TEXT,
     headRow: room >= HEAD_ROW,
   };
 }

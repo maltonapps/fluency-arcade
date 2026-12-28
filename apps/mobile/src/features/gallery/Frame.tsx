@@ -79,7 +79,12 @@ export function Frame({
       </Pressable>
       <FrameText name={name} at={at} text={layout.text} />
       <View style={g.studyRow}>
-        <StudyTopic name={name} quiet onPress={onStudy} />
+        <StudyTopic
+          name={name}
+          quiet
+          close={layout.closeStudy}
+          onPress={onStudy}
+        />
         {fresh > 0 && (
           <Text
             accessibilityLabel={t("gallery.freshAria", { n: fresh })}
