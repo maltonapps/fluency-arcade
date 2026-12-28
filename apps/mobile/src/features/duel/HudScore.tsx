@@ -2,7 +2,6 @@ import { RULES } from "@fluency-arcade/core/config/game";
 import { type DuelState, padScore } from "@fluency-arcade/core/game/duel";
 import { useState } from "react";
 import {
-  Animated,
   type StyleProp,
   StyleSheet,
   Text,
@@ -11,14 +10,13 @@ import {
 } from "react-native";
 import { useTranslations } from "use-intl";
 
-import { keyframes } from "@/lib/pixelSteps";
-import { useReduceMotion } from "@/lib/useReduceMotion";
-import { useSpriteClock } from "@/lib/useSpriteClock";
 import { useTablet } from "@/lib/useTablet";
 import { colors, fonts } from "@/theme/theme";
 
+import { PointsTag } from "./PointsTag";
+
 /**
- * The HUD's right end: a daily's or practice's tag, the best line, and the
+ * The HUD's right end: a daily's, training's or practice's tag, the best line, and the
  * score with the points just scored (or an arcade `combo`) beside it.
  * On a phone the lines sit beside the score, smaller (round 74's score, 26),
  * with the points or combo on a small row under them, so the HUD stays one
@@ -37,6 +35,12 @@ export function HudScore({
   const tablet = useTablet();
   const bestStyle = tablet ? styles.best : [styles.best, styles.phoneBest];
   const { outcome, phase, score, fxKey } = state;
+  const kind =
+    state.dailyTotal != null
+      ? t("daily.tag")
+      : state.training != null
+        ? t("training.title")
+        : state.practice && t("practice.tag");
   // The points just scored, shown by the score while the outcome holds.
   const scored =
     phase === "resolving" && outcome?.reason === "correct"
@@ -59,7 +63,7 @@ export function HudScore({
         <PointsTag
           key={fxKey}
           label={t("pointsLabel", { points: scored })}
-          phone={!tablet}
+          style={!tablet && styles.phoneTag}
         />
       )}
     </>
@@ -68,10 +72,7 @@ export function HudScore({
   return (
     <View style={[styles.scoreBox, !tablet && styles.phoneScoreBox]}>
       <View style={styles.lines}>
-        {state.dailyTotal != null && (
-          <Text style={bestStyle}>{t("daily.tag")}</Text>
-        )}
-        {state.practice && <Text style={bestStyle}>{t("practice.tag")}</Text>}
+        {kind && <Text style={bestStyle}>{kind}</Text>}
         <BestLine
           state={state}
           arcade={arcade}
@@ -150,34 +151,6 @@ function BestLine({
   return best && <Text style={style}>{best}</Text>;
 }
 
-/** The web's `tagIn`: 240 ms, rising 8 points into view in 3 steps. */
-const TAG_IN = { ms: 240, ...keyframes([0, 1], 3) };
-
-/** The points just scored, arriving beside the score; mounted afresh for each outcome. */
-function PointsTag({ label, phone }: { label: string; phone: boolean }) {
-  const still = useReduceMotion();
-  const clock = useSpriteClock({
-    ms: TAG_IN.ms,
-    easing: TAG_IN.easing,
-    still,
-    once: true,
-    rest: "end",
-  });
-  const { inputRange } = TAG_IN;
-  const arriving = {
-    opacity: clock.interpolate({ inputRange, outputRange: [0, 1] }),
-    transform: [
-      { translateY: clock.interpolate({ inputRange, outputRange: [8, 0] }) },
-    ],
-  };
-
-  return (
-    <Animated.Text style={[styles.points, phone && styles.phoneTag, arriving]}>
-      {label}
-    </Animated.Text>
-  );
-}
-
 const styles = StyleSheet.create({
   scoreBox: {
     flexShrink: 1,
@@ -200,14 +173,6 @@ const styles = StyleSheet.create({
   unreadInline: { color: colors.board },
   phoneBest: { fontSize: 11, lineHeight: 12 },
   scoreRow: { flexDirection: "row", alignItems: "center", gap: 10 },
-  points: {
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-    fontFamily: fonts.pixelBold,
-    fontSize: 20,
-    color: colors.ink,
-    backgroundColor: colors.player,
-  },
   // An arcade game's combo beside the score, from two right in a row.
   combo: {
     paddingHorizontal: 6,

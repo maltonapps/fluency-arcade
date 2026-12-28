@@ -6,15 +6,16 @@ import { useTranslations } from "use-intl";
 import { Screen } from "@/components/Screen";
 import { PixelArt } from "@/components/ui/PixelArt";
 import { AccountCorner } from "@/features/account/AccountCorner";
-import { DailyCard } from "@/features/daily/DailyCard";
 import { LessonsIcon } from "@/features/lessons/LessonsIcon";
 import { StoryHubCard } from "@/features/story/StoryHubCard";
+import { DailyCards } from "@/features/training/DailyCards";
 import { BookArt } from "@/features/wordbook/BookArt";
 import { colors } from "@/theme/theme";
 
 import logoBar from "../../../assets/brand/logoBar.png";
 import { HalfHubCard } from "./HalfHubCard";
 import { HubCard } from "./HubCard";
+import { HubPair } from "./HubPair";
 
 /** The ARCADE card's 8 × 8 play arrow, the web app's. */
 const PLAY_ROWS = [
@@ -31,7 +32,7 @@ const PLAY_ROWS = [
 /**
  * The hub: the game's name, the corner's account menu (round 54, option B:
  * sound, the language step and the account), and a card per area the app has: STORY,
- * ARCADE, DAILY, then LESSONS and WORDBOOK as a pair of half-size cards
+ * ARCADE, DAILY (with TRAINING beside it, `DailyCards`), then LESSONS and WORDBOOK as a pair of half-size cards
  * (#1416, round 79). It starts no duel itself.
  */
 export function Hub({ packId }: { packId: string }) {
@@ -58,8 +59,8 @@ export function Hub({ packId }: { packId: string }) {
           light
           onPress={() => router.push("/arcade")}
         />
-        <DailyCard packId={packId} />
-        <View style={styles.pair}>
+        <DailyCards packId={packId} />
+        <HubPair>
           <HalfHubCard
             icon={<LessonsIcon />}
             name={t("lessons.title")}
@@ -72,7 +73,7 @@ export function Hub({ packId }: { packId: string }) {
             edge={colors.player}
             onPress={() => router.push("/wordbook")}
           />
-        </View>
+        </HubPair>
       </ScrollView>
     </Screen>
   );
@@ -94,13 +95,5 @@ const styles = StyleSheet.create({
     paddingTop: 22,
     paddingRight: 8,
     paddingBottom: 16,
-  },
-  // It shares the spare height as the cards over it do (`HubCard`).
-  pair: {
-    flexDirection: "row",
-    flexGrow: 1,
-    gap: 20,
-    minHeight: 104,
-    maxHeight: 140,
   },
 });

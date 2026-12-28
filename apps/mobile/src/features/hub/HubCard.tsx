@@ -1,8 +1,9 @@
-import type { ReactNode } from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 
 import { PixelArt } from "@/components/ui/PixelArt";
 import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
+
+import { type CardProps, CardShell } from "./CardShell";
 
 /** A card's 3 × 5 chevron: it opens an area. */
 export const CHEVRON_ROWS = ["100", "010", "001", "010", "100"] as const;
@@ -25,33 +26,26 @@ export const CHEVRON_ROWS = ["100", "010", "001", "010", "100"] as const;
 export function HubCard({
   icon,
   name,
-  badge,
   edge,
   shadow = edge,
   light = false,
   dim = false,
-  still = false,
-  onPress,
-}: {
-  icon: ReactNode;
-  name: string;
-  badge?: string;
-  edge: string;
-  shadow?: string;
-  light?: boolean;
-  dim?: boolean;
-  still?: boolean;
-  onPress?: () => void;
-}) {
+  ...shell
+}: CardProps & { shadow?: string; light?: boolean }) {
   const ink = light ? colors.ink : dim ? colors.line : colors.board;
-  const box = [
-    styles.card,
-    light && styles.light,
-    { borderColor: edge, boxShadow: pixelShadow(8, shadow) },
-  ];
-  const label = badge ? `${name}. ${badge}` : name;
-  const parts = (
-    <>
+
+  return (
+    <CardShell
+      {...shell}
+      label={name}
+      edge={edge}
+      dim={dim}
+      style={[
+        styles.card,
+        light && styles.light,
+        { borderColor: edge, boxShadow: pixelShadow(8, shadow) },
+      ]}
+    >
       <View style={styles.icon}>{icon}</View>
       <Text
         numberOfLines={1}
@@ -61,42 +55,7 @@ export function HubCard({
         {name}
       </Text>
       <PixelArt rows={CHEVRON_ROWS} px={4} color={ink} />
-      {badge && (
-        <Text
-          style={[
-            styles.badge,
-            { borderColor: edge, color: dim ? colors.line : colors.accent },
-          ]}
-        >
-          {badge}
-        </Text>
-      )}
-    </>
-  );
-
-  if (!onPress) {
-    return (
-      <View
-        accessible={!still}
-        accessibilityLabel={still ? undefined : label}
-        accessibilityElementsHidden={still}
-        importantForAccessibility={still ? "no-hide-descendants" : "yes"}
-        style={box}
-      >
-        {parts}
-      </View>
-    );
-  }
-
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      onPress={onPress}
-      style={({ pressed }) => [box, pressed && styles.pressed]}
-    >
-      {parts}
-    </Pressable>
+    </CardShell>
   );
 }
 
@@ -117,25 +76,10 @@ const styles = StyleSheet.create({
   // 7 art columns at 6 px: the story, flame and book icons.
   icon: { width: 42, alignItems: "flex-start", justifyContent: "center" },
   light: { backgroundColor: colors.board },
-  // Pressed in: the card moves onto its shadow.
-  pressed: { transform: [{ translateX: 2 }, { translateY: 2 }] },
   name: {
     flex: 1,
     fontFamily: fonts.pixelBold,
     fontSize: 22,
     letterSpacing: 4,
-  },
-  // The web's DAY n badge: over the card's top edge, near its right corner.
-  badge: {
-    position: "absolute",
-    top: -14,
-    right: 14,
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-    fontFamily: fonts.pixelBold,
-    fontSize: 12,
-    letterSpacing: 2,
-    backgroundColor: colors.night,
-    borderWidth: 3,
   },
 });

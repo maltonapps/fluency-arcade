@@ -3,6 +3,7 @@ import {
   startStoryDraw,
   type StoryDifficulty,
 } from "@fluency-arcade/core/features/story/storyRounds";
+import { trainingDraw } from "@fluency-arcade/core/features/training/trainingDraw";
 import { keepOnly } from "@fluency-arcade/core/features/wordbook/wordbookFilter";
 import { answered } from "@fluency-arcade/core/game/answer";
 import {
@@ -40,7 +41,9 @@ import { useRoundClock } from "./useRoundClock";
  * items the draw works in early (ADR 0027), and `missed`, the items last
  * missed, which a right answer turns into a comeback. `story` makes it a
  * story game (#594): the scene's YOU lines in order, one round each at the
- * difficulty, ending after the last or out of hearts. `sounds` is its
+ * difficulty, ending after the last or out of hearts. `training` makes it a
+ * daily training's set (#1463): each of those items asked once, with no
+ * hearts, ending after the last. `sounds` is its
  * sound effects: a duel's, unless an arcade game has its own (Ticket
  * office's).
  */
@@ -54,12 +57,14 @@ export function useSoloDuel(
     practice = null,
     account = {},
     story = null,
+    training = null,
     sounds,
   }: {
     daily?: { day: string } | null;
     practice?: readonly string[] | null;
     account?: { due?: readonly string[]; missed?: readonly string[] };
     story?: { scene: Scene; difficulty: StoryDifficulty } | null;
+    training?: readonly string[] | null;
     sounds?: SoloDuelSounds;
   } = {},
 ) {
@@ -70,6 +75,7 @@ export function useSoloDuel(
       practice: practice != null,
       daily,
       story,
+      training,
     }),
   );
   // A practice duel's items not answered right yet, as of the last START.
@@ -133,7 +139,9 @@ export function useSoloDuel(
       ? startStoryDraw(pack, story.scene, story.difficulty)
       : daily
         ? dailyDraw(pack, daily.day)
-        : ((practice && practiceDraw(practice)) ?? poolDraw());
+        : training
+          ? trainingDraw(pack, rules, opts, training)
+          : ((practice && practiceDraw(practice)) ?? poolDraw());
 
     drawRef.current = draw;
     dispatch({ type: "start", round: draw.next(), at: performance.now() });

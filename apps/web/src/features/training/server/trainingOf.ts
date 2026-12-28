@@ -5,8 +5,10 @@ import {
   mayTrain,
   setResult,
   type Training,
+  trainingDone,
   type TrainingMixes,
   type TrainingSet,
+  type TrainingToday,
   type TrainingView,
 } from "@fluency-arcade/core/features/training/training";
 import { isPackId } from "@fluency-arcade/core/packs/index";
@@ -66,6 +68,18 @@ export const trainingLockedOf = async (
   packId: string,
   now: Date,
 ): Promise<boolean> => !(await readToday(deps, userId, packId, now)).open;
+
+/** The phone app's TRAINING card: the hub's two reads on the web in one. */
+export async function trainingTodayOf(
+  deps: TrainingDeps,
+  userId: string,
+  packId: string,
+  now: Date,
+): Promise<TrainingToday> {
+  const { kept, open } = await readToday(deps, userId, packId, now);
+
+  return { day: utcDay(now), done: trainingDone(kept ?? []), locked: !open };
+}
 
 /** The account's training in this pack today, for its start screen; nothing is kept until START. */
 export async function trainingOf(
