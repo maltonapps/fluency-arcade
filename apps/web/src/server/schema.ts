@@ -286,6 +286,22 @@ export const training = pgTable(
 );
 
 /**
+ * An account's done **word lessons** (#1480, ADR 0042), one row each:
+ * `lesson` is its number in the topic, from 1.
+ */
+export const lessonDone = pgTable(
+  "lesson_done",
+  {
+    userId: userId(),
+    packId: text("pack_id").notNull(),
+    topic: text("topic").notNull(),
+    lesson: integer("lesson").notNull(),
+    addedAt: timestamp("added_at").notNull().defaultNow(),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.packId, t.topic, t.lesson] })],
+);
+
+/**
  * Challenge ratings: how hard each challenge (an item asked in one prompt
  * kind) is in its pack, an Elo rating moved by every account's answers
  * (ADR 0024). Belongs to no account; a challenge with no row reads its seed.
