@@ -8,6 +8,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import { HISTORY_LIMITS } from "@fluency-arcade/core/config/game";
+import { duelSchema } from "@fluency-arcade/core/features/duel/duelSchema";
 import {
   FIRST_STEP,
   type LessonState,
@@ -17,7 +18,6 @@ import { lessonRecordOf } from "@fluency-arcade/core/features/lessons/lessonReco
 import { topicLessons } from "@fluency-arcade/core/features/lessons/topicLessons";
 import { loadPack } from "@fluency-arcade/core/packs/index";
 
-import { duelSchema } from "../../server/duelSchema.ts";
 import { namesPrompt, packPrompts } from "../../server/roundPrompt.ts";
 
 const pack = await loadPack("ko-en");

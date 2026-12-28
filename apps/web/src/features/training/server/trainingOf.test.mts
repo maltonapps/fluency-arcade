@@ -7,12 +7,11 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
+import type { DuelRecord } from "@fluency-arcade/core/features/duel/duelSchema";
 import type {
   TrainingMixes,
   TrainingSet,
 } from "@fluency-arcade/core/features/training/training";
-
-import type { DuelRecord } from "@/server/duelSchema";
 
 import {
   finishedSetOf,

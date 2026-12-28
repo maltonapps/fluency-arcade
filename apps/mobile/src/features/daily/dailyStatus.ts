@@ -3,6 +3,7 @@ import {
   type DailyStatus,
   isDailyStatus,
 } from "@fluency-arcade/core/features/daily/daily";
+import { dailyAddress } from "@fluency-arcade/core/lib/apiAddresses";
 import { queryOptions } from "@tanstack/react-query";
 
 import { api } from "@/features/account/api";
@@ -22,10 +23,9 @@ export const dailyQuery = (packId: string) =>
   queryOptions({
     queryKey: ["daily", packId],
     queryFn: async (context): Promise<DailyRead> => {
-      const response = await api(
-        `/api/packs/${encodeURIComponent(packId)}/daily`,
-        { signal: readSignal(context) },
-      );
+      const response = await api(dailyAddress(packId), {
+        signal: readSignal(context),
+      });
       const body: unknown = await response.json();
 
       if (!isDailyStatus(body)) {

@@ -1,5 +1,6 @@
 import { WORD_LEVELS } from "@fluency-arcade/core/config/game";
 import { utcDay } from "@fluency-arcade/core/features/daily/daily";
+import type { DuelRecord } from "@fluency-arcade/core/features/duel/duelSchema";
 import type { Premium } from "@fluency-arcade/core/features/premium/premium";
 import {
   mayTrain,
@@ -13,8 +14,6 @@ import {
 } from "@fluency-arcade/core/features/training/training";
 import { isPackId } from "@fluency-arcade/core/packs/index";
 import { z } from "zod";
-
-import type { DuelRecord } from "@/server/duelSchema";
 
 /** The reads and the one write behind a training, passed in so its rules can be tested without a database (`data/training.ts` passes the real ones). */
 export type TrainingDeps = {

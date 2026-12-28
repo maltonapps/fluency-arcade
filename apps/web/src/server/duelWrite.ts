@@ -6,6 +6,10 @@ import {
   utcDay,
 } from "@fluency-arcade/core/features/daily/daily";
 import {
+  type DuelRecord,
+  duelSchema,
+} from "@fluency-arcade/core/features/duel/duelSchema";
+import {
   isLateStoryRun,
   isStoryGameId,
   type StoryGameId,
@@ -36,7 +40,6 @@ import {
 import { WORDBOOK_TAG } from "../features/wordbook/server/wordbookPage";
 import { getDb } from "./db";
 import { isDuplicate } from "./dbErrors";
-import { type DuelRecord, duelSchema } from "./duelSchema";
 import { addItemStats } from "./itemStats";
 import {
   namesPrompt,

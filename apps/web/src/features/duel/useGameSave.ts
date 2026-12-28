@@ -1,10 +1,9 @@
+import type { DuelRecord } from "@fluency-arcade/core/features/duel/duelSchema";
 import {
   gameSaver,
   type SaveAction,
 } from "@fluency-arcade/core/features/duel/gameSave";
 import { useState } from "react";
-
-import type { DuelRecord } from "@/server/duelSchema";
 
 import {
   type OfferedBest,

@@ -1,9 +1,9 @@
 import type { DailyStatus } from "@fluency-arcade/core/features/daily/daily";
+import type { DuelRecord } from "@fluency-arcade/core/features/duel/duelSchema";
 import type { MissedLists } from "@fluency-arcade/core/features/study/missedLists";
 import type { DueCard } from "@fluency-arcade/core/game/fsrs/dueCards";
 import type { PromptKind } from "@fluency-arcade/core/game/types";
 
-import type { DuelRecord } from "@/server/duelSchema";
 import { recordDuel } from "@/server/history";
 import { loadDaily, loadDueCards, loadMissedLists } from "@/server/reads";
 
