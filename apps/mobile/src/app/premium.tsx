@@ -15,7 +15,7 @@ export default function Premium() {
   const back = premiumBack(from);
 
   return (
-    <WideScreen frame="menu">
+    <WideScreen frame="wordbook">
       <PremiumPage back={isRoute(back) ? back : "/"} />
     </WideScreen>
   );

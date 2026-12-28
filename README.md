@@ -300,7 +300,7 @@ EXPO_PUBLIC_API_URL=http://localhost:$API EXPO_PUBLIC_SITE_URL=http://localhost:
 - `EXPO_PUBLIC_SITE_URL` is the website the Wordbook, Progress and legal links go to; without it, the live site.
 - `pnpm --filter @fluency-arcade/mobile build:web` writes the release build to `apps/mobile/dist/`: plain files, where every address that isn't a file answers with `index.html` and `/api` must reach the web app.
 - A PLAY link opens a game: `/?course=ko-en&game=avalanche-run`, with `&grammar=<id>` for one grammar point.
-- A page gets the website's desktop layout with `<WideScreen frame="menu">` around it in its route: `Screen` then draws it all at the window's step, so its `wide &&` styles (`useWide()`) are the website's `--s: 1` sizes. `AreaHeader` and `PageBack` bring BACK and Escape, `useArrowFocus(ref)` the arrow keys between the controls inside `ref`, `useFirstFocus()` the control the keys start on, `hoverStyle` a button's hover on the light board, and `PixelDialog`'s `wideWidth` the website's width for a dialog.
+- A page gets the website's desktop layout with `<WideScreen frame="menu">` (`"wordbook"` for the Wordbook's narrower page) around it in its route: `Screen` then draws it all at the window's step, so its `wide &&` styles (`useWide()`) are the website's `--s: 1` sizes. `AreaHeader` and `PageBack` bring BACK and Escape, `useArrowFocus(ref)` the arrow keys between the controls inside `ref`, `useFirstFocus()` the control the keys start on, `hoverStyle` a button's hover on the light board, and `PixelDialog`'s `wideWidth` the website's width for a dialog.
 - What differs in a browser is in `.web.ts` and `.web.tsx` files beside the phone's. TypeScript reads the phone's file, so both export the same names.
 
 #### Install on your iPhone

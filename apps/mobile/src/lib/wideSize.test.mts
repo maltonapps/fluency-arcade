@@ -53,6 +53,16 @@ describe("wideSize", () => {
     assert.equal(widest(1199, 1600), 696);
   });
 
+  it("caps the Wordbook's frame lower on a desktop alone", () => {
+    const widest = (width: number, height: number) =>
+      wideSize(width, height, "wordbook")?.frame.maxWidth;
+
+    assert.equal(widest(1280, 800), 1144);
+    assert.equal(widest(1199, 800), 1140);
+    assert.equal(widest(1199, 1600), 696);
+    assert.equal(wideSize(1920, 1080, "wordbook")?.s, 1.5);
+  });
+
   it("has a short bar while the page leaves a title less than 720 pixels", () => {
     const short = (width: number, height: number) =>
       wideSize(width, height, "menu")?.shortBar;

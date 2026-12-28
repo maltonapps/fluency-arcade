@@ -10,6 +10,7 @@ import { colors, fonts } from "@/theme/theme";
 
 import { accountStyles } from "./accountStyles";
 import { LinkedTick } from "./LinkedTick";
+import { MethodMark } from "./MethodMark";
 import type { MethodFailure } from "./useMethodActions";
 
 /** A sign-in method's name inside a sentence. */
@@ -22,13 +23,15 @@ function useMethodName() {
       : t(`account.providers.${method}`);
 }
 
-/** One method's row: its name (and a second line), then LINKED, UNLINK or LINK. */
+/** One method's row: its mark on a desktop layout, its name (and a second line), then LINKED, UNLINK or LINK. */
 export function MethodRow({
+  method,
   name,
   detail,
   first,
   children,
 }: {
+  method: SignInMethod;
   name: string;
   detail?: string;
   first: boolean;
@@ -40,6 +43,7 @@ export function MethodRow({
     <View
       style={[styles.method, wide && styles.wideMethod, !first && styles.rule]}
     >
+      {wide && <MethodMark method={method} />}
       <View style={styles.name}>
         <Text style={[styles.methodName, wide && styles.wideName]}>{name}</Text>
         {detail != null && (

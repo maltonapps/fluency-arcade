@@ -3,8 +3,8 @@
  * React; loadable by `node --test`.
  */
 
-/** Which of the website's page frames a screen has: a game's, a menu page's (`nav.module.css`) or a message's, such as the 404 page (`errorMessage.module.css`). */
-export type WideFrame = "game" | "menu" | "message";
+/** Which of the website's page frames a screen has: a game's, a menu page's (`nav.module.css`), the Wordbook's, which premium has too and is a narrower menu page, or a message's, such as the 404 page (`errorMessage.module.css`). */
+export type WideFrame = "game" | "menu" | "wordbook" | "message";
 
 /** A window with room for the desktop layout. */
 export interface Wide {
@@ -65,10 +65,10 @@ const MESSAGE = {
   gap: 28,
 };
 
-/** A menu page's frame: 1152 wide inside its margins, and less on a tablet. */
-function menuFrame(width: number, upright: boolean) {
+/** A menu page's frame: `desktop` wide inside its margins, and less on a tablet. */
+function menuFrame(width: number, upright: boolean, desktop: number) {
   const paddingHorizontal = upright ? 28 : 40;
-  const inside = upright ? 640 : width < DESKTOP_WIDTH ? 1060 : 1152;
+  const inside = upright ? 640 : width < DESKTOP_WIDTH ? 1060 : desktop;
 
   return {
     maxWidth: inside + 2 * paddingHorizontal,
@@ -89,14 +89,14 @@ export function wideSize(
     return null;
   }
 
-  const menu = kind === "menu";
+  const menu = kind === "menu" || kind === "wordbook";
   const upright = width < DESKTOP_WIDTH && height >= width;
   const step = (menu ? MENU_STEPS : STEPS).find(
     (at) => width >= at.width && height >= at.height,
   );
   const s = step?.s ?? (menu && upright ? UPRIGHT_MENU_STEP : 1);
   const frame = menu
-    ? menuFrame(width, upright)
+    ? menuFrame(width, upright, kind === "menu" ? 1152 : 1064)
     : kind === "message"
       ? MESSAGE
       : GAME;

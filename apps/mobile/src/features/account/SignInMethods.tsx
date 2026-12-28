@@ -94,6 +94,7 @@ export function SignInMethods({ email }: { email: string }) {
         {PROVIDERS.map((provider, i) => (
           <MethodRow
             key={provider}
+            method={provider}
             name={t(`account.providers.${provider}`).toUpperCase()}
             first={i === 0}
           >
@@ -102,6 +103,7 @@ export function SignInMethods({ email }: { email: string }) {
         ))}
         {linked.includes("credential") && (
           <MethodRow
+            method="credential"
             name={t("account.emailMethod")}
             detail={email}
             first={false}
