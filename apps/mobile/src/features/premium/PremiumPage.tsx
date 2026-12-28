@@ -37,11 +37,13 @@ function PremiumLinks({ restore }: { restore: boolean }) {
         label={t("legal.termsLink")}
         path="/terms"
         labelStyle={styles.link}
+        hoverStyle={page.linkHover}
       />
       <TextLink
         label={t("legal.privacyLink")}
         path="/privacy"
         labelStyle={styles.link}
+        hoverStyle={page.linkHover}
       />
     </View>
   );
@@ -113,6 +115,7 @@ export function PremiumPage({ back }: { back: Href }) {
 }
 
 const page = StyleSheet.create({
+  linkHover: { color: colors.ink },
   // Room for the boards' shadow.
   page: {
     flexGrow: 1,

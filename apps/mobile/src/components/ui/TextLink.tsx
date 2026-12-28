@@ -14,14 +14,21 @@ import { type LinkTarget, textLinkProps } from "./textLinkProps";
 export function TextLink({
   label,
   labelStyle,
+  hoverStyle,
   ...target
 }: {
   label: string;
   labelStyle?: StyleProp<TextStyle>;
+  /** Its label under a browser's mouse. */
+  hoverStyle?: StyleProp<TextStyle>;
 } & LinkTarget) {
   return (
     <Pressable {...textLinkProps(target)} style={styles.link}>
-      <Text style={[styles.label, labelStyle]}>{label}</Text>
+      {({ hovered }) => (
+        <Text style={[styles.label, labelStyle, hovered && hoverStyle]}>
+          {label}
+        </Text>
+      )}
     </Pressable>
   );
 }
