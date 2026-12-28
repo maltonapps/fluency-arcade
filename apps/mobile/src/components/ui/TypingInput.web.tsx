@@ -63,8 +63,8 @@ export function TypingInput({
     }
   }, [freshKey]);
 
-  /** Moving the caret in the middle of a syllable would break it off. */
-  const keepCaretAtEnd = ({ start, end }: { start: number; end: number }) => {
+  /** Before each key's letter goes in, wherever a click or an arrow key left the caret. Moving it in the middle of a syllable would break the syllable off. */
+  const keepCaretAtEnd = () => {
     const input = field.current;
 
     if (!input || composing.current) {
@@ -73,7 +73,7 @@ export function TypingInput({
 
     const { length } = input.value;
 
-    if (start !== length || end !== length) {
+    if (input.selectionStart !== length || input.selectionEnd !== length) {
       input.setSelectionRange(length, length);
     }
   };
@@ -82,10 +82,11 @@ export function TypingInput({
     <TextInput
       ref={field as unknown as RefObject<TypingField | null>}
       {...props}
+      // Read by `web.css`, which leaves the outline off a box nobody sees.
+      {...(unseen && { dataSet: { unseen: true } })}
       onChangeText={(text) => onChangeText(text, composing.current)}
-      onSelectionChange={
-        unseen ? (e) => keepCaretAtEnd(e.nativeEvent.selection) : undefined
-      }
+      onKeyPress={unseen ? keepCaretAtEnd : undefined}
+      onSelectionChange={unseen ? keepCaretAtEnd : undefined}
       // eslint-disable-next-line @typescript-eslint/no-deprecated -- react-native-web has no `submitBehavior`: this is its "submit".
       blurOnSubmit={false}
     />
