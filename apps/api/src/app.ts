@@ -59,6 +59,11 @@ const ROUTES: Record<string, Route> = {
   "/api/packs/:packId/words/:itemId/stats": wordStats,
 };
 
+/** The words the addresses are made of, by which an error report names its route. */
+export const ADDRESS_WORDS = new Set(
+  Object.keys(ROUTES).flatMap((address) => address.split("/")),
+);
+
 /** The API (ADR 0046): the same answers as today's site at the same addresses, and nothing else. */
 export const app = new Hono();
 

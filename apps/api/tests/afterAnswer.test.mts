@@ -36,7 +36,14 @@ const WAIT_MS = 10_000;
 type Report = {
   user?: unknown;
   transaction?: string;
-  exception?: { values: { type: string; value: string }[] };
+  tags?: Record<string, string>;
+  contexts?: { query?: { text: string } };
+  exception?: {
+    values: {
+      type: string;
+      stacktrace: { frames: { filename: string }[] };
+    }[];
+  };
 };
 
 /** The whole of each error report sent, as it was sent, and the emails taken so far. */
@@ -120,17 +127,51 @@ beforeEach(() => {
   resendRefuses = false;
 });
 
-const signUp = (email: string) =>
+const signUp = (email: string, { on = SHARED, name = "Test Player" } = {}) =>
   ask(
-    SHARED,
+    on,
     {
       method: "POST",
       path: "/api/auth/sign-up/email",
-      body: { name: "Test Player", email, password: PASSWORD },
+      body: { name, email, password: PASSWORD },
     },
     "",
-    { ...newVisitor(), origin: SHARED.url },
+    { ...newVisitor(), origin: on.url },
   );
+
+/** Too short to look for encoded: a few letters turn up in any report by chance. */
+const ENCODED_FROM = 8;
+
+/** `text` in base64 wherever it starts in a longer one, less the ends its neighbours change. */
+const inBase64 = (text: string) =>
+  [0, 1, 2].map((before) => {
+    const all = Buffer.from(" ".repeat(before) + text).toString("base64url");
+    const whole = Math.floor((before + Buffer.byteLength(text)) / 3) * 4;
+
+    return all.slice(before ? 4 : 0, whole);
+  });
+
+/** Fails if `report` holds one of `secrets`, as it is or as a link, JSON or a token would write it. */
+function assertHoldsNone(report: string, secrets: string[]) {
+  // Base64 has two alphabets.
+  const text = report.replaceAll("+", "-").replaceAll("/", "_");
+
+  for (const secret of secrets) {
+    const long = secret.length >= ENCODED_FROM;
+
+    for (const form of [
+      secret,
+      encodeURIComponent(secret),
+      JSON.stringify(secret).slice(1, -1),
+    ]) {
+      assert.ok(!report.includes(form), `it holds ${form}`);
+    }
+
+    for (const form of long ? inBase64(secret) : []) {
+      assert.ok(!text.includes(form), `it holds ${secret} in base64`);
+    }
+  }
+}
 
 describe("an email", () => {
   it("is sent whole after the answer has gone", async () => {
@@ -142,18 +183,32 @@ describe("an email", () => {
     assert.match(await next(emails), new RegExp(email));
   });
 
-  it("that can't be sent is reported, without the address it was for", async () => {
+  it("that can't be sent is reported, without its text or the address it was for", async () => {
     const email = newEmail();
 
     resendRefuses = true;
     assert.equal((await signUp(email)).status, 200);
 
-    // Other checks ask this Worker at the same time, and its refusals to them are reported too.
-    const report = await next(reports, (one) =>
-      one.includes("Resend refused the confirm email"),
+    const report = await next(
+      reports,
+      (one) => errorIn(one).tags?.code === "validation_error",
     );
+    const { text, subject } = JSON.parse(await next(emails)) as Record<
+      string,
+      string
+    >;
+    const link = /https?:\S+token=\S+/.exec(text)?.[0] ?? "";
 
-    assert.ok(!report.includes(email));
+    // The link's token has the email in it, in base64.
+    assert.match(link, /token=[\w-]+\.[\w-]+/);
+    assert.ok(!report.includes("token="));
+    assertHoldsNone(report, [
+      email,
+      link,
+      ...link.split(/[=.&]/).filter((part) => part.length >= ENCODED_FROM),
+      subject,
+      ...text.split("\n").filter((line) => line.length >= ENCODED_FROM),
+    ]);
   });
 });
 
@@ -165,23 +220,19 @@ describe("an error report", () => {
   });
 
   /** Fails if `report` holds anything the player sent or is known by. */
-  function assertPrivate(
+  const assertPrivate = (
     report: string,
     visitor: ReturnType<typeof newVisitor>,
     sent: string[],
-  ) {
-    const cookies = [...player.client.jar].flat();
-
-    for (const secret of [
+  ) => {
+    assertHoldsNone(report, [
       player.email,
       "Test Player",
       ...Object.values(visitor),
-      ...cookies,
+      ...[...player.client.jar].flat(),
       ...sent,
-    ]) {
-      assert.ok(!report.includes(secret), `it holds ${secret}`);
-    }
-  }
+    ]);
+  };
 
   it("holds the account's id and nothing else of the player's", async () => {
     const visitor = newVisitor();
@@ -212,7 +263,7 @@ describe("an error report", () => {
       "a-private-browser",
     ]);
     assert.deepEqual(user, { id: player.id });
-    assert.ok(exception?.values.some(({ value }) => value !== ""));
+    assert.ok(exception?.values.some(({ type }) => type === "NeonDbError"));
   });
 
   it("of a sign-in holds no email and no password, and names no one", async () => {
@@ -249,5 +300,48 @@ describe("an error report", () => {
       visitor,
     );
     assertPrivate(await reportOf("GET /api/auth/*"), visitor, [token]);
+  });
+
+  it("of a refused address doesn't hold the address", async () => {
+    const visitor = newVisitor();
+    const { status } = await ask(
+      FAILING,
+      {
+        method: "POST",
+        path: "/api/auth/request-password-reset",
+        body: {
+          email: player.email,
+          redirectTo: "https://evil.example/?token=a-private-token",
+        },
+      },
+      "",
+      { ...visitor, origin: FAILING.url },
+    );
+
+    assert.equal(status, 403);
+
+    const report = await reportOf("POST /api/auth/*");
+
+    assertPrivate(report, visitor, ["evil.example", "a-private-token"]);
+  });
+
+  it("of a sign-up that can't be saved holds the query and none of its values", async () => {
+    const email = newEmail();
+    // No text column takes a NUL, so the insert fails.
+    const { status } = await signUp(email, { name: "Pat Smith\u0000" });
+
+    assert.equal(status, 422);
+
+    const report = await next(reports, (one) =>
+      Boolean(errorIn(one).contexts?.query?.text.startsWith("insert into")),
+    );
+    const { exception } = errorIn(report);
+    const files = exception?.values.flatMap(({ stacktrace }) =>
+      stacktrace.frames.map(({ filename }) => filename),
+    );
+
+    assertHoldsNone(report, [email, "Smith"]);
+    assert.ok(files?.length);
+    assert.ok(files.every((file) => file.endsWith("index.js")));
   });
 });

@@ -39,7 +39,11 @@ async function sendEmail(kind: EmailKind, to: string, link: string) {
   });
 
   if (error) {
-    throw new Error(`Resend refused the ${kind} email: ${error.message}`);
+    // The code reaches our error reports, the text only the server's own log: it may repeat the email (ADR 0020).
+    throw Object.assign(
+      new Error(`Resend refused the ${kind} email: ${error.message}`),
+      { code: error.name },
+    );
   }
 }
 
