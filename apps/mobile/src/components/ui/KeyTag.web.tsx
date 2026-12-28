@@ -1,13 +1,13 @@
 import { StyleSheet, Text, View } from "react-native";
 
-import { useWide } from "@/lib/WideScreen";
+import { useKeysShown } from "@/lib/useKeysShown";
 import { colors, fonts } from "@/theme/theme";
 
-/** A control's key on a small ink tag, `offset` past the top left of the box it is in, on a desktop layout with a mouse only: a touch screen has no keys to point at. */
+/** A control's key on a small ink tag, `offset` past the top left of the box it is in, where keys are shown (`useKeysShown`). */
 export function KeyTag({ name, offset }: { name: string; offset: number }) {
-  const wide = useWide();
+  const keysShown = useKeysShown();
 
-  if (!wide || window.matchMedia("(hover: none)").matches) {
+  if (!keysShown) {
     return null;
   }
 

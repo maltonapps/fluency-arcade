@@ -15,7 +15,8 @@
 
 /* Avalanche run's page draws them for its unseen box, just inside its edges. */
 :focus-visible:not(input, textarea, [tabindex="-1"])::after,
-[role="group"]:has(> input[data-unseen]:focus-visible)::after {
+[role="group"]:has(> input[data-unseen]:focus-visible)::after,
+:has(> input[data-corners]:focus-visible)::after {
   --arm: max(12px, 30%);
   --corner: linear-gradient(#3dd6c0 0 0);
 
@@ -46,8 +47,20 @@ input:focus-visible {
 }
 
 /* The unseen boxes whose text is drawn elsewhere: the caret there shows where typing goes. */
-input[data-unseen]:focus-visible {
+input[data-unseen]:focus-visible,
+input[data-corners]:focus-visible {
   outline: none;
+}
+
+/* Ready for typing: its edge and caret light up too, as the website's. */
+input[data-corners]:focus-visible {
+  caret-color: #3dd6c0;
+  border-color: #3dd6c0;
+}
+
+/* An answer box on a desktop, which has no shadow to stay clear of. */
+:has(> input[data-corners]:focus-visible)::after {
+  inset: -8px;
 }
 
 [role="group"]:has(> input[data-unseen]:focus-visible)::after {

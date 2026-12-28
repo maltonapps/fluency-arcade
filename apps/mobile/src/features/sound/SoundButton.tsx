@@ -20,11 +20,14 @@ export function SoundButton({
   frameless = false,
   onBoard = false,
   inFrame = false,
+  px,
 }: {
   frameless?: boolean;
   onBoard?: boolean;
   /** A cell of a desktop bar's corner, whose frame is its edge. */
   inFrame?: boolean;
+  /** One pixel of the glyph, where it grows with a desktop's bar. */
+  px?: number;
 }) {
   const t = useTranslations();
   const { on, toggle } = useSoundToggle();
@@ -58,6 +61,7 @@ export function SoundButton({
               : colors.board
           }
           waveColor={glyph.wave}
+          px={px}
         />
       )}
     </Pressable>

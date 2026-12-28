@@ -7,7 +7,7 @@ import {
   typedSplit,
 } from "@fluency-arcade/core/features/coach/coachPhase";
 import { Fragment, useEffect, useState } from "react";
-import { StyleSheet, Text } from "react-native";
+import { StyleSheet, Text, type TextStyle } from "react-native";
 
 import { LangText } from "@/components/LangText";
 import { colors, fonts } from "@/theme/theme";
@@ -21,9 +21,11 @@ import { colors, fonts } from "@/theme/theme";
 export function TypedTip({
   text,
   phase,
+  style,
 }: {
   text: readonly CoachPart[];
   phase: CoachPhase;
+  style?: TextStyle | false;
 }) {
   const chars = tipChars(text);
   const [elapsed, setElapsed] = useState(0);
@@ -55,7 +57,7 @@ export function TypedTip({
   const pieces = typedSplit(text, typed);
 
   return (
-    <Text style={styles.text}>
+    <Text style={[styles.text, style]}>
       {/* Index keys: the tip's pieces are fixed while shown. */}
       {text.map((part, i) => {
         if (typeof part === "string") {

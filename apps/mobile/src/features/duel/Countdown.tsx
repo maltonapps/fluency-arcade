@@ -6,7 +6,11 @@ import { keyframes } from "@/lib/pixelSteps";
 import { useAnnounce } from "@/lib/useAnnounce";
 import { useReduceMotion } from "@/lib/useReduceMotion";
 import { useSpriteClock } from "@/lib/useSpriteClock";
+import { useWide } from "@/lib/WideScreen";
+import { fluid } from "@/lib/wideSize";
 import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
+
+import { useBoardStyles } from "./boardStyles";
 
 /**
  * 3, 2, 1, GO in the board's middle, as every game counts down. `light`
@@ -21,6 +25,7 @@ export function Countdown({
   light?: boolean;
 }) {
   const t = useTranslations();
+  const size = useWideSize(count);
   const counting = count > 0 ? String(count) : t("countdownGo");
 
   useAnnounce(counting);
@@ -30,13 +35,29 @@ export function Countdown({
       <Text
         accessibilityLiveRegion="assertive"
         style={
-          count > 0 ? [styles.count, light && styles.countLight] : styles.go
+          count > 0
+            ? [styles.count, light && styles.countLight, size]
+            : [styles.go, size]
         }
       >
         {counting}
       </Text>
     </Beat>
   );
+}
+
+/** A count's size on a desktop, which follows the window's width, as the website's. */
+function useWideSize(count: number) {
+  const wide = useWide();
+  const board = useBoardStyles();
+
+  if (!wide || !board) {
+    return null;
+  }
+
+  const fontSize = fluid(count > 0 ? board.count : board.go, wide);
+
+  return [{ fontSize, lineHeight: fontSize }, count === 0 && board.goBox];
 }
 
 /** The web's `countBeat`: 240 ms, from 1.5 times the size to its own in 3 steps. */
