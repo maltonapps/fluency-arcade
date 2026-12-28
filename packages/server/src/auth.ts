@@ -20,6 +20,17 @@ const APP_SCHEME = "fluencyarcade://";
 /** Where Apple's sign-in page posts back from. */
 const APPLE_ORIGIN = "https://appleid.apple.com";
 
+let addressHeader: string | undefined;
+
+/**
+ * Called once as an app's server starts, when it isn't `x-forwarded-for`
+ * that carries the visitor's address: Better Auth counts repeated sign-in
+ * tries by it.
+ */
+export function setUpAuth(options: { addressHeader: string }) {
+  addressHeader = options.addressHeader;
+}
+
 function create() {
   return betterAuth({
     database: drizzleAdapter(getDb(), { provider: "pg", schema }),
@@ -51,6 +62,9 @@ function create() {
     // Apple returns to the callback with a form POST from its own origin
     // (`form_post`), which Better Auth refuses unless that origin is trusted.
     trustedOrigins: [APP_SCHEME, APPLE_ORIGIN],
+    ...(addressHeader && {
+      advanced: { ipAddress: { ipAddressHeaders: [addressHeader] } },
+    }),
     // Session reads trust a signed copy of the session in a cookie for up to
     // 5 minutes instead of asking the database each time, so a revoked
     // session can last that long on a device (#238).

@@ -1,0 +1,26 @@
+{
+  "name": "@fluency-arcade/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "26.x"
+  },
+  "scripts": {
+    "dev": "wrangler dev --env-file ../web/.env.local --port 8787 --var BETTER_AUTH_URL:http://localhost:8787",
+    "build": "wrangler deploy --dry-run --minify --outdir dist",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "node --test \"src/**/*.test.mts\"",
+    "test:api": "node scripts/testApi.mts"
+  },
+  "dependencies": {
+    "@fluency-arcade/server": "workspace:*",
+    "hono": "^5.0.6"
+  },
+  "devDependencies": {
+    "@fluency-arcade/core": "workspace:*",
+    "drizzle-orm": "^0.45.4",
+    "wrangler": "^4.177.0"
+  }
+}

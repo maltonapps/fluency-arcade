@@ -63,6 +63,25 @@ importers:
         specifier: 8.73.0
         version: 8.73.0(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3)
 
+  apps/api:
+    dependencies:
+      '@fluency-arcade/server':
+        specifier: workspace:*
+        version: link:../../packages/server
+      hono:
+        specifier: ^5.0.6
+        version: 5.0.6
+    devDependencies:
+      '@fluency-arcade/core':
+        specifier: workspace:*
+        version: link:../../packages/core
+      drizzle-orm:
+        specifier: ^0.45.4
+        version: 0.45.4(@cloudflare/workers-types@5.20261217.1)(@neondatabase/serverless@1.2.1)(@opentelemetry/api@1.10.0)(@types/sql.js@1.4.11)(expo-sqlite@58.0.20(expo@58.1.1)(react-native@0.88.1(@babel/core@7.29.13)(@react-native/metro-config@0.88.1(@babel/core@7.29.13))(@types/react@19.3.0)(react@19.3.0))(react@19.3.0))(kysely@0.29.9)(sql.js@1.17.0)
+      wrangler:
+        specifier: ^4.177.0
+        version: 4.177.0(@types/node@20.19.43)
+
   apps/mobile:
     dependencies:
       '@better-auth/expo':
@@ -6242,6 +6261,10 @@ packages:
 
   hermes-parser@0.36.1:
     resolution: {integrity: sha512-GApNk4zLHi2UWoWZZkx7LNCOSzLSc5lB55pZ/PhK7ycFeg7u5LcF88p/WbpIi1XUDtE0MpHE3uRR3u3KB7TjSQ==}
+
+  hono@5.0.6:
+    resolution: {integrity: sha512-1mYlei4WmYX7vg/+hN1Ok4MLmC2U6quQBOG4xBfwVIuAzmfWMckdF8N7oNqRNZrsGLF7iuhMvvxt660gf/C5SQ==}
+    engines: {node: '>=22.12.0'}
 
   hosted-git-info@7.0.2:
     resolution: {integrity: sha512-puUZAUKT5m8Zzvs72XWy3HtvVbTWljRE66cP60bxJzAqf2DgICo7lYTY2IHUmLnNpjYvw5bvmoHvPc0QO2a62w==}
@@ -13883,6 +13906,8 @@ snapshots:
   hermes-parser@0.36.1:
     dependencies:
       hermes-estree: 0.36.1
+
+  hono@5.0.6: {}
 
   hosted-git-info@7.0.2:
     dependencies:
