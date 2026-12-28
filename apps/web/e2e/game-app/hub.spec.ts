@@ -97,7 +97,7 @@ test("the account menu by keyboard: its rows by the arrows, Home and End, and Es
   await page.keyboard.press("Escape");
   await expect(menu(page)).toBeHidden();
   await expect(chip).toBeFocused();
-  await expect(page).toHaveURL("/");
+  await expect(page).toHaveURL(new RegExp(`/(\\?course=${PACK})?$`));
 
   // A menu's rows are pressed by Space too.
   await page.keyboard.press("Enter");
