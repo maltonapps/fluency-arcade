@@ -4,7 +4,6 @@ import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { AreaHeader } from "@/components/AreaHeader";
-import { Loading } from "@/components/Loading";
 import { Screen } from "@/components/Screen";
 import { PixelButton } from "@/components/ui/PixelButton";
 import { OfflinePlayRow } from "@/features/offline-play/OfflinePlayRow";
@@ -69,6 +68,38 @@ function Username({
 }
 
 /**
+ * DELETE ACCOUNT under the board. On a desktop it comes in once the sign-in
+ * methods are read, or can't be, and then stays: EMAIL's row or TRY AGAIN
+ * would push it down.
+ */
+function DeleteAccount({ onPress }: { onPress: () => void }) {
+  const t = useTranslations();
+  const wide = useWide();
+  const { data: accounts, isError, isPaused } = useQuery(accountsQuery);
+  const [settled, setSettled] = useState(false);
+
+  if (!settled && (accounts || unanswered({ isError, isPaused }))) {
+    setSettled(true);
+  }
+
+  if (wide && !settled) {
+    return null;
+  }
+
+  return (
+    <View style={wide && styles.wideDeleteRow}>
+      <Text
+        accessibilityRole="button"
+        onPress={onPress}
+        style={[styles.delete, wide && styles.wideDelete]}
+      >
+        {t("account.delete.button")}
+      </Text>
+    </View>
+  );
+}
+
+/**
  * The account page (the web's `AccountSettings`, round 47, option A at
  * phone width): one board with the USERNAME and its CHANGE, the
  * SIGN-IN METHODS, NOTIFICATIONS (round 50, A3) and, while premium is on
@@ -80,7 +111,6 @@ export function AccountPage() {
   const t = useTranslations();
   const { data, refetch } = authClient.useSession();
   const { data: premium } = usePremium();
-  const { data: accounts, ...accountsRead } = useQuery(accountsQuery);
   const wide = useWide();
   const [dialog, setDialog] = useState<"username" | "delete" | null>(null);
 
@@ -95,16 +125,6 @@ export function AccountPage() {
     await refetch({ query: { disableCookieCache: true } });
     setDialog(null);
   };
-
-  // A desktop waits for the sign-in methods, or EMAIL's row would push DELETE ACCOUNT down as it came in.
-  if (wide && !accounts && !unanswered(accountsRead)) {
-    return (
-      <Screen>
-        <AreaHeader title={t("account.page.title")} strip={colors.line} />
-        <Loading />
-      </Screen>
-    );
-  }
 
   return (
     <Screen>
@@ -125,15 +145,7 @@ export function AccountPage() {
           <NotificationsRow />
           {premium?.onSale && <OfflinePlayRow locked={!premium.premium} />}
         </View>
-        <View style={wide && styles.wideDeleteRow}>
-          <Text
-            accessibilityRole="button"
-            onPress={() => setDialog("delete")}
-            style={[styles.delete, wide && styles.wideDelete]}
-          >
-            {t("account.delete.button")}
-          </Text>
-        </View>
+        <DeleteAccount onPress={() => setDialog("delete")} />
       </ScrollView>
       {dialog === "username" && (
         <UsernameDialog

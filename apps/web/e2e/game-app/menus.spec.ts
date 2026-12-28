@@ -109,6 +109,45 @@ signedIn(
 );
 
 signedIn(
+  "account: the board shows while the sign-in methods are read, and TRY AGAIN reads them again when they can't be",
+  async ({ page }) => {
+    const change = button(page, en.account.username.changeAria);
+    const deleteAccount = button(page, en.account.delete.button);
+    const retry = button(page, en.wordbook.retry);
+    let answer = () => {};
+    const held = new Promise<void>((resolve) => {
+      answer = resolve;
+    });
+    let failing = true;
+
+    await page.route("**/api/auth/list-accounts", async (route) => {
+      await held;
+      await (failing ? route.fulfill({ status: 500 }) : route.continue());
+    });
+    await page.goto("/account");
+    await expect(change).toBeVisible();
+    await expect(deleteAccount).toBeHidden();
+
+    answer();
+    // After the read's own retries.
+    await expect(retry).toBeVisible({ timeout: 15_000 });
+    await expect(change).toBeVisible();
+    await expect(deleteAccount).toBeVisible();
+
+    failing = false;
+    await retry.click();
+    await expect(
+      button(
+        page,
+        t("account.linkAria", { provider: en.account.providers.google }),
+      ),
+    ).toBeVisible();
+    await expect(retry).toBeHidden();
+    await expect(deleteAccount).toBeVisible();
+  },
+);
+
+signedIn(
   "premium: arrows pick a plan, and BACK goes to the page the address names, never off the site",
   async ({ page }) => {
     const plan = (name: string) => page.getByRole("radio", { name });
