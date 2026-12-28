@@ -41,6 +41,6 @@ const ADDRESS_WORDS = [
 
 /** What is ours in a server error's report (ADR 0020): the built server's files, as Sentry names them, and our addresses' words. */
 export const OURS = {
-  file: /^app:\/\/\/_next\/server\/[^\s?,@]+\.js$/,
+  file: /^app:\/\/\/_next\/server\/[^\s?,]+\.js$/,
   addressWords: new Set(ADDRESS_WORDS),
 };

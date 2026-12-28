@@ -14,6 +14,7 @@ interface ErrorEvent {
   exception?: {
     values?: {
       type?: string;
+      value?: string;
       mechanism?: Mechanism;
       stacktrace?: { frames?: Frame[] };
     }[];
@@ -58,6 +59,19 @@ const FACTS = ["code", "table", "constraint"] as const;
 
 /** A name, never a sentence, an address or an email. */
 const NAME = /^\w{1,64}$/;
+
+/** A logged text has no type; a type that isn't a name isn't sent. */
+function typeOf(type: string | undefined) {
+  if (type === undefined) {
+    return "LoggedError";
+  }
+
+  return NAME.test(type) ? type : "Error";
+}
+
+/** Whether a stack line's place stands in the error's own text, so it may be read from there. */
+const isInText = ({ lineno, colno }: Frame, text = "") =>
+  text.includes([":", lineno, colno && `:${String(colno)}`].join(""));
 
 /** How far down an error's causes to look. */
 const MAX_CAUSES = 5;
@@ -153,9 +167,8 @@ export function privateReport<Event extends ErrorEvent>(
     },
     exception: {
       values: (event.exception?.values ?? []).map(
-        ({ type, mechanism, stacktrace }) => ({
-          // A logged text has no type.
-          type: type ?? "LoggedError",
+        ({ type, value, mechanism, stacktrace }) => ({
+          type: typeOf(type),
           ...(mechanism && {
             mechanism: pick(mechanism, [
               "type",
@@ -167,7 +180,9 @@ export function privateReport<Event extends ErrorEvent>(
           }),
           stacktrace: {
             frames: (stacktrace?.frames ?? [])
-              .filter(({ filename }) => isOurs(filename))
+              .filter(
+                (frame) => isOurs(frame.filename) && !isInText(frame, value),
+              )
               .map((frame) =>
                 pick(frame, [
                   "filename",

@@ -204,6 +204,34 @@ describe("an error report", () => {
     assert.equal(user, undefined);
   });
 
+  it("takes no type that reads as text, and no stack line that stands in the error's text", () => {
+    const { exception } = privateReport(
+      {
+        ...full(),
+        exception: {
+          values: [
+            {
+              type: EMAIL,
+              value: `for ${NAME} (server/routes.js:7:9)`,
+              stacktrace: {
+                frames: [
+                  { ...ourFrame, function: NAME, lineno: 7, colno: 9 },
+                  ourFrame,
+                ],
+              },
+            },
+          ],
+        },
+      },
+      {},
+      OURS,
+    );
+
+    assert.deepEqual(exception, {
+      values: [{ type: "Error", stacktrace: { frames: [ourFrame] } }],
+    });
+  });
+
   it("takes no code, table or constraint that reads as text", () => {
     const error = Object.assign(new Error(), {
       code: `refused ${EMAIL}`,
