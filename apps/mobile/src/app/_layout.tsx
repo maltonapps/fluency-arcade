@@ -29,6 +29,7 @@ import { InterfaceText } from "@/i18n/InterfaceText";
 import { breadcrumbWithoutQuery } from "@/lib/breadcrumbWithoutQuery";
 import { envText } from "@/lib/envText";
 import { ReduceMotionProvider } from "@/lib/ReduceMotionProvider";
+import { watchConnection } from "@/lib/watchConnection";
 import { colors } from "@/theme/theme";
 
 import wordsFont from "../../assets/fonts/FluencyWords-Regular.ttf";
@@ -59,6 +60,9 @@ Sentry.init({
 
 // The splash screen stays up until the fonts, the remembered settings and the stored session are in.
 void SplashScreen.preventAutoHideAsync();
+
+// With no connection, reads wait for one instead of failing.
+watchConnection();
 
 /** Keeps what the app reads of the account (its best score, game over's reads, its daily status). */
 const queryClient = new QueryClient();

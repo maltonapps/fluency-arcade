@@ -19,6 +19,7 @@ import {
   MethodRow,
 } from "./MethodRows";
 import { GOOGLE_IOS_CLIENT_ID } from "./nativeSignIn";
+import { unanswered } from "./readLimit";
 import { nativeProviders } from "./signInButtons";
 import { useMethodActions } from "./useMethodActions";
 
@@ -39,7 +40,12 @@ const NATIVE = nativeProviders(
  */
 export function SignInMethods({ email }: { email: string }) {
   const t = useTranslations();
-  const { data: accounts, isError, refetch } = useQuery(accountsQuery);
+  const {
+    data: accounts,
+    refetch,
+    isError,
+    isPaused,
+  } = useQuery(accountsQuery);
   const { busy, failed, link, unlink } = useMethodActions();
   const linked = accounts
     ? linkedMethods(accounts.map((a) => a.providerId))
@@ -109,7 +115,7 @@ export function SignInMethods({ email }: { email: string }) {
           </MethodRow>
         )}
       </View>
-      {!accounts && isError && (
+      {!accounts && unanswered({ isError, isPaused }) && (
         <LoadFailedLine onRetry={() => void refetch()} />
       )}
       {failed && <FailureLine failed={failed} />}

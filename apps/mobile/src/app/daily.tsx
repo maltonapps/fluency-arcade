@@ -42,11 +42,12 @@ export default function Daily() {
 function DailyGate({ packId, onBack }: { packId: string; onBack: () => void }) {
   const pack = use(loadPack(packId));
   const queryClient = useQueryClient();
-  const { data, failureCount, isFetchedAfterMount, refetch } = useQuery({
-    ...dailyQuery(packId),
-    // It asks for itself, below.
-    refetchOnMount: false,
-  });
+  const { data, failureCount, isPaused, isFetchedAfterMount, refetch } =
+    useQuery({
+      ...dailyQuery(packId),
+      // It asks for itself, below.
+      refetchOnMount: false,
+    });
   // Until then the failures are another screen's: the hub's read may be failing.
   const [asked, setAsked] = useState(false);
 
@@ -61,7 +62,7 @@ function DailyGate({ packId, onBack }: { packId: string; onBack: () => void }) {
 
   if (!data || !isFetchedAfterMount) {
     // Offline: no day to play, so back to the hub.
-    return asked && failureCount > 0 ? (
+    return asked && (failureCount > 0 || isPaused) ? (
       <Redirect href="/" />
     ) : (
       <DailyWaiting onBack={onBack} />

@@ -11,6 +11,8 @@ export const topicCountsQuery = (packId: string) =>
   queryOptions({
     queryKey: ["topicCounts", packId],
     queryFn: async () => topicCounts(await loadPack(packId)),
+    // From the app itself: no connection to wait for.
+    networkMode: "always",
     staleTime: Infinity,
     gcTime: Infinity,
   });
@@ -27,5 +29,7 @@ export const topicLessonsQuery = (packId: string, topic: Topic) =>
 
       return { lessons: offeredLessons(pack, topic), notes };
     },
+    // From the app itself: no connection to wait for.
+    networkMode: "always",
     staleTime: Infinity,
   });

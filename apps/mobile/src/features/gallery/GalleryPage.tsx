@@ -12,6 +12,7 @@ import { useTranslations } from "use-intl";
 
 import { AreaHeader } from "@/components/AreaHeader";
 import { Screen } from "@/components/Screen";
+import { unanswered } from "@/features/account/readLimit";
 import { LoadFailed } from "@/features/wordbook/Messages";
 import { Panel } from "@/features/wordbook/Panel";
 import { wordbookQuery } from "@/features/wordbook/wordbookQueries";
@@ -40,7 +41,7 @@ function Frames({
 }) {
   const pack = use(loadPack(packId));
   const raw = use(stored);
-  const { data, isError, refetch } = useQuery(wordbookQuery(packId));
+  const { data, refetch, isError, isPaused } = useQuery(wordbookQuery(packId));
 
   if (data) {
     return (
@@ -54,7 +55,7 @@ function Frames({
     );
   }
 
-  return isError ? (
+  return unanswered({ isError, isPaused }) ? (
     <Panel>
       <LoadFailed onRetry={() => void refetch()} />
     </Panel>

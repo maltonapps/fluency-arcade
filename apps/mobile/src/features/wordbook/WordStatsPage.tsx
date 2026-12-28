@@ -9,6 +9,7 @@ import { useTranslations } from "use-intl";
 import { AreaHeader } from "@/components/AreaHeader";
 import { Screen } from "@/components/Screen";
 import { ApiError } from "@/features/account/api";
+import { unanswered } from "@/features/account/readLimit";
 import { colors } from "@/theme/theme";
 
 import { LoadFailed, Message } from "./Messages";
@@ -49,7 +50,9 @@ function WordStats({
 }) {
   const pack = use(loadPack(packId));
   const item = findItem(pack, itemId);
-  const { data, error, refetch } = useQuery(wordStatsQuery(packId, itemId));
+  const { data, error, refetch, isError, isPaused } = useQuery(
+    wordStatsQuery(packId, itemId),
+  );
 
   if (
     !item ||
@@ -77,7 +80,7 @@ function WordStats({
     );
   }
 
-  return error ? (
+  return unanswered({ isError, isPaused }) ? (
     <Panel>
       <LoadFailed onRetry={() => void refetch()} />
     </Panel>

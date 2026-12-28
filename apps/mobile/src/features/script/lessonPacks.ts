@@ -65,5 +65,7 @@ export const scriptLessonQuery = (packId: string) =>
   queryOptions({
     queryKey: ["scriptLesson", packId],
     queryFn: () => loadScriptLesson(packId),
+    // From the app itself: no connection to wait for.
+    networkMode: "always",
     staleTime: Infinity,
   });

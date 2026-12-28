@@ -6,16 +6,22 @@
  *   pnpm test
  */
 import assert from "node:assert/strict";
-import { describe, it, type TestContext } from "node:test";
+import { afterEach, describe, it, type TestContext } from "node:test";
 
 import {
+  onlineManager,
   QueryClient,
   type QueryFunctionContext,
   QueryObserver,
   type QueryObserverResult,
 } from "@tanstack/react-query";
 
-import { awaitingRead, readAfresh, readSignal } from "./readLimit.ts";
+import {
+  awaitingRead,
+  readAfresh,
+  readSignal,
+  unanswered,
+} from "./readLimit.ts";
 
 /** Node's mock timers leave `AbortSignal.timeout` alone, so it is given one that runs on them. */
 function mockTimers(t: TestContext) {
@@ -71,6 +77,7 @@ function read(client: QueryClient, ...answers: (number | null | "fail")[]) {
 
   return {
     waiting: () => awaitingRead(result),
+    unanswered: () => unanswered(result),
     data: () => result.data,
     tries: () => tries,
   };
@@ -140,6 +147,49 @@ describe("a read a game waits for", () => {
     read(client);
     await pass(t, 40_000);
     assert.equal(client.getQueryState(["read"])?.fetchStatus, "idle");
+    client.clear();
+  });
+});
+
+describe("a read with no connection", () => {
+  afterEach(() => onlineManager.setOnline(true));
+
+  it("holds no game up: it is paused, never tried", async (t) => {
+    mockTimers(t);
+    onlineManager.setOnline(false);
+
+    const client = new QueryClient();
+
+    // As the app's provider does: it listens for the connection.
+    client.mount();
+    t.after(() => client.unmount());
+
+    const book = read(client, 100);
+
+    await pass(t, 100);
+    assert.deepEqual(
+      [book.tries(), book.waiting(), book.unanswered()],
+      [0, false, true],
+    );
+
+    // Back online, it is read after all.
+    onlineManager.setOnline(true);
+    await pass(t, 1);
+    assert.equal(book.unanswered(), false);
+    await pass(t, 200);
+    assert.deepEqual([book.unanswered(), book.data()], [false, "words"]);
+    client.clear();
+  });
+
+  it("has no answer once it fails, and may still while it loads", async (t) => {
+    mockTimers(t);
+
+    const client = new QueryClient();
+    const book = read(client, "fail", "fail");
+
+    assert.equal(book.unanswered(), false);
+    await pass(t, 2000);
+    assert.equal(book.unanswered(), true);
     client.clear();
   });
 });

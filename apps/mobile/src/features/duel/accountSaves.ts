@@ -63,7 +63,7 @@ const bestPath = (packId: string, minigameId: string) =>
 export const bestQuery = (packId: string, minigameId: string) =>
   queryOptions({
     queryKey: ["best", packId, minigameId],
-    queryFn: async (): Promise<number> => {
+    queryFn: async ({ client, queryKey }): Promise<number> => {
       const response = await api(bestPath(packId, minigameId));
       const body: unknown = await response.json();
 
@@ -76,7 +76,8 @@ export const bestQuery = (packId: string, minigameId: string) =>
         throw new Error("Not a best score");
       }
 
-      return body.best;
+      // A best saved while this was on its way is the newer one (OFFLINE PLAY reads it again).
+      return Math.max(client.getQueryData<number>(queryKey) ?? 0, body.best);
     },
     // Read once: the app raises it itself when it saves a new best, so an
     // older read never replaces a best just saved. Signing out clears it.
@@ -127,6 +128,8 @@ export const gameOverReadsQuery = (
         : skipToken,
     staleTime: Infinity,
     retry: false,
+    // With no connection it answers at once with no reads, not paused until there is one: the save waits for it.
+    networkMode: "always",
   });
 
 /**
