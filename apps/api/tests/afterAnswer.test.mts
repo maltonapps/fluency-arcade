@@ -148,9 +148,11 @@ describe("an email", () => {
     resendRefuses = true;
     assert.equal((await signUp(email)).status, 200);
 
-    const report = await next(reports);
+    // Other checks ask this Worker at the same time, and its refusals to them are reported too.
+    const report = await next(reports, (one) =>
+      one.includes("Resend refused the confirm email"),
+    );
 
-    assert.match(report, /Resend refused the confirm email/);
     assert.ok(!report.includes(email));
   });
 });

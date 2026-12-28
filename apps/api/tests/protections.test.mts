@@ -84,18 +84,27 @@ describe("sign-in tries", () => {
   }
 });
 
+/** As many as the local link between two Workers takes: it drops some of a hundred opened at once. */
+const AT_ONCE = 24;
+
 describe("session reads", () => {
   /** How many reads, one from each of `visitors`, `server` answers and refuses. */
   async function read(server: Server, visitors: Record<string, string>[]) {
     await freshLimits();
 
-    const statuses = await Promise.all(
-      visitors.map(
-        async (headers) =>
-          (await ask(server, { path: "/api/auth/get-session" }, "", headers))
-            .status,
-      ),
-    );
+    const statuses: number[] = [];
+
+    for (let i = 0; i < visitors.length; i += AT_ONCE) {
+      const answers = await Promise.all(
+        visitors
+          .slice(i, i + AT_ONCE)
+          .map((headers) =>
+            ask(server, { path: "/api/auth/get-session" }, "", headers),
+          ),
+      );
+
+      statuses.push(...answers.map(({ status }) => status));
+    }
 
     return {
       answered: statuses.filter((status) => status === 200).length,
