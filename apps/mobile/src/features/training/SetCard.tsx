@@ -1,0 +1,144 @@
+import type { TrainingReason } from "@fluency-arcade/core/features/training/training";
+import type { TrainingCard } from "@fluency-arcade/core/features/training/trainingCards";
+import { trainingSetName } from "@fluency-arcade/core/features/training/trainingSetName";
+import { modeName } from "@fluency-arcade/core/game/modeName";
+import type { PackShell } from "@fluency-arcade/core/packs/types";
+import { StyleSheet, Text, View } from "react-native";
+import { useTranslations } from "use-intl";
+
+import { LangText } from "@/components/LangText";
+import { useTablet } from "@/lib/useTablet";
+import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
+
+/** Each reason's band, the web's (`training.module.css`): its colour mixed with white. */
+const BAND: Record<TrainingReason["kind"], string> = {
+  due: "#ffb4c2",
+  trouble: "#ffe99f",
+  topic: "#a8ede3",
+  way: "#ded4e4",
+  new: "#ffcaa8",
+};
+
+/** One set on the start screen (round 80, boards training-start-*): why it was picked on a coloured band, its first words and how many more, and the game that asks them. */
+export function SetCard({
+  card: { reason, game, words, more },
+  pack,
+}: {
+  card: TrainingCard;
+  pack: Pick<PackShell, "meta">;
+}) {
+  const t = useTranslations();
+  const tablet = useTablet();
+
+  return (
+    <View style={[styles.card, !tablet && styles.phoneCard]}>
+      <View
+        style={[
+          styles.band,
+          tablet && styles.tabletBand,
+          { backgroundColor: BAND[reason.kind] },
+        ]}
+      >
+        <Text
+          accessibilityRole="header"
+          style={[styles.name, tablet && styles.tabletName]}
+        >
+          {trainingSetName(reason, pack, t)}
+        </Text>
+      </View>
+      <View style={[styles.words, tablet && styles.tabletWords]}>
+        {/* Index keys: the card's words are fixed. */}
+        {words.map((word, i) => (
+          <LangText
+            key={i}
+            t={word}
+            style={[styles.word, tablet && styles.tabletWord]}
+          />
+        ))}
+        {more > 0 && (
+          <Text style={[styles.more, tablet && styles.tabletMore]}>
+            +{more}
+          </Text>
+        )}
+      </View>
+      <Text style={[styles.game, tablet && styles.tabletGame]}>
+        {modeName(t, game)}
+      </Text>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  card: {
+    flex: 1,
+    backgroundColor: colors.board,
+    borderWidth: BORDER,
+    borderColor: colors.ink,
+    boxShadow: pixelShadow(8),
+  },
+  // Its share of the spare height, and never less than its text.
+  phoneCard: {
+    flexGrow: 1,
+    flexShrink: 0,
+    flexBasis: "auto",
+    maxHeight: 240,
+    boxShadow: pixelShadow(6),
+  },
+  band: {
+    justifyContent: "center",
+    minHeight: 34,
+    paddingHorizontal: 12,
+    paddingVertical: 4,
+    borderBottomWidth: 3,
+    borderColor: colors.ink,
+  },
+  tabletBand: { minHeight: 55, paddingHorizontal: 17 },
+  name: {
+    fontFamily: fonts.pixelBold,
+    fontSize: 13,
+    letterSpacing: 1,
+    color: colors.ink,
+  },
+  tabletName: { fontSize: 15 },
+  words: {
+    flexGrow: 1,
+    flexDirection: "row",
+    flexWrap: "wrap",
+    alignItems: "baseline",
+    alignContent: "center",
+    columnGap: 14,
+    rowGap: 4,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+  },
+  tabletWords: {
+    flexDirection: "column",
+    flexWrap: "nowrap",
+    // Full-width words: Android cut the last letter off one as wide as its text.
+    alignItems: "stretch",
+    justifyContent: "center",
+    rowGap: 10,
+    paddingHorizontal: 17,
+    paddingVertical: 12,
+  },
+  word: { fontSize: 21, lineHeight: 26, color: colors.ink },
+  tabletWord: { fontSize: 26, lineHeight: 32 },
+  more: {
+    fontFamily: fonts.pixelBold,
+    fontSize: 13,
+    letterSpacing: 1,
+    color: colors.muted,
+  },
+  tabletMore: { fontSize: 16 },
+  game: {
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    fontFamily: fonts.pixelBold,
+    fontSize: 13,
+    letterSpacing: 1,
+    color: colors.ink,
+    borderTopWidth: 2,
+    borderColor: colors.track,
+  },
+  tabletGame: { paddingHorizontal: 17, paddingVertical: 11, fontSize: 15 },
+});

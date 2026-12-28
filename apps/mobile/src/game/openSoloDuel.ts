@@ -24,10 +24,12 @@ export const openSoloDuel = (
     practice,
     daily,
     story,
+    training = null,
   }: {
     practice: boolean;
     daily: { day: string } | null;
     story: { scene: Scene; difficulty: StoryDifficulty } | null;
+    training?: readonly string[] | null;
   },
 ): DuelState =>
   initialDuel(
@@ -39,5 +41,6 @@ export const openSoloDuel = (
       dailyTotal: daily && dailyItems(pack, daily.day).length,
       storyLines: story && youLines(story.scene).length,
       practice,
+      training,
     },
   );

@@ -27,7 +27,7 @@ export function Hud({
   combo = false,
 }: {
   state: DuelState;
-  /** In the stage bar's place: a story game's line squares. */
+  /** In the stage bar's place: a story game's line squares, a training's set. */
   progress?: ReactNode;
   arcade?: boolean;
   combo?: boolean;
@@ -36,12 +36,13 @@ export function Hud({
   const tablet = useTablet();
   const { hearts, maxHearts, hurtKey } = state;
   const daily = state.dailyTotal != null;
+  const heartless = daily || state.training != null;
 
   return (
     <>
       <HudRow>
-        {/* A daily challenge has no hearts of yours (round 45, option A). */}
-        {!daily && (
+        {/* A daily challenge and a training have no hearts of yours (round 45, option A). */}
+        {!heartless && (
           <>
             {tablet && <Text style={styles.you}>{t("you")}</Text>}
             <HeartRow

@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
+import { Loading } from "@/components/Loading";
 import { Screen } from "@/components/Screen";
 import { FrameBar } from "@/features/duel/DuelFrame";
 import { colors, fonts, pixelShadow } from "@/theme/theme";
@@ -36,16 +37,9 @@ export function DailyFrame({
 
 /** The daily challenge while its status is read (#1425): its frame, with BACK. Screen readers hear LOADING under it. */
 export function DailyWaiting({ onBack }: { onBack: () => void }) {
-  const t = useTranslations();
-
   return (
     <DailyFrame onBack={onBack}>
-      <View
-        accessible
-        accessibilityLabel={t("nav.loading")}
-        accessibilityState={{ busy: true }}
-        style={styles.waiting}
-      />
+      <Loading />
     </DailyFrame>
   );
 }
@@ -68,7 +62,6 @@ function StreakCount({ streak }: { streak: number }) {
 }
 
 const styles = StyleSheet.create({
-  waiting: { flex: 1 },
   // The DAILY strip beside BACK, in the daily challenge's colour.
   strip: {
     paddingHorizontal: 14,
