@@ -1,5 +1,6 @@
 import { DEFAULT_DIFFICULTY } from "@fluency-arcade/core/config/game";
 import type { StoryDifficulty } from "@fluency-arcade/core/features/story/storyRounds";
+import { leavesOnEscape } from "@fluency-arcade/core/game/back";
 import type { DuelState } from "@fluency-arcade/core/game/duel";
 import { progressSquares } from "@fluency-arcade/core/game/progressSquares";
 import type { LanguagePack, Scene } from "@fluency-arcade/core/packs/types";
@@ -18,6 +19,7 @@ import {
   type MobileRoundMinigameId,
 } from "@/game/minigames/mobileMinigames";
 import { useSoloDuel } from "@/game/useSoloDuel";
+import { useKey } from "@/lib/useKey";
 import { colors, fonts } from "@/theme/theme";
 
 import { LineSquares } from "./LineSquares";
@@ -72,6 +74,8 @@ export function StoryGame({
     state,
     onSaveStep,
   );
+
+  useKey("Escape", onBack, leavesOnEscape(state.phase));
 
   const begin = useEffectEvent(start);
 

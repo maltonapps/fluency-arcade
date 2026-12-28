@@ -1,22 +1,21 @@
 import {
   emailFormProblem,
+  type EmailNotice,
   type EmailPanel,
   isProblem,
 } from "@fluency-arcade/core/features/account/emailPanel";
-import {
-  type ComponentProps,
-  type ComponentRef,
-  useRef,
-  useState,
-} from "react";
-import { StyleSheet, Text, TextInput, View } from "react-native";
+import { type ComponentRef, useRef, useState } from "react";
+import type { TextInput } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { PixelButton } from "@/components/ui/PixelButton";
 import { TextLink } from "@/components/ui/TextLink";
-import { colors, fonts } from "@/theme/theme";
+import { useWide } from "@/lib/WideScreen";
+import { colors, fonts, pixelShadow } from "@/theme/theme";
 
 import { type AppEmailMode, emailRequest } from "./emailAuth";
+import { EmailField } from "./EmailField";
 
 /** The form's main button in each state. */
 const SUBMIT = {
@@ -29,25 +28,6 @@ const SUBMIT = {
 const appMode = (panel: EmailPanel): AppEmailMode =>
   panel.mode === "reset" ? "signIn" : panel.mode;
 
-/** One labelled field of the form. */
-function Field({
-  label,
-  ...props
-}: { label: string } & ComponentProps<typeof TextInput>) {
-  return (
-    <>
-      <Text style={styles.label}>{label}</Text>
-      <TextInput
-        accessibilityLabel={label}
-        autoCapitalize="none"
-        autoCorrect={false}
-        style={styles.input}
-        {...props}
-      />
-    </>
-  );
-}
-
 /** CREATE ACCOUNT and FORGOT PASSWORD? under SIGN IN, or the way back to SIGN IN. */
 function ModeLinks({
   mode,
@@ -57,30 +37,52 @@ function ModeLinks({
   onSwitch: (mode: AppEmailMode) => void;
 }) {
   const t = useTranslations();
+  const wide = useWide();
+  const link = [styles.link, wide && styles.wideLink];
 
   return (
-    <View style={styles.links}>
+    <View style={[styles.links, wide && styles.wideLinks]}>
       {mode === "signIn" ? (
         <>
           <TextLink
             label={t("account.email.createAccount")}
             onPress={() => onSwitch("signUp")}
-            labelStyle={styles.link}
+            labelStyle={link}
           />
           <TextLink
             label={t("account.email.forgot")}
             onPress={() => onSwitch("forgot")}
-            labelStyle={styles.link}
+            labelStyle={link}
           />
         </>
       ) : (
         <TextLink
           label={t("account.email.signIn")}
           onPress={() => onSwitch("signIn")}
-          labelStyle={styles.link}
+          labelStyle={link}
         />
       )}
     </View>
+  );
+}
+
+/** The line the form's last request left. */
+function Notice({ notice }: { notice: EmailNotice }) {
+  const t = useTranslations();
+  const wide = useWide();
+  const problem = isProblem(notice);
+
+  return (
+    <Text
+      accessibilityRole={problem ? "alert" : undefined}
+      accessibilityLiveRegion="polite"
+      style={[
+        problem ? styles.error : styles.notice,
+        wide && (problem ? styles.wideError : styles.wideNotice),
+      ]}
+    >
+      {t(`account.email.notices.${notice}`)}
+    </Text>
   );
 }
 
@@ -100,7 +102,9 @@ export function EmailSignIn({
   const t = useTranslations();
   const [fields, setFields] = useState({ email: "", password: "" });
   const [busy, setBusy] = useState(false);
+  const emailRef = useRef<ComponentRef<typeof TextInput>>(null);
   const passwordRef = useRef<ComponentRef<typeof TextInput>>(null);
+  const wide = useWide();
 
   const mode = appMode(panel);
 
@@ -124,7 +128,8 @@ export function EmailSignIn({
 
   return (
     <View style={styles.form}>
-      <Field
+      <EmailField
+        ref={emailRef}
         label={t("account.email.email")}
         value={fields.email}
         onChangeText={(email) => setFields({ ...fields, email })}
@@ -134,11 +139,14 @@ export function EmailSignIn({
         returnKeyType={mode === "forgot" ? "send" : "next"}
         submitBehavior={mode === "forgot" ? "blurAndSubmit" : "submit"}
         onSubmitEditing={() =>
-          mode === "forgot" ? void submit() : passwordRef.current?.focus()
+          // As a form on the web, Enter sends it from any field.
+          mode === "forgot" || wide
+            ? void submit()
+            : passwordRef.current?.focus()
         }
       />
       {mode !== "forgot" && (
-        <Field
+        <EmailField
           ref={passwordRef}
           label={t("account.email.password")}
           value={fields.password}
@@ -150,24 +158,24 @@ export function EmailSignIn({
           onSubmitEditing={() => void submit()}
         />
       )}
-      {panel.notice && (
-        <Text
-          accessibilityRole={isProblem(panel.notice) ? "alert" : undefined}
-          accessibilityLiveRegion="polite"
-          style={isProblem(panel.notice) ? styles.error : styles.notice}
-        >
-          {t(`account.email.notices.${panel.notice}`)}
-        </Text>
-      )}
+      {panel.notice && <Notice notice={panel.notice} />}
       <PixelButton
         label={t(`account.email.${SUBMIT[mode]}`)}
         disabled={busy}
         onPress={() => void submit()}
+        style={wide && styles.wideSubmit}
         labelStyle={styles.submitLabel}
       />
       <ModeLinks
         mode={mode}
-        onSwitch={(to) => onPanel({ mode: to, notice: null })}
+        onSwitch={(to) => {
+          onPanel({ mode: to, notice: null });
+
+          // The link pressed is gone: a desktop's keys go on from the form's start.
+          if (wide) {
+            emailRef.current?.focus();
+          }
+        }}
       />
     </View>
   );
@@ -175,26 +183,15 @@ export function EmailSignIn({
 
 const styles = StyleSheet.create({
   form: { gap: 8 },
-  label: {
-    fontFamily: fonts.pixel,
-    fontSize: 14,
-    letterSpacing: 1,
-    color: colors.board,
-  },
-  input: {
-    height: 48,
-    paddingHorizontal: 12,
-    marginBottom: 6,
-    fontFamily: fonts.words,
-    fontSize: 18,
-    color: colors.ink,
-    backgroundColor: colors.white,
-    borderWidth: 4,
-    borderColor: colors.ink,
-  },
   notice: { fontFamily: fonts.words, fontSize: 16, color: colors.player },
   error: { fontFamily: fonts.words, fontSize: 16, color: colors.accent },
   submitLabel: { fontSize: 18, letterSpacing: 1 },
+  wideNotice: { fontSize: 15, color: colors.playerInk },
+  wideError: { fontSize: 15, color: colors.rivalInk },
+  wideSubmit: { minHeight: 52, boxShadow: pixelShadow(4, colors.ink) },
+  // In line with the fields, past the links' own room to tap.
+  wideLinks: { marginHorizontal: -6 },
+  wideLink: { color: colors.ink },
   // Where the two don't fit side by side, the second goes under the first.
   links: {
     flexDirection: "row",

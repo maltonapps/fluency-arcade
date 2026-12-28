@@ -1,3 +1,4 @@
+import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
@@ -9,13 +10,89 @@ import { OfflinePlayRow } from "@/features/offline-play/OfflinePlayRow";
 import { usePremium } from "@/features/premium/usePremium";
 import { NotificationsRow } from "@/features/reminder/NotificationsRow";
 import { SLOP_44, SLOP_44_ROOM } from "@/lib/tapSlop";
+import { useWide } from "@/lib/WideScreen";
 import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 
+import { accountsQuery } from "./accountQueries";
 import { accountStyles } from "./accountStyles";
 import { authClient } from "./authClient";
 import { DeleteAccountDialog } from "./DeleteAccountDialog";
+import { unanswered } from "./readLimit";
 import { SignInMethods } from "./SignInMethods";
 import { UsernameDialog } from "./UsernameDialog";
+
+/** The board's USERNAME, with its CHANGE. */
+function Username({
+  username,
+  onChange,
+}: {
+  username: string;
+  onChange: () => void;
+}) {
+  const t = useTranslations();
+  const wide = useWide();
+
+  return (
+    <View style={styles.section}>
+      <Text
+        accessibilityRole="header"
+        style={[styles.label, wide && styles.wideLabel]}
+      >
+        {t("account.username.title")}
+      </Text>
+      <View style={styles.usernameLine}>
+        <Text numberOfLines={1} style={styles.username}>
+          {username.toUpperCase()}
+        </Text>
+        <PixelButton
+          variant="quiet"
+          label={t("account.username.change")}
+          accessibilityLabel={t("account.username.changeAria")}
+          onPress={onChange}
+          style={[
+            accountStyles.outlined,
+            styles.change,
+            wide && accountStyles.wideChange,
+          ]}
+          hoverStyle={accountStyles.outlinedHover}
+          labelStyle={[
+            accountStyles.outlinedLabel,
+            styles.changeLabel,
+            wide && accountStyles.wideChangeLabel,
+          ]}
+          hitSlop={SLOP_44}
+        />
+      </View>
+    </View>
+  );
+}
+
+/**
+ * DELETE ACCOUNT under the board. On a desktop it is there only while the
+ * sign-in methods aren't being read, a TRY AGAIN included: the row or the line
+ * the read ends in would move it.
+ */
+function DeleteAccount({ onPress }: { onPress: () => void }) {
+  const t = useTranslations();
+  const wide = useWide();
+  const { data: accounts, isError, isPaused } = useQuery(accountsQuery);
+
+  if (wide && !accounts && !unanswered({ isError, isPaused })) {
+    return null;
+  }
+
+  return (
+    <View style={wide && styles.wideDeleteRow}>
+      <Text
+        accessibilityRole="button"
+        onPress={onPress}
+        style={[styles.delete, wide && styles.wideDelete]}
+      >
+        {t("account.delete.button")}
+      </Text>
+    </View>
+  );
+}
 
 /**
  * The account page (the web's `AccountSettings`, round 47, option A at
@@ -29,6 +106,7 @@ export function AccountPage() {
   const t = useTranslations();
   const { data, refetch } = authClient.useSession();
   const { data: premium } = usePremium();
+  const wide = useWide();
   const [dialog, setDialog] = useState<"username" | "delete" | null>(null);
 
   if (data == null) {
@@ -46,48 +124,23 @@ export function AccountPage() {
   return (
     <Screen>
       <AreaHeader title={t("account.page.title")} strip={colors.line} />
-      <ScrollView contentContainerStyle={styles.page}>
+      <ScrollView
+        contentContainerStyle={[styles.page, wide && styles.widePage]}
+      >
         <View
           accessibilityLabel={t("account.page.settingsAria")}
-          style={styles.board}
+          style={[styles.board, wide && styles.wideBoard]}
         >
-          <View style={styles.section}>
-            <Text accessibilityRole="header" style={styles.label}>
-              {t("account.username.title")}
-            </Text>
-            <View style={styles.usernameLine}>
-              <Text numberOfLines={1} style={styles.username}>
-                {username.toUpperCase()}
-              </Text>
-              <PixelButton
-                variant="quiet"
-                label={t("account.username.change")}
-                accessibilityLabel={t("account.username.changeAria")}
-                onPress={() => setDialog("username")}
-                style={[accountStyles.outlined, styles.change]}
-                labelStyle={[accountStyles.outlinedLabel, styles.changeLabel]}
-                hitSlop={SLOP_44}
-              />
-            </View>
-          </View>
-          <View style={styles.rule} />
+          <Username
+            username={username}
+            onChange={() => setDialog("username")}
+          />
+          <View style={accountStyles.rule} />
           <SignInMethods email={data.user.email} />
-          <View style={styles.rule} />
           <NotificationsRow />
-          {premium?.onSale && (
-            <>
-              <View style={styles.rule} />
-              <OfflinePlayRow locked={!premium.premium} />
-            </>
-          )}
+          {premium?.onSale && <OfflinePlayRow locked={!premium.premium} />}
         </View>
-        <Text
-          accessibilityRole="button"
-          onPress={() => setDialog("delete")}
-          style={styles.delete}
-        >
-          {t("account.delete.button")}
-        </Text>
+        <DeleteAccount onPress={() => setDialog("delete")} />
       </ScrollView>
       {dialog === "username" && (
         <UsernameDialog
@@ -116,14 +169,24 @@ const styles = StyleSheet.create({
     borderColor: colors.line,
     boxShadow: pixelShadow(8, colors.line),
   },
+  // The website's desktop board, 512 wide in the middle, with room for its shadow.
+  widePage: { gap: 17.6, paddingTop: 10, alignItems: "center" },
+  wideBoard: {
+    width: 512,
+    maxWidth: "100%",
+    paddingHorizontal: 24,
+    paddingTop: 19.2,
+    paddingBottom: 17.6,
+    boxShadow: pixelShadow(10, colors.line),
+  },
   section: { gap: 8 },
-  rule: { height: BORDER, backgroundColor: colors.track },
   label: {
     fontFamily: fonts.pixel,
     fontSize: 12,
     letterSpacing: 3,
     color: colors.muted,
   },
+  wideLabel: { fontSize: 10.4 },
   usernameLine: {
     flexDirection: "row",
     alignItems: "center",
@@ -149,4 +212,8 @@ const styles = StyleSheet.create({
     color: colors.deleteInk,
     textDecorationLine: "underline",
   },
+  // In line with the board's left edge.
+  wideDeleteRow: { width: 512, maxWidth: "100%" },
+  // The focus corners are placed on it.
+  wideDelete: { position: "relative", fontSize: 12 },
 });

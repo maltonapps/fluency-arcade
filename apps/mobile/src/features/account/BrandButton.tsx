@@ -1,5 +1,6 @@
 import { type ProviderId } from "@fluency-arcade/core/features/account/providers";
-import { Image, Pressable, StyleSheet, Text } from "react-native";
+import type { ComponentRef, Ref } from "react";
+import { Image, Pressable, StyleSheet, Text, type View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import apple from "../../../assets/brand/sign-in/apple.png";
@@ -35,10 +36,12 @@ const BRANDS = {
  * is the system font, as both brands ask.
  */
 export function BrandButton({
+  ref,
   provider,
   disabled,
   onPress,
 }: {
+  ref?: Ref<ComponentRef<typeof View>>;
   provider: ProviderId;
   disabled: boolean;
   onPress: () => void;
@@ -51,6 +54,7 @@ export function BrandButton({
 
   return (
     <Pressable
+      ref={ref}
       accessibilityRole="button"
       accessibilityLabel={label}
       aria-disabled={disabled}

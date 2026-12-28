@@ -1,5 +1,6 @@
 "use client";
 
+import { premiumHref } from "@fluency-arcade/core/features/premium/premiumBack";
 import type { TrainingCard } from "@fluency-arcade/core/features/training/trainingCards";
 import { trainingSetName } from "@fluency-arcade/core/features/training/trainingSetName";
 import { modeName } from "@fluency-arcade/core/game/modeName";
@@ -11,7 +12,6 @@ import { useTranslations } from "next-intl";
 import { useMenuScreen } from "../../components/MenuScreen";
 import { Button, buttonClass } from "../../components/ui/Button";
 import { useWordLevel } from "../arcade/arcadeBook";
-import { premiumHref } from "../premium/premiumBack";
 import { useTrainingRun } from "./TrainingRun";
 
 import s from "./training.module.css";

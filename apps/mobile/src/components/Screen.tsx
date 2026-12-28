@@ -1,5 +1,10 @@
 import type { ReactNode } from "react";
-import { StyleSheet, useWindowDimensions, View } from "react-native";
+import {
+  StyleSheet,
+  useWindowDimensions,
+  View,
+  type ViewStyle,
+} from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useLocale } from "use-intl";
 
@@ -7,6 +12,7 @@ import { langProps } from "@/lib/langProps";
 import { usePhoneColumn } from "@/lib/phoneColumn";
 import { useTablet } from "@/lib/useTablet";
 import { useWide } from "@/lib/WideScreen";
+import type { Wide } from "@/lib/wideSize";
 import { colors, GRID_CELL } from "@/theme/theme";
 
 /** The dark grid that covers every screen: the game is the screen, not a box on it. */
@@ -25,6 +31,16 @@ function GridBackground() {
     </View>
   );
 }
+
+/** The website's page frame: a menu page and all in it drawn at the window's step with CSS's own `zoom`, as `Zoomed`; a game's margins alone, as its parts size themselves. */
+const wideFrame = ({ s, zoomed, frame }: Wide): ViewStyle =>
+  zoomed
+    ? ({ zoom: s, ...frame } as ViewStyle)
+    : {
+        maxWidth: frame.maxWidth * s,
+        paddingHorizontal: frame.paddingHorizontal * s,
+        paddingVertical: frame.paddingTop * s,
+      };
 
 /**
  * A screen's frame: the dark grid, clear of the notch and the home bar. A
@@ -46,8 +62,6 @@ export function Screen({
   const wide = useWide();
   const column = usePhoneColumn();
   const margin = game && !tablet ? 0 : 12;
-  const across = wide ? 20 * wide.s : margin && 16;
-  const down = wide ? 24 * wide.s : margin;
 
   return (
     // The interface language, for VoiceOver (iOS only in React Native).
@@ -56,12 +70,16 @@ export function Screen({
       <View
         style={[
           styles.frame,
-          {
-            paddingTop: insets.top + down,
-            paddingBottom: insets.bottom + down,
-            paddingHorizontal: across,
-          },
-          wide ? [styles.wide, { maxWidth: 1220 * wide.s }] : column,
+          wide
+            ? [styles.wide, wideFrame(wide)]
+            : [
+                {
+                  paddingTop: insets.top + margin,
+                  paddingBottom: insets.bottom + margin,
+                  paddingHorizontal: margin && 16,
+                },
+                column,
+              ],
         ]}
       >
         {children}

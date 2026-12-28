@@ -11,14 +11,15 @@ import { deviceLessons } from "@/features/lessons/deviceLessons";
 import { useDropReads } from "@/features/offline-play/useOfflinePlay";
 import { useSettings } from "@/features/settings/SettingsProvider";
 import { isNarrow } from "@/lib/narrowText";
-import { SLOP_44 } from "@/lib/tapSlop";
 import { useInFlight } from "@/lib/useInFlight";
 import { useScreenSize } from "@/lib/useScreenSize";
+import { useWide } from "@/lib/WideScreen";
 import { colors, fonts } from "@/theme/theme";
 
 import { accountStyles } from "./accountStyles";
 import { authClient } from "./authClient";
 import { deleteAccount } from "./deleteAccount";
+import { DialogCancel } from "./DialogCancel";
 
 /**
  * Asks before deleting the account, opened from the account page (the
@@ -30,6 +31,7 @@ import { deleteAccount } from "./deleteAccount";
  */
 export function DeleteAccountDialog({ onClose }: { onClose: () => void }) {
   const t = useTranslations();
+  const wide = useWide();
   const { width, fontScale } = useScreenSize();
   const queryClient = useQueryClient();
   const dropReads = useDropReads();
@@ -65,7 +67,11 @@ export function DeleteAccountDialog({ onClose }: { onClose: () => void }) {
   };
 
   return (
-    <PixelDialog title={t("account.delete.title")} onClose={onClose}>
+    <PixelDialog
+      title={t("account.delete.title")}
+      wideWidth={480}
+      onClose={onClose}
+    >
       <View style={styles.body}>
         <View
           style={[styles.warning, isNarrow(width, fontScale) && styles.stacked]}
@@ -81,15 +87,7 @@ export function DeleteAccountDialog({ onClose }: { onClose: () => void }) {
           </Text>
         )}
         <View style={accountStyles.actions}>
-          <PixelButton
-            variant="quiet"
-            label={t("account.delete.cancel")}
-            disabled={busy != null}
-            onPress={onClose}
-            style={accountStyles.outlined}
-            hitSlop={SLOP_44}
-            labelStyle={accountStyles.outlinedLabel}
-          />
+          <DialogCancel of="delete" disabled={busy != null} onPress={onClose} />
           <PixelButton
             label={
               busy != null
@@ -98,8 +96,12 @@ export function DeleteAccountDialog({ onClose }: { onClose: () => void }) {
             }
             disabled={busy != null}
             onPress={() => void confirm()}
-            style={styles.confirm}
-            labelStyle={styles.confirmLabel}
+            style={[styles.confirm, wide && styles.wideConfirm]}
+            hoverStyle={styles.confirmHover}
+            labelStyle={[
+              styles.confirmLabel,
+              wide && accountStyles.wideButtonLabel,
+            ]}
           />
         </View>
       </View>
@@ -119,5 +121,8 @@ const styles = StyleSheet.create({
   },
   // The web's red DELETE ACCOUNT (`--danger`).
   confirm: { backgroundColor: colors.badInk, borderColor: colors.badInk },
+  // `--danger-hover`.
+  confirmHover: { backgroundColor: "#8a1830", borderColor: "#8a1830" },
+  wideConfirm: { paddingHorizontal: 14, boxShadow: "none" },
   confirmLabel: { fontSize: 15, color: colors.white },
 });

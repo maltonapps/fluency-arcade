@@ -6,6 +6,7 @@ import {
 import { StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
+import { PageBack } from "@/components/PageBack";
 import { PixelButton } from "@/components/ui/PixelButton";
 import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 
@@ -46,14 +47,7 @@ export function LevelBar({
     <>
       <View style={styles.bar}>
         {place === "retake" && (
-          <PixelButton
-            variant="quiet"
-            label="<"
-            accessibilityLabel={t("nav.backAria")}
-            disabled={busy}
-            onPress={onBack}
-            style={styles.back}
-          />
+          <PageBack disabled={busy} onPress={onBack} style={styles.back} />
         )}
         <View style={styles.corner}>
           {number !== null && (
