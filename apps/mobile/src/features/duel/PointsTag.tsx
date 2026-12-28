@@ -14,7 +14,7 @@ export function PointsTag({
   style,
 }: {
   label: string;
-  style: TextStyle | false;
+  style: TextStyle | undefined;
 }) {
   const still = useReduceMotion();
   const clock = useSpriteClock({

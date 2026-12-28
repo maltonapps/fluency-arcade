@@ -1,4 +1,5 @@
 import type { DuelState } from "@fluency-arcade/core/game/duel";
+import type { LangText as LangTextValue } from "@fluency-arcade/core/game/types";
 import type { PackShell } from "@fluency-arcade/core/packs/types";
 import type { ReactNode } from "react";
 import { StyleSheet, Text, View } from "react-native";
@@ -6,13 +7,18 @@ import { useTranslations } from "use-intl";
 
 import { LangText } from "@/components/LangText";
 import { langProps } from "@/lib/langProps";
+import { useWide } from "@/lib/WideScreen";
+import { fluid } from "@/lib/wideSize";
+import { wordBreak } from "@/lib/wordBreak";
 import { colors, fonts } from "@/theme/theme";
 
+import { useBoardStyles } from "./boardStyles";
 import { Countdown } from "./Countdown";
 import { FeedbackBand } from "./FeedbackBand";
 import { FuseBar } from "./FuseBar";
-import { PromptFx, useFittedSize } from "./PromptFx";
+import { PromptFx } from "./PromptFx";
 import { StartButton } from "./StartButton";
+import { PROMPT_SIZE, SENTENCE_SIZE, usePromptType } from "./usePromptType";
 
 /**
  * The middle of the board: START on the ready screen (not an arcade
@@ -34,12 +40,13 @@ export function PromptBoard({
   onStart?: () => void;
   beside?: ReactNode;
 }) {
+  const board = useBoardStyles();
   const { phase, count } = state;
   const fuseActive = phase === "playing" || phase === "resolving";
 
   return (
-    <View style={styles.area}>
-      {phase === "idle" && onStart && <StartButton onPress={onStart} />}
+    <View style={[styles.area, board?.area]}>
+      {phase === "idle" && onStart && <StartButton hinted onPress={onStart} />}
       {phase === "countdown" && <Countdown count={count} />}
       {fuseActive && (
         <>
@@ -69,41 +76,38 @@ function RoundPrompt({
   const hit = outcome?.loser === "rival";
   const lost = outcome?.loser === "you";
   const tone = hit ? styles.hit : lost ? styles.miss : null;
-  const size = round.gap ? styles.sentence.fontSize : styles.prompt.fontSize;
-  const { fitted, onTextLayout } = useFittedSize(size);
+  const { em, text, style, blank } = usePromptType(round, hit);
   const fxKey = `${round.promptId}-${state.fxKey}`;
   const prompt = (
     <LangText
       t={round.prompt}
-      onTextLayout={onTextLayout}
-      numberOfLines={round.prompt.reading == null ? 2 : 3}
-      adjustsFontSizeToFit
-      minimumFontScale={0.4}
-      style={[styles.prompt, tone]}
+      {...text}
+      style={[styles.prompt, style, tone]}
+      readingStyle={style && { fontSize: Math.max(0.42 * em, 11) }}
     />
   );
 
   return (
     <>
       {round.gap ? (
-        <PromptFx key={fxKey} state={state} em={fitted}>
+        <PromptFx key={fxKey} state={state} em={em}>
           <Text
             {...langProps(round.prompt.lang)}
-            onTextLayout={onTextLayout}
-            numberOfLines={3}
-            adjustsFontSizeToFit
-            minimumFontScale={0.5}
+            {...text}
             style={[
               styles.prompt,
               styles.sentence,
               { writingDirection: round.prompt.dir },
+              wordBreak(round.prompt),
+              style,
               tone,
             ]}
           >
             {round.gap.before}
             {/* A gap fills with the answer when the player gets it. */}
-            <Text style={[styles.blank, hit && styles.hit]}>
-              {hit ? round.reveal.text : " ".repeat(6)}
+            <Text style={[styles.blank, hit && styles.hit, blank]}>
+              {/* A desktop's is a box on a line, with nothing in it. */}
+              {hit ? round.reveal.text : !blank && " ".repeat(6)}
             </Text>
             {round.gap.after}
           </Text>
@@ -114,13 +118,13 @@ function RoundPrompt({
             <Text style={styles.kind}>{t(`daily.kind.${round.itemKind}`)}</Text>
           )}
           {beside == null ? (
-            <PromptFx key={fxKey} state={state} em={fitted}>
+            <PromptFx key={fxKey} state={state} em={em}>
               {prompt}
             </PromptFx>
           ) : (
             // Only the prompt animates; the speaker, keyed by the round, stays put.
             <View style={styles.promptRow}>
-              <PromptFx key={fxKey} state={state} em={fitted} besideIt>
+              <PromptFx key={fxKey} state={state} em={em} besideIt>
                 {prompt}
               </PromptFx>
               {beside}
@@ -128,10 +132,26 @@ function RoundPrompt({
           )}
         </>
       )}
-      {round.translation && (
-        <LangText t={round.translation} style={styles.translation} />
-      )}
+      {round.translation && <Translation t={round.translation} />}
     </>
+  );
+}
+
+/** A gap sentence's meaning, under it; on a desktop its size follows the window's width, as the website's. */
+function Translation({ t }: { t: LangTextValue }) {
+  const wide = useWide();
+
+  return (
+    <LangText
+      t={t}
+      style={[
+        styles.translation,
+        wide && {
+          marginTop: -6,
+          fontSize: fluid({ least: 16, vw: 3.6, most: 20 }, wide),
+        },
+      ]}
+    />
   );
 }
 
@@ -150,7 +170,7 @@ const styles = StyleSheet.create({
   },
   prompt: {
     alignSelf: "stretch",
-    fontSize: 40,
+    fontSize: PROMPT_SIZE,
     color: colors.ink,
     textAlign: "center",
   },
@@ -166,7 +186,11 @@ const styles = StyleSheet.create({
     letterSpacing: 2,
     color: colors.muted,
   },
-  sentence: { fontFamily: fonts.words, fontSize: 30, lineHeight: 38 },
+  sentence: {
+    fontFamily: fonts.words,
+    fontSize: SENTENCE_SIZE,
+    lineHeight: 38,
+  },
   hit: { color: colors.playerInk },
   miss: { color: colors.rivalInk },
   blank: { textDecorationLine: "underline" },
