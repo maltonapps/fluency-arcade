@@ -21,6 +21,8 @@
     "credits:libraries": "pnpm --filter @fluency-arcade/web credits:libraries",
     "test": "pnpm -r test",
     "test:e2e": "pnpm --filter @fluency-arcade/web test:e2e",
+    "db:up": "pnpm --filter @fluency-arcade/web db:up",
+    "db:down": "pnpm --filter @fluency-arcade/web db:down",
     "db:generate": "pnpm --filter @fluency-arcade/web db:generate",
     "db:migrate": "pnpm --filter @fluency-arcade/web db:migrate",
     "db:migrate:prod": "pnpm --filter @fluency-arcade/web db:migrate:prod",

@@ -1,17 +1,20 @@
 /**
- * Applies the migrations in `drizzle/` to the database `.env.local` points at: the `dev` branch of
- * the Neon database, never prod (README: Accounts). Agents may run it. In CI (the Migration test)
+ * Applies the migrations in `drizzle/` to the database `.env.local` points at: the local
+ * development database or the Neon dev project, never prod (README: Accounts). Agents may run it. In CI (the Migration test)
  * it only runs against that run's throwaway branch (ADR 0014).
  *
  *   pnpm db:migrate
  */
 import nextEnv from "@next/env";
 
+import { localProxyEndpoint } from "../src/server/localProxy.ts";
+import { migrateLocal } from "./localDatabase.mts";
 import {
   BAD_URL,
   ciRefusal,
   hostOf,
   migrate,
+  migratingLine,
   migrationUrl,
 } from "./migrate.mts";
 
@@ -27,7 +30,7 @@ const url = migrationUrl(process.env);
 
 if (!url) {
   fail(
-    "DATABASE_URL is not set: copy .env.example to .env.local and fill in the dev branch (README: Accounts).",
+    "DATABASE_URL is not set: copy .env.example to .env.local (README: Accounts).",
   );
 }
 
@@ -36,6 +39,22 @@ const refusal = ciRefusal(host, process.env);
 
 if (refusal) {
   fail(refusal);
+}
+
+if (localProxyEndpoint(url)) {
+  console.log(migratingLine("dev", host));
+
+  try {
+    await migrateLocal(url);
+  } catch (error) {
+    console.error(error);
+    fail(
+      "The migration failed. If the database isn't running, start it with pnpm db:up; if a migration stopped halfway, pnpm db:reset:dev says how to start again.",
+    );
+  }
+
+  console.log("✓ The local database has every migration");
+  process.exit(0);
 }
 
 process.exit(await migrate(url, process.env.CI ? "throwaway branch" : "dev"));

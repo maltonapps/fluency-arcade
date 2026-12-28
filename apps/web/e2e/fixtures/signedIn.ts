@@ -1,6 +1,6 @@
 import { randomBytes, randomUUID } from "node:crypto";
 
-import { neon, neonConfig } from "@neondatabase/serverless";
+import { neon } from "@neondatabase/serverless";
 import { loadEnvConfig } from "@next/env";
 import type { BrowserContext, Page } from "@playwright/test";
 import { getCookies } from "better-auth/cookies";
@@ -8,7 +8,7 @@ import { makeSignature } from "better-auth/crypto";
 import { drizzle } from "drizzle-orm/neon-http";
 
 import {
-  localProxyEndpoint,
+  routeToLocalProxy,
   TEST_DATABASE_URL,
 } from "../../src/server/localProxy";
 import * as schema from "../../src/server/schema";
@@ -48,7 +48,7 @@ export function secret() {
   return value;
 }
 
-neonConfig.fetchEndpoint = localProxyEndpoint(TEST_DATABASE_URL) ?? "";
+routeToLocalProxy(TEST_DATABASE_URL);
 
 /** The throwaway test database (ADR 0021), the one the app under test uses. */
 export const testDb = drizzle(neon(TEST_DATABASE_URL), { schema });
