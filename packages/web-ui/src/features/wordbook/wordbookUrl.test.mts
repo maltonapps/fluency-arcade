@@ -10,7 +10,13 @@ import { describe, it } from "node:test";
 import { FIRST_SHOWN } from "@fluency-arcade/core/features/wordbook/shownGroups";
 import { NO_FILTERS } from "@fluency-arcade/core/features/wordbook/wordbookFilter";
 
-import { inPack, readWordbookUrl, wordbookHref } from "./wordbookUrl.ts";
+import {
+  inPack,
+  placeLinks,
+  placeOf,
+  readWordbookUrl,
+  wordbookHref,
+} from "./wordbookUrl.ts";
 
 const paramsOf = (href: string) =>
   Object.fromEntries(new URL(href, "http://x").searchParams);
@@ -141,5 +147,41 @@ describe("inPack", () => {
       inPack({ ...NO_FILTERS, game: "gap", tier: 9, topic: "travel" }, offer),
       { ...NO_FILTERS, game: "gap" },
     );
+  });
+});
+
+describe("placeLinks", () => {
+  const asked = {
+    shown: { ...FIRST_SHOWN, learning: FIRST_SHOWN.learning + 20 },
+    kind: "phrases" as const,
+    filters: { ...NO_FILTERS, text: "gato" },
+  };
+  const links = placeLinks(asked, wordbookHref);
+
+  it("clears the search and filters on the same kind", () => {
+    assert.equal(links.clearHref, "/wordbook?kind=phrases");
+  });
+
+  it("switches kind with the search kept and each group at its first rows", () => {
+    assert.equal(links.kindHref("words"), "/wordbook?q=gato");
+  });
+
+  it("shows more of one group, the others as they are", () => {
+    const { shown, filters } = readWordbookUrl(paramsOf(links.moreHref("due")));
+
+    assert.ok(shown.due > FIRST_SHOWN.due);
+    assert.equal(shown.learning, asked.shown.learning);
+    assert.equal(filters.text, "gato");
+  });
+});
+
+describe("placeOf", () => {
+  it("reads a difficulty and topic the pack doesn't offer as ALL", () => {
+    const { filters } = placeOf(new URLSearchParams("tier=9&topic=food&q=a"), {
+      tiers: [1, 2],
+      topics: [],
+    });
+
+    assert.deepEqual(filters, { ...NO_FILTERS, text: "a" });
   });
 });

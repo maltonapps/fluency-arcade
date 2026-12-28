@@ -1,21 +1,15 @@
 import { en } from "@fluency-arcade/core/i18n/en";
 import { breakdownAddress } from "@fluency-arcade/core/lib/apiAddresses";
 import { WORD_TYPES } from "@fluency-arcade/core/packs/wordTypes";
-import * as schema from "@fluency-arcade/server/schema";
 import { expect, type Page } from "@playwright/test";
-import { eq } from "drizzle-orm";
 
 import { PACK, test as guest } from "../fixtures/guest";
 import { right, seedHistory, WORDS, wrong } from "../fixtures/history";
 import { expectHydrated } from "../fixtures/hydration";
-import { givePremium, test } from "../fixtures/premium";
-import {
-  PLAYER_NAME,
-  signInNewPlayer,
-  test as signedIn,
-  testDb,
-} from "../fixtures/signedIn";
+import { test } from "../fixtures/premium";
+import { PLAYER_NAME, test as signedIn } from "../fixtures/signedIn";
 import { escapeRegExp, t } from "../fixtures/text";
+import { expectOwnPages, failRead, GAME_APP } from "./site";
 
 /**
  * The new website's Progress page (#1548): today's page, whose parts have
@@ -24,12 +18,6 @@ import { escapeRegExp, t } from "../fixtures/text";
  */
 
 const text = en.progressPage;
-
-/** `PLAY_URL` in the website's `test` settings. */
-const GAME_APP = "https://play.fluencyarcade.com";
-
-/** Names the address `serveFailingApi.mts` answers 500 for. */
-const FAIL_COOKIE = "better-auth.session_e2e_fail";
 
 const PLAYED = WORDS.slice(0, 4);
 
@@ -113,15 +101,12 @@ test("a read that fails says so in its own part, and RETRY fills it in", async (
   signedIn: player,
 }) => {
   await seedHistory(player.id, history);
-  await context.addCookies([
-    {
-      name: FAIL_COOKIE,
-      value: encodeURIComponent(
-        new URL(breakdownAddress(PACK, "4w", "skill"), baseURL).pathname,
-      ),
-      url: baseURL,
-    },
-  ]);
+  const mend = await failRead(
+    context,
+    baseURL,
+    breakdownAddress(PACK, "4w", "skill"),
+  );
+
   await page.goto("/wordbook/progress");
 
   const failed = breakdown(page).getByRole("alert");
@@ -141,7 +126,7 @@ test("a read that fails says so in its own part, and RETRY fills it in", async (
   const retry = failed.getByRole("button", { name: en.wordbook.retry });
 
   await expectHydrated(retry);
-  await context.clearCookies({ name: FAIL_COOKIE });
+  await mend();
   await retry.click();
   await expect(card).toBeVisible();
   await expect(failed).toHaveCount(0);
@@ -194,48 +179,10 @@ guest(
 guest(
   "two players reading at once each see only their own page",
   async ({ browser, baseURL }) => {
-    const url = baseURL ?? "";
-    // The word each keeps missing, which TROUBLE WORDS names: long ones, so neither is part of another word.
-    const missed = [...WORDS]
-      .sort((a, b) => b.target.length - a.target.length)
-      .slice(0, 2);
-    const players = await Promise.all(
-      missed.map(async (word, n) => {
-        const context = await browser.newContext({ baseURL: url });
-        const { id } = await signInNewPlayer(context, url);
-        const name = `Player ${["One", "Two"][n]}`;
-
-        await testDb
-          .update(schema.user)
-          .set({ name })
-          .where(eq(schema.user.id, id));
-        await givePremium(id);
-        await seedHistory(
-          id,
-          [4, 3, 2, 1].map((daysAgo) => ({ daysAgo, rounds: [wrong(word)] })),
-        );
-
-        return { context, own: [name, word.target] };
-      }),
+    await expectOwnPages(
+      browser,
+      baseURL,
+      () => `/wordbook/progress?course=${PACK}`,
     );
-    const answers = await Promise.all(
-      Array.from({ length: 5 }).flatMap(() =>
-        players.map(async ({ context, own }) => {
-          const answer = await context.request.get(
-            `/wordbook/progress?course=${PACK}`,
-          );
-
-          return { own, html: await answer.text() };
-        }),
-      ),
-    );
-
-    for (const { own, html } of answers) {
-      for (const mark of players.flatMap((p) => p.own)) {
-        expect(html.includes(mark), mark).toBe(own.includes(mark));
-      }
-    }
-
-    await Promise.all(players.map(({ context }) => context.close()));
   },
 );

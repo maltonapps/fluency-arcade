@@ -1,6 +1,5 @@
 import type { PackShell } from "@fluency-arcade/core/packs/types";
 import type { ReactNode } from "react";
-import { Link, useNavigate } from "react-router";
 import { useTranslations } from "use-intl";
 
 import { PersonIcon } from "@fluency-arcade/web-ui/components/icons/PersonIcon.tsx";
@@ -71,7 +70,7 @@ export function AccountScreen({
   children,
 }: {
   title: string;
-  /** Where BACK goes, a path of this site. */
+  /** Where BACK goes: a page of this site, or the game app. */
   back: string;
   pack: PackShell;
   visitor: Visitor;
@@ -79,10 +78,9 @@ export function AccountScreen({
   children: ReactNode;
 }) {
   const t = useTranslations();
-  const navigate = useNavigate();
 
   useEscape(() => {
-    void navigate(back);
+    window.location.assign(back);
   });
 
   return (
@@ -90,9 +88,9 @@ export function AccountScreen({
       <div className={`${s.screen} ${s.statsFrame}`}>
         <header className={s.bar}>
           <div className={s.barLead}>
-            <Link to={back} className={s.back} aria-label={t("nav.backAria")}>
+            <a href={back} className={s.back} aria-label={t("nav.backAria")}>
               &lt;<span className={s.backLabel}> {t("nav.back")}</span>
-            </Link>
+            </a>
           </div>
           <h1 className={`${s.areaTitle} ${s.areaStudy}`}>{title}</h1>
           <div className={s.barCorner}>

@@ -6,7 +6,15 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { accountUrl, practiceUrl, premiumUrl } from "./gameApp.ts";
+import {
+  accountUrl,
+  arcadeUrl,
+  homeUrl,
+  lessonsUrl,
+  practiceUrl,
+  practiseUrl,
+  premiumUrl,
+} from "./gameApp.ts";
 
 const app = { appUrl: "https://play.example.com", packId: "ko-en" };
 const url = (path: string) => `https://play.example.com${path}`;
@@ -48,6 +56,40 @@ describe("practiceUrl", () => {
         url("/play/listening?course=ko-en"),
         url("/wordbies?difficulty=normal&course=ko-en"),
       ],
+    );
+  });
+});
+
+describe("the game app's screens", () => {
+  it("opens its first screen, its games and its word lessons in the course", () => {
+    assert.equal(homeUrl(app), url("/?course=ko-en"));
+    assert.equal(arcadeUrl(app), url("/arcade?course=ko-en"));
+    assert.equal(lessonsUrl(app), url("/study/lessons?course=ko-en"));
+  });
+});
+
+describe("practiseUrl", () => {
+  it("opens study mode on the deck, with the direction the due words are practised in", () => {
+    assert.equal(
+      practiseUrl(app, {
+        deck: "due",
+        handOff: { direction: "toBase", both: "both" },
+      }),
+      url("/study/session?deck=due&both=both&direction=toBase&course=ko-en"),
+    );
+    assert.equal(
+      practiseUrl(app, {
+        deck: "due",
+        handOff: { direction: null, both: "both" },
+      }),
+      url("/study/session?deck=due&both=both&course=ko-en"),
+    );
+  });
+
+  it("leaves the player's own direction alone with nothing due", () => {
+    assert.equal(
+      practiseUrl(app, { deck: "new", handOff: null }),
+      url("/study/session?deck=new&course=ko-en"),
     );
   });
 });

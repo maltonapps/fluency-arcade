@@ -252,7 +252,7 @@ It listens on http://localhost:8787 and takes its settings from `apps/web/.env.l
 
 ### New website
 
-`apps/site` replaces the web app's public pages when the move off Next.js is done (#1516, ADR 0044). It has the Learn pages, the Privacy Policy, the Terms of Service, the Credits and the signed-in player's Progress page so far.
+`apps/site` replaces the web app's public pages when the move off Next.js is done (#1516, ADR 0044). It has the Learn pages, the Privacy Policy, the Terms of Service, the Credits and the signed-in player's Wordbook and Progress page so far.
 
 ```bash
 cp -n apps/site/.env.example apps/site/.env.local

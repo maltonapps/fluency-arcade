@@ -18,6 +18,10 @@ const sessionCookies = (request: Request) =>
     .filter((c) => SESSION_COOKIE.test(c))
     .join("; ");
 
+/** Whether the visitor may be signed in: only the API can tell if their session still is one. */
+export const mayBeSignedIn = (request: Request) =>
+  sessionCookies(request) !== "";
+
 /**
  * Reads the API as the visitor who made `request`: with their session's
  * cookies, and nothing else of theirs. One is made for each request and keeps nothing, so

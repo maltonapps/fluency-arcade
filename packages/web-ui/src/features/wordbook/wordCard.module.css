@@ -263,10 +263,12 @@
   text-decoration: underline;
 }
 
-.lockedMore {
+/* Both classes, so its colour wins over the locked part's in whatever order a site loads the stylesheets. */
+.more.lockedMore {
   display: flex;
   gap: 8px;
   align-items: center;
+  color: var(--ink);
 }
 
 /* ---------- Narrow ---------- */

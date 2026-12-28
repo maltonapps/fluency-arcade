@@ -1,29 +1,21 @@
 import { GAME_NAME } from "@fluency-arcade/core/config/game";
-import { courseLang } from "@fluency-arcade/core/i18n/courseLang";
-import { MESSAGES } from "@fluency-arcade/core/i18n/messages";
-import { getPackShell } from "@fluency-arcade/core/packs/index";
 import { env } from "cloudflare:workers";
 import { data, redirect } from "react-router";
 import { useTranslations } from "use-intl";
 
-import {
-  GuestPrompt,
-  MessagePanel,
-} from "@fluency-arcade/web-ui/features/wordbook/Messages.tsx";
-
-import {
-  accountApi,
-  orFailed,
-  readPlayer,
-} from "../features/account/accountApi";
 import { AccountScreen } from "../features/account/AccountScreen";
-import { courseOf } from "../features/account/course";
 import { withCourse } from "../features/account/courseLink";
-import { accountUrl, premiumUrl } from "../features/account/gameApp";
+import { premiumUrl } from "../features/account/gameApp";
 import { INTERFACE_TEXT } from "../features/account/InterfaceText";
-import { PageFailed } from "../features/account/PageFailed";
+import { orLost } from "../features/account/lostConnection";
+import { NoPlayer } from "../features/account/NoPlayer";
+import { useLastRead } from "../features/account/useLastRead";
+import { type Frame, readVisit } from "../features/account/visit";
 import { ProgressPage } from "../features/progress/ProgressPage";
-import { readProgressPage } from "../features/progress/progressReads";
+import {
+  type ProgressPageData,
+  readProgressPage,
+} from "../features/progress/progressReads";
 import type { Route } from "./+types/progress";
 
 import p from "@fluency-arcade/web-ui/features/progress-page/progress.module.css";
@@ -33,41 +25,35 @@ export const handle = { scripts: true };
 
 /** The signed-in player's Progress page (`/wordbook/progress`), read from the API as them. */
 export async function loader({ request }: Route.LoaderArgs) {
-  const { packId, asked, setCookie } = courseOf(request);
-  const headers = setCookie ? { "Set-Cookie": setCookie } : undefined;
-  const app = { appUrl: env.PLAY_URL, packId };
-  const read = accountApi(request, env.API_URL);
-  const player = await orFailed(readPlayer(read));
+  const { packId, read, player, text, headers, frame } = await readVisit(
+    request,
+    env,
+  );
   const page =
-    player && player !== "failed"
-      ? await readProgressPage(read, {
-          packId,
-          free: player.free,
-          params: Object.fromEntries(new URL(request.url).searchParams),
-        })
-      : null;
+    player &&
+    (await readProgressPage(read, {
+      packId,
+      free: player.free,
+      params: Object.fromEntries(new URL(request.url).searchParams),
+    }));
 
   if (page === "premium") {
     // eslint-disable-next-line @typescript-eslint/only-throw-error -- React Router's way to redirect from a loader.
-    throw redirect(premiumUrl(app), { headers });
+    throw redirect(premiumUrl(frame.app), { headers });
   }
-
-  const lang = courseLang(packId);
-  const { progressPage: text } = await MESSAGES[lang]();
 
   return data(
     {
-      lang,
-      title: `${text.pageTitle} · ${GAME_NAME}`,
-      shell: getPackShell(packId),
-      app,
-      asked,
-      visitor: player && player !== "failed" ? { name: player.name } : player,
+      ...frame,
+      title: `${text.progressPage.pageTitle} · ${GAME_NAME}`,
       page,
     },
     { headers },
   );
 }
+
+export const clientLoader = ({ serverLoader }: Route.ClientLoaderArgs) =>
+  orLost(serverLoader);
 
 /** An account's page: kept out of search, but crawlable so the noindex is read, as today's. */
 export const meta: Route.MetaFunction = ({ loaderData }) => [
@@ -76,11 +62,12 @@ export const meta: Route.MetaFunction = ({ loaderData }) => [
 ];
 
 export default function Progress({ loaderData }: Route.ComponentProps) {
-  const Text = INTERFACE_TEXT[loaderData.lang];
+  const last = useLastRead(loaderData);
+  const Text = INTERFACE_TEXT[last.lang];
 
   return (
     <Text>
-      <Screen {...loaderData} />
+      <Screen {...last} />
     </Text>
   );
 }
@@ -92,7 +79,7 @@ function Screen({
   asked,
   visitor,
   page,
-}: Route.ComponentProps["loaderData"]) {
+}: Frame & { page: ProgressPageData | null }) {
   const t = useTranslations();
 
   return (
@@ -104,16 +91,7 @@ function Screen({
       app={app}
     >
       <main className={p.body}>
-        {visitor === "failed" && <PageFailed />}
-        {!visitor && (
-          <MessagePanel>
-            <GuestPrompt
-              onSignIn={() => {
-                window.location.assign(accountUrl(app, "signIn"));
-              }}
-            />
-          </MessagePanel>
-        )}
+        <NoPlayer visitor={visitor} app={app} />
         {page && <ProgressPage data={page} lang={lang} app={app} />}
       </main>
     </AccountScreen>
