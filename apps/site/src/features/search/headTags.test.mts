@@ -39,7 +39,11 @@ const page: PageMetadata = {
   },
 };
 const site = "https://example.com";
-const tags = headTags(page, { siteName: "Pixel Quiz", siteUrl: site });
+const tags = headTags(page, {
+  siteName: "Pixel Quiz",
+  siteUrl: site,
+  shareImage: "/share/en.png",
+});
 
 describe("headTags", () => {
   it("adds the site's name to a page's own title", () => {
@@ -49,7 +53,11 @@ describe("headTags", () => {
   it("keeps a whole title as it is", () => {
     const [title] = headTags(
       { ...page, title: { absolute: "Pixel Quiz" } },
-      { siteName: "Pixel Quiz", siteUrl: site },
+      {
+        siteName: "Pixel Quiz",
+        siteUrl: site,
+        shareImage: "/share/en.png",
+      },
     );
 
     assert.deepEqual(title, { title: "Pixel Quiz" });
@@ -69,15 +77,19 @@ describe("headTags", () => {
       href: "https://example.com/learn/korean",
     });
     has({ property: "og:url", content: "https://example.com/learn/korean" });
-    has({ property: "og:image", content: "https://example.com/card" });
-    has({ name: "twitter:image", content: "https://example.com/card" });
+    has({ property: "og:image", content: "https://example.com/share/en.png" });
+    has({ name: "twitter:image", content: "https://example.com/share/en.png" });
   });
 
   it("names the page in each other language, and none when there is no other", () => {
     const alternates = (languages?: Record<string, string>) =>
       headTags(
         { ...page, alternates: { canonical: "/learn/korean", languages } },
-        { siteName: "Pixel Quiz", siteUrl: site },
+        {
+          siteName: "Pixel Quiz",
+          siteUrl: site,
+          shareImage: "/share/en.png",
+        },
       ).filter((t) => "rel" in t && t.rel === "alternate");
 
     assert.deepEqual(alternates(), []);

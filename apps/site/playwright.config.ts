@@ -25,5 +25,9 @@ export default defineConfig({
     url: `${url}/robots.txt`,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
+    env: {
+      OPERATOR_NAME: "E2E Operator",
+      OPERATOR_EMAIL: "operator@e2e.invalid",
+    },
   },
 });

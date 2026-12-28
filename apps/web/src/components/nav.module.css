@@ -1092,59 +1092,6 @@
 
 /* ---------- Legal pages and links ---------- */
 
-/* The Privacy Policy and Terms of Service: plain prose in the words font, a
-   readable column centred under the bar. */
-.legalText {
-  width: 100%;
-  max-width: calc(720px * var(--s));
-  margin-inline: auto;
-  font-family: var(--font-words);
-  font-size: calc(17px * var(--s));
-  line-height: 1.6;
-  color: var(--board);
-}
-
-.legalText h2 {
-  margin: calc(32px * var(--s)) 0 calc(8px * var(--s));
-  font-family: var(--font-pixel);
-  font-size: calc(20px * var(--s));
-  color: var(--accent);
-  letter-spacing: 1px;
-}
-
-.legalText h3 {
-  margin: calc(16px * var(--s)) 0 calc(4px * var(--s));
-  font-family: var(--font-pixel);
-  font-size: calc(17px * var(--s));
-  color: var(--board);
-}
-
-.legalText p,
-.legalText ul {
-  margin: 0 0 calc(12px * var(--s));
-}
-
-.legalText ul {
-  padding-inline-start: calc(24px * var(--s));
-}
-
-.legalText a {
-  --focus-border: 0px;
-
-  color: var(--player);
-  text-underline-offset: 3px;
-}
-
-/* A credit's usage line, under its source. */
-.creditUsage {
-  display: block;
-  color: var(--line);
-}
-
-.legalUpdated {
-  color: var(--line);
-}
-
 /* The quiet Privacy, Terms and Credits links under the hub cards and the language step. */
 .legalLinks {
   display: flex;

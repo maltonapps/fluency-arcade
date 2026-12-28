@@ -233,15 +233,18 @@ Server actions (in `src/server/` and each feature's `server/` folder) check the 
 
 ### New website
 
-`apps/site` replaces the web app's public pages when the move off Next.js is done (#1516, ADR 0044). It has the Learn pages so far.
+`apps/site` replaces the web app's public pages when the move off Next.js is done (#1516, ADR 0044). It has the Learn pages, the Privacy Policy, the Terms of Service and the Credits so far.
 
 ```bash
+cp -n apps/site/.env.example apps/site/.env.local
 pnpm dev:site
 pnpm build:site
 pnpm --filter @fluency-arcade/site preview
 ```
 
-`preview` serves the last build in Cloudflare's runtime. No Cloudflare account is needed. `SITE_URL` (the live address) and `PLAY_URL` (the game app's) are settings in `apps/site/wrangler.jsonc`. `pnpm --filter @fluency-arcade/site test:build` compares its pages with the web app's; build both first, the web app with `VERCEL_PROJECT_PRODUCTION_URL=www.fluencyarcade.com pnpm build`. CI does this and runs its browser tests (`.github/workflows/website.yml`).
+`preview` serves the last build in Cloudflare's runtime. No Cloudflare account is needed. `SITE_URL` (the live address) and `PLAY_URL` (the game app's) are settings in `apps/site/wrangler.jsonc`. `OPERATOR_NAME` and `OPERATOR_EMAIL`, which the legal pages name, are read when it is built, and every build fails without them (`apps/site/.env.local` here, the build's environment elsewhere). `pnpm --filter @fluency-arcade/site test:build` compares its pages with the web app's; build both first, with the same `OPERATOR_NAME` and `OPERATOR_EMAIL`, the web app with `VERCEL_PROJECT_PRODUCTION_URL=www.fluencyarcade.com pnpm build`. CI does this and runs its browser tests (`.github/workflows/website.yml`).
+
+The sharing images are plain files, `apps/site/public/share/<language>.png`, drawn once by the web app's image route (`apps/web/src/app/opengraph-image.tsx`) with each interface language given to `siteCopy`. When the logo or a language's `seo.tagline` changes, or a course is added, draw them again. After changing any app's `dependencies`, run `pnpm credits:libraries`: it writes both websites' library lists for their Credits.
 
 ### Mobile app
 

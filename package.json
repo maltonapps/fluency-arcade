@@ -20,7 +20,7 @@
     "knip": "knip",
     "check:packs": "pnpm --filter @fluency-arcade/core check:packs",
     "packs:ids": "pnpm --filter @fluency-arcade/core packs:ids",
-    "credits:libraries": "pnpm --filter @fluency-arcade/web credits:libraries",
+    "credits:libraries": "pnpm --filter @fluency-arcade/web-ui credits:libraries",
     "test": "pnpm -r --workspace-concurrency=1 test",
     "test:e2e": "pnpm --filter @fluency-arcade/web test:e2e",
     "db:up": "pnpm --filter @fluency-arcade/web db:up",

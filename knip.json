@@ -13,8 +13,8 @@
       "ignoreDependencies": ["@react-router/node", "isbot"]
     },
     "packages/web-ui": {
-      "entry": ["src/**/*.test.mts"],
-      "project": ["src/**/*.{ts,tsx,mts}"],
+      "entry": ["src/**/*.test.mts", "scripts/*.mts"],
+      "project": ["src/**/*.{ts,tsx,mts}", "scripts/*.mts"],
       "includeEntryExports": true
     },
     "packages/core": {

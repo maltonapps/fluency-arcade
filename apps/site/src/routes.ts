@@ -5,6 +5,9 @@ export default [
   index("routes/home.tsx"),
   route("learn/:language", "routes/learn.tsx"),
   route("learn/:language/:game", "routes/learnGame.tsx"),
+  route("privacy", "routes/privacy.tsx"),
+  route("terms", "routes/terms.tsx"),
+  route("credits", "routes/credits.tsx"),
   route("sitemap.xml", "routes/sitemap.ts"),
   route("robots.txt", "routes/robots.ts"),
 ] satisfies RouteConfig;

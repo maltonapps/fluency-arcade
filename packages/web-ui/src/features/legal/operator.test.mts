@@ -5,14 +5,14 @@ import { operatorFrom } from "./operator.ts";
 
 const set = { OPERATOR_NAME: "Ada Example", OPERATOR_EMAIL: "ada@example.org" };
 
-test("the operator is read from the env vars, in production too", () => {
+test("the operator is read from the env vars, on the live website too", () => {
   const operator = { name: "Ada Example", email: "ada@example.org" };
 
   assert.deepEqual(operatorFrom(set, false), operator);
   assert.deepEqual(operatorFrom(set, true), operator);
 });
 
-test("outside production, missing or blank values fall back to placeholders", () => {
+test("anywhere else, missing or blank values fall back to placeholders", () => {
   const placeholder = { name: "Site operator", email: "contact@example.com" };
 
   assert.deepEqual(operatorFrom({}, false), placeholder);
@@ -22,7 +22,7 @@ test("outside production, missing or blank values fall back to placeholders", ()
   );
 });
 
-test("a production build without either var fails, naming what is missing", () => {
+test("a live build without either var fails, naming what is missing", () => {
   assert.throws(
     () => operatorFrom({}, true),
     /OPERATOR_NAME and OPERATOR_EMAIL/,

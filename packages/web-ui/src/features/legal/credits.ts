@@ -1,14 +1,12 @@
 import type { PackMeta } from "@fluency-arcade/core/packs/types";
 import { z } from "zod";
 
-import { CHOSEN_LICENCES } from "../../config/credits.ts";
-import libraryCredits from "./libraryCredits.json" with { type: "json" };
+import { CHOSEN_LICENCES } from "./creditLists.ts";
 
 /**
  * The Credits page's lists that are worked out rather than written down:
- * what is missing a credit, and the libraries, worked out from `package.json`
- * by `pnpm credits:libraries` and bundled, so the page never reads the file
- * system (a test fails when the list goes stale).
+ * what is missing a credit, and a library's credit (`pnpm credits:libraries`
+ * writes each website's list with it).
  */
 
 /** What lacks a credit, one line each: a pack without `credits`. */
@@ -67,6 +65,3 @@ function repoUrl(repo: string): string {
 
   return repo.replace(/^git\+/, "").replace(/\.git$/, "");
 }
-
-/** Every direct runtime dependency (`dependencies`, not dev tools), by name. */
-export const LIBRARY_CREDITS: readonly LibraryCredit[] = libraryCredits;

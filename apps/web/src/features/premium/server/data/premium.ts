@@ -1,7 +1,7 @@
+import { PREMIUM_ON_SALE } from "@fluency-arcade/core/config/premium";
 import { eq } from "drizzle-orm";
 
 import { isProductionSite } from "@/config/deployment";
-import { PREMIUM_ON_SALE } from "@/config/premium";
 import { getDb } from "@/server/db";
 import { premium } from "@/server/schema";
 
