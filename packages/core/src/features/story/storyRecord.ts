@@ -11,6 +11,7 @@ import type { PromptKind } from "../../game/types.ts";
 import { findItem } from "../../packs/index.ts";
 import type { LanguagePack, Scene } from "../../packs/types.ts";
 import { duelRecordOf } from "../duel/duelRecord.ts";
+import { lineOfPrompt } from "./scenes.ts";
 import type { StoryDifficulty } from "./storyRounds.ts";
 
 /** The YOU lines a game got through: every line played, but the one its last heart broke on. */
@@ -140,11 +141,10 @@ export function isStoryRun(
 
 /** The line of the scene a round's prompt names, counted from 1 (`cafe.2` is 2); 0 when it names none. */
 function lineNumber(promptId: string, sceneId: string): number {
-  const prefix = `${sceneId}.`;
-  const line = promptId.slice(prefix.length);
+  const line = lineOfPrompt(promptId) + 1;
 
-  return promptId.startsWith(prefix) && /^[1-9]\d*$/.test(line)
-    ? Number(line)
+  return Number.isInteger(line) && line > 0 && promptId === `${sceneId}.${line}`
+    ? line
     : 0;
 }
 
