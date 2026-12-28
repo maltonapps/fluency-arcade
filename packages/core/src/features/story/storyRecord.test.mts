@@ -13,6 +13,7 @@ import type { Side } from "../../game/types.ts";
 import { loadPack, loadScenes } from "../../packs/index.ts";
 import {
   clearedDifficulty,
+  isLateStoryRun,
   isStoryRun,
   linesThrough,
   storyRecordOf,
@@ -143,6 +144,117 @@ describe("isStoryRun", () => {
     const lost = record("easy", play("easy", ["you", "you", "you"]));
 
     assert.ok(!isStoryRun({ ...lost, stageReached: 4 }, cafe, 3));
+  });
+});
+
+describe("isLateStoryRun", () => {
+  const won = record(
+    "medium",
+    play("medium", ["rival", "you", "rival", "you"]),
+  );
+  const lost = record("easy", play("easy", ["rival", "you", "you", "you"]));
+  const late = (run: typeof won, sceneId = "cafe") =>
+    isLateStoryRun(run, pack, sceneId, 3);
+  /** `won` with its round at `index` changed. */
+  const withRound = (
+    index: number,
+    change: Partial<(typeof won.rounds)[number]>,
+  ) => ({
+    ...won,
+    rounds: won.rounds.map((r, i) => (i === index ? { ...r, ...change } : r)),
+  });
+
+  it("takes a game of any difficulty, cleared, lost or left", () => {
+    assert.ok(late(won));
+    assert.ok(late(lost));
+    assert.ok(late(record("hard", play("hard", ["you", "rival"]))));
+  });
+
+  it("refuses another game or a round of another difficulty's kind", () => {
+    assert.ok(!late({ ...won, minigameId: "word-strike" }));
+    assert.ok(!late({ ...won, minigameId: "story-hard" }));
+    assert.ok(!late(withRound(1, { promptKind: "toTarget" })));
+  });
+
+  it("refuses stages that don't run from 1 with none left out", () => {
+    assert.ok(!late({ ...won, rounds: won.rounds.slice(1) }));
+    assert.ok(!late({ ...won, rounds: won.rounds.toSpliced(1, 1) }));
+    assert.ok(!late(withRound(0, { stage: 0 })));
+  });
+
+  it("refuses more misses than hearts, or lines got through that its misses can't give", () => {
+    assert.ok(
+      !late({
+        ...won,
+        rounds: won.rounds.map((r) => ({ ...r, outcome: "wrong" as const })),
+        stageReached: 3,
+      }),
+    );
+    assert.ok(!late({ ...won, stageReached: 3 }));
+    assert.ok(!late({ ...lost, stageReached: 4 }));
+  });
+
+  it("takes lines and items today's scene doesn't have, and a scene that is gone", () => {
+    const moved = withRound(3, { promptId: "cafe.11", itemId: "메뉴.menu" });
+
+    assert.ok(late(moved));
+    assert.ok(!isStoryRun(moved, cafe, 3));
+    assert.ok(
+      late(
+        {
+          ...won,
+          rounds: won.rounds.map((r) => ({
+            ...r,
+            promptId: r.promptId.replace("cafe", "gone"),
+          })),
+        },
+        "gone",
+      ),
+    );
+  });
+
+  it("refuses a prompt that isn't a numbered line of the scene it names", () => {
+    assert.ok(!late(won, "train"));
+
+    for (const promptId of [
+      "cafe",
+      "cafe.",
+      "cafe.0",
+      "cafe.02",
+      "cafe.2.5",
+      "cafe.x",
+      "cafes.2",
+      "커피.coffee",
+    ]) {
+      assert.ok(!late(withRound(0, { promptId })), promptId);
+    }
+  });
+
+  it("refuses a stage that names two lines", () => {
+    const [first, ...rest] = lost.rounds;
+
+    assert.equal(rest[0].stage, first.stage);
+    assert.ok(
+      !late({ ...lost, rounds: [{ ...first, promptId: "cafe.1" }, ...rest] }),
+    );
+  });
+
+  it("refuses lines out of order or played twice", () => {
+    assert.ok(!late(withRound(1, { promptId: "cafe.1" })));
+    assert.ok(!late(withRound(1, { promptId: won.rounds[0].promptId })));
+  });
+
+  it("takes a retired item and refuses one the pack never had", () => {
+    const { itemId } = won.rounds[0];
+    const retired = {
+      ...pack,
+      words: pack.words.map((w) =>
+        w.id === itemId ? { ...w, retired: true as const } : w,
+      ),
+    };
+
+    assert.ok(isLateStoryRun(won, retired, "cafe", 3));
+    assert.ok(!late(withRound(0, { itemId: "없다.nope" })));
   });
 });
 

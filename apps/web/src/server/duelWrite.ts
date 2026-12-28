@@ -1,4 +1,4 @@
-import { FLASHCARDS_ID } from "@fluency-arcade/core/config/game";
+import { FLASHCARDS_ID, RULES } from "@fluency-arcade/core/config/game";
 import {
   completedDay,
   isDailyRun,
@@ -6,6 +6,7 @@ import {
   utcDay,
 } from "@fluency-arcade/core/features/daily/daily";
 import {
+  isLateStoryRun,
   isStoryGameId,
   type StoryGameId,
 } from "@fluency-arcade/core/features/story/storyRecord";
@@ -48,7 +49,7 @@ import { dailyStreak, duel, roundResult } from "./schema";
 import "server-only";
 
 type RoundRecord = DuelRecord["rounds"][number];
-/** A kept duel of a minigame or a flashcard session: a story game's is checked against its scene instead (`isStoryDuel`). */
+/** A kept duel of a minigame or a flashcard session: a story game's has its own check (`isStoryDuel`). */
 type MinigameDuel = DuelRecord & {
   minigameId: Exclude<DuelRecord["minigameId"], StoryGameId>;
 };
@@ -106,7 +107,7 @@ function isValidRound(
 const isTimed = (d: DuelRecord, r: RoundRecord): boolean =>
   r.atMs <= d.durationMs && answerFits(d.minigameId, r);
 
-/** A story game (#594): mode `story`, a story id and a scene together, with no direction or day, and rounds its scene could have dealt. */
+/** A story game (#594): mode `story`, a story id and a scene together, with no direction or day, and rounds its scene could have dealt, or once could have if it was sent late (#1485). */
 async function isStoryDuel(
   d: DuelRecord & { sceneId: string },
 ): Promise<boolean> {
@@ -114,7 +115,14 @@ async function isStoryDuel(
     d.direction === null &&
     !d.daily &&
     d.rounds.every((r) => isTimed(d, r)) &&
-    (await isSceneRun(d))
+    (d.agoMs == null
+      ? await isSceneRun(d)
+      : isLateStoryRun(
+          d,
+          await loadPack(d.packId),
+          d.sceneId,
+          RULES.startHearts,
+        ))
   );
 }
 

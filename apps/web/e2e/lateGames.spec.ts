@@ -327,6 +327,63 @@ test("a late daily counts though the pack has gained words since", async ({
   });
 });
 
+/** What the account's kept story games say of their scene. */
+const storyGames = async (userId: string) =>
+  (await duels(userId)).map(({ mode, sceneId, stageReached, rounds }) => ({
+    mode,
+    sceneId,
+    stageReached,
+    rounds,
+  }));
+
+for (const { name, sceneId, lines } of [
+  // No scene has a line 101, so this one can't be the scene as it is now.
+  { name: "has changed", sceneId: "cafe", lines: [2, 101] },
+  { name: "is gone", sceneId: "no-such-scene", lines: [2, 4] },
+]) {
+  test(`a late story game is kept though its scene ${name} since`, async ({
+    page,
+    signedIn,
+  }) => {
+    /** A Hard game right on every line, each using one word. */
+    const story = (agoMs?: number, words = WORDS) => {
+      const base = game(
+        lines.map((_, i) => right(words[i])),
+        agoMs,
+      );
+
+      return {
+        ...base,
+        minigameId: "story-hard",
+        direction: null,
+        mode: "story",
+        sceneId,
+        stageReached: lines.length,
+        rounds: base.rounds.map((r, i) => ({
+          ...r,
+          promptId: `${sceneId}.${lines[i]}`,
+          stage: i + 1,
+        })),
+      };
+    };
+
+    // Not late: only the scene as it is now will do.
+    await send(page, story());
+    // Late, but with an item the pack never had.
+    await send(
+      page,
+      story(DAY_MS, [{ ...WORDS[0], id: "no-such-item" }, ...WORDS.slice(1)]),
+    );
+    expect(await duels(signedIn.id)).toHaveLength(0);
+
+    await send(page, story(DAY_MS));
+    expect(await storyGames(signedIn.id)).toEqual([
+      { mode: "story", sceneId, stageReached: 2, rounds: 2 },
+    ]);
+    expect(await roundTimes(signedIn.id)).toHaveLength(2);
+  });
+}
+
 test("a late game sent twice is kept once", async ({ page, signedIn }) => {
   const late = game([right(WORD)], DAY_MS);
 
