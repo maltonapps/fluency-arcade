@@ -7,14 +7,17 @@ import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 /**
  * A pop-up over the screen: its `title` and × in a head over `children`,
  * on a gold shadow, as an arcade game's HOW TO PLAY. × or the device's
- * back closes it.
+ * back closes it. It is as wide as the screen leaves room for, or `width`,
+ * in the middle.
  */
 export function PixelDialog({
   title,
+  width,
   onClose,
   children,
 }: {
   title: string;
+  width?: number;
   onClose: () => void;
   children: ReactNode;
 }) {
@@ -25,7 +28,10 @@ export function PixelDialog({
     <Modal transparent animationType="none" onRequestClose={onClose}>
       <View style={styles.backdrop}>
         <View
-          style={styles.dialog}
+          style={[
+            styles.dialog,
+            width !== undefined && { width, alignSelf: "center" },
+          ]}
           accessibilityViewIsModal
           // The interface language, for VoiceOver (iOS only in React Native).
           accessibilityLanguage={lang}
