@@ -29,7 +29,7 @@ from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib import TTFont
 
 MOBILE = Path(__file__).resolve().parent.parent
-FILL = MOBILE.parent / "web/src/fonts/Nunito-ExtraBold-fill.woff2"
+FILL = MOBILE.parent.parent / "packages/web-ui/src/fonts/Nunito-ExtraBold-fill.woff2"
 OUT = MOBILE / "assets/fonts/FluencyWords-Regular.ttf"
 # The website's `size-adjust` for the fill font.
 SCALE = 0.954
