@@ -250,6 +250,17 @@ describe("premium on sale", () => {
 });
 
 describe("a failed read", () => {
+  it("of the figures never sends a free account to the premium screen, as nothing says it is locked", async () => {
+    premium = { onSale: true, premium: false };
+    failing = "/progress?";
+
+    const { page, progress } = await open("better-auth.session_token=ann", {
+      window: "3m",
+    });
+
+    assert.deepEqual([page.locked, progress], [true, "failed"]);
+  });
+
   it("fails only its own part", async () => {
     failing = "/progress?";
     let page = await open("better-auth.session_token=ann");

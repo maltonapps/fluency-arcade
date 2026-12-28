@@ -77,17 +77,6 @@ async function readFound(
 }
 
 /**
- * Whether a free account's premium stats are locked here: the progress route
- * says, as it depends on having played the pack. While that can't be read
- * they show locked, never as empty.
- */
-async function isLocked(progress: Promise<Progress | "failed">) {
-  const read = await progress;
-
-  return read === "failed" || read.locked === true;
-}
-
-/**
  * The Progress page of the player `read` reads as, in a pack, at an address's
  * `params`. Only a free account waits for its figures first, to know what is
  * locked. "premium" when the address names a part locked for it.
@@ -109,11 +98,15 @@ export async function readProgressPage(
     read(progressAddress(packId, window), progressFromJson),
   );
   const found = readFound(read, pack);
-  const locked = free && (await isLocked(progress));
+  // The progress route says whether a free account's premium stats are locked, as it depends on having played the pack.
+  const lock = free ? await progress : null;
 
-  if (locked && namesPremium(params)) {
+  if (lock && lock !== "failed" && lock.locked && namesPremium(params)) {
     return "premium";
   }
+
+  // While that can't be read they show locked, never as empty.
+  const locked = lock === "failed" || lock?.locked === true;
 
   return {
     window,
