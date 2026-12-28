@@ -7,7 +7,13 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { paintCutOffs, paintedCells } from "./paintedCells.ts";
+import {
+  freshCount,
+  paintCutOffs,
+  paintedCells,
+  shownCells,
+  wordStates,
+} from "./paintedCells.ts";
 import { paintOrder } from "./paintOrder.ts";
 
 const cut = (words: number, met: number, painted: number) =>
@@ -164,5 +170,45 @@ describe("paintedCells", () => {
       cells.slice(0, 4).map((cell) => cell.state),
       ["painted", "painted", "sketched", "sketched"],
     );
+  });
+});
+
+describe("shownCells", () => {
+  // Painted 2 then 4, sketched 5 then 6: pixels 2, 3 (painted) and 5 (sketched) are new.
+  const cells = paintedCells(
+    "food",
+    { painted: 4, sketched: 6 },
+    { painted: 2, sketched: 5 },
+  );
+  const states = (arrived: number) =>
+    shownCells(cells, arrived)
+      .slice(0, 7)
+      .map((cell) => cell.state);
+
+  it("shows each new pixel as it was until it arrives, in their order", () => {
+    const [P, S, B] = ["painted", "sketched", "blank"];
+
+    assert.deepEqual(states(0), [P, P, S, S, S, B, B]);
+    assert.deepEqual(states(1), [P, P, P, S, S, B, B]);
+    assert.deepEqual(states(2), [P, P, P, P, S, B, B]);
+    assert.deepEqual(states(3), [P, P, P, P, S, S, B]);
+  });
+
+  it("counts the new pixels", () => {
+    assert.equal(freshCount(cells), 3);
+    assert.equal(
+      freshCount(paintedCells("food", { painted: 4, sketched: 6 }, null)),
+      0,
+    );
+  });
+});
+
+describe("wordStates", () => {
+  it("splits a topic's words into painted, sketched and blank", () => {
+    assert.deepEqual(wordStates({ words: 44, met: 40, painted: 31 }), {
+      painted: 31,
+      sketched: 9,
+      blank: 4,
+    });
   });
 });

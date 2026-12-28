@@ -620,5 +620,257 @@
         ]
       }
     ]
+  },
+  "hotel": {
+    "name": "W hotelu",
+    "lines": [
+      {
+        "base": "Dzień dobry. Na ile nocy Pan zostaje?",
+        "breakdown": [
+          {
+            "base": "Dzień dobry"
+          },
+          {
+            "base": "Na ile nocy"
+          },
+          {
+            "base": "Pan zostaje?",
+            "note": "Are you staying to present continuous, użyty tu dla zaplanowanego pobytu"
+          }
+        ]
+      },
+      {
+        "base": "Na dwie noce, proszę.",
+        "breakdown": [
+          {
+            "base": "Na dwie noce"
+          },
+          {
+            "base": "proszę"
+          }
+        ]
+      },
+      {
+        "base": "Bardzo dobrze. Oto klucz do pokoju.",
+        "breakdown": [
+          {
+            "base": "Bardzo dobrze"
+          },
+          {
+            "base": "Oto"
+          },
+          {
+            "base": "klucz"
+          },
+          {
+            "base": "do pokoju"
+          }
+        ]
+      },
+      {
+        "base": "Dziękuję. O której jest śniadanie?",
+        "breakdown": [
+          {
+            "base": "Dziękuję"
+          },
+          {
+            "base": "O której"
+          },
+          {
+            "base": "jest śniadanie?"
+          }
+        ]
+      },
+      {
+        "base": "Śniadanie jest od siódmej do dziesiątej.",
+        "breakdown": [
+          {
+            "base": "Śniadanie"
+          },
+          {
+            "base": "jest"
+          },
+          {
+            "base": "od siódmej"
+          },
+          {
+            "base": "do dziesiątej"
+          }
+        ]
+      },
+      {
+        "base": "Gdzie jest restauracja?",
+        "breakdown": [
+          {
+            "base": "Gdzie"
+          },
+          {
+            "base": "jest"
+          },
+          {
+            "base": "restauracja?"
+          }
+        ]
+      },
+      {
+        "base": "Restauracja jest tutaj, po lewej.",
+        "breakdown": [
+          {
+            "base": "Restauracja"
+          },
+          {
+            "base": "jest tutaj"
+          },
+          {
+            "base": "po lewej"
+          }
+        ]
+      },
+      {
+        "base": "Świetnie. Idę teraz zjeść śniadanie.",
+        "breakdown": [
+          {
+            "base": "Świetnie"
+          },
+          {
+            "base": "Idę zjeść",
+            "note": "I'm going to + czasownik mówi, co zaraz zrobisz"
+          },
+          {
+            "base": "śniadanie"
+          },
+          {
+            "base": "teraz"
+          }
+        ]
+      }
+    ]
+  },
+  "directions": {
+    "name": "Pytanie o drogę",
+    "lines": [
+      {
+        "base": "Dzień dobry, w czym mogę pomóc?",
+        "breakdown": [
+          {
+            "base": "Dzień dobry"
+          },
+          {
+            "base": "w czym"
+          },
+          {
+            "base": "mogę pomóc?"
+          }
+        ]
+      },
+      {
+        "base": "Przepraszam, gdzie jest dworzec?",
+        "breakdown": [
+          {
+            "base": "Przepraszam"
+          },
+          {
+            "base": "gdzie jest"
+          },
+          {
+            "base": "dworzec?"
+          }
+        ]
+      },
+      {
+        "base": "Proszę iść prosto i skręcić w lewo.",
+        "breakdown": [
+          {
+            "base": "Proszę iść prosto"
+          },
+          {
+            "base": "i skręcić"
+          },
+          {
+            "base": "w lewo"
+          }
+        ]
+      },
+      {
+        "base": "Czy to daleko stąd?",
+        "breakdown": [
+          {
+            "base": "Czy to daleko"
+          },
+          {
+            "base": "stąd?"
+          }
+        ]
+      },
+      {
+        "base": "Nie, jest blisko. To pięć minut pieszo.",
+        "breakdown": [
+          {
+            "base": "Nie"
+          },
+          {
+            "base": "jest blisko"
+          },
+          {
+            "base": "pięć minut"
+          },
+          {
+            "base": "pieszo"
+          }
+        ]
+      },
+      {
+        "base": "Dziękuję. Czy jest tu w pobliżu bank?",
+        "breakdown": [
+          {
+            "base": "Dziękuję"
+          },
+          {
+            "base": "Czy jest",
+            "note": "Is there ...? pyta, czy coś istnieje (czy jest)"
+          },
+          {
+            "base": "bank"
+          },
+          {
+            "base": "tu w pobliżu?"
+          }
+        ]
+      },
+      {
+        "base": "Tak, bank jest na rogu, po prawej.",
+        "breakdown": [
+          {
+            "base": "Tak"
+          },
+          {
+            "base": "bank jest"
+          },
+          {
+            "base": "na rogu"
+          },
+          {
+            "base": "po prawej"
+          }
+        ]
+      },
+      {
+        "base": "Świetnie. Idę teraz pieszo. Bardzo dziękuję!",
+        "breakdown": [
+          {
+            "base": "Świetnie"
+          },
+          {
+            "base": "Idę pieszo"
+          },
+          {
+            "base": "teraz"
+          },
+          {
+            "base": "Bardzo dziękuję!"
+          }
+        ]
+      }
+    ]
   }
 }

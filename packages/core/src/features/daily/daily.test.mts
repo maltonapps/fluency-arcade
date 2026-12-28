@@ -21,6 +21,7 @@ import {
   hubDailyStatus,
   isDailyRun,
   isDailyStatus,
+  isLateDailyRun,
   menuDaily,
   msUntilNextDay,
   secondsUntilNextDay,
@@ -31,6 +32,7 @@ import {
   weekStrip,
 } from "./daily.ts";
 import { dailyItems, dailyRound } from "./dailySet.ts";
+import { STREAK_CASES } from "./streakCases.ts";
 
 const words = Array.from({ length: 40 }, (_, i) => ({
   id: `w${i}`,
@@ -263,6 +265,41 @@ describe("daily run checks", () => {
       ),
     );
   });
+  it("takes a late run of items today's pack wouldn't deal, whole or as far as it got", () => {
+    // The set before the pack gained words: none of it is the day's now.
+    const itemIds = ["w1", "w2", "w3", "w5", "w6"];
+    const late = { ...run, itemIds };
+
+    assert.ok(!isDailyRun(late, withPhrases, day));
+    assert.ok(isLateDailyRun(late));
+    assert.ok(
+      isLateDailyRun({
+        ...late,
+        itemIds: itemIds.slice(0, 4),
+        promptKinds: run.promptKinds.slice(0, 4),
+      }),
+    );
+    assert.equal(completedDay({ ...late, day }, withPhrases, day), day);
+  });
+  it("rejects a late run with an item twice, a sixth round, another minigame or a round asked the other way", () => {
+    assert.ok(
+      !isLateDailyRun({ ...run, itemIds: [...ids.slice(0, 4), ids[0]] }),
+    );
+    assert.ok(
+      !isLateDailyRun({
+        ...run,
+        itemIds: [...ids, "w1"],
+        promptKinds: [...run.promptKinds, "toBase"],
+      }),
+    );
+    assert.ok(!isLateDailyRun({ ...run, minigameId: "word-strike" }));
+    assert.ok(
+      !isLateDailyRun({
+        ...run,
+        promptKinds: ["toTarget", ...run.promptKinds.slice(1)],
+      }),
+    );
+  });
   it("counts only a full run dealt today", () => {
     assert.equal(completedDay({ ...run, day }, withPhrases, day), day);
     assert.equal(
@@ -277,21 +314,18 @@ describe("daily run checks", () => {
 });
 
 describe("streak", () => {
-  it("starts at 1, continues after yesterday, resets after a gap, holds on a repeat", () => {
-    assert.equal(streakAfter(null, "2026-12-01"), 1);
-    assert.equal(
-      streakAfter({ lastDay: "2026-11-30", current: 4 }, "2026-12-01"),
-      5,
-    );
-    assert.equal(
-      streakAfter({ lastDay: "2026-11-29", current: 4 }, "2026-12-01"),
-      1,
-    );
-    assert.equal(
-      streakAfter({ lastDay: "2026-12-01", current: 4 }, "2026-12-01"),
-      4,
-    );
-  });
+  for (const { name, kept, day, after } of STREAK_CASES) {
+    // Around a month's end, so a day's number alone can't answer.
+    const on = (n: number) => utcDay(new Date(Date.UTC(2026, 2, 2 + n)));
+
+    it(name, () => {
+      assert.deepEqual(
+        streakAfter(kept && { ...kept, lastDay: on(kept.lastDay) }, on(day)),
+        { ...after, lastDay: on(after.lastDay) },
+      );
+    });
+  }
+
   it("shows a streak that is still alive, and 0 once a day was missed", () => {
     assert.equal(shownStreak(null, "2026-12-01"), 0);
     assert.equal(
@@ -309,7 +343,10 @@ describe("streak", () => {
       current: 2,
     };
 
-    assert.equal(streakAfter(row, utcDay(new Date("2026-12-02T00:00:00Z"))), 3);
+    assert.deepEqual(
+      streakAfter(row, utcDay(new Date("2026-12-02T00:00:00Z"))),
+      { lastDay: "2026-12-02", current: 3 },
+    );
   });
 });
 

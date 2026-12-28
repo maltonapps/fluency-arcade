@@ -59,6 +59,11 @@ export const colors = {
   /** The script lesson's second and third tones' pitch lines (`.tone2`, `.tone3` in `script-lesson/script.module.css`). */
   toneRise: "#d9a400",
   toneDip: "#7a4fd0",
+  /** A gallery picture's wooden border, its lit and its dark edge, and a finished one's dark edge (`.wood` and `.goldWood` in `gallery/gallery.module.css`). */
+  wood: "#b5743a",
+  woodLight: "#d99a5b",
+  woodDark: "#8a5326",
+  goldDark: "#c99a12",
 } as const;
 
 /**

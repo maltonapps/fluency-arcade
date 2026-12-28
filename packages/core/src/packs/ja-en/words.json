@@ -12269,5 +12269,257 @@
     "base": ["brown"],
     "tier": 1,
     "wordType": "noun"
+  },
+  {
+    "id": "面接.job-interview",
+    "kind": "word",
+    "target": "面接",
+    "reading": "めんせつ",
+    "base": ["interview (for a job)", "job interview"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "応募する.to-apply-for-a-job",
+    "kind": "word",
+    "target": "応募する",
+    "reading": "おうぼする",
+    "base": ["to apply (for a job)"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "verb"
+  },
+  {
+    "id": "辞める.to-quit-a-job",
+    "kind": "word",
+    "target": "辞める",
+    "reading": "やめる",
+    "base": ["to quit (a job)", "to resign"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "verb"
+  },
+  {
+    "id": "報告.report-to-a-superior",
+    "kind": "word",
+    "target": "報告",
+    "reading": "ほうこく",
+    "base": ["report (an account given to a boss)"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "署名.signature",
+    "kind": "word",
+    "target": "署名",
+    "reading": "しょめい",
+    "base": ["signature (name written on a document)"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "部長.department-head",
+    "kind": "word",
+    "target": "部長",
+    "reading": "ぶちょう",
+    "base": ["department head", "manager (head of a department)"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "名刺.business-card",
+    "kind": "word",
+    "target": "名刺",
+    "reading": "めいし",
+    "base": ["business card"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "昇進.promotion-at-work",
+    "kind": "word",
+    "target": "昇進",
+    "reading": "しょうしん",
+    "base": ["promotion (at work)"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "失業.unemployment",
+    "kind": "word",
+    "target": "失業",
+    "reading": "しつぎょう",
+    "base": ["unemployment (losing one's job)"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "印刷する.to-print",
+    "kind": "word",
+    "target": "印刷する",
+    "reading": "いんさつする",
+    "base": ["to print (a document)"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "verb"
+  },
+  {
+    "id": "私たち.we",
+    "kind": "word",
+    "target": "私たち",
+    "reading": "わたしたち",
+    "base": ["we", "us"],
+    "tier": 1,
+    "topics": ["people"],
+    "wordType": "other"
+  },
+  {
+    "id": "ガソリンスタンド.petrol-station",
+    "kind": "word",
+    "target": "ガソリンスタンド",
+    "base": ["petrol station", "gas station"],
+    "tier": 2,
+    "topics": ["travel", "town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "桃.peach",
+    "kind": "word",
+    "target": "桃",
+    "reading": "もも",
+    "base": ["peach"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "スイカ.watermelon",
+    "kind": "word",
+    "target": "スイカ",
+    "base": ["watermelon"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "レモン.lemon",
+    "kind": "word",
+    "target": "レモン",
+    "base": ["lemon"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "はちみつ.honey",
+    "kind": "word",
+    "target": "はちみつ",
+    "base": ["honey"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "サンドイッチ.sandwich",
+    "kind": "word",
+    "target": "サンドイッチ",
+    "base": ["sandwich"],
+    "tier": 1,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "酸っぱい.sour",
+    "kind": "word",
+    "target": "酸っぱい",
+    "reading": "すっぱい",
+    "base": ["sour"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "adjective"
+  },
+  {
+    "id": "イルカ.dolphin",
+    "kind": "word",
+    "target": "イルカ",
+    "base": ["dolphin"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "孫.grandchild",
+    "kind": "word",
+    "target": "孫",
+    "reading": "まご",
+    "base": ["grandchild"],
+    "tier": 2,
+    "topics": ["people"],
+    "wordType": "noun"
+  },
+  {
+    "id": "肘.elbow",
+    "kind": "word",
+    "target": "肘",
+    "reading": "ひじ",
+    "base": ["elbow"],
+    "tier": 2,
+    "topics": ["body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "手首.wrist",
+    "kind": "word",
+    "target": "手首",
+    "reading": "てくび",
+    "base": ["wrist"],
+    "tier": 2,
+    "topics": ["body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "足首.ankle",
+    "kind": "word",
+    "target": "足首",
+    "reading": "あしくび",
+    "base": ["ankle"],
+    "tier": 2,
+    "topics": ["body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "トンネル.tunnel",
+    "kind": "word",
+    "target": "トンネル",
+    "base": ["tunnel"],
+    "tier": 2,
+    "topics": ["town", "travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "お城.castle",
+    "kind": "word",
+    "target": "お城",
+    "reading": "おしろ",
+    "base": ["castle"],
+    "tier": 2,
+    "topics": ["travel", "town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "メッセージ.message",
+    "kind": "word",
+    "target": "メッセージ",
+    "base": ["message (text or chat)"],
+    "tier": 2,
+    "topics": ["people"],
+    "wordType": "noun"
   }
 ]

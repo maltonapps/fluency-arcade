@@ -4,10 +4,10 @@ import { useTranslations } from "use-intl";
 
 import { colors } from "@/theme/theme";
 
-import { AllProgress } from "./AllProgress";
 import { boardStyles } from "./boardStyles";
 import { type Counts, CountTiles } from "./CountTiles";
 import { ProgressCharts } from "./ProgressCharts";
+import { ProgressLinks } from "./ProgressLinks";
 
 /** Weeks to lay the skeleton's unseen lines out with, as long as an account's usual ones. */
 const STILL_WEEKS: WordbookBoards["weeks"] = [10, 12, 14, 16, 18, 28].map(
@@ -18,8 +18,8 @@ const STILL_WEEKS: WordbookBoards["weeks"] = [10, 12, 14, 16, 18, 28].map(
  * PROGRESS, first on the Wordbook (round 79, option A): the counts, each
  * scrolling to its group, with PRACTISE beside DUE's (`CountTiles`), over
  * the SOLID ITEMS and RIGHT ANSWERS charts. In the account's first week, a
- * line takes the charts' place. ALL PROGRESS under them opens the Progress
- * page. While the Wordbook loads (`loaded` null) it is its own skeleton: the
+ * line takes the charts' place. GALLERY and ALL PROGRESS under them open the
+ * gallery and the Progress page. While the Wordbook loads (`loaded` null) it is its own skeleton: the
  * names in place and flat blocks over the numbers' and charts' own lines, so
  * nothing jumps when they arrive.
  */
@@ -52,7 +52,7 @@ export function ProgressBoard({
       ) : (
         <ProgressCharts weeks={weeks} still={!loaded} />
       )}
-      <AllProgress still={!loaded} />
+      <ProgressLinks still={!loaded} />
     </View>
   );
 }

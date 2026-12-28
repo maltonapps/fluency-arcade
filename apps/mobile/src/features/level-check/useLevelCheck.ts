@@ -21,7 +21,6 @@ import { use, useReducer, useState } from "react";
 import { saveGame } from "@/features/duel/accountSaves";
 import { opensScriptLesson } from "@/features/script/lessonPacks";
 import { useSettings } from "@/features/settings/SettingsProvider";
-import { wordbookQuery } from "@/features/wordbook/wordbookQueries";
 import { useDeviceBack } from "@/lib/useDeviceBack";
 import { useInFlight } from "@/lib/useInFlight";
 
@@ -101,11 +100,8 @@ export function useLevelCheck(
   const saveAndLeave = async (saved: readonly string[]) => {
     const save = knownWordsSave(randomUUID(), packId, saved);
 
-    if (
-      save &&
-      (await saveGame(queryClient, { packId, minigameId: FLASHCARDS_ID }, save))
-    ) {
-      await queryClient.invalidateQueries(wordbookQuery(packId));
+    if (save) {
+      await saveGame(queryClient, { packId, minigameId: FLASHCARDS_ID }, save);
     }
 
     finishLevelCheck(null);

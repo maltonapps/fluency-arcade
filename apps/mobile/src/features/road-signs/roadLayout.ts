@@ -9,6 +9,7 @@ import type { RoadSignsState } from "@fluency-arcade/core/features/road-signs/ro
 import type { Difficulty } from "@fluency-arcade/core/game/types";
 
 import { pickFont } from "../../lib/pickFont.ts";
+import { wholePixels } from "../../lib/pixelGrid.ts";
 
 /** The web's `--sky` and `--sand`, this scene's own colours. */
 export const SKY = "#9fdcf5";
@@ -48,10 +49,6 @@ export const SIGN = { margin: 16, border: 4, padX: 14, padY: 4 } as const;
 
 /** The most and the least a sign's word is set at. */
 const SIGN_FONT = { most: 38, least: 10 } as const;
-
-/** A length of `points` as a whole number of device pixels, never more. */
-export const wholePixels = (points: number, scale: number) =>
-  Math.floor(points * scale) / scale;
 
 /**
  * One art pixel in points: as big as a scene `width` by `height` leaves room
