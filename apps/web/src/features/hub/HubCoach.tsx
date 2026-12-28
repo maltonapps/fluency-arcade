@@ -2,6 +2,7 @@
 
 import { gameHref } from "@fluency-arcade/core/game/gamePaths";
 import type { Direction } from "@fluency-arcade/core/game/types";
+import type { Translator } from "@fluency-arcade/web-ui/i18n/translator.ts";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
@@ -9,7 +10,6 @@ import { type ReactNode, useLayoutEffect, useState } from "react";
 
 import { useSoloSettings } from "@/features/arcade/soloSettings";
 import { type CoachTip, guestTip } from "@/features/coach/coachTip";
-import type { Translator } from "@/i18n/translator";
 
 import { useMenuScreen } from "../../components/MenuScreen";
 import { Button, buttonClass } from "../../components/ui/Button";

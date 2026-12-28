@@ -1,0 +1,34 @@
+/* The logo bar as a link: the hub's top bar and the public pages. */
+.brandLink {
+  --focus-border: 0px;
+
+  display: block;
+  cursor: pointer;
+}
+
+.brandLink:hover .logoBar {
+  filter: brightness(1.15);
+}
+
+/* The logo is pixel art drawn at a whole number of screen pixels per art
+   pixel (--u), so its edges stay crisp; its size is fixed, so nothing shifts
+   while the image loads. The icon and the FLUENCY / ARCADE wordmark, 90×32 art pixels. */
+.logoBar {
+  --u: round(down, calc(2px * var(--s)), 1px);
+
+  display: block;
+  flex: none;
+  width: calc(90 * var(--u));
+  height: calc(32 * var(--u));
+  image-rendering: pixelated;
+  background-image: url("./logo-bar.png");
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+/* Browsers without CSS round() draw the logo at the phone-width scale. */
+@supports not (width: round(down, 1px, 1px)) {
+  .logoBar {
+    --u: 2px;
+  }
+}

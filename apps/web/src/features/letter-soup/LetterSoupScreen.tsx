@@ -2,6 +2,7 @@
 
 import { soupBest } from "@fluency-arcade/core/features/letter-soup/soupRun";
 import { loadPack } from "@fluency-arcade/core/packs/index";
+import { packVars } from "@fluency-arcade/web-ui/components/packVars.ts";
 import { useRouter } from "next/navigation";
 import { use } from "react";
 
@@ -9,7 +10,6 @@ import { useArcadeBook } from "@/features/arcade/arcadeBook";
 import { useGameDifficulty } from "@/features/arcade/soloSettings";
 import { useViewportHeight, viewportVars } from "@/lib/useViewportHeight";
 
-import { packVars } from "../../components/packVars";
 import { useScreenAccount } from "../../components/ScreenAccount";
 import { PortalRoot } from "../../components/ui/PortalRoot";
 import { SoupChips } from "../arcade/GameChips";

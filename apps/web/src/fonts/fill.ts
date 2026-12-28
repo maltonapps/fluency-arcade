@@ -3,7 +3,7 @@ import localFont from "next/font/local";
 /**
  * The fill font: Nunito ExtraBold, which the browser uses per glyph for the
  * letters Jua lacks (accents, ¿ ¡, typographic quotes and dashes), ADR 0003.
- * Self-hosted (OFL, `Nunito-OFL.txt`), subset to latin and latin-ext without
+ * Self-hosted (OFL, `Nunito-OFL.txt` beside it), subset to latin and latin-ext without
  * the letters Jua has, so plain text never draws in it while Jua loads.
  *
  * Sized to sit with Jua (cap heights match). Each override is Jua's metric
@@ -12,7 +12,7 @@ import localFont from "next/font/local";
  * accented letters need it, and a late swap moves nothing.
  */
 export const fill = localFont({
-  src: "./Nunito-ExtraBold-fill.woff2",
+  src: "../../../../packages/web-ui/src/fonts/Nunito-ExtraBold-fill.woff2",
   variable: "--font-fill",
   adjustFontFallback: false,
   preload: false,

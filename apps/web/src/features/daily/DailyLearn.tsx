@@ -1,12 +1,12 @@
 "use client";
 
 import type { DailyItem } from "@fluency-arcade/core/features/daily/dailySet";
+import { packVars } from "@fluency-arcade/web-ui/components/packVars.ts";
 import Link from "next/link";
 import { useFormatter, useTranslations } from "next-intl";
 
 import { PlayIcon } from "../../components/icons/PlayIcon";
 import { SpeakerIcon } from "../../components/icons/SpeakerIcon";
-import { packVars } from "../../components/packVars";
 import { Button, buttonClass } from "../../components/ui/Button";
 import { useChosenPack } from "../language/ChosenPack";
 import { DailyBar } from "./DailyBar";

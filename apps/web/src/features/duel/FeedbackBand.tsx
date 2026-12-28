@@ -5,10 +5,13 @@ import {
 } from "@fluency-arcade/core/game/feedbackBandContent";
 import type { LangText } from "@fluency-arcade/core/game/types";
 import type { PackShell } from "@fluency-arcade/core/packs/types";
+import {
+  LangSpan,
+  wordBreakStyle,
+} from "@fluency-arcade/web-ui/components/LangSpan.tsx";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
-import { LangSpan, wordBreakStyle } from "../../components/LangSpan";
 import { useFitBandWord } from "./useFitBandWord";
 
 import styles from "./game.module.css";

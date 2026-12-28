@@ -1,6 +1,7 @@
 import { GAME_NAME } from "@fluency-arcade/core/config/game";
 import { DEFAULT_INTERFACE_LANG } from "@fluency-arcade/core/i18n/interfaceLangs";
 import { listPacks } from "@fluency-arcade/core/packs/index";
+import { indexedMetadata } from "@fluency-arcade/web-ui/lib/seo.ts";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 
@@ -8,7 +9,6 @@ import { FONT_CREDITS } from "@/config/credits";
 import { siteCopy } from "@/config/site";
 import { LIBRARY_CREDITS } from "@/features/legal/credits";
 import { LegalScreen } from "@/features/legal/LegalScreen";
-import { indexedMetadata } from "@/lib/seo";
 
 import n from "@/components/nav.module.css";
 

@@ -26,6 +26,7 @@
   "dependencies": {
     "@better-auth/expo": "^1.7.29",
     "@fluency-arcade/core": "workspace:*",
+    "@fluency-arcade/web-ui": "workspace:*",
     "@neondatabase/serverless": "^1.2.1",
     "@sentry/nextjs": "^11.23.0",
     "@tanstack/react-query": "^5.108.4",

@@ -4,7 +4,7 @@
  * BEST. Four across on a desktop and a tablet on its side, three on a
  * portrait tablet, two on a phone, so all seven are on one screen; a row
  * that isn't full is centred. The pictures are the card sheet's
- * (public/brand/arcade/cards.png: seven 128×72 art-pixel pictures side by
+ * (`arcadeArt` in packages/web-ui: seven 128×72 art-pixel pictures side by
  * side).
  */
 
@@ -90,45 +90,7 @@
   border-color: var(--accent);
 }
 
-.art {
-  width: 100%;
-  aspect-ratio: 128 / 72;
-  outline: 4px solid var(--night);
-  image-rendering: pixelated;
-  background: url("/brand/arcade/cards.png") no-repeat;
-  background-size: 700% 100%;
-}
-
-.artWordbies {
-  background-position: 0 0;
-}
-
-.artAvalanche {
-  background-position: calc(100% / 6) 0;
-}
-
-.artDance {
-  background-position: calc(200% / 6) 0;
-}
-
-.artTicket {
-  background-position: 50% 0;
-}
-
-.artSoup {
-  background-position: calc(400% / 6) 0;
-}
-
-.artPen {
-  background-position: calc(500% / 6) 0;
-}
-
-.artSigns {
-  background-position: 100% 0;
-}
-
-/* The Learn pages show the pictures too, outside a tile. */
-.card > .art {
+.card > .tileArt {
   grid-area: art;
 }
 
@@ -276,7 +238,7 @@
     display: none;
   }
 
-  .card > .art {
+  .card > .tileArt {
     outline-width: 3px;
   }
 

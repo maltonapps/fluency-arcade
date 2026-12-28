@@ -3,14 +3,17 @@
 import type { BreakdownGrammar } from "@fluency-arcade/core/features/story/scenes";
 import { langText } from "@fluency-arcade/core/game/types";
 import type { LanguageInfo, Scene } from "@fluency-arcade/core/packs/types";
+import {
+  LangSpan,
+  wordBreakStyle,
+} from "@fluency-arcade/web-ui/components/LangSpan.tsx";
+import { packVars } from "@fluency-arcade/web-ui/components/packVars.ts";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useEffect, useId, useState } from "react";
 
 import { ChevronIcon } from "../../components/icons/ChevronIcon";
 import { SpeakerIcon } from "../../components/icons/SpeakerIcon";
-import { LangSpan, wordBreakStyle } from "../../components/LangSpan";
-import { packVars } from "../../components/packVars";
 import { Button, buttonClass } from "../../components/ui/Button";
 import { PortalRoot } from "../../components/ui/PortalRoot";
 import { NamePlate } from "../duel/NamePlate";

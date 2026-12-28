@@ -7,9 +7,11 @@
   },
   "scripts": {
     "dev": "pnpm --filter @fluency-arcade/web dev",
+    "dev:site": "pnpm --filter @fluency-arcade/site dev",
     "build": "pnpm --filter @fluency-arcade/web build",
+    "build:site": "pnpm --filter @fluency-arcade/site build",
     "start": "pnpm --filter @fluency-arcade/web start",
-    "typegen": "pnpm --filter @fluency-arcade/web typegen",
+    "typegen": "pnpm -r typegen",
     "typecheck": "pnpm -r typecheck",
     "lint": "eslint . && pnpm -r lint",
     "lint:css": "pnpm -r lint:css",
@@ -56,6 +58,14 @@
     ],
     "apps/mobile/**/*.{ts,tsx,mts,js,mjs}": [
       "pnpm --filter @fluency-arcade/mobile exec eslint --fix",
+      "prettier --write"
+    ],
+    "apps/site/**/*.{ts,tsx,mts,js,mjs}": [
+      "pnpm --filter @fluency-arcade/site exec eslint --fix",
+      "prettier --write"
+    ],
+    "packages/web-ui/**/*.{ts,tsx,mts,js,mjs}": [
+      "pnpm --filter @fluency-arcade/web-ui exec eslint --fix",
       "prettier --write"
     ],
     "packages/core/**/*.{ts,mts,js,mjs}": [

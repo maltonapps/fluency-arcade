@@ -9,11 +9,14 @@ import {
 } from "@fluency-arcade/core/features/coach/coachPhase";
 import type { StikPose } from "@fluency-arcade/core/features/coach/stik";
 import { graphemes } from "@fluency-arcade/core/lib/graphemes";
+import {
+  LangSpan,
+  wordBreakStyle,
+} from "@fluency-arcade/web-ui/components/LangSpan.tsx";
 import type { CSSProperties, ReactNode } from "react";
 
 import { type CoachTip, tipKey } from "@/features/coach/coachTip";
 
-import { LangSpan, wordBreakStyle } from "../../components/LangSpan";
 import { Stik } from "./Stik.tsx";
 import { useCoachPhase } from "./useCoachPhase";
 

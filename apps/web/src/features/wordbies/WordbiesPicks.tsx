@@ -6,10 +6,10 @@ import {
   struckAnswer,
 } from "@fluency-arcade/core/features/wordbies/wordbiesMatch";
 import type { AnswerBy, AnswerLang } from "@fluency-arcade/core/game/types";
+import { WordWithReading } from "@fluency-arcade/web-ui/components/LangSpan.tsx";
 import { useTranslations } from "next-intl";
 import { useRef } from "react";
 
-import { WordWithReading } from "@/components/LangSpan";
 import { ChoiceButton } from "@/components/ui/ChoiceButton";
 import {
   textRoom,

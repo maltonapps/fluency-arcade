@@ -2,6 +2,7 @@
 
 import type { Tapped } from "@fluency-arcade/core/features/red-pen/redPenRun";
 import type { LangText, PenSentence } from "@fluency-arcade/core/game/types";
+import { wordBreakStyle } from "@fluency-arcade/web-ui/components/LangSpan.tsx";
 import { useTranslations } from "next-intl";
 import { useEffect, useEffectEvent, useLayoutEffect, useRef } from "react";
 
@@ -9,7 +10,6 @@ import { numberKey } from "@/lib/keys";
 import { useArrowFocus } from "@/lib/useArrowFocus";
 import { useFitHeight } from "@/lib/useFitText";
 
-import { wordBreakStyle } from "../../components/LangSpan";
 import { Button } from "../../components/ui/Button";
 import { KeyTag } from "../duel/ReadyStart";
 

@@ -8,8 +8,8 @@ import { modeName } from "@fluency-arcade/core/game/modeName";
 import { type LangText, langText } from "@fluency-arcade/core/game/types";
 import { findItem } from "@fluency-arcade/core/packs/index";
 import type { LanguagePack, PackShell } from "@fluency-arcade/core/packs/types";
+import type { Translator } from "@fluency-arcade/web-ui/i18n/translator.ts";
 
-import type { Translator } from "../../i18n/translator.ts";
 import type { CoachLine } from "../coach/CoachBubble.tsx";
 import type { CoachTip } from "../coach/coachTip.ts";
 

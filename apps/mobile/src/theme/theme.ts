@@ -2,7 +2,7 @@
  * The mobile app's theme. Every value is copied from the web app, so the two
  * look alike; change them together.
  *
- * Source: `apps/web/src/app/globals.css` (`:root`, at its phone step:
+ * Source: `packages/web-ui/src/globals.css` (`:root`, at its phone step:
  * `--s: 1`, `--px: 4px`), the tile colour from
  * `apps/web/src/components/nav.module.css`, the flame from
  * `apps/web/src/features/daily/daily.module.css`, the Wordbook's inks from
