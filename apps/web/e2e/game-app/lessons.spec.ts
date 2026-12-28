@@ -3,6 +3,7 @@ import { lessonsDoneKey } from "@fluency-arcade/core/features/lessons/lessonsDon
 import { topicLessons } from "@fluency-arcade/core/features/lessons/topicLessons";
 import { mainMeaning } from "@fluency-arcade/core/game/types";
 import { en } from "@fluency-arcade/core/i18n/en";
+import { lessonsAddress } from "@fluency-arcade/core/lib/apiAddresses";
 import { loadPack } from "@fluency-arcade/core/packs/index";
 import type { WordItem } from "@fluency-arcade/core/packs/types";
 import { expect, type Page } from "@playwright/test";
@@ -20,6 +21,11 @@ const TOPIC = "food";
 const tile = (page: Page, done: number, of: number) =>
   page.getByRole("button", {
     name: t("lessons.tileAria", { topic: en.topics.names[TOPIC], done, of }),
+  });
+
+const meet = (page: Page) =>
+  page.getByRole("heading", {
+    name: t("lessons.meet", { n: WORD_LESSON.words }),
   });
 
 /** The lesson numbers of the topic on the account. */
@@ -111,5 +117,53 @@ signedIn(
 
     await page.goto("/study/lessons");
     await expect(tile(page, 3, lessons.length)).toBeVisible();
+  },
+);
+
+signedIn(
+  "a topic pressed while the account is still being read opens its next lesson once it is, and BACK returns to LESSONS",
+  async ({ page, signedIn: player }) => {
+    const { length: of } = topicLessons(await loadPack(PACK), TOPIC);
+    const back = page.getByRole("button", {
+      name: en.nav.backAria,
+      exact: true,
+    });
+    let answer = () => {};
+    const asked = new Promise<void>((resolve) => {
+      answer = resolve;
+    });
+
+    await testDb
+      .insert(lessonDone)
+      .values({ userId: player.id, packId: PACK, topic: TOPIC, lesson: 1 });
+    await page.addInitScript((pack) => {
+      localStorage.setItem("word-duel:pack", pack);
+      // The read's own time limit runs in real time, whatever the page's clock: a slow machine would end the wait early.
+      AbortSignal.timeout = () => new AbortController().signal;
+    }, PACK);
+    await page.route(`**${lessonsAddress(PACK)}`, async (route) => {
+      await asked;
+      await route.continue();
+    });
+
+    await page.goto("/study/lessons");
+    await tile(page, 0, of).click();
+    await expect(page).toHaveURL(`/study/lessons/${TOPIC}`);
+    await expect(meet(page)).toBeVisible();
+
+    // BACK works during the wait.
+    await back.click();
+    await expect(page).toHaveURL("/study/lessons");
+    await tile(page, 0, of).click();
+    await expect(meet(page)).toBeVisible();
+
+    answer();
+    await expect(page).toHaveURL(`/study/lessons/${TOPIC}?n=2`);
+    await expect(
+      page.getByRole("button", { name: en.lessons.start, exact: true }),
+    ).toBeVisible();
+    await back.click();
+    await expect(page).toHaveURL("/study/lessons");
+    await expect(tile(page, 1, of)).toBeVisible();
   },
 );

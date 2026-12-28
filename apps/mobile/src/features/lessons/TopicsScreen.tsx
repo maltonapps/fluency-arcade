@@ -1,4 +1,3 @@
-import { nextLesson } from "@fluency-arcade/core/features/lessons/lessonsDone";
 import { askedScript } from "@fluency-arcade/core/features/level-check/levelCheck";
 import { FROM_LESSONS } from "@fluency-arcade/core/features/script/scriptLesson";
 import { TOPICS } from "@fluency-arcade/core/packs/topics";
@@ -21,9 +20,10 @@ import { colors } from "@/theme/theme";
 
 import { SHADOW } from "./lessonLayout";
 import { topicCountsQuery } from "./lessonQueries";
+import { topicHref } from "./lessonsShown";
 import { ScriptTile } from "./ScriptTile";
 import { TopicTile } from "./TopicTile";
-import { useLessonsDone } from "./useLessonsDone";
+import { useLessonsDone, useSendHeldLessons } from "./useLessonsDone";
 
 /** The room between tiles. */
 const GAP = 12;
@@ -43,7 +43,7 @@ export function TopicsScreen({ pack }: { pack: PackShell }) {
   const router = useRouter();
   const { width } = useScreenSize();
   const packId = pack.meta.id;
-  const { done, opens } = useLessonsDone(packId);
+  const shown = useLessonsDone(packId);
   const script = opensScriptLesson(pack) ? askedScript(pack) : null;
   const { data: topics = UNREAD } = useQuery(topicCountsQuery(packId));
   const { data: lesson } = useQuery({
@@ -61,6 +61,8 @@ export function TopicsScreen({ pack }: { pack: PackShell }) {
   const share = (width - SCREEN_SIDES - SHADOW - GAP) / 2;
   // Whole device pixels, so two tiles never wrap early.
   const tile = Math.floor(share * scale) / scale;
+
+  useSendHeldLessons();
 
   // Back from a lesson, a tile opens again.
   useFocusEffect(opening.stop);
@@ -86,15 +88,12 @@ export function TopicsScreen({ pack }: { pack: PackShell }) {
             key={topic}
             topic={topic}
             lessons={lessons}
-            done={done[topic]}
+            done={shown.done[topic]}
             width={tile}
             onPress={
-              lessons == null || !opens
+              lessons == null
                 ? undefined
-                : () =>
-                    open(
-                      `/study/lessons/${topic}?n=${String(nextLesson(done[topic], lessons))}`,
-                    )
+                : () => open(topicHref(topic, lessons, shown))
             }
           />
         ))}

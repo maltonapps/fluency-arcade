@@ -14,7 +14,7 @@ import {
 } from "@tanstack/react-query";
 
 import { lessonsQuery } from "./lessonsQuery.ts";
-import { lessonsShown } from "./lessonsShown.ts";
+import { lessonsShown, topicHref } from "./lessonsShown.ts";
 
 const HELD = { food: [3] };
 
@@ -98,6 +98,23 @@ describe("the lessons LESSONS shows", () => {
         isPaused: false,
       }),
       { done: { food: [1] }, opens: false },
+    );
+  });
+});
+
+describe("where a topic's tile goes", () => {
+  it("is its next lesson not done, or the first again once all are", () => {
+    const shown = { done: { food: [1, 2], home: [1] }, opens: true };
+
+    assert.equal(topicHref("food", 5, shown), "/study/lessons/food?n=3");
+    assert.equal(topicHref("home", 1, shown), "/study/lessons/home?n=1");
+    assert.equal(topicHref("body", 4, shown), "/study/lessons/body?n=1");
+  });
+
+  it("is the lesson page with no number while the account is still being read", () => {
+    assert.equal(
+      topicHref("food", 5, { done: { food: [1] }, opens: false }),
+      "/study/lessons/food",
     );
   });
 });

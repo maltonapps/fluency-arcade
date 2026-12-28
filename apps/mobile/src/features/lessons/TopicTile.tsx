@@ -21,7 +21,7 @@ const ROW = WORD_LESSON.tileSquares / 2;
  * lesson square per lesson (done teal, the next one gold, the rest faint),
  * twelve to a row, and its lessons done of its lessons. Both rows' room is
  * kept on every tile, and stays empty while the pack's lessons are being
- * counted (`lessons` null). No press until its next lesson is known.
+ * counted (`lessons` null, no press).
  */
 export function TopicTile({
   topic,
