@@ -7,14 +7,13 @@ import { trainingMix } from "@fluency-arcade/core/features/training/trainingMix"
 import { loadPack, packItems } from "@fluency-arcade/core/packs/index";
 import { and, eq, sql } from "drizzle-orm";
 
-import { readPremium } from "@/features/premium/server/data/premium";
-import { readAnsweredIds } from "@/features/study/server/data/answered";
-import { readAnswerRows } from "@/features/study/server/data/due";
-import { readRecentRows } from "@/features/wordbook/server/data/recentRows";
-import { getDb } from "@/server/db";
-import { training, user } from "@/server/schema";
-
-import { finishedSetOf, type TrainingDeps } from "../trainingOf";
+import { getDb } from "../../../db.ts";
+import { training, user } from "../../../schema.ts";
+import { readPremium } from "../../premium/data/premium.ts";
+import { readAnsweredIds } from "../../study/data/answered.ts";
+import { readAnswerRows } from "../../study/data/due.ts";
+import { readRecentRows } from "../../wordbook/data/recentRows.ts";
+import { finishedSetOf, type TrainingDeps } from "../trainingOf.ts";
 
 /** The account's row for a pack and UTC day. */
 const rowOf = (userId: string, packId: string, day: string) =>

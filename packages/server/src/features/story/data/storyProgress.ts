@@ -11,8 +11,8 @@ import { loadScenes, loadWordNotes } from "@fluency-arcade/core/packs/index";
 import type { Scene } from "@fluency-arcade/core/packs/types";
 import { and, eq } from "drizzle-orm";
 
-import { getDb } from "../../../../server/db";
-import { duel } from "../../../../server/schema";
+import { getDb } from "../../../db.ts";
+import { duel } from "../../../schema.ts";
 
 /**
  * Which of the pack's scenes the account has cleared (#594), from its story

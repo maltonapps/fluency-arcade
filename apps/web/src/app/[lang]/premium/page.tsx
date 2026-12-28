@@ -1,3 +1,7 @@
+import {
+  premiumOnSale,
+  readPremium,
+} from "@fluency-arcade/server/features/premium/data/premium";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
@@ -12,10 +16,6 @@ import { PremiumBoards } from "@/features/premium/PremiumBoards";
 import { OfferAction } from "@/features/premium/PremiumButtons";
 import { PremiumOffer } from "@/features/premium/PremiumOffer";
 import { PremiumSkeleton } from "@/features/premium/PremiumSkeleton";
-import {
-  premiumOnSale,
-  readPremium,
-} from "@/features/premium/server/data/premium";
 import { YourPlan } from "@/features/premium/YourPlan";
 import { loadScreen } from "@/server/data/screen";
 

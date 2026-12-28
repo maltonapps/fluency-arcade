@@ -5,8 +5,8 @@ import {
 } from "@fluency-arcade/core/game/fsrs/dueCards";
 import { and, eq, ne } from "drizzle-orm";
 
-import { getDb } from "../../../../server/db";
-import { duel, roundResult } from "../../../../server/schema";
+import { getDb } from "../../../db.ts";
+import { duel, roundResult } from "../../../schema.ts";
 
 /**
  * An account's whole round log in one pack outside Typing race, which cards

@@ -1,7 +1,7 @@
-import { readStatsLock } from "@/features/premium/server/data/statsLock";
-import { progressGet } from "@/features/progress-page/server/progressGet";
-import { readAppProgress } from "@/features/progress-page/server/progressRead";
-import { currentUserId } from "@/server/auth";
+import { currentUserId } from "../auth.ts";
+import { readStatsLock } from "../features/premium/data/statsLock.ts";
+import { progressGet } from "../features/progress-page/progressGet.ts";
+import { readAppProgress } from "../features/progress-page/progressRead.ts";
 
 /**
  * The signed-in account's Progress page in one pack and window

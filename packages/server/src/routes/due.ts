@@ -1,8 +1,8 @@
 import { isPackId } from "@fluency-arcade/core/packs/index";
 
-import { readDueCards } from "@/features/study/server/data/due";
-import { dueGet } from "@/features/study/server/dueGet";
-import { currentUserId } from "@/server/auth";
+import { currentUserId } from "../auth.ts";
+import { readDueCards } from "../features/study/data/due.ts";
+import { dueGet } from "../features/study/dueGet.ts";
 
 /**
  * The signed-in account's due cards in one pack, for the mobile app's solo

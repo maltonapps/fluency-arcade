@@ -1,14 +1,14 @@
 import { installedAppGames } from "@fluency-arcade/core/features/wordbook/installedAppGames";
 import type { WordbookDetail } from "@fluency-arcade/core/features/wordbook/wordbook";
 
-import { lockDetail } from "../../premium/server/lockedStats.ts";
+import { lockDetail } from "../premium/lockedStats.ts";
 
 /** TanStack Query keeps the stats in the browser; no other cache may keep an account's stats. */
 const PRIVATE = { "Cache-Control": "private, no-store" };
 
 /**
  * The word stats route's GET, with the session and round log reads passed in
- * so it can be tested without a database (`route.ts` passes the real ones).
+ * so it can be tested without a database (`src/routes/` passes the real ones).
  * 200 with the opened row's stats, and the `games` the app builds already
  * installed read (`installedAppGames`) until every install has #1049; 401 for a guest, 404 for an unknown pack,
  * an item that isn't in it or one the account never answered.

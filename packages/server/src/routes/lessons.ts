@@ -1,14 +1,11 @@
 import { isPackId } from "@fluency-arcade/core/packs/index";
 
+import { currentUserId } from "../auth.ts";
 import {
   readLessonsDone,
   writeLessonsDone,
-} from "@/features/lessons/server/data/lessonsDone";
-import {
-  lessonsGet,
-  lessonsPost,
-} from "@/features/lessons/server/lessonsRoute";
-import { currentUserId } from "@/server/auth";
+} from "../features/lessons/data/lessonsDone.ts";
+import { lessonsGet, lessonsPost } from "../features/lessons/lessonsRoute.ts";
 
 /** The word lessons the signed-in account has done in one pack, as the website's LESSONS reads them (ADR 0042). */
 export const GET = lessonsGet({ currentUserId, isPackId, readLessonsDone });

@@ -2,10 +2,10 @@ import { RULES } from "@fluency-arcade/core/config/game";
 import { padScore } from "@fluency-arcade/core/game/duel";
 import { gameHref } from "@fluency-arcade/core/game/gamePaths";
 import { en } from "@fluency-arcade/core/i18n/en";
+import { bestScore } from "@fluency-arcade/server/schema";
 import { expect } from "@playwright/test";
 import { eq } from "drizzle-orm";
 
-import { bestScore } from "../src/server/schema";
 import { gameOver, playToGameOver, startAgain } from "./fixtures/duel";
 import { PACK } from "./fixtures/guest";
 import { numberDigits } from "./fixtures/heard";

@@ -241,12 +241,12 @@ importers:
 
   apps/web:
     dependencies:
-      '@better-auth/expo':
-        specifier: ^1.7.29
-        version: 1.7.29(1848c210e5285e5fcbb217d58506850d)
       '@fluency-arcade/core':
         specifier: workspace:*
         version: link:../../packages/core
+      '@fluency-arcade/server':
+        specifier: workspace:*
+        version: link:../../packages/server
       '@fluency-arcade/web-ui':
         specifier: workspace:*
         version: link:../../packages/web-ui
@@ -289,18 +289,12 @@ importers:
       react-dom:
         specifier: 19.3.0
         version: 19.3.0(react@19.3.0)
-      resend:
-        specifier: ^6.43.0
-        version: 6.43.0
       server-only:
         specifier: ^0.0.1
         version: 0.0.1
       sql.js:
         specifier: 1.17.0
         version: 1.17.0
-      use-intl:
-        specifier: ^4.15.1
-        version: 4.15.1(@types/react@19.3.0)(react@19.3.0)
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -338,6 +332,33 @@ importers:
       ts-fsrs:
         specifier: ^5.4.2
         version: 5.4.2
+      zod:
+        specifier: ^4.6.7
+        version: 4.6.7
+
+  packages/server:
+    dependencies:
+      '@better-auth/expo':
+        specifier: ^1.7.29
+        version: 1.7.29(1848c210e5285e5fcbb217d58506850d)
+      '@fluency-arcade/core':
+        specifier: workspace:*
+        version: link:../core
+      '@neondatabase/serverless':
+        specifier: ^1.2.1
+        version: 1.2.1
+      better-auth:
+        specifier: ^1.7.29
+        version: 1.7.29(@opentelemetry/api@1.10.0)(drizzle-kit@0.31.11)(drizzle-orm@0.45.4(@cloudflare/workers-types@5.20261217.1)(@neondatabase/serverless@1.2.1)(@opentelemetry/api@1.10.0)(@types/sql.js@1.4.11)(expo-sqlite@58.0.20(expo@58.1.1)(react-native@0.88.1(@babel/core@7.29.13)(@react-native/metro-config@0.88.1(@babel/core@7.29.13))(@types/react@19.3.0)(react@19.3.0))(react@19.3.0))(kysely@0.29.9)(sql.js@1.17.0))(next@16.5.3(@babel/core@7.29.13)(@opentelemetry/api@1.10.0)(@playwright/test@1.65.2)(@types/node@20.19.43)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+      drizzle-orm:
+        specifier: ^0.45.4
+        version: 0.45.4(@cloudflare/workers-types@5.20261217.1)(@neondatabase/serverless@1.2.1)(@opentelemetry/api@1.10.0)(@types/sql.js@1.4.11)(expo-sqlite@58.0.20(expo@58.1.1)(react-native@0.88.1(@babel/core@7.29.13)(@react-native/metro-config@0.88.1(@babel/core@7.29.13))(@types/react@19.3.0)(react@19.3.0))(react@19.3.0))(kysely@0.29.9)(sql.js@1.17.0)
+      resend:
+        specifier: ^6.43.0
+        version: 6.43.0
+      use-intl:
+        specifier: ^4.15.1
+        version: 4.15.1(@types/react@19.3.0)(react@19.3.0)
       zod:
         specifier: ^4.6.7
         version: 4.6.7

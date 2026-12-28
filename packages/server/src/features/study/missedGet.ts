@@ -9,7 +9,7 @@ const PRIVATE = { "Cache-Control": "private, no-store" };
  * in the pack for each prompt kind asked for (each a `kind` in the query),
  * for comebacks. Checked as the server action checks them
  * (`missedListsFor`). The session, the pack check and the read are passed in
- * so it can be tested without a database (`route.ts` passes the real ones).
+ * so it can be tested without a database (`src/routes/` passes the real ones).
  * 401 for a guest, who has no missed items (ADR 0008).
  */
 export function missedGet(

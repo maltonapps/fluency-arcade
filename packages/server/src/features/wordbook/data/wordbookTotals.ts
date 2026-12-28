@@ -12,9 +12,9 @@ import { PROMPT_KINDS } from "@fluency-arcade/core/game/minigames/shared/ids";
 import { type SQL, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
 
-import { getDb } from "../../../../server/db";
-import { itemStat, roundResult } from "../../../../server/schema";
-import { mine } from "./wordbookItems";
+import { getDb } from "../../../db.ts";
+import { itemStat, roundResult } from "../../../schema.ts";
+import { mine } from "./wordbookItems.ts";
 
 // One item's totals across its prompt kinds, for a query grouped by item id
 // (or reading one item's rows, as the opened row's stats do).

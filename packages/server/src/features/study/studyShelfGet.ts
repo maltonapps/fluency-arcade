@@ -18,7 +18,7 @@ const deckSchema = z.enum(FOCUS_SETS).optional();
  * (`loadStudyShelf`), and with `?deck=mixed` or `?deck=slow` (#1213) FOCUS
  * TODAY's linked deck as `focusDeck`, the words the web's `?deck=` link
  * opens on (`readFocusDeck`). The session and the reads are passed in so it
- * can be tested without a database (`route.ts` passes the real ones). 401
+ * can be tested without a database (`src/routes/` passes the real ones). 401
  * for a guest, who studies nothing (ADR 0008), 400 for a deck that isn't
  * one of those, 404 for a pack the read doesn't know.
  */

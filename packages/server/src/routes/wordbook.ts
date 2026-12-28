@@ -1,7 +1,7 @@
-import { readStatsLock } from "@/features/premium/server/data/statsLock";
-import { wordbookGet } from "@/features/wordbook/server/wordbookGet";
-import { readAppWordbook } from "@/features/wordbook/server/wordbookRead";
-import { currentUserId } from "@/server/auth";
+import { currentUserId } from "../auth.ts";
+import { readStatsLock } from "../features/premium/data/statsLock.ts";
+import { wordbookGet } from "../features/wordbook/wordbookGet.ts";
+import { readAppWordbook } from "../features/wordbook/wordbookRead.ts";
 
 /**
  * The signed-in account's Wordbook in one pack, for the mobile app and the

@@ -2,11 +2,11 @@ import type { Breakdown } from "@fluency-arcade/core/features/progress-page/brea
 import type { ProgressWindow } from "@fluency-arcade/core/features/progress-page/progressSeries";
 import { findingsOf } from "@fluency-arcade/core/features/wordbook/findings";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
-
 import {
   lockBoards,
   lockProgress,
-} from "@/features/premium/server/lockedStats";
+} from "@fluency-arcade/server/features/premium/lockedStats";
+
 import { loadWordbookBoards } from "@/features/wordbook/server/wordbookPage";
 
 import { loadBreakdown, loadProgress } from "./progressPage";

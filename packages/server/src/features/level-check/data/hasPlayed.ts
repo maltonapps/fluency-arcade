@@ -1,7 +1,7 @@
 import { eq } from "drizzle-orm";
 
-import { getDb } from "../../../../server/db";
-import { duel } from "../../../../server/schema";
+import { getDb } from "../../../db.ts";
+import { duel } from "../../../schema.ts";
 
 /**
  * Whether the account has any game in its word history, in any pack, read

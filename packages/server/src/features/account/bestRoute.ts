@@ -6,7 +6,7 @@ type Ctx = { params: Promise<{ packId: string; minigameId: string }> };
 /**
  * The best score route's GET, for the mobile app: the signed-in account's
  * best in one minigame of a pack, 0 when it has none yet. The session and the
- * read are passed in so it can be tested without a database (`route.ts`
+ * read are passed in so it can be tested without a database (`src/routes/`
  * passes the real ones). 401 for a guest, 404 for an unknown pack.
  */
 export function bestGet(deps: {

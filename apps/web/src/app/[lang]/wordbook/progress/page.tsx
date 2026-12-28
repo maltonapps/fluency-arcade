@@ -11,6 +11,7 @@ import {
 import type { ProgressWindow } from "@fluency-arcade/core/features/progress-page/progressSeries";
 import { getPackShell, loadPack } from "@fluency-arcade/core/packs/index";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
+import { premiumOnSale } from "@fluency-arcade/server/features/premium/data/premium";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
@@ -21,7 +22,6 @@ import { AreaFallback } from "@/components/ScreenFallbacks";
 import { shownPackId } from "@/features/language/packCookie";
 import { readChosenPack } from "@/features/language/server/chosenPack";
 import { premiumHref } from "@/features/premium/premiumBack";
-import { premiumOnSale } from "@/features/premium/server/data/premium";
 import { loadStatsLock } from "@/features/premium/server/data/statsLockPage";
 import { BreakdownCards } from "@/features/progress-page/BreakdownCards";
 import { BreakdownTable } from "@/features/progress-page/BreakdownTable";

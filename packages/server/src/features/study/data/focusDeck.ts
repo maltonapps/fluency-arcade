@@ -7,7 +7,7 @@ import { mixedUpIds } from "@fluency-arcade/core/features/wordbook/mixedUp";
 import { slowWordIds } from "@fluency-arcade/core/features/wordbook/slowWords";
 import { isPackId, loadPack } from "@fluency-arcade/core/packs/index";
 
-import { readRecentRows } from "../../../wordbook/server/data/recentRows";
+import { readRecentRows } from "../../wordbook/data/recentRows.ts";
 
 /**
  * A WEAK SPOTS deck's words for an account in one pack, worst first, as

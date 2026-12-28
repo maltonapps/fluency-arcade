@@ -41,10 +41,10 @@ import {
 import { TOPICS } from "@fluency-arcade/core/packs/topics";
 import { z } from "zod";
 
-import { readAnsweredIds } from "./data/answered";
-import { readAnswerRows } from "./data/due";
-import { readFocusDeck } from "./data/focusDeck";
-import { readLastGame } from "./data/lastGame";
+import { readAnsweredIds } from "./data/answered.ts";
+import { readAnswerRows } from "./data/due.ts";
+import { readFocusDeck } from "./data/focusDeck.ts";
+import { readLastGame } from "./data/lastGame.ts";
 
 const dealSchema = z
   .strictObject({

@@ -1,8 +1,8 @@
 import { loadPack, packItems } from "@fluency-arcade/core/packs/index";
 import { and, eq, sql } from "drizzle-orm";
 
-import { getDb } from "../../../../server/db";
-import { itemStat } from "../../../../server/schema";
+import { getDb } from "../../../db.ts";
+import { itemStat } from "../../../schema.ts";
 
 /** Every item id in the pack, retired ones included (ids are never reused). `loadPack` loads the pack once. */
 export async function loadItemIds(packId: string): Promise<Set<string>> {

@@ -1,7 +1,7 @@
-import { readStatsLock } from "@/features/premium/server/data/statsLock";
-import { loadWordbookItem } from "@/features/wordbook/server/data/wordbookDetail";
-import { wordStatsGet } from "@/features/wordbook/server/wordStatsGet";
-import { currentUserId } from "@/server/auth";
+import { currentUserId } from "../auth.ts";
+import { readStatsLock } from "../features/premium/data/statsLock.ts";
+import { loadWordbookItem } from "../features/wordbook/data/wordbookDetail.ts";
+import { wordStatsGet } from "../features/wordbook/wordStatsGet.ts";
 
 /**
  * An opened Wordbook row's stats for the signed-in account, which the browser

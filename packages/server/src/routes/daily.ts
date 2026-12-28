@@ -1,8 +1,8 @@
 import { isPackId } from "@fluency-arcade/core/packs/index";
 
-import { dailyGet } from "@/features/daily/server/dailyGet";
-import { readDailyStatus } from "@/features/daily/server/data/daily";
-import { currentUserId } from "@/server/auth";
+import { currentUserId } from "../auth.ts";
+import { dailyGet } from "../features/daily/dailyGet.ts";
+import { readDailyStatus } from "../features/daily/data/daily.ts";
 
 /**
  * Where the signed-in account stands today in one pack's daily challenge,

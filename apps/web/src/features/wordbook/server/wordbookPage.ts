@@ -6,12 +6,12 @@ import {
 } from "@fluency-arcade/core/features/wordbook/bookKinds";
 import type { Shown } from "@fluency-arcade/core/features/wordbook/wordbook";
 import { findItem, isPackId, loadPack } from "@fluency-arcade/core/packs/index";
+import { WORDBOOK_TAG } from "@fluency-arcade/server/cacheTags";
+import { readWordbookBoards } from "@fluency-arcade/server/features/wordbook/wordbookBoards";
+import { readWordbookGroups } from "@fluency-arcade/server/features/wordbook/wordbookGroups";
 import { cacheLife, cacheTag } from "next/cache";
 
-import { WORDBOOK_TAG } from "../../../server/cacheTags";
 import { signedInUserId } from "../../../server/signedIn";
-import { readWordbookBoards } from "./wordbookBoards";
-import { readWordbookGroups } from "./wordbookGroups";
 
 import "server-only";
 

@@ -11,7 +11,7 @@ import {
   packItems,
 } from "@fluency-arcade/core/packs/index";
 
-import { readAnswerRows } from "@/features/study/server/data/due";
+import { readAnswerRows } from "../study/data/due.ts";
 
 /**
  * The Progress page for an account in one pack (#596), worked out on read

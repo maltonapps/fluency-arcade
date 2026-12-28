@@ -4,10 +4,9 @@ import {
 } from "@fluency-arcade/core/features/lessons/lessonsDone";
 import { and, eq } from "drizzle-orm";
 
-import { getDb } from "@/server/db";
-import { lessonDone } from "@/server/schema";
-
-import { lessonRows } from "../lessonRows";
+import { getDb } from "../../../db.ts";
+import { lessonDone } from "../../../schema.ts";
+import { lessonRows } from "../lessonRows.ts";
 
 /** The word lessons the account has done in a pack (#1480), read fresh. */
 export async function readLessonsDone(

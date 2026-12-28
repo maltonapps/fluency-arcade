@@ -1,8 +1,8 @@
-import { duelsGet } from "@/features/duel/server/duelsGet";
-import { duelsPost } from "@/features/duel/server/duelsPost";
-import { readHasPlayed } from "@/features/level-check/server/data/hasPlayed";
-import { currentUserId } from "@/server/auth";
-import { writeDuel } from "@/server/duelWrite";
+import { currentUserId } from "../auth.ts";
+import { writeDuel } from "../duelWrite.ts";
+import { duelsGet } from "../features/duel/duelsGet.ts";
+import { duelsPost } from "../features/duel/duelsPost.ts";
+import { readHasPlayed } from "../features/level-check/data/hasPlayed.ts";
 
 /**
  * Whether the signed-in account has played any game, for the mobile app's

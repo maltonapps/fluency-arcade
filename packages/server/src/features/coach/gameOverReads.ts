@@ -4,8 +4,8 @@ import { isPackId, loadWordNotes } from "@fluency-arcade/core/packs/index";
 import { and, eq, inArray, sql, sum } from "drizzle-orm";
 import { z } from "zod";
 
-import { getDb } from "../../../server/db";
-import { itemStat } from "../../../server/schema";
+import { getDb } from "../../db.ts";
+import { itemStat } from "../../schema.ts";
 
 /** The items missed in one game: at most a game's rounds, each an item id. */
 const missedSchema = z

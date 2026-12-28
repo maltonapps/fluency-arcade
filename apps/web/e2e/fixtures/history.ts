@@ -13,10 +13,10 @@ import phrases from "@fluency-arcade/core/packs/es-en/phrases.json";
 import words from "@fluency-arcade/core/packs/es-en/words.json";
 import { askableWords } from "@fluency-arcade/core/packs/index";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
+import { totalsByItem } from "@fluency-arcade/server/features/wordbook/itemTotals";
+import * as schema from "@fluency-arcade/server/schema";
 import { sql } from "drizzle-orm";
 
-import { totalsByItem } from "../../src/features/wordbook/itemTotals";
-import * as schema from "../../src/server/schema";
 import { PACK } from "./guest";
 import { testDb } from "./signedIn";
 

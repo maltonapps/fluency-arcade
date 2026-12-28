@@ -5,7 +5,7 @@ const PRIVATE = { "Cache-Control": "private, no-store" };
  * The duels route's GET, for the mobile app's level check (#792): whether
  * the signed-in account has any game in its word history, the same read
  * as the web's `/` makes. The session and the read are passed in so it can
- * be tested without a database (`route.ts` passes the real ones). 401 for
+ * be tested without a database (`src/routes/` passes the real ones). 401 for
  * a guest.
  */
 export function duelsGet(deps: {

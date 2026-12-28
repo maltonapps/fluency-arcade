@@ -1,11 +1,10 @@
 import type { AppWordbook } from "@fluency-arcade/core/features/wordbook/wordbook";
 import { isPackId } from "@fluency-arcade/core/packs/index";
 
-import { readAnswerRows } from "@/features/study/server/data/due";
-
-import { readMissedCount } from "./data/wordbookItems";
-import { readWordbookBoards } from "./wordbookBoards";
-import { readWordbookGroups } from "./wordbookGroups";
+import { readAnswerRows } from "../study/data/due.ts";
+import { readMissedCount } from "./data/wordbookItems.ts";
+import { readWordbookBoards } from "./wordbookBoards.ts";
+import { readWordbookGroups } from "./wordbookGroups.ts";
 
 /**
  * An account's Wordbook in one pack for the mobile app and the web's word

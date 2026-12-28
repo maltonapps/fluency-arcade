@@ -2,8 +2,8 @@ import { FLASHCARDS_ID } from "@fluency-arcade/core/config/game";
 import type { Reason } from "@fluency-arcade/core/game/types";
 import { and, asc, desc, eq, ne } from "drizzle-orm";
 
-import { getDb } from "../../../../server/db";
-import { duel, roundResult } from "../../../../server/schema";
+import { getDb } from "../../../db.ts";
+import { duel, roundResult } from "../../../schema.ts";
 
 /**
  * LAST GAME's game (#1090): the rounds of the account's most recent game in

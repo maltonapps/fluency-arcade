@@ -29,20 +29,25 @@ import { listPacks, loadPack } from "@fluency-arcade/core/packs/index";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { sql } from "drizzle-orm";
 
-import { rateChallenges } from "../features/challenge-rating/server/challengeRatings";
-import { isSceneRun } from "../features/story/server/storyCheck";
-import { finishedSet } from "../features/training/server/data/training";
-import { DAILY_TAG, STORY_TAG, TRAINING_TAG, WORDBOOK_TAG } from "./cacheTags";
-import { getDb } from "./db";
-import { isDuplicate } from "./dbErrors";
-import { addItemStats } from "./itemStats";
+import {
+  DAILY_TAG,
+  STORY_TAG,
+  TRAINING_TAG,
+  WORDBOOK_TAG,
+} from "./cacheTags.ts";
+import { getDb } from "./db.ts";
+import { isDuplicate } from "./dbErrors.ts";
+import { rateChallenges } from "./features/challenge-rating/challengeRatings.ts";
+import { isSceneRun } from "./features/story/storyCheck.ts";
+import { finishedSet } from "./features/training/data/training.ts";
+import { addItemStats } from "./itemStats.ts";
 import {
   namesPrompt,
   type PackPrompts,
   packPrompts,
   phraseOptions,
-} from "./roundPrompt";
-import { dailyStreak, duel, roundResult } from "./schema";
+} from "./roundPrompt.ts";
+import { dailyStreak, duel, roundResult } from "./schema.ts";
 
 type RoundRecord = DuelRecord["rounds"][number];
 /** A kept duel of a minigame or a flashcard session: a story game's has its own check (`isStoryDuel`). */

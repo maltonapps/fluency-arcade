@@ -1,7 +1,7 @@
-import { readFocusStudyDeck } from "@/features/study/server/data/focusDeck";
-import { readStudyShelf } from "@/features/study/server/data/studyShelf";
-import { studyShelfGet } from "@/features/study/server/studyShelfGet";
-import { currentUserId } from "@/server/auth";
+import { currentUserId } from "../auth.ts";
+import { readFocusStudyDeck } from "../features/study/data/focusDeck.ts";
+import { readStudyShelf } from "../features/study/data/studyShelf.ts";
+import { studyShelfGet } from "../features/study/studyShelfGet.ts";
 
 /**
  * The signed-in account's study shelf in one pack, for the mobile app's

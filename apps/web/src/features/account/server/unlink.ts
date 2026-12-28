@@ -5,16 +5,16 @@ import {
   freshSessionFailureOf,
 } from "@fluency-arcade/core/features/account/freshSession";
 import { PROVIDERS } from "@fluency-arcade/core/features/account/providers";
+import { getAuth } from "@fluency-arcade/server/auth";
+import { getDb } from "@fluency-arcade/server/db";
+import { account } from "@fluency-arcade/server/schema";
 import { isAPIError } from "better-auth/api";
 import { and, eq } from "drizzle-orm";
 import { updateTag } from "next/cache";
 import { headers } from "next/headers";
 import { z } from "zod";
 
-import { getAuth } from "../../../server/auth";
 import { USER_TAG } from "../../../server/data/user";
-import { getDb } from "../../../server/db";
-import { account } from "../../../server/schema";
 import { signedInUserId } from "../../../server/signedIn";
 
 // A provider, or `credential`: email and password.

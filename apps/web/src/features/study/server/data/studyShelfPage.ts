@@ -1,9 +1,9 @@
 import type { StudyShelf } from "@fluency-arcade/core/features/study/studyShelf";
+import { WORDBOOK_TAG } from "@fluency-arcade/server/cacheTags";
+import { readStudyShelf } from "@fluency-arcade/server/features/study/data/studyShelf";
 import { cacheLife, cacheTag } from "next/cache";
 
-import { WORDBOOK_TAG } from "../../../../server/cacheTags";
 import { signedInUserId } from "../../../../server/signedIn";
-import { readStudyShelf } from "./studyShelf";
 
 import "server-only";
 

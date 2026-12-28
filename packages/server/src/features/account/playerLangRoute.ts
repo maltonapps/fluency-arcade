@@ -5,7 +5,7 @@ import { bodyField } from "./bodyField.ts";
  * action: changes the signed-in account's player language to `{ lang }` and
  * answers `{ saved }`, false for a value that isn't a player language. The
  * session and the change are passed in so it can be tested without a
- * database (`route.ts` passes the real ones). 401 for a guest, 400 for a
+ * database (`src/routes/` passes the real ones). 401 for a guest, 400 for a
  * body that isn't JSON. The session cookie is SameSite=Lax, so another
  * site's page can't send it with a POST; the app sends it by hand.
  */

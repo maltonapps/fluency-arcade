@@ -29,13 +29,8 @@ import {
   askableWords,
   loadPack,
 } from "@fluency-arcade/core/packs/index";
-import { neon } from "@neondatabase/serverless";
-import nextEnv from "@next/env";
-import { eq } from "drizzle-orm";
-import { drizzle } from "drizzle-orm/neon-http";
-
-import { totalsByItem } from "../src/features/wordbook/itemTotals.ts";
-import { routeToLocalProxy } from "../src/server/localProxy.ts";
+import { totalsByItem } from "@fluency-arcade/server/features/wordbook/itemTotals";
+import { routeToLocalProxy } from "@fluency-arcade/server/localProxy";
 import {
   duel,
   itemStat,
@@ -43,7 +38,12 @@ import {
   roundResult,
   session,
   user,
-} from "../src/server/schema.ts";
+} from "@fluency-arcade/server/schema";
+import { neon } from "@neondatabase/serverless";
+import nextEnv from "@next/env";
+import { eq } from "drizzle-orm";
+import { drizzle } from "drizzle-orm/neon-http";
+
 import { takesDemoAccount } from "./demoDatabase.mts";
 import { hostOf } from "./migrate.mts";
 

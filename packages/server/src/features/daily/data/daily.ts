@@ -4,8 +4,8 @@ import {
 } from "@fluency-arcade/core/features/daily/daily";
 import { and, eq } from "drizzle-orm";
 
-import { getDb } from "../../../../server/db";
-import { dailyStreak } from "../../../../server/schema";
+import { getDb } from "../../../db.ts";
+import { dailyStreak } from "../../../schema.ts";
 
 /** Where an account stands today in one pack's daily challenge, read fresh. */
 export async function readDailyStatus(

@@ -4,15 +4,15 @@ import { itemTier } from "@fluency-arcade/core/packs/index";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { type SQL, sql } from "drizzle-orm";
 
-import { getDb } from "../../../server/db";
-import { challengeRating } from "../../../server/schema";
+import { getDb } from "../../db.ts";
+import { challengeRating } from "../../schema.ts";
 import {
   challengeScore,
   ratingAfter,
   seedRating,
   type TierRange,
   tierRange,
-} from "../challengeRating";
+} from "./challengeRating.ts";
 
 const C = CHALLENGE_RATING;
 const num = (n: number) => sql.raw(String(n));

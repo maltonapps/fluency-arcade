@@ -1,10 +1,9 @@
 import { and, eq, ne } from "drizzle-orm";
 
-import { getDb } from "@/server/db";
-import { roundResult } from "@/server/schema";
-
-import { statsLockReader } from "../lockedStats";
-import { readPremium } from "./premium";
+import { getDb } from "../../../db.ts";
+import { roundResult } from "../../../schema.ts";
+import { statsLockReader } from "../lockedStats.ts";
+import { readPremium } from "./premium.ts";
 
 /** Whether an account's premium stats are locked in a pack (`statsLockReader`), for the routes, which have read the session. */
 export const readStatsLock = statsLockReader({

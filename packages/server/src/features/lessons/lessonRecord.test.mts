@@ -18,7 +18,7 @@ import { lessonRecordOf } from "@fluency-arcade/core/features/lessons/lessonReco
 import { topicLessons } from "@fluency-arcade/core/features/lessons/topicLessons";
 import { loadPack } from "@fluency-arcade/core/packs/index";
 
-import { namesPrompt, packPrompts } from "../../server/roundPrompt.ts";
+import { namesPrompt, packPrompts } from "../../roundPrompt.ts";
 
 const pack = await loadPack("ko-en");
 const [words] = topicLessons(pack, "food");

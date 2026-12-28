@@ -1,14 +1,14 @@
-import { premiumOnSale } from "@/features/premium/server/data/premium";
-import { trainingDeps } from "@/features/training/server/data/training";
+import { currentUserId } from "../auth.ts";
+import { premiumOnSale } from "../features/premium/data/premium.ts";
+import { trainingDeps } from "../features/training/data/training.ts";
 import {
   startTrainingOf,
   trainingOf,
-} from "@/features/training/server/trainingOf";
+} from "../features/training/trainingOf.ts";
 import {
   trainingGet,
   trainingPost,
-} from "@/features/training/server/trainingRoutes";
-import { currentUserId } from "@/server/auth";
+} from "../features/training/trainingRoutes.ts";
 
 /**
  * The signed-in account's daily training in one pack, for the mobile app

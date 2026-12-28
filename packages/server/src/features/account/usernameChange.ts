@@ -1,7 +1,7 @@
 import type { UsernameFailure } from "@fluency-arcade/core/features/account/usernameFailure";
 
-import { checkUsername } from "./usernames";
-import { saveUsername } from "./usernameStore";
+import { checkUsername } from "./usernames.ts";
+import { saveUsername } from "./usernameStore.ts";
 
 /**
  * Change an account's username, checked against every rule: the one change

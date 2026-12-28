@@ -6,7 +6,8 @@
  */
 import { spawnSync } from "node:child_process";
 
-import { DEV_DATABASE_URL } from "../src/server/localProxy.ts";
+import { DEV_DATABASE_URL } from "@fluency-arcade/server/localProxy";
+
 import { compose, waitForDatabase } from "./localDatabase.mts";
 import { hostOf } from "./migrate.mts";
 

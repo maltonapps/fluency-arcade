@@ -1,11 +1,11 @@
 import { randomUUID } from "node:crypto";
 
 import { lessonsAddress } from "@fluency-arcade/core/lib/apiAddresses";
+import * as schema from "@fluency-arcade/server/schema";
 import type { APIRequestContext } from "@playwright/test";
 import { expect } from "@playwright/test";
 import { eq } from "drizzle-orm";
 
-import * as schema from "../src/server/schema";
 import { signInNewPlayer, test, testDb } from "./fixtures/signedIn";
 
 // What a client without the website's pages does with an account (#1519), asked of the API itself: no screen, so once, on desktop.

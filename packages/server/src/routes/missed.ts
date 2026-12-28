@@ -1,8 +1,8 @@
 import { isPackId } from "@fluency-arcade/core/packs/index";
 
-import { readMissedLists } from "@/features/study/server/data/missed";
-import { missedGet } from "@/features/study/server/missedGet";
-import { currentUserId } from "@/server/auth";
+import { currentUserId } from "../auth.ts";
+import { readMissedLists } from "../features/study/data/missed.ts";
+import { missedGet } from "../features/study/missedGet.ts";
 
 /**
  * The signed-in account's missed lists in one pack, for the mobile app's

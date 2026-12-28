@@ -1,11 +1,10 @@
 import { PREMIUM_ON_SALE } from "@fluency-arcade/core/config/premium";
 import { eq } from "drizzle-orm";
 
-import { isProductionSite } from "@/config/deployment";
-import { getDb } from "@/server/db";
-import { premium } from "@/server/schema";
-
-import { premiumReader, premiumShows } from "../premiumOf";
+import { isProductionSite } from "../../../config/deployment.ts";
+import { getDb } from "../../../db.ts";
+import { premium } from "../../../schema.ts";
+import { premiumReader, premiumShows } from "../premiumOf.ts";
 
 /** Whether premium shows here: a build's one answer, the same for every player (ADR 0040). */
 export const premiumOnSale = () =>

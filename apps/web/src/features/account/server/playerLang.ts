@@ -1,10 +1,10 @@
 "use server";
 
+import { changePlayerLangOf } from "@fluency-arcade/server/features/account/playerLangChange";
 import { updateTag } from "next/cache";
 
 import { USER_TAG } from "../../../server/data/user";
 import { signedInUserId } from "../../../server/signedIn";
-import { changePlayerLangOf } from "./playerLangChange";
 
 /**
  * I SPEAK's SAVE: the signed-in account's player language (#1059). Once

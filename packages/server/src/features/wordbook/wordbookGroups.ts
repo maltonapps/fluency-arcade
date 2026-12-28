@@ -7,10 +7,9 @@ import {
 } from "@fluency-arcade/core/features/wordbook/wordbookLabels";
 import type { AnswerRow } from "@fluency-arcade/core/game/fsrs/dueCards";
 
-import { readAnswerRows } from "@/features/study/server/data/due";
-
-import { loadItemIds } from "./data/wordbookItems";
-import { loadEntries } from "./data/wordbookTotals";
+import { readAnswerRows } from "../study/data/due.ts";
+import { loadItemIds } from "./data/wordbookItems.ts";
+import { loadEntries } from "./data/wordbookTotals.ts";
 
 /**
  * An account's Wordbook in one pack (#590): every item it has answered

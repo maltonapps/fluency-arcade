@@ -1,9 +1,9 @@
 import { isPackId } from "@fluency-arcade/core/packs/index";
 
-import { bestGet, bestPut } from "@/features/account/server/bestRoute";
-import { writeBest } from "@/features/account/server/bestWrite";
-import { currentUserId } from "@/server/auth";
-import { readBests } from "@/server/data/bests";
+import { currentUserId } from "../auth.ts";
+import { readBests } from "../data/bests.ts";
+import { bestGet, bestPut } from "../features/account/bestRoute.ts";
+import { writeBest } from "../features/account/bestWrite.ts";
 
 /** The signed-in account's best score in one minigame of a pack, for the mobile app. */
 export const GET = bestGet({ currentUserId, isPackId, readBests });

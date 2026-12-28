@@ -6,11 +6,10 @@ import { spawnSync } from "node:child_process";
 import { join } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
 
+import { routeToLocalProxy } from "@fluency-arcade/server/localProxy";
 import { neon } from "@neondatabase/serverless";
 import { drizzle } from "drizzle-orm/neon-http";
 import { migrate } from "drizzle-orm/neon-http/migrator";
-
-import { routeToLocalProxy } from "../src/server/localProxy.ts";
 
 const ROOT = join(import.meta.dirname, "..");
 

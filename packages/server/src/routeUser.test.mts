@@ -7,34 +7,31 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { bestGet, bestPut } from "../features/account/server/bestRoute.ts";
-import { playerLangPost } from "../features/account/server/playerLangRoute.ts";
-import { usernamePost } from "../features/account/server/usernameRoute.ts";
-import { gameOverGet } from "../features/coach/server/gameOverGet.ts";
-import { dailyGet } from "../features/daily/server/dailyGet.ts";
-import { duelsGet } from "../features/duel/server/duelsGet.ts";
-import { duelsPost } from "../features/duel/server/duelsPost.ts";
-import {
-  lessonsGet,
-  lessonsPost,
-} from "../features/lessons/server/lessonsRoute.ts";
-import { premiumGet } from "../features/premium/server/premiumGet.ts";
+import { bestGet, bestPut } from "./features/account/bestRoute.ts";
+import { playerLangPost } from "./features/account/playerLangRoute.ts";
+import { usernamePost } from "./features/account/usernameRoute.ts";
+import { gameOverGet } from "./features/coach/gameOverGet.ts";
+import { dailyGet } from "./features/daily/dailyGet.ts";
+import { duelsGet } from "./features/duel/duelsGet.ts";
+import { duelsPost } from "./features/duel/duelsPost.ts";
+import { lessonsGet, lessonsPost } from "./features/lessons/lessonsRoute.ts";
+import { premiumGet } from "./features/premium/premiumGet.ts";
 import {
   breakdownGet,
   progressGet,
-} from "../features/progress-page/server/progressGet.ts";
-import { storyGet } from "../features/story/server/storyGet.ts";
-import { dueGet } from "../features/study/server/dueGet.ts";
-import { missedGet } from "../features/study/server/missedGet.ts";
-import { studyDealPost } from "../features/study/server/studyDealPost.ts";
-import { studyShelfGet } from "../features/study/server/studyShelfGet.ts";
+} from "./features/progress-page/progressGet.ts";
+import { storyGet } from "./features/story/storyGet.ts";
+import { dueGet } from "./features/study/dueGet.ts";
+import { missedGet } from "./features/study/missedGet.ts";
+import { studyDealPost } from "./features/study/studyDealPost.ts";
+import { studyShelfGet } from "./features/study/studyShelfGet.ts";
 import {
   trainingGet,
   trainingPost,
   trainingTodayGet,
-} from "../features/training/server/trainingRoutes.ts";
-import { wordbookGet } from "../features/wordbook/server/wordbookGet.ts";
-import { wordStatsGet } from "../features/wordbook/server/wordStatsGet.ts";
+} from "./features/training/trainingRoutes.ts";
+import { wordbookGet } from "./features/wordbook/wordbookGet.ts";
+import { wordStatsGet } from "./features/wordbook/wordStatsGet.ts";
 
 const isPackId = () => true;
 const onSale = () => true;

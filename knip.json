@@ -17,6 +17,11 @@
       "project": ["src/**/*.{ts,tsx,mts}", "scripts/*.mts"],
       "includeEntryExports": true
     },
+    "packages/server": {
+      "entry": ["src/**/*.test.mts"],
+      "project": ["src/**/*.{ts,mts}"],
+      "includeEntryExports": true
+    },
     "packages/core": {
       "entry": ["src/**/*.test.mts", "scripts/*.mts"],
       "project": ["src/**/*.{ts,mts}", "scripts/**/*.mts"],

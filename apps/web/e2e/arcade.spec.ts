@@ -4,9 +4,9 @@ import { modeName } from "@fluency-arcade/core/game/modeName";
 import { en } from "@fluency-arcade/core/i18n/en";
 import { INTERFACE_LANG_CODES } from "@fluency-arcade/core/i18n/interfaceLangs";
 import { coursesFor } from "@fluency-arcade/core/packs/index";
+import { bestScore } from "@fluency-arcade/server/schema";
 import { expect, type Locator, type Page } from "@playwright/test";
 
-import { bestScore } from "../src/server/schema";
 import { setChip } from "./fixtures/chips";
 import { test } from "./fixtures/guest";
 import { expectHydrated } from "./fixtures/hydration";

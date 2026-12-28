@@ -1,9 +1,9 @@
 import type { FocusSet } from "@fluency-arcade/core/features/study/studySets";
+import { WORDBOOK_TAG } from "@fluency-arcade/server/cacheTags";
+import { readFocusDeck } from "@fluency-arcade/server/features/study/data/focusDeck";
 import { cacheLife, cacheTag } from "next/cache";
 
-import { WORDBOOK_TAG } from "../../../../server/cacheTags";
 import { signedInUserId } from "../../../../server/signedIn";
-import { readFocusDeck } from "./focusDeck";
 
 import "server-only";
 

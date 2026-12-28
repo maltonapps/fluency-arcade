@@ -2,9 +2,8 @@ import { GAME_NAME } from "@fluency-arcade/core/config/game";
 import { DEFAULT_INTERFACE_LANG } from "@fluency-arcade/core/i18n/interfaceLangs";
 import { Resend } from "resend";
 
-import { isProductionSite, siteUrl } from "@/config/deployment";
-
-import { type EmailKind, emailText } from "./emailText";
+import { isProductionSite, siteUrl } from "./config/deployment.ts";
+import { type EmailKind, emailText } from "./emailText.ts";
 
 /** The address the emails come from; its domain is set up on Resend (README: Accounts). */
 const FROM = `${GAME_NAME} <hello@fluencyarcade.com>`;

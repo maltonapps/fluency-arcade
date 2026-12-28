@@ -1,6 +1,6 @@
-import { changeUsernameOf } from "@/features/account/server/usernameChange";
-import { usernamePost } from "@/features/account/server/usernameRoute";
-import { currentUserId } from "@/server/auth";
+import { currentUserId } from "../auth.ts";
+import { changeUsernameOf } from "../features/account/usernameChange.ts";
+import { usernamePost } from "../features/account/usernameRoute.ts";
 
 /**
  * Change the signed-in account's username, for the mobile app: the same

@@ -20,9 +20,9 @@ import { answerTimeMs } from "@fluency-arcade/core/features/wordbook/dueToday";
 import { dueCards, dueIdsOf } from "@fluency-arcade/core/game/fsrs/dueCards";
 import { isPackId, loadPack } from "@fluency-arcade/core/packs/index";
 
-import { readAnsweredIds } from "./answered";
-import { readAnswerRows } from "./due";
-import { readLastGame } from "./lastGame";
+import { readAnsweredIds } from "./answered.ts";
+import { readAnswerRows } from "./due.ts";
+import { readLastGame } from "./lastGame.ts";
 
 /**
  * An account's study screen in one pack (#764), as `/study/session`

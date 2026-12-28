@@ -17,9 +17,8 @@ import {
   packItems,
 } from "@fluency-arcade/core/packs/index";
 
-import { readAnswerRows } from "@/features/study/server/data/due";
-
-import { readRecentRows } from "./data/recentRows";
+import { readAnswerRows } from "../study/data/due.ts";
+import { readRecentRows } from "./data/recentRows.ts";
 
 /**
  * The account's round log in one pack and its labels: rounds of

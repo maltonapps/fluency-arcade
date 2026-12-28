@@ -1,8 +1,8 @@
 import { neon } from "@neondatabase/serverless";
 import { drizzle } from "drizzle-orm/neon-http";
 
-import { routeToLocalProxy } from "./localProxy";
-import * as schema from "./schema";
+import { routeToLocalProxy } from "./localProxy.ts";
+import * as schema from "./schema.ts";
 
 function connect() {
   const url = process.env.DATABASE_URL;

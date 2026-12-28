@@ -22,7 +22,7 @@ async function bodyObject(request: Request): Promise<object | undefined> {
  * session's cards in the route's pack, the same read as the web's
  * `loadStudyDeal`, whose schema checks the body (`readStudyDeal`). The
  * session and the read are passed in so it can be tested without a
- * database (`route.ts` passes the real ones). 401 for a guest, who
+ * database (`src/routes/` passes the real ones). 401 for a guest, who
  * studies nothing (ADR 0008), 400 for a deal that doesn't read.
  */
 export function studyDealPost(deps: {

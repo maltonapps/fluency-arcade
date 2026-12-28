@@ -10,7 +10,7 @@ import {
 } from "@fluency-arcade/core/features/progress-page/progressParams";
 import type { ProgressWindow } from "@fluency-arcade/core/features/progress-page/progressSeries";
 
-import { lockProgress } from "../../premium/server/lockedStats.ts";
+import { lockProgress } from "../premium/lockedStats.ts";
 
 /** The app keeps its progress with TanStack Query; no other cache may keep an account's progress. */
 const PRIVATE = { "Cache-Control": "private, no-store" };
@@ -53,7 +53,7 @@ function accountGet<T>(
  * account's charts and coverage in the pack, over the window `?window=`
  * names (4 WEEKS when missing or unknown), as the web's page reads them.
  * The session and the read are passed in so it can be tested without a
- * database (`route.ts` passes the real ones).
+ * database (`src/routes/` passes the real ones).
  */
 export const progressGet = (deps: {
   currentUserId: (request: Request) => Promise<string | null>;

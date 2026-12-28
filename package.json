@@ -70,6 +70,10 @@
       "pnpm --filter @fluency-arcade/web-ui exec eslint --fix",
       "prettier --write"
     ],
+    "packages/server/**/*.{ts,mts,js,mjs}": [
+      "pnpm --filter @fluency-arcade/server exec eslint --fix",
+      "prettier --write"
+    ],
     "packages/core/**/*.{ts,mts,js,mjs}": [
       "pnpm --filter @fluency-arcade/core exec eslint --fix",
       "prettier --write"

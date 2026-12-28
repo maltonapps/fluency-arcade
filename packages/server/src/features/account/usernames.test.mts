@@ -10,7 +10,7 @@ import { describe, it } from "node:test";
 import { is, SQL } from "drizzle-orm";
 import { getTableConfig, PgDialect } from "drizzle-orm/pg-core";
 
-import { user } from "../../../server/schema.ts";
+import { user } from "../../schema.ts";
 import { checkUsername, generateUsername } from "./usernames.ts";
 
 /** A random source that yields these values in turn. */

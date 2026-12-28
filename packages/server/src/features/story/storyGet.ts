@@ -8,7 +8,7 @@ const PRIVATE = { "Cache-Control": "private, no-store" };
  * server-side story progress: the scenes the signed-in account has cleared
  * in the pack, and its scenes' word notes for WORDS (#782). The session and
  * the read are passed in so it can be tested without a database
- * (`route.ts` passes the real ones). 401 for a guest, who keeps no
+ * (`src/routes/` passes the real ones). 401 for a guest, who keeps no
  * progress (ADR 0008), 404 for an unknown pack.
  */
 export function storyGet(deps: {

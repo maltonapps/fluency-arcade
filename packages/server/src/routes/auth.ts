@@ -1,4 +1,4 @@
-import { getAuth } from "@/server/auth";
+import { getAuth } from "../auth.ts";
 
 const handle = (request: Request): Promise<Response> => {
   // Without a database (a fresh clone, no .env.local) everyone is a guest:

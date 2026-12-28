@@ -4,8 +4,8 @@ import type { SlowRow } from "@fluency-arcade/core/features/wordbook/slowWords";
 import type { WayRow } from "@fluency-arcade/core/features/wordbook/weakWay";
 import { and, eq, gt } from "drizzle-orm";
 
-import { getDb } from "../../../../server/db";
-import { duel, roundResult } from "../../../../server/schema";
+import { getDb } from "../../../db.ts";
+import { duel, roundResult } from "../../../schema.ts";
 
 /** A round as TRIPS YOU UP, MIXED UP and RIGHT BUT SLOW read it. */
 export type RecentRow = WayRow & MixRow & SlowRow;

@@ -3,12 +3,16 @@ import { PROVIDERS } from "@fluency-arcade/core/features/account/providers";
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 
-import { giveUsername } from "../features/account/server/usernameStore";
-import { getDb } from "./db";
-import { sendConfirmEmail, sendExistingEmail, sendResetEmail } from "./email";
-import { nameInErrorReports } from "./errorReports";
-import * as schema from "./schema";
-import { socialProviders } from "./socialProviders";
+import { getDb } from "./db.ts";
+import {
+  sendConfirmEmail,
+  sendExistingEmail,
+  sendResetEmail,
+} from "./email.ts";
+import { nameInErrorReports } from "./errorReports.ts";
+import { giveUsername } from "./features/account/usernameStore.ts";
+import * as schema from "./schema.ts";
+import { socialProviders } from "./socialProviders.ts";
 
 /** The mobile app's deep link scheme (`scheme` in `apps/mobile/app.json`). */
 const APP_SCHEME = "fluencyarcade://";

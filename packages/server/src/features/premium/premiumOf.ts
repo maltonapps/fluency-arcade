@@ -3,7 +3,7 @@ import type {
   PremiumPlan,
 } from "@fluency-arcade/core/features/premium/premium";
 
-import type { premium } from "../../../server/schema";
+import type { premium } from "../../schema.ts";
 
 /** An account's row in the premium table. */
 export type PremiumRow = typeof premium.$inferSelect;

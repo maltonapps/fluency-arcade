@@ -1,9 +1,9 @@
 import { and, eq, isNull } from "drizzle-orm";
 
-import { getDb } from "../../../server/db";
-import { isDuplicate } from "../../../server/dbErrors";
-import { user } from "../../../server/schema";
-import { generateUsername } from "./usernames";
+import { getDb } from "../../db.ts";
+import { isDuplicate } from "../../dbErrors.ts";
+import { user } from "../../schema.ts";
+import { generateUsername } from "./usernames.ts";
 
 /**
  * Gives an account its first username: a new one at sign-up, one made

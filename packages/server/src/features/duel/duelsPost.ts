@@ -1,7 +1,7 @@
 /**
  * The duels route's POST, for the mobile app, which can't call the web's
  * server action: the session and the word history write are passed in so it
- * can be tested without a database (`route.ts` passes the real ones). The
+ * can be tested without a database (`src/routes/` passes the real ones). The
  * session cookie is SameSite=Lax, so another site's page can't send it with
  * a POST; the app sends it by hand. 204 once the write ran (a duel sent twice or one it refuses is
  * dropped quietly, as the server action does), 401 for a guest, 400 for a

@@ -1,6 +1,6 @@
-import { changePlayerLangOf } from "@/features/account/server/playerLangChange";
-import { playerLangPost } from "@/features/account/server/playerLangRoute";
-import { currentUserId } from "@/server/auth";
+import { currentUserId } from "../auth.ts";
+import { changePlayerLangOf } from "../features/account/playerLangChange.ts";
+import { playerLangPost } from "../features/account/playerLangRoute.ts";
 
 /**
  * Change the signed-in account's player language (I SPEAK), for the mobile

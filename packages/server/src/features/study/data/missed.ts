@@ -5,8 +5,8 @@ import {
 import type { PromptKind } from "@fluency-arcade/core/game/types";
 import { and, eq, inArray, ne } from "drizzle-orm";
 
-import { getDb } from "../../../../server/db";
-import { itemStat } from "../../../../server/schema";
+import { getDb } from "../../../db.ts";
+import { itemStat } from "../../../schema.ts";
 
 /**
  * An account's missed items in one pack for each prompt kind asked for: ids

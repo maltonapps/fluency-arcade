@@ -5,9 +5,9 @@
  *
  *   pnpm db:migrate
  */
+import { localProxyEndpoint } from "@fluency-arcade/server/localProxy";
 import nextEnv from "@next/env";
 
-import { localProxyEndpoint } from "../src/server/localProxy.ts";
 import { migrateLocal } from "./localDatabase.mts";
 import {
   BAD_URL,

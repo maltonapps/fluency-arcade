@@ -1,9 +1,11 @@
 import { sql } from "drizzle-orm";
 
-import { totalsByItem, type TotalsRound } from "@/features/wordbook/itemTotals";
-
-import { getDb } from "./db";
-import { itemStat } from "./schema";
+import { getDb } from "./db.ts";
+import {
+  totalsByItem,
+  type TotalsRound,
+} from "./features/wordbook/itemTotals.ts";
+import { itemStat } from "./schema.ts";
 
 /**
  * The item stats write for rounds played in order: their totals added onto

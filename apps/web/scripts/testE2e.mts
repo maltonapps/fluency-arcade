@@ -10,7 +10,8 @@
 import { spawnSync } from "node:child_process";
 import { join } from "node:path";
 
-import { TEST_DATABASE_URL } from "../src/server/localProxy.ts";
+import { TEST_DATABASE_URL } from "@fluency-arcade/server/localProxy";
+
 import { compose, migrateLocal, waitForDatabase } from "./localDatabase.mts";
 
 const ROOT = join(import.meta.dirname, "..");

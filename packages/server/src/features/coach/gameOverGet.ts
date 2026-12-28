@@ -7,7 +7,7 @@ const PRIVATE = { "Cache-Control": "private, no-store" };
  * The game over route's GET, for the mobile app, which can't call the web's
  * server action: what game over's coach needs about the items one game
  * missed, each an `item` in the query. The session and the read are passed in
- * so it can be tested without a database (`route.ts` passes the real ones).
+ * so it can be tested without a database (`src/routes/` passes the real ones).
  * 401 for a guest, 404 for a pack or items the read refuses.
  */
 export function gameOverGet(deps: {

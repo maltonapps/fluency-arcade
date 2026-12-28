@@ -1,7 +1,7 @@
 import { and, eq } from "drizzle-orm";
 
-import { getDb } from "../db";
-import { bestScore } from "../schema";
+import { getDb } from "../db.ts";
+import { bestScore } from "../schema.ts";
 
 /** An account's best scores in one pack, by minigame id, read fresh. */
 export async function readBests(

@@ -11,7 +11,7 @@ const PRIVATE = { "Cache-Control": "private, no-store" };
 const refuse = (status: number) =>
   new Response(null, { status, headers: PRIVATE });
 
-/** Who asks and whether there is any training to ask about, passed in so the routes can be tested without a database (each `route.ts` passes the real ones). */
+/** Who asks and whether there is any training to ask about, passed in so the routes can be tested without a database (each file in `src/routes/` passes the real ones). */
 type Access = {
   currentUserId: (request: Request) => Promise<string | null>;
   onSale: () => boolean;

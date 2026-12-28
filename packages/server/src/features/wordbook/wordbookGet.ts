@@ -1,6 +1,6 @@
 import type { AppWordbook } from "@fluency-arcade/core/features/wordbook/wordbook";
 
-import { lockBoards, withoutTimes } from "../../premium/server/lockedStats.ts";
+import { lockBoards, withoutTimes } from "../premium/lockedStats.ts";
 
 /** The app keeps the Wordbook with TanStack Query; no other cache may keep an account's words. */
 const PRIVATE = { "Cache-Control": "private, no-store" };
@@ -10,7 +10,7 @@ const PRIVATE = { "Cache-Control": "private, no-store" };
  * item of the account's Wordbook in the pack, grouped by label, with FOCUS
  * TODAY and PROGRESS.
  * The session and the read are passed in so it can be tested without a
- * database (`route.ts` passes the real ones). 401 for a guest, who has no
+ * database (`src/routes/` passes the real ones). 401 for a guest, who has no
  * Wordbook (ADR 0008), 404 for a pack the read doesn't know.
  */
 export function wordbookGet(deps: {

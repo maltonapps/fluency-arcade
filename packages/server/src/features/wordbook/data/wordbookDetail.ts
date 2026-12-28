@@ -17,10 +17,10 @@ import type { AnswerRow } from "@fluency-arcade/core/game/fsrs/dueCards";
 import { isPackId } from "@fluency-arcade/core/packs/index";
 import { and, desc, eq } from "drizzle-orm";
 
-import { getDb } from "../../../../server/db";
-import { duel, itemStat, roundResult } from "../../../../server/schema";
-import { loadItemIds } from "./wordbookItems";
-import { firstSeenAt, misses, right } from "./wordbookTotals";
+import { getDb } from "../../../db.ts";
+import { duel, itemStat, roundResult } from "../../../schema.ts";
+import { loadItemIds } from "./wordbookItems.ts";
+import { firstSeenAt, misses, right } from "./wordbookTotals.ts";
 
 /** One round of an item's log with its duel's game, direction and how it was answered, and a flashcard's rating. */
 export type ItemRound = LoggedRound & Pick<AnswerRow, "rating" | "answerBy">;

@@ -7,7 +7,7 @@ const PRIVATE = { "Cache-Control": "private, no-store" };
  * The daily status route's GET, for the mobile app, which can't call the
  * web's `loadDaily` server action: where the signed-in account stands today
  * in the pack's daily challenge. The session and the read are passed in so
- * it can be tested without a database (`route.ts` passes the real ones).
+ * it can be tested without a database (`src/routes/` passes the real ones).
  * 401 for a guest, who has no streak (ADR 0008), 404 for an unknown pack.
  */
 export function dailyGet(deps: {

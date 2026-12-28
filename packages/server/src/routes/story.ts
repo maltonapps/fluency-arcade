@@ -1,8 +1,8 @@
 import { isPackId } from "@fluency-arcade/core/packs/index";
 
-import { readStory } from "@/features/story/server/data/storyProgress";
-import { storyGet } from "@/features/story/server/storyGet";
-import { currentUserId } from "@/server/auth";
+import { currentUserId } from "../auth.ts";
+import { readStory } from "../features/story/data/storyProgress.ts";
+import { storyGet } from "../features/story/storyGet.ts";
 
 /**
  * The signed-in account's story mode in one pack, for the mobile app (#782):

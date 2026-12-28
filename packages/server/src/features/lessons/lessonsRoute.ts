@@ -4,7 +4,7 @@ import {
   lessonsSendFromJson,
 } from "@fluency-arcade/core/features/lessons/lessonsJson";
 
-import { playedAs } from "../../../server/playedAs.ts";
+import { playedAs } from "../../playedAs.ts";
 
 /** The clients keep done lessons themselves; no other cache may keep an account's. */
 const PRIVATE = { "Cache-Control": "private, no-store" };
@@ -23,7 +23,7 @@ const refuse = (status: number) =>
  * The finished lessons route's GET (#1519), for clients that can't read the
  * website's pages: the word lessons the signed-in account has done in the
  * pack. The session and the read are passed in so it can be tested without a
- * database (`route.ts` passes the real ones). 401 for a guest, whose lessons
+ * database (`src/routes/` passes the real ones). 401 for a guest, whose lessons
  * stay on the device (ADR 0042), 404 for an unknown pack.
  */
 export function lessonsGet(

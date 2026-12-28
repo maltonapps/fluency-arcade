@@ -1,8 +1,8 @@
 import { listPacks } from "@fluency-arcade/core/packs/index";
 import { sql } from "drizzle-orm";
 
-import { getDb } from "../../../server/db";
-import { bestScore } from "../../../server/schema";
+import { getDb } from "../../db.ts";
+import { bestScore } from "../../schema.ts";
 
 /** One best score kept in an account. */
 type BestEntry = { packId: string; minigameId: string; score: number };
