@@ -1,9 +1,18 @@
 import { defineConfig } from "eslint/config";
 
-import { base, last, typed } from "../../eslint.config.mjs";
+import { base, last, RE_EXPORTS, typed } from "../../eslint.config.mjs";
 
 const rule =
   "The server code runs on Cloudflare Workers and on today's site (ADR 0046): ";
+
+/** The same modules as `no-restricted-imports` below, for `import("…")`, which that rule doesn't look at. */
+const DYNAMIC_IMPORT = {
+  selector:
+    "ImportExpression[source.value=/^(next|next-intl|@sentry|server-only|hono|@fluency-arcade\\u002Fserver|@)(\\u002F|$)|^cloudflare:|\\u002Fapps\\u002F/]",
+  message:
+    rule +
+    "no Next.js, Sentry, Hono or Workers module, and nothing from an app.",
+};
 
 /** The server code's lint rules: the shared ones, and nothing only one of the two servers has. */
 export default defineConfig([
@@ -12,6 +21,7 @@ export default defineConfig([
   {
     files: ["src/**/*.{ts,mts}"],
     rules: {
+      "no-restricted-syntax": ["error", ...RE_EXPORTS, DYNAMIC_IMPORT],
       "no-restricted-imports": [
         "error",
         {
