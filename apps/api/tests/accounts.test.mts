@@ -10,7 +10,7 @@ import { before, describe, it } from "node:test";
 import * as addresses from "@fluency-arcade/core/lib/apiAddresses";
 
 import { newPlayer, PACK_ID, play, wordStrike } from "./players.mts";
-import { API, ask } from "./servers.mts";
+import { API, ask, inAnyOrder } from "./servers.mts";
 
 const TIMES = 10;
 const AT_ONCE = 24;
@@ -55,14 +55,15 @@ before(async () => {
   }
 });
 
-/** The answer without the times that move between two requests. */
+/** The answer without the times that move between two requests, or the order of its lists: whose it is matters here. */
 async function answer(asker: Asker, path: string) {
   const { status, headers, body } = await ask(API, { path }, asker.cookie);
+  const timeless = body.replace(/\d{4}-\d\d-\d\dT[\d:.]+Z/g, "<time>");
 
   return {
     status,
     cache: headers.get("cache-control"),
-    body: body.replace(/\d{4}-\d\d-\d\dT[\d:.]+Z/g, "<time>"),
+    body: status === 200 ? inAnyOrder(timeless) : timeless,
   };
 }
 

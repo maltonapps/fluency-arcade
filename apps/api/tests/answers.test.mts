@@ -19,7 +19,7 @@ import {
   wordStrike,
 } from "./players.mts";
 import { requestsOf, SESSION_REQUESTS } from "./requests.mts";
-import { type Answer, API, ask, SITE, testDb } from "./servers.mts";
+import { type Answer, API, ask, inAnyOrder, SITE, testDb } from "./servers.mts";
 
 const DAY_MS = 24 * 60 * 60 * 1_000;
 const startedAt = Date.now();
@@ -39,14 +39,8 @@ const withoutNow = (body: string) =>
       : at;
   });
 
-/** A study deal is shuffled each time, so its cards are compared in one order. */
-function inOrder(body: string) {
-  const cards: unknown = JSON.parse(body);
-
-  assert.ok(Array.isArray(cards) && cards.length > 0);
-
-  return JSON.stringify(cards.map((card) => JSON.stringify(card)).sort());
-}
+/** A study deal is shuffled each time, and the missed lists come in whatever order the database reads them. */
+const ANY_ORDER: string[] = ["studyDealAddress", "missedAddress"];
 
 /** A cookie's name and settings, without its value, which is signed anew each time. */
 const cookieShape = (line: string) =>
@@ -55,14 +49,17 @@ const cookieShape = (line: string) =>
 /** What a client can tell two servers apart by. */
 const seen = (
   { status, headers, cookies, body }: Answer,
-  { shuffled = false } = {},
+  { anyOrder = false } = {},
 ) => ({
   status,
   type: headers.get("content-type"),
   // Better Auth's account list and some refusals name none on today's site; the API always does.
   cache: headers.get("cache-control") ?? "private, no-store",
   cookies: cookies.map(cookieShape),
-  body: withoutNow(shuffled && status === 200 ? inOrder(body) : body),
+  body:
+    anyOrder && status === 200
+      ? inAnyOrder(withoutNow(body))
+      : withoutNow(body),
 });
 
 /** The large account: 6,000 answers over 80 days, half of its games sent to each server. */
@@ -119,17 +116,21 @@ for (const [name, who] of [
     >)[]) {
       it(address, async () => {
         const { id, token } = who();
-        const shuffled = address === "studyDealAddress";
+        const anyOrder = ANY_ORDER.includes(address);
 
         for (const request of requestsOf(id)[address]) {
           const api = await ask(API, request, token);
           const site = await ask(SITE, request, token);
 
           assert.deepEqual(
-            seen(api, { shuffled }),
-            seen(site, { shuffled }),
+            seen(api, { anyOrder }),
+            seen(site, { anyOrder }),
             JSON.stringify(request),
           );
+
+          if (address === "studyDealAddress" && api.status === 200) {
+            assert.notEqual(api.body, "[]");
+          }
         }
       });
     }

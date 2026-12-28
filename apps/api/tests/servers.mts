@@ -134,6 +134,17 @@ export async function ask(
   };
 }
 
+/** A JSON answer with every list in one order, for one the database or a shuffle gives in any. */
+export const inAnyOrder = (body: string) =>
+  JSON.stringify(JSON.parse(body), (_, value: unknown) =>
+    Array.isArray(value)
+      ? value
+          .map((entry) => JSON.stringify(entry))
+          .sort()
+          .map((entry) => JSON.parse(entry) as unknown)
+      : value,
+  );
+
 const EMAIL_WAIT_MS = 10_000;
 
 /** The link in the newest `kind` email to `to`: with no `RESEND_API_KEY`, a server logs it instead of sending it. */
