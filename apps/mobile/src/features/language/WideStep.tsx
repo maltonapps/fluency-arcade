@@ -104,7 +104,13 @@ export function WideStep({
 }
 
 const styles = StyleSheet.create({
-  step: { alignItems: "center", justifyContent: "center", gap: 16 },
+  // Half the page's margin under the links, so all of it fits a 1280 × 800 window.
+  step: {
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 16,
+    paddingBottom: 16,
+  },
   underCorners: { paddingTop: 88 },
   title: {
     fontFamily: fonts.pixelBold,
