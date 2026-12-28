@@ -36,7 +36,7 @@ export async function loader({ request }: Route.LoaderArgs) {
     {
       ...frame,
       title: `${text.wordbook.pageTitle} · ${GAME_NAME}`,
-      siteUrl: env.API_URL,
+      siteUrl: env.SITE_URL,
       reading: page,
     },
     { headers },

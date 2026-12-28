@@ -5,11 +5,14 @@ import { getPackShell } from "@fluency-arcade/core/packs/index";
 import {
   accountApi,
   type AccountRead,
-  mayBeSignedIn,
   orFailed,
   readPlayer,
 } from "./accountApi";
 import { courseOf } from "./course";
+
+/** Whether the visitor may be signed in, so a read for them is worth starting: only the API can tell if they are. */
+const mayBeSignedIn = (request: Request) =>
+  request.headers.get("cookie")?.includes("better-auth.session_") ?? false;
 
 /**
  * Who asks for a signed-in page and in which course: what its loader reads
