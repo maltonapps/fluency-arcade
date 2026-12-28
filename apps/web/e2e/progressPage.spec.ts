@@ -329,8 +329,9 @@ test("GRAMMAR breaks BREAKDOWN down by grammar point, each with its label, and a
   await expect(byLink(page, "grammar")).toHaveAttribute("aria-current", "page");
 });
 
+/** The switch in the page's main: while the page streams in, React holds a second copy hidden outside it. */
 const bySwitch = (page: Page) =>
-  page.getByRole("navigation", {
+  page.getByRole("main").getByRole("navigation", {
     name: en.progressPage.breakdown.switchLabel,
     includeHidden: true,
   });
