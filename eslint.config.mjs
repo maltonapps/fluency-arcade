@@ -3,6 +3,7 @@
  * `eslint.config.mjs` builds on `base`, `typed` and `last`, with globs relative to
  * its own folder; this file's default export lints the few files at the repo root.
  */
+import fs from "node:fs";
 import path from "node:path";
 
 import eslintComments from "@eslint-community/eslint-plugin-eslint-comments/configs";
@@ -78,46 +79,122 @@ const noClientDirective = {
   }),
 };
 
-// A `server/data/` folder anywhere under `src/` (`src/server/data/`, `src/features/<area>/server/data/`)
-// reads the database on the server; a client file gets its data as props.
+/** The file a local import names (`@/…` or relative); null for a package. ESLint runs in the workspace's folder, so `src/` is the workspace's. */
+function importedFile(context, source) {
+  const target = source.startsWith("@/")
+    ? path.join(context.cwd, "src", source.slice(2))
+    : source.startsWith(".")
+      ? path.resolve(path.dirname(context.filename), source)
+      : null;
+
+  return (
+    target &&
+    [target, `${target}.ts`, `${target}.tsx`].find((file) =>
+      fs.statSync(file, { throwIfNoEntry: false })?.isFile(),
+    )
+  );
+}
+
+const inServerFolder = (file) => file.includes(`${path.sep}server${path.sep}`);
+
+/** A server action's file, which a client file may import. */
+const ACTIONS = /^"use server";/;
+/** A page's own server code: an action, or a read with a cached copy, marked `server-only`. */
+const PAGE_CODE = /^(?:"use server"|import "server-only");/m;
+
+// Server code reads the database; a client file gets its data as props, and calls only server actions.
+// A plain `.ts` helper outside the server folders counts as client code, as a client file may import it.
 // A type-only import is erased at build time, so it is allowed.
-const SERVER_DATA = `${path.sep}server${path.sep}data${path.sep}`;
-const noServerDataInClient = {
+const noServerCodeInClient = {
   meta: { type: "problem", schema: [] },
   create: (context) => {
-    if (!isClientFile(context.sourceCode)) {
+    const src = path.join(context.cwd, "src") + path.sep;
+    const helper =
+      context.filename.startsWith(src) &&
+      context.filename.endsWith(".ts") &&
+      !inServerFolder(context.filename) &&
+      !context.filename.startsWith(path.join(src, "app") + path.sep);
+
+    if (!helper && !isClientFile(context.sourceCode)) {
       return {};
     }
 
-    // ESLint runs in the workspace's folder, so this is the workspace's `src/`.
-    const src = path.join(context.cwd, "src");
-
     return {
       ImportDeclaration(node) {
-        const source = node.source.value;
-        const target = source.startsWith("@/")
-          ? path.join(src, source.slice(2))
-          : source.startsWith(".")
-            ? path.resolve(path.dirname(context.filename), source)
-            : null;
+        const file = importedFile(context, node.source.value);
         const typeOnly =
           node.importKind === "type" ||
           (node.specifiers.length > 0 &&
             node.specifiers.every((spec) => spec.importKind === "type"));
 
         if (
-          target?.startsWith(src + path.sep) &&
-          target.includes(SERVER_DATA) &&
-          !typeOnly
+          file &&
+          inServerFolder(file) &&
+          !typeOnly &&
+          !ACTIONS.test(fs.readFileSync(file, "utf8"))
         ) {
           context.report({
             node,
             message:
-              'A "use client" file never imports a server/data/ folder (docs/standards/react-and-nextjs.md section 10): read it in a server component and pass the result as props.',
+              'A "use client" file or a helper imports nothing from a server/ folder but server actions (docs/standards/react-and-nextjs.md section 10): read it in a server component and pass the result as props.',
           });
         }
       },
     };
+  },
+};
+
+// The API's code runs without Next.js underneath it (docs/standards/react-and-nextjs.md section 10): the
+// routes, and everything in a `server/` folder that isn't a page's own. It imports only more of the
+// same, so nothing a route reaches can bring Next.js in. `shared` names the few files it uses from elsewhere.
+const NEXT_PACKAGES = /^(?:next|next-intl|@sentry\/nextjs|server-only)(?:\/|$)/;
+const apiWithoutNext = {
+  meta: {
+    type: "problem",
+    schema: [{ type: "array", items: { type: "string" } }],
+  },
+  create: (context) => {
+    const src = path.join(context.cwd, "src") + path.sep;
+    const isRoute = (file) =>
+      file.startsWith(path.join(src, "app", "api") + path.sep);
+    const shared = context.options[0].map((f) => path.join(context.cwd, f));
+
+    if (
+      !isRoute(context.filename) &&
+      PAGE_CODE.test(context.sourceCode.getText())
+    ) {
+      return {};
+    }
+
+    const check = (node) => {
+      const source = node.source?.value;
+
+      if (typeof source !== "string") {
+        return;
+      }
+
+      const file = importedFile(context, source);
+
+      if (NEXT_PACKAGES.test(source)) {
+        context.report({
+          node,
+          message:
+            "The API's code runs without Next.js (docs/standards/react-and-nextjs.md section 10): take the request or the value as an argument, and keep the Next.js part in the page's own file.",
+        });
+      } else if (
+        file &&
+        !shared.includes(file) &&
+        (!inServerFolder(file) || PAGE_CODE.test(fs.readFileSync(file, "utf8")))
+      ) {
+        context.report({
+          node,
+          message:
+            "The API's code imports only the API's code (docs/standards/react-and-nextjs.md section 10), never a page's own file; a plain file outside the server folders is added to API_SHARED in apps/web/eslint.config.mjs.",
+        });
+      }
+    };
+
+    return { ImportDeclaration: check, ImportExpression: check };
   },
 };
 
@@ -215,7 +292,8 @@ export const base = [
         rules: {
           "no-re-export": noReExport,
           "no-client-directive": noClientDirective,
-          "no-server-data-in-client": noServerDataInClient,
+          "no-server-code-in-client": noServerCodeInClient,
+          "api-without-next": apiWithoutNext,
         },
       },
     },
