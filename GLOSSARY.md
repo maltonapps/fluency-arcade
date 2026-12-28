@@ -580,3 +580,7 @@ _Avoid_: Deck, flashcard export, download
 **E2E test**:
 A browser test in `e2e/` that plays the app the way a player does, through the real pages, on a desktop (Chromium) and a phone (WebKit), against a production build and the throwaway test database (ADR 0021). It waits on what the page shows (roles, text, URLs), never on fixed delays. A PR that adds or changes a player-facing flow adds or updates its E2E test.
 _Avoid_: Integration test, UI test, Playwright test (the tool, not the kind of test)
+
+**Game app**:
+The mobile app built for browsers (#1525, ADR 0045): the same screens and rules, signed in only, with the Wordbook, Progress and legal pages left to the website. A screen with no desktop layout yet shows at phone width in the middle of the window.
+_Avoid_: Web version, web game, PWA

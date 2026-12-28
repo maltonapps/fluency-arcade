@@ -82,6 +82,8 @@ Run commands from the repo root: its scripts run in every workspace (`pnpm lint`
 
 **Checks** (`.github/workflows/checks.yml`) run on every pull request and again in the merge queue, on the very commit that lands, so not on `main` as well.
 
+**Game app** (`.github/workflows/game-app.yml`) runs on pull requests that change the mobile app or the shared package, as two checks: **Game app build** (the mobile app exported for browsers) and **Game app browser tests** (`apps/web/e2e/game-app/` in desktop Chromium and WebKit, with their own config, `playwright.gameApp.config.ts`). Not required, so pull requests without them can still merge.
+
 **Browser tests** (`.github/workflows/browser-tests.yml`) run the E2E tests in `apps/web/e2e/` on every pull request as four checks, each browser split into two shards with Playwright's `--shard`: **Browser tests (desktop Chromium, 1 of 2)**, **Browser tests (desktop Chromium, 2 of 2)**, **Browser tests (phone WebKit, 1 of 2)** and **Browser tests (phone WebKit, 2 of 2)**: Playwright plays a production build as a guest or a signed-in player would, against a throwaway Postgres behind Neon's local HTTP proxy, empty and migrated for each run (ADR 0021). On CI the browsers run in Playwright's Docker image, so nothing is installed for them. Run them locally with Docker running:
 
 ```bash
@@ -268,6 +270,23 @@ adb -s $S shell am start -S -n com.fluencyarcade.app/.MainActivity
 - `expo run:android` sets up `adb reverse` for its Metro port on every running emulator, so use a Metro port no one else uses.
 - `adb -s $S emu screenrecord screenshot shot.png` takes a screenshot; `adb exec-out screencap` can show the app black.
 - Stop your emulator with `adb -s $S emu kill`.
+
+#### The game app in a browser
+
+The mobile app also builds for browsers (ADR 0045). It needs a session, so it calls the API at `/api` on its own address; in development Metro passes those calls on to the web app at `EXPO_PUBLIC_API_URL`, which must trust the app's address to let it sign in (`BETTER_AUTH_TRUSTED_ORIGINS`, Better Auth's own setting, a comma-separated list). Pick a web and a Metro port no one else uses, then from the repo root:
+
+```sh
+API=3186 METRO=8186
+BETTER_AUTH_URL=http://localhost:$API BETTER_AUTH_TRUSTED_ORIGINS=http://localhost:$METRO,http://127.0.0.1:$METRO pnpm dev --port $API </dev/null >/tmp/web-$API.log 2>&1 &
+EXPO_PUBLIC_API_URL=http://localhost:$API EXPO_PUBLIC_SITE_URL=http://localhost:$API BROWSER=none pnpm --filter @fluency-arcade/mobile web --port $METRO </dev/null >/tmp/metro-$METRO.log 2>&1 &
+```
+
+- Open `http://localhost:$METRO`. To be signed in without a real account, set the cookie `pnpm db:demo-account` prints on that address.
+- Leave `CI` unset: with it Metro doesn't see your edits.
+- `EXPO_PUBLIC_SITE_URL` is the website the Wordbook, Progress and legal links go to; without it, the live site.
+- `pnpm --filter @fluency-arcade/mobile build:web` writes the release build to `apps/mobile/dist/`: plain files, where every address that isn't a file answers with `index.html` and `/api` must reach the web app.
+- A PLAY link opens a game: `/?course=ko-en&game=avalanche-run`, with `&grammar=<id>` for one grammar point.
+- What differs in a browser is in `.web.ts` and `.web.tsx` files beside the phone's. TypeScript reads the phone's file, so both export the same names.
 
 #### Install on your iPhone
 
