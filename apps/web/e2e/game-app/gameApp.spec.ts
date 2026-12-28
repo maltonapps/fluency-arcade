@@ -1,5 +1,3 @@
-import { randomUUID } from "node:crypto";
-
 import { en } from "@fluency-arcade/core/i18n/en";
 import {
   bestAddress,
@@ -7,14 +5,13 @@ import {
 } from "@fluency-arcade/core/lib/apiAddresses";
 import * as schema from "@fluency-arcade/server/schema";
 import { expect, type Page } from "@playwright/test";
-import { hashPassword } from "better-auth/crypto";
 import { eq } from "drizzle-orm";
 
 import { fastForwardTo } from "../fixtures/duel";
 import { test as guest } from "../fixtures/guest";
 import { dispatchIme, macKoreanCalls, replayIme } from "../fixtures/macKorean";
 import {
-  PLAYER_NAME,
+  newPasswordPlayer,
   signInNewPlayer,
   test as signedIn,
   testDb,
@@ -102,20 +99,7 @@ guest.describe("signed out", () => {
   guest(
     "a PLAY link asks for a sign-in, then opens its game, and the session is only in the cookie",
     async ({ page, context }) => {
-      const id = randomUUID();
-      const email = `${id}@e2e.invalid`;
-      const password = "first-pass-1";
-
-      await testDb
-        .insert(schema.user)
-        .values({ id, name: PLAYER_NAME, email, emailVerified: true });
-      await testDb.insert(schema.account).values({
-        id: randomUUID(),
-        accountId: id,
-        providerId: "credential",
-        userId: id,
-        password: await hashPassword(password),
-      });
+      const { email, password } = await newPasswordPlayer();
 
       await page.goto(PLAY_LINK);
       await page.getByLabel(en.account.email.email).fill(email);
