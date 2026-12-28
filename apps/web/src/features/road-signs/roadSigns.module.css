@@ -609,33 +609,6 @@
   width: 36%;
 }
 
-/* The language game page's sample: a sign and its four answers. */
-.sample {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  align-items: center;
-  font-family: var(--font-words);
-}
-
-.sampleSign {
-  padding: 10px 20px;
-  font-size: 26px;
-  color: var(--ink);
-  background: var(--board);
-  border: 4px solid var(--ink);
-  box-shadow: 4px 4px 0 var(--ink);
-}
-
-.sampleAnswers {
-  display: grid;
-  grid-template-columns: repeat(2, auto);
-  gap: 8px 28px;
-  padding: 0;
-  margin: 0;
-  list-style: none;
-}
-
 /* ---------- Game over's strip ---------- */
 
 /* The road standing still, at the height every game's strip has on a phone. */

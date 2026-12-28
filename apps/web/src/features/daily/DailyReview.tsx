@@ -1,11 +1,10 @@
 import type { Miss } from "@fluency-arcade/core/game/types";
-import { useTranslations } from "next-intl";
-
 import {
   LangSpan,
   wordBreakStyle,
   WordWithReading,
-} from "../../components/LangSpan";
+} from "@fluency-arcade/web-ui/components/LangSpan.tsx";
+import { useTranslations } from "next-intl";
 
 import game from "../duel/game.module.css";
 import styles from "./dailyDone.module.css";

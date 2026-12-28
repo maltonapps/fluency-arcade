@@ -7,11 +7,11 @@ import {
 import { missesOf, padScore } from "@fluency-arcade/core/game/duel";
 import type { PlayedRound } from "@fluency-arcade/core/game/types";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
+import { LangSpan } from "@fluency-arcade/web-ui/components/LangSpan.tsx";
 import { useTranslations } from "next-intl";
 import { type CSSProperties, useId } from "react";
 
 import { TickIcon } from "../../components/icons/MarkIcons";
-import { LangSpan } from "../../components/LangSpan";
 import { Stik } from "../coach/Stik.tsx";
 import { GameOverPanel } from "../duel/GameOverPanel";
 import { NewBest } from "../duel/NewBest";

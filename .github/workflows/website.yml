@@ -1,0 +1,62 @@
+# Builds the new website (apps/site) and compares its pages with today's site, built from the same commit:
+# head tags, text and sitemap. Then reads one page per interface language in a browser with JavaScript off.
+# Its lint, types and unit tests run with every other workspace's in checks.yml.
+name: Website
+
+on:
+  pull_request:
+    paths:
+      - apps/site/**
+      - apps/web/src/**
+      - apps/web/next.config.ts
+      - apps/web/package.json
+      - packages/**
+      - package.json
+      - pnpm-lock.yaml
+      - pnpm-workspace.yaml
+      - .nvmrc
+      - .github/actions/**
+      - .github/workflows/website.yml
+
+concurrency:
+  group: website-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  website:
+    name: Website build and pages
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/setup
+
+      - name: Build today's site
+        run: pnpm build
+        env:
+          # The live address, which the pages' canonical and sharing tags name.
+          VERCEL_PROJECT_PRODUCTION_URL: www.fluencyarcade.com
+
+      - name: Build the website
+        run: pnpm build:site
+
+      - name: Compare the pages with today's
+        run: pnpm --filter @fluency-arcade/site test:build
+
+      - uses: ./.github/actions/browsers
+
+      - name: Browser tests
+        run: pnpm --filter @fluency-arcade/site test:e2e
+        env:
+          PW_TEST_CONNECT_WS_ENDPOINT: ws://127.0.0.1:3300/
+
+      - name: Upload traces
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: website-traces
+          path: apps/site/test-results/
+          retention-days: 7

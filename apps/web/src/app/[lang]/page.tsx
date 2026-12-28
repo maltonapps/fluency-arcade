@@ -1,4 +1,5 @@
 import { loadMadeUp } from "@fluency-arcade/core/packs/index";
+import { indexedMetadata } from "@fluency-arcade/web-ui/lib/seo.ts";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 
@@ -17,7 +18,6 @@ import {
 import { LegalLinks } from "@/features/legal/LegalLinks";
 import { LevelCheck } from "@/features/level-check/LevelCheck";
 import { levelCheckDue } from "@/features/level-check/server/data/levelCheck";
-import { indexedMetadata } from "@/lib/seo";
 import { loadScreen } from "@/server/data/screen";
 
 export async function generateMetadata(): Promise<Metadata> {

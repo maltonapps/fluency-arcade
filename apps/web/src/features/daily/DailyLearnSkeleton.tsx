@@ -1,6 +1,5 @@
 import { DAILY_ITEMS, DAILY_MIX } from "@fluency-arcade/core/config/game";
-
-import type { Translator } from "@/i18n/translator";
+import type { Translator } from "@fluency-arcade/web-ui/i18n/translator.ts";
 
 import { PlayIcon } from "../../components/icons/PlayIcon";
 import { SpeakerIcon } from "../../components/icons/SpeakerIcon";

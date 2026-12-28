@@ -12,9 +12,8 @@ import {
   type CardRating,
   RATINGS,
 } from "@fluency-arcade/core/game/fsrs/cardOf";
+import type { Translator } from "@fluency-arcade/web-ui/i18n/translator.ts";
 import { useTranslations } from "next-intl";
-
-import type { Translator } from "@/i18n/translator";
 
 import { Button } from "../../components/ui/Button";
 

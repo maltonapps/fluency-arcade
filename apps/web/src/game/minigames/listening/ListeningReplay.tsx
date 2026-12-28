@@ -1,10 +1,10 @@
 "use client";
 
 import type { LangText } from "@fluency-arcade/core/game/types";
+import { wordBreakStyle } from "@fluency-arcade/web-ui/components/LangSpan.tsx";
 import { useTranslations } from "next-intl";
 import { useEffect, useEffectEvent } from "react";
 
-import { wordBreakStyle } from "@/components/LangSpan";
 import { Button } from "@/components/ui/Button";
 
 import { ListenIcon } from "../../../components/icons/ListenIcon";

@@ -4,6 +4,7 @@ import {
   type InterfaceLang,
   interfaceLangInfo,
 } from "@fluency-arcade/core/i18n/interfaceLangs";
+import { SHARE_CARD } from "@fluency-arcade/web-ui/lib/seo.ts";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata, Viewport } from "next";
@@ -16,9 +17,8 @@ import { siteCopy } from "@/config/site";
 import { fill } from "@/fonts/fill";
 import { pixel } from "@/fonts/pixel";
 import { words } from "@/fonts/words";
-import { SHARE_CARD } from "@/lib/seo";
 
-import "../globals.css";
+import "@fluency-arcade/web-ui/globals.css";
 
 /**
  * The defaults every page builds on. Canonical and `og:url` are set per

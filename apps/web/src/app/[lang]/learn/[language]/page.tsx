@@ -1,10 +1,5 @@
 import { getPackShell, loadPack } from "@fluency-arcade/core/packs/index";
-import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import { Suspense } from "react";
-
-import { siteCopy } from "@/config/site";
-import { learnGames } from "@/features/learn/learnGamePage";
+import { learnGames } from "@fluency-arcade/web-ui/features/learn/learnGamePage.ts";
 import {
   learnAlternates,
   learnContent,
@@ -13,10 +8,17 @@ import {
   learnPath,
   learnSlug,
   packIdForSlug,
-} from "@/features/learn/learnPage";
-import { LearnScreen } from "@/features/learn/LearnScreen";
+} from "@fluency-arcade/web-ui/features/learn/learnPage.ts";
+import { LearnScreen } from "@fluency-arcade/web-ui/features/learn/LearnScreen.tsx";
+import { learnMetadata } from "@fluency-arcade/web-ui/lib/seo.ts";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { Suspense } from "react";
+
+import { siteCopy } from "@/config/site";
 import { learnShellParams } from "@/features/learn/learnShellParams";
-import { learnMetadata } from "@/lib/seo";
+import { webLearnSite } from "@/features/learn/webLearnSite";
+import { InterfaceText } from "@/i18n/InterfaceText";
 
 /** One static page per course, built at build time; any other slug is a 404 (`packFor`). */
 export function generateStaticParams() {
@@ -73,12 +75,17 @@ async function Learn({
   const id = await packFor(params);
   const pack = await loadPack(id);
 
+  const lang = learnLang(pack.meta);
+
   return (
-    <LearnScreen
-      packId={id}
-      pack={getPackShell(id)}
-      content={learnContent(pack)}
-      arcade={learnGames(pack)}
-    />
+    <InterfaceText lang={lang}>
+      <LearnScreen
+        site={await webLearnSite(lang)}
+        packId={id}
+        pack={getPackShell(id)}
+        content={learnContent(pack)}
+        arcade={learnGames(pack)}
+      />
+    </InterfaceText>
   );
 }

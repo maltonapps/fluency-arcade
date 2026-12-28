@@ -12,8 +12,8 @@ import type {
   ScriptLetter,
   ScriptTone,
 } from "@fluency-arcade/core/packs/types";
+import { packVars } from "@fluency-arcade/web-ui/components/packVars.ts";
 
-import { packVars } from "../../components/packVars";
 import { PortalRoot } from "../../components/ui/PortalRoot";
 import { ChartStrip } from "./ChartStrip";
 import { DoneStep } from "./DoneStep";

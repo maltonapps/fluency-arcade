@@ -1,0 +1,24 @@
+{
+  "name": "@fluency-arcade/web-ui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./*": "./src/*"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "lint:css": "stylelint \"src/**/*.css\"",
+    "test": "node --test \"src/**/*.test.mts\""
+  },
+  "dependencies": {
+    "@fluency-arcade/core": "workspace:*",
+    "react": "19.3.0",
+    "use-intl": "^4.15.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19",
+    "eslint-plugin-jsx-a11y": "^6.10.2"
+  }
+}

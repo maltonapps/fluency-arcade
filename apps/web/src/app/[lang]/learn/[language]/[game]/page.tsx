@@ -1,29 +1,22 @@
-import { ROAD_SIGNS_ID } from "@fluency-arcade/core/config/game";
-import { sampleSign } from "@fluency-arcade/core/features/road-signs/signRounds";
 import { getPackShell } from "@fluency-arcade/core/packs/index";
-import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import { Suspense } from "react";
-
-import { siteCopy } from "@/config/site";
 import {
   learnGameAlternates,
   learnGameFor,
   learnGameParams,
   learnGamePath,
-  penSample,
-  soupSamples,
-  ticketSamples,
-} from "@/features/learn/learnGamePage";
-import { LearnGameScreen } from "@/features/learn/LearnGameScreen";
-import { learnContent, learnLang } from "@/features/learn/learnPage";
-import { LearnPen } from "@/features/learn/LearnPen";
+  pageSample,
+} from "@fluency-arcade/web-ui/features/learn/learnGamePage.ts";
+import { LearnGameScreen } from "@fluency-arcade/web-ui/features/learn/LearnGameScreen.tsx";
+import { learnLang } from "@fluency-arcade/web-ui/features/learn/learnPage.ts";
+import { learnGameMetadata } from "@fluency-arcade/web-ui/lib/seo.ts";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { Suspense } from "react";
+
+import { siteCopy } from "@/config/site";
 import { learnShellParams } from "@/features/learn/learnShellParams";
-import { LearnSigns } from "@/features/learn/LearnSigns";
-import { LearnSoup } from "@/features/learn/LearnSoup";
-import { LearnTickets } from "@/features/learn/LearnTickets";
-import { LearnWords } from "@/features/learn/LearnWords";
-import { learnGameMetadata } from "@/lib/seo";
+import { webLearnSite } from "@/features/learn/webLearnSite";
+import { InterfaceText } from "@/i18n/InterfaceText";
 
 type Params = PageProps<"/[lang]/learn/[language]/[game]">["params"];
 
@@ -80,29 +73,16 @@ async function LearnGame({ params }: { params: Params }) {
   const { pack, game } = await pageFor(params);
   const id = pack.meta.id;
   const lang = learnLang(pack.meta);
-  const pen = game === "red-pen" ? penSample(pack) : null;
 
   return (
-    <LearnGameScreen
-      packId={id}
-      pack={getPackShell(id)}
-      game={game}
-      sample={
-        game === "numbers" ? (
-          <LearnTickets lang={lang} samples={ticketSamples(pack)} />
-        ) : game === "letter-soup" ? (
-          <LearnSoup lang={lang} samples={soupSamples(pack)} />
-        ) : pen ? (
-          <LearnPen lang={lang} sample={pen} />
-        ) : game === ROAD_SIGNS_ID ? (
-          <LearnSigns lang={lang} sample={sampleSign(pack)} />
-        ) : (
-          <LearnWords
-            lang={lang}
-            difficulties={learnContent(pack).difficulties}
-          />
-        )
-      }
-    />
+    <InterfaceText lang={lang}>
+      <LearnGameScreen
+        site={await webLearnSite(lang)}
+        packId={id}
+        pack={getPackShell(id)}
+        game={game}
+        sample={pageSample(pack, game)}
+      />
+    </InterfaceText>
   );
 }

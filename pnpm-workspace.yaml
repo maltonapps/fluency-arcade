@@ -10,3 +10,5 @@ allowBuilds:
   "@swc/core": false
   # drizzle-kit works with esbuild's prebuilt binary; its install script is not needed.
   esbuild: false
+  # The Workers runtime comes as a prebuilt binary package; its install script is not needed.
+  workerd: false

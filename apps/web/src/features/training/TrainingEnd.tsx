@@ -3,11 +3,11 @@
 import type { TrainingSet } from "@fluency-arcade/core/features/training/training";
 import type { FirstWords } from "@fluency-arcade/core/features/training/trainingCards";
 import { trainingSetName } from "@fluency-arcade/core/features/training/trainingSetName";
+import { LangSpan } from "@fluency-arcade/web-ui/components/LangSpan.tsx";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useRef } from "react";
 
-import { LangSpan } from "../../components/LangSpan";
 import { useMenuScreen } from "../../components/MenuScreen";
 import { buttonClass } from "../../components/ui/Button";
 import { useFocusIfLost } from "../script-lesson/useFocusIfLost";

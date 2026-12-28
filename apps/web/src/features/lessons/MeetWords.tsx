@@ -3,11 +3,14 @@
 import { lessonMeanings } from "@fluency-arcade/core/features/lessons/topicLessons";
 import { langText, targetText } from "@fluency-arcade/core/game/types";
 import type { PackShell, WordItem } from "@fluency-arcade/core/packs/types";
+import {
+  LangSpan,
+  wordBreakStyle,
+} from "@fluency-arcade/web-ui/components/LangSpan.tsx";
 import { useTranslations } from "next-intl";
 import { useRef } from "react";
 
 import { SpeakerIcon } from "../../components/icons/SpeakerIcon";
-import { LangSpan, wordBreakStyle } from "../../components/LangSpan";
 import { Button } from "../../components/ui/Button";
 import { useSayItems } from "../daily/useSayItems";
 import { useFocusIfLost } from "../script-lesson/useFocusIfLost";

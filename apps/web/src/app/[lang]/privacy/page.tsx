@@ -1,3 +1,4 @@
+import { indexedMetadata } from "@fluency-arcade/web-ui/lib/seo.ts";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 
@@ -15,7 +16,6 @@ import { OperatorSection } from "@/features/legal/privacy/OperatorSection";
 import { ProcessorsSection } from "@/features/legal/privacy/ProcessorsSection";
 import { RetentionSection } from "@/features/legal/privacy/RetentionSection";
 import { RightsSection } from "@/features/legal/privacy/RightsSection";
-import { indexedMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations();
