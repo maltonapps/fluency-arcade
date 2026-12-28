@@ -5,6 +5,7 @@ import type { StyleProp, ViewStyle } from "react-native";
 export const Zoomed = ({
   children,
 }: {
+  fits?: boolean;
   style?: StyleProp<ViewStyle>;
   children: ReactNode;
 }) => children;

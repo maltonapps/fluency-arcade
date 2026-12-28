@@ -13,7 +13,9 @@
   outline: none;
 }
 
-:focus-visible:not(input, textarea, [tabindex="-1"])::after {
+/* Avalanche run's page draws them for its unseen box, just inside its edges. */
+:focus-visible:not(input, textarea, [tabindex="-1"])::after,
+[role="group"]:has(> input[data-unseen]:focus-visible)::after {
   --arm: max(12px, 30%);
   --corner: linear-gradient(#3dd6c0 0 0);
 
@@ -43,4 +45,32 @@ input:focus-visible {
 /* The unseen boxes whose text is drawn elsewhere: the caret there shows where typing goes. */
 input[data-unseen]:focus-visible {
   outline: none;
+}
+
+[role="group"]:has(> input[data-unseen]:focus-visible)::after {
+  inset: 9px;
+}
+
+/* An arcade game's START and chips get smaller as their layer gets shorter
+   (`FitsHeight`), at the website's steps (`game.module.css`, .readyChips). */
+[data-fits-height] {
+  container: ready / size;
+}
+
+@container ready (height < 520px) {
+  [data-fits-height] * {
+    --s-fit: 1;
+  }
+}
+
+@container ready (height < 420px) {
+  [data-fits-height] * {
+    --s-fit: 0.85;
+  }
+}
+
+@container ready (height < 300px) {
+  [data-fits-height] * {
+    --s-fit: 0.8;
+  }
 }

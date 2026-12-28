@@ -1,4 +1,3 @@
-import { CLOCK_ROWS } from "@fluency-arcade/core/config/pixelArt";
 import {
   clockText,
   raceScore,
@@ -10,6 +9,19 @@ import { useTranslations } from "use-intl";
 import { PixelArt } from "@/components/ui/PixelArt";
 import { Zoomed } from "@/components/Zoomed";
 import { colors, fonts } from "@/theme/theme";
+
+/** The website's clock beside the time survived. */
+const CLOCK = [
+  "000111000",
+  "011000110",
+  "100010001",
+  "100010001",
+  "100011101",
+  "100000001",
+  "100000001",
+  "011000110",
+  "000111000",
+] as const;
 
 /** A desktop's HUD, as the website's: time survived, WPM so far and accuracy at the left, the account's best at the right. BACK and sound are in the bar above the board. */
 export function WideRaceHud({
@@ -35,7 +47,7 @@ export function WideRaceHud({
           })}
           style={styles.stat}
         >
-          <PixelArt rows={CLOCK_ROWS} px={23 / 9} color={colors.ink} />
+          <PixelArt rows={CLOCK} px={23 / 9} color={colors.ink} />
           <Text style={[styles.value, styles.time]}>
             {clockText(secondsSurvived)}
           </Text>
@@ -86,7 +98,9 @@ const styles = StyleSheet.create({
   time: { minWidth: 48 },
   wpm: { minWidth: 40, textAlign: "right" },
   accuracy: { minWidth: 83 },
+  // At the top of the number, as the website's.
   unit: {
+    alignSelf: "baseline",
     fontFamily: fonts.pixel,
     fontSize: 13,
     letterSpacing: 1,

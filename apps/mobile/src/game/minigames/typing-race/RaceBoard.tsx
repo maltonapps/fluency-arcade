@@ -147,7 +147,15 @@ export function RaceBoard({
         autoComplete="off"
         style={styles.input}
       />
-      <Text accessibilityLiveRegion="polite" style={styles.hint}>
+      <Text
+        accessibilityLiveRegion="polite"
+        style={[
+          styles.hint,
+          // A desktop's takes no room until it shows, as on the website.
+          wide && { minHeight: 0, fontSize: 14 * wide.s },
+          wide && hint !== undefined && { marginTop: 8 * wide.s },
+        ]}
+      >
         {hint}
       </Text>
     </RacePage>

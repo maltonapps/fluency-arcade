@@ -100,6 +100,7 @@ const GHOST_WORDS = [
  */
 export function RaceGhost() {
   const { fontSize, lineHeight } = useTextSize();
+  const wide = useWide();
 
   return (
     <RacePage
@@ -119,7 +120,7 @@ export function RaceGhost() {
         </View>
       }
     >
-      <View style={styles.hint} />
+      {!wide && <View style={styles.hint} />}
     </RacePage>
   );
 }

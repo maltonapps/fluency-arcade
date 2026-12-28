@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { StyleSheet, View } from "react-native";
 
+import { FitsHeight } from "@/components/FitsHeight";
 import { Zoomed } from "@/components/Zoomed";
 import { StartButton } from "@/features/duel/StartButton";
 import { useWide } from "@/lib/WideScreen";
@@ -12,6 +13,7 @@ import { READY_INSET } from "@/theme/theme";
  * the board, inset by the tallest HUD band and the tallest answer area of
  * the arcade games, with room above and below in a 1 : 4 ratio, so START
  * sits about a fifth of the way down the scene, in the same spot in each.
+ * On a desktop both get smaller as the layer gets shorter, clear of the characters on the ground.
  * A child of `DuelFrame`, laid over the board's own parts.
  */
 export function ReadyLayer({
@@ -29,16 +31,16 @@ export function ReadyLayer({
   };
 
   return (
-    <View pointerEvents="box-none" style={[styles.layer, inset]}>
+    <FitsHeight pointerEvents="box-none" style={[styles.layer, inset]}>
       <View style={styles.above} />
       <View style={styles.ready}>
-        <Zoomed style={styles.wideReady}>
+        <Zoomed fits style={styles.wideReady}>
           <StartButton onPress={onStart} />
           {settings}
         </Zoomed>
       </View>
       <View style={styles.below} />
-    </View>
+    </FitsHeight>
   );
 }
 
