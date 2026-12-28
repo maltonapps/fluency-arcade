@@ -1,8 +1,11 @@
 import type { Topic } from "@fluency-arcade/core/packs/topics";
 import { useEffect, useEffectEvent } from "react";
 
-import { keyOwnedElsewhere, numberKey } from "@/lib/keys";
-import { useEscape } from "@/lib/useEscape";
+import {
+  keyOwnedElsewhere,
+  numberKey,
+} from "@fluency-arcade/web-ui/lib/keys.ts";
+import { useEscape } from "@fluency-arcade/web-ui/lib/useEscape.ts";
 
 /**
  * Whether Enter belongs to the focused control (SKIP, CHECK, a retake's

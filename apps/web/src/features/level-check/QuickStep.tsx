@@ -2,12 +2,13 @@
 
 import type { Round } from "@fluency-arcade/core/game/types";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
-import { LangSpan } from "@fluency-arcade/web-ui/components/LangSpan.tsx";
 import { useTranslations } from "next-intl";
 import { useId, useRef } from "react";
 
 import { ChoiceButton } from "@/components/ui/ChoiceButton";
 import { useChoiceKeys } from "@/game/minigames/shared/ChoiceControls";
+
+import { LangSpan } from "@fluency-arcade/web-ui/components/LangSpan.tsx";
 
 import l from "./level.module.css";
 

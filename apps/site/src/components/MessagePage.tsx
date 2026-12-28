@@ -2,11 +2,13 @@ import { DEFAULT_PACK_ID, GAME_NAME } from "@fluency-arcade/core/config/game";
 import { en } from "@fluency-arcade/core/i18n/en";
 import { DEFAULT_INTERFACE_LANG } from "@fluency-arcade/core/i18n/interfaceLangs";
 import { getPackShell } from "@fluency-arcade/core/packs/index";
+import { createTranslator } from "use-intl";
+
 import { packVars } from "@fluency-arcade/web-ui/components/packVars.ts";
 import { PublicBrand } from "@fluency-arcade/web-ui/components/PublicBrand.tsx";
+
 import l from "@fluency-arcade/web-ui/features/learn/learn.module.css";
 import g from "@fluency-arcade/web-ui/features/learn/learnGame.module.css";
-import { createTranslator } from "use-intl";
 
 /** A 404 or an error, in the Learn pages' look, and in the default language, as error pages are in every course. */
 export function MessagePage({ message }: { message: "notFound" | "error" }) {

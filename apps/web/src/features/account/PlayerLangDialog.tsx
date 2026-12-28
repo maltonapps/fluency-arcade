@@ -11,8 +11,9 @@ import { useActionState, useState } from "react";
 
 import { changePlayerLang } from "@/features/account/server/playerLang";
 
-import { Button } from "../../components/ui/Button";
-import { Dialog } from "../../components/ui/Dialog";
+import { Button } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
+import { Dialog } from "@fluency-arcade/web-ui/components/ui/Dialog.tsx";
+
 import { Select } from "../../components/ui/Select";
 
 import a from "./account.module.css";

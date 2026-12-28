@@ -9,7 +9,8 @@ import {
 import { useTranslations } from "next-intl";
 import { useId } from "react";
 
-import { Button } from "../../components/ui/Button";
+import { Button } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
+
 import { BandRows } from "./BandRows";
 
 import l from "./level.module.css";

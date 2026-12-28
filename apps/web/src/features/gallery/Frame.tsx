@@ -12,12 +12,14 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
-import { Button } from "../../components/ui/Button";
+import { Button } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
+
 import { Picture } from "./Picture";
 import { PictureDialog } from "./PictureDialog";
 
+import m from "@fluency-arcade/web-ui/features/wordbook/parts.module.css";
+
 import styles from "../duel/game.module.css";
-import w from "../wordbook/wordbook.module.css";
 import g from "./gallery.module.css";
 
 /**
@@ -82,7 +84,7 @@ export function Frame({
           aria-label={t("wordbook.focus.weakTopicStudyAria", {
             name: name.toLowerCase(),
           })}
-          className={`${w.gold} ${g.study}`}
+          className={`${m.gold} ${g.study}`}
         >
           {t("study.study")}
         </Link>

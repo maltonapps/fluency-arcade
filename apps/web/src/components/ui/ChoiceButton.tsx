@@ -1,10 +1,14 @@
 import type { ChoiceMark } from "@fluency-arcade/core/game/minigames/shared/choiceMark";
 import type { Ref } from "react";
 
-import { CrossIcon, TickIcon } from "../icons/MarkIcons";
-import { Button, type ButtonProps } from "./Button";
+import {
+  Button,
+  type ButtonProps,
+} from "@fluency-arcade/web-ui/components/ui/Button.tsx";
 
-import u from "./ui.module.css";
+import { CrossIcon, TickIcon } from "../icons/MarkIcons";
+
+import u from "@fluency-arcade/web-ui/components/ui/ui.module.css";
 
 const MARK_CLASS: Record<ChoiceMark, string> = {
   right: u.choiceRight,

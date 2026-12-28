@@ -1,8 +1,8 @@
+import { PACK_COOKIE } from "@fluency-arcade/core/features/language/packCookie";
 import { en } from "@fluency-arcade/core/i18n/en";
 import { test as base } from "@playwright/test";
 import { expect } from "@playwright/test";
 
-import { PACK_COOKIE } from "../src/features/language/packCookie";
 import { PACK } from "./fixtures/guest";
 import { expectHydrated } from "./fixtures/hydration";
 

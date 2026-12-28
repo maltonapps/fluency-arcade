@@ -12,15 +12,15 @@ import {
   tileId,
 } from "@fluency-arcade/core/game/minigames/shared/pickTile";
 import type { LangText, MatchBoard } from "@fluency-arcade/core/game/types";
+import { useTranslations } from "next-intl";
+import { useState } from "react";
+
 import {
   wordBreakStyle,
   WordWithReading,
 } from "@fluency-arcade/web-ui/components/LangSpan.tsx";
-import { useTranslations } from "next-intl";
-import { useState } from "react";
-
-import { Button } from "@/components/ui/Button";
-import { useEscape } from "@/lib/useEscape";
+import { Button } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
+import { useEscape } from "@fluency-arcade/web-ui/lib/useEscape.ts";
 
 import type { ControlsProps } from "../../types";
 import { useTileFocus } from "../shared/useTileFocus";

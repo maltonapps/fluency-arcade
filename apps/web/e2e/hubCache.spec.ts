@@ -1,7 +1,7 @@
+import { PACK_COOKIE } from "@fluency-arcade/core/features/language/packCookie";
 import { en } from "@fluency-arcade/core/i18n/en";
 import { expect, type Page } from "@playwright/test";
 
-import { PACK_COOKIE } from "../src/features/language/packCookie";
 import { test } from "./fixtures/guest";
 import { expectHydrated } from "./fixtures/hydration";
 

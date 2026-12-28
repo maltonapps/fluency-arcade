@@ -7,11 +7,12 @@ import type {
   PhraseItem,
   WordItem,
 } from "@fluency-arcade/core/packs/types";
-import { WordWithReading } from "@fluency-arcade/web-ui/components/LangSpan.tsx";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
-import { Button } from "../../components/ui/Button";
+import { WordWithReading } from "@fluency-arcade/web-ui/components/LangSpan.tsx";
+import { Button } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
+
 import { Ratings } from "./Ratings";
 import type { StudyRun } from "./studyDealing";
 

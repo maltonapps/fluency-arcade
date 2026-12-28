@@ -4,7 +4,7 @@ import type { ArcadeBook, Difficulty } from "@fluency-arcade/core/game/types";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import type { ReactNode } from "react";
 
-import { useEscape } from "@/lib/useEscape";
+import { useEscape } from "@fluency-arcade/web-ui/lib/useEscape.ts";
 
 import { DuelModeBar } from "../duel/DuelModeBar";
 import { ReadyLayer } from "../duel/ReadyStart";

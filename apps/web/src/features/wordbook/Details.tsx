@@ -13,8 +13,9 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 
-import { LockIcon } from "@/components/icons/LockIcon";
 import { LockedLink } from "@/features/premium/LockedLink";
+
+import { LockIcon } from "@fluency-arcade/web-ui/components/icons/LockIcon.tsx";
 
 import { ByGame } from "./ByGame";
 import { LabelTag } from "./LabelTag";
@@ -24,7 +25,8 @@ import { clockIcon } from "./WordbookIcons";
 import { listBack, listOf, wordStatsPath } from "./wordStatsPageUrl";
 import { StatsKey } from "./WordStatsParts";
 
-import l from "../premium/locked.module.css";
+import l from "@fluency-arcade/web-ui/features/premium/locked.module.css";
+
 import w from "./wordbook.module.css";
 import c from "./wordCard.module.css";
 

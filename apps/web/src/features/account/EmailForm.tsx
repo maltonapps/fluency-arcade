@@ -8,7 +8,8 @@ import { useTranslations } from "next-intl";
 import type { ComponentProps, RefObject } from "react";
 import { useFormStatus } from "react-dom";
 
-import { Button } from "../../components/ui/Button";
+import { Button } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
+
 import type { EmailFormState } from "./useEmailForm";
 
 import a from "./account.module.css";

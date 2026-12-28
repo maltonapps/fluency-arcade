@@ -5,9 +5,9 @@ import type { PackShell } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
 import { useEffect, useEffectEvent, useRef } from "react";
 
-import { keyOwnedElsewhere } from "@/lib/keys";
+import { Button } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
+import { keyOwnedElsewhere } from "@fluency-arcade/web-ui/lib/keys.ts";
 
-import { Button } from "../../components/ui/Button";
 import { ChoiceRow } from "../../game/minigames/shared/ChoiceControls";
 import { FeedbackBand } from "../duel/FeedbackBand";
 import { KeyTag } from "../duel/ReadyStart";

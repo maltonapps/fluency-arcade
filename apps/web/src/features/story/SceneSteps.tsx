@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 
-import { LockIcon } from "../../components/icons/LockIcon";
+import { LockIcon } from "@fluency-arcade/web-ui/components/icons/LockIcon.tsx";
+
 import { useScreenAccount } from "../../components/ScreenAccount";
 import { ChevronIcon } from "../study/DeckIcons";
 import { CheckIcon } from "./StoryGlyphs";

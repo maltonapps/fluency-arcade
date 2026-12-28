@@ -1,12 +1,14 @@
 import { INTERFACE_LANG_CODES } from "@fluency-arcade/core/i18n/interfaceLangs";
 import { coursesFor, getPackShell } from "@fluency-arcade/core/packs/index";
-import { packVars } from "@fluency-arcade/web-ui/components/packVars.ts";
 import type { ReactNode } from "react";
+
+import { packVars } from "@fluency-arcade/web-ui/components/packVars.ts";
 
 import { PackFlag } from "../../components/PackFlag";
 
+import u from "@fluency-arcade/web-ui/components/ui/ui.module.css";
+
 import n from "../../components/nav.module.css";
-import u from "../../components/ui/ui.module.css";
 
 /** Up to this many packs the tiles show at full size; more get smaller tiles (boards LangPickC8*). */
 export const TILES_FULL_SIZE = 4;

@@ -1,5 +1,6 @@
 # Builds the new website (apps/site) and compares its pages with today's site, built from the same commit:
 # head tags, text and sitemap. Then reads one page per interface language in a browser with JavaScript off.
+# Its signed-in pages are read in a browser too, from today's site's API on the throwaway test database.
 # Its lint, types and unit tests run with every other workspace's in checks.yml.
 name: Website
 
@@ -8,6 +9,10 @@ on:
     paths:
       - apps/site/**
       - apps/web/src/**
+      - apps/web/e2e/fixtures/**
+      - apps/web/e2e/website/**
+      - apps/web/playwright.website.config.ts
+      - apps/web/scripts/serveFailingApi.mts
       - apps/web/next.config.ts
       - apps/web/package.json
       - packages/**
@@ -63,4 +68,28 @@ jobs:
         with:
           name: website-traces
           path: apps/site/test-results/
+          retention-days: 7
+
+  signed-in:
+    name: Website signed-in pages
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/setup
+      - uses: ./.github/actions/browsers
+
+      - name: Browser tests
+        run: pnpm test:e2e --config=playwright.website.config.ts
+        env:
+          PW_TEST_CONNECT_WS_ENDPOINT: ws://127.0.0.1:3300/
+          # A placeholder, not a secret, as in browser-tests.yml.
+          BETTER_AUTH_SECRET: ci-placeholder-not-a-secret-0123456789abcdef
+
+      - name: Upload traces
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-traces-website-signed-in
+          path: apps/web/test-results/
           retention-days: 7

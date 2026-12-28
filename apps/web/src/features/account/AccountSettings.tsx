@@ -3,8 +3,9 @@
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
+import { Button } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
+
 import { useMenuScreen } from "../../components/MenuScreen";
-import { Button } from "../../components/ui/Button";
 import { type AccountDialog, AccountDialogs } from "./AccountDialogs";
 import { SignInMethods } from "./SignInMethods";
 

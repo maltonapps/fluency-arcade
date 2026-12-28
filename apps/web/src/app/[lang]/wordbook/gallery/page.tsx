@@ -1,4 +1,5 @@
 import { galleryTopics } from "@fluency-arcade/core/features/gallery/galleryTopics";
+import { shownPackId } from "@fluency-arcade/core/features/language/packCookie";
 import { getPackShell, loadPack } from "@fluency-arcade/core/packs/index";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
@@ -11,7 +12,6 @@ import { GallerySkeleton } from "@/features/gallery/GallerySkeleton";
 import { GalleryView } from "@/features/gallery/GalleryView";
 import { GuestGallery } from "@/features/gallery/GuestGallery";
 import { loadGallery } from "@/features/gallery/server/data/galleryPage";
-import { shownPackId } from "@/features/language/packCookie";
 import { readChosenPack } from "@/features/language/server/chosenPack";
 import { PageFailed } from "@/features/wordbook/PageFailed";
 

@@ -1,0 +1,36 @@
+import type { ReactNode } from "react";
+
+import type { ProgressSite } from "../progress-page/progressSite.ts";
+
+import l from "./locked.module.css";
+
+/**
+ * A part of the stats, or a premium story, a free account sees locked (round
+ * 80, page 2, option B): greyed, all of it opening the premium screen, whose BACK returns to
+ * `from`.
+ */
+export function LockedPart({
+  site: { t, Link, premiumHref },
+  name,
+  from,
+  className,
+  children,
+}: {
+  site: Pick<ProgressSite, "t" | "Link" | "premiumHref">;
+  /** The part's name, read out with PREMIUM after it. */
+  name: string;
+  /** The page it is on: its path and query. */
+  from: string;
+  className: string;
+  children: ReactNode;
+}) {
+  return (
+    <Link
+      href={premiumHref(from)}
+      aria-label={`${name}, ${t("premium.title")}`}
+      className={`${l.locked} ${className}`}
+    >
+      {children}
+    </Link>
+  );
+}

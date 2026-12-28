@@ -1,8 +1,9 @@
 import { graphemes } from "@fluency-arcade/core/lib/graphemes";
-import type { Translator } from "@fluency-arcade/web-ui/i18n/translator.ts";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
+
+import type { Translator } from "@fluency-arcade/web-ui/i18n/translator.ts";
 
 import { EscapeBack } from "../../components/EscapeBack";
 import { TopBar } from "../../components/TopBar";

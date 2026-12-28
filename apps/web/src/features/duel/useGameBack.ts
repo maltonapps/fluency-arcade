@@ -3,7 +3,7 @@ import type { Phase } from "@fluency-arcade/core/game/types";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
-import { useEscape } from "@/lib/useEscape";
+import { useEscape } from "@fluency-arcade/web-ui/lib/useEscape.ts";
 
 /**
  * A game's BACK (#1175), Escape included outside a live round: in a game

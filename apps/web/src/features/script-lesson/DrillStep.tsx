@@ -11,8 +11,9 @@ import type {
 import { useTranslations } from "next-intl";
 import { useRef } from "react";
 
-import { SpeakerIcon } from "../../components/icons/SpeakerIcon";
-import { Button } from "../../components/ui/Button";
+import { SpeakerIcon } from "@fluency-arcade/web-ui/components/icons/SpeakerIcon.tsx";
+import { Button } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
+
 import { ChoiceButton } from "../../components/ui/ChoiceButton";
 import { useChoiceKeys } from "../../game/minigames/shared/ChoiceControls";
 import { RoundSquares } from "./RoundSquares";

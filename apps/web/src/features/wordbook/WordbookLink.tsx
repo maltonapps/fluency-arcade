@@ -3,9 +3,8 @@
 import Link, { useLinkStatus } from "next/link";
 import type { ComponentProps, MouseEvent } from "react";
 
-import { playPressSound } from "@/features/sound/sound";
-
-import { buttonClass } from "../../components/ui/Button";
+import { buttonClass } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
+import { playPressSound } from "@fluency-arcade/web-ui/features/sound/sound.ts";
 
 /** Marks a Wordbook link whose page is loading, so the list dims (`.book:has([data-pending])`). */
 function LinkPending() {

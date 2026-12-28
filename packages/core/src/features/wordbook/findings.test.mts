@@ -8,7 +8,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import { loadPack } from "../../packs/index.ts";
-import { findingsOf } from "./findings.ts";
+import { findingsOf, foundPack } from "./findings.ts";
 import type { FocusToday } from "./wordbook.ts";
 
 const pack = await loadPack("ko-en");
@@ -88,5 +88,40 @@ describe("findingsOf for a free account", () => {
       findingsOf(pack, today({ trouble: [missed(a.id)], locked })),
       { trouble: [missed(a.id)], spots: null, locked },
     );
+  });
+});
+
+describe("foundPack", () => {
+  const found = findingsOf(
+    pack,
+    today({
+      trouble: [missed(a.id), missed(b.id)],
+      mixedUp: { itemIds: [a.id, b.id], times: 4 },
+      slow: {
+        count: 2,
+        slowest: { itemId: pack.words[2].id, typicalMs: 5_000 },
+      },
+    }),
+  );
+
+  it("has every item the findings name, once each, and the pack's own facts", () => {
+    const { items, meta } = foundPack(pack, found);
+
+    assert.deepEqual(
+      items.map((i) => i.id),
+      [a.id, b.id, pack.words[2].id],
+    );
+    assert.deepEqual(meta, pack.meta);
+  });
+
+  it("carries none of the pack's words or gaps, so a page can be sent it", () => {
+    const { items, ...shell } = foundPack(
+      pack,
+      findingsOf(pack, today({ trouble: [missed(a.id)] })),
+    );
+
+    assert.equal(items.length, 1);
+    assert.ok(JSON.stringify(shell).length < 20_000);
+    assert.ok(!("words" in shell) && !("gaps" in shell));
   });
 });

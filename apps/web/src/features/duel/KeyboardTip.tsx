@@ -4,8 +4,8 @@ import type { AnswerLang } from "@fluency-arcade/core/game/types";
 import { useTranslations } from "next-intl";
 import { useRef } from "react";
 
-import { Button } from "../../components/ui/Button";
-import { Dialog } from "../../components/ui/Dialog";
+import { Button } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
+import { Dialog } from "@fluency-arcade/web-ui/components/ui/Dialog.tsx";
 
 import k from "./keyboard.module.css";
 

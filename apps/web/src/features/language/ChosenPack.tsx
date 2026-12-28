@@ -1,10 +1,9 @@
 "use client";
 
+import { shownPackId } from "@fluency-arcade/core/features/language/packCookie";
 import { getPackShell } from "@fluency-arcade/core/packs/index";
 import type { PackShell } from "@fluency-arcade/core/packs/types";
 import { createContext, type ReactNode, use } from "react";
-
-import { shownPackId } from "@/features/language/packCookie";
 
 import { PackMigration } from "./PackMigration";
 

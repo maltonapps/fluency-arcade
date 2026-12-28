@@ -1,13 +1,14 @@
 "use client";
 
 import type { DailyStatus } from "@fluency-arcade/core/features/daily/daily";
-import type { Translator } from "@fluency-arcade/web-ui/i18n/translator.ts";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useEffect } from "react";
 
 import { useUtcDay } from "@/lib/useUtcDay";
+
+import type { Translator } from "@fluency-arcade/web-ui/i18n/translator.ts";
 
 import { FlameIcon } from "../../components/icons/FlameIcon";
 import { CardChevron, LockedHubCard } from "../hub/HubCard";

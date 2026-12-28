@@ -8,8 +8,9 @@ import type {
 import { useTranslations } from "next-intl";
 import { type CSSProperties, useState } from "react";
 
-import { SpeakerIcon } from "../../components/icons/SpeakerIcon";
-import { Button } from "../../components/ui/Button";
+import { SpeakerIcon } from "@fluency-arcade/web-ui/components/icons/SpeakerIcon.tsx";
+import { Button } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
+
 import { PractiseButton } from "./PractiseButton";
 
 import s from "./script.module.css";

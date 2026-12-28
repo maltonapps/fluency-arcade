@@ -4,7 +4,8 @@ import type { TopicCheckState } from "@fluency-arcade/core/features/level-check/
 import { useTranslations } from "next-intl";
 import { useId } from "react";
 
-import { Button } from "../../components/ui/Button";
+import { Button } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
+
 import { QuickRow, ResultRow } from "./BandRows";
 
 import l from "./level.module.css";

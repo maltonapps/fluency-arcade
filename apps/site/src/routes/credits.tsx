@@ -1,5 +1,6 @@
-import { CreditsText } from "@fluency-arcade/web-ui/features/legal/CreditsText.tsx";
 import { createTranslator } from "use-intl";
+
+import { CreditsText } from "@fluency-arcade/web-ui/features/legal/CreditsText.tsx";
 
 import { legalPage } from "../features/legal/legalPage";
 import { LegalScreen } from "../features/legal/LegalScreen";

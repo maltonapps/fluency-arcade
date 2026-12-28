@@ -5,7 +5,6 @@ import {
   type Training,
 } from "@fluency-arcade/core/features/training/training";
 import { rightAtLastWords } from "@fluency-arcade/core/features/training/trainingCards";
-import { packVars } from "@fluency-arcade/web-ui/components/packVars.ts";
 import { useRouter } from "next/navigation";
 import {
   createContext,
@@ -16,12 +15,14 @@ import {
   useTransition,
 } from "react";
 
-import { PortalRoot } from "@/components/ui/PortalRoot";
 import { useWordLevel } from "@/features/arcade/arcadeBook";
 import { duelsSent } from "@/features/duel/history";
 import { useChosenPack } from "@/features/language/ChosenPack";
 import { usePackContent } from "@/features/language/usePackContent";
 import { useViewportHeight, viewportVars } from "@/lib/useViewportHeight";
+
+import { packVars } from "@fluency-arcade/web-ui/components/packVars.ts";
+import { PortalRoot } from "@fluency-arcade/web-ui/components/ui/PortalRoot.tsx";
 
 import { startTraining } from "./server/trainingStart";
 import type { FinishedTraining } from "./TrainingEnd";

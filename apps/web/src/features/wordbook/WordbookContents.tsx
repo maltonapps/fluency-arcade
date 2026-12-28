@@ -3,11 +3,12 @@
 import { loadPack } from "@fluency-arcade/core/packs/index";
 import { type ReactNode, use } from "react";
 
+import { GuestPrompt } from "@fluency-arcade/web-ui/features/wordbook/Messages.tsx";
+
 import { useMenuScreen } from "../../components/MenuScreen";
-import { GuestPrompt } from "./Messages";
 import { BookContext } from "./useBook";
 
-import w from "./wordbook.module.css";
+import m from "@fluency-arcade/web-ui/features/wordbook/parts.module.css";
 
 /**
  * The Wordbook (board Wb52List): an account's word history one item at a
@@ -21,7 +22,7 @@ export function WordbookContents({ children }: { children: ReactNode }) {
 
   if (!userId) {
     return (
-      <div className={w.panel}>
+      <div className={m.panel}>
         <GuestPrompt onSignIn={openSignIn} />
       </div>
     );

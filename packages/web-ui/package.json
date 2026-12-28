@@ -15,6 +15,7 @@
   },
   "dependencies": {
     "@fluency-arcade/core": "workspace:*",
+    "radix-ui": "^1.8.1",
     "react": "19.3.0",
     "use-intl": "^4.15.1"
   },

@@ -293,7 +293,10 @@ export const base = [
             ["^node:"],
             ["^@?\\w"],
             ["^@/"],
+            // The shared parts sort with the site's own code, not with npm packages: Next.js splits CSS by import order (#1548).
+            ["^@fluency-arcade/web-ui/"],
             ["^\\."],
+            ["^@?\\w.*\\.css$"],
             ["^@/.*\\.css$"],
             ["^\\..*\\.css$"],
           ],

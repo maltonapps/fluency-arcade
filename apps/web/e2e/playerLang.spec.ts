@@ -1,3 +1,4 @@
+import { PACK_COOKIE } from "@fluency-arcade/core/features/language/packCookie";
 import { en } from "@fluency-arcade/core/i18n/en";
 import { es } from "@fluency-arcade/core/i18n/es";
 import { ko } from "@fluency-arcade/core/i18n/ko";
@@ -9,7 +10,6 @@ import {
   test as base,
 } from "@playwright/test";
 
-import { PACK_COOKIE } from "../src/features/language/packCookie";
 import { expectHydrated } from "./fixtures/hydration";
 import { PLAYER_NAME, test as signedIn } from "./fixtures/signedIn";
 import { t } from "./fixtures/text";

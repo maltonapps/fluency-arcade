@@ -1,12 +1,13 @@
+import { SpeakerIcon } from "@fluency-arcade/web-ui/components/icons/SpeakerIcon.tsx";
 import type { Translator } from "@fluency-arcade/web-ui/i18n/translator.ts";
 
-import { SpeakerIcon } from "../../components/icons/SpeakerIcon";
 import { Bar, Skeleton } from "../../components/Skeleton";
 import { ModeBarSkeleton } from "../duel/DuelSkeleton";
 import { NamePlate } from "../duel/NamePlate";
 import { ArrowIcon, PauseGlyph } from "./StoryGlyphs";
 
-import u from "../../components/ui/ui.module.css";
+import u from "@fluency-arcade/web-ui/components/ui/ui.module.css";
+
 import game from "../duel/game.module.css";
 import l from "./lines.module.css";
 import s from "./listen.module.css";

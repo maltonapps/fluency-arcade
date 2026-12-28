@@ -5,7 +5,8 @@ import { useState } from "react";
 
 import { loadWordbookAll } from "@/server/reads";
 
-import { Button } from "../../components/ui/Button";
+import { Button } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
+
 import { Tooltip } from "../../components/ui/Tooltip";
 import { AnkiDeckIcon } from "./DeckIcons";
 

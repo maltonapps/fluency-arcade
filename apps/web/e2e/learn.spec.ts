@@ -1,4 +1,5 @@
 import { GAME_NAME } from "@fluency-arcade/core/config/game";
+import { PACK_COOKIE } from "@fluency-arcade/core/features/language/packCookie";
 import { en } from "@fluency-arcade/core/i18n/en";
 import { ko } from "@fluency-arcade/core/i18n/ko";
 import {
@@ -6,15 +7,15 @@ import {
   listPacks,
   loadPack,
 } from "@fluency-arcade/core/packs/index";
+import { expect, test } from "@playwright/test";
+
 import {
   learnContent,
   learnCourses,
   learnLang,
   learnPath,
 } from "@fluency-arcade/web-ui/features/learn/learnPage.ts";
-import { expect, test } from "@playwright/test";
 
-import { PACK_COOKIE } from "../src/features/language/packCookie";
 import { textIn } from "./fixtures/text";
 
 const korean = getPackShell("ko-en").meta;

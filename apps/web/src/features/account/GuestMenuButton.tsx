@@ -2,8 +2,9 @@
 
 import { useTranslations } from "next-intl";
 
-import { PersonIcon } from "../../components/icons/PersonIcon";
-import { Button } from "../../components/ui/Button";
+import { PersonIcon } from "@fluency-arcade/web-ui/components/icons/PersonIcon.tsx";
+import { Button } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
+
 import { Menu, MenuItem } from "../../components/ui/Menu";
 import { LanguageRow, PremiumRow } from "./MenuRows";
 import { SoundMenuRow } from "./SoundMenuRow";

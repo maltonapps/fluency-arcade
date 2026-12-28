@@ -12,9 +12,10 @@ import {
   wayName,
 } from "@/features/study/practiceWays";
 
+import { Button } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
+import { Dialog } from "@fluency-arcade/web-ui/components/ui/Dialog.tsx";
+
 import { DirectionLabel } from "../../components/DirectionLabel";
-import { Button } from "../../components/ui/Button";
-import { Dialog } from "../../components/ui/Dialog";
 import { usePracticeWays } from "./usePracticeWays";
 
 import w from "../wordbook/wordbook.module.css";

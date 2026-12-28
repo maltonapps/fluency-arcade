@@ -1,6 +1,7 @@
 import { useTranslations } from "next-intl";
 
-import { Dialog } from "../../components/ui/Dialog";
+import { Dialog } from "@fluency-arcade/web-ui/components/ui/Dialog.tsx";
+
 import { FilterFields } from "./FilterFields";
 import type { WordbookNav } from "./useWordbookNav";
 

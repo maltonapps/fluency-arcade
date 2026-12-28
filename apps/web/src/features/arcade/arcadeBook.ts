@@ -5,7 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 
 import { wordbookQuery } from "@/features/wordbook/wordbookQuery";
 
-import { storedSetting } from "../../lib/storedSetting";
+import { storedSetting } from "@fluency-arcade/web-ui/lib/storedSetting.ts";
 
 /** The word level, kept in this browser like the other settings (ADR 0011): 1 until the level check sets it (#1247). */
 const wordLevelSetting = storedSetting(

@@ -10,10 +10,12 @@ import {
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 
-import { Dialog } from "../../components/ui/Dialog";
+import { Dialog } from "@fluency-arcade/web-ui/components/ui/Dialog.tsx";
+
 import { Picture } from "./Picture";
 
-import w from "../wordbook/wordbook.module.css";
+import m from "@fluency-arcade/web-ui/features/wordbook/parts.module.css";
+
 import g from "./gallery.module.css";
 
 /**
@@ -58,7 +60,7 @@ export function PictureDialog({
           aria-label={t("wordbook.focus.weakTopicStudyAria", {
             name: name.toLowerCase(),
           })}
-          className={`${w.gold} ${g.study}`}
+          className={`${m.gold} ${g.study}`}
         >
           {t("study.study")}
         </Link>

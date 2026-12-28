@@ -5,7 +5,6 @@ import type { MissedLists } from "@fluency-arcade/core/features/study/missedList
 import type { MinigameId } from "@fluency-arcade/core/game/minigames/shared/ids";
 import { loadPack } from "@fluency-arcade/core/packs/index";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
-import { packVars } from "@fluency-arcade/web-ui/components/packVars.ts";
 import { useRouter } from "next/navigation";
 import { type ReactNode, use } from "react";
 
@@ -17,13 +16,15 @@ import { getMinigame } from "@/game/minigames";
 import { isRoundMinigame } from "@/game/types";
 import { useViewportHeight, viewportVars } from "@/lib/useViewportHeight";
 
+import { packVars } from "@fluency-arcade/web-ui/components/packVars.ts";
+import { PortalRoot } from "@fluency-arcade/web-ui/components/ui/PortalRoot.tsx";
+
 import {
   MenuScreenProvider,
   MenuSignIn,
   useMenuScreen,
 } from "../../components/MenuScreen";
 import { useScreenAccount } from "../../components/ScreenAccount";
-import { PortalRoot } from "../../components/ui/PortalRoot";
 import { Duel } from "../duel/Duel";
 import { StartHeld } from "../duel/ReadyStart";
 import { useArcadeBook } from "./arcadeBook";
