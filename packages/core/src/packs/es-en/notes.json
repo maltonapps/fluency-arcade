@@ -1317,5 +1317,37 @@
   {
     "itemId": "sacar.to-take-out",
     "note": "Sacar takes something out; meter puts it in, quitar takes it off or away."
+  },
+  {
+    "itemId": "la-hoja.leaf",
+    "note": "La hoja is a leaf or a sheet of paper; el papel is paper as a material."
+  },
+  {
+    "itemId": "la-vela.candle",
+    "note": "La vela is a candle or a sail; el velero is a sailing boat."
+  },
+  {
+    "itemId": "el-camión.truck",
+    "note": "El camión is a truck; in Mexico it also means a city bus (el autobús elsewhere)."
+  },
+  {
+    "itemId": "caer.to-fall",
+    "note": "Caerse is the usual form for a person falling: me caí (I fell)."
+  },
+  {
+    "itemId": "la-gasolina.petrol",
+    "note": "La gasolina is petrol; el gasóleo (or diésel) is diesel."
+  },
+  {
+    "itemId": "el-andén.platform",
+    "note": "El andén is the platform at a station; la vía is the track."
+  },
+  {
+    "itemId": "reservar.to-book",
+    "note": "Reservar is to book a table or a room; hacer una reserva is to make a booking."
+  },
+  {
+    "itemId": "alcanzar.to-reach",
+    "note": "Alcanzar is to reach or to be enough; llegar a is to arrive at a place."
   }
 ]

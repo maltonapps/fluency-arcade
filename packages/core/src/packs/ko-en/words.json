@@ -14973,5 +14973,398 @@
     "tier": 2,
     "topics": ["town"],
     "wordType": "noun"
+  },
+  {
+    "id": "면접.job-interview",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "면접",
+    "base": [
+      "interview (for a job)",
+      "job interview"
+    ],
+    "tier": 2,
+    "topics": [
+      "work"
+    ]
+  },
+  {
+    "id": "지원하다.apply",
+    "kind": "word",
+    "wordType": "verb",
+    "target": "지원하다",
+    "base": [
+      "to apply (for a job)"
+    ],
+    "tier": 2,
+    "topics": [
+      "work"
+    ]
+  },
+  {
+    "id": "이력서.cv",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "이력서",
+    "base": [
+      "CV",
+      "resume"
+    ],
+    "tier": 2,
+    "topics": [
+      "work"
+    ]
+  },
+  {
+    "id": "퇴직하다.retire",
+    "kind": "word",
+    "wordType": "verb",
+    "target": "퇴직하다",
+    "base": [
+      "to retire (from a job)",
+      "to leave a job"
+    ],
+    "tier": 3,
+    "topics": [
+      "work"
+    ]
+  },
+  {
+    "id": "야근.working-late",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "야근",
+    "base": [
+      "working late (overtime)"
+    ],
+    "tier": 3,
+    "topics": [
+      "work"
+    ]
+  },
+  {
+    "id": "마감.deadline",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "마감",
+    "base": [
+      "deadline"
+    ],
+    "tier": 2,
+    "topics": [
+      "work"
+    ]
+  },
+  {
+    "id": "보고서.report",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "보고서",
+    "base": [
+      "report (document)"
+    ],
+    "tier": 2,
+    "topics": [
+      "work"
+    ]
+  },
+  {
+    "id": "서류.documents",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "서류",
+    "base": [
+      "documents",
+      "paperwork"
+    ],
+    "tier": 2,
+    "topics": [
+      "work"
+    ]
+  },
+  {
+    "id": "서명.signature",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "서명",
+    "base": [
+      "signature"
+    ],
+    "tier": 3,
+    "topics": [
+      "work"
+    ]
+  },
+  {
+    "id": "부서.department",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "부서",
+    "base": [
+      "department (in a company)"
+    ],
+    "tier": 2,
+    "topics": [
+      "work"
+    ]
+  },
+  {
+    "id": "복사하다.photocopy",
+    "kind": "word",
+    "wordType": "verb",
+    "target": "복사하다",
+    "base": [
+      "to photocopy",
+      "to copy (a document)"
+    ],
+    "tier": 2,
+    "topics": [
+      "work"
+    ]
+  },
+  {
+    "id": "승진.promotion",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "승진",
+    "base": [
+      "promotion (at work)"
+    ],
+    "tier": 3,
+    "topics": [
+      "work"
+    ]
+  },
+  {
+    "id": "명함.business-card",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "명함",
+    "base": [
+      "business card"
+    ],
+    "tier": 2,
+    "topics": [
+      "work"
+    ]
+  },
+  {
+    "id": "일찍.early",
+    "kind": "word",
+    "wordType": "other",
+    "target": "일찍",
+    "base": [
+      "early"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "레몬.lemon",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "레몬",
+    "base": [
+      "lemon"
+    ],
+    "tier": 1,
+    "topics": [
+      "food"
+    ]
+  },
+  {
+    "id": "배낭.backpack",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "배낭",
+    "base": [
+      "backpack",
+      "rucksack"
+    ],
+    "tier": 2,
+    "topics": [
+      "travel"
+    ]
+  },
+  {
+    "id": "매일.every-day",
+    "kind": "word",
+    "wordType": "other",
+    "target": "매일",
+    "base": [
+      "every day",
+      "daily"
+    ],
+    "tier": 1
+  },
+  {
+    "id": "상추.lettuce",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "상추",
+    "base": [
+      "lettuce"
+    ],
+    "tier": 3,
+    "topics": [
+      "food"
+    ]
+  },
+  {
+    "id": "햄.ham",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "햄",
+    "base": [
+      "ham"
+    ],
+    "tier": 3,
+    "topics": [
+      "food"
+    ]
+  },
+  {
+    "id": "전자레인지.microwave",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "전자레인지",
+    "base": [
+      "microwave (oven)"
+    ],
+    "tier": 2,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "id": "메시지.message",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "메시지",
+    "base": [
+      "message (text or chat)"
+    ],
+    "tier": 2,
+    "topics": [
+      "free-time"
+    ]
+  },
+  {
+    "id": "번개.lightning",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "번개",
+    "base": [
+      "lightning"
+    ],
+    "tier": 2,
+    "topics": [
+      "nature"
+    ]
+  },
+  {
+    "id": "천둥.thunder",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "천둥",
+    "base": [
+      "thunder"
+    ],
+    "tier": 2,
+    "topics": [
+      "nature"
+    ]
+  },
+  {
+    "id": "모래.sand",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "모래",
+    "base": [
+      "sand"
+    ],
+    "tier": 2,
+    "topics": [
+      "nature"
+    ]
+  },
+  {
+    "id": "여우.fox",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "여우",
+    "base": [
+      "fox"
+    ],
+    "tier": 2,
+    "topics": [
+      "nature"
+    ]
+  },
+  {
+    "id": "샴푸.shampoo",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "샴푸",
+    "base": [
+      "shampoo"
+    ],
+    "tier": 2,
+    "topics": [
+      "home"
+    ]
+  },
+  {
+    "id": "동전.coin",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "동전",
+    "base": [
+      "coin"
+    ],
+    "tier": 2,
+    "topics": [
+      "shopping"
+    ]
+  },
+  {
+    "id": "지폐.banknote",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "지폐",
+    "base": [
+      "banknote",
+      "paper money"
+    ],
+    "tier": 2,
+    "topics": [
+      "shopping"
+    ]
+  },
+  {
+    "id": "동물원.zoo",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "동물원",
+    "base": [
+      "zoo"
+    ],
+    "tier": 2,
+    "topics": [
+      "town"
+    ]
+  },
+  {
+    "id": "소포.parcel",
+    "kind": "word",
+    "wordType": "noun",
+    "target": "소포",
+    "base": [
+      "parcel",
+      "package (mail)"
+    ],
+    "tier": 2,
+    "topics": [
+      "town"
+    ]
   }
 ]

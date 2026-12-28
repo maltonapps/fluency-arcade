@@ -6106,5 +6106,157 @@
     "answer": "odważny",
     "options": ["odważny", "leniwy", "tani"],
     "topics": ["people", "work"]
+  },
+  {
+    "id": "gap.job-interview-tomorrow-new-firm",
+    "kind": "gap",
+    "tests": "rozmowa-kwalifikacyjna.job-interview",
+    "sentence": "Jutro mam rozmowę ___ w nowej firmie.",
+    "translation": "Tomorrow I have a job interview at a new company.",
+    "answer": "kwalifikacyjną",
+    "options": ["kwalifikacyjną", "zimową", "drewnianą"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.show-document-with-photo-airport",
+    "kind": "gap",
+    "tests": "dokument.document",
+    "sentence": "Na lotnisku muszę pokazać ___ ze zdjęciem.",
+    "translation": "At the airport I have to show a document with a photo.",
+    "answer": "dokument",
+    "options": ["dokument", "gruszkę", "lampę"],
+    "topics": ["travel"],
+    "orders": ["Muszę pokazać dokument ze zdjęciem na lotnisku."]
+  },
+  {
+    "id": "gap.sign-bottom-of-page",
+    "kind": "gap",
+    "tests": "podpis.signature",
+    "sentence": "Na dole strony proszę postawić ___.",
+    "translation": "Please put your signature at the bottom of the page.",
+    "answer": "podpis",
+    "options": ["podpis", "kawę", "ciszę"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.printer-out-of-paper",
+    "kind": "gap",
+    "tests": "drukarka.printer",
+    "sentence": "W biurze w ___ skończył się papier.",
+    "translation": "In the office the printer has run out of paper.",
+    "answer": "drukarce",
+    "options": ["drukarce", "zupie", "herbacie"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.uncle-works-car-factory",
+    "kind": "gap",
+    "tests": "fabryka.factory",
+    "sentence": "Mój wujek pracuje w ___ samochodów.",
+    "translation": "My uncle works in a car factory.",
+    "answer": "fabryce",
+    "options": ["fabryce", "kuchni", "łazience"],
+    "topics": ["work", "town"]
+  },
+  {
+    "id": "gap.headphones-music-on-bus",
+    "kind": "gap",
+    "tests": "słuchawki.headphones",
+    "sentence": "W autobusie słucham muzyki w ___.",
+    "translation": "On the bus I listen to music in headphones.",
+    "answer": "słuchawkach",
+    "options": ["słuchawkach", "lodówce", "zupie"],
+    "topics": ["travel", "free-time"],
+    "orders": ["Słucham muzyki w słuchawkach w autobusie."]
+  },
+  {
+    "id": "gap.put-letter-in-envelope",
+    "kind": "gap",
+    "tests": "koperta.envelope",
+    "sentence": "Wkładam list do ___ i idę na pocztę.",
+    "translation": "I put the letter in an envelope and go to the post office.",
+    "answer": "koperty",
+    "options": ["koperty", "wanny", "lampy"],
+    "topics": ["town"]
+  },
+  {
+    "id": "gap.trousers-too-big-need-belt",
+    "kind": "gap",
+    "tests": "pasek.belt",
+    "sentence": "Spodnie są za duże, więc potrzebuję ___.",
+    "translation": "The trousers are too big, so I need a belt.",
+    "answer": "paska",
+    "options": ["paska", "parasola", "dywanu"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.running-out-of-petrol-station",
+    "kind": "gap",
+    "tests": "benzyna.petrol",
+    "sentence": "Kończy się nam ___, więc jedziemy na stację.",
+    "translation": "We are running out of petrol, so we are driving to a station.",
+    "answer": "benzyna",
+    "options": ["benzyna", "szafa", "kanapa"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.friday-training-computer-course",
+    "kind": "gap",
+    "tests": "szkolenie.training",
+    "sentence": "W piątek mam w pracy ___ z obsługi komputera.",
+    "translation": "On Friday I have computer training at work.",
+    "answer": "szkolenie",
+    "options": ["szkolenie", "jabłko", "okno"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.fell-off-bike-knee-hurts",
+    "kind": "gap",
+    "tests": "kolano.knee",
+    "sentence": "Spadłem z roweru i boli mnie ___.",
+    "translation": "I fell off my bike and my knee hurts.",
+    "answer": "kolano",
+    "options": ["kolano", "okno", "słońce"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.train-crosses-bridge-river",
+    "kind": "gap",
+    "tests": "most.bridge",
+    "sentence": "Pociąg jedzie przez ___ nad rzeką.",
+    "translation": "The train goes over the bridge above the river.",
+    "answer": "most",
+    "options": ["most", "zupę", "poduszkę"],
+    "topics": ["travel", "town"]
+  },
+  {
+    "id": "gap.bus-stops-next-stop",
+    "kind": "gap",
+    "tests": "przystanek.stop-bus-or-tram",
+    "sentence": "Autobus zatrzymuje się na następnym ___.",
+    "translation": "The bus stops at the next stop.",
+    "answer": "przystanku",
+    "options": ["przystanku", "jabłku", "kocie"],
+    "topics": ["travel", "town"]
+  },
+  {
+    "id": "gap.scarf-around-neck-winter",
+    "kind": "gap",
+    "tests": "szyja.neck",
+    "sentence": "Zimą noszę szalik na ___.",
+    "translation": "In winter I wear a scarf on my neck.",
+    "answer": "szyi",
+    "options": ["szyi", "oknie", "stole"],
+    "topics": ["body", "shopping"]
+  },
+  {
+    "id": "gap.restaurant-ask-for-bill-pay",
+    "kind": "gap",
+    "tests": "rachunek.bill-to-pay",
+    "sentence": "Proszę o ___, chcemy zapłacić.",
+    "translation": "The bill, please, we want to pay.",
+    "answer": "rachunek",
+    "options": ["rachunek", "śniadanie", "kartkę"],
+    "topics": ["food", "town"]
   }
 ]
