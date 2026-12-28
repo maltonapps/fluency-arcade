@@ -6,11 +6,12 @@ import {
   planPrices,
   TRIAL_DAYS,
 } from "@fluency-arcade/core/features/premium/premiumOffer";
-import { useState } from "react";
+import { type ComponentRef, useRef, useState } from "react";
 import { Text, View } from "react-native";
 import { useLocale, useTranslations } from "use-intl";
 
 import { PixelButton } from "@/components/ui/PixelButton";
+import { useArrowFocus } from "@/lib/useArrowFocus";
 
 import { PlanTile } from "./PlanTile";
 import { usePremiumLayout } from "./usePremiumLayout";
@@ -24,11 +25,15 @@ export function PremiumOffer({ trialUsed }: { trialUsed: boolean }) {
   const t = useTranslations("premium");
   const prices = planPrices(useLocale());
   const { styles, beside } = usePremiumLayout();
+  const plans = useRef<ComponentRef<typeof View>>(null);
   const [period, setPeriod] = useState<PremiumPeriod>("yearly");
+
+  useArrowFocus(plans);
 
   return (
     <>
       <View
+        ref={plans}
         accessibilityRole="radiogroup"
         accessibilityLabel={t("plansAria")}
         style={[styles.plans, beside && styles.plansStacked]}

@@ -1,36 +1,23 @@
 import type { EmailPanel } from "@fluency-arcade/core/features/account/emailPanel";
 import { type ProviderId } from "@fluency-arcade/core/features/account/providers";
-import * as AppleAuthentication from "expo-apple-authentication";
 import { useRouter } from "expo-router";
-import { openBrowserAsync } from "expo-web-browser";
-import { type ReactNode, useState } from "react";
+import { type ComponentRef, useRef, useState } from "react";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
+import { PageBack } from "@/components/PageBack";
 import { Screen } from "@/components/Screen";
-import { PixelButton } from "@/components/ui/PixelButton";
-import { SITE_URL } from "@/config/addresses";
 import { goBack } from "@/lib/goBack";
+import { useArrowFocus } from "@/lib/useArrowFocus";
+import { useFirstFocus } from "@/lib/useFirstFocus";
 import { useScreenSize } from "@/lib/useScreenSize";
-import { BORDER, colors, fonts } from "@/theme/theme";
+import { useWide } from "@/lib/WideScreen";
+import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 
-import { BRAND_BUTTON, BrandButton } from "./BrandButton";
+import { Consent } from "./Consent";
 import { EmailSignIn } from "./EmailSignIn";
+import { ProviderButton } from "./ProviderButton";
 import { cameBackRefused, SIGN_IN_BUTTONS, signInWith } from "./providerSignIn";
-
-/** One of the consent line's links, which opens the web app's page in the browser sheet. */
-const legalLink = (path: "/terms" | "/privacy") =>
-  function LegalLink(chunks: ReactNode) {
-    return (
-      <Text
-        accessibilityRole="link"
-        onPress={() => void openBrowserAsync(`${SITE_URL}${path}`)}
-        style={styles.link}
-      >
-        {chunks}
-      </Text>
-    );
-  };
 
 /** Below this width the title takes its smaller size. */
 const NARROW = 360;
@@ -39,61 +26,35 @@ const NARROW = 360;
 function Title({ creating }: { creating: boolean }) {
   const t = useTranslations();
   const { width } = useScreenSize();
+  const wide = useWide();
 
   return (
     <Text
       accessibilityRole="header"
-      style={[styles.title, width < NARROW && styles.titleNarrow]}
+      style={[
+        styles.title,
+        width < NARROW && styles.titleNarrow,
+        wide && styles.wideTitle,
+      ]}
     >
       {creating ? t("account.email.titles.signUp") : t("account.panelTitle")}
     </Text>
   );
 }
 
-/** The consent line under the providers, with the Terms and the Privacy Policy linked. */
-function Consent() {
+/** The thin "or" line between the providers and the form. */
+function Or() {
   const t = useTranslations();
+  const wide = useWide();
 
   return (
-    <Text style={styles.consent}>
-      {t.rich("legal.consent", {
-        terms: legalLink("/terms"),
-        privacy: legalLink("/privacy"),
-      })}
-    </Text>
-  );
-}
-
-/**
- * One provider's button: Apple's own on iPhone, where it signs in natively,
- * and otherwise one drawn in the brand's style (`BrandButton`), which signs in
- * natively or opens the provider's page in the browser sheet.
- */
-function ProviderButton({
-  provider,
-  native,
-  disabled,
-  onChoose,
-}: {
-  provider: ProviderId;
-  native: boolean;
-  disabled: boolean;
-  onChoose: () => void;
-}) {
-  if (native && provider === "apple") {
-    return (
-      <AppleAuthentication.AppleAuthenticationButton
-        buttonType={AppleAuthentication.AppleAuthenticationButtonType.SIGN_IN}
-        buttonStyle={AppleAuthentication.AppleAuthenticationButtonStyle.BLACK}
-        cornerRadius={BRAND_BUTTON.cornerRadius}
-        style={styles.apple}
-        onPress={onChoose}
-      />
-    );
-  }
-
-  return (
-    <BrandButton provider={provider} disabled={disabled} onPress={onChoose} />
+    <View style={styles.or}>
+      <View style={[styles.orLine, wide && styles.wideOrLine]} />
+      <Text style={[styles.orText, wide && styles.wideOrText]}>
+        {t("account.email.or")}
+      </Text>
+      <View style={[styles.orLine, wide && styles.wideOrLine]} />
+    </View>
   );
 }
 
@@ -109,17 +70,26 @@ function ProviderButton({
  * without its client id, open the provider's page in the system browser
  * sheet. Their buttons, Apple black and Google blue at one size, follow the
  * brands' rules, so they are the screen's only controls not in pixel style.
+ * On a desktop layout it is the website's sign-in dialog, in the middle of the
+ * window under BACK, with the first button focused and arrows between them.
  * Once the session is in, the protected routes open the first screen.
  */
 export function SignIn() {
   const t = useTranslations();
   const router = useRouter();
+  const wide = useWide();
+  // BACK goes beside the panel where there is room, so that is in the middle of the window.
+  const beside = wide !== null && !wide.shortBar && !wide.upright;
+  const first = useFirstFocus(wide !== null);
+  const providers = useRef<ComponentRef<typeof View>>(null);
   const [busy, setBusy] = useState<ProviderId | null>(null);
   const [failed, setFailed] = useState(cameBackRefused);
   const [panel, setPanel] = useState<EmailPanel>({
     mode: "signIn",
     notice: null,
   });
+
+  useArrowFocus(providers);
 
   const choose = async (provider: ProviderId) => {
     // Apple's button has no disabled state, so a second tap ends here.
@@ -142,45 +112,47 @@ export function SignIn() {
 
   return (
     <Screen>
-      <View style={styles.top}>
-        <PixelButton
-          variant="quiet"
-          label="<"
-          accessibilityLabel={t("nav.backAria")}
+      <View style={[styles.top, beside && styles.topBeside]}>
+        <PageBack
           onPress={() => goBack(router, "/start")}
           style={styles.back}
         />
       </View>
       <ScrollView
-        contentContainerStyle={styles.panel}
+        style={wide && [styles.scroll, beside && styles.scrollBeside]}
+        contentContainerStyle={wide ? styles.middle : styles.panel}
         keyboardShouldPersistTaps="handled"
         automaticallyAdjustKeyboardInsets
       >
-        <Title creating={panel.mode === "signUp"} />
-        <Text style={styles.body}>{t("account.appPanelBody")}</Text>
-        <View style={styles.providers}>
-          {SIGN_IN_BUTTONS.map(({ provider, native }) => (
-            <ProviderButton
-              key={provider}
-              provider={provider}
-              native={native}
-              disabled={busy != null}
-              onChoose={() => void choose(provider)}
-            />
-          ))}
-        </View>
-        {failed && (
-          <Text accessibilityRole="alert" style={styles.error}>
-            {t("account.signInFailed")}
+        <View style={wide ? styles.dialog : styles.inPanel}>
+          <Title creating={panel.mode === "signUp"} />
+          <Text style={[styles.body, wide && styles.wideBody]}>
+            {t("account.appPanelBody")}
           </Text>
-        )}
-        <View style={styles.or}>
-          <View style={styles.orLine} />
-          <Text style={styles.orText}>{t("account.email.or")}</Text>
-          <View style={styles.orLine} />
+          <View ref={providers} style={styles.providers}>
+            {SIGN_IN_BUTTONS.map(({ provider, native }, i) => (
+              <ProviderButton
+                key={provider}
+                ref={i === 0 ? first : undefined}
+                provider={provider}
+                native={native}
+                disabled={busy != null}
+                onChoose={() => void choose(provider)}
+              />
+            ))}
+          </View>
+          {failed && (
+            <Text
+              accessibilityRole="alert"
+              style={[styles.error, wide && styles.wideError]}
+            >
+              {t("account.signInFailed")}
+            </Text>
+          )}
+          <Or />
+          <EmailSignIn panel={panel} onPanel={setPanel} />
+          <Consent />
         </View>
-        <EmailSignIn panel={panel} onPanel={setPanel} />
-        <Consent />
       </ScrollView>
     </Screen>
   );
@@ -190,7 +162,8 @@ const styles = StyleSheet.create({
   top: { flexDirection: "row" },
   back: { paddingHorizontal: 12 },
   // Room for the pixel buttons' shadows.
-  panel: { gap: 18, paddingTop: 28, paddingRight: 8, paddingBottom: 24 },
+  panel: { paddingTop: 28, paddingRight: 8, paddingBottom: 24 },
+  inPanel: { gap: 18 },
   title: {
     fontFamily: fonts.pixelBold,
     fontSize: 34,
@@ -202,11 +175,37 @@ const styles = StyleSheet.create({
   body: { fontFamily: fonts.words, fontSize: 17, color: colors.board },
   // As wide as the fields and a pixel button's face inside its dark border.
   providers: { gap: 14, marginHorizontal: BORDER },
-  apple: { height: BRAND_BUTTON.height },
   error: { fontFamily: fonts.words, fontSize: 16, color: colors.accent },
   or: { flexDirection: "row", alignItems: "center", gap: 12 },
   orLine: { flex: 1, height: 2, backgroundColor: colors.muted },
   orText: { fontFamily: fonts.pixel, fontSize: 14, color: colors.line },
-  consent: { fontFamily: fonts.words, fontSize: 14, color: colors.line },
-  link: { color: colors.player, textDecorationLine: "underline" },
+  // The website's sign-in dialog, 520 wide.
+  topBeside: { position: "absolute", top: 28, left: 40, zIndex: 1 },
+  // The scroll reaches the window's edges, past the page's margins.
+  scroll: { marginHorizontal: -28, marginBottom: -32 },
+  scrollBeside: { marginTop: -28 },
+  middle: {
+    flexGrow: 1,
+    alignItems: "center",
+    justifyContent: "center",
+    padding: 16,
+  },
+  dialog: {
+    gap: 18,
+    width: 520,
+    maxWidth: "100%",
+    // Room for its shadow where the scroll ends.
+    marginBottom: 10,
+    paddingVertical: 32,
+    paddingHorizontal: 36,
+    backgroundColor: colors.board,
+    borderWidth: BORDER,
+    borderColor: colors.ink,
+    boxShadow: pixelShadow(10, colors.accent),
+  },
+  wideTitle: { fontSize: 32, color: colors.ink },
+  wideBody: { fontSize: 18, color: colors.softInk },
+  wideError: { fontSize: 15, color: colors.rivalInk },
+  wideOrLine: { backgroundColor: colors.line },
+  wideOrText: { color: colors.muted },
 });

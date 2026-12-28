@@ -8,6 +8,7 @@ import { useQuery } from "@tanstack/react-query";
 import { StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
+import { useWide } from "@/lib/WideScreen";
 import { colors, fonts } from "@/theme/theme";
 
 import { accountsQuery } from "./accountQueries";
@@ -83,7 +84,10 @@ export function SignInMethods({ email }: { email: string }) {
 
   return (
     <View style={styles.section}>
-      <Text accessibilityRole="header" style={styles.label}>
+      <Text
+        accessibilityRole="header"
+        style={[styles.label, useWide() && styles.wideLabel]}
+      >
         {t("account.signInMethods")}
       </Text>
       <View>
@@ -122,4 +126,5 @@ const styles = StyleSheet.create({
     letterSpacing: 3,
     color: colors.muted,
   },
+  wideLabel: { fontSize: 10.4 },
 });

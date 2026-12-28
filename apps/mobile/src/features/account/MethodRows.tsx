@@ -5,6 +5,7 @@ import { useTranslations } from "use-intl";
 
 import { PixelButton } from "@/components/ui/PixelButton";
 import { SLOP_44 } from "@/lib/tapSlop";
+import { useWide } from "@/lib/WideScreen";
 import { colors, fonts } from "@/theme/theme";
 
 import { accountStyles } from "./accountStyles";
@@ -33,12 +34,19 @@ export function MethodRow({
   first: boolean;
   children?: ReactNode;
 }) {
+  const wide = useWide();
+
   return (
-    <View style={[styles.method, !first && styles.rule]}>
+    <View
+      style={[styles.method, wide && styles.wideMethod, !first && styles.rule]}
+    >
       <View style={styles.name}>
-        <Text style={styles.methodName}>{name}</Text>
+        <Text style={[styles.methodName, wide && styles.wideName]}>{name}</Text>
         {detail != null && (
-          <Text numberOfLines={1} style={styles.address}>
+          <Text
+            numberOfLines={1}
+            style={[styles.address, wide && styles.wideAddress]}
+          >
             {detail}
           </Text>
         )}
@@ -75,6 +83,18 @@ export function MethodButton({
 }) {
   const t = useTranslations();
   const provider = useMethodName()(method);
+  const wide = useWide();
+  // On the website LINK is as big as CHANGE.
+  const size =
+    action === "link"
+      ? {
+          button: accountStyles.wideChange,
+          label: accountStyles.wideChangeLabel,
+        }
+      : {
+          button: accountStyles.wideMethod,
+          label: accountStyles.wideMethodLabel,
+        };
 
   return (
     <PixelButton
@@ -87,9 +107,10 @@ export function MethodButton({
       }
       disabled={disabled}
       onPress={onPress}
-      style={accountStyles.outlined}
+      style={[accountStyles.outlined, wide && size.button]}
+      hoverStyle={accountStyles.outlinedHover}
       hitSlop={SLOP_44}
-      labelStyle={accountStyles.outlinedLabel}
+      labelStyle={[accountStyles.outlinedLabel, wide && size.label]}
     />
   );
 }
@@ -133,6 +154,7 @@ export function LoadFailedLine({ onRetry }: { onRetry: () => void }) {
           label={t("wordbook.retry")}
           onPress={onRetry}
           style={accountStyles.outlined}
+          hoverStyle={accountStyles.outlinedHover}
           hitSlop={SLOP_44}
           labelStyle={accountStyles.outlinedLabel}
         />
@@ -149,6 +171,7 @@ const styles = StyleSheet.create({
     gap: 12,
     minHeight: 52,
   },
+  wideMethod: { minHeight: 46.4 },
   rule: { borderTopWidth: 2, borderTopColor: colors.track },
   name: { flex: 1, flexShrink: 1 },
   methodName: {
@@ -157,6 +180,8 @@ const styles = StyleSheet.create({
     letterSpacing: 1,
     color: colors.ink,
   },
+  wideName: { fontSize: 14.4 },
+  wideAddress: { fontSize: 12 },
   address: { fontFamily: fonts.words, fontSize: 13, color: colors.muted },
   linked: { flexDirection: "row", alignItems: "center", gap: 6 },
   linkedText: {
