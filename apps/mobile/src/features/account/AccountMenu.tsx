@@ -1,10 +1,10 @@
-import { useQueryClient } from "@tanstack/react-query";
 import { type Href, useRouter } from "expo-router";
 import { useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { FeedbackRow } from "@/features/feedback/FeedbackRow";
+import { useDropReads } from "@/features/offline-play/useOfflinePlay";
 import { PremiumRow } from "@/features/premium/PremiumRow";
 import { colors, fonts } from "@/theme/theme";
 
@@ -13,6 +13,7 @@ import { AccountInitial } from "./AccountInitial";
 import { authClient } from "./authClient";
 import { AccountRow, DailyRow, LanguageRow, WordbookRow } from "./MenuRows";
 import { menuStyles } from "./menuStyles";
+import { signOut } from "./signOut";
 import { SoundMenuRow } from "./SoundMenuRow";
 
 /**
@@ -38,7 +39,7 @@ export function AccountMenu({
 }) {
   const t = useTranslations();
   const router = useRouter();
-  const queryClient = useQueryClient();
+  const dropReads = useDropReads();
   const [signOutFailed, setSignOutFailed] = useState(false);
 
   const open = (href: Href) => () => {
@@ -46,23 +47,16 @@ export function AccountMenu({
     router.push(href);
   };
 
-  const signOut = async () => {
-    try {
-      // Better Auth reports a refused sign-out in `error`, not by throwing.
-      const { error } = await authClient.signOut();
+  const leave = async () => {
+    // The session ends on the phone either way: the protected routes land on
+    // sign-in and drop the hub from the back stack. The menu is still here to
+    // say it failed only when the phone couldn't end it.
+    const done = await signOut(dropReads, () => authClient.signOut());
 
-      setSignOutFailed(error != null);
+    setSignOutFailed(!done);
 
-      if (!error) {
-        // Nothing the account read stays in the app. The protected routes
-        // open sign-in and drop the hub from the back stack. Not `clear()`,
-        // which would also drop a daily reminder change still waiting to run.
-        queryClient.removeQueries();
-        onClose();
-      }
-    } catch {
-      // Offline: still signed in, and the menu says so.
-      setSignOutFailed(true);
+    if (done) {
+      onClose();
     }
   };
 
@@ -89,7 +83,7 @@ export function AccountMenu({
       )}
       <Pressable
         accessibilityRole="button"
-        onPress={() => void signOut()}
+        onPress={() => void leave()}
         style={[menuStyles.row, styles.last]}
       >
         <Text style={[menuStyles.rowName, styles.signOut]}>

@@ -12,6 +12,7 @@ import { AreaHeader } from "@/components/AreaHeader";
 import { Screen } from "@/components/Screen";
 import { TextLink } from "@/components/ui/TextLink";
 import { API_URL } from "@/features/account/authClient";
+import { unanswered } from "@/features/account/readLimit";
 import { colors } from "@/theme/theme";
 
 import { PremiumList } from "./PremiumList";
@@ -93,9 +94,9 @@ function PremiumBoards({ premium }: { premium: Premium }) {
  */
 export function PremiumPage() {
   const t = useTranslations("premium");
-  const { data: premium, isError } = usePremium();
+  const { data: premium, isError, isPaused } = usePremium();
 
-  if (premium ? !premium.onSale : isError) {
+  if (premium ? !premium.onSale : unanswered({ isError, isPaused })) {
     return <Redirect href="/" />;
   }
 

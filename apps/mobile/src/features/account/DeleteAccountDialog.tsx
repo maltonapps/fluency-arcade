@@ -2,7 +2,6 @@ import {
   type FreshSessionFailure,
   freshSessionFailureOf,
 } from "@fluency-arcade/core/features/account/freshSession";
-import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { StyleSheet, Text, useWindowDimensions, View } from "react-native";
 import { useTranslations } from "use-intl";
@@ -10,6 +9,8 @@ import { useTranslations } from "use-intl";
 import { PixelButton } from "@/components/ui/PixelButton";
 import { PixelDialog } from "@/components/ui/PixelDialog";
 import { Stik } from "@/features/coach/Stik";
+import { useDropReads } from "@/features/offline-play/useOfflinePlay";
+import { useSettings } from "@/features/settings/SettingsProvider";
 import { isNarrow } from "@/lib/narrowText";
 import { SLOP_44 } from "@/lib/tapSlop";
 import { useInFlight } from "@/lib/useInFlight";
@@ -29,7 +30,9 @@ import { authClient } from "./authClient";
 export function DeleteAccountDialog({ onClose }: { onClose: () => void }) {
   const t = useTranslations();
   const { width, fontScale } = useWindowDimensions();
-  const queryClient = useQueryClient();
+  const dropReads = useDropReads();
+  const { setOfflinePlay } = useSettings();
+  const accountId = authClient.useSession().data?.user.id;
   const { busy, start, stop } = useInFlight<true>();
   const [failure, setFailure] = useState<FreshSessionFailure | null>(null);
 
@@ -55,8 +58,12 @@ export function DeleteAccountDialog({ onClose }: { onClose: () => void }) {
       stop();
       setFailure(result);
     } else {
-      // As signing out does.
-      queryClient.removeQueries();
+      // As signing out does, and the phone forgets the account had OFFLINE PLAY on.
+      await dropReads();
+
+      if (accountId != null) {
+        setOfflinePlay(accountId, false);
+      }
     }
   };
 

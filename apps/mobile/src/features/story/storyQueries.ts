@@ -16,6 +16,8 @@ export const scenesQuery = (packId: string) =>
   queryOptions({
     queryKey: ["scenes", packId],
     queryFn: (): Promise<Scene[]> => loadScenes(packId),
+    // From the app itself: no connection to wait for.
+    networkMode: "always",
     staleTime: Infinity,
   });
 

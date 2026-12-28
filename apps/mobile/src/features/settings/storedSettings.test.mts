@@ -42,6 +42,7 @@ const NONE = {
   studyType: null,
   studyBoth: null,
   reminder: null,
+  offlinePlay: null,
 };
 
 describe("parseSettings", () => {
@@ -62,6 +63,7 @@ describe("parseSettings", () => {
       studyType: "flashcards",
       studyBoth: "one",
       reminder: "off",
+      offlinePlay: [],
     });
   });
 
@@ -79,12 +81,14 @@ describe("parseSettings", () => {
       studyType: "gap-guard",
       studyBoth: "both",
       reminder: "on",
+      offlinePlay: ["a1", "a2"],
     };
 
     assert.deepEqual(
       parseSettings({
         ...stored,
         levelNudges: "3",
+        offlinePlay: "a1,a2",
         wordLevel: "2",
         ownDifficulty: {
           ...stored.ownDifficulty,
@@ -113,6 +117,17 @@ describe("parseSettings", () => {
 
     assert.equal(direction, "toTarget");
     assert.equal(studyDirection, "toBase");
+  });
+
+  it("has OFFLINE PLAY on for no account until one turns it on", () => {
+    assert.deepEqual(
+      parseSettings({ ...NONE, offlinePlay: "" }).offlinePlay,
+      [],
+    );
+    assert.deepEqual(
+      parseSettings({ ...NONE, offlinePlay: "a1" }).offlinePlay,
+      ["a1"],
+    );
   });
 
   it("keeps the daily reminder off unless it was turned on", () => {

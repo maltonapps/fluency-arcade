@@ -20,6 +20,8 @@ export function useTrainingRun(packId: string) {
   const inFlight = useInFlight<true>();
   const dealing = useMutation({
     mutationFn: () => startTraining(packId, wordLevel),
+    // With no connection it fails at once, not once there is one.
+    networkMode: "always",
   });
 
   const start = () => {
