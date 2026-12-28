@@ -12,7 +12,7 @@ import { PackFlag } from "./PackFlag";
 export const LIFT = 6;
 
 /** The names under a tile's flag: the language's own, and its name in English. */
-function Plate({
+function Names({
   target,
   wide,
   on,
@@ -22,9 +22,7 @@ function Plate({
   on: boolean;
 }) {
   return (
-    <View
-      style={wide && [styles.plate, { height: wide.plate, gap: wide.plateGap }]}
-    >
+    <>
       <Text
         {...langProps(target.code)}
         numberOfLines={1}
@@ -54,7 +52,7 @@ function Plate({
       >
         {target.name.toUpperCase()}
       </Text>
-    </View>
+    </>
   );
 }
 
@@ -107,7 +105,15 @@ export function PackTile({
               <PackFlag flag={flag} width={width - 2 * BORDER} />
             </View>
           </View>
-          <Plate target={target} wide={wide} on={on} />
+          {wide ? (
+            <View
+              style={[styles.plate, { height: wide.plate, gap: wide.plateGap }]}
+            >
+              <Names target={target} wide={wide} on={on} />
+            </View>
+          ) : (
+            <Names target={target} wide={null} on={on} />
+          )}
         </>
       )}
     </Pressable>
