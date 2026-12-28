@@ -122,6 +122,21 @@ describe("studyBoard", () => {
     assert.deepEqual(greyed(drill.choices.direction), ["both"]);
   });
 
+  it("puts a drill back on the last single way picked, not the first one", () => {
+    const board = studyBoard(
+      state({
+        shelf: shelfOf({ toTarget: 5, toBase: 12 }),
+        both: true,
+        storedType: "word-strike",
+        remembered: "toTarget",
+        wayPicked: true,
+      }),
+    );
+
+    assert.equal(board.choice.direction, "toTarget");
+    assert.deepEqual(greyed(board.choices.direction), ["both"]);
+  });
+
   it("plays Flashcards when the deck has too few words for the drill", () => {
     const board = studyBoard(
       state({ set: "new", difficulty: "hard", storedType: "gap-guard" }),

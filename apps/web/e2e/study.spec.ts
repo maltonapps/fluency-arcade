@@ -15,11 +15,9 @@ import {
 import { expectHydrated } from "./fixtures/hydration";
 import { test } from "./fixtures/signedIn";
 import {
-  choice,
   expectOption,
   openStudy,
   option,
-  optionLine,
   pickOption,
   sizeSlider,
   startStudy,
@@ -43,7 +41,7 @@ import { openWordbook, practise } from "./fixtures/wordbook";
  * `account-only.spec.ts` and `studyMissed.spec.ts`.
  */
 
-const { deck, direction, level, topic, type } = en.study.board;
+const { deck, direction, topic, type } = en.study.board;
 
 /** Flip the card shown with Space, check its answer, and rate it by its number key. */
 async function flipAndRate(page: Page, target: string, key: string) {
@@ -359,25 +357,6 @@ test("a SOLID deck studied as Word Strike plays its practice duel on its SOLID i
   );
 });
 
-test("TYPE greys the drills a deck has too few words for, DECK its empty decks", async ({
-  page,
-  signedIn,
-}) => {
-  const missed = WORDS.slice(0, PRACTICE_MIN_MISSED - 1);
-
-  await seedHistory(signedIn.id, [
-    { daysAgo: 1, rounds: missed.map((w) => wrong(w)) },
-  ]);
-  await openDue(page);
-  await expectOption(page, deck, en.study.sets.due);
-  await expectOption(page, type, "FLASHCARDS");
-  await expect(choice(page, type, "FLASHCARDS")).toBeEnabled();
-  await expect(choice(page, type, "WORD STRIKE")).toBeDisabled();
-  await expect(choice(page, deck, en.study.sets.new)).toBeEnabled();
-  await expect(choice(page, deck, en.study.sets.solid)).toBeDisabled();
-  await expect(startStudy(page, missed.length)).toBeVisible();
-});
-
 test("the Wordbook's PRACTISE opens study mode on DUE and BOTH, and a drill plays in the way it counted", async ({
   page,
   signedIn,
@@ -508,38 +487,6 @@ test("a DUE deck studied as Gap Guard deals only its words with a gap sentence, 
   await expect(startStudy(page, sentenced.length)).toBeVisible();
 });
 
-test("TYPE greys a sentence drill a deck has too few words with a sentence for", async ({
-  page,
-  signedIn,
-}) => {
-  const sentenced = withGap.slice(0, PRACTICE_MIN_MISSED - 1);
-  const missed = [...sentenced, ...withoutGap.slice(0, 4)];
-
-  await seedHistory(signedIn.id, [
-    { daysAgo: 1, rounds: missed.map((w) => wrong(w)) },
-  ]);
-  await openDue(page);
-  await expect(choice(page, type, "MATCHING PAIRS")).toBeEnabled();
-  await expect(choice(page, type, "GAP GUARD")).toBeDisabled();
-});
-
-test("BOTH is Flashcards only: a drill puts DIRECTION back on its last single way, and greys BOTH", async ({
-  page,
-  signedIn,
-}) => {
-  const missed = WORDS.slice(0, PRACTICE_MIN_MISSED);
-
-  await seedHistory(signedIn.id, [
-    { daysAgo: 1, rounds: missed.map((w) => wrong(w)) },
-  ]);
-  await openDue(page);
-  await pickOption(page, direction, en.study.board.both);
-  await pickOption(page, type, "WORD STRIKE");
-  await expectOption(page, direction, TO_TARGET);
-  await expect(choice(page, direction, en.study.board.both)).toBeDisabled();
-  await pickOption(page, direction, TO_BASE);
-});
-
 test("a BOTH session asks each card in the way it's due, and empties DUE both ways", async ({
   page,
   signedIn,
@@ -590,31 +537,6 @@ test("a BOTH session asks each card in the way it's due, and empties DUE both wa
   await expect(end).toContainText(t("study.end.studied", { n: 2 }));
   await end.getByRole("button", { name: en.study.end.back }).click();
   await expect(page.getByText(en.study.board.nothing)).toBeVisible();
-});
-
-test("LEVEL shows only for NEW WORDS, as the last row, and picks their difficulty", async ({
-  page,
-  signedIn,
-}) => {
-  await seedHistory(signedIn.id, [
-    { daysAgo: 1, rounds: [wrong(WORDS[0]), wrong(WORDS[1])] },
-  ]);
-  await openStudy(page);
-  await expectOption(page, deck, en.study.sets.due);
-  await expect(option(page, level)).toHaveCount(0);
-
-  await pickOption(page, deck, en.study.sets.new);
-  await expect(option(page, level)).toBeVisible();
-  await pickOption(page, level, en.difficulty.names.hard);
-
-  const last = await optionLine(page, level).boundingBox();
-  const above = await optionLine(page, type).boundingBox();
-
-  expect(last).not.toBeNull();
-  expect(last?.y).toBeGreaterThan(above?.y ?? Infinity);
-
-  await pickOption(page, deck, en.study.sets.due);
-  await expect(option(page, level)).toHaveCount(0);
 });
 
 test("SIZE's slider deals fewer cards", async ({ page, signedIn }) => {

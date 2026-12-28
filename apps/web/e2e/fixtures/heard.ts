@@ -4,13 +4,17 @@ import {
   type SaidPrompt,
 } from "@fluency-arcade/core/game/minigames/numbers/numberPrompts";
 import { listPacks, numberSpeller } from "@fluency-arcade/core/packs/index";
-import type { Page } from "@playwright/test";
+import { expect, type Page } from "@playwright/test";
 
-/** What the fake voice said last (the guest fixture keeps it in `window.e2eSpoken`). */
+/**
+ * What the fake voice said last (the guest fixture keeps it in
+ * `window.e2eSpoken`), "" before it says anything. The blank a first press
+ * says to unlock speech (`speechUnlock.ts`) isn't a saying.
+ */
 export const lastSaid = (page: Page) =>
   page.evaluate(() =>
     "e2eSpoken" in window && Array.isArray(window.e2eSpoken)
-      ? String(window.e2eSpoken.at(-1))
+      ? String(window.e2eSpoken.filter((s) => String(s).trim()).at(-1) ?? "")
       : "",
   );
 
@@ -92,9 +96,12 @@ const SPELLED = spelledDigits();
 /**
  * The digits of the prompt said last: a pack with a number spelling writes
  * each prompt out in words (las tres y cuarenta y cinco de la tarde, 1545;
- * 午後三時四十五分, 1545); a pack heard only says a time 15:45.
+ * 午後三時四十五分, 1545); a pack heard only says a time 15:45. Waits for the
+ * first prompt: the boxes can be typed in just before it is said.
  */
 export async function numberDigits(page: Page): Promise<string> {
+  await expect.poll(() => lastSaid(page)).not.toBe("");
+
   const said = await lastSaid(page);
   const spelled = SPELLED.get(said);
 
