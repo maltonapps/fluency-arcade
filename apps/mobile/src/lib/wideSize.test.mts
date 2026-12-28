@@ -6,7 +6,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { boardRoom, fluid, wideSize } from "./wideSize.ts";
+import { boardRoom, fluid, pageRoom, wideSize } from "./wideSize.ts";
 
 describe("wideSize", () => {
   it("is null under 600 wide, where a phone's layout stays", () => {
@@ -113,5 +113,28 @@ describe("boardRoom", () => {
 
   it("is the window's in one narrower than that", () => {
     assert.equal(boardRoom(duelIn(700, 600)), 652);
+  });
+});
+
+describe("pageRoom", () => {
+  const menuIn = (width: number, height: number) =>
+    wideSize(width, height, "menu") ?? assert.fail("too narrow");
+
+  it("is a menu page's widest inside its margins", () => {
+    const wide = menuIn(2560, 1440);
+
+    assert.equal(
+      pageRoom(wide),
+      wide.frame.maxWidth - 2 * wide.frame.paddingHorizontal,
+    );
+  });
+
+  it("is the window's, before the step, in one narrower than that", () => {
+    const wide = menuIn(1280, 800);
+
+    assert.equal(
+      pageRoom(wide),
+      1280 / 1.25 - 2 * wide.frame.paddingHorizontal,
+    );
   });
 });

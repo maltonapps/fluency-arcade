@@ -24,9 +24,16 @@ function ownedElsewhere(e: KeyboardEvent) {
 /**
  * Runs `onPress` when `key` is pressed while `enabled`, unless the press
  * belongs to something else (the browser's own shortcuts, typing, an open
- * dialog). Only on the screen shown: the stack keeps the ones under it.
+ * dialog). Only on the screen shown: the stack keeps the ones under it. An
+ * `inner` part's key goes before the same key of the page around it (SKIP's
+ * Escape before BACK's).
  */
-export function useKey(key: string, onPress: () => void, enabled = true) {
+export function useKey(
+  key: string,
+  onPress: () => void,
+  enabled = true,
+  inner = false,
+) {
   const listens = useIsFocused() && enabled;
   const press = useEffectEvent(onPress);
 
@@ -44,8 +51,12 @@ export function useKey(key: string, onPress: () => void, enabled = true) {
       }
     };
 
-    window.addEventListener("keydown", onKey);
+    // The document hears a key before the window does.
+    const on: EventTarget = inner ? document : window;
+    const listener = onKey as EventListener;
 
-    return () => window.removeEventListener("keydown", onKey);
-  }, [listens, key]);
+    on.addEventListener("keydown", listener);
+
+    return () => on.removeEventListener("keydown", listener);
+  }, [listens, key, inner]);
 }

@@ -135,6 +135,9 @@ export const fluid = (
   wide: Wide,
 ) => Math.max(least, Math.min(vw * wide.vw, most));
 
+/** The width inside a page's margins, before the step. */
+export const pageRoom = ({ vw, frame }: Wide) =>
+  Math.min(100 * vw, frame.maxWidth) - 2 * frame.paddingHorizontal;
+
 /** The width inside a board's edges, before the step. */
-export const boardRoom = ({ vw, frame }: Wide) =>
-  Math.min(100 * vw, frame.maxWidth) - 2 * frame.paddingHorizontal - EDGES;
+export const boardRoom = (wide: Wide) => pageRoom(wide) - EDGES;
