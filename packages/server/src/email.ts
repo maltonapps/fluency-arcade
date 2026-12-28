@@ -12,10 +12,9 @@ const FROM = `${GAME_NAME} <hello@fluencyarcade.com>`;
  * Sends one short, plain email with one link, through Resend. With no
  * `RESEND_API_KEY` (local, CI, demos, previews) it logs the link instead,
  * so tests and demos never send real email. The production deployment
- * without a key throws instead, naming neither the link nor the address:
- * on today's site the player sees it didn't work rather than waiting for an
- * email. The API sends after it has answered (ADR 0046), so there it is
- * only reported.
+ * without a key throws instead, naming neither the link nor the address.
+ * Better Auth logs what it throws and answers the player as if it was sent,
+ * so only our error reports tell.
  */
 async function sendEmail(kind: EmailKind, to: string, link: string) {
   const key = process.env.RESEND_API_KEY;

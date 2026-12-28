@@ -14,7 +14,7 @@ Three clients need the same server: the new website, the game app in a browser a
 
 **The website comes in by its own way.** Its Worker reads the API for signed-in players, so without more every player would count as one visitor. It reaches the API through a service binding to the entrance `Website` (`src/index.ts`), which has no address on the internet, and passes the player's address on in `x-visitor-address`. Only that entrance reads the header. Everyone else is counted by `cf-connecting-ip`, which Cloudflare writes itself.
 
-**What an answer doesn't wait for is finished after it.** Better Auth's emails go out through Cloudflare's `waitUntil`. So an email that can't be sent no longer shows the player an error: it is reported instead.
+**What an answer doesn't wait for is finished after it.** Better Auth's emails go out through Cloudflare's `waitUntil`. An email that can't be sent is reported, and the player isn't told, as on today's site: Better Auth logs the error in both.
 
 **Without its other live settings the Worker is a test copy.** The code still reads Vercel's own two variables for "is this the live site" and the site's address (`packages/server/src/config/deployment.ts`). A Worker has neither, so it never takes itself for the live site: with no `RESEND_API_KEY` it logs an email's link instead of sending it. Naming them for Cloudflare comes with the deployment (#1522). With no `SENTRY_DSN` errors reach only the Worker's own log (ADR 0020).
 
