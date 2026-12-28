@@ -28,7 +28,7 @@ const MARK_COLOR: Record<ChoiceMark, string> = {
  * red with a cross, the right answer shown beside it teal with a tick. Its word is shrunk to one line
  * (two with a reading) unless `fitted`, set to a size worked out to fit
  * (Dance-off's EASY), which wraps only between words. As tall as an
- * answer box (#1306).
+ * answer box (#1306). `barred` greys one that can't be picked.
  */
 export function ChoiceButton({
   t,
@@ -36,6 +36,7 @@ export function ChoiceButton({
   disabled,
   onPress,
   fitted = false,
+  barred = false,
   style,
   textStyle,
 }: {
@@ -44,6 +45,7 @@ export function ChoiceButton({
   disabled: boolean;
   onPress: () => void;
   fitted?: boolean;
+  barred?: boolean;
   style?: StyleProp<ViewStyle>;
   textStyle?: StyleProp<TextStyle>;
 }) {
@@ -59,6 +61,7 @@ export function ChoiceButton({
         styles.choice,
         { minHeight: height },
         style,
+        barred && styles.barred,
         mark && { backgroundColor: MARK_COLOR[mark] },
         pressed && styles.pressed,
       ]}
@@ -69,7 +72,12 @@ export function ChoiceButton({
         t={t}
         numberOfLines={fitted ? undefined : t.reading == null ? 1 : 2}
         adjustsFontSizeToFit={!fitted}
-        style={[styles.text, textStyle, mark === "wrong" && styles.struck]}
+        style={[
+          styles.text,
+          textStyle,
+          barred && styles.barredText,
+          mark === "wrong" && styles.struck,
+        ]}
       />
       {(mark === "wrong" || mark === "reveal") && (
         <View style={styles.badge}>
@@ -99,6 +107,12 @@ const styles = StyleSheet.create({
   },
   pressed: { transform: [{ translateX: 2 }, { translateY: 2 }] },
   text: { fontSize: 24, color: colors.ink, textAlign: "center" },
+  // As a disabled ALL GOOD (the web's `.choiceBarred`).
+  barred: {
+    backgroundColor: colors.line,
+    boxShadow: pixelShadow(4, colors.muted),
+  },
+  barredText: { color: colors.muted },
   struck: { textDecorationLine: "line-through" },
   // On the corner, over the border and the gaps around it: 4 points in from the top, short of the word, and 4 out at the side, all the room Dance-off's strip has.
   badge: {

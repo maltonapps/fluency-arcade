@@ -2,7 +2,7 @@ import type { DuelState } from "@fluency-arcade/core/game/duel";
 import { feedbackBandContent } from "@fluency-arcade/core/game/feedbackBandContent";
 import { langText } from "@fluency-arcade/core/game/types";
 import type { PackShell } from "@fluency-arcade/core/packs/types";
-import { type ReactNode, useState } from "react";
+import { type ComponentProps, type ReactNode, useState } from "react";
 import { Animated, StyleSheet, Text } from "react-native";
 import { useTranslations } from "use-intl";
 
@@ -12,6 +12,8 @@ import { useAnnounce } from "@/lib/useAnnounce";
 import { useReduceMotion } from "@/lib/useReduceMotion";
 import { useSpriteClock } from "@/lib/useSpriteClock";
 import { BORDER, colors, fonts } from "@/theme/theme";
+
+import { COVER, coverFont } from "./coverFont";
 
 const TONE = {
   right: colors.player,
@@ -29,9 +31,12 @@ const TONE = {
 export function FeedbackBand({
   state,
   pack,
+  cover,
 }: {
   state: DuelState;
   pack: PackShell;
+  /** The size of the answer row the band covers whole, its label over a word that may be a whole sentence (Red pen). */
+  cover?: { width: number; height: number };
 }) {
   const t = useTranslations();
   const band = feedbackBandContent(state, t);
@@ -53,9 +58,21 @@ export function FeedbackBand({
   }
 
   return (
-    <SlideIn key={`${state.phase}-${state.fxKey}`} color={TONE[band.tone]}>
-      <Text style={styles.label}>{band.label}</Text>
-      {word && (
+    <SlideIn
+      key={`${state.phase}-${state.fxKey}`}
+      color={TONE[band.tone]}
+      cover={cover}
+    >
+      <Text
+        allowFontScaling={!cover}
+        style={[styles.label, cover && styles.coverLabel]}
+      >
+        {band.label}
+      </Text>
+      {word && cover && (
+        <CoverWord t={{ ...word, reading: undefined }} cover={cover} />
+      )}
+      {word && !cover && (
         <LangText
           t={{ ...word, reading: undefined }}
           numberOfLines={1}
@@ -67,14 +84,41 @@ export function FeedbackBand({
   );
 }
 
+/** A covering band's word, at the size that keeps it whole. */
+function CoverWord({
+  t,
+  cover,
+}: {
+  t: ComponentProps<typeof LangText>["t"];
+  cover: { width: number; height: number };
+}) {
+  const font = coverFont(t.text, cover);
+
+  return (
+    <LangText
+      t={t}
+      allowFontScaling={false}
+      style={[styles.coverWord, { fontSize: font, lineHeight: font * 1.2 }]}
+    />
+  );
+}
+
 /** The web's `bandIn`: 160 ms, up from its own height below in 2 steps. */
 const BAND_IN = { ms: 160, ...keyframes([0, 1], 2) };
 
 /** The band itself, mounted afresh for each outcome; still with Reduce Motion. */
-function SlideIn({ color, children }: { color: string; children: ReactNode }) {
+function SlideIn({
+  color,
+  cover,
+  children,
+}: {
+  color: string;
+  cover: { height: number } | undefined;
+  children: ReactNode;
+}) {
   const still = useReduceMotion();
   // Its own height once laid out; the band's least until then.
-  const [height, setHeight] = useState(styles.band.minHeight);
+  const [height, setHeight] = useState(cover?.height ?? styles.band.minHeight);
   const clock = useSpriteClock({
     ms: BAND_IN.ms,
     easing: BAND_IN.easing,
@@ -94,6 +138,7 @@ function SlideIn({ color, children }: { color: string; children: ReactNode }) {
       onLayout={(e) => setHeight(e.nativeEvent.layout.height)}
       style={[
         styles.band,
+        cover && styles.cover,
         { backgroundColor: color },
         { transform: [{ translateY }] },
       ]}
@@ -127,5 +172,16 @@ const styles = StyleSheet.create({
     letterSpacing: 2,
     color: colors.ink,
   },
+  cover: {
+    top: 0,
+    flexDirection: "column",
+    flexWrap: "nowrap",
+    rowGap: COVER.gap,
+    paddingHorizontal: COVER.padX,
+    paddingVertical: COVER.padY,
+    borderTopWidth: 0,
+  },
+  coverLabel: { lineHeight: COVER.label },
+  coverWord: { color: colors.ink, textAlign: "center" },
   word: { flexShrink: 1, fontSize: 26, color: colors.ink },
 });

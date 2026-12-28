@@ -75,7 +75,7 @@ function Table({
         />
       </View>
       {rows ? (
-        <Rows key={by} {...shared} rows={rows} />
+        <Rows key={`${window}:${by}`} {...shared} rows={rows} />
       ) : failed ? (
         <LoadFailed text={t("progressPage.loadFailed")} onRetry={failed} />
       ) : (

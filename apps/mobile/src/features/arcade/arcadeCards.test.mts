@@ -19,6 +19,7 @@ describe("arcadeRoute", () => {
   it("opens a game's own route, or the minigame's ready screen", () => {
     assert.equal(arcadeRoute("wordbies"), "/wordbies");
     assert.equal(arcadeRoute("road-signs"), "/road-signs");
+    assert.equal(arcadeRoute("red-pen"), "/red-pen");
     assert.equal(arcadeRoute("typing-race"), "/play/typing-race");
     assert.equal(arcadeRoute("listening"), "/play/listening");
     assert.equal(arcadeRoute("numbers"), "/play/numbers");
@@ -48,6 +49,13 @@ describe("cardText", () => {
     assert.deepEqual(cardText(t, "road-signs"), [
       "roadSigns.title",
       "arcadePage.lines.road-signs",
+    ]);
+  });
+
+  it("names Red pen's card, with the web's line (#1453)", () => {
+    assert.deepEqual(cardText(t, "red-pen"), [
+      "redPen.title",
+      "arcadePage.lines.red-pen",
     ]);
   });
 

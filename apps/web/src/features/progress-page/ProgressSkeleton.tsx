@@ -1,15 +1,11 @@
-import type { ShownBreakdown } from "@fluency-arcade/core/features/progress-page/breakdown";
-import {
-  type OfferedRows,
-  offeredRows,
-} from "@fluency-arcade/core/features/progress-page/offeredRows";
+import { offeredRows } from "@fluency-arcade/core/features/progress-page/offeredRows";
 import type { ProgressWindow } from "@fluency-arcade/core/features/progress-page/progressSeries";
 import { getPackShell, loadPack } from "@fluency-arcade/core/packs/index";
-import type { PackShell } from "@fluency-arcade/core/packs/types";
 import { getTranslations } from "next-intl/server";
 import type { ComponentProps } from "react";
 
 import { shownPackId } from "../language/packCookie";
+import { BreakdownCards } from "./BreakdownCards";
 import { BreakdownTable } from "./BreakdownTable";
 import { FindingsSkeleton } from "./FindingsSkeleton";
 import { ProgressFigures } from "./ProgressFigures";
@@ -18,43 +14,36 @@ import { ProgressLanes } from "./ProgressLanes";
 import styles from "../duel/game.module.css";
 import p from "./progress.module.css";
 
-/**
- * BREAKDOWN while it loads: every name in place, the figures flat blocks. Under the page's shell skeleton, which
- * has the one status line, `status` is false.
- */
-export async function BreakdownSkeleton({
-  window,
-  by,
-  pack,
-  offered,
-  status = true,
-}: {
-  window: ProgressWindow;
-  by: ShownBreakdown;
-  pack: PackShell;
-  /** The pack's offered topics and grammar points, as the loaded table has them. */
-  offered: OfferedRows;
-  status?: boolean;
-}) {
+/** BREAKDOWN's cards while they load, under its live switch: every name in place, the figures flat blocks. */
+export async function CardsSkeleton(
+  props: Omit<ComponentProps<typeof BreakdownCards>, "rows">,
+) {
   const t = await getTranslations();
 
   return (
     <>
-      {status && (
-        <p className={styles.srOnly} role="status">
-          {t("progressPage.loading")}
-        </p>
-      )}
+      <p className={styles.srOnly} role="status">
+        {t("progressPage.loading")}
+      </p>
       <div className={p.skeleton} inert>
-        <BreakdownTable
-          window={window}
-          by={by}
-          pack={pack}
-          offered={offered}
-          rows={null}
-        />
+        <BreakdownCards {...props} rows={null} />
       </div>
     </>
+  );
+}
+
+/** The whole of BREAKDOWN, its switch too, while the findings over it load, under `FiguresSkeleton`'s status line. */
+export function BreakdownSkeleton(
+  props: Omit<ComponentProps<typeof BreakdownCards>, "rows">,
+) {
+  const { window, by, offered } = props;
+
+  return (
+    <div className={p.skeleton} inert>
+      <BreakdownTable window={window} by={by} offered={offered}>
+        <BreakdownCards {...props} rows={null} />
+      </BreakdownTable>
+    </div>
   );
 }
 
@@ -126,7 +115,6 @@ export async function ProgressShell({ onSale }: { onSale: boolean }) {
             by="skill"
             pack={pack}
             offered={{ ...offeredRows(await loadPack(packId)), groups: [] }}
-            status={false}
           />
         </>
       )}
