@@ -66,7 +66,8 @@ export function PenTile({
         styles.tile,
         { height: tileHeight },
         fixing && styles.fixing,
-        pressed && styles.pressed,
+        // Judged while still held, it is back up: its ring and cross sit on it.
+        pressed && live && styles.pressed,
       ]}
     >
       <LangText
