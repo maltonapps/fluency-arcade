@@ -26,10 +26,10 @@ const NOTHING = () => {};
  * drill pick: right or wrong shows, then the next round (or at once, on
  * `next`). The pick that ends the drill counts the lesson as done, and sends
  * an account the lesson and its rounds, for its word history; a guest's
- * lesson stays in this browser and the rounds go nowhere. On a round that picks a word, the word is said once picked, where
- * a voice for the language is known. Leaving the page keeps nothing: Next
- * keeps a page's state while it is hidden, so the lesson goes back to its
- * first step as it hides.
+ * lesson stays in this browser and the rounds go nowhere. On a round that
+ * picks a word, the word is said once picked, where a voice for the language
+ * is known. Leaving the page keeps nothing: Next keeps a page's state while it
+ * is hidden, so the lesson goes back to its first step as it hides.
  */
 export function useLesson(
   pack: PackShell,
