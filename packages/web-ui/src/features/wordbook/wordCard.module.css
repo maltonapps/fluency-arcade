@@ -1,0 +1,341 @@
+/* An opened Wordbook row's word card (round 55, M3 · final): white, inside
+   the row's lavender frame (`.details` in wordbook.module.css). */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: calc(16px * var(--s));
+  padding: calc(18px * var(--s)) calc(20px * var(--s)) calc(22px * var(--s));
+  color: var(--ink);
+  background: #fff;
+  border: 2px solid var(--line);
+}
+
+/* The recall chance beside the four facts; stacked on phones. */
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: calc(32px * var(--s));
+  align-items: end;
+  padding: 6px 0 2px;
+}
+
+.lead {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.tag {
+  padding: 3px 10px;
+  font-size: calc(12px * var(--s));
+  font-weight: 700;
+  letter-spacing: 2px;
+  border: 2px solid var(--ink);
+}
+
+.tagDue {
+  color: var(--board);
+  background: var(--wrong-ink);
+}
+
+.tagLearning {
+  background: var(--accent);
+}
+
+.tagNew {
+  background: var(--line);
+}
+
+.tagSolid {
+  background: var(--player-pale);
+}
+
+.howWell {
+  margin-top: calc(16px * var(--s));
+  font-size: calc(12px * var(--s));
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 3px;
+}
+
+.hero {
+  margin-top: calc(10px * var(--s));
+  font-size: calc(52px * var(--s));
+  font-weight: 700;
+  line-height: 1;
+}
+
+.low {
+  color: var(--wrong-ink);
+}
+
+.chance {
+  margin-top: calc(8px * var(--s));
+  font-family: var(--font-words);
+  font-size: calc(17px * var(--s));
+  line-height: 1.3;
+}
+
+/* When it comes back: the label's WHY line under a dotted rule. */
+.back {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  align-self: stretch;
+  padding-top: calc(12px * var(--s));
+  margin: calc(14px * var(--s)) 0 0;
+  font-family: var(--font-words);
+  font-size: calc(15px * var(--s));
+  line-height: 1.3;
+  color: #4a4060;
+  border-top: 2px dotted var(--line);
+}
+
+.back svg {
+  flex: none;
+  width: calc(14px * var(--s));
+  height: calc(14px * var(--s));
+  margin-top: 2px;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+}
+
+.fact {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-left: 12px;
+  border-left: 2px solid var(--line);
+}
+
+.factLabel {
+  font-size: calc(12px * var(--s));
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 2px;
+}
+
+.factValue {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.value {
+  font-size: calc(22px * var(--s));
+  font-weight: 700;
+  line-height: 1;
+}
+
+.unit {
+  font-size: calc(13px * var(--s));
+  color: #4a4060;
+}
+
+/* ---------- BY GAME ---------- */
+
+.byGame {
+  border-top: 3px solid var(--ink);
+}
+
+/* Name and count | chart | typical speed, shared by the head and each row. */
+.byGameHead,
+.game {
+  display: grid;
+  grid-template-columns: calc(220px * var(--s)) minmax(0, 1fr) calc(
+      90px * var(--s)
+    );
+  column-gap: 16px;
+}
+
+.byGameHead {
+  padding: 8px 0 2px;
+  margin: 0;
+  font-size: calc(12px * var(--s));
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 2px;
+}
+
+.span {
+  display: flex;
+  justify-content: space-between;
+}
+
+.typicalHead {
+  text-align: right;
+}
+
+.games {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.game {
+  row-gap: 6px;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 2px solid var(--line);
+}
+
+.gameName {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.way {
+  font-family: var(--font-words);
+  font-size: calc(16px * var(--s));
+}
+
+.count {
+  font-size: calc(12px * var(--s));
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+.weak .way,
+.weak .count {
+  color: var(--wrong-ink);
+}
+
+.lockedWay {
+  color: var(--ink);
+}
+
+/* The row's speed lanes chart (`LaneChart`, 72px high). */
+.chart {
+  min-width: 0;
+}
+
+.typical {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  align-items: flex-end;
+}
+
+.typicalValue {
+  font-size: calc(20px * var(--s));
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Only on phones, where the column head is hidden. */
+.typicalLabel {
+  display: none;
+  font-size: calc(11px * var(--s));
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 2px;
+}
+
+/* The card's footer: the key (`StatsKey`), and MORE › on the right. */
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.more {
+  --focus-border: 0px;
+
+  margin-left: auto;
+  font-size: calc(12px * var(--s));
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 2px;
+  text-decoration: none;
+}
+
+.more:hover {
+  text-decoration: underline;
+}
+
+/* Both classes, so its colour wins over the locked part's in whatever order a site loads the stylesheets. */
+.more.lockedMore {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--ink);
+}
+
+/* ---------- Narrow ---------- */
+
+/* Four facts in a row run into each other below about 1100px. */
+@media (width < 1100px) {
+  /* A 2×2 grid, rules between the cells. */
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 14px;
+    border-top: 2px solid var(--line);
+  }
+
+  .fact {
+    gap: 6px;
+    padding: 10px 0;
+    border-bottom: 2px solid var(--line);
+    border-left: 0;
+  }
+
+  .fact:nth-child(even) {
+    padding-left: 14px;
+    border-left: 2px solid var(--line);
+  }
+}
+
+/* ---------- Phone ---------- */
+
+@media (width < 600px) {
+  .card {
+    gap: 14px;
+    padding: 18px 12px 22px;
+  }
+
+  .top {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  .hero {
+    font-size: 48px;
+  }
+
+  .value {
+    font-size: 20px;
+  }
+
+  /* The name and typical speed share a line, the chart full width under them. */
+  .byGameHead {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .span,
+  .typicalHead {
+    display: none;
+  }
+
+  .game {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .chart {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+
+  .typicalLabel {
+    display: block;
+  }
+}

@@ -2,11 +2,11 @@ import type { Round } from "@fluency-arcade/core/game/types";
 import { useTranslations } from "next-intl";
 import { type ReactNode, type RefObject, useRef } from "react";
 
-import { useArrowFocus } from "@/lib/useArrowFocus";
 import { useFitHeight } from "@/lib/useFitText";
 
 import { wordBreakStyle } from "@fluency-arcade/web-ui/components/LangSpan.tsx";
 import { Button } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
+import { useArrowFocus } from "@fluency-arcade/web-ui/lib/useArrowFocus.ts";
 
 import styles from "../sentence-building/sentence.module.css";
 

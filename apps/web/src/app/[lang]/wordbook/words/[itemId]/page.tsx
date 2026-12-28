@@ -18,13 +18,14 @@ import { loadStatsLock } from "@/features/premium/server/data/statsLockPage";
 import { PageFailed } from "@/features/wordbook/PageFailed";
 import { loadWordStats } from "@/features/wordbook/server/data/wordStatsPage";
 import { WordStatsCard } from "@/features/wordbook/WordStatsCard";
+import { WordStatsScreen } from "@/features/wordbook/WordStatsScreen";
+import { WordStatsSkeleton } from "@/features/wordbook/WordStatsSkeleton";
+
 import {
   listBack,
   readItemId,
   readList,
-} from "@/features/wordbook/wordStatsPageUrl";
-import { WordStatsScreen } from "@/features/wordbook/WordStatsScreen";
-import { WordStatsSkeleton } from "@/features/wordbook/WordStatsSkeleton";
+} from "@fluency-arcade/web-ui/features/wordbook/wordStatsPageUrl.ts";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations();

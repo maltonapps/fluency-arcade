@@ -45,16 +45,20 @@ export const links: LinksFunction = () => [
   },
 ];
 
-/** The language the shown route's loader names (`lang`); the default one on an error page. */
+/** The language the shown route's loader, or its layout's, names (`lang`); the default one on an error page. */
 function usePageLang(): InterfaceLang {
-  const data = useMatches().at(-1)?.loaderData;
+  for (const { loaderData } of useMatches().toReversed()) {
+    if (
+      typeof loaderData === "object" &&
+      loaderData !== null &&
+      "lang" in loaderData &&
+      isInterfaceLang(loaderData.lang)
+    ) {
+      return loaderData.lang;
+    }
+  }
 
-  return typeof data === "object" &&
-    data !== null &&
-    "lang" in data &&
-    isInterfaceLang(data.lang)
-    ? data.lang
-    : DEFAULT_INTERFACE_LANG;
+  return DEFAULT_INTERFACE_LANG;
 }
 
 /** Whether the shown page runs in the browser: its route's `handle` says `scripts`. */

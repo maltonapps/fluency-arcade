@@ -4,9 +4,8 @@ import type { ProviderId } from "@fluency-arcade/core/features/account/providers
 import { useTranslations } from "next-intl";
 import { type RefObject, useRef, useState } from "react";
 
-import { useArrowFocus } from "@/lib/useArrowFocus";
-
 import { Button } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
+import { useArrowFocus } from "@fluency-arcade/web-ui/lib/useArrowFocus.ts";
 
 import { ProviderMark } from "../../components/icons/ProviderMark";
 import { useScreenAccount } from "../../components/ScreenAccount";
