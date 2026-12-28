@@ -98,7 +98,7 @@ function StudyFor({ packId, params }: { packId: string; params: Params }) {
   );
 }
 
-/** The game a MISSED deck came from, by the name the app gives it; Letter soup and Red pen are web games (#1290, #1308), named for a link from there. */
+/** The game a MISSED deck came from, by the name the app gives it; Letter soup is a web game (#1290), named for a link from there. */
 const gameName = (
   t: ReturnType<typeof useTranslations<never>>,
   from: MissedFrom,

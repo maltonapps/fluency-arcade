@@ -110,37 +110,40 @@ function Step({ withBack, courses }: { withBack: boolean; courses: string[] }) {
           {signedIn && <PlayerLangButton style={styles.playerLang} />}
         </View>
       )}
-      {/* Scrolls only on a phone too short for every tile; centred where it fits. */}
-      <ScrollView
-        alwaysBounceVertical={false}
-        contentContainerStyle={styles.step}
-      >
-        <LogoRise />
-        <Text accessibilityRole="header" style={styles.title}>
-          {t("nav.languageHeading")}
-        </Text>
-        <View
-          accessibilityRole="radiogroup"
-          accessibilityLabel={t("nav.languagesLabel")}
-          style={styles.tiles}
+      {/* The tiles scroll on a phone too short for them, CONTINUE always whole under them; one centred group where it all fits. */}
+      <View style={styles.step}>
+        <ScrollView
+          alwaysBounceVertical={false}
+          style={styles.scroll}
+          contentContainerStyle={styles.choices}
         >
-          {courses.map((id) => (
-            <PackTile
-              key={id}
-              id={id}
-              width={tileWidth}
-              on={id === value}
-              onPick={setPicked}
-            />
-          ))}
-        </View>
+          <LogoRise />
+          <Text accessibilityRole="header" style={styles.title}>
+            {t("nav.languageHeading")}
+          </Text>
+          <View
+            accessibilityRole="radiogroup"
+            accessibilityLabel={t("nav.languagesLabel")}
+            style={styles.tiles}
+          >
+            {courses.map((id) => (
+              <PackTile
+                key={id}
+                id={id}
+                width={tileWidth}
+                on={id === value}
+                onPick={setPicked}
+              />
+            ))}
+          </View>
+        </ScrollView>
         <PixelButton
           label={t("nav.continue")}
           disabled={value == null}
           onPress={go}
           style={styles.continue}
         />
-      </ScrollView>
+      </View>
     </Screen>
   );
 }
@@ -149,13 +152,15 @@ const styles = StyleSheet.create({
   top: { flexDirection: "row" },
   back: { paddingHorizontal: 12 },
   playerLang: { marginStart: "auto" },
-  step: {
-    flexGrow: 1,
+  step: { flex: 1, alignItems: "center", justifyContent: "center" },
+  // As tall as its content, or the room there is.
+  scroll: { flexGrow: 0, alignSelf: "stretch" },
+  choices: {
     alignItems: "center",
-    justifyContent: "center",
     gap: 20,
-    // Room for CONTINUE's shadow and a gap under BACK when it scrolls.
-    paddingVertical: 12,
+    // A gap under BACK, and over CONTINUE, when it scrolls.
+    paddingTop: 12,
+    paddingBottom: 8,
   },
   title: {
     fontFamily: fonts.pixelBold,
@@ -172,5 +177,5 @@ const styles = StyleSheet.create({
     paddingRight: LIFT,
     paddingBottom: LIFT,
   },
-  continue: { minWidth: 200, marginTop: 8 },
+  continue: { minWidth: 200, marginTop: 20, marginBottom: 12 },
 });

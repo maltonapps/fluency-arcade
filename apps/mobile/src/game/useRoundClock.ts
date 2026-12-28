@@ -119,11 +119,11 @@ export function useRoundClock({
           advanceFromEffect();
         }
       },
-      holdMs(outcome, { board }),
+      holdMs(outcome, round),
     );
 
     return () => clearTimeout(t);
-  }, [phase, outcome, fxKey, board, dispatch]);
+  }, [phase, outcome, fxKey, round, dispatch]);
 
   // Countdown: one beat per number, a shorter one on GO, then the first round.
   useEffect(() => {

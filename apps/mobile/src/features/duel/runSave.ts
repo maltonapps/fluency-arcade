@@ -3,7 +3,7 @@ import type { DuelState } from "@fluency-arcade/core/game/duel";
 
 /**
  * What the app saves of an arcade run that plays by the duel's rules but
- * isn't a minigame (Road signs, #1452): `record`, the run as word history
+ * isn't a minigame (Red pen, Road signs): `record`, the run as word history
  * keeps it, its score as a possible best, and the misses its game over's
  * coach reads first.
  */

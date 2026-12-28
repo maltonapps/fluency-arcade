@@ -349,7 +349,7 @@ export const wordbiesToSave = (
 
 /**
  * The account's finished or abandoned arcade run that plays by the duel's
- * rules but isn't a minigame (Road signs, #1452): `recordOf` makes its
+ * rules but isn't a minigame (Red pen, Road signs): `recordOf` makes its
  * record for word history, and its score goes as the best under the game's own id (`gameId`)
  * when it may be one.
  */

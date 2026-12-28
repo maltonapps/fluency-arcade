@@ -9,7 +9,7 @@ import {
   type MobileMinigameId,
 } from "../../game/minigames/mobileMinigames.ts";
 
-/** Where a game's ARCADE card goes: the minigame's ready screen, or the own route of a game that isn't one (a Wordbies or Road signs run). */
+/** Where a game's ARCADE card goes: the minigame's ready screen, or the own route of a game that isn't one (a Wordbies, Red pen or Road signs run). */
 export const arcadeRoute = (
   game: AppArcadeGame,
 ):
@@ -41,6 +41,8 @@ export function cardText(
       return [t("modes.listening"), t("arcadePage.lines.listening")];
     case "numbers":
       return [t("modes.numbers"), t("arcadePage.lines.numbers")];
+    case "red-pen":
+      return [t("redPen.title"), t("arcadePage.lines.red-pen")];
     case "road-signs":
       return [t("roadSigns.title"), t("arcadePage.lines.road-signs")];
   }

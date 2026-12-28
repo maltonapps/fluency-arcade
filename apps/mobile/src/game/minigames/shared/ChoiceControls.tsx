@@ -17,7 +17,9 @@ import { ChoiceButton } from "./ChoiceButton";
  * Dance-off's EASY (#1251): options of a set height, their words at a size
  * worked out to fit, wrapping only between words; `across` sets its four
  * side by side (a tablet's). Apart from a ticket's, the options' gap is the
- * answer controls' (#1306).
+ * answer controls' (#1306). `fit`'s `widths` are the options' own, where a
+ * long word needs more of the row; `barred` is an option greyed in its place
+ * (Red pen's fix, where one is already ringed as wrong, #1453).
  */
 export function ChoiceControls({
   round,
@@ -29,12 +31,14 @@ export function ChoiceControls({
   oneRow = false,
   fit,
   across = false,
+  barred,
 }: ControlsProps & {
   column?: boolean;
   compact?: boolean;
   oneRow?: boolean;
-  fit?: { height: number; font: number };
+  fit?: { height: number; font: number; widths?: readonly number[] };
   across?: boolean;
+  barred?: string;
 }) {
   const { gap } = useAnswerSizes();
   const ticket = compact || oneRow;
@@ -46,7 +50,7 @@ export function ChoiceControls({
 
   return (
     <View style={[styles.row, !ticket && { gap }, oneRow && styles.noWrap]}>
-      {options.map((option) => (
+      {options.map((option, i) => (
         <ChoiceButton
           key={`${round.promptId}-${option}`}
           t={{
@@ -56,7 +60,8 @@ export function ChoiceControls({
             reading: waiting ? undefined : round.readings?.[option],
           }}
           mark={choiceMark(option, round, outcome)}
-          disabled={!live}
+          disabled={!live || option === barred}
+          barred={option === barred}
           onPress={() => onSubmit(option)}
           fitted={fit != null}
           style={[
@@ -65,6 +70,7 @@ export function ChoiceControls({
             compact && styles.compact,
             oneRow && styles.fourInRow,
             fit && { minHeight: fit.height },
+            fit?.widths && { flexGrow: 0, flexBasis: fit.widths[i] },
           ]}
           textStyle={[
             compact && styles.compactText,
