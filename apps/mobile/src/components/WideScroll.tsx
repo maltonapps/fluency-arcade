@@ -9,14 +9,14 @@ import {
 import type { Wide } from "@/lib/wideSize";
 
 /**
- * What scrolls on a desktop page under its bar: the whole page's width and
- * down to the window's edge, so no shadow, number tag or focus corner is cut
+ * What scrolls on a desktop page under its bar: to the window's edges, so
+ * its scrollbar is there and no shadow, number tag or focus corner is cut
  * off. Its content keeps the page's width beside a scrollbar, so a row of
  * tiles never wraps for one. `above` is how far it reaches up over the space
  * over it, for what lies outside its first row.
  */
 export function WideScroll({
-  wide: { inside, frame },
+  wide: { inside, vw, frame },
   above = 0,
   label,
   style,
@@ -28,22 +28,24 @@ export function WideScroll({
   style?: StyleProp<ViewStyle>;
   children: ReactNode;
 }) {
-  const { paddingHorizontal, paddingBottom } = frame;
+  const { paddingBottom } = frame;
+  const width = 100 * vw;
+  const side = (width - inside) / 2;
 
   return (
     <ScrollView
       accessibilityLabel={label}
       style={{
         marginTop: -above,
-        marginHorizontal: -paddingHorizontal,
+        marginHorizontal: -side,
         marginBottom: -paddingBottom,
       }}
       contentContainerStyle={[
         styles.content,
         {
-          width: inside + 2 * paddingHorizontal,
+          width,
           paddingTop: above,
-          paddingHorizontal,
+          paddingHorizontal: side,
           paddingBottom,
         },
         style,

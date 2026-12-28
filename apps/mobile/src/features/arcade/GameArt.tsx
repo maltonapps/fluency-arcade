@@ -54,6 +54,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     aspectRatio: 128 / 72,
     backgroundColor: colors.night,
+    outlineStyle: "solid",
     outlineWidth: TILE.border,
     outlineColor: colors.night,
   },
