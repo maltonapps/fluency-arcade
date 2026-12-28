@@ -5,12 +5,12 @@ import {
   isFinished,
   paintCutOffs,
 } from "@fluency-arcade/core/features/gallery/paintedCells";
+import { seenText } from "@fluency-arcade/core/features/gallery/seenPaint";
 import { useTranslations } from "next-intl";
 
 import { useMenuScreen } from "../../components/MenuScreen";
 import { Frame } from "./Frame";
 import { GalleryHead } from "./GalleryHead";
-import { seenText } from "./seenPaint";
 import { useSeenPaint } from "./useSeenPaint";
 
 import g from "./gallery.module.css";

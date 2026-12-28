@@ -1,10 +1,10 @@
 import { galleryTopics } from "@fluency-arcade/core/features/gallery/galleryTopics";
 import { paintCutOffs } from "@fluency-arcade/core/features/gallery/paintedCells";
+import { seenKey } from "@fluency-arcade/core/features/gallery/seenPaint";
 import { en } from "@fluency-arcade/core/i18n/en";
 import { loadPack } from "@fluency-arcade/core/packs/index";
 import { expect, type Page } from "@playwright/test";
 
-import { seenKey } from "../src/features/gallery/seenPaint";
 import { isGold } from "./fixtures/colour";
 import { PACK, test as guest } from "./fixtures/guest";
 import { right, seedHistory, WORDS } from "./fixtures/history";

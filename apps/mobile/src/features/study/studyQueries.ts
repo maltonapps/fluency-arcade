@@ -28,7 +28,6 @@ import { randomUUID } from "expo-crypto";
 
 import { api } from "@/features/account/api";
 import { saveGame } from "@/features/duel/accountSaves";
-import { wordbookQuery } from "@/features/wordbook/wordbookQueries";
 
 import { studyShelfKey } from "./studyShelfKey";
 
@@ -113,7 +112,7 @@ export async function saveStudy(
   session: StudySession,
   endedAt: number,
 ): Promise<boolean> {
-  const kept = await saveGame(
+  return saveGame(
     queryClient,
     { packId: meta.packId, minigameId: FLASHCARDS_ID },
     {
@@ -125,10 +124,4 @@ export async function saveStudy(
       record: studyRecordOf(randomUUID(), meta, session, endedAt),
     },
   );
-
-  if (kept) {
-    await queryClient.invalidateQueries(wordbookQuery(meta.packId));
-  }
-
-  return kept;
 }

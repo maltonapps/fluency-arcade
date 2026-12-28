@@ -1,4 +1,9 @@
 import {
+  parseSeen,
+  seenKey,
+  type SeenPaint,
+} from "@fluency-arcade/core/features/gallery/seenPaint";
+import {
   useEffect,
   useLayoutEffect,
   useRef,
@@ -6,13 +11,7 @@ import {
   useSyncExternalStore,
 } from "react";
 
-import {
-  parseSeen,
-  seenKey,
-  type SeenPaint,
-  storedSeen,
-  writeSeen,
-} from "./seenPaint";
+import { storedSeen, writeSeen } from "./storedSeen";
 
 /** Nothing to listen for: the stored paint is read once a visit, and another tab's visit doesn't change this one. */
 const never = () => () => undefined;

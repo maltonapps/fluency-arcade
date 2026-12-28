@@ -92,6 +92,36 @@ export function paintedCells(
   });
 }
 
+/** How many of a picture's pixels are new since the last visit, its `+n`. */
+export const freshCount = (cells: readonly PaintedCell[]): number =>
+  cells.filter((cell) => cell.newAt !== null).length;
+
+/** A pixel in the one state it shows. */
+export type ShownCell = PaintPixel & { state: CellState };
+
+/** The picture once its first `arrived` new pixels have drawn in; the later ones still show as at the last visit. */
+export const shownCells = (
+  cells: readonly PaintedCell[],
+  arrived: number,
+): ShownCell[] =>
+  cells.map(({ x, y, colour, state, was, newAt }) => ({
+    x,
+    y,
+    colour,
+    state: newAt === null || newAt < arrived ? state : was,
+  }));
+
+/** A topic's words by how they show: the opened picture's three counts. */
+export const wordStates = ({
+  words,
+  met,
+  painted,
+}: TopicWords): Record<CellState, number> => ({
+  painted,
+  sketched: met - painted,
+  blank: words - met,
+});
+
 /** A finished picture: every word of its topic is painted. */
 export const isFinished = ({ words, painted }: TopicWords): boolean =>
   words > 0 && painted === words;
