@@ -11,6 +11,7 @@ import { Lesson } from "@/features/lessons/Lesson";
 import { LessonSkeleton } from "@/features/lessons/LessonSkeleton";
 import { OpenNextLesson } from "@/features/lessons/OpenNextLesson";
 import { loadTopicLessons } from "@/features/lessons/server/data/lessons";
+import { loadLessonsDone } from "@/features/lessons/server/data/lessonsDone";
 import { TOPICS_PATH } from "@/features/lessons/topicsPath";
 import { loadScreen } from "@/server/data/screen";
 
@@ -52,12 +53,15 @@ async function LessonOf({ params, searchParams }: Props) {
     redirect(TOPICS_PATH);
   }
 
-  // No number: the next lesson not done, which only the browser knows.
+  // No number: the next lesson not done, worked out in the browser, which may hold more than the account.
   if (n === undefined) {
+    const { user } = screen.account;
+    const kept = user ? await loadLessonsDone(user.id, packId) : {};
+
     return (
       <CourseScreen screen={screen}>
         <LessonSkeleton />
-        <OpenNextLesson topic={topic} lessons={lessons.length} />
+        <OpenNextLesson topic={topic} lessons={lessons.length} kept={kept} />
       </CourseScreen>
     );
   }

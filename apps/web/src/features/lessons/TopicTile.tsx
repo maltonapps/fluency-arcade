@@ -2,6 +2,7 @@
 
 import {
   doneIn,
+  type LessonsDone,
   lessonSquares,
   nextLesson,
 } from "@fluency-arcade/core/features/lessons/lessonsDone";
@@ -21,20 +22,23 @@ const SQUARE_CLASS = { done: c.squareDone, next: c.squareNext, todo: "" };
  * One topic's tile on the topics screen: its name, a lesson square per
  * lesson (done teal, the next one gold, the rest faint) and its lessons
  * done of its lessons. Pressing it opens the topic's next lesson not done,
- * or its first again once all are. The server draws it as a new player's;
- * the squares fill in from this browser's done lessons once it hydrates,
- * into room that is already there.
+ * or its first again once all are. The server draws it with the account's
+ * done lessons, or as a new player's for a guest; those this browser holds
+ * fill in once it hydrates, into room that is already there.
  */
 export function TopicTile({
   topic,
   lessons,
+  kept,
 }: {
   topic: Topic;
   /** How many lessons the topic has. */
   lessons: number;
+  /** The account's done lessons in the pack; none for a guest. */
+  kept: LessonsDone;
 }) {
   const t = useTranslations();
-  const done = useLessonsDone(useChosenPackId() ?? "").done[topic];
+  const done = useLessonsDone(useChosenPackId() ?? "", kept).done[topic];
   const count = { done: doneIn(done, lessons), of: lessons };
   const name = t(`topics.names.${topic}`);
 

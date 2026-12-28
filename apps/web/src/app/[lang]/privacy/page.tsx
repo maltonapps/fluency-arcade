@@ -32,7 +32,7 @@ export async function generateMetadata(): Promise<Metadata> {
  */
 export default function PrivacyPage() {
   return (
-    <LegalScreen screen="privacy" updated="21 December 2026">
+    <LegalScreen screen="privacy" updated="28 December 2026">
       <OperatorSection />
       <GuestSection />
       <MobileAppSection />
