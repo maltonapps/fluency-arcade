@@ -68,21 +68,16 @@ function Username({
 }
 
 /**
- * DELETE ACCOUNT under the board. On a desktop it comes in once the sign-in
- * methods are read, or can't be, and then stays: EMAIL's row or TRY AGAIN
- * would push it down.
+ * DELETE ACCOUNT under the board. On a desktop it is there only while the
+ * sign-in methods aren't being read, a TRY AGAIN included: the row or the line
+ * the read ends in would move it.
  */
 function DeleteAccount({ onPress }: { onPress: () => void }) {
   const t = useTranslations();
   const wide = useWide();
   const { data: accounts, isError, isPaused } = useQuery(accountsQuery);
-  const [settled, setSettled] = useState(false);
 
-  if (!settled && (accounts || unanswered({ isError, isPaused }))) {
-    setSettled(true);
-  }
-
-  if (wide && !settled) {
+  if (wide && !accounts && !unanswered({ isError, isPaused })) {
     return null;
   }
 
