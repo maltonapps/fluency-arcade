@@ -25,6 +25,13 @@ type Host = {
   addressHeader: string;
   /** The secret sessions are signed with; throws when there is none. */
   secret: () => string;
+  /** Counts one request of `key` (a visitor at one address of ours) against a limit of `max` in `window` seconds, where every copy of the server sees it. */
+  countRequest: (
+    key: string,
+    limit: { max: number; window: number },
+  ) => Promise<{ allowed: boolean; retryAfter: number | null }>;
+  /** Finishes work the answer doesn't wait for, such as sending an email. */
+  afterAnswer: (work: Promise<unknown>) => void;
 };
 
 let host: Host | undefined;
@@ -38,6 +45,29 @@ let host: Host | undefined;
  */
 export function setUpAuth(options: Host) {
   host = options;
+}
+
+/**
+ * With a parent domain set (`AUTH_COOKIE_DOMAIN`), one sign-in covers all our
+ * sites under it (#1521). The session's cookies then have names of their
+ * own: a browser may still hold the older ones, for one site only, and would
+ * send both under one name, so it could be one account here and another
+ * there, or signed in after signing out. The older ones are never read, so
+ * everyone signs in once more. The names still start and read as the
+ * installed phone apps expect of Better Auth's.
+ */
+function sharedCookies() {
+  const domain = process.env.AUTH_COOKIE_DOMAIN;
+
+  return (
+    domain && {
+      crossSubDomainCookies: { enabled: true, domain },
+      cookies: {
+        session_token: { name: "better-auth.session_token_shared" },
+        session_data: { name: "better-auth.session_data_shared" },
+      },
+    }
+  );
 }
 
 function create() {
@@ -70,13 +100,24 @@ function create() {
     plugins: [expo()],
     // Apple returns to the callback with a form POST from its own origin
     // (`form_post`), which Better Auth refuses unless that origin is trusted.
+    // Our other sites are added by Better Auth's own setting,
+    // `BETTER_AUTH_TRUSTED_ORIGINS`.
     trustedOrigins: [APP_SCHEME, APPLE_ORIGIN],
     ...(host && {
       secret: host.secret(),
-      rateLimit: { enabled: true },
+      rateLimit: {
+        enabled: true,
+        customStorage: { consume: host.countRequest },
+      },
       onAPIError: { errorURL: "/" },
-      advanced: { ipAddress: { ipAddressHeaders: [host.addressHeader] } },
     }),
+    advanced: {
+      ...sharedCookies(),
+      ...(host && {
+        ipAddress: { ipAddressHeaders: [host.addressHeader] },
+        backgroundTasks: { handler: host.afterAnswer },
+      }),
+    },
     // Session reads trust a signed copy of the session in a cookie for up to
     // 5 minutes instead of asking the database each time, so a revoked
     // session can last that long on a device (#238).

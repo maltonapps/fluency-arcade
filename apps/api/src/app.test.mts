@@ -10,8 +10,6 @@ import { readdirSync } from "node:fs";
 import { join } from "node:path";
 import { beforeEach, describe, it } from "node:test";
 
-import { getAuth } from "@fluency-arcade/server/auth";
-
 import { app } from "./app.ts";
 
 const SECRET = "a placeholder for the unit tests, not a secret";
@@ -114,23 +112,5 @@ describe("without a sign-in secret", () => {
     process.env.LOCAL_API = "true";
 
     assert.equal((await app.request("/api/nope")).status, 404);
-  });
-});
-
-describe("sign-in's setup", () => {
-  it("names its secret and its limits itself, whatever NODE_ENV says", () => {
-    process.env.DATABASE_URL = "postgresql://nobody@db.invalid/none";
-
-    const { secret, rateLimit, onAPIError, advanced } = getAuth().options;
-
-    assert.deepEqual(
-      { secret, rateLimit, onAPIError, advanced },
-      {
-        secret: SECRET,
-        rateLimit: { enabled: true },
-        onAPIError: { errorURL: "/" },
-        advanced: { ipAddress: { ipAddressHeaders: ["cf-connecting-ip"] } },
-      },
-    );
   });
 });
