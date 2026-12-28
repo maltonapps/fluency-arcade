@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-import { siteUrl } from "@/config/site";
+import { siteUrl } from "@/config/deployment";
 import { learnGamePaths } from "@/features/learn/learnGamePage";
 import { learnPaths } from "@/features/learn/learnPage";
 import { INDEXED_PATHS } from "@/lib/seo";

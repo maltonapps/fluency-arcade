@@ -6,22 +6,9 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { operatorFrom } from "@/features/legal/operator";
 import { seoCopy } from "@/lib/seo";
 
+import { isProductionSite } from "./deployment";
+
 import "server-only";
-
-/**
- * The site's production address, which canonical URLs, the sitemap and
- * robots.txt point at. Vercel sets `VERCEL_PROJECT_PRODUCTION_URL` on every
- * build (a host, no scheme), so a custom domain is picked up without a code
- * change; local builds fall back to the dev server.
- */
-export function siteUrl(): URL {
-  const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-
-  return new URL(host ? `https://${host}` : "http://localhost:3000");
-}
-
-/** Whether this is the production deployment; previews and local builds must never be indexed. */
-export const isProductionSite = () => process.env.VERCEL_ENV === "production";
 
 /**
  * The SEO texts in `lang`, the page's shell language unless one is named (a
@@ -40,4 +27,4 @@ export async function siteCopy(lang?: InterfaceLang) {
 }
 
 /** Who runs the site and how to reach them, as the Privacy Policy and Terms of Service name them. */
-export const OPERATOR = operatorFrom(process.env);
+export const OPERATOR = operatorFrom(process.env, isProductionSite());
