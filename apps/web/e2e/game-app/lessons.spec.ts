@@ -6,10 +6,10 @@ import { en } from "@fluency-arcade/core/i18n/en";
 import { lessonsAddress } from "@fluency-arcade/core/lib/apiAddresses";
 import { loadPack } from "@fluency-arcade/core/packs/index";
 import type { WordItem } from "@fluency-arcade/core/packs/types";
+import { lessonDone } from "@fluency-arcade/server/schema";
 import { expect, type Page } from "@playwright/test";
 import { eq } from "drizzle-orm";
 
-import { lessonDone } from "../../src/server/schema";
 import { fastForwardTo } from "../fixtures/duel";
 import { test as signedIn, testDb } from "../fixtures/signedIn";
 import { t } from "../fixtures/text";
