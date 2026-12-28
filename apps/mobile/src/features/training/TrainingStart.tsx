@@ -141,7 +141,9 @@ const styles = StyleSheet.create({
   quarter: { flex: 1, maxWidth: "23.5%" },
   gap: { flex: 1 },
   minutes: {
-    flex: 1,
+    // No `flexShrink`: with it, Yoga counts no width for it and never wraps the foot.
+    flexGrow: 1,
+    maxWidth: "100%",
     fontFamily: fonts.pixelBold,
     fontSize: 16,
     letterSpacing: 2,

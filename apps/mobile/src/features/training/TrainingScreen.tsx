@@ -42,9 +42,12 @@ export const page = StyleSheet.create({
   wide: { width: "100%", maxHeight: 585, marginVertical: "auto" },
   foot: {
     flexDirection: "row",
+    // The button goes under the text beside it when both don't fit in a line.
+    flexWrap: "wrap",
     alignItems: "center",
     justifyContent: "flex-end",
-    gap: 16,
+    columnGap: 16,
+    rowGap: 8,
     minHeight: 52,
     // The button's shadow ends where the cards' does.
     paddingRight: 8,

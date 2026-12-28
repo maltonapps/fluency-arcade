@@ -114,7 +114,8 @@ const styles = StyleSheet.create({
   tabletWords: {
     flexDirection: "column",
     flexWrap: "nowrap",
-    alignItems: "flex-start",
+    // Full-width words: Android cut the last letter off one as wide as its text.
+    alignItems: "stretch",
     justifyContent: "center",
     rowGap: 10,
     paddingHorizontal: 17,
