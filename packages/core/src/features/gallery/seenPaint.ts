@@ -1,16 +1,16 @@
-import type { PaintCutOffs } from "@fluency-arcade/core/features/gallery/paintedCells";
-import { PICTURE_SIZE } from "@fluency-arcade/core/features/gallery/pictures";
-import { type Topic, TOPICS } from "@fluency-arcade/core/packs/topics";
+import { type Topic, TOPICS } from "../../packs/topics.ts";
+import type { PaintCutOffs } from "./paintedCells.ts";
+import { PICTURE_SIZE } from "./pictures.ts";
 
 /**
  * Each topic's paint when the account last opened the gallery in this
- * browser (#1292), so the next visit can draw in what is new. Decoration
- * only: it holds pixel counts, never scores or word history. A topic with
- * none is on its first visit.
+ * browser or on this phone (#1292), so the next visit can draw in what is
+ * new. Decoration only: it holds pixel counts, never scores or word history.
+ * A topic with none is on its first visit.
  */
 export type SeenPaint = Partial<Record<Topic, PaintCutOffs>>;
 
-/** One key per account and language pack, so a second account in this browser starts on its own first visit. */
+/** One key per account and language pack, so a second account on the device starts on its own first visit. */
 export const seenKey = (userId: string, packId: string) =>
   `word-duel:gallery:${userId}:${packId}`;
 
@@ -70,21 +70,3 @@ export const seenText = (seen: SeenPaint): string =>
       }),
     ),
   );
-
-/** The string stored under `key` (`seenKey`), for `parseSeen`; null when none or storage is blocked. */
-export function storedSeen(key: string): string | null {
-  try {
-    return window.localStorage.getItem(key);
-  } catch {
-    return null;
-  }
-}
-
-/** Remembers this visit's paint under `key`. */
-export function writeSeen(key: string, text: string): void {
-  try {
-    window.localStorage.setItem(key, text);
-  } catch {
-    // Blocked storage: every visit draws the pictures at once, as a first visit does.
-  }
-}
