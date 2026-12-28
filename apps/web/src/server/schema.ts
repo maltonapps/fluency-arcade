@@ -3,18 +3,15 @@
  * account, verification) and must keep these field names; then game data
  * owned by an account (ADR 0006, ADR 0008 for word history); last the challenge ratings every account's answers move (ADR 0024).
  */
-import { ANSWER_BY } from "@fluency-arcade/core/config/game";
+import { ANSWER_BY, DIRECTIONS } from "@fluency-arcade/core/config/game";
 import {
   PREMIUM_PERIODS,
   PREMIUM_STORES,
 } from "@fluency-arcade/core/features/premium/premium";
 import type { TrainingSet } from "@fluency-arcade/core/features/training/training";
 import { RATINGS } from "@fluency-arcade/core/game/fsrs/cardOf";
-import type {
-  Direction,
-  PromptKind,
-  Reason,
-} from "@fluency-arcade/core/game/types";
+import { PROMPT_KINDS } from "@fluency-arcade/core/game/minigames/shared/ids";
+import { OUTCOMES } from "@fluency-arcade/core/game/types";
 import { sql } from "drizzle-orm";
 import {
   bigserial,
@@ -31,23 +28,6 @@ import {
   uuid,
 } from "drizzle-orm/pg-core";
 
-export const DIRECTIONS = [
-  "toTarget",
-  "toBase",
-] as const satisfies readonly Direction[];
-export const PROMPT_KINDS = [
-  ...DIRECTIONS,
-  "gap",
-  "matchToTarget",
-  "matchToBase",
-  "typing",
-] as const satisfies readonly PromptKind[];
-/** A round's outcome for the player: the duel's reason (correct, wrong, timeout). */
-export const OUTCOMES = [
-  "correct",
-  "wrong",
-  "timeout",
-] as const satisfies readonly Reason[];
 /** How an account's recorded game was played: on its own (solo, daily, practice), against a bot (bot games were removed in #525; their old rows still read), or a story game (#594). */
 export const DUEL_MODES = ["solo", "bot", "story"] as const;
 /** The account's one free trial: not taken, running now, or over. */

@@ -3,6 +3,7 @@ import {
   usernameAnswerOf,
   type UsernameFailure,
 } from "@fluency-arcade/core/features/account/usernameFailure";
+import { usernameAddress } from "@fluency-arcade/core/lib/apiAddresses";
 import { useState } from "react";
 import { StyleSheet, Text, TextInput, View } from "react-native";
 import { useTranslations } from "use-intl";
@@ -21,7 +22,7 @@ async function changeUsername(
   username: string,
 ): Promise<UsernameFailure | null> {
   try {
-    const response = await api("/api/account/username", {
+    const response = await api(usernameAddress(), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ username }),

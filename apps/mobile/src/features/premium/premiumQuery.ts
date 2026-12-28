@@ -2,6 +2,7 @@ import {
   type Premium,
   premiumFromJson,
 } from "@fluency-arcade/core/features/premium/premium";
+import { premiumAddress } from "@fluency-arcade/core/lib/apiAddresses";
 import { queryOptions } from "@tanstack/react-query";
 
 /**
@@ -19,7 +20,7 @@ export const premiumQuery = (
   queryOptions({
     queryKey: ["premium", userId],
     queryFn: async (): Promise<Premium> => {
-      const response = await call("/api/account/premium");
+      const response = await call(premiumAddress());
       const premium = premiumFromJson(await response.json());
 
       if (!premium) {

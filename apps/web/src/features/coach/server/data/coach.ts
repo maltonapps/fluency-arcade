@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 
-import { COACH } from "@fluency-arcade/core/config/game";
+import { COACH, DIRECTIONS } from "@fluency-arcade/core/config/game";
 import { arcadeMinigamesDealt } from "@fluency-arcade/core/features/arcade/arcadeGames";
 import { utcDay } from "@fluency-arcade/core/features/daily/daily";
 import type { MinigameId } from "@fluency-arcade/core/game/minigames/shared/ids";
@@ -38,7 +38,6 @@ import { getDb } from "../../../../server/db";
 import {
   bestScore,
   dailyStreak,
-  DIRECTIONS,
   duel,
   itemStat,
   roundResult,

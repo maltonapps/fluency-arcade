@@ -1,14 +1,11 @@
 import { WORDBOOK } from "@fluency-arcade/core/config/game";
 import type { WordbookDetail } from "@fluency-arcade/core/features/wordbook/wordbook";
 import { wordStatsFromJson } from "@fluency-arcade/core/features/wordbook/wordbookJson";
+import { wordStatsAddress } from "@fluency-arcade/core/lib/apiAddresses";
 import { queryOptions } from "@tanstack/react-query";
 
 /** The first part of every word stats query key; a recorded duel invalidates them all. */
 export const WORD_STATS_KEY = "word-stats";
-
-/** The word stats route for one item of a pack. */
-export const wordStatsUrl = (packId: string, itemId: string) =>
-  `/api/packs/${encodeURIComponent(packId)}/words/${encodeURIComponent(itemId)}/stats`;
 
 /** A word stats answer other than 200, or stats that don't read. */
 export class WordStatsError extends Error {
@@ -33,7 +30,7 @@ async function fetchWordStats(
   itemId: string,
   signal: AbortSignal,
 ): Promise<WordbookDetail> {
-  const res = await fetch(wordStatsUrl(packId, itemId), { signal });
+  const res = await fetch(wordStatsAddress(packId, itemId), { signal });
   const stats = wordStatsFromJson(res.ok ? await res.json() : null);
 
   if (!stats) {

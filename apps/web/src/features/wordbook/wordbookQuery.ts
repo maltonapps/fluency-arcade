@@ -1,5 +1,6 @@
 import type { AppWordbook } from "@fluency-arcade/core/features/wordbook/wordbook";
 import { appWordbookFromJson } from "@fluency-arcade/core/features/wordbook/wordbookJson";
+import { wordbookAddress } from "@fluency-arcade/core/lib/apiAddresses";
 import { queryOptions } from "@tanstack/react-query";
 
 /** The first part of every Wordbook query key; a recorded duel invalidates them all. */
@@ -9,7 +10,7 @@ async function fetchWordbook(
   packId: string,
   signal: AbortSignal,
 ): Promise<AppWordbook> {
-  const res = await fetch(`/api/packs/${encodeURIComponent(packId)}/wordbook`, {
+  const res = await fetch(wordbookAddress(packId), {
     signal,
   });
   const book = appWordbookFromJson(res.ok ? await res.json() : null);
