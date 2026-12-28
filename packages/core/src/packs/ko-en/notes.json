@@ -1477,5 +1477,69 @@
   {
     "itemId": "회복.recovery",
     "note": "회복 is recovery after illness or loss: 건강을 회복하다."
+  },
+  {
+    "itemId": "문화.culture",
+    "note": "문화 is a society's culture and customs; 예술 is art."
+  },
+  {
+    "itemId": "내용.content",
+    "note": "내용 is what a text, talk or film says; 주제 is its topic or theme."
+  },
+  {
+    "itemId": "세상.world",
+    "note": "세상 is the world of people and life; 세계 is the world as countries."
+  },
+  {
+    "itemId": "정보.information",
+    "note": "정보 is information you look up; 소식 is news from someone."
+  },
+  {
+    "itemId": "단체.group",
+    "note": "단체 is an organised group like a club; 단체로 means 'as a group'."
+  },
+  {
+    "itemId": "방송.broadcast",
+    "note": "방송 is broadcasting on TV or radio; 뉴스 is the news programme itself."
+  },
+  {
+    "itemId": "소식.news",
+    "note": "소식 is news from or about someone; 뉴스 is news in the media."
+  },
+  {
+    "itemId": "인기.popularity",
+    "note": "인기 is popularity: 인기가 있다/많다; 유명 is famous."
+  },
+  {
+    "itemId": "직업.job",
+    "note": "직업 is your occupation or career; 일 is work or a task, 회사 the company."
+  },
+  {
+    "itemId": "친척.relative",
+    "note": "친척 is a relative outside your close family; 가족 is your family."
+  },
+  {
+    "itemId": "가치.value",
+    "note": "가치 is worth or value; 가격 and 값 are the price you pay."
+  },
+  {
+    "itemId": "의지.will",
+    "note": "의지 is willpower; 의지하다 means to lean on or rely on someone."
+  },
+  {
+    "itemId": "수단.means",
+    "note": "수단 is a means to reach a goal; 방법 is the way of doing something."
+  },
+  {
+    "itemId": "권리.right",
+    "note": "권리 is a right you may claim; 오른쪽 is the right-hand side."
+  },
+  {
+    "itemId": "균형.balance",
+    "note": "균형 is balance, as in 균형을 잡다, to keep your balance."
+  },
+  {
+    "itemId": "진짜.real",
+    "note": "진짜 is real or genuine; 가짜 is its opposite, fake."
   }
 ]

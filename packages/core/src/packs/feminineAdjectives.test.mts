@@ -25,7 +25,7 @@ const ES: Record<string, string> = Object.fromEntries(
   cansado oscuro guapo sucio corto falso famoso vacío aburrido feo izquierdo lento cercano pesado barato sano amarillo
   abierto tímido seco caro curioso extranjero delicioso afortunado celoso agradecido generoso sabio hambriento segundo nervioso
   orgulloso contento profundo gordo cómodo ciego fresco desnudo romántico sincero atractivo positivo negativo soltero
-  moderno típico enfadado sorprendido delgado estrecho furioso valioso injusto incómodo mojado despistado distraído terco testarudo harto apretado ajustado grueso ancho sencillo amargo cuidadoso salado perezoso morado`
+  moderno típico enfadado sorprendido delgado estrecho furioso valioso injusto incómodo mojado despistado distraído terco testarudo harto apretado ajustado grueso ancho sencillo amargo cuidadoso salado perezoso morado desempleado`
     .split(/\s+/)
     .map((m) => [m, m.replace(/o$/, "a")]),
 );
@@ -128,6 +128,8 @@ const FR: Record<string, string> = {
   joyeux: "joyeuse",
   reconnaissant: "reconnaissante",
   mouillé: "mouillée",
+  jaloux: "jalouse",
+  courageux: "courageuse",
 };
 
 /** Polish feminines end in -a: -y and -ki/-gi drop their last letter for it, any other -i adds it. */
@@ -143,7 +145,7 @@ const PL: Record<string, string> = Object.fromEntries(
   młodszy nudny gruby ostry głęboki angielski rozczarowany mrożony miły drogi tani
   gorzki wesoły szczupły inteligentny możliwy krewny leniwy
   wąski kwaśny smaczny żółty brudny pyszny ciepły szeroki miękki cienki uczciwy nieśmiały
-  słony surowy mokry odważny fioletowy różowy brązowy`
+  słony surowy mokry odważny fioletowy różowy brązowy bezrobotny odpowiedzialny`
     .split(/\s+/)
     .map((m) => [m, m.replace(/(y|(?<=[kg])i)$/, "a").replace(/i$/, "ia")]),
 );
@@ -200,7 +202,7 @@ const packs = [
     notAdjectives:
       `i ty my wy oni czy jeśli pani kiedy żeby nigdy dzięki przy wtedy trzy ani drzwi między dopóki
       czyli cztery niestety wszyscy jakby włosy powoli urodziny śmieci plecy zakupy żonaty lody okulary schody
-      pierogi nożyczki`.split(/\s+/),
+      pierogi nożyczki hobby słuchawki`.split(/\s+/),
   },
 ];
 

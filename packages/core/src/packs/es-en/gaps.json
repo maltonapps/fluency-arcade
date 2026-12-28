@@ -5594,5 +5594,105 @@
     "answer": "hervir",
     "options": ["hervir", "dormir", "bailar"],
     "topics": ["food"]
+  },
+  {
+    "id": "gap.job-interview-tomorrow-nervous",
+    "kind": "gap",
+    "tests": "la-entrevista.job-interview",
+    "sentence": "Mañana tengo una ___ de trabajo y estoy nervioso.",
+    "translation": "Tomorrow I have a job interview and I am nervous.",
+    "answer": "entrevista",
+    "options": ["entrevista", "cebolla", "montaña"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.printer-no-paper",
+    "kind": "gap",
+    "tests": "la-impresora.printer",
+    "sentence": "La ___ no funciona: no tiene papel.",
+    "translation": "The printer does not work: it has no paper.",
+    "answer": "impresora",
+    "options": ["impresora", "ventana", "almohada"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.put-letter-in-envelope",
+    "kind": "gap",
+    "tests": "el-sobre.envelope",
+    "sentence": "Metí la carta en un ___ y la envié por correo.",
+    "translation": "I put the letter in an envelope and sent it by post.",
+    "answer": "sobre",
+    "options": ["sobre", "zapato", "queso"],
+    "topics": ["work", "town"]
+  },
+  {
+    "id": "gap.dress-quickly-taxi-waiting",
+    "kind": "gap",
+    "tests": "vestirse.to-get-dressed",
+    "sentence": "Tengo que ___ rápido porque el taxi ya está en la puerta.",
+    "translation": "I have to get dressed quickly because the taxi is already at the door.",
+    "answer": "vestirme",
+    "options": ["vestirme", "dormirme", "enfadarme"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.very-sunny-put-on-sunglasses",
+    "kind": "gap",
+    "tests": "las-gafas-de-sol.sunglasses",
+    "sentence": "Hace mucho sol: voy a ponerme las ___.",
+    "translation": "It is very sunny: I am going to put on my sunglasses.",
+    "answer": "gafas de sol",
+    "options": ["gafas de sol", "zapatillas", "llaves"],
+    "topics": ["shopping", "body"]
+  },
+  {
+    "id": "gap.work-in-sales-department",
+    "kind": "gap",
+    "tests": "el-departamento.department",
+    "sentence": "Trabajo en el ___ de ventas de una empresa grande.",
+    "translation": "I work in the sales department of a big company.",
+    "answer": "departamento",
+    "options": ["departamento", "dormitorio", "aeropuerto"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.heavy-backpack-back-hurts",
+    "kind": "gap",
+    "tests": "la-espalda.back",
+    "sentence": "Llevo una mochila muy pesada y me duele la ___.",
+    "translation": "I am carrying a very heavy backpack and my back hurts.",
+    "answer": "espalda",
+    "options": ["espalda", "cuchara", "ciudad"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.throat-hurts-cannot-swallow",
+    "kind": "gap",
+    "tests": "la-garganta.throat",
+    "sentence": "Me duele la ___ y no puedo tragar bien.",
+    "translation": "My throat hurts and I cannot swallow well.",
+    "answer": "garganta",
+    "options": ["garganta", "maleta", "tienda"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.airport-ask-passport-before-plane",
+    "kind": "gap",
+    "tests": "el-pasaporte.passport",
+    "sentence": "En el aeropuerto me piden el ___ antes de subir al avión.",
+    "translation": "At the airport they ask me for my passport before I board the plane.",
+    "answer": "pasaporte",
+    "options": ["pasaporte", "helado", "jardín"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.paid-in-shop-money-in-wallet",
+    "kind": "gap",
+    "tests": "la-cartera.wallet",
+    "sentence": "Pagué en la tienda y guardé el dinero en la ___.",
+    "translation": "I paid in the shop and put the money in my wallet.",
+    "answer": "cartera",
+    "options": ["cartera", "rodilla", "escalera"],
+    "topics": ["shopping"]
   }
 ]

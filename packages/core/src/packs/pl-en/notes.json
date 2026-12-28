@@ -1346,5 +1346,61 @@
   {
     "itemId": "para.pair",
     "note": "Para is a pair or a couple of people, and also steam: para z garnka."
+  },
+  {
+    "itemId": "zwykle.usually",
+    "note": "Zwykle is usually: zwykle wstaję o siódmej. Zwykły is the adjective, ordinary."
+  },
+  {
+    "itemId": "mocno.hard",
+    "note": "Mocno is hard as in force: mocno pukać. Hard as in difficult is trudny."
+  },
+  {
+    "itemId": "szukać.to-look-for",
+    "note": "Szukać usually takes the genitive: szukam pracy. Znajdować is to find."
+  },
+  {
+    "itemId": "budynek.building",
+    "note": "Budynek is a building as a structure; dom is a house or a home."
+  },
+  {
+    "itemId": "zwłaszcza.especially",
+    "note": "Zwłaszcza singles one thing out: lubię owoce, zwłaszcza jabłka."
+  },
+  {
+    "itemId": "ufać.to-trust",
+    "note": "Ufać takes the dative: ufam ci. Wierzyć is to believe."
+  },
+  {
+    "itemId": "pełny.full",
+    "note": "Pełny is full of something and takes the genitive: pełny wody. After food: najedzony."
+  },
+  {
+    "itemId": "lot.flight",
+    "note": "Lot is a flight; lecieć is to fly and samolot is the plane."
+  },
+  {
+    "itemId": "przerwa.break",
+    "note": "Przerwa is a break in something: przerwa w pracy. Resting is odpoczynek."
+  },
+  {
+    "itemId": "skupiać-się.to-focus",
+    "note": "Skupiać się takes na and the locative: skupiam się na pracy."
+  },
+  {
+    "itemId": "doświadczenie.experience",
+    "note": "Doświadczenie is experience, and also an experiment: doświadczenie naukowe."
+  },
+  {
+    "itemId": "ciasto.cake",
+    "note": "Ciasto is cake, pastry or dough; tort is a layered cake."
+  },
+  {
+    "itemId": "podanie.application",
+    "note": "Podanie is a written request: podanie o pracę. In football it is also a pass."
+  },
+  {
+    "itemId": "pasek.belt",
+    "note": "Pasek is a belt, a strap or a stripe: pasek od zegarka is a watch strap."
   }
 ]

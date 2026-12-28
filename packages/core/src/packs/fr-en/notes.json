@@ -1440,5 +1440,45 @@
   {
     "itemId": "enlever.to-remove",
     "note": "Enlever is to take off or take away: enlever son manteau."
+  },
+  {
+    "itemId": "l'usine.factory",
+    "note": "Une usine is a factory; une entreprise is the company that owns it."
+  },
+  {
+    "itemId": "la-compétence.skill",
+    "note": "Une compétence is a skill for a job or task; une capacité is a general ability."
+  },
+  {
+    "itemId": "la-formation.training",
+    "note": "La formation is also education or a course of study: une formation en droit."
+  },
+  {
+    "itemId": "responsable.responsible",
+    "note": "Responsable is also a noun: le responsable is the manager or person in charge."
+  },
+  {
+    "itemId": "la-retraite.retirement",
+    "note": "La retraite is retirement and the pension; prendre sa retraite is to retire."
+  },
+  {
+    "itemId": "la-souris.mouse",
+    "note": "Une souris is also the computer mouse, but here it means the animal."
+  },
+  {
+    "itemId": "le-bouton.button",
+    "note": "Un bouton is a button on clothes; it also means a pimple."
+  },
+  {
+    "itemId": "poli.polite",
+    "note": "Poli also means polished or smooth: un caillou poli is a smooth stone."
+  },
+  {
+    "itemId": "la-date-limite.deadline",
+    "note": "La date limite is the last day to do something; un délai is the time allowed."
+  },
+  {
+    "itemId": "la-promotion.promotion",
+    "note": "En promotion means on sale: ce pull est en promotion."
   }
 ]

@@ -5234,5 +5234,125 @@
     "answer": "bouillir",
     "options": ["bouillir", "dormir", "danser"],
     "topics": ["food"]
+  },
+  {
+    "id": "gap.new-employee-starts-monday-in-our-team",
+    "kind": "gap",
+    "tests": "l'employé.employee",
+    "sentence": "Un nouvel ___ commence lundi dans notre équipe.",
+    "translation": "A new employee starts on Monday in our team.",
+    "answer": "employé",
+    "options": ["employé", "escalier", "oiseau"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.speaking-languages-great-skill-for-job",
+    "kind": "gap",
+    "tests": "la-compétence.skill",
+    "sentence": "Parler plusieurs langues est une grande ___ pour ce poste.",
+    "translation": "Speaking several languages is a great skill for this job.",
+    "answer": "compétence",
+    "options": ["compétence", "saison", "chaussure"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.deadline-to-send-file-is-friday",
+    "kind": "gap",
+    "tests": "la-date-limite.deadline",
+    "sentence": "La ___ pour envoyer le dossier est vendredi.",
+    "translation": "The deadline for sending the file is Friday.",
+    "answer": "date limite",
+    "options": ["date limite", "cuisine", "chaussure"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.office-printer-broken-cant-print-cv",
+    "kind": "gap",
+    "tests": "l'imprimante.printer",
+    "sentence": "L'___ du bureau est en panne : je ne peux pas imprimer mon CV.",
+    "translation": "The office printer is broken: I can't print my CV.",
+    "answer": "imprimante",
+    "options": ["imprimante", "oreille", "arbre"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.my-father-works-car-factory-near-lyon",
+    "kind": "gap",
+    "tests": "l'usine.factory",
+    "sentence": "Mon père travaille dans une ___ de voitures près de Lyon.",
+    "translation": "My father works in a car factory near Lyon.",
+    "answer": "usine",
+    "options": ["usine", "banane", "salade"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.grandmother-retired-five-years",
+    "kind": "gap",
+    "tests": "la-retraite.retirement",
+    "sentence": "Ma grand-mère est à la ___ depuis cinq ans : elle ne travaille plus.",
+    "translation": "My grandmother has been retired for five years: she doesn't work any more.",
+    "answer": "retraite",
+    "options": ["retraite", "couleur", "lune"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.three-years-in-company-got-promotion",
+    "kind": "gap",
+    "tests": "la-promotion.promotion",
+    "sentence": "Après trois ans dans l'entreprise, il a eu une ___ et un meilleur salaire.",
+    "translation": "After three years in the company, he got a promotion and a better salary.",
+    "answer": "promotion",
+    "options": ["promotion", "tempête", "valise"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.company-organises-training-new-software",
+    "kind": "gap",
+    "tests": "la-formation.training",
+    "sentence": "L'entreprise organise une ___ pour apprendre le nouveau logiciel.",
+    "translation": "The company is organising a training course to learn the new software.",
+    "answer": "formation",
+    "options": ["formation", "chaussette", "fourchette"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.firefighter-puts-out-fire-in-kitchen",
+    "kind": "gap",
+    "tests": "le-pompier.firefighter",
+    "sentence": "Le ___ éteint l'incendie dans la cuisine.",
+    "translation": "The firefighter puts out the fire in the kitchen.",
+    "answer": "pompier",
+    "options": ["pompier", "coiffeur", "facteur"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.shirt-missing-a-button",
+    "kind": "gap",
+    "tests": "le-bouton.button",
+    "sentence": "Il manque un ___ à ma chemise.",
+    "translation": "My shirt is missing a button.",
+    "answer": "bouton",
+    "options": ["bouton", "genou", "chapeau"],
+    "topics": ["shopping", "body"]
+  },
+  {
+    "id": "gap.toothache-appointment-with-dentist",
+    "kind": "gap",
+    "tests": "le-dentiste.dentist",
+    "sentence": "J'ai mal à une dent : je prends rendez-vous chez le ___.",
+    "translation": "I have a toothache: I'm making an appointment with the dentist.",
+    "answer": "dentiste",
+    "options": ["dentiste", "boulanger", "libraire"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.too-much-sun-put-on-sunglasses",
+    "kind": "gap",
+    "tests": "les-lunettes-de-soleil.sunglasses",
+    "sentence": "Il y a trop de soleil, je ne vois rien : je mets mes ___.",
+    "translation": "There is too much sun, I can't see anything: I'm putting on my sunglasses.",
+    "answer": "lunettes de soleil",
+    "options": ["lunettes de soleil", "gants", "bottes"],
+    "topics": ["shopping", "body"]
   }
 ]

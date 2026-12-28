@@ -1034,5 +1034,457 @@
         ]
       }
     ]
+  },
+  {
+    "id": "hotel",
+    "target": "At the hotel",
+    "icon": "bowl",
+    "lines": [
+      {
+        "speaker": "staff",
+        "target": "Good afternoon. How many nights are you staying?",
+        "items": [
+          {
+            "id": "night.밤-시간",
+            "form": "nights"
+          },
+          {
+            "id": "to-stay.머무르다",
+            "form": "staying"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Good afternoon"
+          },
+          {
+            "text": "How many nights"
+          },
+          {
+            "text": "are you staying"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Two nights, please.",
+        "accepted": [
+          "Two nights please."
+        ],
+        "items": [
+          {
+            "id": "night.밤-시간",
+            "form": "nights"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Two nights"
+          },
+          {
+            "text": "please"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Very well. Here is the key to your room.",
+        "items": [
+          {
+            "id": "here",
+            "form": "Here"
+          },
+          {
+            "id": "key.열쇠",
+            "form": "key"
+          },
+          {
+            "id": "room.방",
+            "form": "room"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Very well"
+          },
+          {
+            "text": "Here is"
+          },
+          {
+            "text": "the key"
+          },
+          {
+            "text": "to your room"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Thank you. What time is breakfast?",
+        "items": [
+          {
+            "id": "time.시간-때",
+            "form": "time"
+          },
+          {
+            "id": "breakfast.아침-식사"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Thank you"
+          },
+          {
+            "text": "What time"
+          },
+          {
+            "text": "is breakfast"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Breakfast is from seven to ten.",
+        "items": [
+          {
+            "id": "breakfast.아침-식사",
+            "form": "Breakfast"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Breakfast"
+          },
+          {
+            "text": "is"
+          },
+          {
+            "text": "from seven"
+          },
+          {
+            "text": "to ten"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Where is the restaurant?",
+        "items": [
+          {
+            "id": "where",
+            "form": "Where"
+          },
+          {
+            "id": "restaurant.식당"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Where"
+          },
+          {
+            "text": "is"
+          },
+          {
+            "text": "the restaurant"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "The restaurant is here, on the left.",
+        "accepted": [
+          "The restaurant is here on the left."
+        ],
+        "items": [
+          {
+            "id": "restaurant.식당"
+          },
+          {
+            "id": "here"
+          },
+          {
+            "id": "left.왼쪽의",
+            "form": "left"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "The restaurant"
+          },
+          {
+            "text": "is here"
+          },
+          {
+            "text": "on the left"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Perfect. I'm going to have breakfast now.",
+        "accepted": [
+          "Perfect. I am going to have breakfast now."
+        ],
+        "items": [
+          {
+            "id": "breakfast.아침-식사"
+          },
+          {
+            "id": "now"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Perfect"
+          },
+          {
+            "text": "I'm going to have"
+          },
+          {
+            "text": "breakfast"
+          },
+          {
+            "text": "now"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "directions",
+    "target": "Asking the way",
+    "icon": "bus",
+    "lines": [
+      {
+        "speaker": "staff",
+        "target": "Hello, can I help you?",
+        "accepted": [
+          "Hello can I help you?"
+        ],
+        "items": [
+          {
+            "id": "to-help.돕다",
+            "form": "help"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Hello"
+          },
+          {
+            "text": "can I"
+          },
+          {
+            "text": "help you"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Excuse me, where is the station?",
+        "accepted": [
+          "Excuse me where is the station?"
+        ],
+        "items": [
+          {
+            "id": "where"
+          },
+          {
+            "id": "station.역"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Excuse me"
+          },
+          {
+            "text": "where is"
+          },
+          {
+            "text": "the station"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Go straight and turn left.",
+        "items": [
+          {
+            "id": "straight.곧다",
+            "form": "straight"
+          },
+          {
+            "id": "to-turn.돌다",
+            "form": "turn"
+          },
+          {
+            "id": "left.왼쪽의",
+            "form": "left"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Go straight"
+          },
+          {
+            "text": "and turn"
+          },
+          {
+            "text": "left"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Is it far from here?",
+        "items": [
+          {
+            "id": "far.멀다"
+          },
+          {
+            "id": "here"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Is it far"
+          },
+          {
+            "text": "from here"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "No, it's near. It's five minutes on foot.",
+        "accepted": [
+          "No it's near. It's five minutes on foot.",
+          "No, it is near. It is five minutes on foot."
+        ],
+        "items": [
+          {
+            "id": "near.가깝다"
+          },
+          {
+            "id": "minute.분",
+            "form": "minutes"
+          },
+          {
+            "id": "foot.발",
+            "form": "foot"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "No"
+          },
+          {
+            "text": "it's near"
+          },
+          {
+            "text": "five minutes"
+          },
+          {
+            "text": "on foot"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Thank you. Is there a bank near here?",
+        "items": [
+          {
+            "id": "bank.은행",
+            "form": "bank"
+          },
+          {
+            "id": "near.가깝다"
+          },
+          {
+            "id": "here"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Thank you"
+          },
+          {
+            "text": "Is there"
+          },
+          {
+            "text": "a bank"
+          },
+          {
+            "text": "near here"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Yes, the bank is on the corner, on the right.",
+        "accepted": [
+          "Yes the bank is on the corner on the right."
+        ],
+        "items": [
+          {
+            "id": "bank.은행",
+            "form": "bank"
+          },
+          {
+            "id": "corner-street",
+            "form": "corner"
+          },
+          {
+            "id": "right.오른쪽의",
+            "form": "right"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Yes"
+          },
+          {
+            "text": "the bank is"
+          },
+          {
+            "text": "on the corner"
+          },
+          {
+            "text": "on the right"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Perfect. I'm going to walk now. Thank you very much!",
+        "accepted": [
+          "Perfect. I am going to walk now. Thank you very much!"
+        ],
+        "items": [
+          {
+            "id": "to-walk.걷다",
+            "form": "walk"
+          },
+          {
+            "id": "now"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Perfect"
+          },
+          {
+            "text": "I'm going to walk"
+          },
+          {
+            "text": "now"
+          },
+          {
+            "text": "Thank you very much"
+          }
+        ]
+      }
+    ]
   }
 ]

@@ -1452,5 +1452,53 @@
   {
     "itemId": "提高.to-improve",
     "note": "提高 is to raise a level or skill: 提高水平. 增加 is to increase in number."
+  },
+  {
+    "itemId": "必须.must",
+    "note": "必须 is must: 必须走了. Its negative is 不用 or 不必, never 不必须."
+  },
+  {
+    "itemId": "出现.to-appear",
+    "note": "出现 is to appear or turn up, often unexpectedly: 出现问题 is a problem comes up."
+  },
+  {
+    "itemId": "地方.place",
+    "note": "地方 is a place or spot: 好地方. 地点 is the exact location of an event."
+  },
+  {
+    "itemId": "刮.to-blow-wind",
+    "note": "刮 is for wind: 刮风. It also means to scrape, as in 刮胡子."
+  },
+  {
+    "itemId": "记得.to-remember",
+    "note": "记得 is to still remember: 我记得. Its opposite is 不记得 or 忘了."
+  },
+  {
+    "itemId": "健康.healthy",
+    "note": "健康 is health or healthy: 健康的食物. 身体好 is how someone's body is doing."
+  },
+  {
+    "itemId": "努力.to-work-hard",
+    "note": "努力 is to try hard at anything: 努力工作. 用功 is for studying hard."
+  },
+  {
+    "itemId": "然后.then",
+    "note": "然后 is then, the next step: 先吃饭，然后走. 后来 is later, for the past only."
+  },
+  {
+    "itemId": "习惯.habit",
+    "note": "习惯 is a habit, and to get used to: 我习惯了 is I'm used to it now."
+  },
+  {
+    "itemId": "先.first",
+    "note": "先 is first, before something else: 你先走. 第一 is first in a ranking."
+  },
+  {
+    "itemId": "一共.altogether",
+    "note": "一共 adds up a total: 一共多少钱？ 一起 is together, for doing things with others."
+  },
+  {
+    "itemId": "愿意.to-be-willing",
+    "note": "愿意 is willing, of your own choice: 我愿意帮你. 想 is just to want."
   }
 ]
