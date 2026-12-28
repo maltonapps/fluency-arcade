@@ -1,7 +1,7 @@
 import { cacheLife, cacheTag } from "next/cache";
 
-import { currentUserId } from "../../../../server/auth";
-import { WORDBOOK_TAG } from "../wordbookPage";
+import { WORDBOOK_TAG } from "../../../../server/cacheTags";
+import { signedInUserId } from "../../../../server/signedIn";
 import { readWordbookItem } from "./wordbookDetail";
 
 import "server-only";
@@ -21,7 +21,7 @@ export async function loadWordStats(packId: string, itemId: string) {
   cacheLife("minutes");
   cacheTag(WORDBOOK_TAG);
 
-  const userId = await currentUserId();
+  const userId = await signedInUserId();
 
   if (!userId) {
     return null;

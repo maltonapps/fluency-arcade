@@ -16,8 +16,6 @@ import { getDb } from "../../../../server/db";
 import { itemStat, roundResult } from "../../../../server/schema";
 import { mine } from "./wordbookItems";
 
-import "server-only";
-
 // One item's totals across its prompt kinds, for a query grouped by item id
 // (or reading one item's rows, as the opened row's stats do).
 export const right = sql<number>`sum(${itemStat.right})::int`;

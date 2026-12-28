@@ -6,8 +6,8 @@ import { isPackId, loadPack } from "@fluency-arcade/core/packs/index";
 import { cacheLife, cacheTag } from "next/cache";
 
 import { readLabelledItems } from "@/features/wordbook/server/labelledItems";
-import { WORDBOOK_TAG } from "@/features/wordbook/server/wordbookPage";
-import { currentUserId } from "@/server/auth";
+import { WORDBOOK_TAG } from "@/server/cacheTags";
+import { signedInUserId } from "@/server/signedIn";
 
 import "server-only";
 
@@ -25,7 +25,7 @@ export async function loadGallery(
   cacheLife("minutes");
   cacheTag(WORDBOOK_TAG);
 
-  const userId = await currentUserId();
+  const userId = await signedInUserId();
 
   if (!userId || !isPackId(packId)) {
     return null;

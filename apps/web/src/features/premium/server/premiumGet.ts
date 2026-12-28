@@ -11,11 +11,11 @@ const PRIVATE = { "Cache-Control": "private, no-store" };
  * real ones). 401 for a guest.
  */
 export function premiumGet(deps: {
-  currentUserId: () => Promise<string | null>;
+  currentUserId: (request: Request) => Promise<string | null>;
   readPremium: (userId: string) => Promise<Premium>;
 }) {
-  return async function GET() {
-    const userId = await deps.currentUserId();
+  return async function GET(request: Request) {
+    const userId = await deps.currentUserId(request);
 
     if (!userId) {
       return new Response(null, { status: 401, headers: PRIVATE });

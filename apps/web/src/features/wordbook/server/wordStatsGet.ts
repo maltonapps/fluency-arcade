@@ -14,7 +14,7 @@ const PRIVATE = { "Cache-Control": "private, no-store" };
  * an item that isn't in it or one the account never answered.
  */
 export function wordStatsGet(read: {
-  currentUserId: () => Promise<string | null>;
+  currentUserId: (request: Request) => Promise<string | null>;
   /** Whether the account's premium stats are locked in the pack (#1435). */
   readStatsLock: (userId: string, packId: unknown) => Promise<boolean>;
   /** Null for an unknown pack or item, which it checks, or an item never answered. */
@@ -25,11 +25,11 @@ export function wordStatsGet(read: {
   ) => Promise<WordbookDetail | null>;
 }) {
   return async function GET(
-    _request: Request,
-    ctx: RouteContext<"/api/packs/[packId]/words/[itemId]/stats">,
+    request: Request,
+    ctx: { params: Promise<{ packId: string; itemId: string }> },
   ) {
     // Read once: a second session lookup would slow every open and prefetch.
-    const userId = await read.currentUserId();
+    const userId = await read.currentUserId(request);
 
     if (!userId) {
       return new Response(null, { status: 401, headers: PRIVATE });

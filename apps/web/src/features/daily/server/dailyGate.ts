@@ -5,7 +5,7 @@ import { shownPackId } from "@/features/language/packCookie";
 import { loadDailySet } from "@/features/language/server/chosenPack";
 import { loadScreen } from "@/server/data/screen";
 
-import { loadDailyStatus } from "./data/daily";
+import { loadDailyStatus } from "./data/dailyPage";
 
 import "server-only";
 

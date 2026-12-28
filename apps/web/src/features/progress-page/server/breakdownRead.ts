@@ -18,8 +18,6 @@ import { and, eq, ne } from "drizzle-orm";
 import { getDb } from "@/server/db";
 import { duel, roundResult } from "@/server/schema";
 
-import "server-only";
-
 /**
  * An account's round log in one pack outside Typing race, each round with
  * the minigame its duel was played in, how it was answered and a

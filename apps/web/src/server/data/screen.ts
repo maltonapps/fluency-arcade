@@ -4,13 +4,13 @@ import { cacheLife, cacheTag } from "next/cache";
 
 import { shownPackId } from "@/features/language/packCookie";
 
-import { loadDailyStatus } from "../../features/daily/server/data/daily";
+import { loadDailyStatus } from "../../features/daily/server/data/dailyPage";
 import { readChosenPack } from "../../features/language/server/chosenPack";
 import { premiumOnSale } from "../../features/premium/server/data/premium";
 import { readMissedCount } from "../../features/wordbook/server/data/wordbookItems";
-import { WORDBOOK_TAG } from "../../features/wordbook/server/wordbookPage";
+import { WORDBOOK_TAG } from "../cacheTags";
 import { readShownProviders } from "../socialProviders";
-import { loadBests } from "./bests";
+import { loadBests } from "./bestsPage";
 import { type AccountUser, getCurrentUser } from "./user";
 
 import "server-only";

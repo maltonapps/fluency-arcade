@@ -7,8 +7,6 @@ import { readMissedCount } from "./data/wordbookItems";
 import { readWordbookBoards } from "./wordbookBoards";
 import { readWordbookGroups } from "./wordbookGroups";
 
-import "server-only";
-
 /**
  * An account's Wordbook in one pack for the mobile app and the web's word
  * mix: every item grouped by label, whole (the app shows each group's first

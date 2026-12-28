@@ -23,7 +23,7 @@ const deckSchema = z.enum(FOCUS_SETS).optional();
  * one of those, 404 for a pack the read doesn't know.
  */
 export function studyShelfGet(deps: {
-  currentUserId: () => Promise<string | null>;
+  currentUserId: (request: Request) => Promise<string | null>;
   /** Null for a pack it doesn't know; it checks the pack. */
   readStudyShelf: (
     userId: string,
@@ -38,9 +38,9 @@ export function studyShelfGet(deps: {
 }) {
   return async function GET(
     request: Request,
-    ctx: RouteContext<"/api/packs/[packId]/study">,
+    ctx: { params: Promise<{ packId: string }> },
   ) {
-    const userId = await deps.currentUserId();
+    const userId = await deps.currentUserId(request);
 
     if (!userId) {
       return new Response(null, { status: 401, headers: PRIVATE });

@@ -10,11 +10,11 @@ import { bodyField } from "./bodyField.ts";
  * site's page can't send it with a POST; the app sends it by hand.
  */
 export function playerLangPost(deps: {
-  currentUserId: () => Promise<string | null>;
+  currentUserId: (request: Request) => Promise<string | null>;
   changePlayerLang: (userId: string, input: unknown) => Promise<boolean>;
 }) {
   return async function POST(request: Request) {
-    const userId = await deps.currentUserId();
+    const userId = await deps.currentUserId(request);
 
     if (!userId) {
       return new Response(null, { status: 401 });

@@ -14,7 +14,7 @@ import { AreaFallback } from "@/components/ScreenFallbacks";
 import { shownPackId } from "@/features/language/packCookie";
 import { readChosenPack } from "@/features/language/server/chosenPack";
 import { premiumHref } from "@/features/premium/premiumBack";
-import { loadStatsLock } from "@/features/premium/server/data/statsLock";
+import { loadStatsLock } from "@/features/premium/server/data/statsLockPage";
 import { PageFailed } from "@/features/wordbook/PageFailed";
 import { loadWordStats } from "@/features/wordbook/server/data/wordStatsPage";
 import { WordStatsCard } from "@/features/wordbook/WordStatsCard";

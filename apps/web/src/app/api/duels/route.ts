@@ -1,6 +1,6 @@
 import { duelsGet } from "@/features/duel/server/duelsGet";
 import { duelsPost } from "@/features/duel/server/duelsPost";
-import { readHasPlayed } from "@/features/level-check/server/data/levelCheck";
+import { readHasPlayed } from "@/features/level-check/server/data/hasPlayed";
 import { currentUserId } from "@/server/auth";
 import { writeDuel } from "@/server/duelWrite";
 

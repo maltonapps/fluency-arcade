@@ -21,8 +21,6 @@ import { readAnswerRows } from "@/features/study/server/data/due";
 
 import { readRecentRows } from "./data/recentRows";
 
-import "server-only";
-
 /**
  * The account's round log in one pack and its labels: rounds of
  * items the pack doesn't know are left out, as the list leaves them out.

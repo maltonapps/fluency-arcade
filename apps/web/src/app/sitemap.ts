@@ -3,7 +3,7 @@ import { learnPaths } from "@fluency-arcade/web-ui/features/learn/learnPage.ts";
 import { INDEXED_PATHS } from "@fluency-arcade/web-ui/lib/seo.ts";
 import type { MetadataRoute } from "next";
 
-import { siteUrl } from "@/config/site";
+import { siteUrl } from "@/config/deployment";
 
 /** The indexed pages on the production host, each language's public page and its game pages included. No `lastModified`: there is no real date to give. */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

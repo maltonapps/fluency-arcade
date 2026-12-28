@@ -1,17 +1,13 @@
 import { GAME_NAME } from "@fluency-arcade/core/config/game";
 import { DEFAULT_INTERFACE_LANG } from "@fluency-arcade/core/i18n/interfaceLangs";
-import { getTranslations } from "next-intl/server";
 import { Resend } from "resend";
 
-import { isProductionSite, siteUrl } from "@/config/site";
+import { isProductionSite, siteUrl } from "@/config/deployment";
 
-import "server-only";
+import { type EmailKind, emailText } from "./emailText";
 
 /** The address the emails come from; its domain is set up on Resend (README: Accounts). */
 const FROM = `${GAME_NAME} <hello@fluencyarcade.com>`;
-
-/** The emails the server sends, each a key of `emails` in the interface text. */
-type EmailKind = "confirm" | "reset" | "existing";
 
 /**
  * Sends one short, plain email with one link, through Resend. With no
@@ -35,15 +31,10 @@ async function sendEmail(kind: EmailKind, to: string, link: string) {
     return;
   }
 
-  const t = await getTranslations({
-    locale: DEFAULT_INTERFACE_LANG,
-    namespace: "emails",
-  });
   const { error } = await new Resend(key).emails.send({
     from: FROM,
     to,
-    subject: t(`${kind}.subject`, { game: GAME_NAME }),
-    text: t(`${kind}.body`, { game: GAME_NAME, link }),
+    ...(await emailText(DEFAULT_INTERFACE_LANG, kind, link)),
   });
 
   if (error) {

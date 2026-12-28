@@ -22,14 +22,14 @@ type Params = Record<string, string>;
  * guest (ADR 0008), 404 when `read` doesn't know the pack, else its answer.
  */
 function accountGet<T>(
-  currentUserId: () => Promise<string | null>,
+  currentUserId: (request: Request) => Promise<string | null>,
   read: (userId: string, packId: unknown, params: Params) => Promise<T | null>,
 ) {
   return async function GET(
     request: Request,
     ctx: { params: Promise<{ packId: string }> },
   ) {
-    const userId = await currentUserId();
+    const userId = await currentUserId(request);
 
     if (!userId) {
       return new Response(null, { status: 401, headers: PRIVATE });
@@ -56,7 +56,7 @@ function accountGet<T>(
  * database (`route.ts` passes the real ones).
  */
 export const progressGet = (deps: {
-  currentUserId: () => Promise<string | null>;
+  currentUserId: (request: Request) => Promise<string | null>;
   /** Whether the account's premium stats are locked in the pack (#1435). */
   readStatsLock: (userId: string, packId: unknown) => Promise<boolean>;
   /** Null for a pack it doesn't know; it checks the pack. */
@@ -86,7 +86,7 @@ export const progressGet = (deps: {
  * progress route says.
  */
 export const breakdownGet = (deps: {
-  currentUserId: () => Promise<string | null>;
+  currentUserId: (request: Request) => Promise<string | null>;
   /** Whether the account's premium stats are locked in the pack (#1435). */
   readStatsLock: (userId: string, packId: unknown) => Promise<boolean>;
   /** Null for a pack it doesn't know; it checks the pack. */

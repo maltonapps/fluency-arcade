@@ -14,7 +14,7 @@ const PRIVATE = { "Cache-Control": "private, no-store" };
  * Wordbook (ADR 0008), 404 for a pack the read doesn't know.
  */
 export function wordbookGet(deps: {
-  currentUserId: () => Promise<string | null>;
+  currentUserId: (request: Request) => Promise<string | null>;
   /** Whether the account's premium stats are locked in the pack (#1435). */
   readStatsLock: (userId: string, packId: unknown) => Promise<boolean>;
   /** Null for a pack it doesn't know; it checks the pack. */
@@ -24,10 +24,10 @@ export function wordbookGet(deps: {
   ) => Promise<AppWordbook | null>;
 }) {
   return async function GET(
-    _request: Request,
-    ctx: RouteContext<"/api/packs/[packId]/wordbook">,
+    request: Request,
+    ctx: { params: Promise<{ packId: string }> },
   ) {
-    const userId = await deps.currentUserId();
+    const userId = await deps.currentUserId(request);
 
     if (!userId) {
       return new Response(null, { status: 401, headers: PRIVATE });

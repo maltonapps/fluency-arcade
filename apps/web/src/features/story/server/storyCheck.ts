@@ -5,8 +5,6 @@ import {
 } from "@fluency-arcade/core/features/story/storyRecord";
 import { loadScenes } from "@fluency-arcade/core/packs/index";
 
-import "server-only";
-
 /**
  * Whether a story duel sent to word history (#594) is one of the pack's
  * scenes could have dealt (`isStoryRun`): its rounds the scene's YOU lines

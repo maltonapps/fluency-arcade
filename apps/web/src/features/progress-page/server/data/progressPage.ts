@@ -3,8 +3,8 @@ import type { ProgressWindow } from "@fluency-arcade/core/features/progress-page
 import { isPackId } from "@fluency-arcade/core/packs/index";
 import { cacheLife, cacheTag } from "next/cache";
 
-import { WORDBOOK_TAG } from "@/features/wordbook/server/wordbookPage";
-import { currentUserId } from "@/server/auth";
+import { WORDBOOK_TAG } from "@/server/cacheTags";
+import { signedInUserId } from "@/server/signedIn";
 
 import { readBreakdown } from "../breakdownRead";
 import { readAppProgress } from "../progressRead";
@@ -22,7 +22,7 @@ export async function loadProgress(packId: string, window: ProgressWindow) {
   cacheLife("minutes");
   cacheTag(WORDBOOK_TAG);
 
-  const userId = await currentUserId();
+  const userId = await signedInUserId();
 
   return userId ? readAppProgress(userId, packId, window) : null;
 }
@@ -37,7 +37,7 @@ export async function loadBreakdown(
   cacheLife("minutes");
   cacheTag(WORDBOOK_TAG);
 
-  const userId = await currentUserId();
+  const userId = await signedInUserId();
 
   return userId && isPackId(packId)
     ? readBreakdown(userId, packId, window, by)

@@ -1,30 +1,14 @@
 import { hasMadeUp } from "@fluency-arcade/core/packs/index";
-import { eq } from "drizzle-orm";
 import { cacheLife, cacheTag } from "next/cache";
 import { cookies } from "next/headers";
 
 import { LEVEL_CHECK_COOKIE } from "@/features/level-check/levelCheckCookie";
 
+import { WORDBOOK_TAG } from "../../../../server/cacheTags";
 import { getCurrentUser } from "../../../../server/data/user";
-import { getDb } from "../../../../server/db";
-import { duel } from "../../../../server/schema";
-import { WORDBOOK_TAG } from "../../../wordbook/server/wordbookPage";
+import { readHasPlayed } from "./hasPlayed";
 
 import "server-only";
-
-/**
- * Whether the account has any game in its word history, in any pack, read
- * fresh: the mobile app asks it through `GET /api/duels` (#792).
- */
-export async function readHasPlayed(userId: string): Promise<boolean> {
-  const rows = await getDb()
-    .select({ id: duel.id })
-    .from(duel)
-    .where(eq(duel.userId, userId))
-    .limit(1);
-
-  return rows.length > 0;
-}
 
 /**
  * `readHasPlayed`, private to this browser's router, and updated with the

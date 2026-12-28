@@ -3,8 +3,6 @@ import { and, eq } from "drizzle-orm";
 import { getDb } from "../../../../server/db";
 import { itemStat } from "../../../../server/schema";
 
-import "server-only";
-
 /** Every item an account has answered in one pack, in any prompt kind (Typing race's too): what NEW WORDS leaves out. */
 export async function readAnsweredIds(
   userId: string,

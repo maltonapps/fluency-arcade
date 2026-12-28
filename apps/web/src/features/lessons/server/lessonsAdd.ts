@@ -2,8 +2,8 @@
 
 import { updateTag } from "next/cache";
 
-import { currentUserId } from "@/server/auth";
 import { playedAs } from "@/server/playedAs";
+import { signedInUserId } from "@/server/signedIn";
 
 import { LESSONS_TAG, writeLessonsDone } from "./data/lessonsDone";
 
@@ -17,7 +17,7 @@ export async function addLessons(
   packId: unknown,
   done: unknown,
 ): Promise<boolean> {
-  const userId = playedAs(await currentUserId(), account);
+  const userId = playedAs(await signedInUserId(), account);
 
   if (!userId) {
     return false;
