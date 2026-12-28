@@ -5,6 +5,7 @@ import { useTranslations } from "use-intl";
 import { Loading } from "@/components/Loading";
 import { Screen } from "@/components/Screen";
 import { FrameBar } from "@/features/duel/FrameBars";
+import { useKey } from "@/lib/useKey";
 import { colors, fonts, pixelShadow } from "@/theme/theme";
 
 import { PixelFlame } from "./PixelFlame";
@@ -21,6 +22,8 @@ export function DailyFrame({
   children: ReactNode;
 }) {
   const t = useTranslations();
+
+  useKey("Escape", onBack);
 
   return (
     <Screen>

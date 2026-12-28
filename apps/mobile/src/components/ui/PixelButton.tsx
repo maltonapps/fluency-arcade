@@ -33,6 +33,7 @@ export function PixelButton({
   style,
   labelStyle,
   detailStyle,
+  hoverStyle,
   hitSlop,
 }: {
   ref?: Ref<ComponentRef<typeof View>>;
@@ -52,6 +53,8 @@ export function PixelButton({
   style?: StyleProp<ViewStyle>;
   labelStyle?: StyleProp<TextStyle>;
   detailStyle?: StyleProp<TextStyle>;
+  /** Its look under a browser's mouse, where it isn't `quiet`'s own: a yellow edge, on the dark grid. */
+  hoverStyle?: StyleProp<ViewStyle>;
   /** Touch room past its edges, for a control drawn under the platform's least tap target. */
   hitSlop?: number;
 }) {
@@ -73,13 +76,17 @@ export function PixelButton({
 
         onPress();
       }}
-      style={({ pressed }) => [
+      style={({ pressed, hovered }) => [
         styles.button,
         styles[variant],
         icon !== undefined && styles.withIcon,
         pressed && styles.pressed,
         disabled && styles.disabled,
         style,
+        // Never on a phone, which has no mouse.
+        hovered &&
+          !disabled &&
+          (hoverStyle ?? (variant === "quiet" && styles.quietHover)),
       ]}
     >
       {icon}
@@ -116,6 +123,7 @@ const styles = StyleSheet.create({
     boxShadow: pixelShadow(4),
   },
   quiet: { borderColor: colors.line },
+  quietHover: { borderColor: colors.accent },
   // The icon before the label, on one line.
   withIcon: { flexDirection: "row", gap: 10 },
   // Pressed in: the block moves onto its shadow.

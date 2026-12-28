@@ -1,6 +1,7 @@
 import { isUnsaved } from "@fluency-arcade/core/features/duel/gameSave";
 import { trainingSquares } from "@fluency-arcade/core/features/training/trainingDraw";
 import { trainingSetName } from "@fluency-arcade/core/features/training/trainingSetName";
+import { leavesOnEscape } from "@fluency-arcade/core/game/back";
 import { Keyboard, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
@@ -11,6 +12,7 @@ import { Hud } from "@/features/duel/Hud";
 import { HurtFlash } from "@/features/duel/HurtFlash";
 import { NotSaved } from "@/features/duel/NotSaved";
 import { useDeviceBack } from "@/lib/useDeviceBack";
+import { useKey } from "@/lib/useKey";
 import { colors, fonts } from "@/theme/theme";
 
 import { TrainingBar } from "./TrainingBar";
@@ -36,6 +38,7 @@ export function TrainingGame({
   };
 
   useDeviceBack(true, leave);
+  useKey("Escape", leave, leavesOnEscape(state.phase));
 
   return (
     <Screen game>
