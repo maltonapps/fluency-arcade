@@ -14,7 +14,7 @@ import { RightsSection } from "./RightsSection.tsx";
 
 /**
  * The Privacy Policy, one component per section. Every claim in them is
- * checked against what the game keeps (the web app's `src/server/schema.ts`,
+ * checked against what the game keeps (`packages/server/src/schema.ts`,
  * the browser's storage, the mobile app's device storage and the services
  * both call), so change them with it, and its date (`PRIVACY_UPDATED`). Long
  * prose, so it lives here rather than in the interface text (`i18n/`).

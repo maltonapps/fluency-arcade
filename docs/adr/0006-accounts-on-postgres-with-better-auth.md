@@ -36,3 +36,7 @@ Players can also make an account with an email and a password (Better Auth's own
 ## Update: Google, Apple and email and password only (#1106)
 
 2026-12-20: sign-in offers three methods, Google, Apple and email and password, on the web and in the mobile app; GitHub and Discord are removed. Their `account` rows stay in the database, unread (`linkedMethods` skips providers not in `PROVIDERS`), so nothing is migrated. A player who had only GitHub or Discord gets back in with FORGOT PASSWORD?, which adds a password to their account, or with Google or Apple on the same verified email, which joins it. The sign-in screens show the provider buttons together first, then the "or" line and the email and password form.
+
+## Update: the server code is a package, and the API an app of its own (#1520)
+
+2026-12-28: the database, Better Auth's setup, the emails and the API's routes moved to `packages/server`, and `apps/api` serves them on Cloudflare Workers, not live yet (ADR 0046). Until it is, today's site answers `/api` with the same code. Both use one database and one `BETTER_AUTH_SECRET`, so an account, its password and its session hold on either. Better Auth counts repeated sign-in tries by the visitor's address: `x-forwarded-for` on Vercel, `cf-connecting-ip` on Cloudflare, which `apps/api` names.
