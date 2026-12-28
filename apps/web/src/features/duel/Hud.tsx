@@ -50,7 +50,7 @@ export function Hud({
   combo = false,
 }: {
   state: DuelState;
-  /** In the stage bar's place: a story game's line squares. */
+  /** In the stage bar's place: a story game's line squares, a training's words. */
   progress?: ReactNode;
   arcade?: boolean;
   /** An arcade game's combo beside the score, in place of the points just scored (Ticket office's show in its scene). */
@@ -74,12 +74,14 @@ export function Hud({
   return (
     <>
       <div className={styles.hud}>
-        {/* A daily challenge has no hearts of yours (round 45, option A): DAILY stands in their place (board Dl60A*). */}
-        {state.dailyTotal == null ? (
+        {/* A daily challenge and a training have no hearts of yours (round 45, option A): their name stands in their place (board Dl60A*). */}
+        {state.dailyTotal == null && state.training == null ? (
           <YourHearts state={state} />
         ) : (
           <div className={styles.hudSide}>
-            <span className={styles.hudLabel}>{t("daily.tag")}</span>
+            <span className={styles.hudLabel}>
+              {state.training ? t("training.title") : t("daily.tag")}
+            </span>
           </div>
         )}
         <div className={styles.scoreBox} aria-live="polite">

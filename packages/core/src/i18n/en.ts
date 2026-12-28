@@ -672,6 +672,20 @@ export const en = {
     /** The quiz's four meanings. */
     choicesAria: "Pick what it means",
   },
+  /** Daily training (#1436): ten minutes on what the player gets wrong. */
+  training: {
+    /** The browser tab's title. */
+    pageTitle: "Training",
+    /** The hub's card and the screen's title strip. */
+    title: "TRAINING",
+    /** The hub card's padlock, for screen readers. */
+    locked: "Locked",
+    done: "TRAINING DONE",
+    /** After the big number of words right: {n} is how many were asked. */
+    ofRight: "OF {n, number} RIGHT",
+    /** Before the trouble words the player got right this time. */
+    rightAtLast: "RIGHT AT LAST",
+  },
   /**
    * Stik the stats coach: the hub and game over tips and their buttons.
    * {word} is a pack word, {n} a count, {game} a minigame's name.

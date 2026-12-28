@@ -10,26 +10,9 @@ import type { Translator } from "@/i18n/translator";
 import { useUtcDay } from "@/lib/useUtcDay";
 
 import { FlameIcon } from "../../components/icons/FlameIcon";
-import { LockedHubCard } from "../hub/HubCard";
+import { CardChevron, LockedHubCard } from "../hub/HubCard";
 
 import n from "../../components/nav.module.css";
-
-/** The card's chevron, there in every state so the card never changes shape. */
-function Chevron() {
-  return (
-    <svg
-      viewBox="0 0 3 5"
-      className={n.cardChevron}
-      shapeRendering="crispEdges"
-      aria-hidden="true"
-    >
-      <path
-        fill="currentColor"
-        d="M0 0h1v1h-1zM1 1h1v1h-1zM2 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z"
-      />
-    </svg>
-  );
-}
 
 /** The card's name; no line under it (Matt, #823). */
 const cardName = (t: Translator) => (
@@ -63,7 +46,7 @@ export function DailyCardFrame() {
     >
       <FlameIcon className={n.cardIcon} />
       {cardName(t)}
-      <Chevron />
+      <CardChevron />
     </div>
   );
 }
@@ -113,7 +96,7 @@ export function DailyCard({
         <FlameIcon className={n.cardIcon} />
         {cardName(t)}
         <DayBadge streak={status.streak} t={t} />
-        <Chevron />
+        <CardChevron />
       </div>
     );
   }
@@ -123,7 +106,7 @@ export function DailyCard({
       <FlameIcon className={n.cardIcon} />
       {cardName(t)}
       <DayBadge streak={status.streak} t={t} />
-      <Chevron />
+      <CardChevron />
     </Link>
   );
 }

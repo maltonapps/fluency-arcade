@@ -17,7 +17,7 @@ type PremiumFeature = {
 /** Everything premium will have, in the premium screen's order. The PR that finishes one sets its `finished`. */
 export const PREMIUM_FEATURES: readonly PremiumFeature[] = [
   { id: "noAds", finished: false },
-  { id: "dailyTraining", finished: false },
+  { id: "dailyTraining", finished: true },
   { id: "weeklyReport", finished: false },
   { id: "fullerStats", finished: false },
   { id: "extraStories", finished: false },
