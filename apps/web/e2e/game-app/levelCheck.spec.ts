@@ -22,7 +22,7 @@ const button = (page: Page, name: string) =>
 const group = (page: Page, name: string) => page.getByRole("group", { name });
 
 const heading = (page: Page, name: string) =>
-  page.getByRole("heading", { name });
+  page.getByRole("heading", { name, exact: true });
 
 const answerTile = (page: Page, name: string) =>
   page.getByRole("radio", { name: new RegExp(name) });
