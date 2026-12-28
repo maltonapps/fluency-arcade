@@ -10,11 +10,14 @@ import { describe, it } from "node:test";
 import {
   anyLessonDone,
   doneIn,
+  joinLessons,
   lessonsDoneKey,
+  lessonsDoneOf,
   lessonSquares,
   nextLesson,
   parseLessonsDone,
   withLessonDone,
+  withoutLessons,
 } from "./lessonsDone.ts";
 
 describe("the stored done lessons", () => {
@@ -42,6 +45,62 @@ describe("the stored done lessons", () => {
     assert.deepEqual(
       parseLessonsDone('{"food":[3,"2",1,1.5,0,-1,null,3,1e99,2]}'),
       { food: [1, 2, 3] },
+    );
+  });
+});
+
+describe("done lessons sent to the server", () => {
+  it("are read as the stored ones are: an unknown topic and what isn't a list are dropped", () => {
+    assert.deepEqual(
+      lessonsDoneOf({ food: [2, 1], cars: [1], home: "1", body: { 0: 1 } }),
+      { food: [1, 2] },
+    );
+
+    for (const sent of [undefined, null, 3, "food", [1, 2]]) {
+      assert.deepEqual(lessonsDoneOf(sent), {});
+    }
+  });
+
+  it("keep a number up to the most lessons a topic may have, and drop one past it", () => {
+    assert.deepEqual(lessonsDoneOf({ food: [0, 1, 24, 25, 2 ** 40] }), {
+      food: [1, 24],
+    });
+  });
+
+  it("leave out a topic with none", () => {
+    assert.deepEqual(lessonsDoneOf({ food: [], home: ["x"], body: [1] }), {
+      body: [1],
+    });
+  });
+});
+
+describe("two sets of done lessons joined", () => {
+  it("have every lesson of both, each once, in order", () => {
+    assert.deepEqual(
+      joinLessons({ food: [1, 4], home: [2] }, { food: [2, 4], travel: [1] }),
+      { food: [1, 2, 4], home: [2], travel: [1] },
+    );
+  });
+
+  it("are the other one when one has none", () => {
+    assert.deepEqual(joinLessons({}, { food: [3] }), { food: [3] });
+    assert.deepEqual(joinLessons({ food: [3] }, {}), { food: [3] });
+    assert.deepEqual(joinLessons({}, {}), {});
+  });
+});
+
+describe("done lessons with those sent taken off", () => {
+  it("keep a lesson finished during the send", () => {
+    assert.deepEqual(
+      withoutLessons({ food: [1, 2, 3], home: [1] }, { food: [1, 2] }),
+      { food: [3], home: [1] },
+    );
+  });
+
+  it("are none once every one was sent, with no empty topic left", () => {
+    assert.deepEqual(
+      withoutLessons({ food: [1] }, { food: [1], home: [2] }),
+      {},
     );
   });
 });
@@ -115,10 +174,15 @@ describe("a topic tile's lesson squares", () => {
 });
 
 describe("the storage key", () => {
-  it("is one per pack and names no player, so a guest's squares are still there after signing in", () => {
+  it("is one per pack with no name for a guest's lessons", () => {
     assert.equal(lessonsDoneKey("ko-en"), "word-duel:lessons:ko-en");
-    assert.notEqual(lessonsDoneKey("ja-en"), lessonsDoneKey("ko-en"));
-    assert.equal(lessonsDoneKey.length, 1);
+    assert.equal(lessonsDoneKey("ko-en", null), "word-duel:lessons:ko-en");
+    assert.equal(lessonsDoneKey("ja-en"), "word-duel:lessons:ja-en");
+  });
+
+  it("names the account for one's own unsent lessons, so no other account reads them", () => {
+    assert.equal(lessonsDoneKey("ko-en", "a1"), "word-duel:lessons:ko-en:a1");
+    assert.equal(lessonsDoneKey("ko-en", "b2"), "word-duel:lessons:ko-en:b2");
   });
 });
 

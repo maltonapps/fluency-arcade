@@ -1522,5 +1522,53 @@
   {
     "itemId": "やっと.at-last",
     "note": "やっと is finally after a long wait; ついに is finally, a big event reached."
+  },
+  {
+    "itemId": "会議.meeting",
+    "note": "会議 is a formal, planned meeting; 打ち合わせ is a working meeting to sort out details."
+  },
+  {
+    "itemId": "規則.rule",
+    "note": "規則 is a written, official rule (school, company); ルール is the casual, general word."
+  },
+  {
+    "itemId": "気持ち.feeling",
+    "note": "気持ち is a feeling about something: 嬉しい気持ち; 気分 is your mood right now."
+  },
+  {
+    "itemId": "交差点.intersection",
+    "note": "交差点 is where two roads cross; 角 is just a corner: 次の角を右."
+  },
+  {
+    "itemId": "贈り物.present",
+    "note": "贈り物 is a gift you give with thought; プレゼント is the casual word."
+  },
+  {
+    "itemId": "思い出す.to-remember-recall",
+    "note": "思い出す is to recall something; 覚える is to memorise or keep in mind."
+  },
+  {
+    "itemId": "調べる.to-look-into",
+    "note": "調べる is to look up or check facts: 辞書で調べる. 探す is to look for."
+  },
+  {
+    "itemId": "遅れる.to-be-late",
+    "note": "遅れる is to be late for something: 会議に遅れる. 遅い is slow, or late at night."
+  },
+  {
+    "itemId": "片付ける.to-tidy-up",
+    "note": "片付ける is to put things away; 掃除する is to clean with a broom or cloth."
+  },
+  {
+    "itemId": "隠す.to-hide-something",
+    "note": "隠す hides something; 隠れる is to hide yourself: 木の後ろに隠れる."
+  },
+  {
+    "itemId": "乾く.to-dry",
+    "note": "乾く is to become dry by itself; 乾かす is to dry something yourself."
+  },
+  {
+    "itemId": "特に.especially",
+    "note": "特に picks one thing out: 特に好き is especially like; 特別 is special: 特別な日."
   }
 ]

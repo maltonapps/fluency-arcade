@@ -1,13 +1,13 @@
 /**
- * Unit tests for the gallery's last-seen paint (#1292): what the browser
- * stored at the last visit, read back whole or not at all.
+ * Unit tests for the gallery's last-seen paint (#1292): what the browser or
+ * the phone stored at the last visit, read back whole or not at all.
  *
  *   pnpm test
  */
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { parseSeen, seenText } from "./seenPaint.ts";
+import { parseSeen, seenKey, seenText } from "./seenPaint.ts";
 
 describe("parseSeen", () => {
   it("reads back what seenText wrote", () => {
@@ -52,5 +52,13 @@ describe("parseSeen", () => {
     assert.deepEqual(parseSeen('{"sport":[1,2],"food":[1,2]}'), {
       food: { painted: 1, sketched: 2 },
     });
+  });
+});
+
+describe("seenKey", () => {
+  it("keeps each account's and each language's last visit apart, under the web's own key", () => {
+    assert.equal(seenKey("ada", "es-en"), "word-duel:gallery:ada:es-en");
+    assert.notEqual(seenKey("ada", "es-en"), seenKey("bob", "es-en"));
+    assert.notEqual(seenKey("ada", "es-en"), seenKey("ada", "ko-en"));
   });
 });

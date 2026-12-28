@@ -60,6 +60,8 @@ export const duelSchema = z.strictObject({
   stageReached: z.int().min(1).max(MAX_STAGE),
   /** From the first prompt to game over or leaving. */
   durationMs: ms(MAX_DURATION_MS),
+  /** Ms since the game ended, for one sent late (#1476): the server takes it off its own clock. Left out or null for a game that has just ended. */
+  agoMs: ms(HISTORY_LIMITS.maxAgoMs).nullish(),
   rounds: z.array(roundSchema).min(1).max(HISTORY_LIMITS.maxRounds),
   /** Set when the duel is a daily challenge: the UTC day of the set it was dealt. */
   daily: z.strictObject({ day: z.iso.date() }).nullish(),

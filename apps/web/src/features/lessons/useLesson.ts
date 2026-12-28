@@ -12,22 +12,24 @@ import type { Topic } from "@fluency-arcade/core/packs/topics";
 import type { PackShell, WordItem } from "@fluency-arcade/core/packs/types";
 import { useEffect, useLayoutEffect, useReducer, useRef } from "react";
 
+import { useScreenAccount } from "@/components/ScreenAccount";
 import { newDuelId, sendRecord } from "@/features/duel/history";
 import { useSpeech } from "@/features/sound/useSpeech";
 
-import { useLessonsDone } from "./useLessonsDone";
+import { holdLesson, sendHeld } from "./heldLessons";
+import { addLessons } from "./server/lessonsAdd";
 
 const NOTHING = () => {};
 
 /**
  * One word lesson's state from MEET 5 WORDS (#1299), and the beat after a
  * drill pick: right or wrong shows, then the next round (or at once, on
- * `next`). The pick that ends the drill counts the lesson as done in this
- * browser and sends an account's rounds to its word history; a guest's go
- * nowhere. On a round that picks a word, the word is said once picked, where
- * a voice for the language is known. Leaving the page keeps nothing: Next
- * keeps a page's state while it is hidden, so the lesson goes back to its
- * first step as it hides.
+ * `next`). The pick that ends the drill counts the lesson as done, and sends
+ * an account the lesson and its rounds, for its word history; a guest's
+ * lesson stays in this browser and the rounds go nowhere. On a round that
+ * picks a word, the word is said once picked, where a voice for the language
+ * is known. Leaving the page keeps nothing: Next keeps a page's state while it
+ * is hidden, so the lesson goes back to its first step as it hides.
  */
 export function useLesson(
   pack: PackShell,
@@ -37,7 +39,7 @@ export function useLesson(
 ) {
   const packId = pack.meta.id;
   const speech = useSpeech(pack.meta.target.code);
-  const { finish } = useLessonsDone(packId);
+  const account = useScreenAccount().user?.id ?? null;
   const [state, dispatch] = useReducer(
     (s: LessonState, a: LessonAction) => wordLesson(words, s, a),
     FIRST_STEP,
@@ -80,7 +82,11 @@ export function useLesson(
     if (isFinished(after)) {
       const record = lessonRecordOf(duelId.current, packId, after);
 
-      finish(topic, n);
+      holdLesson(account, packId, topic, n);
+
+      if (account) {
+        void sendHeld(account, addLessons);
+      }
 
       if (record) {
         void sendRecord(record);

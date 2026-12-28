@@ -11422,5 +11422,239 @@
     "tier": 2,
     "topics": ["shopping", "town"],
     "wordType": "noun"
+  },
+  {
+    "id": "la-entrevista.job-interview",
+    "kind": "word",
+    "target": "la entrevista",
+    "base": ["interview (for a job)", "job interview"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-empleado.employee",
+    "kind": "word",
+    "target": "el empleado",
+    "targetAlt": ["la empleada"],
+    "base": ["employee"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-habilidad.skill",
+    "kind": "word",
+    "target": "la habilidad",
+    "base": ["skill", "ability"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "jubilarse.to-retire",
+    "kind": "word",
+    "target": "jubilarse",
+    "base": ["to retire (from work)"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "verb"
+  },
+  {
+    "id": "el-proyecto.project",
+    "kind": "word",
+    "target": "el proyecto",
+    "base": ["project"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-informe.report",
+    "kind": "word",
+    "target": "el informe",
+    "base": ["report (a document)"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-firma.signature",
+    "kind": "word",
+    "target": "la firma",
+    "base": ["signature"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "imprimir.to-print",
+    "kind": "word",
+    "target": "imprimir",
+    "base": ["to print"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "verb"
+  },
+  {
+    "id": "la-impresora.printer",
+    "kind": "word",
+    "target": "la impresora",
+    "base": ["printer"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "responsable.responsible",
+    "kind": "word",
+    "target": "responsable",
+    "base": ["responsible", "in charge"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "adjective"
+  },
+  {
+    "id": "los-impuestos.taxes",
+    "kind": "word",
+    "target": "los impuestos",
+    "base": ["taxes"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-departamento.department",
+    "kind": "word",
+    "target": "el departamento",
+    "base": ["department (in a company)"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "desempleado.unemployed",
+    "kind": "word",
+    "target": "desempleado",
+    "targetAlt": ["desempleada"],
+    "base": ["unemployed", "out of work", "jobless"],
+    "tier": 3,
+    "topics": ["work", "people"],
+    "wordType": "adjective"
+  },
+  {
+    "id": "entre.between",
+    "kind": "word",
+    "target": "entre",
+    "base": ["between", "among"],
+    "tier": 2,
+    "wordType": "other"
+  },
+  {
+    "id": "inmediatamente.immediately",
+    "kind": "word",
+    "target": "inmediatamente",
+    "base": ["immediately", "at once"],
+    "tier": 2,
+    "wordType": "other"
+  },
+  {
+    "id": "completamente.completely",
+    "kind": "word",
+    "target": "completamente",
+    "base": ["completely", "totally"],
+    "tier": 2,
+    "wordType": "other"
+  },
+  {
+    "id": "el-actor.actor",
+    "kind": "word",
+    "target": "el actor",
+    "targetAlt": ["la actriz"],
+    "base": ["actor"],
+    "tier": 2,
+    "topics": ["people"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-correo-electrónico.email",
+    "kind": "word",
+    "target": "el correo electrónico",
+    "base": ["email", "e-mail"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "borrar.to-delete",
+    "kind": "word",
+    "target": "borrar",
+    "base": ["to delete", "to erase"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "verb"
+  },
+  {
+    "id": "el-pepino.cucumber",
+    "kind": "word",
+    "target": "el pepino",
+    "base": ["cucumber"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-sandía.watermelon",
+    "kind": "word",
+    "target": "la sandía",
+    "base": ["watermelon"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-volcán.volcano",
+    "kind": "word",
+    "target": "el volcán",
+    "base": ["volcano"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-tortuga.turtle",
+    "kind": "word",
+    "target": "la tortuga",
+    "base": ["turtle", "tortoise"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "las-gafas-de-sol.sunglasses",
+    "kind": "word",
+    "target": "las gafas de sol",
+    "base": ["sunglasses"],
+    "tier": 2,
+    "topics": ["shopping", "body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "vestirse.to-get-dressed",
+    "kind": "word",
+    "target": "vestirse",
+    "base": ["to get dressed"],
+    "tier": 2,
+    "topics": ["body"],
+    "wordType": "verb"
+  },
+  {
+    "id": "el-sobre.envelope",
+    "kind": "word",
+    "target": "el sobre",
+    "base": ["envelope (for a letter)"],
+    "tier": 2,
+    "topics": ["work", "town"],
+    "wordType": "noun"
   }
 ]

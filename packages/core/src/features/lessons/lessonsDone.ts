@@ -1,65 +1,89 @@
 /**
- * The word lessons a player has done (#1299), as one browser keeps them:
- * lesson numbers (from 1) by topic, one stored value per pack, for a guest
- * and an account alike, like the settings. Not on the account: an account's real progress is its word history, which
- * the drill feeds.
+ * The word lessons a player has done (#1299): lesson numbers (from 1) by
+ * topic, in one pack. They belong to the account (#1480, ADR 0042); a device
+ * stores those done on it and not yet on the account: all of a guest's.
  */
+import { WORD_LESSON } from "../../config/game.ts";
 import { type Topic, TOPICS } from "../../packs/topics.ts";
 
 /** The lessons done in a pack, by topic: each topic's lesson numbers, in order, each once. A topic with none is left out. */
 export type LessonsDone = Partial<Record<Topic, number[]>>;
 
 /**
- * The browser storage key for a pack's done lessons. It names no player: a
- * guest's squares are still there after signing in, and whoever uses the
- * browser next sees them, as they do its settings.
+ * The storage key for a pack's done lessons not yet on an account: with no
+ * `account` a guest's, which join the account that signs in next; else that
+ * account's own, which wait for it and no other reads.
  */
-export const lessonsDoneKey = (packId: string): string =>
-  `word-duel:lessons:${packId}`;
+export const lessonsDoneKey = (
+  packId: string,
+  account: string | null = null,
+): string =>
+  `word-duel:lessons:${packId}${account === null ? "" : `:${account}`}`;
 
 const isLessonNumber = (v: unknown): v is number =>
-  typeof v === "number" && Number.isSafeInteger(v) && v >= 1;
+  typeof v === "number" &&
+  Number.isSafeInteger(v) &&
+  v >= 1 &&
+  v <= WORD_LESSON.tileSquares;
 
-/** A stored string as done lessons; anything unreadable, an unknown topic or a value that isn't a lesson number is dropped. */
-export function parseLessonsDone(raw: string | null): LessonsDone {
-  let stored: unknown;
-
-  try {
-    stored = raw ? JSON.parse(raw) : null;
-  } catch {
-    return {};
-  }
-
-  if (typeof stored !== "object" || stored === null) {
-    return {};
-  }
-
+/** Done lessons with each topic's numbers from `numbersOf`, in order, each once. */
+function byTopic(numbersOf: (topic: Topic) => readonly number[]): LessonsDone {
   const done: LessonsDone = {};
 
   for (const topic of TOPICS) {
-    const numbers: unknown = (stored as Partial<Record<Topic, unknown>>)[topic];
+    const numbers = new Set(numbersOf(topic));
 
-    if (Array.isArray(numbers)) {
-      done[topic] = [...new Set(numbers.filter(isLessonNumber))].sort(
-        (a, b) => a - b,
-      );
+    if (numbers.size > 0) {
+      done[topic] = [...numbers].sort((a, b) => a - b);
     }
   }
 
   return done;
 }
 
+/** Whatever was stored or sent as done lessons; an unknown topic, or a value that isn't a lesson number a topic can have, is dropped. */
+export function lessonsDoneOf(value: unknown): LessonsDone {
+  if (typeof value !== "object" || value === null) {
+    return {};
+  }
+
+  const kept = value as Partial<Record<Topic, unknown>>;
+
+  return byTopic((topic) => {
+    const numbers = kept[topic];
+
+    return Array.isArray(numbers) ? numbers.filter(isLessonNumber) : [];
+  });
+}
+
+/** A stored string as done lessons; none when it is unreadable. */
+export function parseLessonsDone(raw: string | null): LessonsDone {
+  try {
+    return lessonsDoneOf(raw ? JSON.parse(raw) : null);
+  } catch {
+    return {};
+  }
+}
+
+/** Every lesson done in either set. */
+export const joinLessons = (a: LessonsDone, b: LessonsDone): LessonsDone =>
+  byTopic((topic) => [...(a[topic] ?? []), ...(b[topic] ?? [])]);
+
+/** The done lessons less those in `sent`. */
+export const withoutLessons = (
+  done: LessonsDone,
+  sent: LessonsDone,
+): LessonsDone =>
+  byTopic((topic) =>
+    (done[topic] ?? []).filter((n) => !sent[topic]?.includes(n)),
+  );
+
 /** The done lessons with the topic's lesson `n` (from 1) finished. */
-export function withLessonDone(
+export const withLessonDone = (
   done: LessonsDone,
   topic: Topic,
   n: number,
-): LessonsDone {
-  return {
-    ...done,
-    [topic]: [...new Set([...(done[topic] ?? []), n])].sort((a, b) => a - b),
-  };
-}
+): LessonsDone => joinLessons(done, { [topic]: [n] });
 
 /** Whether any lesson of any topic is done: false for a player new to the pack's lessons. */
 export const anyLessonDone = (done: LessonsDone): boolean =>

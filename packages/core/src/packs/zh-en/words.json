@@ -13019,5 +13019,253 @@
     "tier": 3,
     "topics": ["travel"],
     "wordType": "noun"
+  },
+  {
+    "id": "面试.job-interview",
+    "kind": "word",
+    "target": "面试",
+    "reading": "miànshì",
+    "base": ["job interview"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "员工.employee",
+    "kind": "word",
+    "target": "员工",
+    "reading": "yuángōng",
+    "base": ["employee", "staff member"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "合同.contract",
+    "kind": "word",
+    "target": "合同",
+    "reading": "hétong",
+    "base": ["contract"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "退休.to-retire",
+    "kind": "word",
+    "target": "退休",
+    "reading": "tuìxiū",
+    "base": ["to retire"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "verb"
+  },
+  {
+    "id": "失业.to-be-unemployed",
+    "kind": "word",
+    "target": "失业",
+    "reading": "shīyè",
+    "base": ["to be unemployed", "to lose one's job"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "verb"
+  },
+  {
+    "id": "文件.document",
+    "kind": "word",
+    "target": "文件",
+    "reading": "wénjiàn",
+    "base": ["document", "file (paper or computer)"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "签名.to-sign",
+    "kind": "word",
+    "target": "签名",
+    "reading": "qiānmíng",
+    "base": ["to sign (one's name)"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "verb"
+  },
+  {
+    "id": "部门.department",
+    "kind": "word",
+    "target": "部门",
+    "reading": "bùmén",
+    "base": ["department (in a company)"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "团队.team",
+    "kind": "word",
+    "target": "团队",
+    "reading": "tuánduì",
+    "base": ["team (at work)"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "秘书.secretary",
+    "kind": "word",
+    "target": "秘书",
+    "reading": "mìshū",
+    "base": ["secretary"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "打印机.printer",
+    "kind": "word",
+    "target": "打印机",
+    "reading": "dǎyìnjī",
+    "base": ["printer"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "培训.training",
+    "kind": "word",
+    "target": "培训",
+    "reading": "péixùn",
+    "base": ["training (course for a job)"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "升职.to-be-promoted",
+    "kind": "word",
+    "target": "升职",
+    "reading": "shēngzhí",
+    "base": ["to be promoted (at work)"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "verb"
+  },
+  {
+    "id": "工厂.factory",
+    "kind": "word",
+    "target": "工厂",
+    "reading": "gōngchǎng",
+    "base": ["factory"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "例子.example",
+    "kind": "word",
+    "target": "例子",
+    "reading": "lìzi",
+    "base": ["example"],
+    "tier": 3,
+    "wordType": "noun"
+  },
+  {
+    "id": "惊喜.nice-surprise",
+    "kind": "word",
+    "target": "惊喜",
+    "reading": "jīngxǐ",
+    "base": ["nice surprise", "pleasant surprise"],
+    "tier": 3,
+    "wordType": "noun"
+  },
+  {
+    "id": "政府.government",
+    "kind": "word",
+    "target": "政府",
+    "reading": "zhèngfǔ",
+    "base": ["government"],
+    "tier": 3,
+    "topics": ["town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "倒.to-pour",
+    "kind": "word",
+    "target": "倒",
+    "reading": "dào",
+    "base": ["to pour (a liquid)"],
+    "tier": 3,
+    "topics": ["food"],
+    "wordType": "verb"
+  },
+  {
+    "id": "梨.pear",
+    "kind": "word",
+    "target": "梨",
+    "reading": "lí",
+    "base": ["pear"],
+    "tier": 3,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "酱油.soy-sauce",
+    "kind": "word",
+    "target": "酱油",
+    "reading": "jiàngyóu",
+    "base": ["soy sauce"],
+    "tier": 3,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "耳机.headphones",
+    "kind": "word",
+    "target": "耳机",
+    "reading": "ěrjī",
+    "base": ["headphones", "earphones"],
+    "tier": 3,
+    "topics": ["free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "老鼠.mouse-animal",
+    "kind": "word",
+    "target": "老鼠",
+    "reading": "lǎoshǔ",
+    "base": ["mouse (the animal)", "rat"],
+    "tier": 3,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "蚊子.mosquito",
+    "kind": "word",
+    "target": "蚊子",
+    "reading": "wénzi",
+    "base": ["mosquito"],
+    "tier": 3,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "钢琴.piano",
+    "kind": "word",
+    "target": "钢琴",
+    "reading": "gāngqín",
+    "base": ["piano"],
+    "tier": 3,
+    "topics": ["free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "摩托车.motorbike",
+    "kind": "word",
+    "target": "摩托车",
+    "reading": "mótuōchē",
+    "base": ["motorbike", "motorcycle"],
+    "tier": 3,
+    "topics": ["travel", "town"],
+    "wordType": "noun"
   }
 ]
