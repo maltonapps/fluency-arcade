@@ -535,6 +535,14 @@ export const zh = {
     hearAgain: "再听一遍",
     choicesAria: "选出它的意思",
   },
+  training: {
+    pageTitle: "训练",
+    title: "训练",
+    locked: "已锁定",
+    done: "训练完成",
+    ofRight: "/ {n, number} 题答对",
+    rightAtLast: "终于答对",
+  },
   coach: {
     guest: "登录后我会帮你记录成绩。",
     signIn: "登录",

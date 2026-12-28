@@ -14,7 +14,7 @@ import { test as signedIn } from "./fixtures/signedIn";
 
 /**
  * The hub's LESSONS and WORDBOOK (#1416), the pair of half-size cards after
- * STORY, ARCADE and DAILY: what each opens, for a guest too, where every
+ * STORY, ARCADE, DAILY and TRAINING: what each opens, for a guest too, where every
  * BACK goes now the STUDY menu is gone, and the old `/study` links.
  */
 
@@ -126,22 +126,23 @@ for (const deck of ["deck=due", "missed=word.dog&from=daily", "scene=cafe"]) {
 }
 
 signedIn(
-  "the arrow keys move between DAILY and the pair, and within it",
+  "the arrow keys move between DAILY and TRAINING and LESSONS and WORDBOOK, and within each pair",
   async ({ page }) => {
     await page.goto("/");
 
     const daily = card(page, en.daily.tag);
+    const training = card(page, en.training.title);
     const lessons = card(page, en.lessons.title);
     const wordbook = card(page, en.wordbook.title);
 
     await expectHydrated(daily);
 
-    // A phone has the pair side by side under DAILY; a desktop one over the
-    // other beside it, as near to it as each other in any window.
+    // A phone has each pair side by side, one under the other; a desktop has
+    // each one's cards one over the other, the pairs beside each other.
     const phone = (page.viewportSize()?.width ?? 0) < 600;
-    const [to, within, out] = phone
-      ? (["ArrowDown", "ArrowRight", "ArrowUp"] as const)
-      : (["ArrowRight", "ArrowDown", "ArrowLeft"] as const);
+    const [to, within, out, first] = phone
+      ? (["ArrowDown", "ArrowRight", "ArrowUp", "ArrowLeft"] as const)
+      : (["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp"] as const);
 
     for (const height of phone ? [844] : [800, 608]) {
       await page.setViewportSize({ width: phone ? 390 : 1366, height });
@@ -151,6 +152,8 @@ signedIn(
       await page.keyboard.press(within);
       await expect(wordbook).toBeFocused();
       await page.keyboard.press(out);
+      await expect(training).toBeFocused();
+      await page.keyboard.press(first);
       await expect(daily).toBeFocused();
     }
   },
@@ -281,10 +284,10 @@ for (const [pack, messages] of INTERFACES) {
     }) => {
       await page.goto("/");
 
-      // The links, and a guest's locked DAILY, announced as one.
+      // The links, a guest's locked DAILY and TRAINING's button.
       const cards = page
         .getByRole("navigation", { name: messages.nav.areasLabel })
-        .getByRole("link");
+        .locator("a, button, [role='link']");
 
       await expectHydrated(cards.last());
       await page.evaluate(() => document.fonts.ready);

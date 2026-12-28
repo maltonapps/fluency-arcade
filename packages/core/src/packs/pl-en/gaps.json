@@ -5953,5 +5953,158 @@
     "answer": "mąki",
     "options": ["mąki", "szafy", "książki"],
     "topics": ["food"]
+  },
+  {
+    "id": "gap.phone-fell-screen-cracked",
+    "kind": "gap",
+    "tests": "ekran.screen",
+    "sentence": "Telefon mi spadł i ___ jest pęknięty.",
+    "translation": "My phone fell and the screen is cracked.",
+    "answer": "ekran",
+    "options": ["ekran", "wtorek", "ser"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.downloading-app-to-phone",
+    "kind": "gap",
+    "tests": "pobierać.to-download",
+    "sentence": "___ aplikację na telefon.",
+    "translation": "I am downloading an app to my phone.",
+    "answer": "Pobieram",
+    "options": ["Pobieram", "Śpię", "Tańczę"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.this-actor-plays-in-new-film",
+    "kind": "gap",
+    "tests": "aktor.actor",
+    "sentence": "Ten ___ gra w nowym filmie.",
+    "translation": "This actor plays in the new film.",
+    "answer": "aktor",
+    "options": ["aktor", "ogród", "parasol"],
+    "topics": ["free-time", "people"],
+    "orders": ["W nowym filmie gra ten aktor."]
+  },
+  {
+    "id": "gap.tooth-hurts-going-to-dentist",
+    "kind": "gap",
+    "tests": "dentysta.dentist",
+    "sentence": "Boli mnie ząb, więc idę do ___.",
+    "translation": "My tooth hurts, so I am going to the dentist.",
+    "answer": "dentysty",
+    "options": ["dentysty", "piekarza", "fryzjera"],
+    "topics": ["body", "work"]
+  },
+  {
+    "id": "gap.long-fingernails-need-cutting",
+    "kind": "gap",
+    "tests": "paznokieć.fingernail",
+    "sentence": "Mam długie ___ i muszę je obciąć.",
+    "translation": "I have long fingernails and I have to cut them.",
+    "answer": "paznokcie",
+    "options": ["paznokcie", "schody", "ulice"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.cold-put-gloves-on-hands",
+    "kind": "gap",
+    "tests": "rękawiczka.glove",
+    "sentence": "Jest zimno, więc zakładam ___ na dłonie.",
+    "translation": "It is cold, so I put gloves on my hands.",
+    "answer": "rękawiczki",
+    "options": ["rękawiczki", "buty", "spodnie"],
+    "topics": ["shopping", "body"]
+  },
+  {
+    "id": "gap.button-fell-off-shirt",
+    "kind": "gap",
+    "tests": "guzik.button",
+    "sentence": "Od koszuli odpadł ___.",
+    "translation": "A button fell off the shirt.",
+    "answer": "guzik",
+    "options": ["guzik", "deszcz", "lipiec"],
+    "topics": ["shopping", "body"]
+  },
+  {
+    "id": "gap.chocolate-is-brown",
+    "kind": "gap",
+    "tests": "brązowy.brown",
+    "sentence": "Czekolada jest ___.",
+    "translation": "Chocolate is brown.",
+    "answer": "brązowa",
+    "options": ["brązowa", "niebieska", "zielona"],
+    "topics": ["food"]
+  },
+  {
+    "id": "gap.soup-too-much-salt-salty",
+    "kind": "gap",
+    "tests": "słony.salty",
+    "sentence": "W zupie jest za dużo soli, jest bardzo ___.",
+    "translation": "There is too much salt in the soup, it is very salty.",
+    "answer": "słona",
+    "options": ["słona", "słodka", "długa"],
+    "topics": ["food"]
+  },
+  {
+    "id": "gap.snake-hissing-in-grass",
+    "kind": "gap",
+    "tests": "wąż.snake",
+    "sentence": "W trawie zobaczyłem ___, który syczał.",
+    "translation": "In the grass I saw a snake that hissed.",
+    "answer": "węża",
+    "options": ["węża", "motyla", "wróbla"],
+    "topics": ["nature"]
+  },
+  {
+    "id": "gap.house-stands-on-hill-view",
+    "kind": "gap",
+    "tests": "wzgórze.hill",
+    "sentence": "Dom stoi na ___, skąd widać całe miasto.",
+    "translation": "The house stands on a hill from where you can see the whole city.",
+    "answer": "wzgórzu",
+    "options": ["wzgórzu", "kuchni", "talerzu"],
+    "topics": ["nature", "town"]
+  },
+  {
+    "id": "gap.stick-stamp-on-envelope",
+    "kind": "gap",
+    "tests": "znaczek.stamp",
+    "sentence": "Na kopercie kleję ___.",
+    "translation": "I stick a stamp on the envelope.",
+    "answer": "znaczek",
+    "options": ["znaczek", "jabłko", "telefon"],
+    "topics": ["town"],
+    "orders": ["Kleję znaczek na kopercie."]
+  },
+  {
+    "id": "gap.post-office-pick-up-parcel",
+    "kind": "gap",
+    "tests": "paczka.parcel",
+    "sentence": "Na poczcie odbieram ___ od babci.",
+    "translation": "At the post office I pick up a parcel from my grandmother.",
+    "answer": "paczkę",
+    "options": ["paczkę", "pogodę", "lekcję"],
+    "topics": ["shopping", "town"],
+    "orders": ["Odbieram paczkę od babci na poczcie."]
+  },
+  {
+    "id": "gap.motorway-stuck-in-traffic-jam",
+    "kind": "gap",
+    "tests": "korek.traffic-jam",
+    "sentence": "Na autostradzie stoimy w ___ już godzinę.",
+    "translation": "We have been stuck in a traffic jam on the motorway for an hour.",
+    "answer": "korku",
+    "options": ["korku", "szafie", "zupie"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.firefighter-brave-goes-into-fire",
+    "kind": "gap",
+    "tests": "odważny.brave",
+    "sentence": "Strażak jest bardzo ___, bo wchodzi do ognia.",
+    "translation": "The firefighter is very brave because he goes into the fire.",
+    "answer": "odważny",
+    "options": ["odważny", "leniwy", "tani"],
+    "topics": ["people", "work"]
   }
 ]

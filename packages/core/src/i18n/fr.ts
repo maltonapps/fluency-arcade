@@ -550,6 +550,14 @@ export const fr = {
     hearAgain: "Écouter encore une fois",
     choicesAria: "Choisis ce que ça signifie",
   },
+  training: {
+    pageTitle: "Séance",
+    title: "SÉANCE",
+    locked: "Verrouillé",
+    done: "SÉANCE FINIE",
+    ofRight: "SUR {n, number} JUSTES",
+    rightAtLast: "ENFIN JUSTES",
+  },
   coach: {
     guest: "Connecte-toi et je garderai tes statistiques.",
     signIn: "SE CONNECTER",
@@ -819,7 +827,7 @@ export const fr = {
     features: {
       noAds: { name: "SANS PUBLICITÉ", body: "Rien entre tes parties" },
       dailyTraining: {
-        name: "ENTRAÎNEMENT DU JOUR",
+        name: "SÉANCE DU JOUR",
         body: "10 minutes sur ce que tu rates",
       },
       weeklyReport: {

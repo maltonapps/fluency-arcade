@@ -6907,5 +6907,106 @@
     "answer": "소방관",
     "options": ["소방관", "우유", "신발"],
     "topics": ["town", "work"]
+  },
+  {
+    "id": "gap.forgot-password-cant-login",
+    "kind": "gap",
+    "tests": "비밀번호.password",
+    "sentence": "___를 잊어버려서 로그인할 수 없어요.",
+    "translation": "I forgot my password, so I can't log in.",
+    "answer": "비밀번호",
+    "options": ["비밀번호", "우유", "모자"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.went-to-beach-to-swim",
+    "kind": "gap",
+    "tests": "해변.beach",
+    "sentence": "수영하러 ___에 갔어요.",
+    "translation": "I went to the beach to swim.",
+    "answer": "해변",
+    "options": ["해변", "은행", "병원"],
+    "topics": ["travel", "nature"]
+  },
+  {
+    "id": "gap.no-petrol-went-to-station",
+    "kind": "gap",
+    "tests": "주유소.petrol-station",
+    "sentence": "차에 기름이 없어서 ___에 갔어요.",
+    "translation": "There was no petrol in the car, so I went to the petrol station.",
+    "answer": "주유소",
+    "options": ["주유소", "은행", "극장"],
+    "topics": ["travel", "town"]
+  },
+  {
+    "id": "gap.stuck-stamp-on-letter",
+    "kind": "gap",
+    "tests": "우표.stamp",
+    "sentence": "편지에 ___를 붙였어요.",
+    "translation": "I stuck a stamp on the letter.",
+    "answer": "우표",
+    "options": ["우표", "모자", "사과"],
+    "topics": ["town"],
+    "orders": ["우표를 편지에 붙였어요."]
+  },
+  {
+    "id": "gap.wore-watch-on-wrist",
+    "kind": "gap",
+    "tests": "손목.wrist",
+    "sentence": "시계를 ___에 찼어요.",
+    "translation": "I wore my watch on my wrist.",
+    "answer": "손목",
+    "options": ["손목", "머리", "코"],
+    "topics": ["body"],
+    "orders": ["손목에 시계를 찼어요."]
+  },
+  {
+    "id": "gap.shirt-button-came-off",
+    "kind": "gap",
+    "tests": "단추.button",
+    "sentence": "셔츠의 ___가 떨어졌어요.",
+    "translation": "A button on the shirt came off.",
+    "answer": "단추",
+    "options": ["단추", "구두", "노래"],
+    "topics": ["shopping", "body"]
+  },
+  {
+    "id": "gap.sun-strong-wore-sunglasses",
+    "kind": "gap",
+    "tests": "선글라스.sunglasses",
+    "sentence": "햇빛이 강해서 ___를 썼어요.",
+    "translation": "The sunlight was strong, so I put on sunglasses.",
+    "answer": "선글라스",
+    "options": ["선글라스", "우유", "의자"],
+    "topics": ["shopping", "body"]
+  },
+  {
+    "id": "gap.red-and-white-make-pink",
+    "kind": "gap",
+    "tests": "분홍색.pink",
+    "sentence": "빨간색과 흰색을 섞으면 ___이 돼요.",
+    "translation": "If you mix red and white, you get pink.",
+    "answer": "분홍색",
+    "options": ["분홍색", "검은색", "초록색"]
+  },
+  {
+    "id": "gap.saw-big-whale-in-sea",
+    "kind": "gap",
+    "tests": "고래.whale",
+    "sentence": "바다에서 큰 ___를 봤어요.",
+    "translation": "I saw a big whale in the sea.",
+    "answer": "고래",
+    "options": ["고래", "개미", "토끼"],
+    "topics": ["nature", "travel"]
+  },
+  {
+    "id": "gap.tooth-hurts-went-to-dentist",
+    "kind": "gap",
+    "tests": "치과-의사.dentist",
+    "sentence": "이가 아파서 ___에게 갔어요.",
+    "translation": "My tooth hurt, so I went to the dentist.",
+    "answer": "치과 의사",
+    "options": ["치과 의사", "판사", "소방관"],
+    "topics": ["body", "work"]
   }
 ]

@@ -63,6 +63,10 @@ export const duelSchema = z.strictObject({
   rounds: z.array(roundSchema).min(1).max(HISTORY_LIMITS.maxRounds),
   /** Set when the duel is a daily challenge: the UTC day of the set it was dealt. */
   daily: z.strictObject({ day: z.iso.date() }).nullish(),
+  /** Set when the duel is one set of a daily training (#1436): the UTC day it was dealt, and the set's place in it. */
+  training: z
+    .strictObject({ day: z.iso.date(), set: z.int().min(0).max(9) })
+    .nullish(),
   /** Set when the duel is a story game (mode `story`): the scene it played. */
   sceneId: id.nullish(),
   /** How its answers were given (#1210); left out or null by an app that doesn't say, or a game where it doesn't apply. */
