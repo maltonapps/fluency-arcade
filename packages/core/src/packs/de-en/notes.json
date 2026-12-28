@@ -1646,5 +1646,69 @@
   {
     "itemId": "selbst.oneself",
     "note": "Selbst after a noun is oneself: ich selbst. Before it, it means even: selbst ich."
+  },
+  {
+    "itemId": "toll.great",
+    "note": "Toll means great, not a toll road; a road toll is die Maut."
+  },
+  {
+    "itemId": "einige.a-few",
+    "note": "Einige is mostly plural; ein paar is the everyday a few."
+  },
+  {
+    "itemId": "plötzlich.suddenly",
+    "note": "Plötzlich is suddenly, out of the blue; schnell is fast and says nothing of surprise."
+  },
+  {
+    "itemId": "die-menge.amount",
+    "note": "Die Menge is an amount or a crowd; eine Menge Leute is a lot of people."
+  },
+  {
+    "itemId": "das-recht.right",
+    "note": "Das Recht is a legal right or law; richtig is correct, and rechts is on the right."
+  },
+  {
+    "itemId": "das-volk.people",
+    "note": "Das Volk is the people of a nation; die Leute is people in general."
+  },
+  {
+    "itemId": "der-besuch.visit",
+    "note": "Der Besuch is a visit or visitors; the verb is besuchen: Wir besuchen Oma."
+  },
+  {
+    "itemId": "aussteigen.to-get-off",
+    "note": "Aussteigen is to get off a bus or train; einsteigen is to get on."
+  },
+  {
+    "itemId": "erkennen.to-recognise",
+    "note": "Erkennen is to recognise someone; kennen is to know them, kennenlernen to meet."
+  },
+  {
+    "itemId": "passieren.to-happen",
+    "note": "Passieren to happen takes sein: Was ist passiert? To pass through takes haben."
+  },
+  {
+    "itemId": "vertrauen.to-trust",
+    "note": "Vertrauen takes the dative: Ich vertraue dir. The noun das Vertrauen is trust."
+  },
+  {
+    "itemId": "besorgen.to-obtain",
+    "note": "Besorgen is to get or fetch something: Ich besorge Brot. Worried is besorgt."
+  },
+  {
+    "itemId": "sparen.to-save",
+    "note": "Sparen is to save money; retten is to save someone, speichern to save a file."
+  },
+  {
+    "itemId": "wecken.to-wake",
+    "note": "Wecken wakes someone else up; aufwachen is to wake up yourself."
+  },
+  {
+    "itemId": "ähnlich.similar",
+    "note": "Ähnlich takes the dative: Er ist seinem Vater ähnlich."
+  },
+  {
+    "itemId": "gemeinsam.shared",
+    "note": "Gemeinsam is shared or joint; zusammen is simply together: wir gehen zusammen."
   }
 ]

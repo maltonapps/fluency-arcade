@@ -11223,5 +11223,251 @@
     "tier": 2,
     "topics": ["shopping", "body"],
     "wordType": "noun"
+  },
+  {
+    "id": "l'employé.employee",
+    "kind": "word",
+    "target": "l'employé",
+    "base": ["employee"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-compétence.skill",
+    "kind": "word",
+    "target": "la compétence",
+    "base": ["skill", "competence"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-retraite.retirement",
+    "kind": "word",
+    "target": "la retraite",
+    "base": ["retirement (from work)", "pension (retirement pay)"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-date-limite.deadline",
+    "kind": "word",
+    "target": "la date limite",
+    "base": ["deadline"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "l'imprimante.printer",
+    "kind": "word",
+    "target": "l'imprimante",
+    "base": ["printer"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-formation.training",
+    "kind": "word",
+    "target": "la formation",
+    "base": ["training (a course for a job)"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-promotion.promotion",
+    "kind": "word",
+    "target": "la promotion",
+    "base": ["promotion (at work)"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "responsable.responsible",
+    "kind": "word",
+    "target": "responsable",
+    "base": ["responsible (in charge)"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "adjective"
+  },
+  {
+    "id": "l'usine.factory",
+    "kind": "word",
+    "target": "l'usine",
+    "base": ["factory"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-diplôme.degree",
+    "kind": "word",
+    "target": "le diplôme",
+    "base": ["degree (a university qualification)", "diploma"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "imprimer.to-print",
+    "kind": "word",
+    "target": "imprimer",
+    "base": ["to print (a document)"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "verb"
+  },
+  {
+    "id": "l'enveloppe.envelope",
+    "kind": "word",
+    "target": "l'enveloppe",
+    "base": ["envelope"],
+    "tier": 2,
+    "topics": ["work", "town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "l'acteur.actor",
+    "kind": "word",
+    "target": "l'acteur",
+    "base": ["actor"],
+    "tier": 2,
+    "topics": ["free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-dentiste.dentist",
+    "kind": "word",
+    "target": "le dentiste",
+    "base": ["dentist"],
+    "tier": 2,
+    "topics": ["body", "work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-haricot.bean",
+    "kind": "word",
+    "target": "le haricot",
+    "base": ["bean (the vegetable)"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-saucisse.sausage",
+    "kind": "word",
+    "target": "la saucisse",
+    "base": ["sausage"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-recette.recipe",
+    "kind": "word",
+    "target": "la recette",
+    "base": ["recipe"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-tortue.turtle",
+    "kind": "word",
+    "target": "la tortue",
+    "base": ["turtle", "tortoise"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-souris.mouse",
+    "kind": "word",
+    "target": "la souris",
+    "base": ["mouse (the animal)"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-pompier.firefighter",
+    "kind": "word",
+    "target": "le pompier",
+    "base": ["firefighter"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-journaliste.journalist",
+    "kind": "word",
+    "target": "le journaliste",
+    "base": ["journalist"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "jaloux.jealous",
+    "kind": "word",
+    "target": "jaloux",
+    "targetAlt": ["jalouse"],
+    "base": ["jealous"],
+    "tier": 2,
+    "topics": ["people"],
+    "wordType": "adjective"
+  },
+  {
+    "id": "poli.polite",
+    "kind": "word",
+    "target": "poli",
+    "targetAlt": ["polie"],
+    "base": ["polite"],
+    "tier": 2,
+    "topics": ["people"],
+    "wordType": "adjective"
+  },
+  {
+    "id": "courageux.brave",
+    "kind": "word",
+    "target": "courageux",
+    "targetAlt": ["courageuse"],
+    "base": ["brave (courageous)", "courageous"],
+    "tier": 2,
+    "topics": ["people"],
+    "wordType": "adjective"
+  },
+  {
+    "id": "le-bouton.button",
+    "kind": "word",
+    "target": "le bouton",
+    "base": ["button (on clothes)"],
+    "tier": 2,
+    "topics": ["shopping", "body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "les-lunettes-de-soleil.sunglasses",
+    "kind": "word",
+    "target": "les lunettes de soleil",
+    "base": ["sunglasses"],
+    "tier": 2,
+    "topics": ["shopping", "body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "s'habiller.to-get-dressed",
+    "kind": "word",
+    "target": "s'habiller",
+    "base": ["to get dressed"],
+    "tier": 2,
+    "topics": ["body"],
+    "wordType": "verb"
   }
 ]

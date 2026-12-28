@@ -659,5 +659,26 @@
     "target": "Où est-ce que je peux charger mon téléphone ?",
     "base": ["Where can I charge my phone?"],
     "tier": 2
+  },
+  {
+    "id": "phrase.could-you-write-it-down-please",
+    "kind": "phrase",
+    "target": "Pourriez-vous l'écrire, s'il vous plaît ?",
+    "base": ["Could you write it down, please?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.can-i-leave-my-luggage-here",
+    "kind": "phrase",
+    "target": "Puis-je laisser mes bagages ici ?",
+    "base": ["Can I leave my luggage here?", "Can I leave my bags here?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.what-time-is-breakfast",
+    "kind": "phrase",
+    "target": "À quelle heure est le petit-déjeuner ?",
+    "base": ["What time is breakfast?", "What time is breakfast served?"],
+    "tier": 2
   }
 ]

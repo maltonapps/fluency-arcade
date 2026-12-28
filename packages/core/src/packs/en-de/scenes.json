@@ -624,5 +624,257 @@
         ]
       }
     ]
+  },
+  "hotel": {
+    "name": "Im Hotel",
+    "lines": [
+      {
+        "base": "Guten Tag. Wie viele Nächte bleiben Sie?",
+        "breakdown": [
+          {
+            "base": "Guten Tag"
+          },
+          {
+            "base": "Wie viele Nächte"
+          },
+          {
+            "base": "bleiben Sie?",
+            "note": "Are you staying steht im Present Continuous, für einen schon geplanten Aufenthalt"
+          }
+        ]
+      },
+      {
+        "base": "Zwei Nächte, bitte.",
+        "breakdown": [
+          {
+            "base": "Zwei Nächte"
+          },
+          {
+            "base": "bitte"
+          }
+        ]
+      },
+      {
+        "base": "Sehr gut. Hier ist der Schlüssel zu Ihrem Zimmer.",
+        "breakdown": [
+          {
+            "base": "Sehr gut"
+          },
+          {
+            "base": "Hier ist"
+          },
+          {
+            "base": "der Schlüssel"
+          },
+          {
+            "base": "zu Ihrem Zimmer"
+          }
+        ]
+      },
+      {
+        "base": "Danke. Um wie viel Uhr gibt es Frühstück?",
+        "breakdown": [
+          {
+            "base": "Danke"
+          },
+          {
+            "base": "Um wie viel Uhr"
+          },
+          {
+            "base": "gibt es Frühstück?"
+          }
+        ]
+      },
+      {
+        "base": "Das Frühstück ist von sieben bis zehn Uhr.",
+        "breakdown": [
+          {
+            "base": "Das Frühstück"
+          },
+          {
+            "base": "ist"
+          },
+          {
+            "base": "von sieben"
+          },
+          {
+            "base": "bis zehn Uhr"
+          }
+        ]
+      },
+      {
+        "base": "Wo ist das Restaurant?",
+        "breakdown": [
+          {
+            "base": "Wo"
+          },
+          {
+            "base": "ist"
+          },
+          {
+            "base": "das Restaurant?"
+          }
+        ]
+      },
+      {
+        "base": "Das Restaurant ist hier, links.",
+        "breakdown": [
+          {
+            "base": "Das Restaurant"
+          },
+          {
+            "base": "ist hier"
+          },
+          {
+            "base": "links"
+          }
+        ]
+      },
+      {
+        "base": "Perfekt. Ich gehe jetzt frühstücken.",
+        "breakdown": [
+          {
+            "base": "Perfekt"
+          },
+          {
+            "base": "Ich gehe",
+            "note": "I'm going to + Verb sagt, was du gleich tun wirst"
+          },
+          {
+            "base": "frühstücken"
+          },
+          {
+            "base": "jetzt"
+          }
+        ]
+      }
+    ]
+  },
+  "directions": {
+    "name": "Nach dem Weg fragen",
+    "lines": [
+      {
+        "base": "Hallo, kann ich Ihnen helfen?",
+        "breakdown": [
+          {
+            "base": "Hallo"
+          },
+          {
+            "base": "kann ich"
+          },
+          {
+            "base": "Ihnen helfen?"
+          }
+        ]
+      },
+      {
+        "base": "Entschuldigung, wo ist der Bahnhof?",
+        "breakdown": [
+          {
+            "base": "Entschuldigung"
+          },
+          {
+            "base": "wo ist"
+          },
+          {
+            "base": "der Bahnhof?"
+          }
+        ]
+      },
+      {
+        "base": "Gehen Sie geradeaus und biegen Sie links ab.",
+        "breakdown": [
+          {
+            "base": "Gehen Sie geradeaus"
+          },
+          {
+            "base": "und biegen Sie ab"
+          },
+          {
+            "base": "links"
+          }
+        ]
+      },
+      {
+        "base": "Ist es weit von hier?",
+        "breakdown": [
+          {
+            "base": "Ist es weit"
+          },
+          {
+            "base": "von hier?"
+          }
+        ]
+      },
+      {
+        "base": "Nein, es ist nah. Es sind fünf Minuten zu Fuß.",
+        "breakdown": [
+          {
+            "base": "Nein"
+          },
+          {
+            "base": "es ist nah"
+          },
+          {
+            "base": "fünf Minuten"
+          },
+          {
+            "base": "zu Fuß"
+          }
+        ]
+      },
+      {
+        "base": "Danke. Gibt es hier in der Nähe eine Bank?",
+        "breakdown": [
+          {
+            "base": "Danke"
+          },
+          {
+            "base": "Gibt es",
+            "note": "Is there ...? fragt, ob es etwas gibt"
+          },
+          {
+            "base": "eine Bank"
+          },
+          {
+            "base": "hier in der Nähe?"
+          }
+        ]
+      },
+      {
+        "base": "Ja, die Bank ist an der Ecke, rechts.",
+        "breakdown": [
+          {
+            "base": "Ja"
+          },
+          {
+            "base": "die Bank ist"
+          },
+          {
+            "base": "an der Ecke"
+          },
+          {
+            "base": "rechts"
+          }
+        ]
+      },
+      {
+        "base": "Perfekt. Ich gehe jetzt zu Fuß. Vielen Dank!",
+        "breakdown": [
+          {
+            "base": "Perfekt"
+          },
+          {
+            "base": "Ich gehe zu Fuß"
+          },
+          {
+            "base": "jetzt"
+          },
+          {
+            "base": "Vielen Dank!"
+          }
+        ]
+      }
+    ]
   }
 }

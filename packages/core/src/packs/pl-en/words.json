@@ -10980,5 +10980,232 @@
     "tier": 2,
     "topics": ["travel", "town"],
     "wordType": "noun"
+  },
+  {
+    "id": "rozmowa-kwalifikacyjna.job-interview",
+    "kind": "word",
+    "target": "rozmowa kwalifikacyjna",
+    "base": ["job interview"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "pracownik.employee",
+    "kind": "word",
+    "target": "pracownik",
+    "base": ["employee", "worker"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "podanie.application",
+    "kind": "word",
+    "target": "podanie",
+    "base": ["application (a written request)"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "umiejętność.skill",
+    "kind": "word",
+    "target": "umiejętność",
+    "base": ["skill"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "zatrudniać.to-hire",
+    "kind": "word",
+    "target": "zatrudniać",
+    "targetAlt": ["zatrudnić"],
+    "base": ["to hire", "to employ"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "verb"
+  },
+  {
+    "id": "emerytura.retirement",
+    "kind": "word",
+    "target": "emerytura",
+    "base": ["retirement", "pension (paid in retirement)"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "bezrobotny.unemployed",
+    "kind": "word",
+    "target": "bezrobotny",
+    "targetAlt": ["bezrobotna"],
+    "base": ["unemployed"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "adjective"
+  },
+  {
+    "id": "projekt.project",
+    "kind": "word",
+    "target": "projekt",
+    "base": ["project"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "dokument.document",
+    "kind": "word",
+    "target": "dokument",
+    "base": ["document"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "podpis.signature",
+    "kind": "word",
+    "target": "podpis",
+    "base": ["signature"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "drukarka.printer",
+    "kind": "word",
+    "target": "drukarka",
+    "base": ["printer"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "podatek.tax",
+    "kind": "word",
+    "target": "podatek",
+    "base": ["tax"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "fabryka.factory",
+    "kind": "word",
+    "target": "fabryka",
+    "base": ["factory"],
+    "tier": 2,
+    "topics": ["work", "town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "szkolenie.training",
+    "kind": "word",
+    "target": "szkolenie",
+    "base": ["training (a course for work)"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "odpowiedzialny.responsible",
+    "kind": "word",
+    "target": "odpowiedzialny",
+    "targetAlt": ["odpowiedzialna"],
+    "base": ["responsible"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "adjective"
+  },
+  {
+    "id": "kontynuować.to-continue",
+    "kind": "word",
+    "target": "kontynuować",
+    "base": ["to continue"],
+    "tier": 3,
+    "wordType": "verb"
+  },
+  {
+    "id": "hobby.hobby",
+    "kind": "word",
+    "target": "hobby",
+    "base": ["hobby"],
+    "tier": 2,
+    "topics": ["free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "widok.view",
+    "kind": "word",
+    "target": "widok",
+    "base": ["view (what you see from a place)"],
+    "tier": 2,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "szynka.ham",
+    "kind": "word",
+    "target": "szynka",
+    "base": ["ham"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "kiełbasa.sausage",
+    "kind": "word",
+    "target": "kiełbasa",
+    "base": ["sausage"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "słuchawki.headphones",
+    "kind": "word",
+    "target": "słuchawki",
+    "base": ["headphones", "earphones", "earbuds"],
+    "tier": 2,
+    "topics": ["free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "pasek.belt",
+    "kind": "word",
+    "target": "pasek",
+    "base": ["belt (for trousers)"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "koperta.envelope",
+    "kind": "word",
+    "target": "koperta",
+    "base": ["envelope"],
+    "tier": 2,
+    "topics": ["town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "benzyna.petrol",
+    "kind": "word",
+    "target": "benzyna",
+    "base": ["petrol", "gasoline", "gas"],
+    "tier": 2,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "prawo-jazdy.driving-licence",
+    "kind": "word",
+    "target": "prawo jazdy",
+    "base": ["driving licence", "driving license", "driver's license", "driver's licence"],
+    "tier": 3,
+    "topics": ["travel"],
+    "wordType": "noun"
   }
 ]

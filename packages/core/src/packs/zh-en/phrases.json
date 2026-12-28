@@ -659,5 +659,26 @@
     "target": "哪里可以给手机充电？",
     "base": ["Where can I charge my phone?"],
     "tier": 2
+  },
+  {
+    "id": "phrase.could-you-write-it-down",
+    "kind": "phrase",
+    "target": "请您写下来，好吗？",
+    "base": ["Could you write it down, please?", "Could you write that down?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.can-i-leave-my-luggage-here",
+    "kind": "phrase",
+    "target": "我可以把行李放在这里吗？",
+    "base": ["Can I leave my luggage here?", "Can I leave my bags here?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.what-time-is-breakfast",
+    "kind": "phrase",
+    "target": "早餐是几点？",
+    "base": ["What time is breakfast?", "What time is breakfast served?"],
+    "tier": 2
   }
 ]
