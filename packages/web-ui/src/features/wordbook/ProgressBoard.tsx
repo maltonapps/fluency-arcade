@@ -10,7 +10,7 @@ import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useId } from "react";
 import { useTranslations } from "use-intl";
 
-import { DueCount } from "./DueCount";
+import { DueCount } from "./DueCount.tsx";
 import { DueTomorrow } from "./DueTomorrow.tsx";
 import { LABEL_CLASS } from "./GroupHead.tsx";
 import { LabelMeter } from "./LabelMeter.tsx";

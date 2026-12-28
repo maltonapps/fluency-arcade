@@ -32,6 +32,10 @@ export default defineConfig([
               message:
                 rule + "nothing from an app, and relative imports inside it.",
             },
+            {
+              regex: String.raw`^\.{1,2}/(?!.*\.\w+$)`,
+              message: rule + "name the file with its extension.",
+            },
           ],
         },
       ],
