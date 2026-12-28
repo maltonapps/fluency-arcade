@@ -2,7 +2,7 @@
 
 Every agent follows these when building, and the reviewer checks every PR against them (see Review in `docs/agents/orca-bot.md`). Each rule says why in one line and, where it helps, points at code that already does it. Words in **bold** are `GLOSSARY.md` terms.
 
-Paths: `src/…`, `e2e/`, `scripts/` and `drizzle/` are the web app's, under `apps/web/`. The shared package's are written in full, `packages/core/src/…` (ADR 0025).
+Paths: `src/…`, `e2e/`, `scripts/` and `drizzle/` are the web app's, under `apps/web/`. The shared packages' are written in full, `packages/core/src/…` (ADR 0025) and `packages/web-ui/src/…` (ADR 0044).
 
 The rules live in grouped files under `docs/standards/`:
 
