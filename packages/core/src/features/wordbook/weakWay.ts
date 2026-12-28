@@ -170,30 +170,40 @@ const weakEnough = (gap: number, limit: number) => gap > limit - TOLERANCE;
 const byGap = (a: Candidate, b: Candidate) =>
   Math.abs(b.gap - a.gap) < TOLERANCE ? 0 : b.gap - a.gap;
 
+/** What the weak ways read of the pack. */
+type WayPack = {
+  /** Whether the pack has Gap Guard's sentences, which study mode's GAP GUARD asks. */
+  gaps: boolean;
+};
+
 /**
- * The way with the biggest gap of those weak enough to show, ties in
- * `WEAK_WAYS`' order; null when none is. Reads the rounds of the last
- * `WORDBOOK.weakWayDays` days.
+ * Every way whose gap is weak enough to show, the biggest first, ties in
+ * `WEAK_WAYS`' order. Reads the rounds of the last `WORDBOOK.weakWayDays`
+ * days.
  */
-export function weakWay(
+export function weakWays(
   rows: readonly WayRow[],
   now: Date,
-  pack: {
-    /** Whether the pack has Gap Guard's sentences, which study mode's GAP GUARD asks. */
-    gaps: boolean;
-  },
-): WeakWay | null {
+  pack: WayPack,
+): WeakWay[] {
   const since = now.getTime() - WORDBOOK.weakWayDays * DAY_MS;
   const recent = rows.filter((r) => r.at.getTime() > since);
-  const weak = [
-    ...answerCandidates(recent, pack.gaps),
-    ...typingCandidate(recent),
-  ]
-    // A stable sort keeps the ways' order on a tie.
-    .sort(byGap)
-    .at(0);
 
-  return weak
-    ? { way: weak.way, right: percent(weak.own), rest: percent(weak.rest) }
-    : null;
+  return (
+    [...answerCandidates(recent, pack.gaps), ...typingCandidate(recent)]
+      // A stable sort keeps the ways' order on a tie.
+      .sort(byGap)
+      .map(({ way, own, rest }) => ({
+        way,
+        right: percent(own),
+        rest: percent(rest),
+      }))
+  );
 }
+
+/** The weakest way (`weakWays`); null when none is weak enough to show. */
+export const weakWay = (
+  rows: readonly WayRow[],
+  now: Date,
+  pack: WayPack,
+): WeakWay | null => weakWays(rows, now, pack).at(0) ?? null;

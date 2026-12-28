@@ -1404,5 +1404,53 @@
   {
     "itemId": "恐怕.i-m-afraid",
     "note": "恐怕 is a polite I'm afraid, often before bad news: 恐怕来不及了."
+  },
+  {
+    "itemId": "举行.to-hold-an-event",
+    "note": "举行 is to hold a meeting, match or ceremony; 举 alone is to lift."
+  },
+  {
+    "itemId": "要求.to-require",
+    "note": "要求 is to demand or require, and also a requirement; 请求 is to ask politely."
+  },
+  {
+    "itemId": "超过.to-exceed",
+    "note": "超过 is to exceed or overtake: 超过一百人 is over a hundred people."
+  },
+  {
+    "itemId": "粗心.careless",
+    "note": "粗心 is careless, not paying attention; 小心 is careful."
+  },
+  {
+    "itemId": "代替.to-replace",
+    "note": "代替 is to take someone's place: 我代替你去. 替 is the casual form."
+  },
+  {
+    "itemId": "否则.otherwise",
+    "note": "否则 is otherwise, followed by the bad result: 快走，否则迟到."
+  },
+  {
+    "itemId": "后悔.to-regret",
+    "note": "后悔 is to regret what you did or did not do: 我后悔了."
+  },
+  {
+    "itemId": "千万.be-sure-to",
+    "note": "千万 stresses a warning, mostly with 别 or 要: 千万别忘了."
+  },
+  {
+    "itemId": "除了.except",
+    "note": "除了 goes with 都 for except and with 还 for besides: 除了他都来了."
+  },
+  {
+    "itemId": "经过.to-pass-by",
+    "note": "经过 is to pass through a place or a process: 经过公园."
+  },
+  {
+    "itemId": "打扰.to-disturb",
+    "note": "打扰 is to disturb: 打扰一下 is excuse me, said before you ask something."
+  },
+  {
+    "itemId": "提高.to-improve",
+    "note": "提高 is to raise a level or skill: 提高水平. 增加 is to increase in number."
   }
 ]

@@ -10730,5 +10730,255 @@
     "tier": 2,
     "topics": ["people"],
     "wordType": "adjective"
+  },
+  {
+    "id": "smażyć.to-fry",
+    "kind": "word",
+    "target": "smażyć",
+    "targetAlt": ["usmażyć"],
+    "base": ["to fry"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "verb"
+  },
+  {
+    "id": "obierać.to-peel",
+    "kind": "word",
+    "target": "obierać",
+    "targetAlt": ["obrać"],
+    "base": ["to peel"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "verb"
+  },
+  {
+    "id": "kapusta.cabbage",
+    "kind": "word",
+    "target": "kapusta",
+    "base": ["cabbage"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "cytryna.lemon",
+    "kind": "word",
+    "target": "cytryna",
+    "base": ["lemon"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "słony.salty",
+    "kind": "word",
+    "target": "słony",
+    "targetAlt": ["słona"],
+    "base": ["salty"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "adjective"
+  },
+  {
+    "id": "surowy.raw",
+    "kind": "word",
+    "target": "surowy",
+    "targetAlt": ["surowa"],
+    "base": ["raw"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "adjective"
+  },
+  {
+    "id": "ekran.screen",
+    "kind": "word",
+    "target": "ekran",
+    "base": ["screen (of a device)"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "klawiatura.keyboard",
+    "kind": "word",
+    "target": "klawiatura",
+    "base": ["keyboard"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "pobierać.to-download",
+    "kind": "word",
+    "target": "pobierać",
+    "targetAlt": ["pobrać"],
+    "base": ["to download"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "verb"
+  },
+  {
+    "id": "piasek.sand",
+    "kind": "word",
+    "target": "piasek",
+    "base": ["sand"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "wzgórze.hill",
+    "kind": "word",
+    "target": "wzgórze",
+    "base": ["hill"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "kaczka.duck",
+    "kind": "word",
+    "target": "kaczka",
+    "base": ["duck"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "żaba.frog",
+    "kind": "word",
+    "target": "żaba",
+    "base": ["frog"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "wąż.snake",
+    "kind": "word",
+    "target": "wąż",
+    "base": ["snake"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "mokry.wet",
+    "kind": "word",
+    "target": "mokry",
+    "targetAlt": ["mokra"],
+    "base": ["wet"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "adjective"
+  },
+  {
+    "id": "aktor.actor",
+    "kind": "word",
+    "target": "aktor",
+    "base": ["actor"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "dentysta.dentist",
+    "kind": "word",
+    "target": "dentysta",
+    "base": ["dentist"],
+    "tier": 2,
+    "topics": ["work", "body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "odważny.brave",
+    "kind": "word",
+    "target": "odważny",
+    "targetAlt": ["odważna"],
+    "base": ["brave"],
+    "tier": 2,
+    "topics": ["people"],
+    "wordType": "adjective"
+  },
+  {
+    "id": "paznokieć.fingernail",
+    "kind": "word",
+    "target": "paznokieć",
+    "base": ["fingernail"],
+    "tier": 2,
+    "topics": ["body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "rękawiczka.glove",
+    "kind": "word",
+    "target": "rękawiczka",
+    "base": ["glove"],
+    "tier": 2,
+    "topics": ["shopping", "body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "guzik.button",
+    "kind": "word",
+    "target": "guzik",
+    "base": ["button (on clothes)"],
+    "tier": 2,
+    "topics": ["shopping", "body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "fioletowy.purple",
+    "kind": "word",
+    "target": "fioletowy",
+    "targetAlt": ["fioletowa"],
+    "base": ["purple"],
+    "tier": 2,
+    "wordType": "adjective"
+  },
+  {
+    "id": "różowy.pink",
+    "kind": "word",
+    "target": "różowy",
+    "targetAlt": ["różowa"],
+    "base": ["pink"],
+    "tier": 2,
+    "wordType": "adjective"
+  },
+  {
+    "id": "brązowy.brown",
+    "kind": "word",
+    "target": "brązowy",
+    "targetAlt": ["brązowa"],
+    "base": ["brown"],
+    "tier": 2,
+    "wordType": "adjective"
+  },
+  {
+    "id": "znaczek.stamp",
+    "kind": "word",
+    "target": "znaczek",
+    "base": ["stamp (postage)"],
+    "tier": 2,
+    "topics": ["town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "paczka.parcel",
+    "kind": "word",
+    "target": "paczka",
+    "base": ["parcel", "package"],
+    "tier": 2,
+    "topics": ["shopping", "town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "korek.traffic-jam",
+    "kind": "word",
+    "target": "korek",
+    "base": ["traffic jam"],
+    "tier": 2,
+    "topics": ["travel", "town"],
+    "wordType": "noun"
   }
 ]

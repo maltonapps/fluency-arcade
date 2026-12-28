@@ -7408,5 +7408,104 @@
     "answer": "Kerze",
     "options": ["Kerze", "Gurke", "Lippe"],
     "topics": ["home"]
+  },
+  {
+    "id": "gap.forgot-password-cant-log-in",
+    "kind": "gap",
+    "tests": "das-passwort.password",
+    "sentence": "Ich habe mein ___ vergessen und kann mich nicht anmelden.",
+    "translation": "I forgot my password and can't log in.",
+    "answer": "Passwort",
+    "options": ["Passwort", "Fenster", "Messer"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.dentist-looked-at-my-teeth",
+    "kind": "gap",
+    "tests": "der-zahnarzt.dentist",
+    "sentence": "Der ___ hat mir in den Mund geschaut und meine Zähne geprüft.",
+    "translation": "The dentist looked in my mouth and checked my teeth.",
+    "answer": "Zahnarzt",
+    "options": ["Zahnarzt", "Metzger", "Schauspieler"],
+    "topics": ["body", "work"]
+  },
+  {
+    "id": "gap.buy-fresh-meat-at-butcher",
+    "kind": "gap",
+    "tests": "der-metzger.butcher",
+    "sentence": "Beim ___ kaufe ich frisches Fleisch.",
+    "translation": "I buy fresh meat at the butcher.",
+    "answer": "Metzger",
+    "options": ["Metzger", "Friseur", "Zahnarzt"],
+    "topics": ["shopping", "food"]
+  },
+  {
+    "id": "gap.phone-fell-screen-broken",
+    "kind": "gap",
+    "tests": "der-bildschirm.screen",
+    "sentence": "Mein Handy ist runtergefallen, und der ___ ist kaputt.",
+    "translation": "My phone fell down and the screen is broken.",
+    "answer": "Bildschirm",
+    "options": ["Bildschirm", "Montag", "Käse"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.stick-stamp-on-letter",
+    "kind": "gap",
+    "tests": "die-briefmarke.stamp",
+    "sentence": "Auf den Brief klebe ich eine ___.",
+    "translation": "I stick a stamp on the letter.",
+    "answer": "Briefmarke",
+    "options": ["Briefmarke", "Zitrone", "Zahnbürste"],
+    "topics": ["town"]
+  },
+  {
+    "id": "gap.in-town-i-take-the-tram",
+    "kind": "gap",
+    "tests": "die-straßenbahn.tram",
+    "sentence": "In der Stadt fahre ich oft mit der ___.",
+    "translation": "In the city I often take the tram.",
+    "answer": "Straßenbahn",
+    "options": ["Straßenbahn", "Wurst", "Zunge"],
+    "topics": ["travel", "town"]
+  },
+  {
+    "id": "gap.soup-too-much-salt-salty",
+    "kind": "gap",
+    "tests": "salzig.salty",
+    "sentence": "Die Suppe schmeckt sehr ___, ich habe zu viel Salz genommen.",
+    "translation": "The soup tastes very salty, I used too much salt.",
+    "answer": "salzig",
+    "options": ["salzig", "süß", "laut"],
+    "topics": ["food"]
+  },
+  {
+    "id": "gap.sun-bright-need-sunglasses",
+    "kind": "gap",
+    "tests": "die-sonnenbrille.sunglasses",
+    "sentence": "Die Sonne ist so hell, ich brauche meine ___.",
+    "translation": "The sun is so bright, I need my sunglasses.",
+    "answer": "Sonnenbrille",
+    "options": ["Sonnenbrille", "Zahnbürste", "Briefmarke"],
+    "topics": ["shopping", "body"]
+  },
+  {
+    "id": "gap.mix-red-and-blue-purple",
+    "kind": "gap",
+    "tests": "lila.purple",
+    "sentence": "Wenn man Rot und Blau mischt, bekommt man ___.",
+    "translation": "If you mix red and blue, you get purple.",
+    "answer": "Lila",
+    "options": ["Lila", "Grün", "Gelb"]
+  },
+  {
+    "id": "gap.petrol-nearly-empty-go-to-station",
+    "kind": "gap",
+    "tests": "die-tankstelle.petrol-station",
+    "sentence": "Der Tank ist fast leer, ich muss zur ___ fahren.",
+    "translation": "The tank is almost empty, I have to drive to the petrol station.",
+    "answer": "Tankstelle",
+    "options": ["Tankstelle", "Bäckerei", "Schule"],
+    "topics": ["travel", "town"]
   }
 ]

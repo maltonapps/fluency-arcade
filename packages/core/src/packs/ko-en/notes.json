@@ -1417,5 +1417,65 @@
   {
     "itemId": "물결.wave",
     "note": "물결 is a small ripple on water; 파도 is a big wave at sea."
+  },
+  {
+    "itemId": "이상하다.strange",
+    "note": "이상하다 is strange, not as expected; 웃기다 is funny, what makes you laugh."
+  },
+  {
+    "itemId": "넓다.spacious",
+    "note": "넓다 is wide or roomy, for rooms and areas; 크다 is big in size."
+  },
+  {
+    "itemId": "아마.probably",
+    "note": "아마 is probably and often goes with -ㄹ 거예요: 아마 올 거예요."
+  },
+  {
+    "itemId": "동네.neighborhood",
+    "note": "동네 is the area where you live in a town; 마을 is a village, usually in the country."
+  },
+  {
+    "itemId": "직원.employee",
+    "note": "직원 is staff at a shop or office; the people they serve are 손님 or 고객."
+  },
+  {
+    "itemId": "고객.customer",
+    "note": "고객 is a customer or client of a business; 손님 is a guest or a shop customer."
+  },
+  {
+    "itemId": "관객.audience",
+    "note": "관객 is the audience at a film or show; 청중 is the audience at a talk."
+  },
+  {
+    "itemId": "바닥.floor",
+    "note": "바닥 is the floor or bottom surface; 층 is a floor of a building."
+  },
+  {
+    "itemId": "수도.capital",
+    "note": "수도 is the capital city; it also means tap water, as in 수돗물."
+  },
+  {
+    "itemId": "감독.director",
+    "note": "감독 directs a film or manages a team; 코치 is the coach who helps train players."
+  },
+  {
+    "itemId": "시.poem",
+    "note": "시 is a poem; after a number it means o'clock: 세 시 is three o'clock."
+  },
+  {
+    "itemId": "법률.law",
+    "note": "법률 is a specific law; 법 is the law in general, or a way or method."
+  },
+  {
+    "itemId": "훈련.training",
+    "note": "훈련 is drill or training toward a goal; 연습 is practice to get better."
+  },
+  {
+    "itemId": "장면.scene",
+    "note": "장면 is a scene in a film or story; 화면 is the screen itself."
+  },
+  {
+    "itemId": "회복.recovery",
+    "note": "회복 is recovery after illness or loss: 건강을 회복하다."
   }
 ]

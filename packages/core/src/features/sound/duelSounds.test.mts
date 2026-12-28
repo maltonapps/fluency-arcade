@@ -217,6 +217,7 @@ describe("soloResult", () => {
     ...NOT_SAVED_YET,
     phase: "gameOver" as const,
     dailyTotal: null,
+    training: null,
   };
 
   it("is nothing while the duel is on", () => {
@@ -242,6 +243,10 @@ describe("soloResult", () => {
 
   it("ends a daily challenge on dailyDone, never lose", () => {
     assert.equal(soloResult({ ...over, dailyTotal: 10 }), "dailyDone");
+  });
+
+  it("ends a training's set on dailyDone, never lose", () => {
+    assert.equal(soloResult({ ...over, training: ["water"] }), "dailyDone");
   });
 
   it("plays dailyDone once at a daily challenge's end", () => {

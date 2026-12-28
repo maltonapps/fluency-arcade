@@ -534,6 +534,14 @@ export const pl = {
     hearAgain: "Posłuchaj jeszcze raz",
     choicesAria: "Wybierz, co to znaczy",
   },
+  training: {
+    pageTitle: "Trening",
+    title: "TRENING",
+    locked: "Zablokowane",
+    done: "TRENING ZROBIONY",
+    ofRight: "Z {n, number} DOBRZE",
+    rightAtLast: "WRESZCIE DOBRZE",
+  },
   coach: {
     guest: "Zaloguj się, a zachowam twoje statystyki.",
     signIn: "ZALOGUJ SIĘ",

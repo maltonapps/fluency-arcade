@@ -11187,5 +11187,240 @@
     "base": ["which", "which one"],
     "tier": 2,
     "wordType": "other"
+  },
+  {
+    "id": "yo.i",
+    "kind": "word",
+    "target": "yo",
+    "base": ["I"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "tú.you-informal",
+    "kind": "word",
+    "target": "tú",
+    "base": ["you (to a friend)"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "usted.you",
+    "kind": "word",
+    "target": "usted",
+    "base": ["you (polite)"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "él.he",
+    "kind": "word",
+    "target": "él",
+    "base": ["he"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "ella.she",
+    "kind": "word",
+    "target": "ella",
+    "base": ["she"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "nosotros.we",
+    "kind": "word",
+    "target": "nosotros",
+    "base": ["we"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "y.and",
+    "kind": "word",
+    "target": "y",
+    "base": ["and"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "sí.yes",
+    "kind": "word",
+    "target": "sí",
+    "base": ["yes"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "no.no",
+    "kind": "word",
+    "target": "no",
+    "base": ["no", "not"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "hervir.to-boil",
+    "kind": "word",
+    "target": "hervir",
+    "base": ["to boil"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "verb"
+  },
+  {
+    "id": "pelar.to-peel",
+    "kind": "word",
+    "target": "pelar",
+    "base": ["to peel"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "verb"
+  },
+  {
+    "id": "mezclar.to-mix",
+    "kind": "word",
+    "target": "mezclar",
+    "base": ["to mix"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "verb"
+  },
+  {
+    "id": "la-uva.grape",
+    "kind": "word",
+    "target": "la uva",
+    "base": ["grape"],
+    "tier": 1,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "salado.salty",
+    "kind": "word",
+    "target": "salado",
+    "targetAlt": ["salada"],
+    "base": ["salty"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "adjective"
+  },
+  {
+    "id": "la-contraseña.password",
+    "kind": "word",
+    "target": "la contraseña",
+    "base": ["password"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-pantalla.screen",
+    "kind": "word",
+    "target": "la pantalla",
+    "base": ["screen (of a device)"],
+    "tier": 1,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-teclado.keyboard",
+    "kind": "word",
+    "target": "el teclado",
+    "base": ["keyboard"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "descargar.to-download",
+    "kind": "word",
+    "target": "descargar",
+    "base": ["to download"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "verb"
+  },
+  {
+    "id": "el-arcoíris.rainbow",
+    "kind": "word",
+    "target": "el arcoíris",
+    "base": ["rainbow"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-niebla.fog",
+    "kind": "word",
+    "target": "la niebla",
+    "base": ["fog"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-ballena.whale",
+    "kind": "word",
+    "target": "la ballena",
+    "base": ["whale"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-fontanero.plumber",
+    "kind": "word",
+    "target": "el fontanero",
+    "base": ["plumber"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-peluquero.hairdresser",
+    "kind": "word",
+    "target": "el peluquero",
+    "base": ["hairdresser"],
+    "tier": 2,
+    "topics": ["work", "body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "perezoso.lazy",
+    "kind": "word",
+    "target": "perezoso",
+    "targetAlt": ["perezosa"],
+    "base": ["lazy"],
+    "tier": 2,
+    "topics": ["people"],
+    "wordType": "adjective"
+  },
+  {
+    "id": "morado.purple",
+    "kind": "word",
+    "target": "morado",
+    "targetAlt": ["morada"],
+    "base": ["purple"],
+    "tier": 1,
+    "wordType": "adjective"
+  },
+  {
+    "id": "marrón.brown",
+    "kind": "word",
+    "target": "marrón",
+    "base": ["brown"],
+    "tier": 1,
+    "wordType": "adjective"
+  },
+  {
+    "id": "el-paquete.parcel",
+    "kind": "word",
+    "target": "el paquete",
+    "base": ["parcel", "package"],
+    "tier": 2,
+    "topics": ["shopping", "town"],
+    "wordType": "noun"
   }
 ]

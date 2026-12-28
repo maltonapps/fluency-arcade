@@ -25,7 +25,7 @@ const ES: Record<string, string> = Object.fromEntries(
   cansado oscuro guapo sucio corto falso famoso vacío aburrido feo izquierdo lento cercano pesado barato sano amarillo
   abierto tímido seco caro curioso extranjero delicioso afortunado celoso agradecido generoso sabio hambriento segundo nervioso
   orgulloso contento profundo gordo cómodo ciego fresco desnudo romántico sincero atractivo positivo negativo soltero
-  moderno típico enfadado sorprendido delgado estrecho furioso valioso injusto incómodo mojado despistado distraído terco testarudo harto apretado ajustado grueso ancho sencillo amargo cuidadoso`
+  moderno típico enfadado sorprendido delgado estrecho furioso valioso injusto incómodo mojado despistado distraído terco testarudo harto apretado ajustado grueso ancho sencillo amargo cuidadoso salado perezoso morado`
     .split(/\s+/)
     .map((m) => [m, m.replace(/o$/, "a")]),
 );
@@ -118,6 +118,9 @@ const FR: Record<string, string> = {
   léger: "légère",
   sain: "saine",
   fâché: "fâchée",
+  salé: "salée",
+  paresseux: "paresseuse",
+  violet: "violette",
   généreux: "généreuse",
   mortel: "mortelle",
   gris: "grise",
@@ -139,7 +142,8 @@ const PL: Record<string, string> = Object.fromEntries(
   pusty twardy ogromny zakochany dzisiejszy podobny otwarty zdrowy świeży spokojny zielony fałszywy wygodny
   młodszy nudny gruby ostry głęboki angielski rozczarowany mrożony miły drogi tani
   gorzki wesoły szczupły inteligentny możliwy krewny leniwy
-  wąski kwaśny smaczny żółty brudny pyszny ciepły szeroki miękki cienki uczciwy nieśmiały`
+  wąski kwaśny smaczny żółty brudny pyszny ciepły szeroki miękki cienki uczciwy nieśmiały
+  słony surowy mokry odważny fioletowy różowy brązowy`
     .split(/\s+/)
     .map((m) => [m, m.replace(/(y|(?<=[kg])i)$/, "a").replace(/i$/, "ia")]),
 );
@@ -172,6 +176,8 @@ const packs = [
       "despacio",
       "incluso",
       "cómo",
+      "no",
+      "yo",
     ],
   },
   {
@@ -181,7 +187,7 @@ const packs = [
     matching: frMatching,
     feminine: FR,
     masculineEnding: /(eux|if|el|er|et|é|al|on)$/,
-    notAdjectives: ["hier", "environ", "non"],
+    notAdjectives: ["hier", "environ", "non", "et", "marron"],
   },
   {
     name: "pl-en",

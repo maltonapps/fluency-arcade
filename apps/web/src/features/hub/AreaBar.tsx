@@ -10,7 +10,7 @@ import { TopBar } from "../../components/TopBar";
 
 import n from "../../components/nav.module.css";
 
-/** A screen under the shared top bar: the ARCADE page, study mode and the word lessons' topics screen, story mode's scene list, the Wordbook with its Progress page and word stats pages, the gallery, the account page, the premium screen, or a legal page (Credits among them). */
+/** A screen under the shared top bar: the ARCADE page, study mode and the word lessons' topics screen, story mode's scene list, the Wordbook with its Progress page and word stats pages, the gallery, the account page, the premium screen, daily training, or a legal page (Credits among them). */
 export type BarScreen =
   | "arcade"
   | "study"
@@ -22,6 +22,7 @@ export type BarScreen =
   | "gallery"
   | "account"
   | "premium"
+  | "training"
   | "privacy"
   | "terms"
   | "credits";
@@ -52,6 +53,7 @@ function screens(t: Translator) {
       strip: n.areaLegal,
     },
     premium: { name: t("premium.title"), strip: n.areaPremium },
+    training: { name: t("training.title"), strip: n.areaTraining },
     privacy: {
       name: t("legal.privacyTitle").toUpperCase(),
       strip: n.areaLegal,

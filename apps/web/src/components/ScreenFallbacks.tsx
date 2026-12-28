@@ -5,6 +5,8 @@ import { DailyCardFrame } from "../features/daily/DailyCard";
 import { AreaBar, type BarScreen } from "../features/hub/AreaBar";
 import { HubCards } from "../features/hub/HubCards";
 import { LegalLinks } from "../features/legal/LegalLinks";
+import { premiumOnSale } from "../features/premium/server/data/premium";
+import { TrainingCardFrame } from "../features/training/TrainingCard";
 import { Brand } from "./Brand";
 import { TopBar } from "./TopBar";
 
@@ -27,7 +29,10 @@ export function HubFallback() {
       <div className={n.screen}>
         <TopBar lead={<Brand place="topBar" />} />
         <CoachBubble line={null} className={`${c.strip} ${c.hub}`} />
-        <HubCards daily={<DailyCardFrame />} />
+        <HubCards
+          daily={<DailyCardFrame />}
+          training={premiumOnSale() && <TrainingCardFrame />}
+        />
         <LegalLinks />
       </div>
     </div>

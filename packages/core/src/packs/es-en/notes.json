@@ -1281,5 +1281,41 @@
   {
     "itemId": "cuál.which",
     "note": "Cuál es often means what is where English says what: ¿Cuál es tu nombre?"
+  },
+  {
+    "itemId": "averiguar.to-find-out",
+    "note": "Averiguar is to find out by checking; saber is to know, descubrir to discover."
+  },
+  {
+    "itemId": "almorzar.to-have-lunch",
+    "note": "Almorzar is to eat lunch, the midday meal; desayunar is breakfast, cenar is dinner."
+  },
+  {
+    "itemId": "renunciar.to-give-up",
+    "note": "Renunciar is to give up a job or a right (renunciar a); rendirse is to surrender."
+  },
+  {
+    "itemId": "el-techo.roof",
+    "note": "El techo is the ceiling inside and the roof on top; el tejado is the tiled roof."
+  },
+  {
+    "itemId": "la-escalera.stairs",
+    "note": "La escalera is a staircase or a ladder; the plural las escaleras are the stairs."
+  },
+  {
+    "itemId": "el-dedo.finger",
+    "note": "El dedo is a finger or a toe; el dedo del pie is specifically a toe."
+  },
+  {
+    "itemId": "contento.pleased",
+    "note": "Contento takes estar, not ser: estoy contento. It is a mood, not a trait."
+  },
+  {
+    "itemId": "recuperar.to-recover",
+    "note": "Recuperar is to get something back; recuperarse is to get better after an illness."
+  },
+  {
+    "itemId": "sacar.to-take-out",
+    "note": "Sacar takes something out; meter puts it in, quitar takes it off or away."
   }
 ]

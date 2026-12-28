@@ -638,5 +638,26 @@
     "target": "请问，你叫什么名字？",
     "base": ["What's your name?"],
     "tier": 1
+  },
+  {
+    "id": "phrase.what-time-do-you-close",
+    "kind": "phrase",
+    "target": "请问几点关门？",
+    "base": ["What time do you close?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.is-there-a-pharmacy-near-here",
+    "kind": "phrase",
+    "target": "请问附近有药店吗？",
+    "base": ["Is there a pharmacy near here?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.where-can-i-charge-my-phone",
+    "kind": "phrase",
+    "target": "哪里可以给手机充电？",
+    "base": ["Where can I charge my phone?"],
+    "tier": 2
   }
 ]

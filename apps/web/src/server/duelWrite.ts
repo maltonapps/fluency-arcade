@@ -27,6 +27,10 @@ import { rateChallenges } from "../features/challenge-rating/server/challengeRat
 import { DAILY_TAG } from "../features/daily/server/data/daily";
 import { STORY_TAG } from "../features/story/server/data/storyProgress";
 import { isSceneRun } from "../features/story/server/storyCheck";
+import {
+  finishedSet,
+  TRAINING_TAG,
+} from "../features/training/server/data/training";
 import { WORDBOOK_TAG } from "../features/wordbook/server/wordbookPage";
 import { getDb } from "./db";
 import { isDuplicate } from "./dbErrors";
@@ -216,7 +220,10 @@ export async function writeDuel(
     at: new Date(startedAt.getTime() + r.atMs),
   }));
   const db = getDb();
-  const pack = await loadPack(d.packId);
+  const [pack, finished] = await Promise.all([
+    loadPack(d.packId),
+    finishedSet(userId, d),
+  ]);
   // A daily challenge counts once all of its items were asked, win or lose,
   // and only on the day it was dealt (a run that crossed midnight is kept as plain history).
   const today = utcDay(endedAt);
@@ -268,6 +275,7 @@ export async function writeDuel(
       // A flashcard is rated by the player, not answered, so it moves no challenge rating.
       ...(d.minigameId === FLASHCARDS_ID ? [] : rateChallenges(pack, d.rounds)),
       ...(countedDay ? [keepStreak(userId, d.packId, countedDay)] : []),
+      ...(finished ? [finished.write] : []),
     ]);
   } catch (error) {
     if (isDuplicate(error)) {
@@ -277,10 +285,11 @@ export async function writeDuel(
     throw error;
   }
 
-  // New answers change the Wordbook, a daily run counted changes the streak, and a story game the scenes cleared.
+  // New answers change the Wordbook, a daily run counted changes the streak, a training's set what is left of it, and a story game the scenes cleared.
   return [
     WORDBOOK_TAG,
     ...(countedDay ? [DAILY_TAG] : []),
+    ...(finished ? [TRAINING_TAG] : []),
     ...(d.sceneId == null ? [] : [STORY_TAG]),
   ];
 }
