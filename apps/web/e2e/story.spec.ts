@@ -1,3 +1,4 @@
+import { freeScenes } from "@fluency-arcade/core/features/story/sceneList";
 import {
   sceneWordIds,
   youLines,
@@ -35,7 +36,7 @@ test("A guest plays the first scene at Easy: a line right, a line wrong, then SC
 
   // The scene list, with the guest's notice.
   await expect(
-    page.getByText(t("story.guestNotice", { n: scenes.length })),
+    page.getByText(t("story.guestNotice", { n: freeScenes(scenes).length })),
   ).toBeVisible();
   await page.getByRole("link", { name: new RegExp(scene.name, "i") }).click();
   await expect(page).toHaveURL(`/story/${scene.id}`);
