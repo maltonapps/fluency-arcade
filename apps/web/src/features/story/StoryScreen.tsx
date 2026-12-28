@@ -1,4 +1,7 @@
-import { sceneStates } from "@fluency-arcade/core/features/story/sceneList";
+import {
+  freeScenes,
+  sceneStates,
+} from "@fluency-arcade/core/features/story/sceneList";
 import { sceneWordIds } from "@fluency-arcade/core/features/story/scenes";
 import { getTranslations } from "next-intl/server";
 
@@ -13,18 +16,19 @@ import s from "./story.module.css";
 
 /**
  * `/story` (board St57BScenes): the pack's scenes in order, each with its
- * chip. A guest sees the notice and every scene after the first locked.
+ * chip. A guest sees the notice, which counts the free scenes alone, and
+ * every scene after the first locked; a free account, the premium stories.
  */
 export async function StoryScreen({ story }: { story: StoryData }) {
   const t = await getTranslations();
-  const states = sceneStates(story.scenes, story.progress);
+  const states = sceneStates(story.scenes, story.progress, story.hasPremium);
 
   return (
     <MenuScreen>
       <AreaBar screen="story" account={<MenuAccountCorner />} />
       <main className={s.body}>
         {story.progress === null && (
-          <StoryGuestNotice scenes={story.scenes.length} />
+          <StoryGuestNotice scenes={freeScenes(story.scenes).length} />
         )}
         <ul className={s.scenes} aria-label={t("story.scenesLabel")}>
           {story.scenes.map((scene, i) => (

@@ -41,7 +41,7 @@ async function Fallback() {
   );
 }
 
-/** The scene at the difficulty in the URL; NEXT SCENE is the one after it not yet cleared, counting this one cleared. */
+/** The scene at the difficulty in the URL; NEXT SCENE is the one after it not yet cleared nor locked, counting this one cleared. */
 async function GameOf({
   params,
 }: Pick<PageProps<"/[lang]/story/[sceneId]/play/[difficulty]">, "params">) {
@@ -52,9 +52,10 @@ async function GameOf({
     notFound();
   }
 
-  const { scenes, scene, progress } = await loadScene(sceneId);
+  const { scenes, scene, progress, hasPremium } = await loadScene(sceneId);
   const next =
-    progress && nextScene(scenes, { ...progress, [scene.id]: level }, scene.id);
+    progress &&
+    nextScene(scenes, { ...progress, [scene.id]: level }, scene.id, hasPremium);
 
   return (
     <StoryGameScreen
