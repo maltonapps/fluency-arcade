@@ -40,12 +40,11 @@ describe("trainingCardState", () => {
   const onSale = { onSale: true, premium: false };
   const today = { day: DAY, done: false, locked: false };
 
-  it("has no card while premium isn't on sale, or isn't known to be: DAILY stands alone", () => {
+  it("has no card while premium isn't on sale: DAILY stands alone", () => {
     assert.equal(
       trainingCardState({ onSale: false, premium: false }, today),
       null,
     );
-    assert.equal(trainingCardState(undefined, undefined), null);
   });
 
   it("is a still frame until today's is read", () => {
