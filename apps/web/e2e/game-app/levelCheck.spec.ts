@@ -48,12 +48,12 @@ async function toBandOne(page: Page) {
 
   const basics = answerTile(page, en.levelCheck.where.basics.name);
 
-  // Tab goes on to CONTINUE, not over the other answers, which would pick them.
+  // Tab stops only on the picked answer: on another, it would pick it on the
+  // way to CONTINUE. Read from the page, as WebKit's Tab may skip buttons.
   await expect(basics).toBeFocused();
-  await page.keyboard.press("Tab");
-  await expect(button(page, en.levelCheck.continue)).toBeFocused();
-  await expect(basics).toBeChecked();
-  await page.keyboard.press("Enter");
+  await expect(page.locator('[role="radio"][tabindex="0"]')).toHaveCount(1);
+  await expect(basics).toHaveAttribute("tabindex", "0");
+  await button(page, en.levelCheck.continue).press("Enter");
   await expect(bandWords(page, 1).first()).toBeFocused();
 }
 
