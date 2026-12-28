@@ -303,6 +303,22 @@ describe("the built Learn pages", () => {
     }
   });
 
+  it("has every picture its CSS names", () => {
+    const css = readdirSync(join(SITE, "assets"))
+      .filter((file) => file.endsWith(".css"))
+      .map((file) => readFileSync(join(SITE, "assets", file), "utf8"))
+      .join("");
+    const pictures = [...css.matchAll(/url\(["']?(\/[^)"']+)/g)].map(
+      ([, path]) => path,
+    );
+
+    assert.ok(pictures.length > 0);
+
+    for (const path of pictures) {
+      assert.ok(existsSync(join(SITE, path)), path);
+    }
+  });
+
   it("sends no JavaScript", () => {
     for (const path of [...legalPaths, ...paths]) {
       assert.doesNotMatch(newPage(path), /<script|\.js"/, path);

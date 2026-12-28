@@ -1,0 +1,53 @@
+/**
+ * Unit tests for the game app's screens the signed-in pages lead to.
+ *
+ *   pnpm test
+ */
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+
+import { accountUrl, practiceUrl, premiumUrl } from "./gameApp.ts";
+
+const app = { appUrl: "https://play.example.com", packId: "ko-en" };
+const url = (path: string) => `https://play.example.com${path}`;
+
+describe("accountUrl", () => {
+  it("leads to the game app's sign-in and account page, in the course", () => {
+    assert.equal(accountUrl(app, "signIn"), url("/sign-in?course=ko-en"));
+    assert.equal(accountUrl(app, "account"), url("/account?course=ko-en"));
+  });
+});
+
+describe("premiumUrl", () => {
+  it("leads to the game app's premium screen", () => {
+    assert.equal(premiumUrl(app), url("/premium?course=ko-en"));
+  });
+});
+
+describe("practiceUrl", () => {
+  it("opens study mode on a deck's or a topic's words", () => {
+    assert.equal(
+      practiceUrl(app, { deck: "mixed" }),
+      url("/study/session?deck=mixed&course=ko-en"),
+    );
+    assert.equal(
+      practiceUrl(app, { topic: "food" }),
+      url("/study/session?topic=food&course=ko-en"),
+    );
+  });
+
+  it("opens the game that practises each weak way, at the game app's own addresses", () => {
+    assert.deepEqual(
+      (["toTarget", "toBase", "gap", "listening", "typing"] as const).map(
+        (way) => practiceUrl(app, { way }),
+      ),
+      [
+        url("/wordbies?direction=toTarget&course=ko-en"),
+        url("/wordbies?direction=toBase&course=ko-en"),
+        url("/study/session?type=gap-guard&course=ko-en"),
+        url("/play/listening?course=ko-en"),
+        url("/wordbies?difficulty=normal&course=ko-en"),
+      ],
+    );
+  });
+});

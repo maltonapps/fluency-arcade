@@ -11,5 +11,17 @@
     "SITE_URL": "https://www.fluencyarcade.com",
     // The game app, where PLAY leads.
     "PLAY_URL": "https://play.fluencyarcade.com",
+    // The API the signed-in pages read: today's site, until the API has its own app (#1520).
+    "API_URL": "https://www.fluencyarcade.com",
+  },
+  "env": {
+    // The browser tests of the signed-in pages (`apps/web/playwright.website.config.ts`), never deployed.
+    "test": {
+      "vars": {
+        "SITE_URL": "http://localhost:3395",
+        "PLAY_URL": "https://play.fluencyarcade.com",
+        "API_URL": "http://localhost:3394",
+      },
+    },
   },
 }

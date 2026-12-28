@@ -2,14 +2,15 @@ import { GAME_NAME } from "@fluency-arcade/core/config/game";
 import type { InterfaceLang } from "@fluency-arcade/core/i18n/interfaceLangs";
 import { MESSAGES } from "@fluency-arcade/core/i18n/messages";
 import { coursesFor } from "@fluency-arcade/core/packs/index";
+import { env } from "cloudflare:workers";
+import { createTranslator } from "use-intl";
+
 import type { Translator } from "@fluency-arcade/web-ui/i18n/translator.ts";
 import {
   type PageMetadata,
   type SeoCopy,
   seoCopy,
 } from "@fluency-arcade/web-ui/lib/seo.ts";
-import { env } from "cloudflare:workers";
-import { createTranslator } from "use-intl";
 
 import { headTags } from "./headTags";
 
