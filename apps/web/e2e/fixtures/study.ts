@@ -27,10 +27,6 @@ export async function expectOption(page: Page, label: string, value: string) {
   await expect(optionLine(page, label)).toContainText(value);
 }
 
-/** A choice in a row's list. */
-export const choice = (page: Page, label: string, value: string) =>
-  option(page, label).locator("option").filter({ hasText: value });
-
 /** DIRECTION's single ways in PACK, as the row shows them. */
 export const TO_TARGET = t("study.board.way", {
   from: meta.base.code.toUpperCase(),
