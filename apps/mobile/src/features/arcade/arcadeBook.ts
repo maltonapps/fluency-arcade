@@ -27,7 +27,7 @@ export function useArcadeBook(packId: string): {
 } {
   const signedIn = authClient.useSession().data != null;
   const { wordLevel } = useSettings();
-  const { data, isPending, failureCount } = useQuery({
+  const { data, isPending, failureCount, isPaused } = useQuery({
     ...arcadeBookQuery(packId),
     enabled: signedIn,
   });
@@ -37,6 +37,6 @@ export function useArcadeBook(packId: string): {
       book: signedIn && data ? recallOrder(data.book.groups) : null,
       level: wordLevel,
     },
-    waiting: signedIn && awaitingRead({ isPending, failureCount }),
+    waiting: signedIn && awaitingRead({ isPending, failureCount, isPaused }),
   };
 }

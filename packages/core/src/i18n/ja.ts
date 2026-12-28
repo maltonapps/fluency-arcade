@@ -761,6 +761,7 @@ export const ja = {
       body: "今日のデイリーが待っています。連続記録を続けよう！",
       channel: "デイリーのお知らせ",
     },
+    offlinePlayFailed: "うまくいきませんでした。もう一度お試しください。",
     page: {
       title: "アカウント",
       pageTitle: "アカウント",

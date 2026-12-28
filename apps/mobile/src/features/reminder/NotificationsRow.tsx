@@ -1,10 +1,9 @@
 import { useQuery } from "@tanstack/react-query";
-import { StyleSheet, Switch, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
+import { SwitchRow } from "@/components/ui/SwitchRow";
 import { useSettings } from "@/features/settings/SettingsProvider";
 import { useInFlight } from "@/lib/useInFlight";
-import { colors, fonts } from "@/theme/theme";
 
 import { allowedQuery, allowReminders } from "./dailyReminder";
 
@@ -44,34 +43,11 @@ export function NotificationsRow() {
   };
 
   return (
-    <View style={styles.row}>
-      <Text style={styles.name}>{t("account.reminder.title")}</Text>
-      <Switch
-        accessibilityLabel={t("account.reminder.title")}
-        // Not read yet, or the read failed: the setting alone.
-        value={reminder === "on" && allowed !== false}
-        onValueChange={(on) => void change(on)}
-        trackColor={{ false: colors.line, true: colors.accent }}
-        ios_backgroundColor={colors.line}
-        thumbColor={colors.ink}
-      />
-    </View>
+    <SwitchRow
+      name={t("account.reminder.title")}
+      // Not read yet, or the read failed: the setting alone.
+      value={reminder === "on" && allowed !== false}
+      onChange={(on) => void change(on)}
+    />
   );
 }
-
-const styles = StyleSheet.create({
-  row: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    gap: 14,
-    minHeight: 44,
-  },
-  name: {
-    flexShrink: 1,
-    fontFamily: fonts.pixel,
-    fontSize: 12,
-    letterSpacing: 3,
-    color: colors.muted,
-  },
-});

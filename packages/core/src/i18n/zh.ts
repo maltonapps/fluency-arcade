@@ -744,6 +744,7 @@ export const zh = {
       body: "今天的每日挑战在等你。保持你的连续记录！",
       channel: "每日提醒",
     },
+    offlinePlayFailed: "没有成功。请再试一次。",
     page: {
       title: "账号",
       pageTitle: "账号",

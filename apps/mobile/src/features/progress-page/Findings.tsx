@@ -9,6 +9,7 @@ import { use } from "react";
 import { Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
+import { unanswered } from "@/features/account/readLimit";
 import { wordbookQuery } from "@/features/wordbook/wordbookQueries";
 
 import { FindingsSkeleton } from "./FindingsSkeleton";
@@ -53,10 +54,12 @@ export function Findings({
   locked: boolean;
 }) {
   const pack = use(loadPack(packId));
-  const { data, isError } = useQuery(wordbookQuery(packId));
+  const { data, isError, isPaused } = useQuery(wordbookQuery(packId));
 
   if (!data) {
-    return isError ? null : <FindingsSkeleton locked={waitLocked} />;
+    return unanswered({ isError, isPaused }) ? null : (
+      <FindingsSkeleton locked={waitLocked} />
+    );
   }
 
   const { trouble, spots, locked } = findingsOf(pack, data.boards.today);

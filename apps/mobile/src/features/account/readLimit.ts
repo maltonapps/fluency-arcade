@@ -19,12 +19,23 @@ export const readSignal = ({
     client.getQueryState(queryKey)?.fetchFailureCount ? RETRY_MS : FIRST_TRY_MS,
   );
 
-/** Whether a game still waits for its read: until it answers, or its first try fails or runs out of time. */
+/** Whether a game still waits for its read: until it answers, its first try fails or runs out of time, or it is paused with no connection. */
 export const awaitingRead = ({
   isPending,
   failureCount,
-}: Pick<UseQueryResult, "isPending" | "failureCount">) =>
-  isPending && failureCount === 0;
+  isPaused,
+}: Pick<UseQueryResult, "isPending" | "failureCount" | "isPaused">) =>
+  isPending && failureCount === 0 && !isPaused;
+
+/**
+ * Whether a read has no answer to wait for: it failed, or the phone has no
+ * connection, where TanStack Query pauses it, with no failure, until there
+ * is one (#1472). A screen with nothing saved says so with TRY AGAIN.
+ */
+export const unanswered = ({
+  isError,
+  isPaused,
+}: Pick<UseQueryResult, "isError" | "isPaused">) => isError || isPaused;
 
 /**
  * Starts a read of this screen's own, with its own time limit and failures:

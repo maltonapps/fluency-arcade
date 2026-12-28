@@ -756,6 +756,7 @@ export const pl = {
       body: "Dzisiejsze wyzwanie czeka. Nie przerywaj serii!",
       channel: "Codzienne przypomnienie",
     },
+    offlinePlayFailed: "To się nie udało. Spróbuj ponownie.",
     page: {
       title: "KONTO",
       pageTitle: "Konto",

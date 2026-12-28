@@ -51,6 +51,8 @@ export function useStudyRun(pack: LanguagePack, linked: LinkedSet | null) {
   const inFlight = useInFlight<true>();
   const dealing = useMutation({
     mutationFn: (deal: Deal) => dealStudy(packId, deal),
+    // With no connection it fails at once and the board says so, not paused until there is one.
+    networkMode: "always",
   });
 
   /**

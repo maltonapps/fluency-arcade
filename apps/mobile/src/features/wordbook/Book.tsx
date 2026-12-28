@@ -19,6 +19,8 @@ import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useQuery } from "@tanstack/react-query";
 import { use } from "react";
 
+import { unanswered } from "@/features/account/readLimit";
+
 import { kindBook } from "./kindBook";
 import { ListPanel } from "./ListPanel";
 import { EmptyBook, LoadFailed } from "./Messages";
@@ -55,10 +57,10 @@ export function Book({
   onMore: (label: Label) => void;
 }) {
   const pack = use(loadPack(packId));
-  const { data, isError, refetch } = useQuery(wordbookQuery(packId));
+  const { data, refetch, isError, isPaused } = useQuery(wordbookQuery(packId));
 
   if (!data) {
-    return isError ? (
+    return unanswered({ isError, isPaused }) ? (
       <Panel>
         <LoadFailed onRetry={() => void refetch()} />
       </Panel>

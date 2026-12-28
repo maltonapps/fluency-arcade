@@ -8,6 +8,7 @@ import { useQuery } from "@tanstack/react-query";
 import { StyleSheet, Text, View } from "react-native";
 import { useLocale, useTranslations } from "use-intl";
 
+import { unanswered } from "@/features/account/readLimit";
 import { colors, fonts } from "@/theme/theme";
 
 import { ByGame } from "./ByGame";
@@ -37,11 +38,11 @@ export function WordbookDetails({
 }) {
   const t = useTranslations();
   const lang = useLocale();
-  const { data, isError } = useQuery(
+  const { data, isError, isPaused } = useQuery(
     wordStatsQuery(pack.meta.id, entry.itemId),
   );
 
-  if (!data && !isError) {
+  if (!data && !unanswered({ isError, isPaused })) {
     return null;
   }
 

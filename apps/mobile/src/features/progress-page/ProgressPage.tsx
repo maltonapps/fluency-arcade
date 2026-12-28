@@ -9,6 +9,7 @@ import { useTranslations } from "use-intl";
 
 import { AreaHeader } from "@/components/AreaHeader";
 import { Screen } from "@/components/Screen";
+import { unanswered } from "@/features/account/readLimit";
 import { LoadFailed } from "@/features/wordbook/Messages";
 import { Panel } from "@/features/wordbook/Panel";
 import { progressQuery } from "@/features/wordbook/wordbookQueries";
@@ -46,9 +47,11 @@ function Charts({
   locked: boolean;
 }) {
   const t = useTranslations();
-  const { data, isError, refetch } = useQuery(progressQuery(packId, window));
+  const { data, refetch, isError, isPaused } = useQuery(
+    progressQuery(packId, window),
+  );
 
-  if (!data && isError) {
+  if (!data && unanswered({ isError, isPaused })) {
     return (
       <Panel>
         <LoadFailed

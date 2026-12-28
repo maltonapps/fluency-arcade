@@ -29,6 +29,8 @@ export const playedQuery = (accountId: string | null) =>
       return body.played;
     },
     retry: false,
+    // With no connection it fails at once, not paused until there is one: the hub waits for it.
+    networkMode: "always",
     staleTime: Infinity,
     refetchOnWindowFocus: false,
     refetchOnReconnect: false,
@@ -39,5 +41,7 @@ export const madeUpQuery = (packId: string) =>
   queryOptions({
     queryKey: ["madeUp", packId],
     queryFn: (): Promise<string[]> => loadMadeUp(packId),
+    // From the app itself: no connection to wait for.
+    networkMode: "always",
     staleTime: Infinity,
   });

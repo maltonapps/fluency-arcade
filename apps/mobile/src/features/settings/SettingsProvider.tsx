@@ -59,6 +59,8 @@ interface Settings extends StoredSettings {
   setLevelNudges: (left: number) => void;
   /** Turns the daily reminder on (once permission is granted) or off. */
   setReminderOn: (on: boolean) => void;
+  /** Remembers OFFLINE PLAY on or off for one account (#1472). */
+  setOfflinePlay: (accountId: string, on: boolean) => void;
 }
 
 const SettingsContext = createContext<Settings | null>(null);
@@ -144,6 +146,11 @@ export function SettingsProvider({ stored, children }: ProviderProps) {
         keepPlayed: (account) => set("levelCheck", account),
         setLevelNudges: (left) => set("levelNudges", left),
         setReminderOn: (on) => set("reminder", on ? "on" : "off"),
+        setOfflinePlay: (accountId, on) => {
+          const others = settings.offlinePlay.filter((id) => id !== accountId);
+
+          set("offlinePlay", on ? [...others, accountId] : others);
+        },
       }}
     >
       {children}
