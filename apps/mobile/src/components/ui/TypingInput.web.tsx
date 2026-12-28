@@ -48,14 +48,23 @@ export function TypingInput({
       built(input.value);
     };
 
+    // An unseen box still holds the words finished: undone and redone, they would count again.
+    const keepWords = (e: InputEvent) => {
+      if (unseen && e.inputType.startsWith("history")) {
+        e.preventDefault();
+      }
+    };
+
+    input.addEventListener("beforeinput", keepWords);
     input.addEventListener("compositionupdate", update);
     input.addEventListener("compositionend", end);
 
     return () => {
+      input.removeEventListener("beforeinput", keepWords);
       input.removeEventListener("compositionupdate", update);
       input.removeEventListener("compositionend", end);
     };
-  }, []);
+  }, [unseen]);
 
   useLayoutEffect(() => {
     if (freshKey !== undefined) {

@@ -28,7 +28,13 @@ export function PixelDialog({
   const column = usePhoneColumn();
 
   return (
-    <Modal transparent animationType="none" onRequestClose={onClose}>
+    <Modal
+      transparent
+      animationType="none"
+      onRequestClose={onClose}
+      // The dialog's name in a browser, where it is the dialog itself.
+      aria-label={title}
+    >
       <View style={styles.backdrop}>
         <View
           style={[
