@@ -82,7 +82,7 @@ Run commands from the repo root: its scripts run in every workspace (`pnpm lint`
 
 **Checks** (`.github/workflows/checks.yml`) run on every pull request and again in the merge queue, on the very commit that lands, so not on `main` as well.
 
-**Game app** (`.github/workflows/game-app.yml`) runs on pull requests that change the mobile app or the shared package, as two checks: **Game app build** (the mobile app exported for browsers) and **Game app browser tests** (`apps/web/e2e/game-app/` in desktop Chromium and WebKit, with their own config, `playwright.gameApp.config.ts`). Not required, so pull requests without them can still merge.
+**Game app** (`.github/workflows/game-app.yml`) runs on pull requests that change the mobile app or the shared package, as two checks: **Game app build** (the mobile app exported for browsers) and **Game app browser tests** (`apps/web/e2e/game-app/` on the exported files in desktop Chromium and WebKit, with their own config, `playwright.gameApp.config.ts`). Not required, so pull requests without them can still merge.
 
 **Browser tests** (`.github/workflows/browser-tests.yml`) run the E2E tests in `apps/web/e2e/` on every pull request as four checks, each browser split into two shards with Playwright's `--shard`: **Browser tests (desktop Chromium, 1 of 2)**, **Browser tests (desktop Chromium, 2 of 2)**, **Browser tests (phone WebKit, 1 of 2)** and **Browser tests (phone WebKit, 2 of 2)**: Playwright plays a production build as a guest or a signed-in player would, against a throwaway Postgres behind Neon's local HTTP proxy, empty and migrated for each run (ADR 0021). On CI the browsers run in Playwright's Docker image, so nothing is installed for them. Run them locally with Docker running:
 

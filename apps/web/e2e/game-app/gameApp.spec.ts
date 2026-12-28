@@ -23,6 +23,9 @@ const PLAY_LINK = "/?course=ko-en&game=avalanche-run";
 /** What a wrong letter is written in: `colors.wrongInk` in `apps/mobile/src/theme/theme.ts`, which draws it. */
 const WRONG_INK = "rgb(184, 32, 63)";
 
+/** `fonts.pixelBold` in the same file. */
+const PIXEL_FONT = "PixelifySans_700Bold";
+
 const voiceLang = "ko-KR";
 
 const start = (page: Page) =>
@@ -66,6 +69,14 @@ const watchForWrong = (page: Page) =>
       attributes: true,
     });
   }, WRONG_INK);
+
+/** The fonts the page has loaded; a missing stylesheet leaves the text in the browser's own. */
+const loadedFonts = (page: Page) =>
+  page.evaluate(() =>
+    [...document.fonts]
+      .filter((font) => font.status === "loaded")
+      .map((font) => font.family.replaceAll('"', "")),
+  );
 
 const wrongSeen = (page: Page) =>
   page.evaluate(() => (window as unknown as { e2eWrong: string[] }).e2eWrong);
@@ -123,6 +134,7 @@ signedIn.describe("signed in", () => {
     "a round of Avalanche run: Enter keeps the cursor in the box, the game is saved and START plays again",
     async ({ page }) => {
       await play(page);
+      await expect.poll(() => loadedFonts(page)).toContain(PIXEL_FONT);
       await watchForWrong(page);
 
       const [first, second] = await words(page).allInnerTexts();

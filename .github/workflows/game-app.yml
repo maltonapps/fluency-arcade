@@ -11,6 +11,7 @@ on:
       - apps/web/e2e/fixtures/**
       - apps/web/e2e/game-app/**
       - apps/web/playwright.gameApp.config.ts
+      - apps/web/scripts/serveGameApp.mts
       - package.json
       - pnpm-lock.yaml
       - pnpm-workspace.yaml
