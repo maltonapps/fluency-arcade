@@ -50,8 +50,15 @@
 
 .scenes {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: calc(22px * var(--s));
+
+  --gap: calc(22px * var(--s));
+
+  /* Five to a row, or fewer where a card would be too narrow for a name's longest word (RESTAURANT). */
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(max(165px * var(--s), (100% - 4 * var(--gap)) / 5), 1fr)
+  );
+  gap: var(--gap);
   padding: 0 8px 8px 0;
   margin: 0;
   list-style: none;
@@ -91,8 +98,9 @@
   box-shadow: calc(8px * var(--s)) calc(8px * var(--s)) 0 var(--accent);
 }
 
-.sceneLocked,
-.sceneLocked:hover {
+/* Over a premium story's own link colour too (`locked.module.css`). */
+.sceneCard.sceneLocked,
+.sceneCard.sceneLocked:hover {
   color: var(--line);
   background: #332c4e;
   border-color: #4a4060;
@@ -138,6 +146,15 @@
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: 2px;
+  overflow-wrap: anywhere;
+}
+
+/* A word too long for the card (German's BUSHALTESTELLE) breaks at a hyphen, and only such a word, where the browser can tell. */
+@supports (hyphenate-limit-chars: 14) {
+  .sceneName {
+    hyphens: auto;
+    hyphenate-limit-chars: 14;
+  }
 }
 
 .sceneTarget,
@@ -183,7 +200,7 @@
   border: 3px solid var(--ink);
 }
 
-/* A guest's locked scene shows the lock alone (round 77): SIGN IN is in the banner. */
+/* A locked scene shows the lock alone (round 77): a guest's SIGN IN is in the banner. */
 .lock {
   display: inline-flex;
   flex: none;
