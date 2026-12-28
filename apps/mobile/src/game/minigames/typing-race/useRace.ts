@@ -16,7 +16,8 @@ import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useEffectEvent, useReducer, useRef, useState } from "react";
 
-import { bestQuery, raceToSave } from "@/features/duel/accountSaves";
+import { raceToSave } from "@/features/duel/accountSaves";
+import { bestQuery } from "@/features/duel/bestScore";
 import { missedQuery } from "@/features/duel/duelReads";
 import { useSaveGame } from "@/features/duel/useSaveGame";
 

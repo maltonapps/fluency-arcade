@@ -30,6 +30,9 @@ type FrameNav = { onBack: () => void; backLabel?: string; status?: ReactNode };
 /** What a phone's HUD row takes beside the game's own parts: BACK, the sound button, their gaps and the row's edges. */
 export const HUD_FIXED = 106;
 
+/** The room round a desktop's board inside its scroll: its shadow (8) and its jolt (10). */
+const SCROLL_ROOM = 18;
+
 const FrameNavContext = createContext<FrameNav | null>(null);
 
 /**
@@ -102,9 +105,11 @@ export function DuelFrame({
       ) : (
         <ScrollView
           keyboardShouldPersistTaps="always"
-          contentContainerStyle={
-            scroll === "grow" ? styles.scrollGrow : styles.fill
-          }
+          style={wide && styles.wideScroll}
+          contentContainerStyle={[
+            scroll === "grow" ? styles.scrollGrow : styles.fill,
+            wide && styles.wideScrolled,
+          ]}
         >
           {content}
         </ScrollView>
@@ -147,6 +152,9 @@ const styles = StyleSheet.create({
     borderColor: colors.ink,
     boxShadow: pixelShadow(8),
   },
+  // A scroll clips at its edges: it reaches into the screen's padding, for the board's shadow and its jolt.
+  wideScroll: { marginHorizontal: -SCROLL_ROOM, marginBottom: -SCROLL_ROOM },
+  wideScrolled: { paddingHorizontal: SCROLL_ROOM, paddingBottom: SCROLL_ROOM },
   // The website's board, with room for its shadow in the screen's padding.
   wideCard: {
     borderWidth: BORDER,

@@ -7,7 +7,7 @@ import { useTranslations } from "use-intl";
 
 import { AreaHeader } from "@/components/AreaHeader";
 import { Screen } from "@/components/Screen";
-import { bestQuery } from "@/features/duel/accountSaves";
+import { bestQuery } from "@/features/duel/bestScore";
 import { useSpeaks } from "@/game/minigames/listening/useDeviceVoices";
 import {
   APP_ARCADE_GAMES,

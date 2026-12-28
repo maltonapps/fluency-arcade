@@ -6,7 +6,7 @@ import { Suspense, use } from "react";
 
 import { Screen } from "@/components/Screen";
 import { useArcadeBook } from "@/features/arcade/arcadeBook";
-import { bestQuery } from "@/features/duel/accountSaves";
+import { bestQuery } from "@/features/duel/bestScore";
 import { StartHeld } from "@/features/duel/StartButton";
 import { RedPenScreen } from "@/features/red-pen/RedPenScreen";
 import { useSettings } from "@/features/settings/SettingsProvider";

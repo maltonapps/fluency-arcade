@@ -3,7 +3,6 @@ import {
   focusManager,
   QueryClient,
   QueryClientProvider,
-  useQueryClient,
 } from "@tanstack/react-query";
 import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
@@ -13,6 +12,7 @@ import { AppState } from "react-native";
 
 import { authClient } from "@/features/account/authClient";
 import { sessionKnown } from "@/features/account/sessionKnown";
+import { useAccountReads } from "@/features/account/useAccountReads";
 import { signedOutScreen } from "@/features/level-check/firstScreen";
 import { OfflinePlayProvider } from "@/features/offline-play/OfflinePlayProvider";
 import { openedWith } from "@/features/play-link/startLink";
@@ -83,7 +83,7 @@ function Screens() {
   const signedIn = data != null;
   const { packId } = useSettings();
   const userId = data?.user.id;
-  const queryClient = useQueryClient();
+  const readsReady = useAccountReads(userId);
 
   // No session with an error is a failed read (offline), not signed out.
   useDailyReminder(
@@ -96,13 +96,9 @@ function Screens() {
     reportAccount(userId);
   }, [userId]);
 
-  // However the session ended (run out, or ended elsewhere), the next account
-  // is never shown, nor has saved as its own, what this one read.
-  useEffect(() => {
-    if (userId == null) {
-      queryClient.removeQueries();
-    }
-  }, [userId, queryClient]);
+  if (!readsReady) {
+    return null;
+  }
 
   return (
     <OfflinePlayProvider key={userId} accountId={userId}>

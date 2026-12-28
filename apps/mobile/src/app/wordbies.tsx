@@ -10,7 +10,7 @@ import { Suspense, use, useEffect, useEffectEvent } from "react";
 
 import { Screen } from "@/components/Screen";
 import { useArcadeBook } from "@/features/arcade/arcadeBook";
-import { bestQuery } from "@/features/duel/accountSaves";
+import { bestQuery } from "@/features/duel/bestScore";
 import { StartHeld } from "@/features/duel/StartButton";
 import { useSettings } from "@/features/settings/SettingsProvider";
 import { Wordbies } from "@/features/wordbies/Wordbies";

@@ -11,7 +11,7 @@ import { useTranslations } from "use-intl";
 import { Screen } from "@/components/Screen";
 import { NumbersChips } from "@/features/arcade/GameChips";
 import { ReadyLayer } from "@/features/arcade/ReadyLayer";
-import { bestQuery } from "@/features/duel/accountSaves";
+import { bestQuery } from "@/features/duel/bestScore";
 import { DuelFrame } from "@/features/duel/DuelFrame";
 import { GameOverPanel } from "@/features/duel/GameOverPanel";
 import { Hud } from "@/features/duel/Hud";

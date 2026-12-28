@@ -8,7 +8,7 @@ import { WINDOWS } from "@fluency-arcade/core/features/progress-page/progressSer
 import { loadPack } from "@fluency-arcade/core/packs/index";
 import type { NetworkMode, QueryClient } from "@tanstack/react-query";
 
-import { bestQuery } from "@/features/duel/accountSaves";
+import { bestQuery } from "@/features/duel/bestScore";
 import { dueQuery, missedQuery } from "@/features/duel/duelReads";
 import { missedKindsAsked } from "@/features/duel/missedKinds";
 import { storyQuery } from "@/features/story/storyQueries";

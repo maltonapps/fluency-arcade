@@ -14,7 +14,7 @@ import {
 } from "@/game/minigames/mobileMinigames";
 import { useSoloDuel } from "@/game/useSoloDuel";
 
-import { bestQuery } from "./accountSaves";
+import { bestQuery } from "./bestScore";
 import { dueQuery, missedQuery } from "./duelReads";
 
 const DANCE_OFF = { pick: danceOffSounds, names: DANCE_OFF_DUEL_SOUNDS };
