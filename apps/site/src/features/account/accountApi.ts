@@ -8,13 +8,23 @@ export const READ_LIMIT_MS = 20_000;
 /** Better Auth's session read. The website never renews a session, as today's pages don't. */
 const SESSION_ADDRESS = "/api/auth/get-session?disableRefresh=true";
 
+/** Better Auth's cookies that say who is signed in; `__Secure-` over https. */
+const SESSION_COOKIE = /^(__Secure-)?better-auth\.session_/;
+
+/** The session's cookies among all the visitor's; "" for none. */
+const sessionCookies = (request: Request) =>
+  (request.headers.get("cookie") ?? "")
+    .split("; ")
+    .filter((c) => SESSION_COOKIE.test(c))
+    .join("; ");
+
 /**
- * Reads the API as the visitor who made `request`: with their cookie, and
- * nothing else of theirs. One is made for each request and keeps nothing, so
+ * Reads the API as the visitor who made `request`: with their session's
+ * cookies, and nothing else of theirs. One is made for each request and keeps nothing, so
  * no answer can reach another visitor.
  */
 export function accountApi(request: Request, apiUrl: string) {
-  const cookie = request.headers.get("cookie");
+  const cookie = sessionCookies(request);
 
   /** The answer as `parse` reads it; throws when it isn't there or doesn't read. */
   return async function read<T>(

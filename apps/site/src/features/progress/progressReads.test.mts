@@ -21,8 +21,16 @@ const figures = { right: 0.5, speedMs: null, tooSlow: null };
 /** Two accounts told apart by how many items they know and which word troubles them. */
 const ACCOUNTS: Record<string, { name: string; solid: number; word: string }> =
   {
-    "session=ann": { name: "Ann", solid: 11, word: pack.words[0].id },
-    "session=bob": { name: "Bob", solid: 22, word: pack.words[1].id },
+    "better-auth.session_token=ann": {
+      name: "Ann",
+      solid: 11,
+      word: pack.words[0].id,
+    },
+    "better-auth.session_token=bob": {
+      name: "Bob",
+      solid: 22,
+      word: pack.words[1].id,
+    },
   };
 
 /** What the API was asked, as `<cookie> <address>`. */
@@ -176,7 +184,7 @@ describe("a visitor who isn't signed in", () => {
   it("is an error, not a guest, when the session or premium can't be read", async () => {
     for (const part of ["get-session", "/premium"]) {
       failing = part;
-      await assert.rejects(readPlayer(as("session=ann")));
+      await assert.rejects(readPlayer(as("better-auth.session_token=ann")));
     }
   });
 });
@@ -189,7 +197,7 @@ describe("premium on sale", () => {
   it("never asks for a locked account's breakdown", async () => {
     locked = true;
 
-    const { page, rows } = await open("session=ann");
+    const { page, rows } = await open("better-auth.session_token=ann");
 
     assert.equal(page.locked, true);
     assert.equal(rows, null);
@@ -205,7 +213,7 @@ describe("premium on sale", () => {
       { by: "game" },
     ] as Record<string, string>[]) {
       assert.equal(
-        await readProgressPage(as("session=ann"), {
+        await readProgressPage(as("better-auth.session_token=ann"), {
           packId: "ko-en",
           free: true,
           params,
@@ -216,11 +224,15 @@ describe("premium on sale", () => {
   });
 
   it("locks nothing for a free account that hasn't played, or one with premium", async () => {
-    assert.equal((await open("session=ann")).page.locked, false);
+    assert.equal(
+      (await open("better-auth.session_token=ann")).page.locked,
+      false,
+    );
 
     premium = { onSale: true, premium: true };
     assert.equal(
-      (await open("session=ann", { window: "3m" })).page.locked,
+      (await open("better-auth.session_token=ann", { window: "3m" })).page
+        .locked,
       false,
     );
   });
@@ -229,7 +241,9 @@ describe("premium on sale", () => {
     failing = "/progress?";
     locked = true;
 
-    const { page, progress, rows } = await open("session=ann");
+    const { page, progress, rows } = await open(
+      "better-auth.session_token=ann",
+    );
 
     assert.deepEqual([page.locked, progress, rows], [true, "failed", null]);
   });
@@ -238,18 +252,18 @@ describe("premium on sale", () => {
 describe("a failed read", () => {
   it("fails only its own part", async () => {
     failing = "/progress?";
-    let page = await open("session=ann");
+    let page = await open("better-auth.session_token=ann");
 
     assert.equal(page.progress, "failed");
     assert.ok(page.found && page.rows !== "failed");
 
     failing = "/breakdown";
-    page = await open("session=ann");
+    page = await open("better-auth.session_token=ann");
     assert.equal(page.rows, "failed");
     assert.ok(page.found && page.progress !== "failed");
 
     failing = "/wordbook";
-    page = await open("session=ann");
+    page = await open("better-auth.session_token=ann");
     assert.equal(page.found, null);
     assert.ok(page.progress !== "failed" && page.rows !== "failed");
   });

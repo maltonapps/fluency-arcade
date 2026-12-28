@@ -1,15 +1,15 @@
 /**
  * Stands between the website and today's site in the website's browser tests,
  * so a test can make one of its reads fail: the website reads with the
- * visitor's cookie, and an address starting with the one in FAIL_COOKIE
+ * visitor's session cookies, and an address starting with the one in FAIL_COOKIE
  * answers 500. Everything else goes on to today's site.
  *
  * `pnpm failing-api:serve <port> <today's site's address>`
  */
 import { createServer, request } from "node:http";
 
-/** The cookie a test names the failing address in, as `encodeURIComponent` writes it. */
-const FAIL_COOKIE = "e2e-fail";
+/** The cookie a test names the failing address in, as `encodeURIComponent` writes it. Named as a session's, as the website sends no other. */
+const FAIL_COOKIE = "better-auth.session_e2e_fail";
 
 const [port, website] = process.argv.slice(2);
 

@@ -28,6 +28,9 @@ const text = en.progressPage;
 /** `PLAY_URL` in the website's `test` settings. */
 const GAME_APP = "https://play.fluencyarcade.com";
 
+/** Names the address `serveFailingApi.mts` answers 500 for. */
+const FAIL_COOKIE = "better-auth.session_e2e_fail";
+
 const PLAYED = WORDS.slice(0, 4);
 
 /** Two months of PLAYED answered right, and one word missed each time. */
@@ -112,7 +115,7 @@ test("a read that fails says so in its own part, and RETRY fills it in", async (
   await seedHistory(player.id, history);
   await context.addCookies([
     {
-      name: "e2e-fail",
+      name: FAIL_COOKIE,
       value: encodeURIComponent(
         new URL(breakdownAddress(PACK, "4w", "skill"), baseURL).pathname,
       ),
@@ -138,7 +141,7 @@ test("a read that fails says so in its own part, and RETRY fills it in", async (
   const retry = failed.getByRole("button", { name: en.wordbook.retry });
 
   await expectHydrated(retry);
-  await context.clearCookies({ name: "e2e-fail" });
+  await context.clearCookies({ name: FAIL_COOKIE });
   await retry.click();
   await expect(card).toBeVisible();
   await expect(failed).toHaveCount(0);
