@@ -19,15 +19,10 @@ import {
 import { answerTimeMs } from "@fluency-arcade/core/features/wordbook/dueToday";
 import { dueCards, dueIdsOf } from "@fluency-arcade/core/game/fsrs/dueCards";
 import { isPackId, loadPack } from "@fluency-arcade/core/packs/index";
-import { cacheLife, cacheTag } from "next/cache";
 
-import { currentUserId } from "../../../../server/auth";
-import { WORDBOOK_TAG } from "../../../wordbook/server/wordbookPage";
 import { readAnsweredIds } from "./answered";
 import { readAnswerRows } from "./due";
 import { readLastGame } from "./lastGame";
-
-import "server-only";
 
 /**
  * An account's study screen in one pack (#764), as `/study/session`
@@ -85,22 +80,4 @@ export async function readStudyShelf(
     },
     lastGame: lastGame && deckOf(lastGameStudyIds(pack, lastGame)),
   };
-}
-
-/**
- * The signed-in account's study screen in one pack (`readStudyShelf`), for
- * `/study/session`. Null for a guest or a pack the server doesn't know. Kept like
- * the Wordbook (`WORDBOOK_TAG`), so a session recorded brings the counts up
- * to date.
- */
-export async function loadStudyShelf(
-  packId: string,
-): Promise<StudyShelf | null> {
-  "use cache: private";
-  cacheLife("minutes");
-  cacheTag(WORDBOOK_TAG);
-
-  const userId = await currentUserId();
-
-  return userId ? readStudyShelf(userId, packId) : null;
 }

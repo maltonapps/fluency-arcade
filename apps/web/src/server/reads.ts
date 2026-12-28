@@ -25,7 +25,7 @@ import { readMissedLists } from "../features/study/server/data/missed";
 import { missedListsFor } from "../features/study/server/missedListsFor";
 import { readStudyDeal } from "../features/study/server/studyDeal";
 import { readWordbookGroups } from "../features/wordbook/server/wordbookGroups";
-import { currentUserId } from "./auth";
+import { signedInUserId } from "./signedIn";
 
 /**
  * Where the signed-in account stands today in this pack's daily challenge,
@@ -33,7 +33,7 @@ import { currentUserId } from "./auth";
  * and for a pack that isn't one.
  */
 export async function loadDaily(packId: unknown): Promise<DailyStatus | null> {
-  const userId = await currentUserId();
+  const userId = await signedInUserId();
 
   if (!userId || !isPackId(packId)) {
     return null;
@@ -51,7 +51,7 @@ export async function loadMissedLists(
   packId: unknown,
   promptKinds: unknown,
 ): Promise<MissedLists | null> {
-  const userId = await currentUserId();
+  const userId = await signedInUserId();
 
   if (!userId) {
     return null;
@@ -69,7 +69,7 @@ export async function loadMissedLists(
  * pack that isn't one.
  */
 export async function loadDueCards(packId: unknown): Promise<DueCard[] | null> {
-  const userId = await currentUserId();
+  const userId = await signedInUserId();
 
   if (!userId) {
     return null;
@@ -88,7 +88,7 @@ export async function loadGameOverReads(
   packId: unknown,
   itemIds: unknown,
 ): Promise<GameOverReads | null> {
-  return readGameOverReads(await currentUserId(), packId, itemIds);
+  return readGameOverReads(await signedInUserId(), packId, itemIds);
 }
 
 /**
@@ -99,7 +99,7 @@ export async function loadGameOverReads(
 export async function loadWordbookAll(
   packId: unknown,
 ): Promise<GroupedEntry[] | null> {
-  const userId = await currentUserId();
+  const userId = await signedInUserId();
 
   if (!userId || !isPackId(packId)) {
     return null;
@@ -118,7 +118,7 @@ export async function loadWordbookAll(
 export async function loadStudyDeal(
   input: unknown,
 ): Promise<StudyCard[] | null> {
-  const userId = await currentUserId();
+  const userId = await signedInUserId();
 
   return userId ? readStudyDeal(userId, input) : null;
 }

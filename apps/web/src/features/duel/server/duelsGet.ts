@@ -9,11 +9,11 @@ const PRIVATE = { "Cache-Control": "private, no-store" };
  * a guest.
  */
 export function duelsGet(deps: {
-  currentUserId: () => Promise<string | null>;
+  currentUserId: (request: Request) => Promise<string | null>;
   hasPlayed: (userId: string) => Promise<boolean>;
 }) {
-  return async function GET() {
-    const userId = await deps.currentUserId();
+  return async function GET(request: Request) {
+    const userId = await deps.currentUserId(request);
 
     if (!userId) {
       return new Response(null, { status: 401, headers: PRIVATE });

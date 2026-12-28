@@ -1,26 +1,13 @@
 import { and, eq } from "drizzle-orm";
-import { cacheLife, cacheTag } from "next/cache";
 
 import { getDb } from "../db";
 import { bestScore } from "../schema";
 
-import "server-only";
-
-/** The tag on an account's cached best scores; a best saved updates it. */
-export const BESTS_TAG = "bests";
-
-/**
- * An account's best scores in one pack, by minigame id. Private: kept only
- * by this browser's router, until a best saved updates `BESTS_TAG`.
- */
-export async function loadBests(
+/** An account's best scores in one pack, by minigame id, read fresh. */
+export async function readBests(
   userId: string,
   packId: string,
 ): Promise<Record<string, number>> {
-  "use cache: private";
-  cacheLife("minutes");
-  cacheTag(BESTS_TAG);
-
   const rows = await getDb()
     .select({ minigameId: bestScore.minigameId, score: bestScore.score })
     .from(bestScore)

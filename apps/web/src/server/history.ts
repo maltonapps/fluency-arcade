@@ -2,9 +2,9 @@
 
 import { updateTag } from "next/cache";
 
-import { currentUserId } from "./auth";
 import { writeDuel } from "./duelWrite";
 import { playedAs } from "./playedAs";
+import { signedInUserId } from "./signedIn";
 
 /**
  * Record a finished or abandoned duel in the signed-in account's word
@@ -17,7 +17,7 @@ export async function recordDuel(
   account: unknown,
   input: unknown,
 ): Promise<boolean> {
-  const userId = playedAs(await currentUserId(), account);
+  const userId = playedAs(await signedInUserId(), account);
 
   if (!userId) {
     return false;

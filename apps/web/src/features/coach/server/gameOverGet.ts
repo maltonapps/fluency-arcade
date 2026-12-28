@@ -11,7 +11,7 @@ const PRIVATE = { "Cache-Control": "private, no-store" };
  * 401 for a guest, 404 for a pack or items the read refuses.
  */
 export function gameOverGet(deps: {
-  currentUserId: () => Promise<string | null>;
+  currentUserId: (request: Request) => Promise<string | null>;
   /** Null for a pack that isn't one or ids that aren't a list of ids; it checks both. */
   readGameOverReads: (
     userId: string,
@@ -21,9 +21,9 @@ export function gameOverGet(deps: {
 }) {
   return async function GET(
     request: Request,
-    ctx: RouteContext<"/api/packs/[packId]/game-over">,
+    ctx: { params: Promise<{ packId: string }> },
   ) {
-    const userId = await deps.currentUserId();
+    const userId = await deps.currentUserId(request);
 
     if (!userId) {
       return new Response(null, { status: 401, headers: PRIVATE });

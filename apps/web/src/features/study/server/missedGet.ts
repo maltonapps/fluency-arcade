@@ -14,14 +14,14 @@ const PRIVATE = { "Cache-Control": "private, no-store" };
  */
 export function missedGet(
   deps: Parameters<typeof missedListsFor>[3] & {
-    currentUserId: () => Promise<string | null>;
+    currentUserId: (request: Request) => Promise<string | null>;
   },
 ) {
   return async function GET(
     request: Request,
-    ctx: RouteContext<"/api/packs/[packId]/missed">,
+    ctx: { params: Promise<{ packId: string }> },
   ) {
-    const userId = await deps.currentUserId();
+    const userId = await deps.currentUserId(request);
 
     if (!userId) {
       return new Response(null, { status: 401, headers: PRIVATE });

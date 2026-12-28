@@ -30,14 +30,9 @@ import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { sql } from "drizzle-orm";
 
 import { rateChallenges } from "../features/challenge-rating/server/challengeRatings";
-import { DAILY_TAG } from "../features/daily/server/data/daily";
-import { STORY_TAG } from "../features/story/server/data/storyProgress";
 import { isSceneRun } from "../features/story/server/storyCheck";
-import {
-  finishedSet,
-  TRAINING_TAG,
-} from "../features/training/server/data/training";
-import { WORDBOOK_TAG } from "../features/wordbook/server/wordbookPage";
+import { finishedSet } from "../features/training/server/data/training";
+import { DAILY_TAG, STORY_TAG, TRAINING_TAG, WORDBOOK_TAG } from "./cacheTags";
 import { getDb } from "./db";
 import { isDuplicate } from "./dbErrors";
 import { addItemStats } from "./itemStats";
@@ -48,8 +43,6 @@ import {
   phraseOptions,
 } from "./roundPrompt";
 import { dailyStreak, duel, roundResult } from "./schema";
-
-import "server-only";
 
 type RoundRecord = DuelRecord["rounds"][number];
 /** A kept duel of a minigame or a flashcard session: a story game's has its own check (`isStoryDuel`). */

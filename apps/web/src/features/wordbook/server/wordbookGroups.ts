@@ -12,8 +12,6 @@ import { readAnswerRows } from "@/features/study/server/data/due";
 import { loadItemIds } from "./data/wordbookItems";
 import { loadEntries } from "./data/wordbookTotals";
 
-import "server-only";
-
 /**
  * An account's Wordbook in one pack (#590): every item it has answered
  * outside Typing race, labelled from its round log on read and grouped, with

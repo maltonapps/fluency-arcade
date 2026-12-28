@@ -13,8 +13,6 @@ import {
 
 import { readAnswerRows } from "@/features/study/server/data/due";
 
-import "server-only";
-
 /**
  * The Progress page for an account in one pack (#596), worked out on read
  * from its round log with the Wordbook's labels: nothing is stored. Rounds

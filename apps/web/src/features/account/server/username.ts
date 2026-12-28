@@ -3,8 +3,8 @@
 import type { UsernameFailure } from "@fluency-arcade/core/features/account/usernameFailure";
 import { updateTag } from "next/cache";
 
-import { currentUserId } from "../../../server/auth";
 import { USER_TAG } from "../../../server/data/user";
+import { signedInUserId } from "../../../server/signedIn";
 import { changeUsernameOf } from "./usernameChange";
 
 /**
@@ -15,7 +15,7 @@ import { changeUsernameOf } from "./usernameChange";
 export async function changeUsername(
   input: unknown,
 ): Promise<UsernameFailure | null> {
-  const userId = await currentUserId();
+  const userId = await signedInUserId();
 
   if (!userId) {
     return "failed";

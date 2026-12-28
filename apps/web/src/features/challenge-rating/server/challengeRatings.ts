@@ -14,8 +14,6 @@ import {
   tierRange,
 } from "../challengeRating";
 
-import "server-only";
-
 const C = CHALLENGE_RATING;
 const num = (n: number) => sql.raw(String(n));
 

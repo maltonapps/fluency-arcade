@@ -7,8 +7,6 @@ import { and, eq, gt } from "drizzle-orm";
 import { getDb } from "../../../../server/db";
 import { duel, roundResult } from "../../../../server/schema";
 
-import "server-only";
-
 /** A round as TRIPS YOU UP, MIXED UP and RIGHT BUT SLOW read it. */
 export type RecentRow = WayRow & MixRow & SlowRow;
 

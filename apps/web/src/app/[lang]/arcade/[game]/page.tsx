@@ -24,7 +24,7 @@ import { LetterSoupScreen } from "@/features/letter-soup/LetterSoupScreen";
 import { SoupSkeleton } from "@/features/letter-soup/SoupSkeleton";
 import { RedPenScreen } from "@/features/red-pen/RedPenScreen";
 import { RoadSignsScreen } from "@/features/road-signs/RoadSignsScreen";
-import { loadChosenMissedLists } from "@/features/study/server/data/missed";
+import { loadChosenMissedLists } from "@/features/study/server/data/missedPage";
 import { WordbiesScreen } from "@/features/wordbies/WordbiesScreen";
 import { WordbiesSkeleton } from "@/features/wordbies/WordbiesSkeleton";
 import { loadScreen } from "@/server/data/screen";

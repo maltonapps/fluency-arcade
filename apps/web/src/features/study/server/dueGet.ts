@@ -13,15 +13,15 @@ const PRIVATE = { "Cache-Control": "private, no-store" };
  * action answers.
  */
 export function dueGet(deps: {
-  currentUserId: () => Promise<string | null>;
+  currentUserId: (request: Request) => Promise<string | null>;
   isPackId: (id: string) => boolean;
   readDueCards: (userId: string, packId: string) => Promise<DueCard[]>;
 }) {
   return async function GET(
-    _request: Request,
-    ctx: RouteContext<"/api/packs/[packId]/due">,
+    request: Request,
+    ctx: { params: Promise<{ packId: string }> },
   ) {
-    const userId = await deps.currentUserId();
+    const userId = await deps.currentUserId(request);
 
     if (!userId) {
       return new Response(null, { status: 401, headers: PRIVATE });

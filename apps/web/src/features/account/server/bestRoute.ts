@@ -1,7 +1,7 @@
 /** The app keeps the best with TanStack Query; no other cache may keep an account's best. */
 const PRIVATE = { "Cache-Control": "private, no-store" };
 
-type Ctx = RouteContext<"/api/packs/[packId]/bests/[minigameId]">;
+type Ctx = { params: Promise<{ packId: string; minigameId: string }> };
 
 /**
  * The best score route's GET, for the mobile app: the signed-in account's
@@ -10,15 +10,15 @@ type Ctx = RouteContext<"/api/packs/[packId]/bests/[minigameId]">;
  * passes the real ones). 401 for a guest, 404 for an unknown pack.
  */
 export function bestGet(deps: {
-  currentUserId: () => Promise<string | null>;
+  currentUserId: (request: Request) => Promise<string | null>;
   isPackId: (id: string) => boolean;
-  loadBests: (
+  readBests: (
     userId: string,
     packId: string,
   ) => Promise<Partial<Record<string, number>>>;
 }) {
-  return async function GET(_request: Request, ctx: Ctx) {
-    const userId = await deps.currentUserId();
+  return async function GET(request: Request, ctx: Ctx) {
+    const userId = await deps.currentUserId(request);
 
     if (!userId) {
       return new Response(null, { status: 401, headers: PRIVATE });
@@ -30,7 +30,7 @@ export function bestGet(deps: {
       return new Response(null, { status: 404, headers: PRIVATE });
     }
 
-    const bests = await deps.loadBests(userId, packId);
+    const bests = await deps.readBests(userId, packId);
 
     return Response.json(
       { best: bests[minigameId] ?? 0 },
@@ -48,12 +48,12 @@ export function bestGet(deps: {
  * send it with a PUT; the app sends it by hand.
  */
 export function bestPut(deps: {
-  currentUserId: () => Promise<string | null>;
+  currentUserId: (request: Request) => Promise<string | null>;
   /** False for an entry it refuses. */
   writeBest: (userId: string, entry: unknown) => Promise<boolean>;
 }) {
   return async function PUT(request: Request, ctx: Ctx) {
-    const userId = await deps.currentUserId();
+    const userId = await deps.currentUserId(request);
 
     if (!userId) {
       return new Response(null, { status: 401 });

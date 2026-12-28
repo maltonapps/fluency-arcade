@@ -19,8 +19,8 @@ import { AreaFallback } from "@/components/ScreenFallbacks";
 import { shownPackId } from "@/features/language/packCookie";
 import { readChosenPack } from "@/features/language/server/chosenPack";
 import { premiumOnSale } from "@/features/premium/server/data/premium";
-import { loadFocusDeck } from "@/features/study/server/data/focusDeck";
-import { loadStudyShelf } from "@/features/study/server/data/studyShelf";
+import { loadFocusDeck } from "@/features/study/server/data/focusDeckPage";
+import { loadStudyShelf } from "@/features/study/server/data/studyShelfPage";
 import type { LinkedSet } from "@/features/study/studyDealing";
 import { StudyScreen } from "@/features/study/StudyScreen";
 import {

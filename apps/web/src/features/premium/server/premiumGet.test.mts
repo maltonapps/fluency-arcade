@@ -16,7 +16,7 @@ describe("premiumGet", () => {
       readPremium: (userId) =>
         Promise.resolve({ onSale: true, premium: userId === "u1" }),
     });
-    const res = await GET();
+    const res = await GET(new Request("http://localhost/api"));
 
     assert.equal(res.status, 200);
     assert.deepEqual(await res.json(), { onSale: true, premium: true });
@@ -28,7 +28,7 @@ describe("premiumGet", () => {
       currentUserId: () => Promise.resolve(null),
       readPremium: () => assert.fail("a guest has no premium"),
     });
-    const res = await GET();
+    const res = await GET(new Request("http://localhost/api"));
 
     assert.equal(res.status, 401);
   });

@@ -5,8 +5,6 @@ import { totalsByItem, type TotalsRound } from "@/features/wordbook/itemTotals";
 import { getDb } from "./db";
 import { itemStat } from "./schema";
 
-import "server-only";
-
 /**
  * The item stats write for rounds played in order: their totals added onto
  * the stored ones (ADR 0008). A game sent late (#1476) can be older than what

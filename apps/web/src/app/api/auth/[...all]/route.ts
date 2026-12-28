@@ -1,8 +1,6 @@
-import { toNextJsHandler } from "better-auth/next-js";
-
 import { getAuth } from "@/server/auth";
 
-const handle = (request: Request) => {
+const handle = (request: Request): Promise<Response> => {
   // Without a database (a fresh clone, no .env.local) everyone is a guest:
   // answer quietly instead of throwing on every session check.
   if (!process.env.DATABASE_URL) {
@@ -17,4 +15,5 @@ const handle = (request: Request) => {
   return getAuth().handler(request);
 };
 
-export const { GET, POST } = toNextJsHandler(handle);
+export const GET = handle;
+export const POST = handle;

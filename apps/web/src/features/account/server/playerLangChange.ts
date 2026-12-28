@@ -4,8 +4,6 @@ import { eq } from "drizzle-orm";
 import { getDb } from "../../../server/db";
 import { user } from "../../../server/schema";
 
-import "server-only";
-
 /**
  * Change an account's player language (I SPEAK): the one change behind the
  * web's server action and the mobile app's route. False for a value that

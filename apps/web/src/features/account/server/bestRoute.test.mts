@@ -21,7 +21,7 @@ describe("bestGet", () => {
     const GET = bestGet({
       currentUserId: () => Promise.resolve("u1"),
       isPackId: (id) => id === "es-en",
-      loadBests: (userId, packId) =>
+      readBests: (userId, packId) =>
         Promise.resolve(
           userId === "u1" && packId === "es-en" ? { "word-strike": 420 } : {},
         ),
@@ -42,7 +42,7 @@ describe("bestGet", () => {
     const GET = bestGet({
       currentUserId: () => Promise.resolve(null),
       isPackId: () => true,
-      loadBests: () => assert.fail("a guest has no best"),
+      readBests: () => assert.fail("a guest has no best"),
     });
     const res = await GET(new Request(URL), ctx("es-en", "word-strike"));
 
@@ -53,7 +53,7 @@ describe("bestGet", () => {
     const GET = bestGet({
       currentUserId: () => Promise.resolve("u1"),
       isPackId: () => false,
-      loadBests: () => assert.fail("not a pack"),
+      readBests: () => assert.fail("not a pack"),
     });
     const res = await GET(new Request(URL), ctx("xx-yy", "word-strike"));
 
