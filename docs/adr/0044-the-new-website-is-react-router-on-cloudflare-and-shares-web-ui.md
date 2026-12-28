@@ -8,7 +8,7 @@ Fluency Arcade is leaving Next.js and Vercel (#1516, Matt, 2026-12-28). The publ
 
 **No JavaScript on them.** They only have links, so the document leaves out React Router's `<Scripts />`, its documented way to serve plain HTML. A page then carries only its own text, and none of the packs. A page that needs JavaScript (Progress, the Wordbook) adds it when it is built.
 
-**PLAY is a link to the game app**, with the player's pick in its query: `https://play.fluencyarcade.com/?course=ko-en&game=avalanche-run&grammar=<id>`. The game app reads it (`playUrl`). Both addresses are `vars` in `apps/site/wrangler.jsonc`.
+**PLAY is a link to the game app**, with the player's pick in its query: `https://play.fluencyarcade.com/?course=ko-en&game=avalanche-run&grammar=<id>`. `playUrl` writes it; the game app will read it (#1525). Both addresses are `vars` in `apps/site/wrangler.jsonc`.
 
 **The two sites are compared on CI** (`website.yml`): the head tags, text and sitemap of every Learn page, both built from the same commit. The comparison goes when today's site does.
 
