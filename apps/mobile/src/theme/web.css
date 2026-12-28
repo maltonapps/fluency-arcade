@@ -38,6 +38,11 @@
     drop-shadow(0 2px 0 #2a2440) drop-shadow(0 -2px 0 #2a2440);
 }
 
+/* A toggle tile's corners go over the tiles after it, which would cover them. */
+[aria-pressed]:focus-visible {
+  z-index: 1;
+}
+
 /* A field can't draw ::after: its edge lights up. */
 input:focus-visible {
   outline: 3px solid #3dd6c0;
