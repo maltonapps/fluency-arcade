@@ -4,6 +4,9 @@ import { expect, type Page } from "@playwright/test";
 import { PACK } from "../fixtures/guest";
 import { accountChip, test } from "../fixtures/signedIn";
 
+/** The website the game app was built with (`playwright.gameApp.config.ts`). */
+const WEBSITE_URL = "http://localhost:3387";
+
 const button = (page: Page, name: string) =>
   page.getByRole("button", { name, exact: true });
 
@@ -102,7 +105,7 @@ test("the account menu by keyboard: its rows by the arrows, Home and End, and Es
   await page.keyboard.press("Home");
   await expect(row(page, en.wordbook.title)).toBeFocused();
   await page.keyboard.press("Space");
-  await expect(page).toHaveURL("/wordbook");
+  await expect(page).toHaveURL(`${WEBSITE_URL}/wordbook?course=${PACK}`);
 });
 
 test("the account menu by mouse is on every menu page, and a click outside closes it", async ({
