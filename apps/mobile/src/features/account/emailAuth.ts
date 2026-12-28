@@ -1,20 +1,21 @@
 import {
   afterEmailRequest,
-  CONFIRMED_PATH,
   EMAIL_ACCOUNT_NAME,
   type EmailPanel,
   RESET_PATH,
 } from "@fluency-arcade/core/features/account/emailPanel";
 
-import { API_URL, authClient } from "./authClient";
+import { SITE_URL } from "@/config/addresses";
+
+import { authClient } from "./authClient";
+import { confirmedAddress } from "./returnAddress";
 
 /** The modes the app's sign-in screen has; CHOOSE A NEW PASSWORD is the website's. */
 export type AppEmailMode = "signIn" | "signUp" | "forgot";
 
-// The emails' links open the website, so they are full addresses: the Expo
+// CHOOSE A NEW PASSWORD is the website's page, so its full address: the Expo
 // plugin would turn a path into a link back into the app.
-const CONFIRMED_URL = `${API_URL}${CONFIRMED_PATH}`;
-const RESET_URL = `${API_URL}${RESET_PATH}`;
+const RESET_URL = `${SITE_URL}${RESET_PATH}`;
 
 /** Better Auth's call for the form in `mode`; its error comes back in `error`, not thrown. */
 function send(mode: AppEmailMode, email: string, password: string) {
@@ -29,7 +30,7 @@ function send(mode: AppEmailMode, email: string, password: string) {
         email,
         password,
         name: EMAIL_ACCOUNT_NAME,
-        callbackURL: CONFIRMED_URL,
+        callbackURL: confirmedAddress(),
       });
     case "forgot":
       return authClient.requestPasswordReset({ email, redirectTo: RESET_URL });

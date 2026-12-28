@@ -20,7 +20,7 @@ export function SoundMenuRow() {
     <Pressable
       accessibilityRole="switch"
       accessibilityLabel={t("sound.menu")}
-      accessibilityState={{ checked: on }}
+      aria-checked={on}
       onPress={toggle}
       style={menuStyles.row}
     >

@@ -116,7 +116,7 @@ export function DailyRow({
       <View
         accessible
         accessibilityLabel={t("account.menu.dailyDoneAria")}
-        accessibilityState={{ disabled: true }}
+        aria-disabled
         style={[menuStyles.row, styles.done]}
       >
         <View style={styles.mark}>
