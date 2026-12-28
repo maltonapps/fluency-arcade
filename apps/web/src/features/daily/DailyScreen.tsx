@@ -1,7 +1,6 @@
 "use client";
 
 import { DAILY_OPTS } from "@fluency-arcade/core/features/daily/dailySet";
-import { packVars } from "@fluency-arcade/web-ui/components/packVars.ts";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 
@@ -10,7 +9,9 @@ import { duelsSent } from "@/features/duel/history";
 import { usePackContent } from "@/features/language/usePackContent";
 import { useViewportHeight, viewportVars } from "@/lib/useViewportHeight";
 
-import { PortalRoot } from "../../components/ui/PortalRoot";
+import { packVars } from "@fluency-arcade/web-ui/components/packVars.ts";
+import { PortalRoot } from "@fluency-arcade/web-ui/components/ui/PortalRoot.tsx";
+
 import { Duel } from "../duel/Duel";
 import { useChosenPack } from "../language/ChosenPack";
 import { dailyQuiz } from "./DailyQuiz";

@@ -1,8 +1,9 @@
 import { GAME_NAME } from "@fluency-arcade/core/config/game";
-import b from "@fluency-arcade/web-ui/components/brand.module.css";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { preload } from "react-dom";
+
+import b from "@fluency-arcade/web-ui/components/brand.module.css";
 
 import n from "./nav.module.css";
 

@@ -12,7 +12,8 @@ import { useId, useRef, useState } from "react";
 
 import { useArrowFocus } from "@/lib/useArrowFocus";
 
-import { Button } from "../../components/ui/Button";
+import { Button } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
+
 import { GroupCount, GroupHead, LABEL_CLASS } from "./GroupHead";
 import { Row } from "./Row";
 import { useBook } from "./useBook";

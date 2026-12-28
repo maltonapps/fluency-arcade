@@ -4,7 +4,8 @@ import { useTranslations } from "next-intl";
 
 import type { DailyLoad } from "@/features/daily/useDailyStatus";
 
-import { Button } from "../../components/ui/Button";
+import { Button } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
+
 import { StudyMissedLink } from "../study/StudyMissedLink";
 import { DailyResult } from "./DailyResult";
 import { DailyReview } from "./DailyReview";

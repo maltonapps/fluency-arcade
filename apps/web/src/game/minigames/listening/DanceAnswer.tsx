@@ -2,12 +2,13 @@
 
 import { builtSoFar } from "@fluency-arcade/core/game/minigames/sentence-building/sentenceBuildingRounds";
 import type { Outcome, Phase, Round } from "@fluency-arcade/core/game/types";
-import { wordBreakStyle } from "@fluency-arcade/web-ui/components/LangSpan.tsx";
 import { useTranslations } from "next-intl";
 import { useRef } from "react";
 
-import { Button } from "@/components/ui/Button";
 import { useFitHeight } from "@/lib/useFitText";
+
+import { wordBreakStyle } from "@fluency-arcade/web-ui/components/LangSpan.tsx";
+import { Button } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
 
 import { useSentenceTiles } from "../sentence-building/useSentenceTiles";
 import { ChoiceRow } from "../shared/ChoiceControls";

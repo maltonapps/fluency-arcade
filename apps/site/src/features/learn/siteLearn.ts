@@ -1,8 +1,9 @@
 import type { InterfaceText } from "@fluency-arcade/core/i18n/en";
 import type { InterfaceLang } from "@fluency-arcade/core/i18n/interfaceLangs";
-import type { LearnSite } from "@fluency-arcade/web-ui/features/learn/learnSite.ts";
 import { createElement } from "react";
 import { createTranslator } from "use-intl";
+
+import type { LearnSite } from "@fluency-arcade/web-ui/features/learn/learnSite.ts";
 
 import { playUrl } from "./playUrl";
 

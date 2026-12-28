@@ -1,3 +1,4 @@
+import { shownPackId } from "@fluency-arcade/core/features/language/packCookie";
 import { premiumHref } from "@fluency-arcade/core/features/premium/premiumBack";
 import {
   isPremiumLocked,
@@ -14,7 +15,6 @@ import { notFound, redirect } from "next/navigation";
 import { connection } from "next/server";
 
 import { getCurrentUser } from "../../../../server/data/user";
-import { shownPackId } from "../../../language/packCookie";
 import { readChosenPack } from "../../../language/server/chosenPack";
 import { loadStoryProgress } from "./storyProgressPage";
 

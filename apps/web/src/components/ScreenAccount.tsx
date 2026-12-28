@@ -1,5 +1,6 @@
 "use client";
 
+import { shownPackId } from "@fluency-arcade/core/features/language/packCookie";
 import * as Sentry from "@sentry/nextjs";
 import { createContext, type ReactNode, Suspense, use, useEffect } from "react";
 
@@ -8,7 +9,6 @@ import {
   setGuestProgress,
   setSignedInProgress,
 } from "@/features/account/progress";
-import { shownPackId } from "@/features/language/packCookie";
 import type { AccountStats, Screen, ScreenAccount } from "@/server/data/screen";
 
 import { ChosenPackProvider } from "../features/language/ChosenPack";

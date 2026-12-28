@@ -1,9 +1,11 @@
 import { LABELS } from "@fluency-arcade/core/features/wordbook/itemLabel";
 import { useTranslations } from "next-intl";
 
+import { LabelMeter } from "@fluency-arcade/web-ui/features/wordbook/LabelMeter.tsx";
+
 import { Bar } from "../../components/Skeleton";
 import { DueTomorrow } from "./DueTomorrow";
-import { LABEL_CLASS, LabelMeter } from "./GroupHead";
+import { LABEL_CLASS } from "./GroupHead";
 import { ProgressChartsSkeleton } from "./ProgressCharts";
 import { ProgressLinks } from "./ProgressLinks";
 

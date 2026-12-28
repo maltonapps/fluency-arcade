@@ -1,6 +1,6 @@
 import { HEART_ROWS } from "@fluency-arcade/core/config/pixelArt";
 
-import u from "./ui.module.css";
+import u from "@fluency-arcade/web-ui/components/ui/ui.module.css";
 
 const CELLS: Array<[number, number]> = HEART_ROWS.flatMap((row, y) =>
   Array.from(row).flatMap((c, x) =>

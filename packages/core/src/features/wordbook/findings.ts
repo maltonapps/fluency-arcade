@@ -3,8 +3,8 @@
  * the read behind the Wordbook's boards. A part with nothing to show is
  * left out, and so is a card with no parts.
  */
-import { findItem } from "../../packs/index.ts";
-import type { LanguagePack } from "../../packs/types.ts";
+import { findItem, getPackShell } from "../../packs/index.ts";
+import type { Item, LanguagePack, PackShell } from "../../packs/types.ts";
 import type { TroubleWord } from "./troubleWords.ts";
 import type { FocusToday, LockedFindings, WeakSpot } from "./wordbook.ts";
 
@@ -42,5 +42,24 @@ export function findingsOf(
     trouble: today.trouble.filter((word) => has(word.itemId)),
     spots: Object.values(spots).some((part) => part !== null) ? spots : null,
     ...(today.locked && { locked: today.locked }),
+  };
+}
+
+/** A pack with only the items its findings name: all their cards show, and little enough to send a browser. */
+export type FoundPack = PackShell & { items: Item[] };
+
+export function foundPack(
+  pack: LanguagePack,
+  { trouble, spots }: Findings,
+): FoundPack {
+  const ids = new Set([
+    ...trouble.map((word) => word.itemId),
+    ...(spots?.mixedUp?.itemIds ?? []),
+    ...(spots?.slow ? [spots.slow.slowest.itemId] : []),
+  ]);
+
+  return {
+    ...getPackShell(pack.meta.id),
+    items: [...ids].flatMap((id) => findItem(pack, id) ?? []),
   };
 }

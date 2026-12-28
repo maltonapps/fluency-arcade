@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 
-import { BookIcon } from "../../components/icons/BookIcon";
+import { BookIcon } from "@fluency-arcade/web-ui/components/icons/BookIcon.tsx";
+
 import { MenuItem } from "../../components/ui/Menu";
 
 import a from "../account/account.module.css";

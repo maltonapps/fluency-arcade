@@ -3,13 +3,14 @@ import {
   NO_EDGES,
 } from "@fluency-arcade/core/game/minigames/sentence-building/sentenceBuildingRounds";
 import type { Outcome, Round } from "@fluency-arcade/core/game/types";
-import { wordBreakStyle } from "@fluency-arcade/web-ui/components/LangSpan.tsx";
 import { useTranslations } from "next-intl";
 import { useRef } from "react";
 
-import { Button } from "@/components/ui/Button";
 import { ComebackSparks } from "@/features/duel/ComebackSparks";
 import { useFitHeight } from "@/lib/useFitText";
+
+import { wordBreakStyle } from "@fluency-arcade/web-ui/components/LangSpan.tsx";
+import { Button } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
 
 import game from "@/features/duel/game.module.css";
 

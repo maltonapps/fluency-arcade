@@ -11,7 +11,11 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useRef } from "react";
 
-import { Button, buttonClass } from "../../components/ui/Button";
+import {
+  Button,
+  buttonClass,
+} from "@fluency-arcade/web-ui/components/ui/Button.tsx";
+
 import { TOPICS_PATH } from "../lessons/topicsPath";
 import { ChartStrip } from "./ChartStrip";
 import type { ScriptLeave } from "./scriptLeave";

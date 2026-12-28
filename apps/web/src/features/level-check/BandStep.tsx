@@ -6,7 +6,7 @@ import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
 import { type CSSProperties, Fragment, useId } from "react";
 
-import { Button } from "../../components/ui/Button";
+import { Button } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
 
 import l from "./level.module.css";
 

@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 
+import { progressHref } from "@fluency-arcade/web-ui/features/progress-page/progressUrl.ts";
+
 import { ChevronIcon } from "../../components/icons/ChevronIcon";
-import { progressHref } from "../progress-page/progressUrl";
 
 import b from "./boards.module.css";
 

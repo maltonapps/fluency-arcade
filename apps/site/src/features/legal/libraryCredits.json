@@ -175,6 +175,11 @@
     "url": "https://hono.dev"
   },
   {
+    "name": "radix-ui",
+    "licence": "MIT",
+    "url": "https://radix-ui.com/primitives"
+  },
+  {
     "name": "react",
     "licence": "MIT",
     "url": "https://react.dev/"

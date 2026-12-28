@@ -4,8 +4,9 @@ import { isWrongScript } from "@fluency-arcade/core/lib/script";
 import { useTranslations } from "next-intl";
 import { useId, useRef, useState } from "react";
 
-import { Button } from "@/components/ui/Button";
 import { TextInput } from "@/components/ui/TextInput";
+
+import { Button } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
 
 import type { ControlsProps } from "../../types";
 

@@ -4,7 +4,7 @@ import {
 } from "@fluency-arcade/core/config/game";
 import { useSyncExternalStore } from "react";
 
-import { storedSetting } from "../../lib/storedSetting";
+import { storedSetting } from "@fluency-arcade/web-ui/lib/storedSetting.ts";
 
 /** The difficulty a scene's PLAY THE SCENE starts on: the one last picked in this browser, else Easy (ADR 0011). */
 export const storyDifficulty = storedSetting(

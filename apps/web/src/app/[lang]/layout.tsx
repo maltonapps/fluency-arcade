@@ -5,7 +5,6 @@ import {
   interfaceLangInfo,
 } from "@fluency-arcade/core/i18n/interfaceLangs";
 import { siteUrl } from "@fluency-arcade/server/config/deployment";
-import { SHARE_CARD } from "@fluency-arcade/web-ui/lib/seo.ts";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata, Viewport } from "next";
@@ -17,6 +16,8 @@ import { siteCopy } from "@/config/site";
 import { fill } from "@/fonts/fill";
 import { pixel } from "@/fonts/pixel";
 import { words } from "@/fonts/words";
+
+import { SHARE_CARD } from "@fluency-arcade/web-ui/lib/seo.ts";
 
 import "@fluency-arcade/web-ui/globals.css";
 

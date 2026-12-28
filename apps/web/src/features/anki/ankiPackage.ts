@@ -9,9 +9,10 @@ import {
   GAP_MARKER,
   type LanguagePack,
 } from "@fluency-arcade/core/packs/types";
-import type { Translator } from "@fluency-arcade/web-ui/i18n/translator.ts";
 import JSZip from "jszip";
 import type { SqlJsStatic } from "sql.js";
+
+import type { Translator } from "@fluency-arcade/web-ui/i18n/translator.ts";
 
 import {
   COLLECTION_CONF,

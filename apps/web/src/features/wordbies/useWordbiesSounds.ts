@@ -2,7 +2,7 @@ import type { WordbiesState } from "@fluency-arcade/core/features/wordbies/wordb
 import { wordbiesSounds } from "@fluency-arcade/core/features/wordbies/wordbiesSounds";
 import { useEffect, useRef } from "react";
 
-import { playSound } from "../sound/sound";
+import { playSound } from "@fluency-arcade/web-ui/features/sound/sound.ts";
 
 /** Plays a Wordbies run's sounds (ADR 0016): each change in what the run shows plays the sounds `wordbiesSounds` picks for it, once. */
 export function useWordbiesSounds(state: WordbiesState) {

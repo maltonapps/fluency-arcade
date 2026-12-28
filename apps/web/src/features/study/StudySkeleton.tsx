@@ -3,7 +3,8 @@
 import { STUDY } from "@fluency-arcade/core/config/game";
 import { useTranslations } from "next-intl";
 
-import { buttonClass } from "../../components/ui/Button";
+import { buttonClass } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
+
 import { RowFace } from "./BoardRows";
 import { AnkiDeckIcon } from "./DeckIcons";
 import { SizeRow } from "./SizeRow";

@@ -14,7 +14,8 @@ import { sentenceBuilding } from "@/game/minigames/sentence-building/SentenceBui
 import { wordStrike } from "@/game/minigames/word-strike/WordStrike";
 import type { Minigame } from "@/game/types";
 import { useDuel } from "@/game/useDuel";
-import { useEscape } from "@/lib/useEscape";
+
+import { useEscape } from "@fluency-arcade/web-ui/lib/useEscape.ts";
 
 import { DuelBoard } from "../duel/DuelBoard";
 import { DuelModeBar } from "../duel/DuelModeBar";

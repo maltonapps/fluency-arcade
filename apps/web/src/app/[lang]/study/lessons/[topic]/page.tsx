@@ -1,3 +1,4 @@
+import { shownPackId } from "@fluency-arcade/core/features/language/packCookie";
 import { loadWordNotes } from "@fluency-arcade/core/packs/index";
 import { type Topic, TOPICS } from "@fluency-arcade/core/packs/topics";
 import type { Metadata } from "next";
@@ -6,7 +7,6 @@ import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 
 import { CourseScreen } from "@/components/CourseScreen";
-import { shownPackId } from "@/features/language/packCookie";
 import { Lesson } from "@/features/lessons/Lesson";
 import { LessonSkeleton } from "@/features/lessons/LessonSkeleton";
 import { OpenNextLesson } from "@/features/lessons/OpenNextLesson";

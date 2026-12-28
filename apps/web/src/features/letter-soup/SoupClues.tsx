@@ -7,8 +7,9 @@ import {
   splitTrailingClarifier,
   withoutClarifier,
 } from "@fluency-arcade/core/lib/matching";
-import { WordWithReading } from "@fluency-arcade/web-ui/components/LangSpan.tsx";
 import { useTranslations } from "next-intl";
+
+import { WordWithReading } from "@fluency-arcade/web-ui/components/LangSpan.tsx";
 
 import { CrossIcon, TickIcon } from "../../components/icons/MarkIcons";
 import { useFitClue } from "./useFitClue";

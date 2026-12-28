@@ -2,6 +2,8 @@ import type { Label } from "@fluency-arcade/core/features/wordbook/itemLabel";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
+import { LabelMeter } from "@fluency-arcade/web-ui/features/wordbook/LabelMeter.tsx";
+
 import { chevron } from "./WordbookIcons";
 
 import game from "../duel/game.module.css";
@@ -14,27 +16,6 @@ export const LABEL_CLASS: Record<Label, string> = {
   new: w.labelNew,
   solid: w.labelSolid,
 };
-
-const SQUARE = { on: w.squareOn, warn: w.squareWarn, off: w.squareOff };
-
-/** Each label's three-square meter (board Wb52List): DUE's last square red, NEW's all empty, SOLID's all full. */
-const METER: Record<Label, readonly (keyof typeof SQUARE)[]> = {
-  due: ["on", "on", "warn"],
-  learning: ["on", "on", "off"],
-  new: ["off", "off", "off"],
-  solid: ["on", "on", "on"],
-};
-
-/** A label's three squares, as its group header, its PROGRESS count and its focus items show them. */
-export function LabelMeter({ label }: { label: Label }) {
-  return (
-    <span className={w.labelMeter} aria-hidden="true">
-      {METER[label].map((square, i) => (
-        <span key={i} className={SQUARE[square]} />
-      ))}
-    </span>
-  );
-}
 
 /**
  * A group's count as its header shows it, `12`, or `3/12` while filtered

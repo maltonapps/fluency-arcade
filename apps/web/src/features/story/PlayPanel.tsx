@@ -4,7 +4,8 @@ import { STORY_DIFFICULTIES } from "@fluency-arcade/core/config/game";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 
-import { buttonClass } from "../../components/ui/Button";
+import { buttonClass } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
+
 import { ToggleGroup } from "../../components/ui/ToggleGroup";
 import { storyDifficulty } from "./storySettings";
 

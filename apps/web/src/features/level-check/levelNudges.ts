@@ -1,6 +1,6 @@
 import { LEVEL_CHECK, SETTING_KEYS } from "@fluency-arcade/core/config/game";
 
-import { storedSetting } from "../../lib/storedSetting";
+import { storedSetting } from "@fluency-arcade/web-ui/lib/storedSetting.ts";
 
 /** "0" to "5": the counts the setting can hold. */
 const COUNTS = Array.from({ length: LEVEL_CHECK.nudgeGames + 1 }, (_, n) =>

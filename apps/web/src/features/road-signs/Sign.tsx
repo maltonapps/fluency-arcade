@@ -1,10 +1,11 @@
 "use client";
 
 import type { LangText } from "@fluency-arcade/core/game/types";
-import { WordWithReading } from "@fluency-arcade/web-ui/components/LangSpan.tsx";
 import { useRef } from "react";
 
 import { useFitText } from "@/lib/useFitText";
+
+import { WordWithReading } from "@fluency-arcade/web-ui/components/LangSpan.tsx";
 
 import r from "./roadSigns.module.css";
 

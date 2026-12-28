@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { ComponentProps } from "react";
 
-import { useEscape } from "@/lib/useEscape";
+import { useEscape } from "@fluency-arcade/web-ui/lib/useEscape.ts";
 
 import { type BrowserHistory, cameFrom } from "./cameFrom";
 

@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 
-import { Button } from "@/components/ui/Button";
+import { Button } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
 
 import styles from "./enterButton.module.css";
 

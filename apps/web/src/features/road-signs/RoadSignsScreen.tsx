@@ -5,7 +5,6 @@ import { missedIds } from "@fluency-arcade/core/features/coach/gameOverTip";
 import type { ArcadeBook, Difficulty } from "@fluency-arcade/core/game/types";
 import { loadPack } from "@fluency-arcade/core/packs/index";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
-import { packVars } from "@fluency-arcade/web-ui/components/packVars.ts";
 import { useRouter } from "next/navigation";
 import { type ReactNode, use } from "react";
 
@@ -14,13 +13,15 @@ import { useGameDifficulty } from "@/features/arcade/soloSettings";
 import { usePrefetchGameOverReads } from "@/features/coach/usePrefetchGameOverReads";
 import { useViewportHeight, viewportVars } from "@/lib/useViewportHeight";
 
+import { packVars } from "@fluency-arcade/web-ui/components/packVars.ts";
+import { PortalRoot } from "@fluency-arcade/web-ui/components/ui/PortalRoot.tsx";
+
 import {
   MenuScreenProvider,
   MenuSignIn,
   useMenuScreen,
 } from "../../components/MenuScreen";
 import { useScreenAccount } from "../../components/ScreenAccount";
-import { PortalRoot } from "../../components/ui/PortalRoot";
 import { SignChips } from "../arcade/GameChips";
 import { duelCoachGame } from "../duel/duelCoachGame";
 import { DuelModeBar } from "../duel/DuelModeBar";
