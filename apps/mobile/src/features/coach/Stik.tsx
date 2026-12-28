@@ -78,6 +78,8 @@ export function Stik({
       accessible={false}
       aria-hidden
       focusable={false}
+      // A browser's Tab, which react-native-web's `focusable` leaves him in.
+      tabIndex={-1}
       onPress={() => {
         setTap({
           pose: tapReaction(tap?.pose ?? null),
