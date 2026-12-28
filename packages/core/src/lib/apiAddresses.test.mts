@@ -14,6 +14,7 @@ import {
   dueAddress,
   duelsAddress,
   gameOverAddress,
+  lessonsAddress,
   missedAddress,
   playerLangAddress,
   premiumAddress,
@@ -41,6 +42,7 @@ describe("a pack's addresses", () => {
   const addresses = [
     [dailyAddress, "daily"],
     [dueAddress, "due"],
+    [lessonsAddress, "lessons"],
     [storyAddress, "story"],
     [studyDealAddress, "study/deal"],
     [trainingAddress, "training"],

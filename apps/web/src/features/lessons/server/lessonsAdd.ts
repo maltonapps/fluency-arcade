@@ -5,7 +5,8 @@ import { updateTag } from "next/cache";
 import { playedAs } from "@/server/playedAs";
 import { signedInUserId } from "@/server/signedIn";
 
-import { LESSONS_TAG, writeLessonsDone } from "./data/lessonsDone";
+import { writeLessonsDone } from "./data/lessonsDone";
+import { LESSONS_TAG } from "./data/lessonsDonePage";
 
 /**
  * Adds done word lessons to the signed-in account, `account` being the one

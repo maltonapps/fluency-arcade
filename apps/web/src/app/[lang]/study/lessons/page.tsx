@@ -16,7 +16,7 @@ import { shownPackId } from "@/features/language/packCookie";
 import type { TileScript } from "@/features/lessons/ScriptTile";
 import { SendHeldLessons } from "@/features/lessons/SendHeldLessons";
 import { loadTopicCounts } from "@/features/lessons/server/data/lessons";
-import { loadLessonsDone } from "@/features/lessons/server/data/lessonsDone";
+import { loadLessonsDone } from "@/features/lessons/server/data/lessonsDonePage";
 import { TopicsScreen } from "@/features/lessons/TopicsScreen";
 import { loadScreen } from "@/server/data/screen";
 
