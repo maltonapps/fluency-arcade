@@ -40,6 +40,7 @@ export function HeartRow({
   fxKey = 0,
   pulseIndex = null,
   px = HEART_PX,
+  gap = px * 1.5,
 }: {
   count: number;
   max: number;
@@ -50,6 +51,7 @@ export function HeartRow({
   pulseIndex?: number | null;
   /** One pixel's size: smaller in a phone's game HUD. */
   px?: number;
+  gap?: number;
 }) {
   const still = useReduceMotion();
 
@@ -58,7 +60,7 @@ export function HeartRow({
       accessible
       accessibilityRole="image"
       accessibilityLabel={label}
-      style={[styles.row, { gap: px * 1.5 }]}
+      style={[styles.row, { gap }]}
     >
       {/* Index keys: the hearts are fixed while shown; a breaking one is drawn afresh. */}
       {Array.from({ length: max }, (_, i) =>

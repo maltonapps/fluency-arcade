@@ -8,6 +8,8 @@ import {
 } from "react";
 import { TextInput } from "react-native";
 
+import { useWide } from "@/lib/WideScreen";
+
 import type { TypingField, TypingInputProps } from "./TypingInput";
 
 /**
@@ -26,6 +28,7 @@ export function TypingInput({
 }: TypingInputProps) {
   const field = useRef<HTMLInputElement>(null);
   const composing = useRef("");
+  const wide = useWide() !== null;
 
   useImperativeHandle(ref, () => field.current as unknown as TypingField);
 
@@ -93,6 +96,8 @@ export function TypingInput({
       {...props}
       // Read by `web.css`, which leaves the outline off a box nobody sees.
       {...(unseen && { dataSet: { unseen: true } })}
+      // Read there too: a desktop's focus corners, drawn on the box's parent, which holds it alone.
+      {...(wide && !unseen && { dataSet: { corners: true } })}
       onChangeText={(text) => onChangeText(text, composing.current)}
       onKeyPress={unseen ? keepCaretAtEnd : undefined}
       onSelectionChange={unseen ? keepCaretAtEnd : undefined}

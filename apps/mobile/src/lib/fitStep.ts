@@ -1,0 +1,29 @@
+import { graphemes } from "@fluency-arcade/core/lib/graphemes";
+
+import { letterEms } from "./ems.ts";
+
+/** The steps a prompt and a row of options shrink by, as the website's (`useFitText.ts`), and a feedback band's word. */
+const FIT_STEPS = [1, 0.85, 0.72, 0.6, 0.5] as const;
+
+export const BAND_STEPS = [1, 0.85, 0.72, 0.6] as const;
+
+/** A text's width in ems in the words font, estimated a little wide. */
+export const textEms = (text: string) =>
+  graphemes(text).reduce((w, g) => w + letterEms(g), 0);
+
+/**
+ * How much a desktop's text shrinks to keep one line `width` wide: the
+ * largest step at which every one of `texts` does, or the smallest, where
+ * they wrap. Estimated, as `pickFont`, but by the website's steps, so the
+ * same text has the same size on both.
+ */
+export const fitStep = (
+  texts: readonly string[],
+  font: number,
+  width: number,
+  steps: readonly number[] = FIT_STEPS,
+): number => {
+  const widest = Math.max(0, ...texts.map(textEms)) * font;
+
+  return steps.find((step) => widest * step <= width) ?? Math.min(...steps);
+};

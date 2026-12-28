@@ -3,8 +3,8 @@
  * React; loadable by `node --test`.
  */
 
-/** Which of the website's page frames a screen has: a game's, a menu page's (`nav.module.css`), the Wordbook's, which premium has too and is a narrower menu page, or a message's, such as the 404 page (`errorMessage.module.css`). */
-export type WideFrame = "game" | "menu" | "wordbook" | "message";
+/** Which of the website's page frames a screen has: an arcade game's, a duel's on the question board, a menu page's (`nav.module.css`), the Wordbook's, which premium has too and is a narrower menu page, or a message's, such as the 404 page (`errorMessage.module.css`). */
+export type WideFrame = "game" | "duel" | "menu" | "wordbook" | "message";
 
 /** A window with room for the desktop layout. */
 export interface Wide {
@@ -14,9 +14,14 @@ export interface Wide {
   upright: boolean;
   /** `Screen` draws the whole page at the step, so its parts have the website's `--s: 1` sizes. A game multiplies its own. */
   zoomed: boolean;
-  /** The page's widest and its margins, before the step. */
+  /** One percent of the window's width, before the step. */
+  vw: number;
+  /** Too low for a board's full sizes: its parts take the website's short ones (`useBoardStyles`). */
+  low: boolean;
+  /** The page's widest, a duel's tallest and its margins, before the step. */
   frame: {
     maxWidth: number;
+    maxHeight?: number;
     paddingHorizontal: number;
     paddingTop: number;
     paddingBottom: number;
@@ -56,6 +61,16 @@ const GAME = {
   paddingTop: 24,
   paddingBottom: 24,
 };
+
+const DUEL = { ...GAME, maxWidth: 860, maxHeight: 820 };
+
+const FRAMES = { game: GAME, duel: DUEL };
+
+/** The website's short layout starts at a duel 472 high inside its margins (`@container duel` in `game.module.css`). */
+const LOW = 472 + GAME.paddingTop + GAME.paddingBottom;
+
+/** A board's edges, both sides. */
+const EDGES = 8;
 
 const MESSAGE = {
   maxWidth: 1280,
@@ -99,15 +114,27 @@ export function wideSize(
     ? menuFrame(width, upright, kind === "menu" ? 1152 : 1064)
     : kind === "message"
       ? MESSAGE
-      : GAME;
+      : FRAMES[kind];
   const bar =
     Math.min(width, frame.maxWidth * s) - 2 * frame.paddingHorizontal * s;
 
   return {
     s,
     upright,
-    zoomed: kind !== "game",
+    zoomed: menu || kind === "message",
+    vw: width / 100 / s,
+    low: height <= LOW,
     frame,
     shortBar: bar < FULL_BAR,
   };
 }
+
+/** CSS's `clamp(least, vw, most)`, before the step. */
+export const fluid = (
+  { least, vw, most }: { least: number; vw: number; most: number },
+  wide: Wide,
+) => Math.max(least, Math.min(vw * wide.vw, most));
+
+/** The width inside a board's edges, before the step. */
+export const boardRoom = ({ vw, frame }: Wide) =>
+  Math.min(100 * vw, frame.maxWidth) - 2 * frame.paddingHorizontal - EDGES;
