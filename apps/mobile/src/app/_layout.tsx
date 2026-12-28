@@ -6,6 +6,7 @@ import {
   focusManager,
   QueryClient,
   QueryClientProvider,
+  useQueryClient,
 } from "@tanstack/react-query";
 import { useFonts } from "expo-font";
 import { Stack } from "expo-router";
@@ -18,6 +19,7 @@ import { authClient } from "@/features/account/authClient";
 import { sessionKnown } from "@/features/account/sessionKnown";
 import { feedbackIntegration } from "@/features/feedback/feedbackIntegration";
 import { signedOutScreen } from "@/features/level-check/firstScreen";
+import { OfflinePlayProvider } from "@/features/offline-play/OfflinePlayProvider";
 import { useDailyReminder } from "@/features/reminder/useDailyReminder";
 import { readSettings } from "@/features/settings/deviceSettings";
 import {
@@ -103,6 +105,7 @@ function Screens() {
   const signedIn = data != null;
   const { packId } = useSettings();
   const userId = data?.user.id;
+  const queryClient = useQueryClient();
 
   // No session with an error is a failed read (offline), not signed out.
   useDailyReminder(
@@ -115,8 +118,16 @@ function Screens() {
     Sentry.setUser(userId ? { id: userId } : null);
   }, [userId]);
 
+  // However the session ended (run out, or ended elsewhere), the next account
+  // is never shown, nor has saved as its own, what this one read.
+  useEffect(() => {
+    if (userId == null) {
+      queryClient.removeQueries();
+    }
+  }, [userId, queryClient]);
+
   return (
-    <>
+    <OfflinePlayProvider key={userId} accountId={userId}>
       {sessionKnown({ data, isPending }) && <Ready />}
       <Stack
         screenOptions={{
@@ -157,7 +168,7 @@ function Screens() {
           <Stack.Screen name="sign-in" />
         </Stack.Protected>
       </Stack>
-    </>
+    </OfflinePlayProvider>
   );
 }
 

@@ -775,6 +775,7 @@ export const fr = {
       body: "Ton défi du jour t'attend. Garde ta série !",
       channel: "Rappel quotidien",
     },
+    offlinePlayFailed: "Ça n'a pas marché. Réessaie.",
     page: {
       title: "COMPTE",
       pageTitle: "Compte",

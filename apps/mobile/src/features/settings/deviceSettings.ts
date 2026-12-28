@@ -38,6 +38,8 @@ const KEYS = {
   studyBoth: SETTING_KEYS.studyBoth,
   // The app's own: the web has no reminder.
   reminder: "word-duel:reminder",
+  // The app's own: the web is online only (ADR 0043).
+  offlinePlay: "word-duel:offline-play",
 } as const satisfies Record<
   Exclude<keyof StoredSettings, GameSettings>,
   string
@@ -63,6 +65,7 @@ const NAMES = [
   "studyType",
   "studyBoth",
   "reminder",
+  "offlinePlay",
 ] as const satisfies readonly Key[];
 
 /** Nothing stored: a first launch. */
@@ -79,6 +82,7 @@ const NOTHING: StoredStrings = {
   studyType: null,
   studyBoth: null,
   reminder: null,
+  offlinePlay: null,
   ownDifficulty: {
     wordbies: null,
     "typing-race": null,

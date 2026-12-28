@@ -1,10 +1,10 @@
-import { useQueryClient } from "@tanstack/react-query";
 import { type Href, useRouter } from "expo-router";
 import { useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { FeedbackRow } from "@/features/feedback/FeedbackRow";
+import { useDropReads } from "@/features/offline-play/useOfflinePlay";
 import { PremiumRow } from "@/features/premium/PremiumRow";
 import { colors, fonts } from "@/theme/theme";
 
@@ -38,7 +38,7 @@ export function AccountMenu({
 }) {
   const t = useTranslations();
   const router = useRouter();
-  const queryClient = useQueryClient();
+  const dropReads = useDropReads();
   const [signOutFailed, setSignOutFailed] = useState(false);
 
   const open = (href: Href) => () => {
@@ -54,10 +54,9 @@ export function AccountMenu({
       setSignOutFailed(error != null);
 
       if (!error) {
-        // Nothing the account read stays in the app. The protected routes
-        // open sign-in and drop the hub from the back stack. Not `clear()`,
-        // which would also drop a daily reminder change still waiting to run.
-        queryClient.removeQueries();
+        // Nothing the account read stays in the app or on the phone. The
+        // protected routes land on sign-in and drop the hub from the back stack.
+        await dropReads();
         onClose();
       }
     } catch {

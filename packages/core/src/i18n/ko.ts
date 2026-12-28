@@ -759,6 +759,7 @@ export const ko = {
       body: "오늘의 데일리 챌린지가 기다리고 있어요. 연속 기록을 이어 가세요!",
       channel: "데일리 알림",
     },
+    offlinePlayFailed: "잘 안 됐어요. 다시 해 보세요.",
     page: {
       title: "계정",
       pageTitle: "계정",
