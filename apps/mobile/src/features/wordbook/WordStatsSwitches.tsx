@@ -37,7 +37,7 @@ export function RangeSwitch({ range }: { range: SpeedRange | null }) {
           <Pressable
             key={r}
             accessibilityRole="tab"
-            accessibilityState={{ selected: on }}
+            aria-selected={on}
             disabled={range === null}
             onPress={() =>
               router.setParams({ range: r === "30d" ? undefined : r })
@@ -93,7 +93,8 @@ export function CompareChips({
           <Pressable
             key={g.key}
             accessibilityRole="checkbox"
-            accessibilityState={{ checked: on, disabled: !next }}
+            aria-checked={on}
+            aria-disabled={!next}
             disabled={!next}
             onPress={() =>
               next && router.setParams({ games: gamesParam(next, keys) })

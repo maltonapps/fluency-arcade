@@ -106,8 +106,7 @@ function Charts({
 function Part({ still, children }: { still: boolean; children: ReactNode }) {
   return (
     <View
-      accessibilityElementsHidden={still}
-      importantForAccessibility={still ? "no-hide-descendants" : "auto"}
+      aria-hidden={still}
       pointerEvents={still ? "none" : "auto"}
       style={styles.parts}
     >

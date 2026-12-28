@@ -5,7 +5,7 @@ import { useReduceMotion } from "@/lib/useReduceMotion";
 import { useSpriteClock } from "@/lib/useSpriteClock";
 import { colors } from "@/theme/theme";
 
-import { pt } from "./avalancheLayout";
+import { useSceneArt } from "./useSceneArt";
 
 /** The web's `flash`: CAUGHT!'s white fades in 4 steps. */
 const FLASH = { ms: 600, ...keyframes([0, 1], 4) };
@@ -21,6 +21,7 @@ const CAUGHT_Y = [-2, 2, 2, -1, 1, 0, 0];
 
 /** The snow close: the scene's red edge, blinking; steady with Reduce Motion. */
 export function Edge() {
+  const { pt } = useSceneArt();
   const clock = useSpriteClock({
     ms: BLINK.ms,
     easing: BLINK.easing,
@@ -31,7 +32,9 @@ export function Edge() {
     outputRange: [1, 0.25, 1],
   });
 
-  return <Animated.View style={[styles.edge, { opacity }]} />;
+  return (
+    <Animated.View style={[styles.edge, { borderWidth: pt(4), opacity }]} />
+  );
 }
 
 /** CAUGHT!'s white flash over the scene; left out with Reduce Motion. */
@@ -92,7 +95,6 @@ const styles = StyleSheet.create({
   edge: {
     ...StyleSheet.absoluteFill,
     zIndex: 6,
-    borderWidth: pt(4),
     borderColor: colors.rival,
   },
   flash: {

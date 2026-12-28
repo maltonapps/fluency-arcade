@@ -7,6 +7,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
+import { offeredGrammar } from "@fluency-arcade/core/game/minigames/shared/grammarGaps";
 import {
   type RaceDraw,
   racePool,
@@ -49,5 +50,17 @@ describe("raceDraw", () => {
         pool.map((piece) => piece.itemId).sort(),
       );
     }
+  });
+
+  it("deals only a grammar point's own sentences when the run is for one", () => {
+    const point = offeredGrammar(pack)[0];
+    const own = racePool(pack, { ...opts, grammar: point.id });
+    const first = firstItems(
+      raceDraw(pack, { ...opts, grammar: point.id }, undefined),
+      own.length,
+    );
+
+    assert.ok(own.length < pool.length);
+    assert.deepEqual([...first].sort(), own.map((p) => p.itemId).sort());
   });
 });

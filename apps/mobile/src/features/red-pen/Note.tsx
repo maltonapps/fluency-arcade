@@ -1,7 +1,8 @@
 import type { LangText as LangTextValue } from "@fluency-arcade/core/game/types";
-import { Image, StyleSheet, useWindowDimensions, View } from "react-native";
+import { Image, StyleSheet, View } from "react-native";
 
 import { LangText } from "@/components/LangText";
+import { useScreenSize } from "@/lib/useScreenSize";
 import { useTablet } from "@/lib/useTablet";
 import { colors, pixelShadow } from "@/theme/theme";
 
@@ -18,7 +19,7 @@ export function Note({
   layout: BoardLayout;
 }) {
   const tablet = useTablet();
-  const { fontScale } = useWindowDimensions();
+  const { fontScale } = useScreenSize();
   const { art, noteHeight } = layout;
   const font = meaning
     ? noteFont(meaning.text, layout, fontScale) * fontScale

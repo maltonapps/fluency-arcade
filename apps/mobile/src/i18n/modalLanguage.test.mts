@@ -1,7 +1,7 @@
 /**
  * Every pop-up names the interface language for VoiceOver: a React Native
  * `Modal` is shown outside the screen's view, so it doesn't take `Screen`'s
- * `accessibilityLanguage` and sets its own on its modal view.
+ * language (`langProps`) and sets its own on its modal view.
  *
  *   pnpm test
  */
@@ -30,7 +30,7 @@ describe("pop-ups", () => {
     assert.ok(views.length >= 3);
 
     for (const { file, tag } of views) {
-      assert.match(tag, /accessibilityLanguage=/, file);
+      assert.match(tag, /\.\.\.langProps\(/, file);
     }
   });
 });

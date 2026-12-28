@@ -22,12 +22,7 @@ export function Classroom({
   wall: boolean;
 }) {
   return (
-    <View
-      accessibilityElementsHidden
-      importantForAccessibility="no-hide-descendants"
-      pointerEvents="none"
-      style={StyleSheet.absoluteFill}
-    >
+    <View aria-hidden pointerEvents="none" style={StyleSheet.absoluteFill}>
       {wall && (
         <>
           <Image

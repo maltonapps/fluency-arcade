@@ -1,5 +1,5 @@
 name: Browsers
-description: Start Playwright's browsers in its own Docker image, on port 3300 (PW_TEST_CONNECT_WS_ENDPOINT).
+description: Start Playwright's browsers in its own Docker image, for tests that connect to ws://127.0.0.1:3300/ (PW_TEST_CONNECT_WS_ENDPOINT). Needs the setup action first.
 
 runs:
   using: composite

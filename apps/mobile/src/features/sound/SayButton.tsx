@@ -23,7 +23,7 @@ export function SayButton({
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={t("daily.learn.sayAria", { text })}
-      accessibilityState={{ selected: saying }}
+      aria-selected={saying}
       hitSlop={slop}
       onPress={onSay}
       style={({ pressed }) => [

@@ -46,11 +46,7 @@ export function WeekStrip({
     Date.parse(`${status.day}T00:00:00Z`) - strip.indexOf("now") * DAY_MS;
 
   return (
-    <View
-      accessibilityElementsHidden
-      importantForAccessibility="no-hide-descendants"
-      style={styles.week}
-    >
+    <View aria-hidden style={styles.week}>
       {/* Index keys: the strip is fixed while shown, Monday to Sunday. */}
       {strip.map((day, i) => (
         <View key={i} style={styles.weekDay}>

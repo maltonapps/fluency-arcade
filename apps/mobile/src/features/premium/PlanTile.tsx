@@ -25,7 +25,7 @@ export function PlanTile({
   return (
     <Pressable
       accessibilityRole="radio"
-      accessibilityState={{ checked: on }}
+      aria-checked={on}
       onPress={() => {
         if (!on) {
           playSound("toggle");

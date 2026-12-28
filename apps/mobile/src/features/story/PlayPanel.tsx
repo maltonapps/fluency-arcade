@@ -1,12 +1,13 @@
 import { STORY_DIFFICULTIES } from "@fluency-arcade/core/config/game";
 import { useRouter } from "expo-router";
-import { StyleSheet, Text, useWindowDimensions, View } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { PixelButton } from "@/components/ui/PixelButton";
 import { ToggleRow } from "@/components/ui/ToggleRow";
 import { SCREEN_SIDES } from "@/features/script/lessonStyles";
 import { useSettings } from "@/features/settings/SettingsProvider";
+import { useScreenSize } from "@/lib/useScreenSize";
 import { BORDER, colors, fonts } from "@/theme/theme";
 
 import { difficultyType } from "./difficultyType";
@@ -30,7 +31,7 @@ export function PlayPanel({
 }) {
   const t = useTranslations();
   const router = useRouter();
-  const { width, fontScale } = useWindowDimensions();
+  const { width, fontScale } = useScreenSize();
   const { storyDifficulty, setStoryDifficulty } = useSettings();
   const options = STORY_DIFFICULTIES.map((d) => ({
     value: d,

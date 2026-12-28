@@ -3,6 +3,7 @@ import { Modal, Pressable, StyleSheet, View } from "react-native";
 import { useLocale, useTranslations } from "use-intl";
 
 import { usePremium } from "@/features/premium/usePremium";
+import { langProps } from "@/lib/langProps";
 import { BORDER, colors, pixelShadow } from "@/theme/theme";
 
 import { AccountInitial } from "./AccountInitial";
@@ -52,7 +53,7 @@ export function AccountCorner({ packId }: { packId: string }) {
         ref={button}
         accessibilityRole="button"
         accessibilityLabel={t("account.accountAria", { name })}
-        accessibilityState={{ expanded: at != null }}
+        aria-expanded={at != null}
         onPress={open}
         style={[styles.button, at != null && styles.open]}
       >
@@ -74,7 +75,7 @@ export function AccountCorner({ packId }: { packId: string }) {
           <View
             accessibilityViewIsModal
             // The interface language, for VoiceOver (iOS only in React Native).
-            accessibilityLanguage={lang}
+            {...langProps(lang)}
             style={[styles.menu, { top: at.top, left: at.right - MENU_WIDTH }]}
           >
             <AccountMenu

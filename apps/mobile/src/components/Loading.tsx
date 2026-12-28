@@ -9,7 +9,7 @@ export function Loading() {
     <View
       accessible
       accessibilityLabel={t("nav.loading")}
-      accessibilityState={{ busy: true }}
+      aria-busy
       style={styles.fill}
     />
   );

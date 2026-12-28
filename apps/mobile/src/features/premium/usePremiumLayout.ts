@@ -1,5 +1,6 @@
-import { StyleSheet, useWindowDimensions } from "react-native";
+import { StyleSheet } from "react-native";
 
+import { useScreenSize } from "@/lib/useScreenSize";
 import {
   BORDER,
   colors,
@@ -173,7 +174,7 @@ const TABLET = sheet(1.25);
 
 /** The premium screen's sizes for the device, and whether its two boards stand side by side: on a tablet on its side. */
 export function usePremiumLayout() {
-  const { width, height } = useWindowDimensions();
+  const { width, height } = useScreenSize();
   const tablet = width >= TABLET_WIDTH;
 
   return {

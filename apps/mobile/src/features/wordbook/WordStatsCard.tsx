@@ -87,11 +87,7 @@ export function WordStatsCard({
           series={rows.filter((g) => chosen.includes(g.key))}
           from={from}
         />
-        <View
-          accessibilityElementsHidden
-          importantForAccessibility="no-hide-descendants"
-          style={s.axis}
-        >
+        <View aria-hidden style={s.axis}>
           <Text style={s.axisText}>{from}</Text>
           <Text style={s.axisText}>{t("days.today")}</Text>
         </View>

@@ -12,11 +12,7 @@ export function TwoLines({
   style: Pick<TextStyle, "fontSize" | "lineHeight">;
 }) {
   return (
-    <Text
-      accessibilityElementsHidden
-      importantForAccessibility="no"
-      style={[g.name, styles.room, style]}
-    >
+    <Text aria-hidden style={[g.name, styles.room, style]}>
       {"x\nx"}
     </Text>
   );

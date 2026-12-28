@@ -16,6 +16,7 @@
     "beat": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/renderBeat.mts",
     "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test \"src/**/*.test.mts\" \"scripts/**/*.test.mts\"",
     "test:e2e": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/testE2e.mts",
+    "game-app:serve": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/serveGameApp.mts",
     "db:up": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/dbUp.mts",
     "db:down": "docker compose -f compose.yml down",
     "db:generate": "drizzle-kit generate",

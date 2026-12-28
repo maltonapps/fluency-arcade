@@ -40,8 +40,7 @@ export function Ring({
     <View
       {...(label === null
         ? {
-            accessibilityElementsHidden: true,
-            importantForAccessibility: "no-hide-descendants" as const,
+            "aria-hidden": true,
           }
         : {
             accessible: true,

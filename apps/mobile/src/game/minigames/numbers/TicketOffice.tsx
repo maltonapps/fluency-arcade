@@ -6,12 +6,13 @@ import {
   travellerAt,
 } from "@fluency-arcade/core/game/minigames/numbers/ticketOffice";
 import { useState } from "react";
-import { StyleSheet, useWindowDimensions, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 
 import { Stik } from "@/features/coach/Stik";
 import type { PlayAreaProps } from "@/game/controlsProps";
 import { useKeyboardUp } from "@/lib/useKeyboardUp";
 import { useReduceMotion } from "@/lib/useReduceMotion";
+import { useScreenSize } from "@/lib/useScreenSize";
 import { BORDER, colors, SHORT_HEIGHT } from "@/theme/theme";
 
 import { useSpokenWord } from "../listening/useSpokenWord";
@@ -59,7 +60,7 @@ export function TicketOffice({
     waiting ? null : roundNo,
   );
   // With the keyboard up on a short phone, REPLAY and SLOWER fold beside the ticket (#1173).
-  const short = useWindowDimensions().height < SHORT_HEIGHT;
+  const short = useScreenSize().height < SHORT_HEIGHT;
   const folded = useKeyboardUp() && short && !waiting;
 
   return (

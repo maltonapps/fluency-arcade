@@ -1,23 +1,16 @@
 import type { WordbiesPhase } from "@fluency-arcade/core/features/wordbies/wordbies";
 import type { AnswerLang } from "@fluency-arcade/core/game/types";
 import { isWrongScript } from "@fluency-arcade/core/lib/script";
-import {
-  type ComponentRef,
-  type Ref,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
-import {
-  Animated,
-  StyleSheet,
-  Text,
-  TextInput,
-  type TextInputProps,
-  View,
-} from "react-native";
+import { useEffect, useRef, useState } from "react";
+import { Animated, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
+import {
+  type TypingField,
+  TypingInput,
+  type TypingInputProps,
+} from "@/components/ui/TypingInput";
+import { langProps } from "@/lib/langProps";
 import { useAnnounce } from "@/lib/useAnnounce";
 import { useAnswerSizes } from "@/lib/useAnswerSizes";
 import { useReduceMotion } from "@/lib/useReduceMotion";
@@ -68,7 +61,7 @@ export function WordbiesInput({
   const { height } = useAnswerSizes();
   const reduceMotion = useReduceMotion();
   const shake = useShake(wrongKey, reduceMotion);
-  const inputRef = useRef<ComponentRef<typeof TextInput>>(null);
+  const inputRef = useRef<TypingField>(null);
   // What is typed for this entry, and whether its last Enter was on the
   // wrong keyboard. Each judged answer (and GO, after the countdown's
   // typing) starts a new entry, empty: the field's text is derived from it,
@@ -118,7 +111,7 @@ export function WordbiesInput({
             ref={inputRef}
             idle={!inGame}
             accessibilityLabel={t("inputLabel")}
-            accessibilityLanguage={code}
+            {...langProps(code)}
             value={text}
             onChangeText={(next) =>
               setTyped({
@@ -161,18 +154,16 @@ function AnswerBox({
   idle,
   style,
   ...props
-}: TextInputProps & {
-  ref: Ref<ComponentRef<typeof TextInput>>;
+}: TypingInputProps & {
   idle: boolean;
 }) {
   const [focused, setFocused] = useState(false);
 
   return (
-    <TextInput
+    <TypingInput
       ref={ref}
       {...props}
       {...PLAIN_TEXT}
-      submitBehavior="submit"
       placeholderTextColor={colors.muted}
       cursorColor={colors.player}
       selectionColor={colors.player}

@@ -187,7 +187,8 @@ function MatchTile({
     <Animated.View style={[styles.tileSlot, moving]}>
       <Pressable
         accessibilityRole="button"
-        accessibilityState={{ selected, disabled: !pickable }}
+        aria-selected={selected}
+        aria-disabled={!pickable}
         disabled={!pickable}
         onPress={onPick}
         style={[styles.tile, selected && styles.selected, MARK[state]]}

@@ -1,11 +1,12 @@
 import type { Tapped } from "@fluency-arcade/core/features/red-pen/redPenRun";
 import type { LangText, PenSentence } from "@fluency-arcade/core/game/types";
-import { Animated, StyleSheet, useWindowDimensions, View } from "react-native";
+import { Animated, StyleSheet, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { heldRange } from "@/lib/pixelSteps";
 import { SLOP_44 } from "@/lib/tapSlop";
 import { useReduceMotion } from "@/lib/useReduceMotion";
+import { useScreenSize } from "@/lib/useScreenSize";
 import { useSpriteClock } from "@/lib/useSpriteClock";
 
 import duster from "../../../assets/brand/red-pen/duster.png";
@@ -81,7 +82,7 @@ export function PenTiles({
 }) {
   const t = useTranslations();
   const reduceMotion = useReduceMotion();
-  const { fontScale } = useWindowDimensions();
+  const { fontScale } = useScreenSize();
   const { font, rows } = tileRows(pen.tiles, layout, fontScale);
   const { roomWidth, rowGap, art } = layout;
   const marksOf = (index: number): TileMarks => {

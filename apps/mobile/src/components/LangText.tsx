@@ -7,6 +7,7 @@ import {
   type TextStyle,
 } from "react-native";
 
+import { langProps } from "@/lib/langProps";
 import { fonts } from "@/theme/theme";
 
 /**
@@ -25,7 +26,7 @@ export function LangText({
 } & Omit<TextProps, "style" | "children">) {
   return (
     <Text
-      accessibilityLanguage={t.lang}
+      {...langProps(t.lang)}
       style={[styles.words, { writingDirection: t.dir }, style]}
       {...props}
     >

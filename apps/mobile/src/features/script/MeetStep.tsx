@@ -4,10 +4,11 @@ import type {
   ScriptLetter,
 } from "@fluency-arcade/core/packs/types";
 import { useState } from "react";
-import { StyleSheet, Text, useWindowDimensions, View } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { PixelButton } from "@/components/ui/PixelButton";
+import { useScreenSize } from "@/lib/useScreenSize";
 
 import { lessonStyles, SCREEN_SIDES } from "./lessonStyles";
 import { LetterTile } from "./LetterTile";
@@ -39,7 +40,7 @@ export function MeetStep({
   onPractise: () => void;
 }) {
   const t = useTranslations();
-  const { width } = useWindowDimensions();
+  const { width } = useScreenSize();
   const [picked, setPicked] = useState(letters.at(0)?.letter);
   const count = letters.length;
   // The tiles and their gaps fit the screen, with room for the last one's shadow.

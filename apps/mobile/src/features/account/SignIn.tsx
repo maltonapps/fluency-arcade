@@ -4,42 +4,19 @@ import * as AppleAuthentication from "expo-apple-authentication";
 import { useRouter } from "expo-router";
 import { openBrowserAsync } from "expo-web-browser";
 import { type ReactNode, useState } from "react";
-import {
-  Platform,
-  ScrollView,
-  StyleSheet,
-  Text,
-  useWindowDimensions,
-  View,
-} from "react-native";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { Screen } from "@/components/Screen";
 import { PixelButton } from "@/components/ui/PixelButton";
+import { SITE_URL } from "@/config/addresses";
 import { goBack } from "@/lib/goBack";
+import { useScreenSize } from "@/lib/useScreenSize";
 import { BORDER, colors, fonts } from "@/theme/theme";
 
-import { API_URL, authClient } from "./authClient";
 import { BRAND_BUTTON, BrandButton } from "./BrandButton";
 import { EmailSignIn } from "./EmailSignIn";
-import { GOOGLE_IOS_CLIENT_ID, signInNatively } from "./nativeSignIn";
-import { signInButtons } from "./signInButtons";
-
-const BUTTONS = signInButtons(
-  Platform.OS === "ios" ? "ios" : "android",
-  GOOGLE_IOS_CLIENT_ID !== "",
-);
-
-/** A provider's page in the system browser sheet; resolves true when it failed. */
-async function signInInBrowser(provider: ProviderId) {
-  const { error } = await authClient.signIn.social({
-    provider,
-    callbackURL: "/",
-  });
-
-  // Closing the browser sheet is no error: the player stays here.
-  return error != null;
-}
+import { cameBackRefused, SIGN_IN_BUTTONS, signInWith } from "./providerSignIn";
 
 /** One of the consent line's links, which opens the web app's page in the browser sheet. */
 const legalLink = (path: "/terms" | "/privacy") =>
@@ -47,7 +24,7 @@ const legalLink = (path: "/terms" | "/privacy") =>
     return (
       <Text
         accessibilityRole="link"
-        onPress={() => void openBrowserAsync(`${API_URL}${path}`)}
+        onPress={() => void openBrowserAsync(`${SITE_URL}${path}`)}
         style={styles.link}
       >
         {chunks}
@@ -61,7 +38,7 @@ const NARROW = 360;
 /** SIGN IN, or CREATE ACCOUNT while the form is `creating` one (#1397). */
 function Title({ creating }: { creating: boolean }) {
   const t = useTranslations();
-  const { width } = useWindowDimensions();
+  const { width } = useScreenSize();
 
   return (
     <Text
@@ -101,7 +78,7 @@ function ProviderButton({
   provider: ProviderId;
   native: boolean;
   disabled: boolean;
-  onChoose: (signIn: () => Promise<boolean>) => void;
+  onChoose: () => void;
 }) {
   if (native && provider === "apple") {
     return (
@@ -110,21 +87,13 @@ function ProviderButton({
         buttonStyle={AppleAuthentication.AppleAuthenticationButtonStyle.BLACK}
         cornerRadius={BRAND_BUTTON.cornerRadius}
         style={styles.apple}
-        onPress={() => onChoose(() => signInNatively("apple"))}
+        onPress={onChoose}
       />
     );
   }
 
   return (
-    <BrandButton
-      provider={provider}
-      disabled={disabled}
-      onPress={() =>
-        onChoose(() =>
-          native ? signInNatively(provider) : signInInBrowser(provider),
-        )
-      }
-    />
+    <BrandButton provider={provider} disabled={disabled} onPress={onChoose} />
   );
 }
 
@@ -146,16 +115,13 @@ export function SignIn() {
   const t = useTranslations();
   const router = useRouter();
   const [busy, setBusy] = useState<ProviderId | null>(null);
-  const [failed, setFailed] = useState(false);
+  const [failed, setFailed] = useState(cameBackRefused);
   const [panel, setPanel] = useState<EmailPanel>({
     mode: "signIn",
     notice: null,
   });
 
-  const choose = async (
-    provider: ProviderId,
-    signIn: () => Promise<boolean>,
-  ) => {
+  const choose = async (provider: ProviderId) => {
     // Apple's button has no disabled state, so a second tap ends here.
     if (busy != null) {
       return;
@@ -165,7 +131,7 @@ export function SignIn() {
     setFailed(false);
 
     try {
-      setFailed(await signIn());
+      setFailed(await signInWith(provider));
     } catch {
       // Offline, or the server can't be reached.
       setFailed(true);
@@ -193,13 +159,13 @@ export function SignIn() {
         <Title creating={panel.mode === "signUp"} />
         <Text style={styles.body}>{t("account.appPanelBody")}</Text>
         <View style={styles.providers}>
-          {BUTTONS.map(({ provider, native }) => (
+          {SIGN_IN_BUTTONS.map(({ provider, native }) => (
             <ProviderButton
               key={provider}
               provider={provider}
               native={native}
               disabled={busy != null}
-              onChoose={(signIn) => void choose(provider, signIn)}
+              onChoose={() => void choose(provider)}
             />
           ))}
         </View>

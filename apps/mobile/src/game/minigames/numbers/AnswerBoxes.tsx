@@ -16,16 +16,10 @@ import type {
   Round,
 } from "@fluency-arcade/core/game/types";
 import { useState } from "react";
-import {
-  Platform,
-  Pressable,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-} from "react-native";
+import { Platform, Pressable, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
+import { TypingInput } from "@/components/ui/TypingInput";
 import { usePlaySound } from "@/features/sound/usePlaySound";
 import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 
@@ -36,7 +30,7 @@ const PAIR = NUMBER_DIGITS / 2;
 type BoxState = "typing" | "right" | "wrong" | "struck";
 
 /**
- * Ticket office's answer, on the ticket: one real `TextInput` with the
+ * Ticket office's answer, on the ticket: one real `TypingInput` with the
  * number pad, unseen over the boxes it is drawn as: four with the colon or
  * slash between for a time or a date, or one open box for a sum, a price or
  * a count, the same size whatever the answer (round 63, `Tk63Tickets`).
@@ -108,14 +102,12 @@ export function AnswerBoxes({
         next={live ? digits.length : null}
         state={boxes}
       />
-      <TextInput
+      <TypingInput
+        unseen
         accessibilityLabel={t(`numbers.answerLabel.${kind}`)}
         value={digits}
-        // A tap on the boxes would move the hidden caret; pin it to the end so digits fill left to right, as the web's keepCaretAtEnd does
-        selection={{ start: digits.length, end: digits.length }}
         onChangeText={onChangeText}
         onSubmitEditing={answer}
-        submitBehavior="submit"
         keyboardType="number-pad"
         returnKeyType="done"
         autoFocus
@@ -174,11 +166,7 @@ export function Cells({
   ];
 
   return (
-    <View
-      accessibilityElementsHidden
-      importantForAccessibility="no-hide-descendants"
-      style={styles.cells}
-    >
+    <View aria-hidden style={styles.cells}>
       {isOpenBox(kind) ? (
         <>
           {kind === "count" && (

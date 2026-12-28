@@ -4,8 +4,9 @@ import {
   Text,
   type TextProps,
   type TextStyle,
-  useWindowDimensions,
 } from "react-native";
+
+import { useScreenSize } from "@/lib/useScreenSize";
 
 /**
  * Text that grows with the phone's text size up to `maxScale` times its
@@ -20,7 +21,7 @@ export function CappedText({
   maxScale: number;
   style: StyleProp<TextStyle>;
 } & Omit<TextProps, "style" | "allowFontScaling" | "maxFontSizeMultiplier">) {
-  const scale = Math.min(useWindowDimensions().fontScale, maxScale);
+  const scale = Math.min(useScreenSize().fontScale, maxScale);
   const { fontSize, lineHeight, letterSpacing } =
     StyleSheet.flatten(style) ?? {};
   const scaled = (size: number | undefined) => size && size * scale;

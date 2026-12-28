@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
+import { langProps } from "@/lib/langProps";
 import { useAnswerSizes } from "@/lib/useAnswerSizes";
 import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 
@@ -66,20 +67,15 @@ export function WordBank({
       {/* Index keys: a round's tiles are fixed while it is shown. */}
       {round.options?.map((word, i) =>
         placed.includes(i) ? (
-          <View
-            key={i}
-            accessibilityElementsHidden
-            importantForAccessibility="no-hide-descendants"
-            style={[chip, styles.space]}
-          >
+          <View key={i} aria-hidden style={[chip, styles.space]}>
             <Text style={[text, styles.spaceText]}>{word}</Text>
           </View>
         ) : (
           <Pressable
             key={i}
             accessibilityRole="button"
-            accessibilityLanguage={code}
-            accessibilityState={{ disabled: !live }}
+            {...langProps(code)}
+            aria-disabled={!live}
             disabled={!live}
             onPress={() => onPlace(i)}
             hitSlop={slop}

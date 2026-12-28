@@ -43,7 +43,9 @@ export const gameHref = (game: GameId): `/arcade/${string}` =>
 /** Avalanche run's address parameter for a grammar point chosen on a Learn page (#1031): a grammar item's id, never stored. */
 export const GRAMMAR_PARAM = "grammar";
 
-const isGameId = (id: string): id is GameId => Object.hasOwn(GAME_SLUGS, id);
+/** Whether a value names a game by its id. */
+export const isGameId = (id: string): id is GameId =>
+  Object.hasOwn(GAME_SLUGS, id);
 
 /** The game a slug names; undefined for an unknown one. */
 export const gameOfSlug = (slug: string): GameId | undefined =>

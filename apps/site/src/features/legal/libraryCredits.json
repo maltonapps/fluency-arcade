@@ -10,6 +10,11 @@
     "url": "https://github.com/expo/google-fonts/tree/master/font-packages/pixelify-sans#readme"
   },
   {
+    "name": "@expo/metro-runtime",
+    "licence": "MIT",
+    "url": "https://github.com/expo/expo/tree/main/packages/@expo/metro-runtime"
+  },
+  {
     "name": "@formatjs/intl-pluralrules",
     "licence": "MIT",
     "url": "https://github.com/formatjs/formatjs"
@@ -178,6 +183,11 @@
     "name": "react-native-svg",
     "licence": "MIT",
     "url": "https://github.com/software-mansion/react-native-svg"
+  },
+  {
+    "name": "react-native-web",
+    "licence": "MIT",
+    "url": "https://github.com/necolas/react-native-web"
   },
   {
     "name": "react-router",

@@ -1,10 +1,11 @@
-import type { ReactNode } from "react";
+import type { ComponentRef, ReactNode, Ref } from "react";
 import {
   Pressable,
   type StyleProp,
   StyleSheet,
   Text,
   type TextStyle,
+  type View,
   type ViewStyle,
 } from "react-native";
 
@@ -19,6 +20,7 @@ import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
  * `silent`.
  */
 export function PixelButton({
+  ref,
   label,
   detail,
   icon,
@@ -33,6 +35,7 @@ export function PixelButton({
   detailStyle,
   hitSlop,
 }: {
+  ref?: Ref<ComponentRef<typeof View>>;
   /** None for an icon alone, which then needs `accessibilityLabel`. */
   label?: string;
   /** A small second line under the label (a rating's come-back time). */
@@ -56,9 +59,11 @@ export function PixelButton({
 
   return (
     <Pressable
+      ref={ref}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
-      accessibilityState={{ disabled, expanded }}
+      aria-disabled={disabled}
+      aria-expanded={expanded}
       disabled={disabled}
       hitSlop={hitSlop}
       onPress={() => {

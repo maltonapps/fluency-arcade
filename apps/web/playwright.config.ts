@@ -1,16 +1,12 @@
 import { defineConfig, devices } from "@playwright/test";
 
 import { LIVE_SITE_PORT, LIVE_SITE_URL } from "./e2e/fixtures/liveSite";
-import { TEST_DATABASE_URL } from "./src/server/localProxy";
+import { serverEnv } from "./e2e/fixtures/serverEnv";
 
 const port = 3387;
 
-/** What a served build runs on, at `url`: the test database, and accounts for that address. */
-const serverEnv = (url: string) => ({
-  DATABASE_URL: TEST_DATABASE_URL,
-  DATABASE_URL_UNPOOLED: TEST_DATABASE_URL,
-  BETTER_AUTH_URL: url,
-});
+/** The game app's tests, which run on their own (`playwright.gameApp.config.ts`). */
+const GAME_APP = "game-app/**";
 
 /**
  * The browser tests (ADR 0021): they play the app the way a player does, on a
@@ -21,6 +17,7 @@ const serverEnv = (url: string) => ({
  */
 export default defineConfig({
   testDir: "e2e",
+  testIgnore: GAME_APP,
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
   retries: 0,
@@ -40,7 +37,7 @@ export default defineConfig({
         viewport: { width: 1280, height: 800 },
       },
       // Phone layout rules only.
-      testIgnore: "layout.spec.ts",
+      testIgnore: ["layout.spec.ts", GAME_APP],
     },
     {
       name: "phone",

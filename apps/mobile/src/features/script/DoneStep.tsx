@@ -69,11 +69,7 @@ export function DoneStep({
         ) : (
           <>
             {count}
-            <View
-              accessibilityElementsHidden
-              importantForAccessibility="no-hide-descendants"
-              style={styles.doneTiles}
-            >
+            <View aria-hidden style={styles.doneTiles}>
               {letters.slice(0, SCRIPT_LESSON.doneSample).map((l) => (
                 <View key={l.letter} style={styles.doneTile}>
                   <LangText

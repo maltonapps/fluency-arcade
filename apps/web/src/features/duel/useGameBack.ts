@@ -1,9 +1,8 @@
-import { backToReady } from "@fluency-arcade/core/game/back";
+import { backToReady, leavesOnEscape } from "@fluency-arcade/core/game/back";
 import type { Phase } from "@fluency-arcade/core/game/types";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
-import { leavesOnEscape } from "@/lib/keys";
 import { useEscape } from "@/lib/useEscape";
 
 /**

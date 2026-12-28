@@ -35,11 +35,7 @@ function MissRow({ miss }: { miss: Miss }) {
   return (
     <View style={styles.row}>
       <LangText t={round.prompt} style={styles.asked} />
-      <Text
-        accessibilityElementsHidden
-        importantForAccessibility="no"
-        style={styles.arrow}
-      >
+      <Text aria-hidden style={styles.arrow}>
         →
       </Text>
       <LangText t={round.reveal} style={styles.answer} />
