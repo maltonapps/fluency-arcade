@@ -1,7 +1,7 @@
+import { shownPackId } from "@fluency-arcade/core/features/language/packCookie";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 
-import { shownPackId } from "@/features/language/packCookie";
 import { loadDailySet } from "@/features/language/server/chosenPack";
 import { loadScreen } from "@/server/data/screen";
 

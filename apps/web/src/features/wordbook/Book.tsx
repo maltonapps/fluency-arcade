@@ -19,14 +19,21 @@ import { findItem } from "@fluency-arcade/core/packs/index";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 
+import {
+  LoadFailed,
+  Message,
+} from "@fluency-arcade/web-ui/features/wordbook/Messages.tsx";
+
 import { Groups } from "./Groups";
 import { ListHead } from "./ListHead";
-import { Empty, EmptyBook, LoadFailed, Message } from "./Messages";
+import { Empty, EmptyBook } from "./Messages";
 import { ProgressBoard, type ProgressBoards } from "./ProgressBoard";
 import { useBook } from "./useBook";
 import { useWordbookNav, type WordbookNav } from "./useWordbookNav";
 import { WordbookLink } from "./WordbookLink";
 import { groupAnchor } from "./wordbookUrl";
+
+import m from "@fluency-arcade/web-ui/features/wordbook/parts.module.css";
 
 import w from "./wordbook.module.css";
 
@@ -46,7 +53,7 @@ function NoWords({
 }) {
   return (
     <>
-      <div className={`${w.panel} ${w.panelFirst}`}>
+      <div className={`${m.panel} ${w.panelFirst}`}>
         <EmptyBook />
       </div>
       {boards && (
@@ -72,7 +79,7 @@ function NoMatches({ nav }: { nav: WordbookNav }) {
     >
       <WordbookLink
         href={nav.clearHref}
-        className={w.plain}
+        className={m.plain}
         onClick={nav.forget}
       >
         {t("wordbook.clearFilters")}
@@ -104,7 +111,7 @@ export function Book({
 
   if (!book) {
     return (
-      <div className={w.panel}>
+      <div className={m.panel}>
         <LoadFailed onRetry={() => router.refresh()} />
       </div>
     );
@@ -149,7 +156,7 @@ export function Book({
           boards={boards}
         />
       )}
-      <div className={w.panel}>
+      <div className={m.panel}>
         <ListHead nav={nav} />
         {LABELS.every((label) => list.counts[label] === 0) ? (
           <Empty play={!boards} />

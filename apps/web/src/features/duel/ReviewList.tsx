@@ -1,11 +1,12 @@
 import { reviewAsked } from "@fluency-arcade/core/game/duel";
 import type { Miss, Round } from "@fluency-arcade/core/game/types";
+import { useTranslations } from "next-intl";
+
 import {
   LangSpan,
   wordBreakStyle,
   WordWithReading,
 } from "@fluency-arcade/web-ui/components/LangSpan.tsx";
-import { useTranslations } from "next-intl";
 
 import {
   ClockIcon,

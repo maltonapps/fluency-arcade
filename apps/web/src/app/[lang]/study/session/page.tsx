@@ -1,3 +1,4 @@
+import { shownPackId } from "@fluency-arcade/core/features/language/packCookie";
 import { shownScenes } from "@fluency-arcade/core/features/story/sceneList";
 import { sceneWordIds } from "@fluency-arcade/core/features/story/scenes";
 import {
@@ -16,7 +17,6 @@ import { Suspense } from "react";
 
 import { InScreen } from "@/components/InScreen";
 import { AreaFallback } from "@/components/ScreenFallbacks";
-import { shownPackId } from "@/features/language/packCookie";
 import { readChosenPack } from "@/features/language/server/chosenPack";
 import { premiumOnSale } from "@/features/premium/server/data/premium";
 import { loadFocusDeck } from "@/features/study/server/data/focusDeckPage";

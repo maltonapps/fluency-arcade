@@ -1,3 +1,4 @@
+import { shownPackId } from "@fluency-arcade/core/features/language/packCookie";
 import { readRange } from "@fluency-arcade/core/features/wordbook/speedParams";
 import {
   findItem,
@@ -11,7 +12,6 @@ import { type ReactNode, Suspense } from "react";
 
 import { InScreen } from "@/components/InScreen";
 import { AreaFallback } from "@/components/ScreenFallbacks";
-import { shownPackId } from "@/features/language/packCookie";
 import { readChosenPack } from "@/features/language/server/chosenPack";
 import { premiumHref } from "@/features/premium/premiumBack";
 import { loadStatsLock } from "@/features/premium/server/data/statsLockPage";

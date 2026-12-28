@@ -3,7 +3,8 @@
 import { useTranslations } from "next-intl";
 import { useRef } from "react";
 
-import { Button } from "../../components/ui/Button";
+import { Button } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
+
 import { useFocusIfLost } from "./useFocusIfLost";
 
 import s from "./script.module.css";

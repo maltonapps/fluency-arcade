@@ -1,9 +1,9 @@
 import { GAME_NAME } from "@fluency-arcade/core/config/game";
+import { PACK_COOKIE } from "@fluency-arcade/core/features/language/packCookie";
 import { en, type InterfaceText } from "@fluency-arcade/core/i18n/en";
 import { ko } from "@fluency-arcade/core/i18n/ko";
 import { expect, type Page } from "@playwright/test";
 
-import { PACK_COOKIE } from "../src/features/language/packCookie";
 import { test as guest } from "./fixtures/guest";
 import { expectHydrated } from "./fixtures/hydration";
 import { accountChip, test as signedIn } from "./fixtures/signedIn";

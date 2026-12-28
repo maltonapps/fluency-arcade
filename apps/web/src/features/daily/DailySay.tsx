@@ -4,8 +4,9 @@ import type { Round } from "@fluency-arcade/core/game/types";
 import { useTranslations } from "next-intl";
 import { useEffect, useEffectEvent, useState } from "react";
 
-import { SpeakerIcon } from "../../components/icons/SpeakerIcon";
-import { Button } from "../../components/ui/Button";
+import { SpeakerIcon } from "@fluency-arcade/web-ui/components/icons/SpeakerIcon.tsx";
+import { Button } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
+
 import { useChosenPack } from "../language/ChosenPack";
 import { useSpeech } from "../sound/useSpeech";
 

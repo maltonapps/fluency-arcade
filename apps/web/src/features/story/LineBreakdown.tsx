@@ -4,6 +4,7 @@ import {
 } from "@fluency-arcade/core/features/story/scenes";
 import { langText } from "@fluency-arcade/core/game/types";
 import type { LanguageInfo, SceneLine } from "@fluency-arcade/core/packs/types";
+
 import { LangSpan } from "@fluency-arcade/web-ui/components/LangSpan.tsx";
 
 import s from "./listen.module.css";

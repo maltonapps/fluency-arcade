@@ -5,7 +5,8 @@ import type { Topic } from "@fluency-arcade/core/packs/topics";
 import { useTranslations } from "next-intl";
 import { useId } from "react";
 
-import { Button } from "../../components/ui/Button";
+import { Button } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
+
 import { Tick } from "./BandStep";
 import { useTopicKeys } from "./useTopicKeys";
 

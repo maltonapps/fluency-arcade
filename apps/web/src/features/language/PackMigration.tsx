@@ -1,9 +1,9 @@
 "use client";
 
+import { knownPackId } from "@fluency-arcade/core/features/language/packCookie";
 import { listPacks } from "@fluency-arcade/core/packs/index";
 import { useEffect } from "react";
 
-import { knownPackId } from "@/features/language/packCookie";
 import { choosePack } from "@/features/language/server/packChoice";
 
 /** Where the pack was kept before it moved to the `wd-pack` cookie (ADR 0011). */

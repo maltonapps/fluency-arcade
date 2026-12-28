@@ -3,22 +3,27 @@
 import type { BreakdownGrammar } from "@fluency-arcade/core/features/story/scenes";
 import { langText } from "@fluency-arcade/core/game/types";
 import type { LanguageInfo, Scene } from "@fluency-arcade/core/packs/types";
+import Link from "next/link";
+import { useTranslations } from "next-intl";
+import { useEffect, useId, useState } from "react";
+
+import { SoundButton } from "@/features/sound/SoundButton";
+
+import { SpeakerIcon } from "@fluency-arcade/web-ui/components/icons/SpeakerIcon.tsx";
 import {
   LangSpan,
   wordBreakStyle,
 } from "@fluency-arcade/web-ui/components/LangSpan.tsx";
 import { packVars } from "@fluency-arcade/web-ui/components/packVars.ts";
-import Link from "next/link";
-import { useTranslations } from "next-intl";
-import { useEffect, useId, useState } from "react";
+import {
+  Button,
+  buttonClass,
+} from "@fluency-arcade/web-ui/components/ui/Button.tsx";
+import { PortalRoot } from "@fluency-arcade/web-ui/components/ui/PortalRoot.tsx";
 
 import { ChevronIcon } from "../../components/icons/ChevronIcon";
-import { SpeakerIcon } from "../../components/icons/SpeakerIcon";
-import { Button, buttonClass } from "../../components/ui/Button";
-import { PortalRoot } from "../../components/ui/PortalRoot";
 import { NamePlate } from "../duel/NamePlate";
 import { useChosenPack } from "../language/ChosenPack";
-import { SoundButton } from "../sound/SoundButton";
 import { LineBreakdown } from "./LineBreakdown";
 import { LineSquares } from "./LineSquares";
 import { ArrowIcon, PauseGlyph } from "./StoryGlyphs";

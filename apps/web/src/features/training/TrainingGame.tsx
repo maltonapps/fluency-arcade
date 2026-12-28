@@ -7,7 +7,7 @@ import { leavesOnEscape } from "@fluency-arcade/core/game/back";
 import { missesOf } from "@fluency-arcade/core/game/duel";
 import { useTranslations } from "next-intl";
 
-import { useEscape } from "@/lib/useEscape";
+import { useEscape } from "@fluency-arcade/web-ui/lib/useEscape.ts";
 
 import { DuelBoard } from "../duel/DuelBoard";
 import { DuelModeBar } from "../duel/DuelModeBar";

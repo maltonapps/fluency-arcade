@@ -1,7 +1,7 @@
+import { shownPackId } from "@fluency-arcade/core/features/language/packCookie";
 import { connection } from "next/server";
 import { Suspense } from "react";
 
-import { shownPackId } from "@/features/language/packCookie";
 import { readChosenPack } from "@/features/language/server/chosenPack";
 import { getCurrentUser } from "@/server/data/user";
 

@@ -1,6 +1,7 @@
 "use server";
 
 import { ARCADE_GAMES } from "@fluency-arcade/core/features/arcade/arcadeGames";
+import { PACK_COOKIE } from "@fluency-arcade/core/features/language/packCookie";
 import { gameHref } from "@fluency-arcade/core/game/gamePaths";
 import { listPacks } from "@fluency-arcade/core/packs/index";
 import { cookies } from "next/headers";
@@ -8,7 +9,6 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 
 import { hubPath } from "@/features/account/resetReturn";
-import { PACK_COOKIE } from "@/features/language/packCookie";
 
 import { grammarEntry } from "./grammarEntry";
 

@@ -10,6 +10,7 @@ import {
   ARCADE_GAMES,
   gameSettingKey,
 } from "@fluency-arcade/core/features/arcade/arcadeGames";
+import { PACK_COOKIE } from "@fluency-arcade/core/features/language/packCookie";
 import { lessonsDoneKey } from "@fluency-arcade/core/features/lessons/lessonsDone";
 import { redPenGaps } from "@fluency-arcade/core/features/red-pen/redPenRounds";
 import { offeredGrammar } from "@fluency-arcade/core/game/minigames/shared/grammarGaps";
@@ -31,16 +32,16 @@ import kana from "@fluency-arcade/core/packs/ja-en/script.json";
 import japaneseWords from "@fluency-arcade/core/packs/ja-en/words.json";
 import hangul from "@fluency-arcade/core/packs/ko-en/script.json";
 import characters from "@fluency-arcade/core/packs/zh-en/script.json";
+import { expect, type Locator, type Page, test } from "@playwright/test";
+import { createTranslator } from "next-intl";
+
 import { learnGamePaths } from "@fluency-arcade/web-ui/features/learn/learnGamePage.ts";
 import {
   learnCourses,
   learnLang,
   learnPath,
 } from "@fluency-arcade/web-ui/features/learn/learnPage.ts";
-import { expect, type Locator, type Page, test } from "@playwright/test";
-import { createTranslator } from "next-intl";
 
-import { PACK_COOKIE } from "../src/features/language/packCookie";
 import { FIT_STEPS_CHOICE } from "../src/lib/useFitText";
 import { bestScore } from "../src/server/schema";
 import { gapAnswers } from "./fixtures/answers";

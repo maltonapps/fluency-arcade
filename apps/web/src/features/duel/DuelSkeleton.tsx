@@ -1,11 +1,12 @@
+import { SpeakerIcon } from "@fluency-arcade/web-ui/components/icons/SpeakerIcon.tsx";
 import type { Translator } from "@fluency-arcade/web-ui/i18n/translator.ts";
 
 import { ChevronIcon } from "../../components/icons/ChevronIcon";
-import { SpeakerIcon } from "../../components/icons/SpeakerIcon";
 import { Skeleton } from "../../components/Skeleton";
 
+import u from "@fluency-arcade/web-ui/components/ui/ui.module.css";
+
 import n from "../../components/nav.module.css";
-import u from "../../components/ui/ui.module.css";
 import styles from "./game.module.css";
 
 /**

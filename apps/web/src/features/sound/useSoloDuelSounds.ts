@@ -7,7 +7,7 @@ import { duelSounds } from "@fluency-arcade/core/features/sound/duelSounds";
 import type { DuelState } from "@fluency-arcade/core/game/duel";
 import { useEffect, useRef } from "react";
 
-import { playSound } from "./sound";
+import { playSound } from "@fluency-arcade/web-ui/features/sound/sound.ts";
 
 /**
  * Plays a solo duel's sound effects (ADR 0016): each change in what the duel

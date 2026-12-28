@@ -10,7 +10,8 @@ import { AreaBar } from "../hub/AreaBar";
 import { SceneWordCards } from "./SceneWordCards";
 import { ArrowIcon } from "./StoryGlyphs";
 
-import u from "../../components/ui/ui.module.css";
+import u from "@fluency-arcade/web-ui/components/ui/ui.module.css";
+
 import s from "./story.module.css";
 
 /**

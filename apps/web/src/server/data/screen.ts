@@ -1,8 +1,7 @@
 import type { ProviderId } from "@fluency-arcade/core/features/account/providers";
 import type { DailyStatus } from "@fluency-arcade/core/features/daily/daily";
+import { shownPackId } from "@fluency-arcade/core/features/language/packCookie";
 import { cacheLife, cacheTag } from "next/cache";
-
-import { shownPackId } from "@/features/language/packCookie";
 
 import { loadDailyStatus } from "../../features/daily/server/data/dailyPage";
 import { readChosenPack } from "../../features/language/server/chosenPack";

@@ -24,7 +24,8 @@ import {
   wordbookHref,
   type WordbookPlace,
 } from "@/features/wordbook/wordbookUrl";
-import { useEscape } from "@/lib/useEscape";
+
+import { useEscape } from "@fluency-arcade/web-ui/lib/useEscape.ts";
 
 import { useBook } from "./useBook";
 

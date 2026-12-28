@@ -1,6 +1,6 @@
+import { PACK_COOKIE } from "@fluency-arcade/core/features/language/packCookie";
 import { type NextRequest, NextResponse } from "next/server.js";
 
-import { PACK_COOKIE } from "./features/language/packCookie.ts";
 import { shellPath } from "./features/language/shellPath.ts";
 
 /**

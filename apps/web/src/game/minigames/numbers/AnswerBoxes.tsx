@@ -17,7 +17,8 @@ import { useTranslations } from "next-intl";
 import { useRef, useState } from "react";
 
 import { TextInput } from "@/components/ui/TextInput";
-import { playSound } from "@/features/sound/sound";
+
+import { playSound } from "@fluency-arcade/web-ui/features/sound/sound.ts";
 
 import g from "@/features/duel/game.module.css";
 

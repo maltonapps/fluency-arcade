@@ -2,10 +2,10 @@
 
 import { useTranslations } from "next-intl";
 
-import { setSoundOn } from "@/features/sound/sound";
-import { useSoundOn } from "@/features/sound/soundSetting";
+import { SpeakerIcon } from "@fluency-arcade/web-ui/components/icons/SpeakerIcon.tsx";
+import { setSoundOn } from "@fluency-arcade/web-ui/features/sound/sound.ts";
+import { useSoundOn } from "@fluency-arcade/web-ui/features/sound/soundSetting.ts";
 
-import { SpeakerIcon } from "../../components/icons/SpeakerIcon";
 import { MenuCheckboxItem } from "../../components/ui/Menu";
 
 import a from "./account.module.css";

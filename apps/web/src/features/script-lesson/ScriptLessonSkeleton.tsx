@@ -2,8 +2,9 @@ import { getTranslations } from "next-intl/server";
 
 import { Skeleton } from "../../components/Skeleton";
 
+import u from "@fluency-arcade/web-ui/components/ui/ui.module.css";
+
 import n from "../../components/nav.module.css";
-import u from "../../components/ui/ui.module.css";
 import styles from "../duel/game.module.css";
 import l from "../level-check/level.module.css";
 import s from "./script.module.css";

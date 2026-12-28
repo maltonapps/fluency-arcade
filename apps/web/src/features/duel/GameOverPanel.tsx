@@ -5,7 +5,8 @@ import type { PackShell } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
 import { type ReactNode, useRef } from "react";
 
-import { Button } from "../../components/ui/Button";
+import { Button } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
+
 import { StudyMissedLink } from "../study/StudyMissedLink";
 import { NewBest } from "./NewBest";
 import { NotSaved } from "./NotSaved";

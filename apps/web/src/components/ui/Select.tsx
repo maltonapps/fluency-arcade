@@ -1,6 +1,6 @@
 import type { ComponentProps, ReactNode } from "react";
 
-import u from "./ui.module.css";
+import u from "@fluency-arcade/web-ui/components/ui/ui.module.css";
 
 /**
  * A native `<select>` in the toggles' look: one box, the chosen value gold,

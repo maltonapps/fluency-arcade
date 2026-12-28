@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 
-import { ErrorStik } from "../features/coach/Stik.tsx";
-import { SoundButton } from "../features/sound/SoundButton";
+import { SoundButton } from "@/features/sound/SoundButton";
+
+import { buttonClass } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
+import { ErrorStik } from "@fluency-arcade/web-ui/features/coach/Stik.tsx";
+
 import { ChevronIcon } from "./icons/ChevronIcon";
-import { buttonClass } from "./ui/Button";
 
 import styles from "../features/duel/game.module.css";
 import e from "./errorMessage.module.css";

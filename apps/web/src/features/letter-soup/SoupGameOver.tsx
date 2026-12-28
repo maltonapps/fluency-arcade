@@ -8,9 +8,10 @@ import { missedStudyIds } from "@fluency-arcade/core/features/study/studySets";
 import { padScore } from "@fluency-arcade/core/game/duel";
 import type { PlayedRound } from "@fluency-arcade/core/game/types";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
-import { LangSpan } from "@fluency-arcade/web-ui/components/LangSpan.tsx";
 import { useTranslations } from "next-intl";
 import { useId } from "react";
+
+import { LangSpan } from "@fluency-arcade/web-ui/components/LangSpan.tsx";
 
 import { TickIcon } from "../../components/icons/MarkIcons";
 import { GameOverPanel } from "../duel/GameOverPanel";

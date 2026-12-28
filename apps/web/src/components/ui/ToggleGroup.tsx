@@ -3,9 +3,9 @@
 import { ToggleGroup as Radix } from "radix-ui";
 import { type ReactNode, useEffect, useRef } from "react";
 
-import { playPressSound } from "@/features/sound/sound";
+import { playPressSound } from "@fluency-arcade/web-ui/features/sound/sound.ts";
 
-import u from "./ui.module.css";
+import u from "@fluency-arcade/web-ui/components/ui/ui.module.css";
 
 /**
  * Joined buttons with exactly one chosen, like radio buttons: the arrow keys

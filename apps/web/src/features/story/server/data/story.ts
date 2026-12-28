@@ -1,3 +1,4 @@
+import { shownPackId } from "@fluency-arcade/core/features/language/packCookie";
 import {
   isPremiumLocked,
   shownScenes,
@@ -9,7 +10,6 @@ import { notFound, redirect } from "next/navigation";
 import { connection } from "next/server";
 
 import { getCurrentUser } from "../../../../server/data/user";
-import { shownPackId } from "../../../language/packCookie";
 import { readChosenPack } from "../../../language/server/chosenPack";
 import { premiumHref } from "../../../premium/premiumBack";
 import {

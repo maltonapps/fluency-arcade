@@ -13,7 +13,7 @@ import {
 import type { Difficulty, Direction } from "@fluency-arcade/core/game/types";
 
 // Relative imports, so `node --test` can load it (soloSettings.test.mts).
-import { storedSetting } from "../../lib/storedSetting.ts";
+import { storedSetting } from "@fluency-arcade/web-ui/lib/storedSetting.ts";
 
 /**
  * The shared difficulty and direction, kept in this browser (ADR 0011). A

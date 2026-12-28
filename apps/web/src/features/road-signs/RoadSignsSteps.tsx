@@ -2,10 +2,11 @@ import { ROAD_SIGNS } from "@fluency-arcade/core/config/roadSigns";
 import { sampleSign } from "@fluency-arcade/core/features/road-signs/signRounds";
 import type { Difficulty } from "@fluency-arcade/core/game/types";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
-import { LangSpan } from "@fluency-arcade/web-ui/components/LangSpan.tsx";
 import { useTranslations } from "next-intl";
 
 import { HowToStep } from "@/components/HowToParts";
+
+import { LangSpan } from "@fluency-arcade/web-ui/components/LangSpan.tsx";
 
 import tm from "@/components/title.module.css";
 

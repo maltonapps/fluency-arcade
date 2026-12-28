@@ -7,7 +7,7 @@ import type { Avalanche } from "@fluency-arcade/core/game/minigames/typing-race/
 import type { RaceState } from "@fluency-arcade/core/game/minigames/typing-race/race";
 import { useEffect, useRef } from "react";
 
-import { playSound } from "@/features/sound/sound";
+import { playSound } from "@fluency-arcade/web-ui/features/sound/sound.ts";
 
 /**
  * Plays a run's sounds (#940): each change in what the run shows, at `at` on

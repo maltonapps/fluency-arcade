@@ -1,7 +1,7 @@
 import { beatLoopRate } from "@fluency-arcade/core/game/minigames/listening/danceOff";
 import { useEffect, useRef, useState } from "react";
 
-import { useSoundOn } from "@/features/sound/soundSetting";
+import { useSoundOn } from "@fluency-arcade/web-ui/features/sound/soundSetting.ts";
 
 /** Starts the loop; a refusal leaves the round to run without its beat. */
 async function startLoop(audio: HTMLAudioElement) {

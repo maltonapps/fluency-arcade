@@ -3,11 +3,13 @@ import {
   type DailyItem,
   dailyItems,
 } from "@fluency-arcade/core/features/daily/dailySet";
+import {
+  knownPackId,
+  PACK_COOKIE,
+} from "@fluency-arcade/core/features/language/packCookie";
 import { listPacks, loadPack } from "@fluency-arcade/core/packs/index";
 import { cacheLife } from "next/cache";
 import { cookies } from "next/headers";
-
-import { knownPackId, PACK_COOKIE } from "@/features/language/packCookie";
 
 import "server-only";
 

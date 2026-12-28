@@ -1,8 +1,8 @@
-import type { GrammarStartProps } from "@fluency-arcade/web-ui/features/learn/learnSite.ts";
-
 import { enterGrammar } from "@/features/language/server/packChoice";
 
-import u from "../../components/ui/ui.module.css";
+import type { GrammarStartProps } from "@fluency-arcade/web-ui/features/learn/learnSite.ts";
+
+import u from "@fluency-arcade/web-ui/components/ui/ui.module.css";
 
 /**
  * A grammar point's button: opens Avalanche run on it (#1031), in a form

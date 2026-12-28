@@ -3,19 +3,21 @@
 import { lessonMeanings } from "@fluency-arcade/core/features/lessons/topicLessons";
 import { langText, targetText } from "@fluency-arcade/core/game/types";
 import type { PackShell, WordItem } from "@fluency-arcade/core/packs/types";
+import { useTranslations } from "next-intl";
+import { useRef } from "react";
+
+import { SpeakerIcon } from "@fluency-arcade/web-ui/components/icons/SpeakerIcon.tsx";
 import {
   LangSpan,
   wordBreakStyle,
 } from "@fluency-arcade/web-ui/components/LangSpan.tsx";
-import { useTranslations } from "next-intl";
-import { useRef } from "react";
+import { Button } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
 
-import { SpeakerIcon } from "../../components/icons/SpeakerIcon";
-import { Button } from "../../components/ui/Button";
 import { useSayItems } from "../daily/useSayItems";
 import { useFocusIfLost } from "../script-lesson/useFocusIfLost";
 
-import u from "../../components/ui/ui.module.css";
+import u from "@fluency-arcade/web-ui/components/ui/ui.module.css";
+
 import l from "../daily/dailyLearn.module.css";
 import c from "./lessons.module.css";
 

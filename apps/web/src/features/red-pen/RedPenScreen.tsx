@@ -5,8 +5,6 @@ import { missedIds } from "@fluency-arcade/core/features/coach/gameOverTip";
 import type { ArcadeBook, Difficulty } from "@fluency-arcade/core/game/types";
 import { loadPack } from "@fluency-arcade/core/packs/index";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
-import { packVars } from "@fluency-arcade/web-ui/components/packVars.ts";
-import pen from "@fluency-arcade/web-ui/features/red-pen/penPicture.module.css";
 import { useRouter } from "next/navigation";
 import { type ReactNode, use } from "react";
 
@@ -15,13 +13,15 @@ import { useGameDifficulty } from "@/features/arcade/soloSettings";
 import { usePrefetchGameOverReads } from "@/features/coach/usePrefetchGameOverReads";
 import { useViewportHeight, viewportVars } from "@/lib/useViewportHeight";
 
+import { packVars } from "@fluency-arcade/web-ui/components/packVars.ts";
+import { PortalRoot } from "@fluency-arcade/web-ui/components/ui/PortalRoot.tsx";
+
 import {
   MenuScreenProvider,
   MenuSignIn,
   useMenuScreen,
 } from "../../components/MenuScreen";
 import { useScreenAccount } from "../../components/ScreenAccount";
-import { PortalRoot } from "../../components/ui/PortalRoot";
 import { PenChips } from "../arcade/GameChips";
 import { duelCoachGame } from "../duel/duelCoachGame";
 import { DuelModeBar } from "../duel/DuelModeBar";
@@ -34,6 +34,8 @@ import { RedPenBoard } from "./RedPenBoard";
 import { RedPenGameOver } from "./RedPenGameOver";
 import { RedPenScene, RedPenStrip } from "./RedPenScene";
 import { useRedPen } from "./useRedPen";
+
+import pen from "@fluency-arcade/web-ui/features/red-pen/penPicture.module.css";
 
 import styles from "../duel/game.module.css";
 import p from "./redPen.module.css";
