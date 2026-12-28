@@ -32,6 +32,7 @@ import kana from "@fluency-arcade/core/packs/ja-en/script.json";
 import japaneseWords from "@fluency-arcade/core/packs/ja-en/words.json";
 import hangul from "@fluency-arcade/core/packs/ko-en/script.json";
 import characters from "@fluency-arcade/core/packs/zh-en/script.json";
+import { bestScore } from "@fluency-arcade/server/schema";
 import { expect, type Locator, type Page, test } from "@playwright/test";
 import { createTranslator } from "next-intl";
 
@@ -43,7 +44,6 @@ import {
 } from "@fluency-arcade/web-ui/features/learn/learnPage.ts";
 
 import { FIT_STEPS_CHOICE } from "../src/lib/useFitText";
-import { bestScore } from "../src/server/schema";
 import { gapAnswers } from "./fixtures/answers";
 import { setChip } from "./fixtures/chips";
 import { fastForwardTo, gameOver, playToGameOver } from "./fixtures/duel";

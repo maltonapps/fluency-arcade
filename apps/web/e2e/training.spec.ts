@@ -7,10 +7,10 @@ import { en } from "@fluency-arcade/core/i18n/en";
 import { INTERFACE_LANG_CODES } from "@fluency-arcade/core/i18n/interfaceLangs";
 import gaps from "@fluency-arcade/core/packs/es-en/gaps.json";
 import { coursesFor, loadPack } from "@fluency-arcade/core/packs/index";
+import * as schema from "@fluency-arcade/server/schema";
 import { expect, type Locator, type Page } from "@playwright/test";
 import { eq } from "drizzle-orm";
 
-import * as schema from "../src/server/schema";
 import {
   answersTo,
   gapAnswers,

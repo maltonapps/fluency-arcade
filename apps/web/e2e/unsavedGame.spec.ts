@@ -1,9 +1,9 @@
 import { WORDBIES_ID } from "@fluency-arcade/core/config/game";
 import { en } from "@fluency-arcade/core/i18n/en";
+import { bestScore, duel } from "@fluency-arcade/server/schema";
 import { expect, type Page } from "@playwright/test";
 import { eq, inArray } from "drizzle-orm";
 
-import { bestScore, duel } from "../src/server/schema";
 import { targetFor } from "./fixtures/answers";
 import { fastForwardTo, gameOver } from "./fixtures/duel";
 import { expectHydrated } from "./fixtures/hydration";

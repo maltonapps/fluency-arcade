@@ -1,9 +1,9 @@
+import { premiumHref } from "@fluency-arcade/core/features/premium/premiumBack";
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 
 import type { ProgressSite } from "@fluency-arcade/web-ui/features/progress-page/progressSite.ts";
 
-import { premiumHref } from "../premium/premiumBack";
 import { practiceHref } from "./practiceHref";
 import { SwitchLink } from "./SwitchLink";
 

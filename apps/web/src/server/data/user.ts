@@ -6,16 +6,15 @@ import {
   type InterfaceLang,
   isInterfaceLang,
 } from "@fluency-arcade/core/i18n/interfaceLangs";
+import { getAuth } from "@fluency-arcade/server/auth";
+import { getDb } from "@fluency-arcade/server/db";
+import { nameInErrorReports } from "@fluency-arcade/server/errorReports";
+import { giveUsername } from "@fluency-arcade/server/features/account/usernameStore";
+import { account, user } from "@fluency-arcade/server/schema";
 import { eq } from "drizzle-orm";
 import { cacheLife, cacheTag } from "next/cache";
 import { headers } from "next/headers";
 import { cache } from "react";
-
-import { giveUsername } from "../../features/account/server/usernameStore";
-import { getAuth } from "../auth";
-import { getDb } from "../db";
-import { nameInErrorReports } from "../errorReports";
-import { account, user } from "../schema";
 
 import "server-only";
 

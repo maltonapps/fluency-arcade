@@ -2,9 +2,9 @@ import { randomInt, randomUUID } from "node:crypto";
 
 import { EMAIL_ACCOUNT_NAME } from "@fluency-arcade/core/features/account/emailPanel";
 import { en } from "@fluency-arcade/core/i18n/en";
+import * as schema from "@fluency-arcade/server/schema";
 import { expect, type Page } from "@playwright/test";
 
-import * as schema from "../src/server/schema";
 import { confirmLink, resetLink } from "./fixtures/email";
 import { test as guest } from "./fixtures/guest";
 import { expectHydrated } from "./fixtures/hydration";

@@ -1,9 +1,9 @@
+import { premiumOnSale } from "@fluency-arcade/server/features/premium/data/premium";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 
 import { OPERATOR, siteCopy } from "@/config/site";
 import { LegalScreen } from "@/features/legal/LegalScreen";
-import { premiumOnSale } from "@/features/premium/server/data/premium";
 
 import { PRIVACY_UPDATED } from "@fluency-arcade/web-ui/features/legal/legalDates.ts";
 import { PrivacyText } from "@fluency-arcade/web-ui/features/legal/privacy/PrivacyText.tsx";

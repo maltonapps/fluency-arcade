@@ -1,10 +1,10 @@
 import { randomUUID } from "node:crypto";
 
 import { en } from "@fluency-arcade/core/i18n/en";
+import * as schema from "@fluency-arcade/server/schema";
 import type { Page } from "@playwright/test";
 import { expect } from "@playwright/test";
 
-import * as schema from "../src/server/schema";
 import { PACK, test } from "./fixtures/guest";
 import { expectHydrated } from "./fixtures/hydration";
 import { test as signedIn, testDb } from "./fixtures/signedIn";

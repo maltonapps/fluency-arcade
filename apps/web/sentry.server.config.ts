@@ -1,7 +1,7 @@
+import { setUpErrorReports } from "@fluency-arcade/server/errorReports";
 import * as Sentry from "@sentry/nextjs";
 
 import { NODE_WARNING, SENTRY_OPTIONS } from "@/config/sentry";
-import { setUpErrorReports } from "@/server/errorReports";
 
 Sentry.init({
   ...SENTRY_OPTIONS,

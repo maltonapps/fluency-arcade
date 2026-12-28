@@ -8,6 +8,7 @@ import { useQuery } from "@tanstack/react-query";
 import { StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
+import { useWide } from "@/lib/WideScreen";
 import { colors, fonts } from "@/theme/theme";
 
 import { accountsQuery } from "./accountQueries";
@@ -27,7 +28,7 @@ import { useMethodActions } from "./useMethodActions";
  * per provider, LINKED with UNLINK (left out on the last method, so the
  * account keeps a way in), or LINK where this device can link it
  * (`LINKABLE`); then EMAIL with the address once the account has a
- * password. Names only: the app has no provider marks. Until the linked
+ * password. A desktop layout has each one's mark. Until the linked
  * methods are read, the rows show their names alone; if the read fails, a
  * line under them says so, with TRY AGAIN.
  */
@@ -83,13 +84,17 @@ export function SignInMethods({ email }: { email: string }) {
 
   return (
     <View style={styles.section}>
-      <Text accessibilityRole="header" style={styles.label}>
+      <Text
+        accessibilityRole="header"
+        style={[styles.label, useWide() && styles.wideLabel]}
+      >
         {t("account.signInMethods")}
       </Text>
       <View>
         {PROVIDERS.map((provider, i) => (
           <MethodRow
             key={provider}
+            method={provider}
             name={t(`account.providers.${provider}`).toUpperCase()}
             first={i === 0}
           >
@@ -98,6 +103,7 @@ export function SignInMethods({ email }: { email: string }) {
         ))}
         {linked.includes("credential") && (
           <MethodRow
+            method="credential"
             name={t("account.emailMethod")}
             detail={email}
             first={false}
@@ -122,4 +128,5 @@ const styles = StyleSheet.create({
     letterSpacing: 3,
     color: colors.muted,
   },
+  wideLabel: { fontSize: 10.4 },
 });

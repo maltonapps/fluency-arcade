@@ -37,17 +37,22 @@ export function SoundButton({
       aria-checked={on}
       onPress={toggle}
       {...KEEPS_FOCUS}
-      style={({ pressed }) => [
+      style={({ pressed, hovered }) => [
         styles.button,
         !frameless && styles.framed,
+        hovered && !frameless && styles.hovered,
         pressed && !frameless && styles.pressed,
       ]}
     >
-      {({ pressed }) => (
+      {({ pressed, hovered }) => (
         <Speaker
           on={on}
           color={
-            frameless ? (pressed ? glyph.pressed : glyph.color) : colors.board
+            frameless
+              ? pressed || hovered
+                ? glyph.pressed
+                : glyph.color
+              : colors.board
           }
           waveColor={glyph.wave}
         />
@@ -64,5 +69,7 @@ const styles = StyleSheet.create({
     minHeight: 44,
   },
   framed: { borderWidth: BORDER, borderColor: colors.line },
+  // The website's, under a mouse (`.cornerSound`).
+  hovered: { backgroundColor: "#3b335a" },
   pressed: { transform: [{ translateX: 2 }, { translateY: 2 }] },
 });

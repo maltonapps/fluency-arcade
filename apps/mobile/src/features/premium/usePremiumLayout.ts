@@ -1,6 +1,7 @@
-import { StyleSheet } from "react-native";
+import { StyleSheet, type TextStyle } from "react-native";
 
 import { useScreenSize } from "@/lib/useScreenSize";
+import { useWide } from "@/lib/WideScreen";
 import {
   BORDER,
   colors,
@@ -172,14 +173,58 @@ const sheet = (s: number) =>
 const PHONE = sheet(1);
 const TABLET = sheet(1.25);
 
-/** The premium screen's sizes for the device, and whether its two boards stand side by side: on a tablet on its side. */
+/** Where the website's desktop screen isn't the phone's: the page is drawn at the window's step (`Wide.zoomed`), so at its `--s: 1` sizes. */
+const wideSheet = (beside: boolean): typeof PHONE => {
+  const wide = StyleSheet.create({
+    board: { paddingHorizontal: 20, boxShadow: pixelShadow(8) },
+    feature: { gap: 18, paddingHorizontal: 4 },
+    panel: beside
+      ? { paddingTop: 24, paddingBottom: 20 }
+      : { paddingTop: 20, paddingBottom: 16 },
+    plansStacked: { gap: 14.4 },
+    plan: { paddingVertical: 16, paddingHorizontal: 13.6 },
+    bestValue: { top: -11, right: 6, paddingVertical: 3, paddingHorizontal: 7 },
+    bestValueText: { fontSize: 9, lineHeight: 12 },
+    action: { minHeight: 48, marginTop: 18, paddingHorizontal: 20 },
+    // Never one word alone on a second line, which React Native's styles can't ask for.
+    terms: { marginTop: 18, textWrap: "balance" } as TextStyle,
+    links: { marginTop: 12 },
+    planTitle: { marginBottom: 14 },
+    manage: { minHeight: 36, marginTop: 19 },
+  });
+  const sized = Object.entries(PHONE).map(([name, style]) => [
+    name,
+    [style, wide[name as keyof typeof wide]],
+  ]);
+
+  return Object.fromEntries(sized) as typeof PHONE;
+};
+
+const WIDE = wideSheet(true);
+const WIDE_UPRIGHT = wideSheet(false);
+
+/** The premium screen's sizes for the device, and whether its two boards stand side by side: on a tablet on its side, and a desktop. */
 export function usePremiumLayout() {
   const { width, height } = useScreenSize();
+  const wide = useWide();
+
+  if (wide) {
+    return {
+      styles: wide.upright ? WIDE_UPRIGHT : WIDE,
+      beside: !wide.upright,
+      // A line's tallest: on a narrow window its text wraps onto three.
+      wide: wide.upright ? 84 : wide.shortBar ? 92 : 76,
+      icon: 30,
+      crown: 36,
+    };
+  }
+
   const tablet = width >= TABLET_WIDTH;
 
   return {
     styles: tablet ? TABLET : PHONE,
     beside: tablet && width > height,
+    wide: null,
     icon: tablet ? 37.5 : 28,
     crown: tablet ? 45 : 36,
   };

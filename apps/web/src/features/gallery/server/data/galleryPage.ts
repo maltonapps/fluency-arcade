@@ -3,10 +3,10 @@ import {
   galleryTopics,
 } from "@fluency-arcade/core/features/gallery/galleryTopics";
 import { isPackId, loadPack } from "@fluency-arcade/core/packs/index";
+import { WORDBOOK_TAG } from "@fluency-arcade/server/cacheTags";
 import { cacheLife, cacheTag } from "next/cache";
 
 import { readLabelledItems } from "@/features/wordbook/server/labelledItems";
-import { WORDBOOK_TAG } from "@/server/cacheTags";
 import { signedInUserId } from "@/server/signedIn";
 
 import "server-only";

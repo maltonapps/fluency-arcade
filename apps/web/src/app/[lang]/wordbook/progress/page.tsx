@@ -1,4 +1,5 @@
 import { shownPackId } from "@fluency-arcade/core/features/language/packCookie";
+import { premiumHref } from "@fluency-arcade/core/features/premium/premiumBack";
 import { breakdownsOf } from "@fluency-arcade/core/features/progress-page/breakdown";
 import {
   offeredIds,
@@ -12,6 +13,7 @@ import {
 import { foundPack } from "@fluency-arcade/core/features/wordbook/findings";
 import { getPackShell, loadPack } from "@fluency-arcade/core/packs/index";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
+import { premiumOnSale } from "@fluency-arcade/server/features/premium/data/premium";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
@@ -20,8 +22,6 @@ import { Suspense } from "react";
 import { InScreen } from "@/components/InScreen";
 import { AreaFallback } from "@/components/ScreenFallbacks";
 import { readChosenPack } from "@/features/language/server/chosenPack";
-import { premiumHref } from "@/features/premium/premiumBack";
-import { premiumOnSale } from "@/features/premium/server/data/premium";
 import { loadStatsLock } from "@/features/premium/server/data/statsLockPage";
 import { ProgressScreen } from "@/features/progress-page/ProgressScreen";
 import { ProgressShell } from "@/features/progress-page/ProgressShell";

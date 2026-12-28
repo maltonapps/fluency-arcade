@@ -1,8 +1,10 @@
 import { useIsFocused } from "expo-router";
 import { useEffect, useEffectEvent } from "react";
 
-/** Where a key belongs to something else: typing, or an open dialog. */
-const OWNS_KEYS = 'input, textarea, select, [role="dialog"], [role="menu"]';
+/** Where a key belongs to something else: typing. */
+const OWNS_KEYS = "input, textarea, select";
+/** An open dialog or menu, which has the keys wherever the focus is: a click on its text leaves it on the page. */
+const OPEN = '[role="dialog"], [role="menu"]';
 /** Enter also belongs to the control that has focus. */
 const OWNS_ENTER = `${OWNS_KEYS}, button, a, [role="button"], [role="link"]`;
 
@@ -13,6 +15,7 @@ function ownedElsewhere(e: KeyboardEvent) {
     e.metaKey ||
     e.repeat ||
     e.defaultPrevented ||
+    document.querySelector(OPEN) !== null ||
     (e.target instanceof Element &&
       e.target.closest(e.key === "Enter" ? OWNS_ENTER : OWNS_KEYS) !== null)
   );

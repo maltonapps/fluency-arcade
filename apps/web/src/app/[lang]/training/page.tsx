@@ -10,6 +10,9 @@ import {
   trainingCard,
 } from "@fluency-arcade/core/features/training/trainingCards";
 import { loadPack } from "@fluency-arcade/core/packs/index";
+import { premiumOnSale } from "@fluency-arcade/server/features/premium/data/premium";
+import { trainingDeps } from "@fluency-arcade/server/features/training/data/training";
+import { trainingOf } from "@fluency-arcade/server/features/training/trainingOf";
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { connection } from "next/server";
@@ -19,9 +22,6 @@ import { Suspense } from "react";
 import { CourseScreen } from "@/components/CourseScreen";
 import { AreaFallback } from "@/components/ScreenFallbacks";
 import { AreaScreen } from "@/features/hub/AreaScreen";
-import { premiumOnSale } from "@/features/premium/server/data/premium";
-import { trainingDeps } from "@/features/training/server/data/training";
-import { trainingOf } from "@/features/training/server/trainingOf";
 import { TrainingBoard } from "@/features/training/TrainingBoard";
 import { TrainingRun } from "@/features/training/TrainingRun";
 import { TrainingSkeleton } from "@/features/training/TrainingSkeleton";

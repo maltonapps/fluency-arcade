@@ -1,4 +1,5 @@
-import { DEV_DATABASE_URL } from "../src/server/localProxy.ts";
+import { DEV_DATABASE_URL } from "@fluency-arcade/server/localProxy";
+
 import { hostOf } from "./migrate.mts";
 
 /** The Neon dev project's endpoint (README: Accounts), kept as a fallback for the local database. */

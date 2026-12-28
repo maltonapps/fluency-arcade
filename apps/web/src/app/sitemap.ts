@@ -1,6 +1,5 @@
+import { siteUrl } from "@fluency-arcade/server/config/deployment";
 import type { MetadataRoute } from "next";
-
-import { siteUrl } from "@/config/deployment";
 
 import { learnGamePaths } from "@fluency-arcade/web-ui/features/learn/learnGamePage.ts";
 import { learnPaths } from "@fluency-arcade/web-ui/features/learn/learnPage.ts";

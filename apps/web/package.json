@@ -27,8 +27,8 @@
     "db:reset:dev": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/dbResetDev.mts"
   },
   "dependencies": {
-    "@better-auth/expo": "^1.7.29",
     "@fluency-arcade/core": "workspace:*",
+    "@fluency-arcade/server": "workspace:*",
     "@fluency-arcade/web-ui": "workspace:*",
     "@neondatabase/serverless": "^1.2.1",
     "@sentry/nextjs": "^11.23.0",
@@ -43,10 +43,8 @@
     "radix-ui": "^1.8.1",
     "react": "19.3.0",
     "react-dom": "19.3.0",
-    "resend": "^6.43.0",
     "server-only": "^0.0.1",
     "sql.js": "1.17.0",
-    "use-intl": "^4.15.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {

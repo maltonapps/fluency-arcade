@@ -1,16 +1,15 @@
 /**
- * Shared by the scripts that run a local database (`src/server/localProxy.ts`): `pnpm db:up`,
- * `pnpm db:migrate` on a local URL, and `pnpm test:e2e`.
+ * Shared by the scripts that run a local database (`packages/server/src/localProxy.ts`): `pnpm db:up`,
+ * `pnpm db:migrate` on a local URL, `pnpm test:e2e` and `pnpm test:api`.
  */
 import { spawnSync } from "node:child_process";
 import { join } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
 
+import { routeToLocalProxy } from "@fluency-arcade/server/localProxy";
 import { neon } from "@neondatabase/serverless";
 import { drizzle } from "drizzle-orm/neon-http";
 import { migrate } from "drizzle-orm/neon-http/migrator";
-
-import { routeToLocalProxy } from "../src/server/localProxy.ts";
 
 const ROOT = join(import.meta.dirname, "..");
 

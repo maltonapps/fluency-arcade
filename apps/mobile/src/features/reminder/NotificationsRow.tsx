@@ -1,7 +1,9 @@
 import { useQuery } from "@tanstack/react-query";
+import { View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { SwitchRow } from "@/components/ui/SwitchRow";
+import { accountStyles } from "@/features/account/accountStyles";
 import { useSettings } from "@/features/settings/SettingsProvider";
 import { useInFlight } from "@/lib/useInFlight";
 
@@ -43,11 +45,14 @@ export function NotificationsRow() {
   };
 
   return (
-    <SwitchRow
-      name={t("account.reminder.title")}
-      // Not read yet, or the read failed: the setting alone.
-      value={reminder === "on" && allowed !== false}
-      onChange={(on) => void change(on)}
-    />
+    <>
+      <View style={accountStyles.rule} />
+      <SwitchRow
+        name={t("account.reminder.title")}
+        // Not read yet, or the read failed: the setting alone.
+        value={reminder === "on" && allowed !== false}
+        onChange={(on) => void change(on)}
+      />
+    </>
   );
 }

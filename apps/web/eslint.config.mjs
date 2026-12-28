@@ -5,14 +5,6 @@ import jsxA11y from "eslint-plugin-jsx-a11y";
 
 import { base, componentSizes, last, typed } from "../../eslint.config.mjs";
 
-/** The plain files outside the server folders that the API's code uses; the rule covers them too. */
-const API_SHARED = [
-  "src/config/deployment.ts",
-  "src/config/premium.ts",
-  "src/features/challenge-rating/challengeRating.ts",
-  "src/features/wordbook/itemTotals.ts",
-];
-
 /** The web app's lint rules: the shared ones, plus the Next.js, React and component rules. */
 export default defineConfig([
   ...nextVitals,
@@ -51,16 +43,6 @@ export default defineConfig([
       "react-hooks/immutability": "error",
       "react-hooks/static-components": "error",
     },
-  },
-  // The API's code runs without Next.js (docs/standards/react-and-nextjs.md section 10).
-  {
-    files: [
-      "src/app/api/**/*.ts",
-      "src/server/**/*.ts",
-      "src/features/*/server/**/*.ts",
-      ...API_SHARED,
-    ],
-    rules: { "standards/api-without-next": ["error", API_SHARED] },
   },
   // Server components by default (docs/standards/react-and-nextjs.md section 10): no "use client" in hooks, stores or helpers.
   {

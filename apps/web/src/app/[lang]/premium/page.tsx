@@ -1,3 +1,8 @@
+import { premiumBack } from "@fluency-arcade/core/features/premium/premiumBack";
+import {
+  premiumOnSale,
+  readPremium,
+} from "@fluency-arcade/server/features/premium/data/premium";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
@@ -7,15 +12,10 @@ import { Suspense } from "react";
 import { CourseScreen } from "@/components/CourseScreen";
 import { AreaFallback } from "@/components/ScreenFallbacks";
 import { AreaScreen } from "@/features/hub/AreaScreen";
-import { premiumBack } from "@/features/premium/premiumBack";
 import { PremiumBoards } from "@/features/premium/PremiumBoards";
 import { OfferAction } from "@/features/premium/PremiumButtons";
 import { PremiumOffer } from "@/features/premium/PremiumOffer";
 import { PremiumSkeleton } from "@/features/premium/PremiumSkeleton";
-import {
-  premiumOnSale,
-  readPremium,
-} from "@/features/premium/server/data/premium";
 import { YourPlan } from "@/features/premium/YourPlan";
 import { loadScreen } from "@/server/data/screen";
 

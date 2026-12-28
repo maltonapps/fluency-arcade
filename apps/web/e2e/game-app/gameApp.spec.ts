@@ -5,11 +5,11 @@ import {
   bestAddress,
   duelsAddress,
 } from "@fluency-arcade/core/lib/apiAddresses";
+import * as schema from "@fluency-arcade/server/schema";
 import { expect, type Page } from "@playwright/test";
 import { hashPassword } from "better-auth/crypto";
 import { eq } from "drizzle-orm";
 
-import * as schema from "../../src/server/schema";
 import { fastForwardTo } from "../fixtures/duel";
 import { test as guest } from "../fixtures/guest";
 import { dispatchIme, macKoreanCalls, replayIme } from "../fixtures/macKorean";

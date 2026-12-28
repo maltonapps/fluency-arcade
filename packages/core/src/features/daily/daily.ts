@@ -176,7 +176,7 @@ const daysBetween = (from: string, to: string) =>
  * again after a missed day, unchanged on a second completion the same day. A
  * daily sent late (#1476) can come before the last day: the day just before
  * the run adds one to it, any other changes nothing. `keepStreak` in the web
- * app's `src/server/duelWrite.ts` does the same in SQL.
+ * app's `packages/server/src/duelWrite.ts` does the same in SQL.
  */
 export function streakAfter(row: StreakRow | null, day: string): StreakRow {
   if (!row) {

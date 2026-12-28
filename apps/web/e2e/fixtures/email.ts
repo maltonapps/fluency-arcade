@@ -1,8 +1,8 @@
 import { RESET_PATH } from "@fluency-arcade/core/features/account/emailPanel";
+import * as schema from "@fluency-arcade/server/schema";
 import { createEmailVerificationToken } from "better-auth/api";
 import { and, desc, eq, like } from "drizzle-orm";
 
-import * as schema from "../../src/server/schema";
 import { secret, testDb } from "./signedIn";
 
 /**

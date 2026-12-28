@@ -1,4 +1,5 @@
 import { shownPackId } from "@fluency-arcade/core/features/language/packCookie";
+import { premiumHref } from "@fluency-arcade/core/features/premium/premiumBack";
 import {
   isPremiumLocked,
   shownScenes,
@@ -6,16 +7,15 @@ import {
 import type { StoryProgress } from "@fluency-arcade/core/features/story/storyRead";
 import { loadScenes } from "@fluency-arcade/core/packs/index";
 import type { Scene } from "@fluency-arcade/core/packs/types";
+import {
+  premiumOnSale,
+  readPremium,
+} from "@fluency-arcade/server/features/premium/data/premium";
 import { notFound, redirect } from "next/navigation";
 import { connection } from "next/server";
 
 import { getCurrentUser } from "../../../../server/data/user";
 import { readChosenPack } from "../../../language/server/chosenPack";
-import { premiumHref } from "../../../premium/premiumBack";
-import {
-  premiumOnSale,
-  readPremium,
-} from "../../../premium/server/data/premium";
 import { loadStoryProgress } from "./storyProgressPage";
 
 import "server-only";

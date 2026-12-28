@@ -11,7 +11,7 @@
     "SITE_URL": "https://www.fluencyarcade.com",
     // The game app, where PLAY leads.
     "PLAY_URL": "https://play.fluencyarcade.com",
-    // The API the signed-in pages read: today's site, until the API has its own app (#1520).
+    // The API the signed-in pages read: today's site, until the API's own app is live (ADR 0046).
     "API_URL": "https://www.fluencyarcade.com",
   },
   "env": {

@@ -1,10 +1,10 @@
 import { en } from "@fluency-arcade/core/i18n/en";
 import { breakdownAddress } from "@fluency-arcade/core/lib/apiAddresses";
 import { WORD_TYPES } from "@fluency-arcade/core/packs/wordTypes";
+import * as schema from "@fluency-arcade/server/schema";
 import { expect, type Page } from "@playwright/test";
 import { eq } from "drizzle-orm";
 
-import * as schema from "../../src/server/schema";
 import { PACK, test as guest } from "../fixtures/guest";
 import { right, seedHistory, WORDS, wrong } from "../fixtures/history";
 import { expectHydrated } from "../fixtures/hydration";

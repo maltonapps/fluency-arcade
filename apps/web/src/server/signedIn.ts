@@ -1,6 +1,5 @@
+import { currentUserId } from "@fluency-arcade/server/auth";
 import { headers } from "next/headers";
-
-import { currentUserId } from "./auth";
 
 import "server-only";
 

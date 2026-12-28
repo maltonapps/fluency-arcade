@@ -1,12 +1,12 @@
 import { hasMadeUp } from "@fluency-arcade/core/packs/index";
+import { WORDBOOK_TAG } from "@fluency-arcade/server/cacheTags";
+import { readHasPlayed } from "@fluency-arcade/server/features/level-check/data/hasPlayed";
 import { cacheLife, cacheTag } from "next/cache";
 import { cookies } from "next/headers";
 
 import { LEVEL_CHECK_COOKIE } from "@/features/level-check/levelCheckCookie";
 
-import { WORDBOOK_TAG } from "../../../../server/cacheTags";
 import { getCurrentUser } from "../../../../server/data/user";
-import { readHasPlayed } from "./hasPlayed";
 
 import "server-only";
 
