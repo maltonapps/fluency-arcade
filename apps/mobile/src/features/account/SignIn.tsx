@@ -72,7 +72,8 @@ function Or() {
  * brands' rules, so they are the screen's only controls not in pixel style.
  * On a desktop layout it is the website's sign-in dialog, in the middle of the
  * window under BACK, with the first button focused and arrows between them.
- * Once the session is in, the protected routes open the first screen.
+ * Once the session is in, the protected routes open the first screen, or in a
+ * browser the page asked for.
  */
 export function SignIn() {
   const t = useTranslations();

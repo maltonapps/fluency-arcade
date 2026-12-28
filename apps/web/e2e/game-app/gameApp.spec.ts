@@ -1,5 +1,3 @@
-import { randomUUID } from "node:crypto";
-
 import { en } from "@fluency-arcade/core/i18n/en";
 import {
   bestAddress,
@@ -7,14 +5,13 @@ import {
 } from "@fluency-arcade/core/lib/apiAddresses";
 import * as schema from "@fluency-arcade/server/schema";
 import { expect, type Page } from "@playwright/test";
-import { hashPassword } from "better-auth/crypto";
 import { eq } from "drizzle-orm";
 
 import { fastForwardTo } from "../fixtures/duel";
 import { test as guest } from "../fixtures/guest";
 import { dispatchIme, macKoreanCalls, replayIme } from "../fixtures/macKorean";
 import {
-  PLAYER_NAME,
+  newPasswordPlayer,
   signInNewPlayer,
   test as signedIn,
   testDb,
@@ -48,11 +45,12 @@ const words = (page: Page) => page.locator("[lang='ko'] > div > div");
 const accuracy = (page: Page, n: number) =>
   page.getByRole("img", { name: t("race.accuracyAria", { n }) });
 
-/** The text's first sentence, word by word: a run goes to word history only once it has a whole one. */
-async function firstSentence(page: Page) {
+/** The text's first `count` sentences, word by word. */
+async function sentences(page: Page, count: number) {
   const shown = await words(page).allInnerTexts();
+  const ends = shown.flatMap((word, i) => (/[.?!]$/.test(word) ? [i + 1] : []));
 
-  return shown.slice(0, shown.findIndex((word) => /[.?!]$/.test(word)) + 1);
+  return shown.slice(0, ends.at(count - 1));
 }
 
 /** Opens Avalanche run from its PLAY link and starts it with Enter, as START has the focus; ends at GO. */
@@ -101,20 +99,7 @@ guest.describe("signed out", () => {
   guest(
     "a PLAY link asks for a sign-in, then opens its game, and the session is only in the cookie",
     async ({ page, context }) => {
-      const id = randomUUID();
-      const email = `${id}@e2e.invalid`;
-      const password = "first-pass-1";
-
-      await testDb
-        .insert(schema.user)
-        .values({ id, name: PLAYER_NAME, email, emailVerified: true });
-      await testDb.insert(schema.account).values({
-        id: randomUUID(),
-        accountId: id,
-        providerId: "credential",
-        userId: id,
-        password: await hashPassword(password),
-      });
+      const { email, password } = await newPasswordPlayer();
 
       await page.goto(PLAY_LINK);
       await page.getByLabel(en.account.email.email).fill(email);
@@ -151,7 +136,8 @@ signedIn.describe("signed in", () => {
       await expect.poll(() => loadedFonts(page)).toContain(PIXEL_FONT);
       await watchForWrong(page);
 
-      const [first, second, ...rest] = await firstSentence(page);
+      // A run goes to word history only once a whole gap sentence is typed, and a few hold two sentences.
+      const [first, second, ...rest] = await sentences(page, 2);
 
       // Muted mid-run: the click leaves the cursor in the box.
       await page.getByRole("switch", { name: en.sound.buttonAria }).click();
@@ -254,7 +240,8 @@ signedIn.describe("signed in", () => {
       await play(page);
       await expect(page.getByText(t("race.best", { n: 77 }))).toBeVisible();
 
-      for (const word of await firstSentence(page)) {
+      // A run goes to word history only once a whole gap sentence is typed, and a few hold two sentences.
+      for (const word of await sentences(page, 2)) {
         await box(page).pressSequentially(`${word} `);
       }
 

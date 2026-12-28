@@ -3,7 +3,7 @@ import { StyleSheet, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { PixelArt } from "@/components/ui/PixelArt";
-import { MenuRow } from "@/features/account/MenuRows";
+import { MenuRow } from "@/features/account/MenuRow";
 import { colors } from "@/theme/theme";
 
 /** The web's 7 × 6 envelope (`EnvelopeIcon`): its outline, and the paper in the accent colour. */

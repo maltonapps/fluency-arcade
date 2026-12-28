@@ -10,8 +10,10 @@ import { StatusBar } from "expo-status-bar";
 import { type ReactNode, Suspense, useEffect, useState } from "react";
 import { AppState } from "react-native";
 
+import { useAskedPage } from "@/features/account/askedPage";
 import { authClient } from "@/features/account/authClient";
 import { sessionKnown } from "@/features/account/sessionKnown";
+import { useSessionWait } from "@/features/account/sessionWait";
 import { useAccountReads } from "@/features/account/useAccountReads";
 import { signedOutScreen } from "@/features/level-check/firstScreen";
 import { OfflinePlayProvider } from "@/features/offline-play/OfflinePlayProvider";
@@ -68,10 +70,13 @@ function Ready() {
  * send a player to the screens they may see as the session changes, and
  * drop the others from the back stack, so signing out can't go back to the
  * hub and signing in leaves no language step behind it. A new screen goes
- * in the signed-in list. The stack is always drawn, as Expo Router's
+ * in the signed-in list. On a phone the stack is always drawn, as Expo Router's
  * authentication guide does: only the splash waits, for the session stored
  * on the phone or, with none, the server's first answer (`sessionKnown`), so
- * a later read (the app back in front) never redraws the screens.
+ * a later read (the app back in front) never redraws the screens. A browser
+ * has no splash, so there the stack itself waits for that first answer
+ * (`useSessionWait`), and a sign-in goes back to the page asked for
+ * (`useAskedPage`).
  *
  * Every way back (the on-screen BACK, the swipe from the left edge,
  * Android's back button) pops one screen. Screens with a game running turn
@@ -83,6 +88,9 @@ function Screens() {
   const signedIn = data != null;
   const { packId } = useSettings();
   const userId = data?.user.id;
+  const known = sessionKnown({ data, isPending });
+  const drawn = useSessionWait(known);
+  const askedPage = useAskedPage(signedIn);
   const readsReady = useAccountReads(userId);
 
   // No session with an error is a failed read (offline), not signed out.
@@ -96,13 +104,13 @@ function Screens() {
     reportAccount(userId);
   }, [userId]);
 
-  if (!readsReady) {
+  if (!readsReady || !drawn) {
     return null;
   }
 
   return (
     <OfflinePlayProvider key={userId} accountId={userId}>
-      {sessionKnown({ data, isPending }) && <Ready />}
+      {known && <Ready />}
       <Stack
         screenOptions={{
           headerShown: false,
@@ -139,7 +147,7 @@ function Screens() {
             options={GAME}
           />
         </Stack.Protected>
-        <Stack.Protected guard={!signedIn}>
+        <Stack.Protected guard={!signedIn} redirectTo={askedPage}>
           <Stack.Screen name="start" />
           <Stack.Screen name="sign-in" />
         </Stack.Protected>

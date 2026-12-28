@@ -5,6 +5,7 @@ import { Speaker } from "@/features/sound/Speaker";
 import { useSoundToggle } from "@/features/sound/useSoundToggle";
 import { colors, fonts } from "@/theme/theme";
 
+import { MENU_ROLES } from "./menuRoles";
 import { menuStyles } from "./menuStyles";
 
 /**
@@ -18,7 +19,7 @@ export function SoundMenuRow() {
 
   return (
     <Pressable
-      accessibilityRole="switch"
+      accessibilityRole={MENU_ROLES.setting}
       accessibilityLabel={t("sound.menu")}
       aria-checked={on}
       onPress={toggle}

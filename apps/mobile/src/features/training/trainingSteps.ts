@@ -15,14 +15,14 @@ export type AppTraining = Training<PlacedSet>;
 export type AppTrainingView = TrainingView<PlacedSet>;
 
 /**
- * The hub's TRAINING card; null for none, as long as premium isn't known to
- * be on sale (ADR 0040). `today` is undefined until it is read, or offline.
+ * The hub's TRAINING card; null for none, while premium isn't on sale
+ * (ADR 0040). `today` is undefined until it is read, or offline.
  */
 export function trainingCardState(
-  premium: Premium | undefined,
+  premium: Premium,
   today: TrainingToday | undefined,
 ): "still" | "done" | "locked" | "ready" | null {
-  if (!premium?.onSale) {
+  if (!premium.onSale) {
     return null;
   }
 

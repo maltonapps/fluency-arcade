@@ -481,7 +481,7 @@ export const en = {
     /** Avalanche run's best on its ARCADE tile, where the number stands where the other tiles have theirs: the unit alone. */
     bestUnit: "WPM",
     /** Under the cards on a desktop. */
-    keys: "<k>1–7</k> open a game · <k>← → ↑ ↓</k> move · <k>ENTER</k> opens it.",
+    keys: "<k>1–{n}</k> open a game · <k>← → ↑ ↓</k> move · <k>ENTER</k> opens it.",
   },
   /** A game's settings on its ready screen (#823, round 64 look E): one chip per setting under START. */
   readyChips: {

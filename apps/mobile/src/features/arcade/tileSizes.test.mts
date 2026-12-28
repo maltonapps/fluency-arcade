@@ -22,6 +22,8 @@ const SCREENS = [
   [820, 2, 3],
 ] as const;
 
+const PHONE_NAME = { size: 15, track: 1 };
+
 const near = (a: number, b: number) => Math.abs(a - b) < 1e-6;
 
 describe("tileSizes", () => {
@@ -84,9 +86,49 @@ describe("tileSizes", () => {
   });
 });
 
+describe("tileSizes on a desktop", () => {
+  const desktop = (inside: number, upright = false) =>
+    tileSizes({
+      width: 0,
+      scale: 1,
+      fontScale: 1,
+      wide: { inside, upright },
+    });
+
+  it("fits four across, as wide as the website's", () => {
+    // 223.9 and 275.9 in a browser.
+    assert.ok(Math.abs(desktop(944).tile - 223.9) <= 1);
+    assert.ok(Math.abs(desktop(1152).tile - 275.9) <= 1);
+    assert.equal(desktop(944).across, 4);
+  });
+
+  it("fits three across on an upright tablet", () => {
+    // 226.8 on screen at 768 wide, where the step is 1.15.
+    assert.equal(desktop(612, true).across, 3);
+    assert.ok(Math.abs(desktop(612, true).tile * 1.15 - 226.8) < 2);
+  });
+
+  it("fills the tile with its picture, as the website does", () => {
+    const { art, room } = desktop(944);
+
+    assert.equal(art.width, room);
+    assert.equal(art.height, (room * 72) / 128);
+  });
+
+  it("puts BEST on its own line in a tile too narrow for both", () => {
+    assert.equal(desktop(944).stacked, false);
+    assert.equal(desktop(700).stacked, true);
+  });
+
+  it("sets a name bigger than a phone's", () => {
+    assert.equal(nameSize("Red pen", desktop(944)), 16);
+    assert.equal(nameSize("Red pen", desktop(612, true)), 15);
+  });
+});
+
 describe("nameSize", () => {
   it("keeps a name that fits at its full size", () => {
-    const plain = { fontScale: 1, trackScale: 1 };
+    const plain = { fontScale: 1, trackScale: 1, name: PHONE_NAME };
 
     assert.equal(nameSize("Avalanche run", { room: 152, ...plain }), 15);
     assert.equal(nameSize("Lawinenlauf", { room: 117, ...plain }), 15);
@@ -97,6 +139,7 @@ describe("nameSize", () => {
       room: 137,
       fontScale: 1,
       trackScale: 1,
+      name: PHONE_NAME,
     });
 
     assert.ok(size < 15 && 15 * (size * 0.6 + 1) <= 137);
@@ -108,13 +151,23 @@ describe("nameSize", () => {
       scale: 3.375,
       fontScale: 2,
     });
-    const size = nameSize("Lawinenlauf", { room: 117, fontScale, trackScale });
+    const size = nameSize("Lawinenlauf", {
+      room: 117,
+      fontScale,
+      trackScale,
+      name: PHONE_NAME,
+    });
 
     assert.ok(size < 15 && 11 * (size * 0.6 * 1.3 + 2) <= 117);
   });
 
   it("never draws a name under 11", () => {
-    const small = { room: 60, fontScale: 1.25, trackScale: 1.25 };
+    const small = {
+      room: 60,
+      fontScale: 1.25,
+      trackScale: 1.25,
+      name: PHONE_NAME,
+    };
 
     assert.equal(nameSize("Buchstabensuppe", small) * 1.25, 11);
   });

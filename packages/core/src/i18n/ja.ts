@@ -407,7 +407,7 @@ export const ja = {
     needsSound: "音が必要です",
     best: "ベスト",
     bestUnit: "WPM",
-    keys: "<k>1–7</k> でゲームを開く・<k>← → ↑ ↓</k> で移動・<k>ENTER</k> で開く。",
+    keys: "<k>1–{n}</k> でゲームを開く・<k>← → ↑ ↓</k> で移動・<k>ENTER</k> で開く。",
   },
   readyChips: {
     label: "設定",

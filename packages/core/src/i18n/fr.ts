@@ -414,7 +414,7 @@ export const fr = {
     needsSound: "Il faut du son",
     best: "MEILLEUR",
     bestUnit: "MPM",
-    keys: "<k>1–7</k> ouvrent un jeu · <k>← → ↑ ↓</k> déplacer · <k>ENTRÉE</k> l'ouvre.",
+    keys: "<k>1–{n}</k> ouvrent un jeu · <k>← → ↑ ↓</k> déplacer · <k>ENTRÉE</k> l'ouvre.",
   },
   readyChips: {
     label: "Réglages",

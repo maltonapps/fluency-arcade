@@ -399,7 +399,7 @@ export const pl = {
     needsSound: "Wymaga dźwięku",
     best: "REKORD",
     bestUnit: "SŁÓW/MIN",
-    keys: "<k>1–7</k> otwiera grę · <k>← → ↑ ↓</k> przesuwa · <k>ENTER</k> ją otwiera.",
+    keys: "<k>1–{n}</k> otwiera grę · <k>← → ↑ ↓</k> przesuwa · <k>ENTER</k> ją otwiera.",
   },
   readyChips: {
     label: "Ustawienia",
