@@ -27,7 +27,9 @@ try {
   await waitForDatabase(DEV_DATABASE_URL);
 } catch (error) {
   console.error(error);
-  fail("The development database started but doesn't answer.");
+  fail(
+    "The development database started but doesn't answer. Something else may be using port 4445 (lsof -nP -iTCP:4445): stop it, then run pnpm db:down and pnpm db:up.",
+  );
 }
 
 console.log(`✓ The development database is up at ${hostOf(DEV_DATABASE_URL)}`);

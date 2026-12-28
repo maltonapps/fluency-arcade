@@ -49,11 +49,13 @@ if (localProxyEndpoint(url)) {
   } catch (error) {
     console.error(error);
     fail(
-      "The migration failed. If the database isn't running, start it with pnpm db:up; if a migration stopped halfway, pnpm db:reset:dev says how to start again.",
+      "The migration failed. Run it again first: another worktree may have been migrating. If the database isn't running, start it with pnpm db:up; if a migration stopped halfway, pnpm db:reset:dev says how to start again.",
     );
   }
 
-  console.log("✓ The local database has every migration");
+  console.log(
+    "✓ Applied every migration newer than the last one this database had run",
+  );
   process.exit(0);
 }
 
