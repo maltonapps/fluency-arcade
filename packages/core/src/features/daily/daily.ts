@@ -3,6 +3,7 @@
  * streak. Both apps and the server read them here, so they can't count
  * different runs. The day's set and its rounds are in `./dailySet.ts`.
  */
+import { DAILY_ITEMS } from "../../config/game.ts";
 import type { DuelState } from "../../game/duel.ts";
 import type { LanguagePack } from "../../packs/types.ts";
 import { dailyItems } from "./dailySet.ts";
@@ -114,6 +115,11 @@ export interface DailyRunCheck {
 /** The minigame a daily challenge is played as: its meaning picked from four. */
 const DAILY_MINIGAME = "multiple-choice";
 
+/** Whether the duel is played as a daily is: the daily's minigame, every round target to base. */
+const isDailyQuiz = (run: DailyRunCheck): boolean =>
+  run.minigameId === DAILY_MINIGAME &&
+  run.promptKinds.every((kind) => kind === "toBase");
+
 /** Whether the duel is the daily quiz, every round target to base, asked over the day's set in order as far as it got. */
 export function isDailyRun(
   run: DailyRunCheck,
@@ -123,16 +129,26 @@ export function isDailyRun(
   const set = dailyItems(pack, day);
 
   return (
-    run.minigameId === DAILY_MINIGAME &&
-    run.promptKinds.every((kind) => kind === "toBase") &&
+    isDailyQuiz(run) &&
     run.itemIds.length <= set.length &&
     run.itemIds.every((id, i) => id === set[i].id)
   );
 }
 
 /**
- * The day a valid daily run counts for: only when it was dealt `today` and
- * asked every item, win or lose. A run that crossed midnight is plain history.
+ * Whether a duel sent late (#1476) can be a daily run. Words added to the
+ * pack since it was played change the set of past days too, so its items
+ * aren't compared with the set: only that they could be one, none twice.
+ */
+export const isLateDailyRun = (run: DailyRunCheck): boolean =>
+  isDailyQuiz(run) &&
+  run.itemIds.length <= DAILY_ITEMS &&
+  new Set(run.itemIds).size === run.itemIds.length;
+
+/**
+ * The day a valid daily run counts for: only when it was dealt `today`, the
+ * UTC day it ended on, and asked every item, win or lose. A run that crossed
+ * midnight is plain history.
  */
 export function completedDay(
   run: DailyRunCheck & { day: string },
@@ -151,21 +167,29 @@ export interface StreakRow {
   current: number;
 }
 
+/** Whole days from `from` to `to`, negative when `to` is the earlier one. */
+const daysBetween = (from: string, to: string) =>
+  (Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / DAY_MS;
+
 /**
- * The streak after completing `today`: unchanged on a second completion the
- * same day, one more after yesterday, otherwise starting again at 1. The
- * upsert in `src/server/history.ts` does the same in SQL.
+ * The streak after completing `day`: one more the day after the last one, 1
+ * again after a missed day, unchanged on a second completion the same day. A
+ * daily sent late (#1476) can come before the last day: the day just before
+ * the run adds one to it, any other changes nothing. `keepStreak` in the web
+ * app's `src/server/duelWrite.ts` does the same in SQL.
  */
-export function streakAfter(row: StreakRow | null, today: string): number {
+export function streakAfter(row: StreakRow | null, day: string): StreakRow {
   if (!row) {
-    return 1;
+    return { lastDay: day, current: 1 };
   }
 
-  if (row.lastDay === today) {
-    return row.current;
+  const ahead = daysBetween(row.lastDay, day);
+
+  if (ahead > 0) {
+    return { lastDay: day, current: ahead === 1 ? row.current + 1 : 1 };
   }
 
-  return row.lastDay === dayBefore(today) ? row.current + 1 : 1;
+  return ahead === -row.current ? { ...row, current: row.current + 1 } : row;
 }
 
 /** The streak to show on `today`: still alive if completed today or yesterday, else 0. */

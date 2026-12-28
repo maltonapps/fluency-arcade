@@ -333,7 +333,7 @@ One reason's words in a **daily training**, each asked once in one game, with no
 _Avoid_: Round, block, exercise
 
 **Streak**:
-The run of consecutive UTC days an account has completed the daily challenge in one language pack, kept per pack in the `daily_streak` table. Completing the day after the last one adds 1, a missed day starts again at 1, and a second completion the same day changes nothing.
+The run of consecutive UTC days an account has completed the daily challenge in one language pack, kept per pack in the `daily_streak` table. Completing the day after the last one adds 1, a missed day starts again at 1, and a second completion the same day changes nothing. A day sent late (played offline) adds 1 when it is the day just before the run began, and otherwise never changes a run that ends later.
 _Avoid_: Daily count
 
 **Daily reminder**:
