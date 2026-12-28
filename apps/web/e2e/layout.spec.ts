@@ -1741,6 +1741,8 @@ signedIn(
       ],
       pack,
     );
+    // Locked without premium (#1435).
+    await givePremium(player.id);
     await openProgress(page);
 
     const part = page.getByRole("group", {
