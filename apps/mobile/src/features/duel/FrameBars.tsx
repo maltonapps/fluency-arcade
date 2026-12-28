@@ -82,7 +82,7 @@ export function ModeBar({
           </>
         )}
       </Pressable>
-      <SoundButton frameless />
+      <SoundButton frameless px={(16 * s) / 7} />
     </View>
   );
 }

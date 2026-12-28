@@ -12,15 +12,18 @@ import { colors, fonts } from "@/theme/theme";
 export function NotSaved({
   save,
   onRetry,
+  start = false,
 }: {
   save: SavedGame["save"];
   onRetry: () => void;
+  /** Set from the left, in a desktop's row (`ScoreRow`). */
+  start?: boolean;
 }) {
   const t = useTranslations();
 
   return (
     isUnsaved({ save }) && (
-      <View style={styles.row}>
+      <View style={[styles.row, start && styles.start]}>
         <Text style={styles.text}>{t("gameNotSaved")}</Text>
         <PixelButton
           variant="quiet"
@@ -47,6 +50,7 @@ const styles = StyleSheet.create({
     rowGap: 8,
     marginTop: 4,
   },
+  start: { justifyContent: "flex-start" },
   text: {
     flexShrink: 1,
     fontFamily: fonts.words,
