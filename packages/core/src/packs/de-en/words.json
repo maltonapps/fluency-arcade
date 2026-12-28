@@ -14281,5 +14281,357 @@
     "tier": 2,
     "topics": ["travel", "town"],
     "wordType": "noun"
+  },
+  {
+    "id": "der-mitarbeiter.employee",
+    "kind": "word",
+    "target": "der Mitarbeiter",
+    "base": [
+      "employee",
+      "staff member",
+      "co-worker"
+    ],
+    "tier": 2,
+    "topics": [
+      "work"
+    ],
+    "wordType": "noun"
+  },
+  {
+    "id": "die-bewerbung.job-application",
+    "kind": "word",
+    "target": "die Bewerbung",
+    "base": [
+      "job application"
+    ],
+    "tier": 2,
+    "topics": [
+      "work"
+    ],
+    "wordType": "noun"
+  },
+  {
+    "id": "sich-bewerben.to-apply-for-a-job",
+    "kind": "word",
+    "target": "sich bewerben",
+    "base": [
+      "to apply (for a job)"
+    ],
+    "tier": 2,
+    "topics": [
+      "work"
+    ],
+    "wordType": "verb"
+  },
+  {
+    "id": "kündigen.to-resign",
+    "kind": "word",
+    "target": "kündigen",
+    "base": [
+      "to resign",
+      "to quit (a job)",
+      "to cancel (a contract)"
+    ],
+    "tier": 2,
+    "topics": [
+      "work"
+    ],
+    "wordType": "verb"
+  },
+  {
+    "id": "die-rente.pension",
+    "kind": "word",
+    "target": "die Rente",
+    "base": [
+      "pension",
+      "retirement pay"
+    ],
+    "tier": 2,
+    "topics": [
+      "work"
+    ],
+    "wordType": "noun"
+  },
+  {
+    "id": "arbeitslos.unemployed",
+    "kind": "word",
+    "target": "arbeitslos",
+    "base": [
+      "unemployed",
+      "out of work"
+    ],
+    "tier": 2,
+    "topics": [
+      "work"
+    ],
+    "wordType": "adjective"
+  },
+  {
+    "id": "das-projekt.project",
+    "kind": "word",
+    "target": "das Projekt",
+    "base": [
+      "project (at work or school)"
+    ],
+    "tier": 2,
+    "topics": [
+      "work"
+    ],
+    "wordType": "noun"
+  },
+  {
+    "id": "das-dokument.document",
+    "kind": "word",
+    "target": "das Dokument",
+    "base": [
+      "document (paper or file)"
+    ],
+    "tier": 2,
+    "topics": [
+      "work"
+    ],
+    "wordType": "noun"
+  },
+  {
+    "id": "die-unterschrift.signature",
+    "kind": "word",
+    "target": "die Unterschrift",
+    "base": [
+      "signature"
+    ],
+    "tier": 2,
+    "topics": [
+      "work"
+    ],
+    "wordType": "noun"
+  },
+  {
+    "id": "die-abteilung.department",
+    "kind": "word",
+    "target": "die Abteilung",
+    "base": [
+      "department (in a company)"
+    ],
+    "tier": 2,
+    "topics": [
+      "work"
+    ],
+    "wordType": "noun"
+  },
+  {
+    "id": "der-drucker.printer",
+    "kind": "word",
+    "target": "der Drucker",
+    "base": [
+      "printer (machine)"
+    ],
+    "tier": 2,
+    "topics": [
+      "work"
+    ],
+    "wordType": "noun"
+  },
+  {
+    "id": "die-fabrik.factory",
+    "kind": "word",
+    "target": "die Fabrik",
+    "base": [
+      "factory"
+    ],
+    "tier": 2,
+    "topics": [
+      "work",
+      "town"
+    ],
+    "wordType": "noun"
+  },
+  {
+    "id": "die-steuer.tax",
+    "kind": "word",
+    "target": "die Steuer",
+    "base": [
+      "tax"
+    ],
+    "tier": 3,
+    "topics": [
+      "work"
+    ],
+    "wordType": "noun"
+  },
+  {
+    "id": "verantwortlich.responsible",
+    "kind": "word",
+    "target": "verantwortlich",
+    "base": [
+      "responsible (in charge)"
+    ],
+    "tier": 3,
+    "topics": [
+      "work"
+    ],
+    "wordType": "adjective"
+  },
+  {
+    "id": "das-alter.age",
+    "kind": "word",
+    "target": "das Alter",
+    "base": [
+      "age (how old someone is)"
+    ],
+    "tier": 2,
+    "topics": [
+      "people"
+    ],
+    "wordType": "noun"
+  },
+  {
+    "id": "die-mama.mum",
+    "kind": "word",
+    "target": "die Mama",
+    "base": [
+      "mum",
+      "mom",
+      "mummy"
+    ],
+    "tier": 1,
+    "topics": [
+      "people"
+    ],
+    "wordType": "noun"
+  },
+  {
+    "id": "der-papa.dad",
+    "kind": "word",
+    "target": "der Papa",
+    "base": [
+      "dad",
+      "daddy"
+    ],
+    "tier": 1,
+    "topics": [
+      "people"
+    ],
+    "wordType": "noun"
+  },
+  {
+    "id": "der-verwandte.relative",
+    "kind": "word",
+    "target": "der Verwandte",
+    "base": [
+      "relative",
+      "male relative"
+    ],
+    "tier": 2,
+    "topics": [
+      "people"
+    ],
+    "wordType": "noun"
+  },
+  {
+    "id": "der-fingernagel.fingernail",
+    "kind": "word",
+    "target": "der Fingernagel",
+    "base": [
+      "fingernail"
+    ],
+    "tier": 2,
+    "topics": [
+      "body"
+    ],
+    "wordType": "noun"
+  },
+  {
+    "id": "der-schinken.ham",
+    "kind": "word",
+    "target": "der Schinken",
+    "base": [
+      "ham"
+    ],
+    "tier": 2,
+    "topics": [
+      "food"
+    ],
+    "wordType": "noun"
+  },
+  {
+    "id": "die-traube.grape",
+    "kind": "word",
+    "target": "die Traube",
+    "base": [
+      "grape",
+      "bunch of grapes"
+    ],
+    "tier": 2,
+    "topics": [
+      "food"
+    ],
+    "wordType": "noun"
+  },
+  {
+    "id": "das-regal.shelf",
+    "kind": "word",
+    "target": "das Regal",
+    "base": [
+      "shelf (in a room or shop)",
+      "shelving unit"
+    ],
+    "tier": 2,
+    "topics": [
+      "home",
+      "shopping"
+    ],
+    "wordType": "noun"
+  },
+  {
+    "id": "der-knopf.button-on-clothes",
+    "kind": "word",
+    "target": "der Knopf",
+    "base": [
+      "button (on clothes)"
+    ],
+    "tier": 2,
+    "topics": [
+      "shopping"
+    ],
+    "wordType": "noun"
+  },
+  {
+    "id": "der-stau.traffic-jam",
+    "kind": "word",
+    "target": "der Stau",
+    "base": [
+      "traffic jam"
+    ],
+    "tier": 2,
+    "topics": [
+      "travel"
+    ],
+    "wordType": "noun"
+  },
+  {
+    "id": "der-führerschein.driving-licence",
+    "kind": "word",
+    "target": "der Führerschein",
+    "base": [
+      "driving licence"
+    ],
+    "tier": 2,
+    "topics": [
+      "travel"
+    ],
+    "wordType": "noun"
+  },
+  {
+    "id": "der-zoll.customs",
+    "kind": "word",
+    "target": "der Zoll",
+    "base": [
+      "customs (at the border)"
+    ],
+    "tier": 3,
+    "topics": [
+      "travel"
+    ],
+    "wordType": "noun"
   }
 ]

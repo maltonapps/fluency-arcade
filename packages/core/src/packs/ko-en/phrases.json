@@ -705,5 +705,33 @@
     "target": "어디에서 핸드폰을 충전할 수 있어요?",
     "base": ["Where can I charge my phone?"],
     "tier": 2
+  },
+  {
+    "id": "phrase.could-you-write-it-down",
+    "kind": "phrase",
+    "target": "적어 주시겠어요?",
+    "base": [
+      "Could you write it down, please?",
+      "Could you write that down?"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "phrase.leave-luggage-here",
+    "kind": "phrase",
+    "target": "여기에 짐을 맡겨도 돼요?",
+    "base": [
+      "Can I leave my luggage here?"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "phrase.what-time-breakfast",
+    "kind": "phrase",
+    "target": "아침 식사는 몇 시예요?",
+    "base": [
+      "What time is breakfast?"
+    ],
+    "tier": 2
   }
 ]

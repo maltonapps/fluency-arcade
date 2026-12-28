@@ -7008,5 +7008,193 @@
     "answer": "치과 의사",
     "options": ["치과 의사", "판사", "소방관"],
     "topics": ["body", "work"]
+  },
+  {
+    "id": "gap.lightning-struck-last-night",
+    "kind": "gap",
+    "tests": "번개.lightning",
+    "sentence": "어젯밤에 ___가 쳤어요.",
+    "translation": "Lightning struck last night.",
+    "answer": "번개",
+    "options": [
+      "번개",
+      "바지",
+      "의자"
+    ],
+    "topics": [
+      "nature"
+    ]
+  },
+  {
+    "id": "gap.built-sand-castle-on-beach",
+    "kind": "gap",
+    "tests": "모래.sand",
+    "sentence": "해변에서 ___로 성을 만들었어요.",
+    "translation": "I built a castle out of sand on the beach.",
+    "answer": "모래",
+    "options": [
+      "모래",
+      "우유",
+      "커피"
+    ],
+    "topics": [
+      "travel",
+      "nature"
+    ],
+    "orders": [
+      "성을 해변에서 모래로 만들었어요."
+    ]
+  },
+  {
+    "id": "gap.carried-backpack-on-trip",
+    "kind": "gap",
+    "tests": "배낭.backpack",
+    "sentence": "여행할 때 ___을 멨어요.",
+    "translation": "I carried a backpack on the trip.",
+    "answer": "배낭",
+    "options": [
+      "배낭",
+      "책상",
+      "신문"
+    ],
+    "topics": [
+      "travel"
+    ]
+  },
+  {
+    "id": "gap.kids-zoo-saw-giraffe",
+    "kind": "gap",
+    "tests": "동물원.zoo",
+    "sentence": "아이들과 ___에 가서 기린을 봤어요.",
+    "translation": "I went to the zoo with the kids and saw a giraffe.",
+    "answer": "동물원",
+    "options": [
+      "동물원",
+      "은행",
+      "병원"
+    ],
+    "topics": [
+      "town"
+    ]
+  },
+  {
+    "id": "gap.sent-parcel-post-office",
+    "kind": "gap",
+    "tests": "소포.parcel",
+    "sentence": "우체국에서 ___를 부쳤어요.",
+    "translation": "I mailed a parcel at the post office.",
+    "answer": "소포",
+    "options": [
+      "소포",
+      "바다",
+      "나비"
+    ],
+    "topics": [
+      "town"
+    ],
+    "orders": [
+      "소포를 우체국에서 부쳤어요."
+    ]
+  },
+  {
+    "id": "gap.put-coin-in-machine",
+    "kind": "gap",
+    "tests": "동전.coin",
+    "sentence": "자판기에 ___을 넣었어요.",
+    "translation": "I put a coin in the vending machine.",
+    "answer": "동전",
+    "options": [
+      "동전",
+      "사람",
+      "손님"
+    ],
+    "topics": [
+      "shopping",
+      "town"
+    ]
+  },
+  {
+    "id": "gap.exchanged-business-cards",
+    "kind": "gap",
+    "tests": "명함.business-card",
+    "sentence": "처음 만난 사람과 ___을 교환했어요.",
+    "translation": "I exchanged business cards with someone I had just met.",
+    "answer": "명함",
+    "options": [
+      "명함",
+      "점심",
+      "구름"
+    ],
+    "topics": [
+      "work"
+    ],
+    "orders": [
+      "명함을 처음 만난 사람과 교환했어요."
+    ]
+  },
+  {
+    "id": "gap.must-write-report-by-tomorrow",
+    "kind": "gap",
+    "tests": "보고서.report",
+    "sentence": "내일까지 ___를 써야 해요.",
+    "translation": "I have to write the report by tomorrow.",
+    "answer": "보고서",
+    "options": [
+      "보고서",
+      "구두",
+      "나비"
+    ],
+    "topics": [
+      "work"
+    ]
+  },
+  {
+    "id": "gap.signed-the-contract",
+    "kind": "gap",
+    "tests": "서명.signature",
+    "sentence": "계약서에 ___을 했어요.",
+    "translation": "I signed the contract.",
+    "answer": "서명",
+    "options": [
+      "서명",
+      "운동",
+      "식당"
+    ],
+    "topics": [
+      "work"
+    ]
+  },
+  {
+    "id": "gap.fell-knee-hurts",
+    "kind": "gap",
+    "tests": "무릎.knee",
+    "sentence": "넘어져서 ___이 아파요.",
+    "translation": "I fell, so my knee hurts.",
+    "answer": "무릎",
+    "options": [
+      "무릎",
+      "책상",
+      "음식"
+    ],
+    "topics": [
+      "body"
+    ]
+  },
+  {
+    "id": "gap.heavy-bag-shoulder-hurts",
+    "kind": "gap",
+    "tests": "어깨.shoulder",
+    "sentence": "가방이 무거워서 ___가 아파요.",
+    "translation": "The bag is heavy, so my shoulder hurts.",
+    "answer": "어깨",
+    "options": [
+      "어깨",
+      "바지",
+      "구두"
+    ],
+    "topics": [
+      "body",
+      "travel"
+    ]
   }
 ]
