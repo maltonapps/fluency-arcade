@@ -876,5 +876,252 @@
         ]
       }
     ]
+  },
+  "pharmacy": {
+    "name": "In der Apotheke",
+    "lines": [
+      {
+        "base": "Guten Tag. Was tut Ihnen weh?",
+        "breakdown": [
+          {
+            "base": "Guten Tag"
+          },
+          {
+            "base": "Was"
+          },
+          {
+            "base": "tut Ihnen weh"
+          }
+        ]
+      },
+      {
+        "base": "Mein Hals tut weh und ich habe Husten.",
+        "breakdown": [
+          {
+            "base": "Mein Hals"
+          },
+          {
+            "base": "tut weh"
+          },
+          {
+            "base": "und"
+          },
+          {
+            "base": "ich habe Husten"
+          }
+        ]
+      },
+      {
+        "base": "Haben Sie Fieber?",
+        "breakdown": [
+          {
+            "base": "Haben Sie"
+          },
+          {
+            "base": "Fieber",
+            "note": "Im Englischen steht vor fever ein a"
+          }
+        ]
+      },
+      {
+        "base": "Nein, aber mein Kopf tut ein bisschen weh.",
+        "breakdown": [
+          {
+            "base": "Nein"
+          },
+          {
+            "base": "aber"
+          },
+          {
+            "base": "mein Kopf"
+          },
+          {
+            "base": "tut weh"
+          },
+          {
+            "base": "ein bisschen"
+          }
+        ]
+      },
+      {
+        "base": "Nehmen Sie dieses Medikament dreimal täglich.",
+        "breakdown": [
+          {
+            "base": "Nehmen Sie"
+          },
+          {
+            "base": "dieses Medikament"
+          },
+          {
+            "base": "dreimal"
+          },
+          {
+            "base": "täglich",
+            "note": "Im Englischen heißt a day „pro Tag“"
+          }
+        ]
+      },
+      {
+        "base": "Vor oder nach dem Essen?",
+        "breakdown": [
+          {
+            "base": "Vor"
+          },
+          {
+            "base": "oder"
+          },
+          {
+            "base": "nach dem Essen"
+          }
+        ]
+      },
+      {
+        "base": "Nach dem Essen, mit einem Glas Wasser.",
+        "breakdown": [
+          {
+            "base": "Nach dem Essen"
+          },
+          {
+            "base": "mit"
+          },
+          {
+            "base": "einem Glas Wasser"
+          }
+        ]
+      },
+      {
+        "base": "Gut. Wie viel kostet das Medikament?",
+        "breakdown": [
+          {
+            "base": "Gut"
+          },
+          {
+            "base": "Wie viel"
+          },
+          {
+            "base": "kostet das Medikament"
+          }
+        ]
+      }
+    ]
+  },
+  "clothes-shop": {
+    "name": "Im Bekleidungsgeschäft",
+    "lines": [
+      {
+        "base": "Guten Tag! Kann ich Ihnen helfen?",
+        "breakdown": [
+          {
+            "base": "Guten Tag"
+          },
+          {
+            "base": "Kann ich"
+          },
+          {
+            "base": "Ihnen helfen"
+          }
+        ]
+      },
+      {
+        "base": "Ja, ich suche ein blaues Hemd.",
+        "breakdown": [
+          {
+            "base": "Ja"
+          },
+          {
+            "base": "ich suche"
+          },
+          {
+            "base": "ein blaues Hemd"
+          }
+        ]
+      },
+      {
+        "base": "Welche Größe tragen Sie?",
+        "breakdown": [
+          {
+            "base": "Welche Größe"
+          },
+          {
+            "base": "tragen Sie",
+            "note": "Im Englischen fragt man nach der Größe mit wear („tragen“)"
+          }
+        ]
+      },
+      {
+        "base": "Ich glaube, M. Kann ich es anprobieren?",
+        "breakdown": [
+          {
+            "base": "M",
+            "note": "Im Englischen ist a medium die Größe M"
+          },
+          {
+            "base": "Ich glaube"
+          },
+          {
+            "base": "Kann ich"
+          },
+          {
+            "base": "es anprobieren"
+          }
+        ]
+      },
+      {
+        "base": "Natürlich. Die Umkleidekabinen sind dort.",
+        "breakdown": [
+          {
+            "base": "Natürlich"
+          },
+          {
+            "base": "Die Umkleidekabinen"
+          },
+          {
+            "base": "sind dort"
+          }
+        ]
+      },
+      {
+        "base": "Es ist zu klein. Haben Sie eine größere Größe?",
+        "breakdown": [
+          {
+            "base": "Es ist zu klein"
+          },
+          {
+            "base": "Haben Sie"
+          },
+          {
+            "base": "eine größere Größe"
+          }
+        ]
+      },
+      {
+        "base": "Ja, bitte sehr. Probieren Sie dieses an.",
+        "breakdown": [
+          {
+            "base": "Ja"
+          },
+          {
+            "base": "bitte sehr"
+          },
+          {
+            "base": "Probieren Sie dieses an"
+          }
+        ]
+      },
+      {
+        "base": "Perfekt! Ich nehme es. Wie viel kostet es?",
+        "breakdown": [
+          {
+            "base": "Perfekt"
+          },
+          {
+            "base": "Ich nehme es"
+          },
+          {
+            "base": "Wie viel kostet es"
+          }
+        ]
+      }
+    ]
   }
 }

@@ -1836,5 +1836,691 @@
         ]
       }
     ]
+  },
+  {
+    "id": "pharmacy",
+    "name": "At the pharmacy",
+    "target": "In der Apotheke",
+    "icon": "cross",
+    "premium": true,
+    "lines": [
+      {
+        "speaker": "staff",
+        "target": "Guten Tag. Was fehlt Ihnen?",
+        "base": "Hello. What's wrong?",
+        "items": [
+          {
+            "id": "was.what",
+            "form": "Was"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Guten Tag",
+            "base": "hello",
+            "note": "Literally “good day”"
+          },
+          {
+            "text": "Was",
+            "base": "what"
+          },
+          {
+            "text": "fehlt Ihnen",
+            "base": "is wrong with you",
+            "note": "fehlen is “to be missing”: literally “what is missing to you?”",
+            "grammar": "grammar.dative"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Mir tut der Hals weh und ich habe Husten.",
+        "base": "My throat hurts and I have a cough.",
+        "accepted": [
+          "Ich habe Husten und mir tut der Hals weh.",
+          "Ich habe Husten, und mein Hals tut weh."
+        ],
+        "items": [
+          {
+            "id": "der-hals.neck",
+            "form": "Hals"
+          },
+          {
+            "id": "haben.to-have",
+            "form": "habe"
+          },
+          {
+            "id": "der-husten.cough",
+            "form": "Husten"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Mir tut",
+            "base": "it hurts me",
+            "note": "weh tun is “to hurt”; mir (to me) says who feels it",
+            "grammar": "grammar.dative"
+          },
+          {
+            "text": "der Hals",
+            "base": "my throat",
+            "note": "German says “the throat”, as mir already says whose",
+            "grammar": "grammar.definite-article"
+          },
+          {
+            "text": "weh",
+            "base": "pain"
+          },
+          {
+            "text": "und",
+            "base": "and"
+          },
+          {
+            "text": "ich habe",
+            "base": "I have",
+            "grammar": "grammar.haben"
+          },
+          {
+            "text": "Husten",
+            "base": "a cough",
+            "note": "No article: ich habe Husten"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Haben Sie Fieber?",
+        "base": "Do you have a fever?",
+        "items": [
+          {
+            "id": "haben.to-have",
+            "form": "Haben"
+          },
+          {
+            "id": "das-fieber.fever",
+            "form": "Fieber"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Haben Sie",
+            "base": "do you have",
+            "note": "The polite (Sie) form",
+            "grammar": "grammar.haben"
+          },
+          {
+            "text": "Fieber",
+            "base": "a fever",
+            "note": "No article: Fieber haben"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Nein, aber mein Kopf tut ein bisschen weh.",
+        "base": "No, but my head hurts a little.",
+        "accepted": [
+          "Nein, aber ich habe ein bisschen Kopfschmerzen.",
+          "Nein, aber mir tut der Kopf ein bisschen weh."
+        ],
+        "items": [
+          {
+            "id": "nein.no",
+            "form": "Nein"
+          },
+          {
+            "id": "aber.but"
+          },
+          {
+            "id": "der-kopf.head",
+            "form": "Kopf"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Nein",
+            "base": "no"
+          },
+          {
+            "text": "aber",
+            "base": "but"
+          },
+          {
+            "text": "mein Kopf",
+            "base": "my head",
+            "grammar": "grammar.possessive"
+          },
+          {
+            "text": "tut",
+            "base": "hurts",
+            "note": "weh tun is “to hurt”: tut and weh are split in the sentence",
+            "grammar": "grammar.separable"
+          },
+          {
+            "text": "ein bisschen",
+            "base": "a little"
+          },
+          {
+            "text": "weh",
+            "base": "(hurt)",
+            "note": "The second half of weh tun"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Nehmen Sie dreimal täglich eine Tablette.",
+        "base": "Take one pill three times a day.",
+        "items": [
+          {
+            "id": "nehmen.to-take",
+            "form": "Nehmen"
+          },
+          {
+            "id": "die-tablette.pill",
+            "form": "Tablette"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Nehmen Sie",
+            "base": "take",
+            "note": "The polite (Sie) command: verb first, then Sie"
+          },
+          {
+            "text": "dreimal",
+            "base": "three times"
+          },
+          {
+            "text": "täglich",
+            "base": "a day",
+            "note": "täglich means “daily”"
+          },
+          {
+            "text": "eine Tablette",
+            "base": "one pill",
+            "grammar": "grammar.indefinite-article"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Vor oder nach dem Essen?",
+        "base": "Before or after the meal?",
+        "accepted": [
+          "Vor dem Essen oder danach?",
+          "Vor dem Essen oder nach dem Essen?"
+        ],
+        "items": [
+          {
+            "id": "vor.in-front-of",
+            "form": "Vor"
+          },
+          {
+            "id": "oder.or"
+          },
+          {
+            "id": "nach.after"
+          },
+          {
+            "id": "das-essen.food",
+            "form": "Essen"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Vor",
+            "base": "before"
+          },
+          {
+            "text": "oder",
+            "base": "or"
+          },
+          {
+            "text": "nach dem Essen",
+            "base": "after the meal",
+            "note": "nach takes the dative: dem Essen",
+            "grammar": "grammar.prep-dative"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Nach dem Essen, mit einem Glas Wasser.",
+        "base": "After the meal, with a glass of water.",
+        "items": [
+          {
+            "id": "nach.after",
+            "form": "Nach"
+          },
+          {
+            "id": "das-essen.food",
+            "form": "Essen"
+          },
+          {
+            "id": "mit.with"
+          },
+          {
+            "id": "das-glas.glass",
+            "form": "Glas"
+          },
+          {
+            "id": "das-wasser.water",
+            "form": "Wasser"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Nach dem Essen",
+            "base": "after the meal",
+            "grammar": "grammar.prep-dative"
+          },
+          {
+            "text": "mit einem Glas",
+            "base": "with a glass",
+            "note": "mit takes the dative: einem Glas",
+            "grammar": "grammar.prep-dative"
+          },
+          {
+            "text": "Wasser",
+            "base": "water",
+            "note": "No “of” in German: ein Glas Wasser"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Gut. Wie viel kostet das Medikament?",
+        "base": "Good. How much does the medicine cost?",
+        "accepted": [
+          "Gut. Was kostet das Medikament?",
+          "Gut. Wie viel kostet die Medizin?"
+        ],
+        "items": [
+          {
+            "id": "gut.good",
+            "form": "Gut"
+          },
+          {
+            "id": "viel.much"
+          },
+          {
+            "id": "kosten.to-cost",
+            "form": "kostet"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Gut",
+            "base": "good"
+          },
+          {
+            "text": "Wie viel",
+            "base": "how much"
+          },
+          {
+            "text": "kostet",
+            "base": "does it cost",
+            "note": "From kosten “to cost”"
+          },
+          {
+            "text": "das Medikament",
+            "base": "the medicine",
+            "grammar": "grammar.definite-article"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "clothes-shop",
+    "name": "At the clothes shop",
+    "target": "Im Bekleidungsgeschäft",
+    "icon": "shirt",
+    "premium": true,
+    "lines": [
+      {
+        "speaker": "staff",
+        "target": "Guten Tag! Kann ich Ihnen helfen?",
+        "base": "Hello! Can I help you?",
+        "items": [
+          {
+            "id": "können.to-be-able-to",
+            "form": "Kann"
+          },
+          {
+            "id": "ich.i",
+            "form": "ich"
+          },
+          {
+            "id": "helfen.to-help",
+            "form": "helfen"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Guten Tag",
+            "base": "hello",
+            "note": "Literally “good day”"
+          },
+          {
+            "text": "Kann ich",
+            "base": "can I",
+            "note": "From können “can”: the verb comes first in a question",
+            "grammar": "grammar.modal"
+          },
+          {
+            "text": "Ihnen",
+            "base": "you",
+            "note": "helfen takes the dative: Ihnen",
+            "grammar": "grammar.dative"
+          },
+          {
+            "text": "helfen",
+            "base": "help"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Ja, ich suche ein blaues Hemd.",
+        "base": "Yes, I'm looking for a blue shirt.",
+        "items": [
+          {
+            "id": "ja.yes",
+            "form": "Ja"
+          },
+          {
+            "id": "ich.i",
+            "form": "ich"
+          },
+          {
+            "id": "suchen.to-look-for",
+            "form": "suche"
+          },
+          {
+            "id": "blau.blue",
+            "form": "blaues"
+          },
+          {
+            "id": "das-hemd.shirt",
+            "form": "Hemd"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Ja",
+            "base": "yes"
+          },
+          {
+            "text": "ich suche",
+            "base": "I'm looking for",
+            "note": "suchen “to look for”",
+            "grammar": "grammar.present"
+          },
+          {
+            "text": "ein blaues Hemd",
+            "base": "a blue shirt",
+            "note": "blau gets -es before das Hemd",
+            "grammar": "grammar.adjective-endings"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Welche Größe haben Sie?",
+        "base": "What size are you?",
+        "items": [
+          {
+            "id": "welcher.which",
+            "form": "Welche"
+          },
+          {
+            "id": "die-größe.size",
+            "form": "Größe"
+          },
+          {
+            "id": "haben.to-have",
+            "form": "haben"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Welche",
+            "base": "which"
+          },
+          {
+            "text": "Größe",
+            "base": "size"
+          },
+          {
+            "text": "haben Sie",
+            "base": "do you have",
+            "note": "German asks “which size do you have?”",
+            "grammar": "grammar.haben"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Ich glaube, Größe M. Kann ich es anprobieren?",
+        "base": "I think size M. Can I try it on?",
+        "accepted": [
+          "Ich glaube, M. Kann ich es anprobieren?",
+          "Ich glaube, Größe M. Kann ich das anprobieren?"
+        ],
+        "items": [
+          {
+            "id": "die-größe.size",
+            "form": "Größe"
+          },
+          {
+            "id": "können.to-be-able-to",
+            "form": "Kann"
+          },
+          {
+            "id": "anprobieren.to-try-on",
+            "form": "anprobieren"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Ich glaube",
+            "base": "I think",
+            "note": "glauben “to believe” is used for “I think”"
+          },
+          {
+            "text": "Größe M",
+            "base": "size M"
+          },
+          {
+            "text": "Kann ich",
+            "base": "can I",
+            "note": "From können “can”",
+            "grammar": "grammar.modal"
+          },
+          {
+            "text": "es",
+            "base": "it"
+          },
+          {
+            "text": "anprobieren",
+            "base": "try on",
+            "note": "anprobieren “to try on” is a separable verb",
+            "grammar": "grammar.separable"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Natürlich. Die Umkleidekabine ist dort.",
+        "base": "Of course. The fitting room is over there.",
+        "items": [
+          {
+            "id": "natürlich.of-course",
+            "form": "Natürlich"
+          },
+          {
+            "id": "die-umkleidekabine.fitting-room",
+            "form": "Umkleidekabine"
+          },
+          {
+            "id": "dort.there",
+            "form": "dort"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Natürlich",
+            "base": "of course"
+          },
+          {
+            "text": "Die Umkleidekabine",
+            "base": "the fitting room",
+            "grammar": "grammar.definite-article"
+          },
+          {
+            "text": "ist",
+            "base": "is",
+            "grammar": "grammar.sein"
+          },
+          {
+            "text": "dort",
+            "base": "over there"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Es ist zu klein. Haben Sie das eine Nummer größer?",
+        "base": "It's too small. Do you have it one size bigger?",
+        "accepted": [
+          "Es ist zu klein. Haben Sie es eine Nummer größer?"
+        ],
+        "items": [
+          {
+            "id": "zu.too",
+            "form": "zu"
+          },
+          {
+            "id": "klein.small",
+            "form": "klein"
+          },
+          {
+            "id": "haben.to-have",
+            "form": "Haben"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Es ist",
+            "base": "it is",
+            "grammar": "grammar.sein"
+          },
+          {
+            "text": "zu klein",
+            "base": "too small",
+            "note": "zu before an adjective means “too”"
+          },
+          {
+            "text": "Haben Sie",
+            "base": "do you have",
+            "grammar": "grammar.haben"
+          },
+          {
+            "text": "das",
+            "base": "this one"
+          },
+          {
+            "text": "eine Nummer größer",
+            "base": "one size bigger",
+            "note": "Nummer is the word for a clothes size step; größer is “bigger”"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Ja, hier, bitte. Probieren Sie das an.",
+        "base": "Yes, here you are. Try this one on.",
+        "items": [
+          {
+            "id": "hier.here",
+            "form": "hier"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Ja",
+            "base": "yes"
+          },
+          {
+            "text": "hier, bitte",
+            "base": "here you are",
+            "note": "Said when you hand something over"
+          },
+          {
+            "text": "Probieren Sie",
+            "base": "try",
+            "note": "The polite (Sie) command of anprobieren"
+          },
+          {
+            "text": "das",
+            "base": "this one"
+          },
+          {
+            "text": "an",
+            "base": "on",
+            "note": "an belongs to Probieren: anprobieren is split",
+            "grammar": "grammar.separable"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Perfekt! Das nehme ich. Wie viel kostet es?",
+        "base": "It's perfect! I'll take it. How much is it?",
+        "accepted": [
+          "Perfekt! Ich nehme es. Wie viel kostet es?",
+          "Perfekt! Das nehme ich. Was kostet es?"
+        ],
+        "items": [
+          {
+            "id": "perfekt.perfect",
+            "form": "Perfekt"
+          },
+          {
+            "id": "nehmen.to-take",
+            "form": "nehme"
+          },
+          {
+            "id": "viel.much"
+          },
+          {
+            "id": "kosten.to-cost",
+            "form": "kostet"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Perfekt",
+            "base": "perfect"
+          },
+          {
+            "text": "Das nehme ich",
+            "base": "I'll take it",
+            "note": "Das first puts the thing you decide on in front"
+          },
+          {
+            "text": "Wie viel",
+            "base": "how much"
+          },
+          {
+            "text": "kostet es",
+            "base": "does it cost",
+            "note": "From kosten “to cost”"
+          }
+        ]
+      }
+    ]
   }
 ]

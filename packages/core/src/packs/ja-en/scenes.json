@@ -1602,5 +1602,890 @@
         ]
       }
     ]
+  },
+  {
+    "id": "pharmacy",
+    "name": "At the pharmacy",
+    "target": "薬局で",
+    "icon": "cross",
+    "premium": true,
+    "lines": [
+      {
+        "speaker": "staff",
+        "target": "いらっしゃいませ。どこが痛いですか？",
+        "base": "Welcome. Where does it hurt?",
+        "tiles": [
+          "いらっしゃいませ。",
+          "どこ",
+          "が",
+          "痛い",
+          "です",
+          "か？"
+        ],
+        "items": [
+          {
+            "id": "いらっしゃいませ.welcome-shop"
+          },
+          {
+            "id": "どこ.where"
+          },
+          {
+            "id": "痛い.painful",
+            "form": "痛い"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "いらっしゃいませ",
+            "base": "welcome",
+            "note": "What a shop says to a customer"
+          },
+          {
+            "text": "どこ",
+            "base": "where"
+          },
+          {
+            "text": "が",
+            "base": "(subject)",
+            "grammar": "grammar.wa-ga"
+          },
+          {
+            "text": "痛いですか",
+            "base": "does it hurt",
+            "note": "痛い “painful” + です + か makes a polite question",
+            "grammar": "grammar.desu"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "喉が痛くて、咳が出ます。",
+        "base": "My throat hurts and I have a cough.",
+        "accepted": [
+          "咳が出て、喉が痛いです。",
+          "喉が痛いです。それから、咳が出ます。",
+          "のどがいたくて、せきがでます。"
+        ],
+        "tiles": [
+          "喉",
+          "が",
+          "痛く",
+          "て、",
+          "咳",
+          "が",
+          "出ます。"
+        ],
+        "items": [
+          {
+            "id": "喉.throat"
+          },
+          {
+            "id": "痛い.painful",
+            "form": "痛く"
+          },
+          {
+            "id": "咳.cough"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "喉",
+            "base": "throat"
+          },
+          {
+            "text": "が",
+            "base": "(subject)",
+            "grammar": "grammar.wa-ga"
+          },
+          {
+            "text": "痛くて",
+            "base": "hurts, and",
+            "note": "痛い becomes 痛くて to join it to the next part",
+            "grammar": "grammar.adjectives"
+          },
+          {
+            "text": "咳",
+            "base": "cough"
+          },
+          {
+            "text": "が",
+            "base": "(subject)",
+            "grammar": "grammar.wa-ga"
+          },
+          {
+            "text": "出ます",
+            "base": "comes out",
+            "note": "咳が出る is “to have a cough”",
+            "grammar": "grammar.masu"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "熱はありますか？",
+        "base": "Do you have a fever?",
+        "tiles": [
+          "熱",
+          "は",
+          "あり",
+          "ます",
+          "か？"
+        ],
+        "items": [
+          {
+            "id": "熱.fever"
+          },
+          {
+            "id": "ある.to-be-things",
+            "form": "あり"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "熱",
+            "base": "fever"
+          },
+          {
+            "text": "は",
+            "base": "(topic)",
+            "grammar": "grammar.wa-ga"
+          },
+          {
+            "text": "ありますか",
+            "base": "do you have",
+            "note": "ある “to be (things)” also means “to have”",
+            "grammar": "grammar.masu"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "いいえ、でも少し頭が痛いです。",
+        "base": "No, but my head hurts a little.",
+        "accepted": [
+          "いいえ、でも頭が少し痛いです。",
+          "いいえ、でもすこしあたまがいたいです。"
+        ],
+        "tiles": [
+          "いいえ、",
+          "でも",
+          "少し",
+          "頭",
+          "が",
+          "痛い",
+          "です。"
+        ],
+        "items": [
+          {
+            "id": "いいえ.no"
+          },
+          {
+            "id": "でも.but"
+          },
+          {
+            "id": "少し.a-little"
+          },
+          {
+            "id": "頭.head"
+          },
+          {
+            "id": "痛い.painful",
+            "form": "痛い"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "いいえ",
+            "base": "no"
+          },
+          {
+            "text": "でも",
+            "base": "but"
+          },
+          {
+            "text": "少し",
+            "base": "a little"
+          },
+          {
+            "text": "頭",
+            "base": "head"
+          },
+          {
+            "text": "が",
+            "base": "(subject)",
+            "grammar": "grammar.wa-ga"
+          },
+          {
+            "text": "痛いです",
+            "base": "it hurts",
+            "grammar": "grammar.desu"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "この薬を一日三回飲んでください。",
+        "base": "Take this medicine three times a day.",
+        "tiles": [
+          "この",
+          "薬",
+          "を",
+          "一日",
+          "三回",
+          "飲ん",
+          "で",
+          "ください。"
+        ],
+        "items": [
+          {
+            "id": "薬.medicine"
+          },
+          {
+            "id": "三.three-number",
+            "form": "三"
+          },
+          {
+            "id": "飲む.to-drink",
+            "form": "飲ん"
+          },
+          {
+            "id": "ください.please-give-me"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "この",
+            "base": "this"
+          },
+          {
+            "text": "薬",
+            "base": "medicine"
+          },
+          {
+            "text": "を",
+            "base": "(object)",
+            "grammar": "grammar.wo"
+          },
+          {
+            "text": "一日",
+            "base": "a day"
+          },
+          {
+            "text": "三回",
+            "base": "three times",
+            "note": "回 counts how many times"
+          },
+          {
+            "text": "飲んでください",
+            "base": "please take",
+            "note": "飲む “to drink” is also used for taking medicine; て-form + ください asks politely",
+            "grammar": "grammar.te-form"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "ご飯の前ですか、後ですか？",
+        "base": "Is it before or after a meal?",
+        "accepted": [
+          "ご飯の前に飲みますか、後に飲みますか？",
+          "ごはんのまえですか、あとですか？"
+        ],
+        "tiles": [
+          "ご飯",
+          "の",
+          "前",
+          "ですか、",
+          "後",
+          "ですか？"
+        ],
+        "items": [
+          {
+            "id": "ご飯.rice-cooked"
+          },
+          {
+            "id": "前.front"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "ご飯",
+            "base": "meal",
+            "note": "ご飯 is “cooked rice” and also “a meal”"
+          },
+          {
+            "text": "の",
+            "base": "of",
+            "grammar": "grammar.no"
+          },
+          {
+            "text": "前",
+            "base": "before"
+          },
+          {
+            "text": "ですか",
+            "base": "is it",
+            "grammar": "grammar.desu"
+          },
+          {
+            "text": "後",
+            "base": "after"
+          },
+          {
+            "text": "ですか",
+            "base": "is it"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "ご飯の後に、コップ一杯の水で飲んでください。",
+        "base": "After a meal, with a glass of water.",
+        "tiles": [
+          "ご飯",
+          "の",
+          "後",
+          "に、",
+          "コップ",
+          "一杯",
+          "の",
+          "水",
+          "で",
+          "飲ん",
+          "で",
+          "ください。"
+        ],
+        "items": [
+          {
+            "id": "ご飯.rice-cooked"
+          },
+          {
+            "id": "コップ.glass-for-drinking"
+          },
+          {
+            "id": "水.water"
+          },
+          {
+            "id": "飲む.to-drink",
+            "form": "飲ん"
+          },
+          {
+            "id": "ください.please-give-me"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "ご飯の後に",
+            "base": "after a meal"
+          },
+          {
+            "text": "コップ",
+            "base": "glass"
+          },
+          {
+            "text": "一杯",
+            "base": "one full",
+            "note": "杯 counts glassfuls and cups"
+          },
+          {
+            "text": "の",
+            "base": "of",
+            "grammar": "grammar.no"
+          },
+          {
+            "text": "水",
+            "base": "water"
+          },
+          {
+            "text": "で",
+            "base": "with",
+            "note": "で shows what you use",
+            "grammar": "grammar.de"
+          },
+          {
+            "text": "飲んでください",
+            "base": "please take",
+            "grammar": "grammar.te-form"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "分かりました。この薬はいくらですか？",
+        "base": "Understood. How much is this medicine?",
+        "accepted": [
+          "分かりました。いくらですか？",
+          "わかりました。このくすりはいくらですか？"
+        ],
+        "tiles": [
+          "分かり",
+          "まし",
+          "た。",
+          "この",
+          "薬",
+          "は",
+          "いくら",
+          "です",
+          "か？"
+        ],
+        "items": [
+          {
+            "id": "分かる.to-understand",
+            "form": "分かり"
+          },
+          {
+            "id": "薬.medicine"
+          },
+          {
+            "id": "いくら.how-much-price"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "分かりました",
+            "base": "understood",
+            "note": "分かる “to understand” in the past: ～ました",
+            "grammar": "grammar.mashita"
+          },
+          {
+            "text": "この",
+            "base": "this"
+          },
+          {
+            "text": "薬",
+            "base": "medicine"
+          },
+          {
+            "text": "は",
+            "base": "(topic)",
+            "grammar": "grammar.wa-ga"
+          },
+          {
+            "text": "いくらですか",
+            "base": "how much is it",
+            "note": "いくら asks a price",
+            "grammar": "grammar.desu"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "clothes-shop",
+    "name": "At the clothes shop",
+    "target": "服屋で",
+    "icon": "shirt",
+    "premium": true,
+    "lines": [
+      {
+        "speaker": "staff",
+        "target": "いらっしゃいませ。何かお探しですか？",
+        "base": "Welcome. Are you looking for something?",
+        "tiles": [
+          "いらっしゃいませ。",
+          "何",
+          "か",
+          "お",
+          "探し",
+          "です",
+          "か？"
+        ],
+        "items": [
+          {
+            "id": "いらっしゃいませ.welcome-shop"
+          },
+          {
+            "id": "何.what"
+          },
+          {
+            "id": "探す.to-look-for",
+            "form": "探し"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "いらっしゃいませ",
+            "base": "welcome",
+            "note": "What a shop says to a customer"
+          },
+          {
+            "text": "何か",
+            "base": "something",
+            "note": "何 “what” + か: “something”"
+          },
+          {
+            "text": "お探しですか",
+            "base": "are you looking for",
+            "note": "お + 探し + です is a polite way to ask",
+            "grammar": "grammar.desu"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "青いシャツを探しています。",
+        "base": "I'm looking for a blue shirt.",
+        "accepted": [
+          "青いシャツを探しているんです。",
+          "あおいシャツをさがしています。"
+        ],
+        "tiles": [
+          "青い",
+          "シャツ",
+          "を",
+          "探し",
+          "て",
+          "います。"
+        ],
+        "items": [
+          {
+            "id": "青い.blue"
+          },
+          {
+            "id": "シャツ.shirt"
+          },
+          {
+            "id": "探す.to-look-for",
+            "form": "探し"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "青い",
+            "base": "blue",
+            "grammar": "grammar.adjectives"
+          },
+          {
+            "text": "シャツ",
+            "base": "shirt"
+          },
+          {
+            "text": "を",
+            "base": "(object)",
+            "grammar": "grammar.wo"
+          },
+          {
+            "text": "探しています",
+            "base": "I am looking for",
+            "note": "～ています shows an action in progress",
+            "grammar": "grammar.te-form"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "何サイズですか？",
+        "base": "What size are you?",
+        "tiles": [
+          "何",
+          "サイズ",
+          "です",
+          "か？"
+        ],
+        "items": [
+          {
+            "id": "何.what"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "何",
+            "base": "what"
+          },
+          {
+            "text": "サイズ",
+            "base": "size"
+          },
+          {
+            "text": "ですか",
+            "base": "is it",
+            "grammar": "grammar.desu"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Mサイズだと思います。試着してもいいですか？",
+        "base": "I think it's size M. Can I try it on?",
+        "accepted": [
+          "Mだと思います。試着してもいいですか？",
+          "Mサイズだと思います。試着してもいいでしょうか？",
+          "Mだとおもいます。しちゃくしてもいいですか？"
+        ],
+        "tiles": [
+          "Mサイズ",
+          "だ",
+          "と",
+          "思い",
+          "ます。",
+          "試着",
+          "して",
+          "も",
+          "いい",
+          "です",
+          "か？"
+        ],
+        "items": [
+          {
+            "id": "思う.to-think",
+            "form": "思い"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Mサイズ",
+            "base": "size M"
+          },
+          {
+            "text": "だと",
+            "base": "that it is"
+          },
+          {
+            "text": "思います",
+            "base": "I think",
+            "note": "思う “to think” + ます: polite",
+            "grammar": "grammar.masu"
+          },
+          {
+            "text": "試着",
+            "base": "trying on",
+            "note": "試着 is trying on clothes"
+          },
+          {
+            "text": "しても",
+            "base": "even if I do"
+          },
+          {
+            "text": "いいですか",
+            "base": "is it all right",
+            "note": "～てもいいですか asks for permission",
+            "grammar": "grammar.desu"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "はい、試着室はあちらです。",
+        "base": "Yes, the fitting room is over there.",
+        "tiles": [
+          "はい、",
+          "試着室",
+          "は",
+          "あちら",
+          "です。"
+        ],
+        "items": [
+          {
+            "id": "はい.yes"
+          },
+          {
+            "id": "試着室.fitting-room"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "はい",
+            "base": "yes"
+          },
+          {
+            "text": "試着室",
+            "base": "fitting room"
+          },
+          {
+            "text": "は",
+            "base": "(topic)",
+            "grammar": "grammar.wa-ga"
+          },
+          {
+            "text": "あちらです",
+            "base": "is over there",
+            "note": "あちら is the polite word for あそこ",
+            "grammar": "grammar.desu"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "ちょっと小さいです。もっと大きいサイズはありますか？",
+        "base": "It's a bit small. Do you have a bigger size?",
+        "accepted": [
+          "少し小さいです。もっと大きいサイズはありますか？",
+          "ちょっとちいさいです。もっとおおきいサイズはありますか？"
+        ],
+        "tiles": [
+          "ちょっと",
+          "小さい",
+          "です。",
+          "もっと",
+          "大きい",
+          "サイズ",
+          "は",
+          "あり",
+          "ます",
+          "か？"
+        ],
+        "items": [
+          {
+            "id": "ちょっと.a-bit"
+          },
+          {
+            "id": "小さい.small"
+          },
+          {
+            "id": "もっと.more"
+          },
+          {
+            "id": "大きい.big"
+          },
+          {
+            "id": "ある.to-be-things",
+            "form": "あり"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "ちょっと",
+            "base": "a bit"
+          },
+          {
+            "text": "小さいです",
+            "base": "it's small",
+            "grammar": "grammar.adjectives"
+          },
+          {
+            "text": "もっと",
+            "base": "more"
+          },
+          {
+            "text": "大きい",
+            "base": "big"
+          },
+          {
+            "text": "サイズ",
+            "base": "size"
+          },
+          {
+            "text": "は",
+            "base": "(topic)",
+            "grammar": "grammar.wa-ga"
+          },
+          {
+            "text": "ありますか",
+            "base": "do you have",
+            "note": "ある “to be (things)” also means “to have”",
+            "grammar": "grammar.masu"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "はい、どうぞ。着てみてください。",
+        "base": "Yes, here you are. Please try it on.",
+        "tiles": [
+          "はい、",
+          "どうぞ。",
+          "着",
+          "て",
+          "みて",
+          "ください。"
+        ],
+        "items": [
+          {
+            "id": "どうぞ.here-you-are"
+          },
+          {
+            "id": "着る.to-wear-on-the-body",
+            "form": "着"
+          },
+          {
+            "id": "ください.please-give-me"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "はい",
+            "base": "yes"
+          },
+          {
+            "text": "どうぞ",
+            "base": "here you are"
+          },
+          {
+            "text": "着てみて",
+            "base": "try wearing",
+            "note": "～てみる means “to try doing”: 着る + てみる",
+            "grammar": "grammar.te-form"
+          },
+          {
+            "text": "ください",
+            "base": "please"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "ぴったりです！これをください。いくらですか？",
+        "base": "It fits perfectly! I'll take this. How much is it?",
+        "accepted": [
+          "ぴったりです！これにします。いくらですか？"
+        ],
+        "tiles": [
+          "ぴったり",
+          "です！",
+          "これ",
+          "を",
+          "ください。",
+          "いくら",
+          "です",
+          "か？"
+        ],
+        "items": [
+          {
+            "id": "これ.this-thing-near-me"
+          },
+          {
+            "id": "ください.please-give-me"
+          },
+          {
+            "id": "いくら.how-much-price"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "ぴったり",
+            "base": "a perfect fit",
+            "note": "ぴったり means “exactly right”"
+          },
+          {
+            "text": "です",
+            "base": "is",
+            "grammar": "grammar.desu"
+          },
+          {
+            "text": "これ",
+            "base": "this"
+          },
+          {
+            "text": "を",
+            "base": "(object)",
+            "grammar": "grammar.wo"
+          },
+          {
+            "text": "ください",
+            "base": "please give me",
+            "note": "Used in shops to say “I'll take this”"
+          },
+          {
+            "text": "いくら",
+            "base": "how much"
+          },
+          {
+            "text": "ですか",
+            "base": "is it",
+            "grammar": "grammar.desu"
+          }
+        ]
+      }
+    ]
   }
 ]

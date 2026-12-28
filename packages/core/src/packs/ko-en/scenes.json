@@ -1475,5 +1475,553 @@
         ]
       }
     ]
+  },
+  {
+    "id": "pharmacy",
+    "name": "At the pharmacy",
+    "target": "약국에서",
+    "icon": "cross",
+    "premium": true,
+    "lines": [
+      {
+        "speaker": "staff",
+        "target": "어서 오세요. 어디가 아프세요?",
+        "base": "Welcome. Where does it hurt?",
+        "items": [
+          {
+            "id": "아프다.sick",
+            "form": "아프"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "어서 오세요",
+            "base": "welcome",
+            "note": "A greeting for a customer who comes in"
+          },
+          {
+            "text": "어디가",
+            "base": "where",
+            "grammar": "grammar.subject-particle"
+          },
+          {
+            "text": "아프세요",
+            "base": "does it hurt",
+            "note": "아프다 “to hurt” + -세요, the polite question"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "목이 아프고 기침이 나요.",
+        "base": "My throat hurts and I have a cough.",
+        "accepted": [
+          "기침이 나고 목이 아파요."
+        ],
+        "items": [
+          {
+            "id": "목.neck"
+          },
+          {
+            "id": "아프다.sick",
+            "form": "아프"
+          },
+          {
+            "id": "기침.cough"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "목이",
+            "base": "my throat",
+            "note": "목 is “neck” and “throat”",
+            "grammar": "grammar.subject-particle"
+          },
+          {
+            "text": "아프고",
+            "base": "hurts, and",
+            "note": "-고 joins two parts: “and”"
+          },
+          {
+            "text": "기침이",
+            "base": "a cough",
+            "grammar": "grammar.subject-particle"
+          },
+          {
+            "text": "나요",
+            "base": "comes out",
+            "note": "기침이 나다 is “to have a cough”",
+            "grammar": "grammar.present-polite"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "열은 있으세요?",
+        "base": "Do you have a fever?",
+        "items": [
+          {
+            "id": "열.fever"
+          },
+          {
+            "id": "있다.be-there",
+            "form": "있"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "열은",
+            "base": "a fever",
+            "grammar": "grammar.topic-particle"
+          },
+          {
+            "text": "있으세요",
+            "base": "do you have",
+            "note": "있다 “to be there” also means “to have”"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "아니요, 그런데 머리가 조금 아파요.",
+        "base": "No, but my head hurts a little.",
+        "accepted": [
+          "아니요, 그런데 머리가 좀 아파요.",
+          "아니요, 그런데 머리가 약간 아파요."
+        ],
+        "items": [
+          {
+            "id": "아니요.no"
+          },
+          {
+            "id": "머리.head"
+          },
+          {
+            "id": "조금.a-little"
+          },
+          {
+            "id": "아프다.sick",
+            "form": "아파"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "아니요",
+            "base": "no"
+          },
+          {
+            "text": "그런데",
+            "base": "but",
+            "note": "Starts a sentence that adds a contrast"
+          },
+          {
+            "text": "머리가",
+            "base": "my head",
+            "grammar": "grammar.subject-particle"
+          },
+          {
+            "text": "조금",
+            "base": "a little"
+          },
+          {
+            "text": "아파요",
+            "base": "hurts",
+            "grammar": "grammar.present-polite"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "이 약을 하루에 세 번 드세요.",
+        "base": "Take this medicine three times a day.",
+        "items": [
+          {
+            "id": "약.medicine"
+          },
+          {
+            "id": "하루.day"
+          },
+          {
+            "id": "드시다.dine",
+            "form": "드세"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "이 약을",
+            "base": "this medicine",
+            "grammar": "grammar.object-particle"
+          },
+          {
+            "text": "하루에",
+            "base": "a day",
+            "note": "에 after a time word means “per”"
+          },
+          {
+            "text": "세 번",
+            "base": "three times",
+            "note": "번 counts how many times"
+          },
+          {
+            "text": "드세요",
+            "base": "take it",
+            "note": "드시다 is the polite word for “to eat”, also used for medicine"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "식사 전에 먹어야 해요, 후에 먹어야 해요?",
+        "base": "Do I take it before or after meals?",
+        "accepted": [
+          "식사 후에 먹어야 해요, 전에 먹어야 해요?",
+          "식사 전에요, 아니면 후에요?"
+        ],
+        "items": [
+          {
+            "id": "식사.meal"
+          },
+          {
+            "id": "먹다.eat",
+            "form": "먹어"
+          },
+          {
+            "id": "후.after"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "식사 전에",
+            "base": "before the meal",
+            "note": "전 “before” + 에 “at”"
+          },
+          {
+            "text": "먹어야 해요",
+            "base": "do I have to take it",
+            "note": "먹다 “to eat” is also used for taking medicine; -아/어야 해요 means “have to”",
+            "grammar": "grammar.have-to"
+          },
+          {
+            "text": "후에",
+            "base": "after",
+            "note": "후 “after” + 에"
+          },
+          {
+            "text": "먹어야 해요",
+            "base": "do I have to take it"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "식사 후에 물과 함께 드세요.",
+        "base": "Take it after the meal, with water.",
+        "items": [
+          {
+            "id": "식사.meal"
+          },
+          {
+            "id": "후.after"
+          },
+          {
+            "id": "물.water"
+          },
+          {
+            "id": "드시다.dine",
+            "form": "드세"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "식사 후에",
+            "base": "after the meal"
+          },
+          {
+            "text": "물과 함께",
+            "base": "together with water",
+            "note": "과 “and, with” + 함께 “together”",
+            "grammar": "grammar.and-particle"
+          },
+          {
+            "text": "드세요",
+            "base": "take it"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "알겠어요. 얼마예요?",
+        "base": "Got it. How much is it?",
+        "accepted": [
+          "알겠습니다. 얼마예요?"
+        ],
+        "items": [
+          {
+            "id": "알다.know",
+            "form": "알"
+          },
+          {
+            "id": "얼마.how-much"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "알겠어요",
+            "base": "got it",
+            "note": "알다 “to know” + -겠어요: “I understand”"
+          },
+          {
+            "text": "얼마예요",
+            "base": "how much is it",
+            "grammar": "grammar.copula"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "clothes-shop",
+    "name": "At the clothes shop",
+    "target": "옷 가게에서",
+    "icon": "shirt",
+    "premium": true,
+    "lines": [
+      {
+        "speaker": "staff",
+        "target": "어서 오세요. 뭐 찾으세요?",
+        "base": "Welcome. What are you looking for?",
+        "items": [
+          {
+            "id": "뭐.what"
+          },
+          {
+            "id": "찾다.find",
+            "form": "찾"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "어서 오세요",
+            "base": "welcome",
+            "note": "A greeting for a customer who comes in"
+          },
+          {
+            "text": "뭐",
+            "base": "what"
+          },
+          {
+            "text": "찾으세요",
+            "base": "are you looking for",
+            "note": "찾다 “to look for” + -(으)세요, the polite question"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "파란색 셔츠를 찾고 있어요.",
+        "base": "I'm looking for a blue shirt.",
+        "accepted": [
+          "파란 셔츠를 찾고 있어요.",
+          "파란색 셔츠 찾고 있어요."
+        ],
+        "items": [
+          {
+            "id": "파란색.blue"
+          },
+          {
+            "id": "셔츠.shirt"
+          },
+          {
+            "id": "찾다.find",
+            "form": "찾"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "파란색",
+            "base": "blue"
+          },
+          {
+            "text": "셔츠를",
+            "base": "a shirt",
+            "grammar": "grammar.object-particle"
+          },
+          {
+            "text": "찾고 있어요",
+            "base": "I am looking for",
+            "note": "-고 있다 means “am …ing”"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "사이즈는 어떻게 되세요?",
+        "base": "What size are you?",
+        "items": [
+          {
+            "id": "어떻게.how"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "사이즈는",
+            "base": "the size",
+            "note": "사이즈 is the word for clothes size",
+            "grammar": "grammar.topic-particle"
+          },
+          {
+            "text": "어떻게 되세요",
+            "base": "what is it",
+            "note": "A polite way to ask for a number or measure"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "M 사이즈예요. 입어 봐도 돼요?",
+        "base": "I'm a size M. Can I try it on?",
+        "accepted": [
+          "M 사이즈예요. 입어 봐도 될까요?"
+        ],
+        "items": [
+          {
+            "id": "입다.wear",
+            "form": "입어"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "M 사이즈예요",
+            "base": "I'm a size M",
+            "grammar": "grammar.copula"
+          },
+          {
+            "text": "입어 봐도 돼요",
+            "base": "can I try it on",
+            "note": "입어 보다 means “to try on”; -아/어도 돼요 asks “is it all right to…”"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "네, 탈의실은 저쪽이에요.",
+        "base": "Yes, the fitting room is over there.",
+        "items": [
+          {
+            "id": "저쪽.over-there"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "네",
+            "base": "yes"
+          },
+          {
+            "text": "탈의실은",
+            "base": "the fitting room",
+            "note": "탈의실 is the room where you try clothes on",
+            "grammar": "grammar.topic-particle"
+          },
+          {
+            "text": "저쪽이에요",
+            "base": "it is over there",
+            "grammar": "grammar.copula"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "너무 작아요. 더 큰 사이즈 있어요?",
+        "base": "It's too small. Do you have a bigger size?",
+        "items": [
+          {
+            "id": "너무.too-much"
+          },
+          {
+            "id": "작다.small",
+            "form": "작아"
+          },
+          {
+            "id": "크다.big",
+            "form": "큰"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "너무",
+            "base": "too"
+          },
+          {
+            "text": "작아요",
+            "base": "it's small",
+            "grammar": "grammar.present-polite"
+          },
+          {
+            "text": "더 큰 사이즈 있어요",
+            "base": "do you have a bigger size",
+            "note": "더 “more” + 큰 “big” + 사이즈"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "네, 여기 있어요. 입어 보세요.",
+        "base": "Yes, here you are. Try it on.",
+        "items": [
+          {
+            "id": "있다.be-there",
+            "form": "있"
+          },
+          {
+            "id": "입다.wear",
+            "form": "입어"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "네",
+            "base": "yes"
+          },
+          {
+            "text": "여기 있어요",
+            "base": "here you are",
+            "note": "있다 also means “to be here”"
+          },
+          {
+            "text": "입어 보세요",
+            "base": "try it on",
+            "note": "입어 보다 means “to try on”"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "딱 맞아요! 이걸로 할게요. 이거 얼마예요?",
+        "base": "It fits perfectly! I'll take this one. How much is it?",
+        "items": [
+          {
+            "id": "얼마.how-much"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "딱 맞아요",
+            "base": "it fits perfectly",
+            "note": "딱 means “exactly”; 맞다 means “to fit” or “to be right”",
+            "grammar": "grammar.present-polite"
+          },
+          {
+            "text": "이걸로 할게요",
+            "base": "I'll take this one",
+            "note": "-(으)ㄹ게요 says what you decide to do"
+          },
+          {
+            "text": "이거 얼마예요",
+            "base": "how much is this",
+            "grammar": "grammar.copula"
+          }
+        ]
+      }
+    ]
   }
 ]

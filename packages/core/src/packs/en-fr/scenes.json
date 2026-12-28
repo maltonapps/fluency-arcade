@@ -872,5 +872,253 @@
         ]
       }
     ]
+  },
+  "pharmacy": {
+    "name": "À la pharmacie",
+    "lines": [
+      {
+        "base": "Bonjour. Où avez-vous mal ?",
+        "breakdown": [
+          {
+            "base": "Bonjour"
+          },
+          {
+            "base": "Où",
+            "note": "En anglais, on demande avec What (« quoi »), pas avec where : What hurts ?"
+          },
+          {
+            "base": "avez-vous mal ?"
+          }
+        ]
+      },
+      {
+        "base": "Ma gorge me fait mal et je tousse.",
+        "breakdown": [
+          {
+            "base": "Ma gorge"
+          },
+          {
+            "base": "me fait mal"
+          },
+          {
+            "base": "et"
+          },
+          {
+            "base": "je tousse"
+          }
+        ]
+      },
+      {
+        "base": "Vous avez de la fièvre ?",
+        "breakdown": [
+          {
+            "base": "Vous avez"
+          },
+          {
+            "base": "de la fièvre"
+          }
+        ]
+      },
+      {
+        "base": "Non, mais ma tête me fait un peu mal.",
+        "breakdown": [
+          {
+            "base": "Non"
+          },
+          {
+            "base": "mais"
+          },
+          {
+            "base": "ma tête"
+          },
+          {
+            "base": "me fait mal"
+          },
+          {
+            "base": "un peu"
+          }
+        ]
+      },
+      {
+        "base": "Prenez ce médicament trois fois par jour.",
+        "breakdown": [
+          {
+            "base": "Prenez",
+            "note": "Impératif de vous du verbe prendre"
+          },
+          {
+            "base": "ce médicament"
+          },
+          {
+            "base": "trois fois"
+          },
+          {
+            "base": "par jour",
+            "note": "En anglais, a day veut dire « par jour »"
+          }
+        ]
+      },
+      {
+        "base": "Avant ou après le repas ?",
+        "breakdown": [
+          {
+            "base": "Avant"
+          },
+          {
+            "base": "ou"
+          },
+          {
+            "base": "après le repas"
+          }
+        ]
+      },
+      {
+        "base": "Après le repas, avec un verre d'eau.",
+        "breakdown": [
+          {
+            "base": "Après le repas"
+          },
+          {
+            "base": "avec"
+          },
+          {
+            "base": "un verre d'eau"
+          }
+        ]
+      },
+      {
+        "base": "Très bien. Combien coûte le médicament ?",
+        "breakdown": [
+          {
+            "base": "Très bien"
+          },
+          {
+            "base": "Combien"
+          },
+          {
+            "base": "coûte le médicament"
+          }
+        ]
+      }
+    ]
+  },
+  "clothes-shop": {
+    "name": "Au magasin de vêtements",
+    "lines": [
+      {
+        "base": "Bonjour ! Je peux vous aider ?",
+        "breakdown": [
+          {
+            "base": "Bonjour"
+          },
+          {
+            "base": "Je peux"
+          },
+          {
+            "base": "vous aider"
+          }
+        ]
+      },
+      {
+        "base": "Oui, je cherche une chemise bleue.",
+        "breakdown": [
+          {
+            "base": "Oui"
+          },
+          {
+            "base": "je cherche"
+          },
+          {
+            "base": "une chemise bleue"
+          }
+        ]
+      },
+      {
+        "base": "Quelle taille faites-vous ?",
+        "breakdown": [
+          {
+            "base": "Quelle taille"
+          },
+          {
+            "base": "faites-vous ?",
+            "note": "En anglais, on dit « wear » (porter) pour la taille"
+          }
+        ]
+      },
+      {
+        "base": "Un M, je pense. Je peux l'essayer ?",
+        "breakdown": [
+          {
+            "base": "Un M",
+            "note": "En anglais, a medium est la taille M"
+          },
+          {
+            "base": "je pense"
+          },
+          {
+            "base": "Je peux"
+          },
+          {
+            "base": "l'essayer"
+          }
+        ]
+      },
+      {
+        "base": "Bien sûr. Les cabines d'essayage sont là-bas.",
+        "breakdown": [
+          {
+            "base": "Bien sûr"
+          },
+          {
+            "base": "Les cabines d'essayage"
+          },
+          {
+            "base": "sont là-bas"
+          }
+        ]
+      },
+      {
+        "base": "C'est trop petit. Vous avez une taille au-dessus ?",
+        "breakdown": [
+          {
+            "base": "C'est trop petit"
+          },
+          {
+            "base": "Vous avez"
+          },
+          {
+            "base": "une taille au-dessus"
+          }
+        ]
+      },
+      {
+        "base": "Oui, voilà. Essayez celle-ci.",
+        "breakdown": [
+          {
+            "base": "Oui"
+          },
+          {
+            "base": "voilà"
+          },
+          {
+            "base": "Essayez celle-ci"
+          }
+        ]
+      },
+      {
+        "base": "Parfait ! Je la prends. C'est combien ?",
+        "breakdown": [
+          {
+            "base": "Parfait"
+          },
+          {
+            "base": "Je la prends"
+          },
+          {
+            "base": "C'est combien"
+          }
+        ]
+      }
+    ]
   }
 }
