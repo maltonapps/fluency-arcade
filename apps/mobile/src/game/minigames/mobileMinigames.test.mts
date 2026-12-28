@@ -23,12 +23,13 @@ import {
 const pack = await loadPack("es-en");
 
 describe("APP_ARCADE_GAMES", () => {
-  it("lists the app's games in the website's order, Road signs last (#1452)", () => {
+  it("lists the app's games in the website's order, Red pen before Road signs (#1453)", () => {
     assert.deepEqual(APP_ARCADE_GAMES, [
       "wordbies",
       "typing-race",
       "listening",
       "numbers",
+      "red-pen",
       "road-signs",
     ]);
     assert.deepEqual(
@@ -56,6 +57,7 @@ describe("arcadeCardOff", () => {
   it("never dims a game that isn't a minigame: it plays any pack's words, voice or not", () => {
     assert.equal(arcadeCardOff("wordbies", pack, false), false);
     assert.equal(arcadeCardOff("road-signs", pack, false), false);
+    assert.equal(arcadeCardOff("red-pen", pack, false), false);
   });
 
   it("dims a game the pack has no content for", () => {

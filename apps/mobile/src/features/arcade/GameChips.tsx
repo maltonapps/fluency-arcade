@@ -95,6 +95,28 @@ export function WordbiesChips({ pack }: { pack: LanguagePack }) {
   );
 }
 
+/** Red pen's row (#1453): difficulty, which sets whether a sentence can be right and whether the word is fixed too. Its HOW TO PLAY is the web's steps at that difficulty, in words. */
+export function PenChips() {
+  const t = useTranslations();
+  const difficulty = useSettings().difficultyFor("red-pen");
+
+  return (
+    <ReadyChips
+      difficulty={useDifficultyChip("red-pen")}
+      steps={[
+        t("redPen.howTo.stepRead"),
+        t(
+          difficulty === "easy"
+            ? "redPen.howTo.stepTapEasy"
+            : "redPen.howTo.stepTap",
+        ),
+        ...(difficulty === "hard" ? [t("redPen.howTo.stepFix")] : []),
+      ]}
+      rules={[t("redPen.howTo.rule")]}
+    />
+  );
+}
+
 /** Road signs' row (#1452): difficulty, which sets the sign time and whether two signs pass. Its HOW TO PLAY is the web's steps and rule at that difficulty, in words. */
 export function SignChips() {
   const t = useTranslations();
