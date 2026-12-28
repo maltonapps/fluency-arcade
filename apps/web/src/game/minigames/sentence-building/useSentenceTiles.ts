@@ -3,7 +3,7 @@ import type { Round } from "@fluency-arcade/core/game/types";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 
-import { numberKey } from "@/lib/keys";
+import { numberKey } from "@fluency-arcade/web-ui/lib/keys.ts";
 
 /**
  * One round's tiles: which are placed, in what order, and where focus goes.

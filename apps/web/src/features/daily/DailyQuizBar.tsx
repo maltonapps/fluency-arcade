@@ -1,7 +1,8 @@
 import { dailyItemNumber } from "@fluency-arcade/core/features/daily/daily";
 import type { DuelState } from "@fluency-arcade/core/game/duel";
-import type { Translator } from "@fluency-arcade/web-ui/i18n/translator.ts";
 import { useTranslations } from "next-intl";
+
+import type { Translator } from "@fluency-arcade/web-ui/i18n/translator.ts";
 
 import { DailyTopBar } from "./DailyBar";
 

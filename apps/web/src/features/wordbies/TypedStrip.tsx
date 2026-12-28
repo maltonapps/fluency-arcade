@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 
 import { ChoiceButton } from "@/components/ui/ChoiceButton";
 
-import u from "@/components/ui/ui.module.css";
+import u from "@fluency-arcade/web-ui/components/ui/ui.module.css";
 
 import styles from "../duel/game.module.css";
 import k from "../duel/keyboard.module.css";

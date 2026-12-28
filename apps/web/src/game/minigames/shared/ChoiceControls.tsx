@@ -1,7 +1,6 @@
 "use client";
 
 import { choiceMark } from "@fluency-arcade/core/game/minigames/shared/choiceMark";
-import { WordWithReading } from "@fluency-arcade/web-ui/components/LangSpan.tsx";
 import {
   type RefObject,
   useEffect,
@@ -11,9 +10,11 @@ import {
 } from "react";
 
 import { ChoiceButton } from "@/components/ui/ChoiceButton";
-import { numberKey } from "@/lib/keys";
 import { useArrowFocus } from "@/lib/useArrowFocus";
 import { FIT_STEPS_CHOICE, useFitText } from "@/lib/useFitText";
+
+import { WordWithReading } from "@fluency-arcade/web-ui/components/LangSpan.tsx";
+import { numberKey } from "@fluency-arcade/web-ui/lib/keys.ts";
 
 import type { ControlsProps } from "../../types";
 

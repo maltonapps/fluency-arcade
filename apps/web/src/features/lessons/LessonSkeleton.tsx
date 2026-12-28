@@ -1,12 +1,14 @@
 import { WORD_LESSON } from "@fluency-arcade/core/config/game";
 import { getTranslations } from "next-intl/server";
 
-import { SpeakerIcon } from "../../components/icons/SpeakerIcon";
+import { SpeakerIcon } from "@fluency-arcade/web-ui/components/icons/SpeakerIcon.tsx";
+
 import { Bar, Skeleton } from "../../components/Skeleton";
 import { LessonBar } from "./LessonBar";
 
+import u from "@fluency-arcade/web-ui/components/ui/ui.module.css";
+
 import n from "../../components/nav.module.css";
-import u from "../../components/ui/ui.module.css";
 import l from "../daily/dailyLearn.module.css";
 import styles from "../duel/game.module.css";
 import c from "./lessons.module.css";

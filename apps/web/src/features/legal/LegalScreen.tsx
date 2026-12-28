@@ -1,9 +1,10 @@
 import { DEFAULT_PACK_ID } from "@fluency-arcade/core/config/game";
 import { getPackShell } from "@fluency-arcade/core/packs/index";
-import { packVars } from "@fluency-arcade/web-ui/components/packVars.ts";
-import { LegalText } from "@fluency-arcade/web-ui/features/legal/LegalText.tsx";
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
+
+import { packVars } from "@fluency-arcade/web-ui/components/packVars.ts";
+import { LegalText } from "@fluency-arcade/web-ui/features/legal/LegalText.tsx";
 
 import { AreaBar } from "../hub/AreaBar";
 

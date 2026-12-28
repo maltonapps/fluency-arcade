@@ -6,10 +6,11 @@ import {
 import { sampleWord } from "@fluency-arcade/core/game/minigames/listening/listeningRounds";
 import { HAS_CONTENT } from "@fluency-arcade/core/game/minigames/shared/content";
 import { type LangText, targetText } from "@fluency-arcade/core/game/types";
-import { wordBreakStyle } from "@fluency-arcade/web-ui/components/LangSpan.tsx";
 import { useTranslations } from "next-intl";
 
 import { HowToStep } from "@/components/HowToParts";
+
+import { wordBreakStyle } from "@fluency-arcade/web-ui/components/LangSpan.tsx";
 
 import { ListenIcon } from "../../../components/icons/ListenIcon";
 import type { Minigame, ShowcaseProps } from "../../types";

@@ -1,3 +1,4 @@
+import { shownPackId } from "@fluency-arcade/core/features/language/packCookie";
 import { premiumHref } from "@fluency-arcade/core/features/premium/premiumBack";
 import { readRange } from "@fluency-arcade/core/features/wordbook/speedParams";
 import {
@@ -12,7 +13,6 @@ import { type ReactNode, Suspense } from "react";
 
 import { InScreen } from "@/components/InScreen";
 import { AreaFallback } from "@/components/ScreenFallbacks";
-import { shownPackId } from "@/features/language/packCookie";
 import { readChosenPack } from "@/features/language/server/chosenPack";
 import { loadStatsLock } from "@/features/premium/server/data/statsLockPage";
 import { PageFailed } from "@/features/wordbook/PageFailed";

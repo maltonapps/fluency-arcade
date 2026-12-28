@@ -6,9 +6,10 @@ import { type RefObject, useRef, useState } from "react";
 
 import { useArrowFocus } from "@/lib/useArrowFocus";
 
+import { Button } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
+
 import { ProviderMark } from "../../components/icons/ProviderMark";
 import { useScreenAccount } from "../../components/ScreenAccount";
-import { Button } from "../../components/ui/Button";
 
 import a from "./account.module.css";
 

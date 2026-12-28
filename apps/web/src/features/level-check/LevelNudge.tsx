@@ -7,7 +7,8 @@ import { useEffect, useId, useState } from "react";
 
 import { useGameDifficulty } from "@/features/arcade/soloSettings";
 
-import { Button } from "../../components/ui/Button";
+import { Button } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
+
 import { levelNudges } from "./levelNudges";
 
 import s from "./nudge.module.css";

@@ -2,7 +2,7 @@ import { RED_PEN, RULES } from "@fluency-arcade/core/config/game";
 import type { RedPenState } from "@fluency-arcade/core/features/red-pen/redPenRun";
 import type { ReactNode } from "react";
 
-import { Stik } from "../coach/Stik.tsx";
+import { Stik } from "@fluency-arcade/web-ui/features/coach/Stik.tsx";
 
 import game from "../duel/game.module.css";
 import p from "./redPen.module.css";

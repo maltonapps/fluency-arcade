@@ -1,3 +1,4 @@
+import { shownPackId } from "@fluency-arcade/core/features/language/packCookie";
 import {
   setsLeft,
   trainingDone,
@@ -21,7 +22,6 @@ import { Suspense } from "react";
 import { CourseScreen } from "@/components/CourseScreen";
 import { AreaFallback } from "@/components/ScreenFallbacks";
 import { AreaScreen } from "@/features/hub/AreaScreen";
-import { shownPackId } from "@/features/language/packCookie";
 import { TrainingBoard } from "@/features/training/TrainingBoard";
 import { TrainingRun } from "@/features/training/TrainingRun";
 import { TrainingSkeleton } from "@/features/training/TrainingSkeleton";

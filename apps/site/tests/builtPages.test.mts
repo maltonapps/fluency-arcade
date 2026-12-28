@@ -19,6 +19,7 @@ import {
   INTERFACE_LANG_CODES,
   interfaceLangInfo,
 } from "@fluency-arcade/core/i18n/interfaceLangs";
+
 import { learnGamePaths } from "@fluency-arcade/web-ui/features/learn/learnGamePage.ts";
 import {
   type LearnCourse,
@@ -300,6 +301,22 @@ describe("the built Learn pages", () => {
         /url\(["']?data:(font|application)/,
         file,
       );
+    }
+  });
+
+  it("has every picture its CSS names", () => {
+    const css = readdirSync(join(SITE, "assets"))
+      .filter((file) => file.endsWith(".css"))
+      .map((file) => readFileSync(join(SITE, "assets", file), "utf8"))
+      .join("");
+    const pictures = [...css.matchAll(/url\(["']?(\/[^)"']+)/g)].map(
+      ([, path]) => path,
+    );
+
+    assert.ok(pictures.length > 0);
+
+    for (const path of pictures) {
+      assert.ok(existsSync(join(SITE, path)), path);
     }
   });
 

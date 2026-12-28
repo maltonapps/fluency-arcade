@@ -124,7 +124,7 @@ Paths starting `src/`, `e2e/`, `scripts/` or `drizzle/` are the web app's, under
 | `src/game/` | The web side of the duel engine: the controllers and clocks (`useDuel.ts`), and the minigame module types (`types.ts`); mode-specific logic lives in its feature |
 | `src/game/minigames/` | The registry (`index.ts`), one folder per minigame (module, controls, hooks, CSS; its rounds are in core), and `shared/` for parts several minigames use |
 | `src/components/` | Site-wide parts only: menu screen, top bar, page skeletons, fallbacks, how-to panel, `LangSpan`; `icons/` holds the icons |
-| `src/components/ui/` | Shared controls: Button, Choice button, Text input, Dialog, Menu, Toggle group, Panel, and the pixel heart (Radix behaviour, our pixel styles; ADR 0013) |
+| `src/components/ui/` | Shared controls (Button, Dialog and the stylesheet are in `packages/web-ui`, which the new website uses too): Button, Choice button, Text input, Dialog, Menu, Toggle group, Panel, and the pixel heart (Radix behaviour, our pixel styles; ADR 0013) |
 | `src/lib/` | Generic helpers and hooks only: dates, keys, swipe, paging, stored settings |
 | `packages/core/src/lib/` | The generic helpers the rules use: answer matching (`matching.ts`), random, script |
 | `packages/server/src/` | The server code the API and today's site share (ADR 0046): the Drizzle schema (`schema.ts`), database, Better Auth (`auth.ts`), emails and the duel write; every API route in `routes/`; an area's reads and checks in `features/<area>/` |
@@ -252,7 +252,7 @@ It listens on http://localhost:8787 and takes its settings from `apps/web/.env.l
 
 ### New website
 
-`apps/site` replaces the web app's public pages when the move off Next.js is done (#1516, ADR 0044). It has the Learn pages, the Privacy Policy, the Terms of Service and the Credits so far.
+`apps/site` replaces the web app's public pages when the move off Next.js is done (#1516, ADR 0044). It has the Learn pages, the Privacy Policy, the Terms of Service, the Credits and the signed-in player's Progress page so far.
 
 ```bash
 cp -n apps/site/.env.example apps/site/.env.local
@@ -261,7 +261,15 @@ pnpm build:site
 pnpm --filter @fluency-arcade/site preview
 ```
 
-`preview` serves the last build in Cloudflare's runtime. No Cloudflare account is needed. `SITE_URL` (the live address) and `PLAY_URL` (the game app's) are settings in `apps/site/wrangler.jsonc`. `OPERATOR_NAME` and `OPERATOR_EMAIL`, which the legal pages name, are read when it is built, and every build fails without them (`apps/site/.env.local` here, the build's environment elsewhere). `pnpm --filter @fluency-arcade/site test:build` compares its pages with the web app's; build both first, with the same `OPERATOR_NAME` and `OPERATOR_EMAIL`, the web app with `VERCEL_PROJECT_PRODUCTION_URL=www.fluencyarcade.com pnpm build`. CI does this and runs its browser tests (`.github/workflows/website.yml`).
+`preview` serves the last build in Cloudflare's runtime. No Cloudflare account is needed. `SITE_URL` (the live address), `PLAY_URL` (the game app's) and `API_URL` (the API the signed-in pages read) are settings in `apps/site/wrangler.jsonc`. `OPERATOR_NAME` and `OPERATOR_EMAIL`, which the legal pages name, are read when it is built, and every build fails without them (`apps/site/.env.local` here, the build's environment elsewhere). `pnpm --filter @fluency-arcade/site test:build` compares its pages with the web app's; build both first, with the same `OPERATOR_NAME` and `OPERATOR_EMAIL`, the web app with `VERCEL_PROJECT_PRODUCTION_URL=www.fluencyarcade.com pnpm build`. CI does this and runs its browser tests (`.github/workflows/website.yml`).
+
+To see a signed-in page locally, run the web app too (`pnpm dev`), point the website at it in `apps/site/.dev.vars` (never committed), and set the cookie `pnpm db:demo-account` prints on the website's address:
+
+```bash
+printf 'API_URL=http://127.0.0.1:3000\nPLAY_URL=http://localhost:8081\n' > apps/site/.dev.vars
+```
+
+The signed-in pages' browser tests need the test database, so they are in `apps/web/e2e/website` (`playwright.website.config.ts`), run by the same workflow.
 
 The sharing images are plain files, `apps/site/public/share/<language>.png`, drawn once by the web app's image route (`apps/web/src/app/opengraph-image.tsx`) with each interface language given to `siteCopy`. When the logo or a language's `seo.tagline` changes, or a course is added, draw them again. After changing any app's `dependencies`, run `pnpm credits:libraries`: it writes both websites' library lists for their Credits.
 
@@ -321,7 +329,7 @@ EXPO_PUBLIC_API_URL=http://localhost:$API EXPO_PUBLIC_SITE_URL=http://localhost:
 - Leave `CI` unset: with it Metro doesn't see your edits. After a change to `app.json`, start Metro once with `--clear`: it keeps the old settings otherwise.
 - `EXPO_PUBLIC_SITE_URL` is the website the Wordbook, Progress and legal links go to; without it, the live site.
 - `pnpm --filter @fluency-arcade/mobile build:web` writes the release build to `apps/mobile/dist/`: plain files, where every address that isn't a file answers with `index.html` and `/api` must reach the web app.
-- A PLAY link opens a game: `/?course=ko-en&game=avalanche-run`, with `&grammar=<id>` for one grammar point.
+- A PLAY link opens a game: `/?course=ko-en&game=avalanche-run`, with `&grammar=<id>` for one grammar point. `?course=` on any other screen opens it in that course.
 - A page gets the website's desktop layout with `<WideScreen frame="menu">` (`"wordbook"` for the Wordbook's narrower page) around it in its route: `Screen` then draws it all at the window's step, so its `wide &&` styles (`useWide()`) are the website's `--s: 1` sizes. `AreaHeader` and `PageBack` bring BACK and Escape, `useArrowFocus(ref)` the arrow keys between the controls inside `ref`, `useFirstFocus()` the control the keys start on, `hoverStyle` a button's hover on the light board, and `PixelDialog`'s `wideWidth` the website's width for a dialog.
 - A game on the shared board (`Duel`) gets the website's desktop layout once its id is in `WIDE` in `apps/mobile/src/features/duel/Duel.tsx`, which puts `<WideScreen frame="duel">` around it. The score row, name plate, question, band, fuse, countdown, START and game over then need nothing more; the game's own controls take their desktop sizes from `useBoardStyles()` (null at phone width) and type that must fit from `fitStep`. `ChoiceControls` brings the number keys, arrows and first focus. A game not in the list stays at phone width.
 - What differs in a browser is in `.web.ts` and `.web.tsx` files beside the phone's. TypeScript reads the phone's file, so both export the same names.

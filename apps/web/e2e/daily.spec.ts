@@ -1,8 +1,8 @@
 import { DAILY_ITEMS, DAILY_MIX } from "@fluency-arcade/core/config/game";
+import { PACK_COOKIE } from "@fluency-arcade/core/features/language/packCookie";
 import { en } from "@fluency-arcade/core/i18n/en";
 import { expect, type Page } from "@playwright/test";
 
-import { PACK_COOKIE } from "../src/features/language/packCookie";
 import { meaningsOf } from "./fixtures/answers";
 import { fastForwardTo, prompt } from "./fixtures/duel";
 import { newSession, signIn, test } from "./fixtures/signedIn";

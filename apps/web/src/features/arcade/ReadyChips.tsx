@@ -7,11 +7,14 @@ import {
 import { useTranslations } from "next-intl";
 import { type ReactNode, useEffect, useEffectEvent, useState } from "react";
 
-import { keyOwnedElsewhere, numberKey } from "@/lib/keys";
+import { Button } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
+import { Dialog } from "@fluency-arcade/web-ui/components/ui/Dialog.tsx";
+import {
+  keyOwnedElsewhere,
+  numberKey,
+} from "@fluency-arcade/web-ui/lib/keys.ts";
 
 import { HeadphonesIcon } from "../../components/icons/HeadphonesIcon";
-import { Button } from "../../components/ui/Button";
-import { Dialog } from "../../components/ui/Dialog";
 import { KeyTag } from "../duel/ReadyStart";
 import type { StepChip } from "./useChips";
 

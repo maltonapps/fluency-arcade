@@ -6,7 +6,6 @@ import {
   struckAnswer,
 } from "@fluency-arcade/core/features/wordbies/wordbiesMatch";
 import type { AnswerBy, AnswerLang } from "@fluency-arcade/core/game/types";
-import { WordWithReading } from "@fluency-arcade/web-ui/components/LangSpan.tsx";
 import { useTranslations } from "next-intl";
 import { useRef } from "react";
 
@@ -16,6 +15,8 @@ import {
   useChoiceKeys,
 } from "@/game/minigames/shared/ChoiceControls";
 import { FIT_STEPS_CHOICE, useFitText } from "@/lib/useFitText";
+
+import { WordWithReading } from "@fluency-arcade/web-ui/components/LangSpan.tsx";
 
 import { WordbiesInput } from "./WordbiesInput";
 

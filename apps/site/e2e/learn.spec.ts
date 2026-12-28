@@ -3,13 +3,14 @@ import { modeName } from "@fluency-arcade/core/game/modeName";
 import { en } from "@fluency-arcade/core/i18n/en";
 import { INTERFACE_LANG_CODES } from "@fluency-arcade/core/i18n/interfaceLangs";
 import { MESSAGES } from "@fluency-arcade/core/i18n/messages";
+import { expect, test } from "@playwright/test";
+import { createTranslator } from "use-intl";
+
 import {
   learnCourses,
   learnLang,
   learnPath,
 } from "@fluency-arcade/web-ui/features/learn/learnPage.ts";
-import { expect, test } from "@playwright/test";
-import { createTranslator } from "use-intl";
 
 /** One language page per interface language, read with JavaScript off, and the game page it links to. */
 for (const lang of INTERFACE_LANG_CODES) {

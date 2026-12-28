@@ -5,6 +5,7 @@ export default [
   index("routes/home.tsx"),
   route("learn/:language", "routes/learn.tsx"),
   route("learn/:language/:game", "routes/learnGame.tsx"),
+  route("wordbook/progress", "routes/progress.tsx"),
   route("privacy", "routes/privacy.tsx"),
   route("terms", "routes/terms.tsx"),
   route("credits", "routes/credits.tsx"),

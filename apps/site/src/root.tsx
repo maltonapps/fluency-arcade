@@ -11,6 +11,8 @@ import {
   type LinksFunction,
   Meta,
   Outlet,
+  Scripts,
+  ScrollRestoration,
   useMatches,
 } from "react-router";
 
@@ -55,13 +57,22 @@ function usePageLang(): InterfaceLang {
     : DEFAULT_INTERFACE_LANG;
 }
 
+/** Whether the shown page runs in the browser: its route's `handle` says `scripts`. */
+const useScripts = () =>
+  useMatches().some(
+    ({ handle }) =>
+      typeof handle === "object" && handle !== null && "scripts" in handle,
+  );
+
 /**
- * Every page's document. It leaves out React Router's `<Scripts />`, its own
- * way to serve plain HTML: these pages only have links, so they work the
- * same with no JavaScript, and none is sent. A page that needs some adds it.
+ * Every page's document. A public page leaves out React Router's
+ * `<Scripts />`, its own way to serve plain HTML: these pages only have links,
+ * so they work the same with no JavaScript, and none is sent. A signed-in page
+ * has them.
  */
 export function Layout({ children }: { children: ReactNode }) {
   const lang = usePageLang();
+  const scripts = useScripts();
   const { dir, wordBreak } = interfaceLangInfo(lang);
 
   return (
@@ -76,7 +87,15 @@ export function Layout({ children }: { children: ReactNode }) {
         <Meta />
         <Links />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        {scripts && (
+          <>
+            <ScrollRestoration />
+            <Scripts />
+          </>
+        )}
+      </body>
     </html>
   );
 }

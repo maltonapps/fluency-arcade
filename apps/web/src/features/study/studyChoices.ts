@@ -7,7 +7,7 @@ import {
 import { listPacks } from "@fluency-arcade/core/packs/index";
 import { type Topic, TOPICS } from "@fluency-arcade/core/packs/topics";
 
-import { storedSetting } from "../../lib/storedSetting";
+import { storedSetting } from "@fluency-arcade/web-ui/lib/storedSetting.ts";
 
 /** The study screen's TYPE (#1090), remembered in this browser (ADR 0011) for every deck, starting as Flashcards. */
 export const studyType = storedSetting<StudyExercise>(

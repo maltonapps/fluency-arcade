@@ -1,11 +1,12 @@
 "use client";
 
-import { wordBreakStyle } from "@fluency-arcade/web-ui/components/LangSpan.tsx";
 import { useTranslations } from "next-intl";
 
-import { Button } from "@/components/ui/Button";
 import { FeedbackBand } from "@/features/duel/FeedbackBand";
 import { FuseBar } from "@/features/duel/FuseBar";
+
+import { wordBreakStyle } from "@fluency-arcade/web-ui/components/LangSpan.tsx";
+import { Button } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
 
 import type { PlayAreaProps } from "../../types";
 import { WordBank } from "../shared/WordBank";

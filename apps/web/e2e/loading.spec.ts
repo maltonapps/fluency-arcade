@@ -5,6 +5,7 @@ import {
   WORD_LESSON,
 } from "@fluency-arcade/core/config/game";
 import { gameSettingKey } from "@fluency-arcade/core/features/arcade/arcadeGames";
+import { PACK_COOKIE } from "@fluency-arcade/core/features/language/packCookie";
 import { en } from "@fluency-arcade/core/i18n/en";
 import {
   DEFAULT_INTERFACE_LANG,
@@ -24,7 +25,6 @@ import {
   type Page,
 } from "@playwright/test";
 
-import { PACK_COOKIE } from "../src/features/language/packCookie";
 import { chip, chipName } from "./fixtures/chips";
 import { test as guest } from "./fixtures/guest";
 import {

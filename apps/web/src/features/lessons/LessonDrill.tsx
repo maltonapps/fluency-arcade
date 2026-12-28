@@ -12,14 +12,15 @@ import {
   targetText,
 } from "@fluency-arcade/core/game/types";
 import type { PackShell, WordItem } from "@fluency-arcade/core/packs/types";
-import {
-  LangSpan,
-  wordBreakStyle,
-} from "@fluency-arcade/web-ui/components/LangSpan.tsx";
 import { useTranslations } from "next-intl";
 import { type RefObject, useEffect, useEffectEvent, useRef } from "react";
 
 import { FIT_STEPS_PROMPT, useFitText } from "@/lib/useFitText";
+
+import {
+  LangSpan,
+  wordBreakStyle,
+} from "@fluency-arcade/web-ui/components/LangSpan.tsx";
 
 import { ChoiceButton } from "../../components/ui/ChoiceButton";
 import { useChoiceKeys } from "../../game/minigames/shared/ChoiceControls";

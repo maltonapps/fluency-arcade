@@ -1,3 +1,4 @@
+import { PACK_COOKIE } from "@fluency-arcade/core/features/language/packCookie";
 import { fullSentence } from "@fluency-arcade/core/game/minigames/sentence-building/sentenceBuildingRounds";
 import { en } from "@fluency-arcade/core/i18n/en";
 import {
@@ -5,13 +6,13 @@ import {
   getPackShell,
   loadPack,
 } from "@fluency-arcade/core/packs/index";
+import { expect, type Page, test as base } from "@playwright/test";
+
 import {
   learnContent,
   learnPath,
 } from "@fluency-arcade/web-ui/features/learn/learnPage.ts";
-import { expect, type Page, test as base } from "@playwright/test";
 
-import { PACK_COOKIE } from "../src/features/language/packCookie";
 import { settingsChip } from "./fixtures/chips";
 import { test } from "./fixtures/guest";
 import { expectHydrated } from "./fixtures/hydration";

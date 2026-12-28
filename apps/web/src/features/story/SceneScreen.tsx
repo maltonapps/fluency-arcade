@@ -3,8 +3,9 @@ import type { StoryDifficulty } from "@fluency-arcade/core/features/story/storyR
 import { langText } from "@fluency-arcade/core/game/types";
 import { getPackShell } from "@fluency-arcade/core/packs/index";
 import type { Scene } from "@fluency-arcade/core/packs/types";
-import { LangSpan } from "@fluency-arcade/web-ui/components/LangSpan.tsx";
 import { getTranslations } from "next-intl/server";
+
+import { LangSpan } from "@fluency-arcade/web-ui/components/LangSpan.tsx";
 
 import { MenuScreen } from "../../components/MenuScreen";
 import { MenuAccountCorner } from "../account/AccountCorner";

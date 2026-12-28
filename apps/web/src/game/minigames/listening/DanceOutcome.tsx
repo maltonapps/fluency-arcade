@@ -1,13 +1,14 @@
 import { dealtFuse, type DuelState } from "@fluency-arcade/core/game/duel";
 import { beatsPerMinute } from "@fluency-arcade/core/game/minigames/listening/danceOff";
 import type { Outcome } from "@fluency-arcade/core/game/types";
+import { useTranslations } from "next-intl";
+
 import {
   LangSpan,
   wordBreakStyle,
   WordWithReading,
 } from "@fluency-arcade/web-ui/components/LangSpan.tsx";
 import type { Translator } from "@fluency-arcade/web-ui/i18n/translator.ts";
-import { useTranslations } from "next-intl";
 
 import { at, DanceSprite } from "./DanceSprite";
 

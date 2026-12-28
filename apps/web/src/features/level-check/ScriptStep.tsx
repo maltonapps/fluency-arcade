@@ -10,7 +10,8 @@ import type { PackShell } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
-import { Button } from "../../components/ui/Button";
+import { Button } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
+
 import { ToggleGroup } from "../../components/ui/ToggleGroup";
 import { ScriptTileContent } from "./ScriptTileContent";
 

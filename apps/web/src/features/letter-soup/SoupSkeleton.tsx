@@ -1,5 +1,6 @@
 import { LETTER_SOUP } from "@fluency-arcade/core/config/letterSoup";
 import { initialSoup } from "@fluency-arcade/core/features/letter-soup/soupRun";
+
 import type { Translator } from "@fluency-arcade/web-ui/i18n/translator.ts";
 
 import { Skeleton } from "../../components/Skeleton";

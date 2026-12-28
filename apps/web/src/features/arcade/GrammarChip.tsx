@@ -3,12 +3,13 @@ import type {
   GrammarItem,
   LanguagePack,
 } from "@fluency-arcade/core/packs/types";
-import { LangSpan } from "@fluency-arcade/web-ui/components/LangSpan.tsx";
 import { useTranslations } from "next-intl";
 import { use } from "react";
 
-import { GrammarForm } from "../../components/GrammarForm";
-import { Button } from "../../components/ui/Button";
+import { GrammarForm } from "@fluency-arcade/web-ui/components/GrammarForm.tsx";
+import { LangSpan } from "@fluency-arcade/web-ui/components/LangSpan.tsx";
+import { Button } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
+
 import { FocusStart } from "../duel/ReadyStart";
 
 import c from "./chips.module.css";

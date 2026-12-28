@@ -5,7 +5,10 @@ import { gameHref } from "@fluency-arcade/core/game/gamePaths";
 import { useRouter } from "next/navigation";
 import { type ComponentProps, useEffect, useEffectEvent } from "react";
 
-import { keyOwnedElsewhere, numberKey } from "@/lib/keys";
+import {
+  keyOwnedElsewhere,
+  numberKey,
+} from "@fluency-arcade/web-ui/lib/keys.ts";
 
 import { ArrowNav } from "../../components/ArrowNav";
 import { useArcadeVoice } from "./useArcadeVoice";

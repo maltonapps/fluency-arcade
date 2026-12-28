@@ -3,8 +3,9 @@
 import { TRIAL_DAYS } from "@fluency-arcade/core/features/premium/premiumOffer";
 import { useTranslations } from "next-intl";
 
+import { Button } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
+
 import { useMenuScreen } from "../../components/MenuScreen";
-import { Button } from "../../components/ui/Button";
 
 import p from "./premium.module.css";
 

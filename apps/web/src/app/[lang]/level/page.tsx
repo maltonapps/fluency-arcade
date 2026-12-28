@@ -1,3 +1,4 @@
+import { shownPackId } from "@fluency-arcade/core/features/language/packCookie";
 import {
   getPackShell,
   hasMadeUp,
@@ -9,7 +10,6 @@ import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 
 import { CourseScreen } from "@/components/CourseScreen";
-import { shownPackId } from "@/features/language/packCookie";
 import { readChosenPack } from "@/features/language/server/chosenPack";
 import { LevelCheck } from "@/features/level-check/LevelCheck";
 import { LevelSkeleton } from "@/features/level-check/LevelSkeleton";

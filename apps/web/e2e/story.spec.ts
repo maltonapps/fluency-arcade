@@ -1,3 +1,4 @@
+import { PACK_COOKIE } from "@fluency-arcade/core/features/language/packCookie";
 import { freeScenes } from "@fluency-arcade/core/features/story/sceneList";
 import {
   sceneWordIds,
@@ -9,7 +10,6 @@ import scenesJson from "@fluency-arcade/core/packs/ko-en/scenes.json";
 import { scenesSchema } from "@fluency-arcade/core/packs/schema";
 import { expect } from "@playwright/test";
 
-import { PACK_COOKIE } from "../src/features/language/packCookie";
 import { band, hearts } from "./fixtures/duel";
 import { PACK, test } from "./fixtures/guest";
 import { expectHydrated } from "./fixtures/hydration";

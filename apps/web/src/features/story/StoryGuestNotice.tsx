@@ -2,9 +2,10 @@
 
 import { useTranslations } from "next-intl";
 
-import { LockIcon } from "../../components/icons/LockIcon";
+import { LockIcon } from "@fluency-arcade/web-ui/components/icons/LockIcon.tsx";
+import { Button } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
+
 import { useMenuScreen } from "../../components/MenuScreen";
-import { Button } from "../../components/ui/Button";
 
 import s from "./story.module.css";
 

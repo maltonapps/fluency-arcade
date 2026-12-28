@@ -8,7 +8,11 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { type RefObject, useRef } from "react";
 
-import { Button, buttonClass } from "../../components/ui/Button";
+import {
+  Button,
+  buttonClass,
+} from "@fluency-arcade/web-ui/components/ui/Button.tsx";
+
 import { NotSaved } from "../duel/NotSaved";
 import { useFocusAfterSave } from "../duel/useFocusAfterSave";
 import { LineSquares } from "./LineSquares";

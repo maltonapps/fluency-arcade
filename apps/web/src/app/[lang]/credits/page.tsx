@@ -1,11 +1,12 @@
-import { CreditsText } from "@fluency-arcade/web-ui/features/legal/CreditsText.tsx";
-import { indexedMetadata } from "@fluency-arcade/web-ui/lib/seo.ts";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 
 import { siteCopy } from "@/config/site";
 import { LegalScreen } from "@/features/legal/LegalScreen";
 import libraries from "@/features/legal/libraryCredits.json";
+
+import { CreditsText } from "@fluency-arcade/web-ui/features/legal/CreditsText.tsx";
+import { indexedMetadata } from "@fluency-arcade/web-ui/lib/seo.ts";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations();

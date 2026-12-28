@@ -5,14 +5,14 @@ import {
   targetText,
 } from "@fluency-arcade/core/game/types";
 import type { PackShell } from "@fluency-arcade/core/packs/types";
+import { useTranslations } from "next-intl";
+
+import { SpeakerIcon } from "@fluency-arcade/web-ui/components/icons/SpeakerIcon.tsx";
 import {
   LangSpan,
   wordBreakStyle,
 } from "@fluency-arcade/web-ui/components/LangSpan.tsx";
-import { useTranslations } from "next-intl";
-
-import { SpeakerIcon } from "../../components/icons/SpeakerIcon";
-import { Button } from "../../components/ui/Button";
+import { Button } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
 
 import l from "./dailyLearn.module.css";
 

@@ -3,8 +3,9 @@
 import { findItem } from "@fluency-arcade/core/packs/index";
 import { useTranslations } from "next-intl";
 
+import { Button } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
+
 import { TopBar } from "../../components/TopBar";
-import { Button } from "../../components/ui/Button";
 import { Flashcard } from "./Flashcard";
 import { SessionEnd } from "./SessionEnd";
 import type { StudyRun } from "./studyDealing";

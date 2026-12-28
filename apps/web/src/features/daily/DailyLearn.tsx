@@ -1,20 +1,25 @@
 "use client";
 
 import type { DailyItem } from "@fluency-arcade/core/features/daily/dailySet";
-import { packVars } from "@fluency-arcade/web-ui/components/packVars.ts";
 import Link from "next/link";
 import { useFormatter, useTranslations } from "next-intl";
 
+import { SpeakerIcon } from "@fluency-arcade/web-ui/components/icons/SpeakerIcon.tsx";
+import { packVars } from "@fluency-arcade/web-ui/components/packVars.ts";
+import {
+  Button,
+  buttonClass,
+} from "@fluency-arcade/web-ui/components/ui/Button.tsx";
+
 import { PlayIcon } from "../../components/icons/PlayIcon";
-import { SpeakerIcon } from "../../components/icons/SpeakerIcon";
-import { Button, buttonClass } from "../../components/ui/Button";
 import { useChosenPack } from "../language/ChosenPack";
 import { DailyBar } from "./DailyBar";
 import { DailyItemRow } from "./DailyItemRow";
 import { useSayItems } from "./useSayItems";
 
+import u from "@fluency-arcade/web-ui/components/ui/ui.module.css";
+
 import n from "../../components/nav.module.css";
-import u from "../../components/ui/ui.module.css";
 import styles from "../duel/game.module.css";
 import l from "./dailyLearn.module.css";
 
