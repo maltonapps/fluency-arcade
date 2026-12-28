@@ -83,6 +83,8 @@ export function PackTile({
       accessibilityRole="radio"
       aria-checked={on}
       accessibilityLabel={target.name}
+      // Tab stops once in the grid, on the picked tile, as on the website.
+      tabIndex={wide && !on ? -1 : undefined}
       onPress={() => onPick(id)}
       style={({ hovered }) => [
         styles.tile,

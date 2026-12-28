@@ -1,6 +1,6 @@
 import { INTERFACE_LANG_CODES } from "@fluency-arcade/core/i18n/interfaceLangs";
 import { coursesFor } from "@fluency-arcade/core/packs/index";
-import { type ComponentRef, useRef } from "react";
+import { type ComponentRef, type KeyboardEvent, useRef } from "react";
 import { StyleSheet, Text, View, type ViewStyle } from "react-native";
 import { useTranslations } from "use-intl";
 
@@ -50,6 +50,14 @@ export function WideStep({
   useArrowFocus(tiles);
   useKey("Enter", onContinue);
 
+  // A focused tile keeps Enter to itself in react-native-web, so `useKey` never hears it.
+  const enterOnTile = (e: KeyboardEvent) => {
+    if (e.key === "Enter") {
+      e.stopPropagation();
+      onContinue();
+    }
+  };
+
   return (
     <WideScroll
       wide={wide}
@@ -67,6 +75,8 @@ export function WideStep({
           ref={tiles}
           accessibilityRole="radiogroup"
           accessibilityLabel={t("nav.languagesLabel")}
+          // The browser's own event, which React Native's types don't name.
+          {...({ onKeyDownCapture: enterOnTile } as object)}
           style={[styles.tiles, { width: sizes.row, gap: sizes.gap }]}
         >
           {courses.map((id) => (
