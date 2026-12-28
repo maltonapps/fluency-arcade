@@ -4,7 +4,7 @@ import { expect, type Page } from "@playwright/test";
 
 import { right, seedHistory, WORDS, wrong } from "./fixtures/history";
 import { expectHydrated } from "./fixtures/hydration";
-import { test } from "./fixtures/signedIn";
+import { test } from "./fixtures/premium";
 import { escapeRegExp, t } from "./fixtures/text";
 import { laneChart, wordRow } from "./fixtures/wordbook";
 

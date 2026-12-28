@@ -13,18 +13,22 @@ import type {
 import { getLocale } from "next-intl/server";
 import { getTranslations } from "next-intl/server";
 
+import { LockIcon } from "../../components/icons/LockIcon";
+import { LockedLink } from "../premium/LockedLink";
 import { Bars } from "./Bars";
+import { progressHref } from "./progressUrl";
 import { WeekSquares } from "./WeekSquares";
 
+import l from "../premium/locked.module.css";
 import c from "./charts.module.css";
 import p from "./progress.module.css";
 
-/** The lanes, top to bottom, each with the plot it draws. */
+/** The lanes, top to bottom, each with the plot it draws and whether it is premium. */
 const LANES = [
-  { kind: "solid", build: solidPlot },
-  { kind: "right", build: rightPlot },
-  { kind: "speed", build: speedPlot },
-  { kind: "slow", build: slowPlot },
+  { kind: "solid", build: solidPlot, premium: false },
+  { kind: "right", build: rightPlot, premium: false },
+  { kind: "speed", build: speedPlot, premium: true },
+  { kind: "slow", build: slowPlot, premium: true },
 ] as const;
 
 /**
@@ -32,14 +36,17 @@ const LANES = [
  * SLOW as lanes of bars over one time axis, each named on the left with
  * its newest point's value on the right, the first and last dates under
  * them. In the first week the seven squares fill the lanes' rows; while
- * loading (`series` null) each lane is a flat block.
+ * loading (`series` null) each lane is a flat block. A locked lane keeps its
+ * room, with no bars and a lock for its value.
  */
 export async function LanesCard({
   window,
   series,
+  locked,
 }: {
   window: ProgressWindow;
   series: ProgressSeries | null;
+  locked: boolean;
 }) {
   const t = await getTranslations();
   const lang = await getLocale();
@@ -64,11 +71,25 @@ export async function LanesCard({
         {series?.firstWeek ? (
           <WeekSquares series={series} className={p.laneWeek} />
         ) : (
-          LANES.map(({ kind }, i) => {
+          LANES.map(({ kind, premium }, i) => {
             const plot = plots?.[i];
+            const lane = kind === "slow" ? p.laneSlow : p.lane;
 
-            return (
-              <div key={kind} className={kind === "slow" ? p.laneSlow : p.lane}>
+            return locked && premium ? (
+              <LockedLink
+                key={kind}
+                name={names[kind]}
+                from={progressHref("4w")}
+                className={lane}
+              >
+                <span className={p.laneName}>{names[kind]}</span>
+                <span className={`${c.bars} ${p.laneBars}`} />
+                <span className={p.laneValue}>
+                  <LockIcon className={l.lock} />
+                </span>
+              </LockedLink>
+            ) : (
+              <div key={kind} className={lane}>
                 <span className={p.laneName}>{names[kind]}</span>
                 {plot === undefined || plot === "firstWeek" ? (
                   <span className={`${p.block} ${p.laneBars}`} />

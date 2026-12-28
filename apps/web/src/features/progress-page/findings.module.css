@@ -110,6 +110,17 @@
   visibility: hidden;
 }
 
+/* The trouble words after the first, locked (round 80): a block and a lock on one line, at every width. */
+.lockedRows > .lockedLink {
+  display: block;
+}
+
+.lockedRows .troubleRow {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
 /* ---------- WEAK SPOTS ---------- */
 
 .part {
@@ -140,6 +151,14 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
+  min-width: 0;
+}
+
+/* A locked part's two blocks, in place of its name and figures. */
+.lockedName {
+  display: grid;
+  flex: 1;
+  gap: 7px;
   min-width: 0;
 }
 
@@ -287,8 +306,8 @@
   }
 
   /* The skeleton's word and meaning, side by side as the loaded row's. */
-  .wordBlock,
-  .meaningBlock {
+  .troubleWord .wordBlock,
+  .troubleWord .meaningBlock {
     display: inline-block;
     max-width: 45%;
     height: calc(16px * var(--s));

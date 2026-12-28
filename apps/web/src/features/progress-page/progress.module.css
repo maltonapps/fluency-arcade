@@ -96,6 +96,25 @@
   background: var(--player);
 }
 
+/* A locked window (round 80): its lock after its name. */
+.switch .switchLocked {
+  grid-auto-flow: column;
+  gap: 8px;
+  justify-content: center;
+  color: var(--board);
+}
+
+.switchLocked > svg {
+  width: 10px;
+  height: 12px;
+  color: var(--line);
+}
+
+/* The page's shell doesn't know the account: a lock's room is held, the lock unseen (locked.module.css). */
+.shell {
+  --lock-visibility: hidden;
+}
+
 /* ---------- The ? dialog ---------- */
 
 .helpDialog {
@@ -236,6 +255,16 @@
   height: 22px;
 }
 
+.medal .ringLock {
+  width: 22px;
+  height: 27px;
+}
+
+/* A chip's room, where a locked figure has none. */
+.held {
+  visibility: hidden;
+}
+
 /* ---------- The lanes ---------- */
 
 .lanes {
@@ -271,6 +300,10 @@
   font-weight: 700;
   text-align: end;
   white-space: nowrap;
+}
+
+.laneValue > svg {
+  display: inline-block;
 }
 
 /* The first week's squares in the lanes' rows, which keep their heights. */
@@ -378,20 +411,29 @@
 /* ---------- The head on one line, as the boards from tablet portrait up ---------- */
 
 @container progress (width >= 720px) {
+  /* The switch gives up its spare room before the pack's words wrap. */
   .head {
-    display: flex;
+    grid-template-columns:
+      minmax(min-content, max-content) auto
+      minmax(min-content, 1fr);
   }
 
+  /* Long words wrap to three lines at most, no taller than the switch beside them. */
   .pack {
-    flex-direction: row;
-    gap: 10px;
+    flex-flow: row wrap;
+    gap: 0 10px;
     align-items: baseline;
+    white-space: normal;
   }
 
   /* Equal tabs while they fit; a long name (TODO EL TIEMPO) takes room from the others. */
   .switch {
     grid-template-columns: repeat(3, minmax(max-content, 1fr));
     margin-inline-start: auto;
+  }
+
+  .head .switch {
+    grid-column: auto;
   }
 }
 

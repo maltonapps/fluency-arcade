@@ -11,6 +11,8 @@ import type { ProgressSeries } from "./progressSeries.ts";
 export type Progress = {
   series: ProgressSeries;
   coverage: TierCoverage[];
+  /** For a free account while premium is on sale (#1435): SPEED, TOO SLOW, the longer windows and BREAKDOWN are premium, and their figures are left out. */
+  locked?: true;
 };
 
 type Figures = ProgressSeries["window"];
@@ -84,5 +86,12 @@ export function progressFromJson(v: unknown): Progress | null {
   const series = isRecord(v) ? seriesFromJson(v.series) : null;
   const coverage = isRecord(v) ? listFromJson(v.coverage, tierFromJson) : null;
 
-  return series && coverage && { series, coverage };
+  return (
+    series &&
+    coverage && {
+      series,
+      coverage,
+      ...(isRecord(v) && v.locked === true && { locked: true }),
+    }
+  );
 }

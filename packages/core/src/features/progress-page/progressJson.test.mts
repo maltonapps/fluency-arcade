@@ -97,3 +97,10 @@ describe("progressFromJson", () => {
     );
   });
 });
+
+describe("progressFromJson with premium parts locked", () => {
+  it("reads that they are, and leaves it out from a server that doesn't say", () => {
+    assert.equal(read({ ...answer(), locked: true }).locked, true);
+    assert.equal("locked" in read(answer()), false);
+  });
+});

@@ -1,0 +1,36 @@
+/*
+ * The stats a free account sees locked (round 80, page 2, option B): the
+ * part itself, greyed, with a plain block where each figure goes and a
+ * small lock, on the Progress page and in an opened Wordbook row.
+ */
+
+.locked {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.lock {
+  visibility: var(--lock-visibility, visible);
+  flex: none;
+  width: 12.5px;
+  height: 15px;
+  color: var(--muted);
+}
+
+/* A block where a word or a figure goes; a smaller one under it. */
+.ghost {
+  display: block;
+  max-width: 100%;
+  height: 12px;
+  background: var(--track-edge);
+  opacity: 0.55;
+}
+
+.ghostSmall {
+  height: 9px;
+  opacity: 0.35;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Nothing here moves. */
+}

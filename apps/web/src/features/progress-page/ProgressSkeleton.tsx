@@ -82,10 +82,16 @@ export async function FiguresSkeleton(
 }
 
 /** The lanes and PACK COVERAGE while they load, under `FiguresSkeleton`'s status line. */
-export function LanesSkeleton({ window }: { window: ProgressWindow }) {
+export function LanesSkeleton({
+  window,
+  locked,
+}: {
+  window: ProgressWindow;
+  locked: boolean;
+}) {
   return (
     <div className={p.skeleton} inert>
-      <ProgressLanes window={window} progress={null} />
+      <ProgressLanes window={window} progress={null} locked={locked} />
     </div>
   );
 }
@@ -94,24 +100,36 @@ export function LanesSkeleton({ window }: { window: ProgressWindow }) {
  * The static page's skeleton, before the pack and the URL are read, in its
  * own `<main>`: every part's own, at 4 WEEKS and on SKILL, as a first
  * visit, BREAKDOWN's with its first six rows: the grammar groups after them
- * differ by pack.
+ * differ by pack. While premium is on sale it ends after the rings: the
+ * cards under them are locked for a free account, at other heights, and it
+ * can't know the account. The page's own skeletons draw them once it does.
  */
-export async function ProgressShell() {
+export async function ProgressShell({ onSale }: { onSale: boolean }) {
   const packId = shownPackId(null);
   const pack = getPackShell(packId);
 
   return (
-    <main className={p.body}>
-      <FiguresSkeleton language={null} pack={pack} window="4w" by="skill" />
-      <FindingsSkeleton />
-      <LanesSkeleton window="4w" />
-      <BreakdownSkeleton
+    <main className={onSale ? `${p.body} ${p.shell}` : p.body}>
+      <FiguresSkeleton
+        language={null}
+        pack={pack}
         window="4w"
         by="skill"
-        pack={pack}
-        offered={{ ...offeredRows(await loadPack(packId)), groups: [] }}
-        status={false}
+        locked={onSale}
       />
+      {!onSale && (
+        <>
+          <FindingsSkeleton locked={false} />
+          <LanesSkeleton window="4w" locked={false} />
+          <BreakdownSkeleton
+            window="4w"
+            by="skill"
+            pack={pack}
+            offered={{ ...offeredRows(await loadPack(packId)), groups: [] }}
+            status={false}
+          />
+        </>
+      )}
     </main>
   );
 }

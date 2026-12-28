@@ -12,9 +12,9 @@ import type { ReactNode } from "react";
 import type { Translator } from "@/i18n/translator";
 
 import { Chip, FirstWeekTag } from "./Chip";
+import { LockedMedal, MedalSkeleton } from "./EmptyMedals";
 import { Ring } from "./Ring";
 
-import c from "./charts.module.css";
 import p from "./progress.module.css";
 
 const diff = (now: number | null, then: number | null) =>
@@ -96,14 +96,6 @@ function figures(t: Translator, s: ProgressSeries, total: number): Figure[] {
   ];
 }
 
-/** The names while loading, in the loaded order. */
-const NAMES = (t: Translator) => [
-  solidName(t("progressPage.names.solid")),
-  t("progressPage.names.right"),
-  t("progressPage.speed.name"),
-  t("progressPage.names.tooSlow"),
-];
-
 /** One figure: its ring with the figure in it, its name and its change chip (FIRST WEEK in the first week, the dash under ALL TIME). */
 async function Medal({
   f,
@@ -158,49 +150,47 @@ async function Medal({
  * The window's figures (round 73, option B): SOLID, RIGHT, SPEED and TOO
  * SLOW, each a ring with its figure in it and its change on the window
  * before under it. While loading (`series` null) the rings are tracks and
- * the figures and chips flat blocks.
+ * the figures and chips flat blocks. SPEED and TOO SLOW are premium.
  */
 export async function FiguresCard({
   window,
   series,
   total,
+  locked,
 }: {
   window: ProgressWindow;
   series: ProgressSeries | null;
   /** The pack's items, all PACK COVERAGE's tiers together. */
   total: number;
+  locked: boolean;
 }) {
   const t = await getTranslations();
-
-  if (!series) {
-    return (
-      <div className={`${p.card} ${p.medals}`}>
-        {NAMES(t).map((name, i) => (
-          // Fixed while shown: the four figures in order.
-          <div key={i} className={p.medal}>
-            <Ring
-              size={112}
-              thick={0.13}
-              shares={i === 2 ? [] : [null]}
-              label={null}
-              className={p.figureRing}
-            >
-              <span className={`${p.block} ${p.figureBlock}`} />
-            </Ring>
-            <span className={p.name}>{name}</span>
-            <span className={`${p.block} ${c.chipBlock}`} />
-          </div>
-        ))}
-      </div>
-    );
-  }
+  const speed = t("progressPage.speed.name");
+  const tooSlow = t("progressPage.names.tooSlow");
+  const medals = series
+    ? figures(t, series, total).map((f, i) => (
+        // Fixed while shown: the four figures in order.
+        <Medal key={i} f={f} window={window} firstWeek={series.firstWeek} />
+      ))
+    : [
+        solidName(t("progressPage.names.solid")),
+        t("progressPage.names.right"),
+        speed,
+        tooSlow,
+      ].map((name, i) => (
+        // Fixed while shown: the four figures in order.
+        <MedalSkeleton key={i} name={name} dashed={i === 2} />
+      ));
 
   return (
     <div className={`${p.card} ${p.medals}`}>
-      {figures(t, series, total).map((f, i) => (
-        // Fixed while shown: the four figures in order.
-        <Medal key={i} f={f} window={window} firstWeek={series.firstWeek} />
-      ))}
+      {locked ? medals.slice(0, 2) : medals}
+      {locked && (
+        <>
+          <LockedMedal name={speed} />
+          <LockedMedal name={tooSlow} />
+        </>
+      )}
     </div>
   );
 }

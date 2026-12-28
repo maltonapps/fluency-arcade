@@ -39,6 +39,7 @@ import {
 } from "./fixtures/history";
 import { expectHydrated } from "./fixtures/hydration";
 import { givePremium } from "./fixtures/premium";
+import { showProgressSkeleton } from "./fixtures/progressSkeleton";
 import { test as signedIn } from "./fixtures/signedIn";
 import {
   optionLine,
@@ -489,25 +490,55 @@ signedIn(
 
     const trouble = region(words("wordbook.focus.troubleTitle"));
 
-    await expect(trouble.getByRole("listitem")).toHaveCount(short.length);
-    await expectNoShift(
-      page,
-      browser,
-      "/wordbook/progress",
-      [
-        { at: trouble, sides },
-        { at: region(words("wordbook.focus.weakSpots")), nth: 1 },
-      ],
-      { status: false },
-    );
+    // The first word, and the rest locked in one item (#1435).
+    await expect(trouble.getByRole("listitem")).toHaveCount(2);
+
+    // The page's own skeleton: the shell ends before the cards while premium is on sale (#1435).
+    const [card, spots] = await findingBoxes(page, words);
+
+    await showProgressSkeleton(page, await progressSource(page));
+    const [cardLoading, spotsLoading] = await findingBoxes(page, words);
+
+    expect(cardLoading).toEqual(card);
+    // WEAK SPOTS has only the parts this account has, so not its height.
+    expect({ ...spotsLoading, height: spots.height }).toEqual(spots);
   },
 );
+
+/** The Progress page's own source, its skeletons in it. */
+const progressSource = async (page: Page) =>
+  (await page.request.get("/wordbook/progress")).text();
+
+/** Where TROUBLE WORDS and WEAK SPOTS are and their size, to the pixel, on the loaded Progress page or the skeleton set in its place, whose cards have no role to find them by. */
+async function findingBoxes(page: Page, text: ReturnType<typeof textIn>) {
+  const boxes = [];
+
+  for (const title of [
+    text("wordbook.focus.troubleTitle"),
+    text("wordbook.focus.weakSpots"),
+  ]) {
+    const box = await page
+      .locator("main section", {
+        has: page.locator("h2", { hasText: title }),
+      })
+      .boundingBox();
+
+    boxes.push({
+      x: Math.round(box?.x ?? NaN),
+      y: Math.round(box?.y ?? NaN),
+      width: Math.round(box?.width ?? NaN),
+      height: Math.round(box?.height ?? NaN),
+    });
+  }
+
+  return boxes;
+}
 
 // At 320 German's TRIPS YOU UP and Spanish's RIGHT BUT SLOW took a line more than their skeleton (#1414).
 for (const lang of INTERFACE_LANG_CODES) {
   signedIn(
     `at 320 in ${lang} the Progress page's TROUBLE WORDS and WEAK SPOTS are as tall as while they load`,
-    async ({ page, browser, context, baseURL, signedIn: player }) => {
+    async ({ page, context, baseURL, signedIn: player }) => {
       const text = textIn(lang);
       const packId = coursesFor(lang)[0].id;
 
@@ -526,20 +557,29 @@ for (const lang of INTERFACE_LANG_CODES) {
       const trouble = region(text("wordbook.focus.troubleTitle"));
       const spots = region(text("wordbook.focus.weakSpots"));
       // Not their place down the page: in some languages the first week's tags over them wrap (#1346).
-      const sides = ["x", "width", "height"] as const;
+      const sizes = async () =>
+        (await findingBoxes(page, text)).map(({ x, width, height }) => ({
+          x,
+          width,
+          height,
+        }));
+      const expectSkeletonAsTall = async () => {
+        const loaded = await sizes();
 
+        await showProgressSkeleton(page, await progressSource(page));
+        expect(await sizes()).toEqual(loaded);
+      };
+
+      // Locked, for a free account (#1435).
+      await expect(trouble.getByRole("listitem")).toHaveCount(2);
+      await expect(spots.getByRole("link")).toHaveCount(4);
+      await expectSkeletonAsTall();
+
+      await givePremium(player.id);
+      await openProgress(page);
       await expect(trouble.getByRole("listitem")).toHaveCount(5);
       await expect(spots.getByRole("group")).toHaveCount(4);
-      await expectNoShift(
-        page,
-        browser,
-        "/wordbook/progress",
-        [
-          { at: trouble, sides },
-          { at: spots, nth: 1, sides },
-        ],
-        { status: false },
-      );
+      await expectSkeletonAsTall();
     },
   );
 }
@@ -971,6 +1011,7 @@ signedIn(
       isMobile,
       "Nine word pages, each loaded and then streamed in again: 17-27s of 30s on a CI phone",
     );
+    await givePremium(player.id);
     const [two, one, many] = [WORDS[30], WORDS[31], WORDS[32]];
     // The pack's longest meaning, played in every game, weak in Multiple choice.
     const [long] = WORDS.filter((w) => ![two, one, many].includes(w)).sort(
