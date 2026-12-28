@@ -38,7 +38,13 @@ export type TrainingSet = {
 };
 
 /** A training as it is played: its UTC day, which it keeps past midnight, and its sets. */
-export type Training = { day: string; sets: TrainingSet[] };
+export type Training<S extends TrainingSet = TrainingSet> = {
+  day: string;
+  sets: S[];
+};
+
+/** A set as the phone app reads it, with its place in the training as dealt: the app leaves out a set it can't play. */
+export type PlacedSet = TrainingSet & { place: number };
 
 /**
  * Whether the account may play today's training: with premium, for the
@@ -56,7 +62,7 @@ export const mayTrain = ({
 }): boolean => premium || startedToday || !trained;
 
 /** The sets still to be finished. */
-export const setsLeft = (sets: readonly TrainingSet[]): TrainingSet[] =>
+export const setsLeft = <S extends TrainingSet>(sets: readonly S[]): S[] =>
   sets.filter((s) => s.right === null);
 
 export const trainingDone = (sets: readonly TrainingSet[]): boolean =>
@@ -136,14 +142,24 @@ export const rightAtLast = (sets: readonly TrainingSet[]): string[] =>
   sets.flatMap((s) => (s.reason.kind === "trouble" ? (s.right ?? []) : []));
 
 /** Today's sets as they would be dealt at each word level, which only the device knows: they differ in NEW WORDS. */
-export type TrainingMixes = Record<WordLevel, TrainingSet[]>;
+export type TrainingMixes<S extends TrainingSet = TrainingSet> = Record<
+  WordLevel,
+  S[]
+>;
 
 /** What the start screen reads: today's training as dealt, or as START would deal it now. */
-export type TrainingView = {
+export type TrainingView<S extends TrainingSet = TrainingSet> = {
   /** The server's UTC day. */
   day: string;
   /** Whether START plays it; else GET PREMIUM stands in its place. */
   open: boolean;
-} & (
-  { kept: TrainingSet[]; mixes: null } | { kept: null; mixes: TrainingMixes }
-);
+} & ({ kept: S[]; mixes: null } | { kept: null; mixes: TrainingMixes<S> });
+
+/** What the phone app's hub knows of today's training in the chosen pack. */
+export type TrainingToday = {
+  /** The server's UTC day. */
+  day: string;
+  done: boolean;
+  /** GET PREMIUM stands in START's place: the card has the padlock. */
+  locked: boolean;
+};
