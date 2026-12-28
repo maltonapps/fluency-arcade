@@ -1,4 +1,14 @@
+import { DIRECTIONS } from "../../../config/game.ts";
 import type { AnswerBy, Direction, PromptKind } from "../../types.ts";
+
+/** Every prompt kind, in the order the Wordbook shows them. */
+export const PROMPT_KINDS = [
+  ...DIRECTIONS,
+  "gap",
+  "matchToTarget",
+  "matchToBase",
+  "typing",
+] as const satisfies readonly PromptKind[];
 
 /**
  * Every minigame's id and the prompt kinds it may ask. Plain data, so the

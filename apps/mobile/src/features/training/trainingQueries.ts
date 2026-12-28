@@ -6,15 +6,16 @@ import {
   trainingViewFromJson,
 } from "@fluency-arcade/core/features/training/trainingJson";
 import type { WordLevel } from "@fluency-arcade/core/game/types";
+import {
+  trainingAddress,
+  trainingTodayAddress,
+} from "@fluency-arcade/core/lib/apiAddresses";
 import { queryOptions } from "@tanstack/react-query";
 
 import { api, ApiError } from "@/features/account/api";
 import { readSignal } from "@/features/account/readLimit";
 
 import type { AppTraining, AppTrainingView } from "./trainingSteps";
-
-const trainingPath = (packId: string) =>
-  `/api/packs/${encodeURIComponent(packId)}/training`;
 
 /** Both reads of the account's training in a pack, for the ones to read again once a set is saved. */
 export const trainingKey = (packId: string) => ["training", packId];
@@ -24,7 +25,7 @@ export const trainingTodayQuery = (packId: string) =>
   queryOptions({
     queryKey: [...trainingKey(packId), "today"],
     queryFn: async (): Promise<{ status: TrainingToday; ahead: number }> => {
-      const response = await api(`${trainingPath(packId)}/today`);
+      const response = await api(trainingTodayAddress(packId));
       const status = trainingTodayFromJson(await response.json());
 
       if (!status) {
@@ -47,7 +48,7 @@ export const trainingQuery = (packId: string) =>
   queryOptions({
     queryKey: [...trainingKey(packId), "sets"],
     queryFn: async (context): Promise<AppTrainingView> => {
-      const response = await api(trainingPath(packId), {
+      const response = await api(trainingAddress(packId), {
         signal: readSignal(context),
       });
       const view = trainingViewFromJson(await response.json());
@@ -70,7 +71,7 @@ export async function startTraining(
   level: WordLevel,
 ): Promise<AppTraining | null> {
   try {
-    const response = await api(trainingPath(packId), {
+    const response = await api(trainingAddress(packId), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ level }),

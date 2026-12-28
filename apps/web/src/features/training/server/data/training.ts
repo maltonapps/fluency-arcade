@@ -2,6 +2,7 @@ import {
   secondsUntilNextDay,
   utcDay,
 } from "@fluency-arcade/core/features/daily/daily";
+import type { DuelRecord } from "@fluency-arcade/core/features/duel/duelSchema";
 import {
   trainingDone,
   type TrainingMixes,
@@ -17,7 +18,6 @@ import { readAnsweredIds } from "@/features/study/server/data/answered";
 import { readAnswerRows } from "@/features/study/server/data/due";
 import { readRecentRows } from "@/features/wordbook/server/data/recentRows";
 import { getDb } from "@/server/db";
-import type { DuelRecord } from "@/server/duelSchema";
 import { training, user } from "@/server/schema";
 
 import { finishedSetOf, type TrainingDeps } from "../trainingOf";

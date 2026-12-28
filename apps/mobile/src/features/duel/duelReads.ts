@@ -1,11 +1,13 @@
 import { isMissedLists } from "@fluency-arcade/core/features/study/missedLists";
 import { dueIdsOf, isDueCards } from "@fluency-arcade/core/game/fsrs/dueCards";
 import type { PromptKind } from "@fluency-arcade/core/game/types";
+import {
+  dueAddress,
+  missedAddress,
+} from "@fluency-arcade/core/lib/apiAddresses";
 import { type QueryClient, queryOptions } from "@tanstack/react-query";
 
 import { api } from "@/features/account/api";
-
-const packPath = (packId: string) => `/api/packs/${encodeURIComponent(packId)}`;
 
 /**
  * The account's due items in a solo duel's prompt kinds, most at risk first
@@ -17,7 +19,7 @@ export const dueQuery = (packId: string, kinds: readonly PromptKind[]) =>
   queryOptions({
     queryKey: ["due", packId],
     queryFn: async () => {
-      const response = await api(`${packPath(packId)}/due`);
+      const response = await api(dueAddress(packId));
       const body: unknown = await response.json();
 
       if (!isDueCards(body)) {
@@ -39,10 +41,7 @@ export const missedQuery = (packId: string, kinds: readonly PromptKind[]) =>
   queryOptions({
     queryKey: ["missed", packId, kinds],
     queryFn: async () => {
-      const query = kinds
-        .map((kind) => `kind=${encodeURIComponent(kind)}`)
-        .join("&");
-      const response = await api(`${packPath(packId)}/missed?${query}`);
+      const response = await api(missedAddress(packId, kinds));
       const body: unknown = await response.json();
 
       if (!isMissedLists(body)) {

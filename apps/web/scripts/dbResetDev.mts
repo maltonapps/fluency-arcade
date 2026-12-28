@@ -1,12 +1,12 @@
 /**
- * Prints how to reset the `dev` branch of the Neon database from prod. It runs nothing, so it
- * needs no Neon credentials.
+ * Prints how to empty the local development database. It runs nothing itself, since every worktree
+ * shares that database.
  *
  *   pnpm db:reset:dev
  */
-console.log(`Reset the dev database from prod, in the Neon console:
-  Word Duel project → Branches → dev → Reset from parent
+console.log(`Empty the local development database, from the repo root:
+  docker compose -f apps/web/compose.yml down --volumes
+  pnpm db:up
+  pnpm db:migrate
 
-dev then holds prod's schema and data as they are now; everything written on dev is lost.
-Then run \`pnpm db:migrate\` to apply any migration that hasn't reached prod yet.
-(With the Neon CLI signed in, \`neonctl branches reset dev --parent\` does the same.)`);
+Everything written on it is lost, for every worktree. \`pnpm db:demo-account\` makes Demo Player again.`);

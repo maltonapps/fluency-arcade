@@ -1,9 +1,9 @@
 /**
- * Makes a fake account on the `dev` branch of the Neon database, for demos that need one: Demo
+ * Makes a fake account on the development database, for demos that need one: Demo
  * Player (demo@example.invalid), with word history in the default language pack so the Wordbook
  * has several pages of missed and best items and the practice chooser opens. Then prints a session cookie to set
  * in the demo browser, so nobody signs in or types a password. Refuses to run on any database but
- * the dev branch. Running it again replaces the account and its history.
+ * the local development one and the Neon dev project's. Running it again replaces the account and its history.
  *
  *   pnpm db:demo-account
  *
@@ -35,6 +35,7 @@ import { eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/neon-http";
 
 import { totalsByItem } from "../src/features/wordbook/itemTotals.ts";
+import { routeToLocalProxy } from "../src/server/localProxy.ts";
 import {
   duel,
   itemStat,
@@ -43,10 +44,9 @@ import {
   session,
   user,
 } from "../src/server/schema.ts";
+import { takesDemoAccount } from "./demoDatabase.mts";
 import { hostOf } from "./migrate.mts";
 
-/** The dev branch's Neon endpoint (README: Accounts); every other host is refused. */
-const DEV_ENDPOINT = "ep-solitary-river-bjkvvvl2";
 const EMAIL = "demo@example.invalid";
 const NAME = "Demo Player";
 /** Better Auth's session cookie on plain http (no __Secure- prefix). */
@@ -64,17 +64,12 @@ const fail = (message: string): never => {
 nextEnv.loadEnvConfig(process.cwd(), true);
 const url = process.env.DATABASE_URL ?? "";
 const secret = process.env.BETTER_AUTH_SECRET ?? "";
-const host = hostOf(url);
-
-if (!host) {
+const host =
+  hostOf(url) ??
   fail("DATABASE_URL isn't set to a postgresql:// URL (README: Accounts).");
-}
 
-if (
-  !host?.startsWith(`${DEV_ENDPOINT}.`) &&
-  !host?.startsWith(`${DEV_ENDPOINT}-pooler.`)
-) {
-  fail(`${host} isn't the dev branch (${DEV_ENDPOINT}); nothing was written.`);
+if (!takesDemoAccount(host)) {
+  fail(`${host} isn't a development database; nothing was written.`);
 }
 
 if (!secret) {
@@ -424,6 +419,8 @@ duels.forEach((d) => {
 const stats = totalsByItem(played);
 
 const token = randomBytes(24).toString("base64url");
+
+routeToLocalProxy(url);
 const db = drizzle(neon(url));
 
 // One transaction: deleting the old demo user cascades to its sessions, duels, round log and item stats.

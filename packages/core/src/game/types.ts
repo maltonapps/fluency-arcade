@@ -210,7 +210,9 @@ export interface ReadyAction {
 }
 
 export type Side = "you" | "rival";
-export type Reason = "correct" | "wrong" | "timeout";
+/** How a round can end for the player; word history keeps it as the round's outcome. */
+export const OUTCOMES = ["correct", "wrong", "timeout"] as const;
+export type Reason = (typeof OUTCOMES)[number];
 
 export interface Outcome {
   /** Whose heart broke. */

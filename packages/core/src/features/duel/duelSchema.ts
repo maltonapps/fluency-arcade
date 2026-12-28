@@ -1,28 +1,29 @@
 /**
  * The duel record an app sends to word history (ADR 0008), as the server
- * checks its shape. No database here; relative imports keep it loadable by
- * `node --test`.
+ * checks its shape.
  */
+import { z } from "zod";
+
 import {
   ANSWER_BY,
+  DIRECTIONS,
   FLASHCARDS_ID,
   HISTORY_LIMITS,
   STORY_GAME_IDS,
-} from "@fluency-arcade/core/config/game";
-import { RATINGS } from "@fluency-arcade/core/game/fsrs/cardOf";
+} from "../../config/game.ts";
+import { RATINGS } from "../../game/fsrs/cardOf.ts";
 import {
   MINIGAME_PROMPT_KINDS,
   type MinigameId,
-} from "@fluency-arcade/core/game/minigames/shared/ids";
-import { z } from "zod";
-
-import { DIRECTIONS, OUTCOMES, PROMPT_KINDS } from "./schema.ts";
+  PROMPT_KINDS,
+} from "../../game/minigames/shared/ids.ts";
+import { OUTCOMES } from "../../game/types.ts";
 import { SENT_MODES } from "./sentMode.ts";
 
 const MAX_SCORE = 10_000_000;
 const MAX_STAGE = 1_000;
 const MAX_ID_LENGTH = 100;
-// Shared with core, so a record an app builds never passes them (a word lesson has no fuse, #1299).
+// Shared with the records, so one an app builds never passes them (a word lesson has no fuse, #1299).
 const { maxAnswerMs: MAX_ANSWER_MS, maxDurationMs: MAX_DURATION_MS } =
   HISTORY_LIMITS;
 

@@ -8,11 +8,12 @@ import type {
   WordbookEntry,
   WordbookKind,
 } from "@fluency-arcade/core/features/wordbook/wordbook";
+import { PROMPT_KINDS } from "@fluency-arcade/core/game/minigames/shared/ids";
 import { type SQL, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
 
 import { getDb } from "../../../../server/db";
-import { itemStat, PROMPT_KINDS, roundResult } from "../../../../server/schema";
+import { itemStat, roundResult } from "../../../../server/schema";
 import { mine } from "./wordbookItems";
 
 import "server-only";
