@@ -11,9 +11,17 @@
     "SITE_URL": "https://www.fluencyarcade.com",
     // The game app, where PLAY leads.
     "PLAY_URL": "https://play.fluencyarcade.com",
-    // The API the signed-in pages read: today's site, until the API's own app is live (ADR 0046).
-    "API_URL": "https://www.fluencyarcade.com",
+    // Empty: the signed-in pages read the API by the binding below, which says who asks. Only local development and tests set an address, where everyone is one visitor.
+    "API_URL": "",
   },
+  // The API's Worker, by its entrance for this website (ADR 0046).
+  "services": [
+    {
+      "binding": "API",
+      "service": "fluency-arcade-api",
+      "entrypoint": "Website",
+    },
+  ],
   "env": {
     // The browser tests of the signed-in pages (`apps/web/playwright.website.config.ts`), never deployed.
     "test": {

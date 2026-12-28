@@ -40,6 +40,11 @@
     "url": "https://github.com/react-native-google-signin/google-signin#readme"
   },
   {
+    "name": "@sentry/cloudflare",
+    "licence": "MIT",
+    "url": "https://github.com/getsentry/sentry-javascript/tree/master/packages/cloudflare"
+  },
+  {
     "name": "@sentry/react-native",
     "licence": "MIT",
     "url": "https://github.com/getsentry/sentry-react-native"
