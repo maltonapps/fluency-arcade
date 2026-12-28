@@ -22,7 +22,7 @@ export function HowToDialog({
   const t = useTranslations();
 
   return (
-    <PixelDialog title={t("title.howTo")} onClose={onClose}>
+    <PixelDialog title={t("title.howTo")} wideWidth={640} onClose={onClose}>
       <ScrollView contentContainerStyle={styles.body}>
         {steps.map((step, i) => (
           <View key={step} style={styles.step}>
