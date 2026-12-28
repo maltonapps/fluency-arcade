@@ -242,9 +242,9 @@
     height: calc(38px * var(--s));
   }
 
-  /* Room for the name's words: under this the chip wraps below, at the card's end. */
+  /* Room for the counts' line and the name's words: under this the chip or the lock wraps below, at the card's end. */
   .sceneText {
-    min-width: 110px;
+    min-width: min-content;
   }
 
   .sceneCard .chip,
@@ -256,8 +256,10 @@
     display: none;
   }
 
-  /* The counts keep a line of their own, never broken in the middle. */
+  /* The counts keep a line of their own, never broken in the middle. It may use most of the gap before the lock, but not reach it (Polish at 320px). */
   .sceneCounts {
+    min-width: 120px;
+    margin-inline-end: calc(-10px * var(--s));
     white-space: nowrap;
   }
 

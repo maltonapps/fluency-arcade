@@ -4585,6 +4585,7 @@ for (const pack of [
         const cards = page.getByRole("main").getByRole("listitem");
 
         await expect(cards.first()).toBeVisible();
+        await page.evaluate(() => document.fonts.ready);
 
         const wrong = await cards.evaluateAll((items) =>
           items.flatMap((item) => {
