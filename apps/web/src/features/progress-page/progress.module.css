@@ -411,20 +411,29 @@
 /* ---------- The head on one line, as the boards from tablet portrait up ---------- */
 
 @container progress (width >= 720px) {
+  /* The switch gives up its spare room before the pack's words wrap. */
   .head {
-    display: flex;
+    grid-template-columns:
+      minmax(min-content, max-content) auto
+      minmax(min-content, 1fr);
   }
 
+  /* Long words wrap to three lines at most, no taller than the switch beside them. */
   .pack {
-    flex-direction: row;
-    gap: 10px;
+    flex-flow: row wrap;
+    gap: 0 10px;
     align-items: baseline;
+    white-space: normal;
   }
 
   /* Equal tabs while they fit; a long name (TODO EL TIEMPO) takes room from the others. */
   .switch {
     grid-template-columns: repeat(3, minmax(max-content, 1fr));
     margin-inline-start: auto;
+  }
+
+  .head .switch {
+    grid-column: auto;
   }
 }
 
