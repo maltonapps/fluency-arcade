@@ -1,6 +1,5 @@
 import { courseLang } from "@fluency-arcade/core/i18n/courseLang";
 import { MESSAGES } from "@fluency-arcade/core/i18n/messages";
-import { getPackShell } from "@fluency-arcade/core/packs/index";
 
 import {
   accountApi,
@@ -16,21 +15,20 @@ const mayBeSignedIn = (request: Request) =>
 
 /**
  * Who asks for a signed-in page and in which course: what its loader reads
- * with, and the `frame` its screen shows whatever the page. A page whose read
+ * and answers with. A page whose read
  * doesn't depend on the player passes it as `readPage`, to start beside
  * finding out who that is.
  */
 export async function readVisit<Page = null>(
   request: Request,
-  settings: { PLAY_URL: string; API_URL: string },
+  apiUrl: string,
   readPage?: (read: AccountRead, packId: string) => Promise<Page>,
 ) {
-  const { packId, asked, setCookie } = courseOf(request);
-  const read = accountApi(request, settings.API_URL);
+  const { packId, setCookie } = courseOf(request);
+  const read = accountApi(request, apiUrl);
   const page = mayBeSignedIn(request) ? readPage?.(read, packId) : undefined;
   const answer = await orFailed(readPlayer(read));
   const player = answer === "failed" ? null : answer;
-  const lang = courseLang(packId);
 
   return {
     packId,
@@ -39,16 +37,8 @@ export async function readVisit<Page = null>(
     player,
     /** `readPage`'s, on its way; null without a player to show it to. */
     page: (player && page) ?? null,
-    text: await MESSAGES[lang](),
+    visitor: answer === "failed" ? answer : player && { name: player.name },
+    text: await MESSAGES[courseLang(packId)](),
     headers: setCookie ? { "Set-Cookie": setCookie } : undefined,
-    frame: {
-      lang,
-      shell: getPackShell(packId),
-      app: { appUrl: settings.PLAY_URL, packId },
-      asked,
-      visitor: answer === "failed" ? answer : player && { name: player.name },
-    },
   };
 }
-
-export type Frame = Awaited<ReturnType<typeof readVisit>>["frame"];

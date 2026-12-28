@@ -1,13 +1,20 @@
-import { index, route, type RouteConfig } from "@react-router/dev/routes";
+import {
+  index,
+  layout,
+  route,
+  type RouteConfig,
+} from "@react-router/dev/routes";
 
 /** Any other address gets React Router's own 404, which root.tsx draws (`ErrorBoundary`). */
 export default [
   index("routes/home.tsx"),
   route("learn/:language", "routes/learn.tsx"),
   route("learn/:language/:game", "routes/learnGame.tsx"),
-  route("wordbook", "routes/wordbook.tsx"),
+  layout("routes/account.tsx", [
+    route("wordbook", "routes/wordbook.tsx"),
+    route("wordbook/progress", "routes/progress.tsx"),
+  ]),
   route("wordbook/stats", "routes/wordStats.ts"),
-  route("wordbook/progress", "routes/progress.tsx"),
   route("privacy", "routes/privacy.tsx"),
   route("terms", "routes/terms.tsx"),
   route("credits", "routes/credits.tsx"),

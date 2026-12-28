@@ -219,9 +219,13 @@ test("words that didn't load say so, and TRY AGAIN shows them where the address 
   await expectHydrated(retry);
   await mend();
 
-  // With no connection the page stays as it is, its RETRY too.
+  // With no connection the page still says so, under its own heading.
   await context.setOffline(true);
+
+  const lost = page.waitForEvent("requestfailed");
+
   await retry.click();
+  await lost;
   await expect(retry).not.toHaveAttribute("aria-disabled");
   await expect(
     page.getByRole("heading", { level: 1, name: text.title }),

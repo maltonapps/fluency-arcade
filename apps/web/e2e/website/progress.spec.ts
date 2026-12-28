@@ -132,6 +132,33 @@ test("a read that fails says so in its own part, and RETRY fills it in", async (
   await expect(failed).toHaveCount(0);
 });
 
+test("a window asked for with no connection says it didn't load, and TRY AGAIN shows it once there is one", async ({
+  page,
+  context,
+  signedIn: player,
+}) => {
+  await seedHistory(player.id, history);
+  await page.goto(`/wordbook/progress?course=${PACK}`);
+  await expectHydrated(windowLink(page, "3m"));
+  await context.setOffline(true);
+  await windowLink(page, "3m").click();
+
+  const failed = page.getByRole("alert");
+
+  await expect(failed).toContainText(en.wordbook.loadFailed);
+  await expect(
+    page.getByRole("heading", { level: 1, name: text.title }),
+  ).toBeVisible();
+  await expect(page).toHaveTitle(
+    new RegExp(`^${escapeRegExp(text.pageTitle)} `),
+  );
+
+  await context.setOffline(false);
+  await failed.getByRole("button", { name: en.wordbook.retry }).click();
+  await expect(windowLink(page, "3m")).toHaveAttribute("aria-current", "page");
+  await expect(failed).toHaveCount(0);
+});
+
 signedIn(
   "a free account that has played sees its premium parts locked, each leading to the game app's premium screen",
   async ({ page, signedIn: player }) => {

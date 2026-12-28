@@ -5,18 +5,14 @@ import { useTranslations } from "use-intl";
 
 import { AccountScreen } from "../features/account/AccountScreen";
 import { homeUrl } from "../features/account/gameApp";
-import { INTERFACE_TEXT } from "../features/account/InterfaceText";
-import { orLost } from "../features/account/lostConnection";
 import { NoPlayer } from "../features/account/NoPlayer";
+import { PageError } from "../features/account/PageError";
 import { PageFailed } from "../features/account/PageFailed";
-import { useLastRead } from "../features/account/useLastRead";
-import { type Frame, readVisit } from "../features/account/visit";
+import { useFrame } from "../features/account/useFrame";
+import { readVisit } from "../features/account/visit";
 import { WordbookPage } from "../features/wordbook/WordbookPage";
 import { openedIn, readsAgain } from "../features/wordbook/wordbookPlaces";
-import {
-  readWordbook,
-  type WordbookData,
-} from "../features/wordbook/wordbookReads";
+import { readWordbook } from "../features/wordbook/wordbookReads";
 import type { Route } from "./+types/wordbook";
 
 import w from "@fluency-arcade/web-ui/features/wordbook/wordbook.module.css";
@@ -30,16 +26,16 @@ export const handle = { scripts: true };
  * document arrives, and a skeleton is shorter than the list it stands for.
  */
 export async function loader({ request }: Route.LoaderArgs) {
-  const { page, text, headers, frame } = await readVisit(
+  const { page, visitor, text, headers } = await readVisit(
     request,
-    env,
+    env.API_URL,
     (read, packId) =>
       readWordbook(read, packId, openedIn(new URL(request.url).searchParams)),
   );
 
   return data(
     {
-      ...frame,
+      visitor,
       title: `${text.wordbook.pageTitle} · ${GAME_NAME}`,
       siteUrl: env.SITE_URL,
       book: await page,
@@ -48,51 +44,28 @@ export async function loader({ request }: Route.LoaderArgs) {
   );
 }
 
-export const clientLoader = ({ serverLoader }: Route.ClientLoaderArgs) =>
-  orLost(serverLoader);
-
 export const shouldRevalidate = ({
   currentUrl,
   nextUrl,
 }: ShouldRevalidateFunctionArgs) => readsAgain(currentUrl, nextUrl);
 
-/** An account's page: kept out of search, but crawlable so the noindex is read, as today's. */
+/** An account's page: kept out of search, but crawlable so the noindex is read, as today's. A page that didn't load gives its own title (`PageError`). */
 export const meta: Route.MetaFunction = ({ loaderData }) => [
-  { title: loaderData.title },
+  ...(loaderData ? [{ title: loaderData.title }] : []),
   { name: "robots", content: "noindex" },
 ];
 
-export default function Wordbook({ loaderData }: Route.ComponentProps) {
-  const page = useLastRead(loaderData);
-  const Text = INTERFACE_TEXT[page.lang];
-
-  return (
-    <Text>
-      <Screen {...page} />
-    </Text>
-  );
-}
-
-function Screen({
-  shell,
-  app,
-  asked,
-  visitor,
-  siteUrl,
-  book,
-}: Frame & {
-  siteUrl: string;
-  book: WordbookData | "failed" | null;
-}) {
+export default function Wordbook({
+  loaderData: { visitor, siteUrl, book },
+}: Route.ComponentProps) {
   const t = useTranslations();
+  const { app, asked } = useFrame();
 
   return (
     <AccountScreen
       title={t("wordbook.title")}
       back={homeUrl(app)}
-      pack={shell}
       visitor={visitor}
-      app={app}
     >
       <main className={w.body}>
         <NoPlayer visitor={visitor} app={app} />
@@ -102,5 +75,18 @@ function Screen({
         )}
       </main>
     </AccountScreen>
+  );
+}
+
+export function ErrorBoundary() {
+  const t = useTranslations();
+
+  return (
+    <PageError
+      pageTitle={t("wordbook.pageTitle")}
+      title={t("wordbook.title")}
+      back={homeUrl(useFrame().app)}
+      className={w.body}
+    />
   );
 }
