@@ -19,6 +19,7 @@ import {
   startTrainingOf,
   type TrainingDeps,
   trainingOf,
+  trainingTodayOf,
 } from "./trainingOf.ts";
 
 const NOW = new Date("2026-12-27T23:58:00Z");
@@ -103,6 +104,38 @@ describe("trainingOf", () => {
     assert.equal(view.open, true);
     assert.deepEqual(view.kept, dealt);
     assert.equal(view.mixes, null);
+  });
+});
+
+describe("trainingTodayOf", () => {
+  const today = (deps: TrainingDeps) =>
+    trainingTodayOf(deps, "u1", "es-en", NOW);
+  const noMix = {
+    readMixes: () => assert.fail("the hub works out no sets"),
+  };
+
+  it("is open for a free player's first training, and locked after it", async () => {
+    const first = account();
+    const next = account({ kept: { "es-en 2026-12-26": [set("x", [])] } });
+
+    assert.deepEqual(await today({ ...first.deps, ...noMix }), {
+      day: TODAY,
+      done: false,
+      locked: false,
+    });
+    assert.deepEqual(await today({ ...next.deps, ...noMix }), {
+      day: TODAY,
+      done: false,
+      locked: true,
+    });
+  });
+
+  it("is done once every set is finished, not part way", async () => {
+    const kept = (...sets: TrainingSet[]) =>
+      account({ premium: true, kept: { [`es-en ${TODAY}`]: sets } }).deps;
+
+    assert.equal((await today(kept(set("a", ["a"]), set("b")))).done, false);
+    assert.equal((await today(kept(set("a", ["a"]), set("b", [])))).done, true);
   });
 });
 
