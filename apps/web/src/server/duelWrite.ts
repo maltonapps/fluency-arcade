@@ -170,13 +170,17 @@ async function parseDuel(input: unknown): Promise<DuelRecord | null> {
 
 /**
  * The streak write for completing `day`: one more after yesterday, unchanged
- * on a second completion that day, else back to 1. `streakAfter`
- * (`packages/core/src/features/daily/daily.ts`) is the same rule; every expression here reads the
- * row as it was before the write.
+ * on a second completion that day, else back to 1. A daily sent late (#1476)
+ * can come before the last day: the day just before the run adds one to it,
+ * any other changes nothing. `streakAfter`
+ * (`packages/core/src/features/daily/daily.ts`) is the same rule, tested on the
+ * same cases; every expression here reads the row as it was before the write.
  */
 function keepStreak(userId: string, packId: string, day: string) {
-  const next = sql`case when ${dailyStreak.lastDay} = excluded.last_day then ${dailyStreak.current}
-    when ${dailyStreak.lastDay} = excluded.last_day - 1 then ${dailyStreak.current} + 1 else 1 end`;
+  const next = sql`case when excluded.last_day = ${dailyStreak.lastDay} + 1 then ${dailyStreak.current} + 1
+    when excluded.last_day > ${dailyStreak.lastDay} then 1
+    when excluded.last_day = ${dailyStreak.lastDay} - ${dailyStreak.current} then ${dailyStreak.current} + 1
+    else ${dailyStreak.current} end`;
 
   return getDb()
     .insert(dailyStreak)
@@ -184,7 +188,7 @@ function keepStreak(userId: string, packId: string, day: string) {
     .onConflictDoUpdate({
       target: [dailyStreak.userId, dailyStreak.packId],
       set: {
-        lastDay: day,
+        lastDay: sql`greatest(${dailyStreak.lastDay}, excluded.last_day)`,
         current: next,
         best: sql`greatest(${dailyStreak.best}, ${next})`,
       },
@@ -208,8 +212,8 @@ export async function writeDuel(
     return [];
   }
 
-  // Times come from the server's clock; the browser only sends offsets.
-  const endedAt = new Date();
+  // Times come from the server's clock; an app only sends offsets, and how long ago a late game ended.
+  const endedAt = new Date(Date.now() - (d.agoMs ?? 0));
   const startedAt = new Date(endedAt.getTime() - d.durationMs);
   const rounds = d.rounds.map((r) => ({
     r,
@@ -218,7 +222,7 @@ export async function writeDuel(
   const db = getDb();
   const pack = await loadPack(d.packId);
   // A daily challenge counts once all of its items were asked, win or lose,
-  // and only on the day it was dealt (a run that crossed midnight is kept as plain history).
+  // and only if it ended on the day it was dealt (a run that crossed midnight is kept as plain history).
   const today = utcDay(endedAt);
   const countedDay =
     d.daily && d.minigameId !== FLASHCARDS_ID && !isStoryGameId(d.minigameId)
