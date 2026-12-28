@@ -1,8 +1,10 @@
 import { useTranslations } from "next-intl";
 
+import { SoundButton } from "@/features/sound/SoundButton";
+
+import { Button } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
+
 import { ChevronIcon } from "../../components/icons/ChevronIcon";
-import { Button } from "../../components/ui/Button";
-import { SoundButton } from "../sound/SoundButton";
 
 import styles from "./game.module.css";
 

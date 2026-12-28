@@ -14,11 +14,13 @@ import {
 /**
  * The website's PLAY link this page was opened with (`readPlayLink`), read
  * once as it loads: signing in first leaves its address. Only the first
- * screen's address is one.
+ * screen's address names a game; the website's links to other screens name
+ * the course alone (#1548).
  */
 const { pathname, search } = window.location;
 const query = pathname === "/" ? search : "";
 const link = readPlayLink(query);
+const { course } = readPlayLink(search);
 const game = APP_ARCADE_GAMES.find((id) => id === link.game);
 
 /** Whether the link's game is still to be opened: once, so BACK from it goes on to the app. */
@@ -29,13 +31,13 @@ export const playLinkQuery = () => (waiting ? query : "");
 
 /** The settings the app opens with: as stored, in the link's course. */
 export function openedWith(stored: StoredSettings): StoredSettings {
-  if (link.course === null || link.course === stored.packId) {
+  if (course === null || course === stored.packId) {
     return stored;
   }
 
-  void saveSetting("packId", link.course);
+  void saveSetting("packId", course);
 
-  return { ...stored, packId: link.course };
+  return { ...stored, packId: course };
 }
 
 /** Where a game is, on the link's grammar point if it has one. */

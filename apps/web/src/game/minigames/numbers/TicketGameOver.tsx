@@ -11,18 +11,19 @@ import {
 } from "@fluency-arcade/core/game/minigames/numbers/numberPrompts";
 import { travellerAt } from "@fluency-arcade/core/game/minigames/numbers/ticketOffice";
 import type { PlayedRound } from "@fluency-arcade/core/game/types";
-import {
-  LangSpan,
-  wordBreakStyle,
-} from "@fluency-arcade/web-ui/components/LangSpan.tsx";
 import { useTranslations } from "next-intl";
 import { useId } from "react";
 
 import { TickIcon } from "@/components/icons/MarkIcons";
-import { Stik } from "@/features/coach/Stik.tsx";
 import { NewBest } from "@/features/duel/NewBest";
 import { MissLine } from "@/features/duel/ReviewList";
 import type { ArcadeResultProps } from "@/game/types";
+
+import {
+  LangSpan,
+  wordBreakStyle,
+} from "@fluency-arcade/web-ui/components/LangSpan.tsx";
+import { Stik } from "@fluency-arcade/web-ui/features/coach/Stik.tsx";
 
 import { Platform, TravellerSprite } from "./Platform";
 

@@ -1,11 +1,11 @@
 "use server";
 
 import type { UsernameFailure } from "@fluency-arcade/core/features/account/usernameFailure";
+import { changeUsernameOf } from "@fluency-arcade/server/features/account/usernameChange";
 import { updateTag } from "next/cache";
 
 import { USER_TAG } from "../../../server/data/user";
 import { signedInUserId } from "../../../server/signedIn";
-import { changeUsernameOf } from "./usernameChange";
 
 /**
  * Change the signed-in account's username, checked against every rule.

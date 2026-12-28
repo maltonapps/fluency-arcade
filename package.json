@@ -8,8 +8,10 @@
   "scripts": {
     "dev": "pnpm --filter @fluency-arcade/web dev",
     "dev:site": "pnpm --filter @fluency-arcade/site dev",
+    "dev:api": "pnpm --filter @fluency-arcade/api dev",
     "build": "pnpm --filter @fluency-arcade/web build",
     "build:site": "pnpm --filter @fluency-arcade/site build",
+    "build:api": "pnpm --filter @fluency-arcade/api build",
     "start": "pnpm --filter @fluency-arcade/web start",
     "typegen": "pnpm -r typegen",
     "typecheck": "pnpm -r typecheck",
@@ -23,6 +25,7 @@
     "credits:libraries": "pnpm --filter @fluency-arcade/web-ui credits:libraries",
     "test": "pnpm -r --workspace-concurrency=1 test",
     "test:e2e": "pnpm --filter @fluency-arcade/web test:e2e",
+    "test:api": "pnpm --filter @fluency-arcade/api test:api",
     "db:up": "pnpm --filter @fluency-arcade/web db:up",
     "db:down": "pnpm --filter @fluency-arcade/web db:down",
     "db:generate": "pnpm --filter @fluency-arcade/web db:generate",
@@ -62,12 +65,20 @@
       "pnpm --filter @fluency-arcade/mobile exec eslint --fix",
       "prettier --write"
     ],
+    "apps/api/**/*.{ts,mts,js,mjs}": [
+      "pnpm --filter @fluency-arcade/api exec eslint --fix",
+      "prettier --write"
+    ],
     "apps/site/**/*.{ts,tsx,mts,js,mjs}": [
       "pnpm --filter @fluency-arcade/site exec eslint --fix",
       "prettier --write"
     ],
     "packages/web-ui/**/*.{ts,tsx,mts,js,mjs}": [
       "pnpm --filter @fluency-arcade/web-ui exec eslint --fix",
+      "prettier --write"
+    ],
+    "packages/server/**/*.{ts,mts,js,mjs}": [
+      "pnpm --filter @fluency-arcade/server exec eslint --fix",
       "prettier --write"
     ],
     "packages/core/**/*.{ts,mts,js,mjs}": [

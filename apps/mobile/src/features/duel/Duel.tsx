@@ -21,34 +21,28 @@ import { Screen } from "@/components/Screen";
 import { ListeningChips } from "@/features/arcade/GameChips";
 import { LevelNudge } from "@/features/level-check/LevelNudge";
 import { DanceScene } from "@/game/minigames/listening/DanceScene";
+import { minigameName } from "@/game/minigames/minigameName";
 import type { MobileRoundMinigameId } from "@/game/minigames/mobileMinigames";
+import { WideScreen } from "@/lib/WideScreen";
 
 import { DuelBoard } from "./DuelBoard";
 import { DuelFrame } from "./DuelFrame";
 import { GameOverPanel } from "./GameOverPanel";
 import { Hud } from "./Hud";
 import { HurtFlash } from "./HurtFlash";
+import { NamePlate } from "./NamePlate";
 import { useAccountDuel } from "./useAccountDuel";
 import { useGameBack } from "./useGameBack";
 import { useSaveDuel } from "./useSaveGame";
 
-/**
- * One duel: the ready screen, the rounds and game over, in the duel frame.
- * Listening plays as Dance-off (#1118): an arcade game's HUD, its sounds,
- * and game over's floor over the panel with its result.
- * It counts in the account's word history and best scores. A practice duel (`practice`, a study deck's items)
- * still counts in word history, but has no best score: PRACTICE takes its
- * place.
- */
-export function Duel({
-  pack,
-  minigameId,
-  difficulty,
-  direction,
-  book,
-  onBack,
-  practice = null,
-}: {
+/** The minigames laid out for a desktop: the rest stay at a phone's width there. */
+const WIDE: readonly MobileRoundMinigameId[] = [
+  "word-strike",
+  "gap-guard",
+  "multiple-choice",
+];
+
+interface DuelProps {
   pack: LanguagePack;
   minigameId: MobileRoundMinigameId;
   difficulty: Difficulty;
@@ -59,7 +53,36 @@ export function Duel({
   onBack: () => void;
   /** The items a practice duel asks; null for a duel of the whole pool. */
   practice?: readonly string[] | null;
-}) {
+}
+
+/**
+ * One duel: the ready screen, the rounds and game over, in the duel frame.
+ * Listening plays as Dance-off (#1118): an arcade game's HUD, its sounds,
+ * and game over's floor over the panel with its result.
+ * It counts in the account's word history and best scores. A practice duel (`practice`, a study deck's items)
+ * still counts in word history, but has no best score: PRACTICE takes its
+ * place. In a browser the minigames in `WIDE` are laid out for a desktop, as
+ * the website's (#1534).
+ */
+export const Duel = (props: DuelProps) =>
+  WIDE.includes(props.minigameId) ? (
+    <WideScreen frame="duel">
+      <DuelGame {...props} />
+    </WideScreen>
+  ) : (
+    <DuelGame {...props} />
+  );
+
+function DuelGame({
+  pack,
+  minigameId,
+  difficulty,
+  direction,
+  book,
+  onBack,
+  practice = null,
+}: DuelProps) {
+  const t = useTranslations();
   const packId = pack.meta.id;
   const dance = minigameId === "listening";
   // Dance-off as an arcade game has its chips on the ready screen; a practice duel has none.
@@ -94,6 +117,7 @@ export function Duel({
           dance ? (state.phase === "gameOver" ? "fixed" : "grow") : undefined
         }
       >
+        <NamePlate name={minigameName(t, minigameId).toUpperCase()} />
         <Hud state={state} arcade={dance} />
         {state.phase === "gameOver" ? (
           <DuelOver

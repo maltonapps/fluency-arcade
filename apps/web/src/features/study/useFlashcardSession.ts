@@ -6,8 +6,11 @@ import {
 import { RATINGS } from "@fluency-arcade/core/game/fsrs/cardOf";
 import { useEffect, useEffectEvent, useReducer, useRef } from "react";
 
-import { keyOwnedElsewhere, numberKey } from "@/lib/keys";
-import { useEscape } from "@/lib/useEscape";
+import {
+  keyOwnedElsewhere,
+  numberKey,
+} from "@fluency-arcade/web-ui/lib/keys.ts";
+import { useEscape } from "@fluency-arcade/web-ui/lib/useEscape.ts";
 
 import { sendRecord } from "../duel/history";
 import type { StudyRun } from "./studyDealing";

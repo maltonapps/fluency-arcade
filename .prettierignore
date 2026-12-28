@@ -13,7 +13,11 @@ apps/mobile/android/
 apps/mobile/.expo/
 apps/mobile/dist/
 apps/mobile/expo-env.d.ts
+# Wrangler's local state and the API's bundle.
+apps/api/.wrangler/
+apps/api/dist/
 # Made by React Router's and Wrangler's type generators.
 apps/site/.react-router/
 apps/site/.wrangler/
+apps/api/worker-configuration.d.ts
 apps/site/worker-configuration.d.ts

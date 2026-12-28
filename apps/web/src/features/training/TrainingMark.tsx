@@ -1,13 +1,13 @@
+import { shownPackId } from "@fluency-arcade/core/features/language/packCookie";
+import { trainingDeps } from "@fluency-arcade/server/features/training/data/training";
+import { trainingLockedOf } from "@fluency-arcade/server/features/training/trainingOf";
 import { connection } from "next/server";
 import { Suspense } from "react";
 
-import { shownPackId } from "@/features/language/packCookie";
 import { readChosenPack } from "@/features/language/server/chosenPack";
 import { getCurrentUser } from "@/server/data/user";
 
 import { CardChevron } from "../hub/HubCard";
-import { trainingDeps } from "./server/data/training";
-import { trainingLockedOf } from "./server/trainingOf";
 import { TrainingLock } from "./TrainingLock";
 
 import "server-only";

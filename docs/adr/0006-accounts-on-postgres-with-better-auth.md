@@ -36,3 +36,15 @@ Players can also make an account with an email and a password (Better Auth's own
 ## Update: Google, Apple and email and password only (#1106)
 
 2026-12-20: sign-in offers three methods, Google, Apple and email and password, on the web and in the mobile app; GitHub and Discord are removed. Their `account` rows stay in the database, unread (`linkedMethods` skips providers not in `PROVIDERS`), so nothing is migrated. A player who had only GitHub or Discord gets back in with FORGOT PASSWORD?, which adds a password to their account, or with Google or Apple on the same verified email, which joins it. The sign-in screens show the provider buttons together first, then the "or" line and the email and password form.
+
+## Update: the server code is a package, and the API an app of its own (#1520)
+
+2026-12-28: the database, Better Auth's setup, the emails and the API's routes moved to `packages/server`, and `apps/api` serves them on Cloudflare Workers, not live yet (ADR 0046). Until it is, today's site answers `/api` with the same code. Both use one database and one `BETTER_AUTH_SECRET`, so an account, its password and its session hold on either. Better Auth counts repeated sign-in tries by the visitor's address: `x-forwarded-for` on Vercel, `cf-connecting-ip` on Cloudflare, which `apps/api` names. The limit is on by itself only under Next.js, so `apps/api` turns it on in code, and refuses every request when it has no `BETTER_AUTH_SECRET` (ADR 0046).
+
+## Update: one sign-in for all our sites (#1521)
+
+2026-12-28: with a parent domain set (`AUTH_COOKIE_DOMAIN`), the session's cookies cover every site under it, so a player signed in on `www` is signed in on `play`, and signing out of one signs out of both (Better Auth's `crossSubDomainCookies`). The other sites' addresses go in Better Auth's own `BETTER_AUTH_TRUSTED_ORIGINS`; any other is refused. With neither set (today's site, local development) nothing changes.
+
+**The shared cookies have names of their own** (`better-auth.session_token_shared`, `better-auth.session_data_shared`), so turning the setting on signs everyone out once, installed phone apps included (Matt). A browser signed in before keeps the older cookie, for `www` only. Under one name it would send both, and the server can't tell which is which: `www` could be one account and `play` another, or a player could stay signed in after signing out. The older cookies are never read, and run out by themselves within a week. A server that reads sessions for the same sites needs the same setting.
+
+**Each change of the setting, on or off, comes with a new `BETTER_AUTH_SECRET` on every server.** Signing out with it on ends the shared session, not the older one, so without a new secret a server with it off would still take the older cookie, and bring back a player who had signed out. Everyone signs in once more at the change anyway, and passwords keep working. Go back by changing the settings, never by restoring an old deployment, which may bring the old secret back with it.

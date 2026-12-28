@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 
-import { LockIcon } from "../../components/icons/LockIcon";
+import { LockIcon } from "@fluency-arcade/web-ui/components/icons/LockIcon.tsx";
 
 import n from "../../components/nav.module.css";
 

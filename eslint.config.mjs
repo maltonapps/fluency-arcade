@@ -97,6 +97,9 @@ function importedFile(context, source) {
 
 const inServerFolder = (file) => file.includes(`${path.sep}server${path.sep}`);
 
+/** The server code the API's app runs too (ADR 0046): not one module of it belongs in a browser. */
+const SERVER_PACKAGE = /^@fluency-arcade\/server\//;
+
 /** A server action's file, which a client file may import. */
 const ACTIONS = /^"use server";/;
 /** A page's own server code: an action, or a read with a cached copy, marked `server-only`. */
@@ -137,71 +140,18 @@ const noServerCodeInClient = {
         (node.specifiers?.length > 0 &&
           node.specifiers.every((spec) => spec.importKind === "type"));
 
-      if (
-        file &&
-        inServerFolder(file) &&
-        !typeOnly &&
-        !allowed.test(fs.readFileSync(file, "utf8"))
-      ) {
+      const serverCode =
+        SERVER_PACKAGE.test(source) ||
+        (file &&
+          inServerFolder(file) &&
+          !allowed.test(fs.readFileSync(file, "utf8")));
+
+      if (serverCode && !typeOnly) {
         context.report({
           node,
           message: component
             ? 'A component that imports server code also imports "server-only" (docs/standards/react-and-nextjs.md section 3), so the build keeps it out of client files.'
             : 'A "use client" file or a helper imports nothing from a server/ folder but server actions (docs/standards/react-and-nextjs.md section 10): read it in a server component and pass the result as props.',
-        });
-      }
-    };
-
-    return { ImportDeclaration: check, ImportExpression: check };
-  },
-};
-
-// The API's code runs without Next.js underneath it (docs/standards/react-and-nextjs.md section 10): the
-// routes, and everything in a `server/` folder that isn't a page's own. It imports only more of the
-// same, so nothing a route reaches can bring Next.js in. `shared` names the few files it uses from elsewhere.
-const NEXT_PACKAGES = /^(?:next|next-intl|@sentry\/nextjs|server-only)(?:\/|$)/;
-const apiWithoutNext = {
-  meta: {
-    type: "problem",
-    schema: [{ type: "array", items: { type: "string" } }],
-  },
-  create: (context) => {
-    const src = path.join(context.cwd, "src") + path.sep;
-    const isRoute = (file) =>
-      file.startsWith(path.join(src, "app", "api") + path.sep);
-    const shared = context.options[0].map((f) => path.join(context.cwd, f));
-
-    if (
-      !isRoute(context.filename) &&
-      PAGE_CODE.test(context.sourceCode.getText())
-    ) {
-      return {};
-    }
-
-    const check = (node) => {
-      const source = node.source?.value;
-
-      if (typeof source !== "string") {
-        return;
-      }
-
-      const file = importedFile(context, source);
-
-      if (NEXT_PACKAGES.test(source)) {
-        context.report({
-          node,
-          message:
-            "The API's code runs without Next.js (docs/standards/react-and-nextjs.md section 10): take the request or the value as an argument, and keep the Next.js part in the page's own file.",
-        });
-      } else if (
-        file &&
-        !shared.includes(file) &&
-        (!inServerFolder(file) || PAGE_CODE.test(fs.readFileSync(file, "utf8")))
-      ) {
-        context.report({
-          node,
-          message:
-            "The API's code imports only the API's code (docs/standards/react-and-nextjs.md section 10), never a page's own file; a plain file outside the server folders is added to API_SHARED in apps/web/eslint.config.mjs.",
         });
       }
     };
@@ -226,6 +176,7 @@ const TYPED = [
   "src/**/*.{ts,tsx,mts}",
   "scripts/**/*.{ts,mts}",
   "e2e/**/*.ts",
+  "tests/**/*.mts",
   "playwright*.config.ts",
 ];
 
@@ -305,7 +256,6 @@ export const base = [
           "no-re-export": noReExport,
           "no-client-directive": noClientDirective,
           "no-server-code-in-client": noServerCodeInClient,
-          "api-without-next": apiWithoutNext,
         },
       },
     },
@@ -320,7 +270,7 @@ export const base = [
     files: [
       // Each interface language's text set (src/i18n/en.ts, ...).
       "src/i18n/??.ts",
-      "src/server/schema.ts",
+      "src/schema.ts",
       "src/packs/schema.ts",
     ],
     rules: { "max-lines": "off" },
@@ -343,7 +293,10 @@ export const base = [
             ["^node:"],
             ["^@?\\w"],
             ["^@/"],
+            // The shared parts sort with the site's own code, not with npm packages: Next.js splits CSS by import order (#1548).
+            ["^@fluency-arcade/web-ui/"],
             ["^\\."],
+            ["^@?\\w.*\\.css$"],
             ["^@/.*\\.css$"],
             ["^\\..*\\.css$"],
           ],

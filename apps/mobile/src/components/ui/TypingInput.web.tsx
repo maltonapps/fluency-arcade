@@ -6,7 +6,9 @@ import {
   useLayoutEffect,
   useRef,
 } from "react";
-import { TextInput } from "react-native";
+import { StyleSheet, TextInput } from "react-native";
+
+import { useWide } from "@/lib/WideScreen";
 
 import type { TypingField, TypingInputProps } from "./TypingInput";
 
@@ -22,10 +24,13 @@ export function TypingInput({
   onChangeText,
   unseen = false,
   freshKey,
+  disabled = false,
+  style,
   ...props
 }: TypingInputProps) {
   const field = useRef<HTMLInputElement>(null);
   const composing = useRef("");
+  const wide = useWide() !== null;
 
   useImperativeHandle(ref, () => field.current as unknown as TypingField);
 
@@ -91,8 +96,13 @@ export function TypingInput({
     <TextInput
       ref={field as unknown as RefObject<TypingField | null>}
       {...props}
+      // The input's own `disabled`: react-native-web makes `editable={false}` read-only, which still takes the focus.
+      {...{ disabled }}
+      style={[style, disabled && styles.disabled]}
       // Read by `web.css`, which leaves the outline off a box nobody sees.
       {...(unseen && { dataSet: { unseen: true } })}
+      // Read there too: a desktop's focus corners, drawn on the box's parent, which holds it alone.
+      {...(wide && !unseen && { dataSet: { corners: true } })}
       onChangeText={(text) => onChangeText(text, composing.current)}
       onKeyPress={unseen ? keepCaretAtEnd : undefined}
       onSelectionChange={unseen ? keepCaretAtEnd : undefined}
@@ -101,3 +111,5 @@ export function TypingInput({
     />
   );
 }
+
+const styles = StyleSheet.create({ disabled: { opacity: 0.6 } });

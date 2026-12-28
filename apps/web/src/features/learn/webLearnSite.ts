@@ -1,8 +1,9 @@
 import type { InterfaceLang } from "@fluency-arcade/core/i18n/interfaceLangs";
-import type { LearnSite } from "@fluency-arcade/web-ui/features/learn/learnSite.ts";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { createElement } from "react";
+
+import type { LearnSite } from "@fluency-arcade/web-ui/features/learn/learnSite.ts";
 
 import { LearnGrammarStart } from "./LearnGrammarStart";
 import { LearnPlay } from "./LearnPlay";

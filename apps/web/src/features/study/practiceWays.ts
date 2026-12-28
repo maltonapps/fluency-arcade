@@ -6,11 +6,12 @@ import type {
   LanguageInfo,
   LanguagePack,
 } from "@fluency-arcade/core/packs/types";
-import type { Translator } from "@fluency-arcade/web-ui/i18n/translator.ts";
 
 import type { PracticeKind } from "@/features/study/practiceLink";
 import { minigamesFor, practiceCount } from "@/game/minigames";
 import type { AnyMinigame } from "@/game/types";
+
+import type { Translator } from "@fluency-arcade/web-ui/i18n/translator.ts";
 
 /** One way to practise: a directional minigame's prompt kind or another minigame, with how many missed items it would ask. */
 export type PracticeWay = {

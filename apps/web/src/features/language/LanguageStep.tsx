@@ -1,7 +1,6 @@
 "use client";
 
 import { getPackShell } from "@fluency-arcade/core/packs/index";
-import { packVars } from "@fluency-arcade/web-ui/components/packVars.ts";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -18,8 +17,10 @@ import {
 import { enterHub } from "@/features/language/server/packChoice";
 import { useArrowFocus } from "@/lib/useArrowFocus";
 
-import { Button } from "../../components/ui/Button";
-import { PortalRoot } from "../../components/ui/PortalRoot";
+import { packVars } from "@fluency-arcade/web-ui/components/packVars.ts";
+import { Button } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
+import { PortalRoot } from "@fluency-arcade/web-ui/components/ui/PortalRoot.tsx";
+
 import { ToggleGroup } from "../../components/ui/ToggleGroup";
 import { useChosenPackId } from "./ChosenPack";
 import { PackTile, TileRoom, TILES_FULL_SIZE } from "./TileRoom";

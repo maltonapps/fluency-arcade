@@ -16,19 +16,8 @@
   padding: 0 10px 10px 0;
 }
 
-.panel {
-  --focus-shadow: calc(8px * var(--s));
-
-  display: flex;
-  flex-direction: column;
-  color: var(--ink);
-  background: var(--board);
-  border: 4px solid var(--player);
-  box-shadow: calc(8px * var(--s)) calc(8px * var(--s)) 0 var(--player);
-}
-
 /* NO WORDS YET over PROGRESS: the board's own gap. */
-.panel.panelFirst {
+.panelFirst {
   margin-bottom: calc(22px * var(--s));
 }
 
@@ -101,7 +90,7 @@
 }
 
 /* The list the player left, while the other kind loads. */
-.panel:has(.kinds [data-pending]) .groups {
+.listHead:has(.kinds [data-pending]) ~ .groups {
   opacity: 0.5;
 }
 
@@ -400,32 +389,6 @@ a.way:hover {
   background: #b8eee5;
 }
 
-/* The label's three squares: full, red for DUE's warning, or empty. */
-.labelMeter {
-  display: flex;
-  gap: 2px;
-}
-
-.squareOn,
-.squareWarn,
-.squareOff {
-  width: 8px;
-  height: 8px;
-  box-shadow: inset 0 0 0 2px var(--ink);
-}
-
-.squareOn {
-  background: var(--ink);
-}
-
-.squareWarn {
-  background: #b8203f;
-}
-
-.squareOff {
-  background: #fff;
-}
-
 .groupName {
   margin: 0;
   font-size: calc(16px * var(--s));
@@ -630,76 +593,6 @@ a.way:hover {
   background: var(--track);
 }
 
-/* ---------- Messages: guest, empty, nothing in a tab ---------- */
-
-.message {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: calc(18px * var(--s));
-  align-items: center;
-  justify-content: center;
-  padding: calc(40px * var(--s)) calc(24px * var(--s));
-  text-align: center;
-}
-
-.messageIcon {
-  width: calc(84px * var(--s));
-  height: calc(72px * var(--s));
-  color: var(--ink);
-}
-
-.messageTitle {
-  margin: 0;
-  font-size: calc(34px * var(--s));
-  font-weight: 700;
-  letter-spacing: 2px;
-}
-
-.messageText {
-  max-width: calc(460px * var(--s));
-  margin: 0;
-  font-family: var(--font-words);
-  font-size: calc(18px * var(--s));
-  line-height: 1.45;
-  color: #4a4060;
-}
-
-.messageActions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-  justify-content: center;
-}
-
-.gold,
-.plain {
-  display: inline-flex;
-  align-items: center;
-  min-height: 48px;
-  padding: 0 calc(24px * var(--s));
-  font-size: calc(20px * var(--s));
-  color: var(--ink);
-  letter-spacing: 2px;
-  text-decoration: none;
-  cursor: pointer;
-  border: var(--border);
-}
-
-.gold {
-  --focus-shadow: 4px;
-
-  font-weight: 700;
-  background: var(--accent);
-  box-shadow: 4px 4px 0 var(--ink);
-}
-
-.plain {
-  font-size: calc(18px * var(--s));
-  letter-spacing: 1px;
-  background: transparent;
-}
-
 /* ---------- Phone and tablet portrait: one row of tools ---------- */
 
 /* Breakpoints from the layouts in globals.css. The side column folds to the search
@@ -710,12 +603,6 @@ a.way:hover {
     padding: 0 8px 8px 0;
   }
 
-  .panel {
-    --focus-shadow: 8px;
-
-    box-shadow: 8px 8px 0 var(--player);
-  }
-
   .listHead {
     flex-wrap: wrap;
     padding: 14px 16px;
@@ -723,6 +610,7 @@ a.way:hover {
 
   .kinds {
     flex: 1 1 100%;
+    margin-inline-end: 4px;
   }
 
   .groupHead {
@@ -797,10 +685,6 @@ a.way:hover {
 
   .details {
     padding: 0 8px 8px;
-  }
-
-  .messageTitle {
-    font-size: 26px;
   }
 }
 

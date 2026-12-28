@@ -1,9 +1,10 @@
+import { env } from "cloudflare:workers";
+
 import {
   type LearnCourse,
   learnLang,
 } from "@fluency-arcade/web-ui/features/learn/learnPage.ts";
 import type { PageMetadata, SeoCopy } from "@fluency-arcade/web-ui/lib/seo.ts";
-import { env } from "cloudflare:workers";
 
 import { pageText } from "../search/pageText";
 

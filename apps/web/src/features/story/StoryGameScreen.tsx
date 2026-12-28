@@ -3,13 +3,14 @@
 import type { StoryDifficulty } from "@fluency-arcade/core/features/story/storyRounds";
 import { loadPack } from "@fluency-arcade/core/packs/index";
 import type { Scene } from "@fluency-arcade/core/packs/types";
-import { packVars } from "@fluency-arcade/web-ui/components/packVars.ts";
 import { useRouter } from "next/navigation";
 import { use } from "react";
 
 import { useViewportHeight, viewportVars } from "@/lib/useViewportHeight";
 
-import { PortalRoot } from "../../components/ui/PortalRoot";
+import { packVars } from "@fluency-arcade/web-ui/components/packVars.ts";
+import { PortalRoot } from "@fluency-arcade/web-ui/components/ui/PortalRoot.tsx";
+
 import { useChosenPack } from "../language/ChosenPack";
 import { StoryGame } from "./StoryGame";
 

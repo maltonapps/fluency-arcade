@@ -3,7 +3,8 @@ import { Suspense, use } from "react";
 
 import type { AccountStats } from "@/server/data/screen";
 
-import { Button } from "../../components/ui/Button";
+import { Button } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
+
 import { MenuItem } from "../../components/ui/Menu";
 import { WordbookRow } from "../wordbook/WordbookRow";
 import { AccountInitial } from "./AccountInitial";

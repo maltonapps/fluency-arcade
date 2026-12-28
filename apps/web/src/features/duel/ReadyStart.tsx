@@ -8,7 +8,7 @@ import {
   useRef,
 } from "react";
 
-import { Button } from "../../components/ui/Button";
+import { Button } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
 
 import styles from "./game.module.css";
 

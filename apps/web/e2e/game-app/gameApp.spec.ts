@@ -5,11 +5,11 @@ import {
   bestAddress,
   duelsAddress,
 } from "@fluency-arcade/core/lib/apiAddresses";
+import * as schema from "@fluency-arcade/server/schema";
 import { expect, type Page } from "@playwright/test";
 import { hashPassword } from "better-auth/crypto";
 import { eq } from "drizzle-orm";
 
-import * as schema from "../../src/server/schema";
 import { fastForwardTo } from "../fixtures/duel";
 import { test as guest } from "../fixtures/guest";
 import { dispatchIme, macKoreanCalls, replayIme } from "../fixtures/macKorean";
@@ -23,6 +23,9 @@ import { t } from "../fixtures/text";
 
 /** The website's PLAY link to Avalanche run in Korean. */
 const PLAY_LINK = "/?course=ko-en&game=avalanche-run";
+
+/** The website the game app was built with (`playwright.gameApp.config.ts`). */
+const WEBSITE_URL = "http://localhost:3387";
 
 /** What a wrong letter is written in: `colors.wrongInk` in `apps/mobile/src/theme/theme.ts`, which draws it. */
 const WRONG_INK = "rgb(184, 32, 63)";
@@ -310,6 +313,19 @@ signedIn.describe("signed in", () => {
 
       await page.getByRole("button", { name: en.backToMenu }).click();
       await expect(page).toHaveURL("/");
+    },
+  );
+
+  signedIn(
+    "a website link to any screen opens in its course, and a page the website has opens there in the course being played",
+    async ({ page }) => {
+      await page.goto("/study/session?course=fr-en");
+      await expect(page.getByLabel(en.study.board.title)).toBeVisible();
+
+      await page.goto("/wordbook/progress");
+      await expect(page).toHaveURL(
+        `${WEBSITE_URL}/wordbook/progress?course=fr-en`,
+      );
     },
   );
 });

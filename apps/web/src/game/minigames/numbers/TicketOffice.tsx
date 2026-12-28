@@ -9,8 +9,9 @@ import {
 } from "@fluency-arcade/core/game/minigames/numbers/ticketOffice";
 import { useTranslations } from "next-intl";
 
-import { Stik } from "@/features/coach/Stik.tsx";
 import { ArcadeCountdown } from "@/features/duel/ArcadeCountdown";
+
+import { Stik } from "@fluency-arcade/web-ui/features/coach/Stik.tsx";
 
 import type { PlayAreaProps } from "../../types";
 import { Hatch } from "./Hatch";

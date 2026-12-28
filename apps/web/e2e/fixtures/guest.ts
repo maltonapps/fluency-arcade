@@ -1,6 +1,6 @@
+import { PACK_COOKIE } from "@fluency-arcade/core/features/language/packCookie";
 import { test as base } from "@playwright/test";
 
-import { PACK_COOKIE } from "../../src/features/language/packCookie";
 import { LEVEL_CHECK_COOKIE } from "../../src/features/level-check/levelCheckCookie";
 
 /** The language pack the guest has picked: typed in Latin letters, so no keyboard tip. */

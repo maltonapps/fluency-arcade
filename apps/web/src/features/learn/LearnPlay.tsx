@@ -1,10 +1,9 @@
 "use client";
 
-import type { PlayProps } from "@fluency-arcade/web-ui/features/learn/learnSite.ts";
-
 import { enterGame, enterHub } from "@/features/language/server/packChoice";
 
-import { Button } from "../../components/ui/Button";
+import { Button } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
+import type { PlayProps } from "@fluency-arcade/web-ui/features/learn/learnSite.ts";
 
 /**
  * A language page's PLAY: chooses its pack, as the language step does

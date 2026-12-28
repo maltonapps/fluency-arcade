@@ -1,8 +1,8 @@
+import { readShownProviders } from "@fluency-arcade/server/socialProviders";
 import { getTranslations } from "next-intl/server";
 
 import { ProviderMark } from "../../components/icons/ProviderMark";
 import { Bar, Skeleton } from "../../components/Skeleton";
-import { readShownProviders } from "../../server/socialProviders";
 
 import p from "./accountPage.module.css";
 

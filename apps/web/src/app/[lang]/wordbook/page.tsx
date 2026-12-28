@@ -1,13 +1,13 @@
+import { shownPackId } from "@fluency-arcade/core/features/language/packCookie";
 import { isFiltering } from "@fluency-arcade/core/features/wordbook/wordbookFilter";
+import { withoutTimes } from "@fluency-arcade/server/features/premium/lockedStats";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 
 import { InScreen } from "@/components/InScreen";
 import { AreaFallback } from "@/components/ScreenFallbacks";
-import { shownPackId } from "@/features/language/packCookie";
 import { readChosenPack } from "@/features/language/server/chosenPack";
-import { withoutTimes } from "@/features/premium/server/lockedStats";
 import { Book } from "@/features/wordbook/Book";
 import { BookSkeleton } from "@/features/wordbook/BookSkeleton";
 import {

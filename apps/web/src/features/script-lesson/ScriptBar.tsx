@@ -4,8 +4,9 @@ import type { AskedScript } from "@fluency-arcade/core/features/level-check/leve
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 
+import { buttonClass } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
+
 import { EscapeBack } from "../../components/EscapeBack";
-import { buttonClass } from "../../components/ui/Button";
 import type { ScriptLeave } from "./scriptLeave";
 
 import n from "../../components/nav.module.css";

@@ -4,10 +4,12 @@ import type { WordbookDetail } from "@fluency-arcade/core/features/wordbook/word
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
 
-import { LockIcon } from "@/components/icons/LockIcon";
 import { LockedLink } from "@/features/premium/LockedLink";
 
-import l from "../premium/locked.module.css";
+import { LockIcon } from "@fluency-arcade/web-ui/components/icons/LockIcon.tsx";
+
+import l from "@fluency-arcade/web-ui/features/premium/locked.module.css";
+
 import c from "./wordCard.module.css";
 
 /** BY GAME for a free account (round 80, page 2, option B): each game by name, a block where its chart goes and a lock where its typical speed does. */

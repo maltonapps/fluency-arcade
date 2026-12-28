@@ -6,7 +6,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { wideSize } from "./wideSize.ts";
+import { boardRoom, fluid, wideSize } from "./wideSize.ts";
 
 describe("wideSize", () => {
   it("is null under 600 wide, where a phone's layout stays", () => {
@@ -72,5 +72,46 @@ describe("wideSize", () => {
     // An upright tablet: its margins are larger, at a larger step.
     assert.equal(short(768, 1024), true);
     assert.equal(short(1024, 1366), false);
+  });
+
+  it("caps a duel's frame at the website's 860 by 820, at the game's steps", () => {
+    const duel = wideSize(1280, 800, "duel");
+
+    assert.equal(duel?.s, 1.2);
+    assert.equal(duel.zoomed, false);
+    assert.equal(duel.frame.maxWidth, 860);
+    assert.equal(duel.frame.maxHeight, 820);
+    assert.equal(wideSize(1280, 800)?.frame.maxHeight, undefined);
+  });
+
+  it("is low where the website's short layout starts, 472 inside its margins", () => {
+    assert.equal(wideSize(1366, 520)?.low, true);
+    assert.equal(wideSize(1366, 521)?.low, false);
+    assert.equal(wideSize(1366, 608)?.low, false);
+  });
+});
+
+/** The desktop sizes for a duel in a window known to have them. */
+const duelIn = (width: number, height: number) =>
+  wideSize(width, height, "duel") ?? assert.fail("too narrow");
+
+describe("fluid", () => {
+  it("follows the window's width between its least and most, before the step", () => {
+    const prompt = { least: 40, vw: 10, most: 88 };
+
+    // 10vw is 102.4 pixels, at a step of 1.2.
+    assert.equal(Math.round(10 * fluid(prompt, duelIn(1024, 768))), 853);
+    assert.equal(fluid(prompt, duelIn(1920, 1080)), 88);
+    assert.equal(fluid({ ...prompt, least: 70 }, duelIn(600, 700)), 70);
+  });
+});
+
+describe("boardRoom", () => {
+  it("is the frame's widest inside its margins and the board's edges", () => {
+    assert.equal(boardRoom(duelIn(1280, 800)), 812);
+  });
+
+  it("is the window's in one narrower than that", () => {
+    assert.equal(boardRoom(duelIn(700, 600)), 652);
   });
 });

@@ -6,9 +6,10 @@ import {
 import { nameLetters } from "@fluency-arcade/core/features/arcade/nameLetters";
 import { padScore } from "@fluency-arcade/core/game/duel";
 import { modeName } from "@fluency-arcade/core/game/modeName";
-import { arcadeArt } from "@fluency-arcade/web-ui/features/arcade/arcadeArt.ts";
 import { getTranslations } from "next-intl/server";
 import type { CSSProperties } from "react";
+
+import { arcadeArt } from "@fluency-arcade/web-ui/features/arcade/arcadeArt.ts";
 
 import { ArcadeCard } from "./ArcadeCard";
 import { ArcadeNav } from "./ArcadeNav";

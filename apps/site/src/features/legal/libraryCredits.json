@@ -20,6 +20,11 @@
     "url": "https://github.com/formatjs/formatjs"
   },
   {
+    "name": "@neondatabase/serverless",
+    "licence": "MIT",
+    "url": "https://neon.com"
+  },
+  {
     "name": "@react-native-async-storage/async-storage",
     "licence": "MIT",
     "url": "https://github.com/react-native-async-storage/async-storage#readme"
@@ -33,6 +38,11 @@
     "name": "@react-native-google-signin/google-signin",
     "licence": "MIT",
     "url": "https://github.com/react-native-google-signin/google-signin#readme"
+  },
+  {
+    "name": "@sentry/cloudflare",
+    "licence": "MIT",
+    "url": "https://github.com/getsentry/sentry-javascript/tree/master/packages/cloudflare"
   },
   {
     "name": "@sentry/react-native",
@@ -58,6 +68,11 @@
     "name": "better-auth",
     "licence": "MIT",
     "url": "https://better-auth.com"
+  },
+  {
+    "name": "drizzle-orm",
+    "licence": "Apache-2.0",
+    "url": "https://orm.drizzle.team"
   },
   {
     "name": "expo",
@@ -155,6 +170,16 @@
     "url": "https://docs.expo.dev/versions/latest/sdk/webbrowser/"
   },
   {
+    "name": "hono",
+    "licence": "MIT",
+    "url": "https://hono.dev"
+  },
+  {
+    "name": "radix-ui",
+    "licence": "MIT",
+    "url": "https://radix-ui.com/primitives"
+  },
+  {
     "name": "react",
     "licence": "MIT",
     "url": "https://react.dev/"
@@ -193,6 +218,11 @@
     "name": "react-router",
     "licence": "MIT",
     "url": "https://github.com/remix-run/react-router"
+  },
+  {
+    "name": "resend",
+    "licence": "MIT",
+    "url": "https://github.com/resend/resend-node#readme"
   },
   {
     "name": "ts-fsrs",

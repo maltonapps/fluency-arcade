@@ -1,19 +1,19 @@
 import type { DailyStatus } from "@fluency-arcade/core/features/daily/daily";
+import { shownPackId } from "@fluency-arcade/core/features/language/packCookie";
 import {
   coursesFor,
   getPackShell,
   loadScenes,
 } from "@fluency-arcade/core/packs/index";
+import { premiumOnSale } from "@fluency-arcade/server/features/premium/data/premium";
 import { cacheLife } from "next/cache";
 
 import type { CoachTip } from "@/features/coach/coachTip";
-import { shownPackId } from "@/features/language/packCookie";
 
 import { getCurrentUser } from "../../../../server/data/user";
 import { loadHubTip } from "../../../coach/server/data/coach";
 import { loadDailyStatus } from "../../../daily/server/data/dailyPage";
 import { readChosenPack } from "../../../language/server/chosenPack";
-import { premiumOnSale } from "../../../premium/server/data/premium";
 import type { StoryHub } from "../../../story/StoryHubCard";
 import { loadTrainingDone } from "../../../training/server/data/trainingPage";
 import type { TrainingCardState } from "../../../training/TrainingCard";

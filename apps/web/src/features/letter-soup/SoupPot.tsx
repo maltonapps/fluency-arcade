@@ -21,7 +21,8 @@ import {
   useState,
 } from "react";
 
-import { Button } from "../../components/ui/Button";
+import { Button } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
+
 import { SoupBand } from "./SoupBand";
 
 import s from "./letterSoup.module.css";

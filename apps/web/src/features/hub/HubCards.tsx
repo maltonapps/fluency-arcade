@@ -1,8 +1,9 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 
+import { BookIcon } from "@fluency-arcade/web-ui/components/icons/BookIcon.tsx";
+
 import { ArrowNav } from "../../components/ArrowNav";
-import { BookIcon } from "../../components/icons/BookIcon";
 import {
   type StoryHub,
   StoryHubCard,

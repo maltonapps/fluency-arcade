@@ -1,7 +1,8 @@
 import { PREMIUM_ON_SALE } from "@fluency-arcade/core/config/premium";
+import { createTranslator } from "use-intl";
+
 import { PRIVACY_UPDATED } from "@fluency-arcade/web-ui/features/legal/legalDates.ts";
 import { PrivacyText } from "@fluency-arcade/web-ui/features/legal/privacy/PrivacyText.tsx";
-import { createTranslator } from "use-intl";
 
 import { OPERATOR } from "../config/operator";
 import { legalPage } from "../features/legal/legalPage";

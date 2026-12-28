@@ -1,4 +1,4 @@
-import { TEST_DATABASE_URL } from "../../src/server/localProxy";
+import { TEST_DATABASE_URL } from "@fluency-arcade/server/localProxy";
 
 /** What a served build runs on, at `url`: the test database, and accounts for that address. */
 export const serverEnv = (url: string) => ({

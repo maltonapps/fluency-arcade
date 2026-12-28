@@ -8,7 +8,7 @@ import {
   useRef,
 } from "react";
 
-import u from "./ui.module.css";
+import u from "@fluency-arcade/web-ui/components/ui/ui.module.css";
 
 /**
  * The answer field: a native, uncontrolled `<input>`, so React re-renders

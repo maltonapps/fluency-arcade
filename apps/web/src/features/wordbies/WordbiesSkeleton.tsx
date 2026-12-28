@@ -1,4 +1,5 @@
 import { initialWordbies } from "@fluency-arcade/core/features/wordbies/wordbies";
+
 import type { Translator } from "@fluency-arcade/web-ui/i18n/translator.ts";
 
 import { Skeleton } from "../../components/Skeleton";
@@ -7,7 +8,8 @@ import { TypedStrip } from "./TypedStrip";
 import { WordbiesHud } from "./WordbiesHud";
 import { WordbiesScene } from "./WordbiesScene";
 
-import u from "../../components/ui/ui.module.css";
+import u from "@fluency-arcade/web-ui/components/ui/ui.module.css";
+
 import e from "../duel/enterButton.module.css";
 import styles from "../duel/game.module.css";
 import w from "./wordbies.module.css";

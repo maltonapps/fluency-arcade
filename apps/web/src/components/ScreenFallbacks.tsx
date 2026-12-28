@@ -1,3 +1,4 @@
+import { premiumOnSale } from "@fluency-arcade/server/features/premium/data/premium";
 import type { ReactNode } from "react";
 
 import { CoachBubble } from "../features/coach/CoachBubble";
@@ -5,7 +6,6 @@ import { DailyCardFrame } from "../features/daily/DailyCard";
 import { AreaBar, type BarScreen } from "../features/hub/AreaBar";
 import { HubCards } from "../features/hub/HubCards";
 import { LegalLinks } from "../features/legal/LegalLinks";
-import { premiumOnSale } from "../features/premium/server/data/premium";
 import { TrainingCardFrame } from "../features/training/TrainingCard";
 import { Brand } from "./Brand";
 import { TopBar } from "./TopBar";

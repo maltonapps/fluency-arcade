@@ -1,5 +1,6 @@
-import type { PageMetadata } from "@fluency-arcade/web-ui/lib/seo.ts";
 import type { MetaDescriptor } from "react-router";
+
+import type { PageMetadata } from "@fluency-arcade/web-ui/lib/seo.ts";
 
 /**
  * A page's head tags as React Router takes them (a route's `meta`): title,

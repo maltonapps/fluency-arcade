@@ -1,4 +1,6 @@
 import { getPackShell } from "@fluency-arcade/core/packs/index";
+import { data } from "react-router";
+
 import {
   learnGameAlternates,
   learnGameFor,
@@ -7,7 +9,6 @@ import {
 } from "@fluency-arcade/web-ui/features/learn/learnGamePage.ts";
 import { LearnGameScreen } from "@fluency-arcade/web-ui/features/learn/LearnGameScreen.tsx";
 import { learnGameMetadata } from "@fluency-arcade/web-ui/lib/seo.ts";
-import { data } from "react-router";
 
 import { pageData } from "../features/learn/pageData";
 import { siteLearn } from "../features/learn/siteLearn";

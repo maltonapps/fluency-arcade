@@ -4,7 +4,7 @@ import { LETTER_SOUP } from "@fluency-arcade/core/config/letterSoup";
 import type { SoupState } from "@fluency-arcade/core/features/letter-soup/soupRun";
 import type { CSSProperties, ReactNode } from "react";
 
-import { Stik } from "../coach/Stik.tsx";
+import { Stik } from "@fluency-arcade/web-ui/features/coach/Stik.tsx";
 
 import game from "../duel/game.module.css";
 import s from "./letterSoup.module.css";

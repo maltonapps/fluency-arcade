@@ -5,12 +5,16 @@ import type { TrainingCard } from "@fluency-arcade/core/features/training/traini
 import { trainingSetName } from "@fluency-arcade/core/features/training/trainingSetName";
 import { modeName } from "@fluency-arcade/core/game/modeName";
 import type { WordLevel } from "@fluency-arcade/core/game/types";
-import { LangSpan } from "@fluency-arcade/web-ui/components/LangSpan.tsx";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 
+import { LangSpan } from "@fluency-arcade/web-ui/components/LangSpan.tsx";
+import {
+  Button,
+  buttonClass,
+} from "@fluency-arcade/web-ui/components/ui/Button.tsx";
+
 import { useMenuScreen } from "../../components/MenuScreen";
-import { Button, buttonClass } from "../../components/ui/Button";
 import { useWordLevel } from "../arcade/arcadeBook";
 import { useTrainingRun } from "./TrainingRun";
 

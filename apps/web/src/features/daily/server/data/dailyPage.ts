@@ -2,10 +2,9 @@ import {
   type DailyStatus,
   secondsUntilNextDay,
 } from "@fluency-arcade/core/features/daily/daily";
+import { DAILY_TAG } from "@fluency-arcade/server/cacheTags";
+import { readDailyStatus } from "@fluency-arcade/server/features/daily/data/daily";
 import { cacheLife, cacheTag } from "next/cache";
-
-import { DAILY_TAG } from "../../../../server/cacheTags";
-import { readDailyStatus } from "./daily";
 
 import "server-only";
 

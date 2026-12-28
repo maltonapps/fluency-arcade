@@ -7,13 +7,14 @@ import {
 } from "@fluency-arcade/core/game/types";
 import { findItem } from "@fluency-arcade/core/packs/index";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
-import { LangSpan } from "@fluency-arcade/web-ui/components/LangSpan.tsx";
 import { useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 
 import { wordStatsQuery } from "@/features/wordbook/wordStats";
 
-import { Button } from "../../components/ui/Button";
+import { LangSpan } from "@fluency-arcade/web-ui/components/LangSpan.tsx";
+import { Button } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
+
 import { OpenDetails } from "./OpenDetails";
 import { chevron } from "./WordbookIcons";
 

@@ -1,6 +1,5 @@
 import { labelItems } from "@fluency-arcade/core/features/wordbook/wordbookLabels";
-
-import { readAnswerRows } from "@/features/study/server/data/due";
+import { readAnswerRows } from "@fluency-arcade/server/features/study/data/due";
 
 import "server-only";
 

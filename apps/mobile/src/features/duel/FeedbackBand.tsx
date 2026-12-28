@@ -7,12 +7,17 @@ import { Animated, StyleSheet, Text } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { LangText } from "@/components/LangText";
+import { BAND_STEPS, fitStep } from "@/lib/fitStep";
+import { pixelWidth } from "@/lib/pickFont";
 import { keyframes } from "@/lib/pixelSteps";
 import { useAnnounce } from "@/lib/useAnnounce";
 import { useReduceMotion } from "@/lib/useReduceMotion";
 import { useSpriteClock } from "@/lib/useSpriteClock";
+import { useWide } from "@/lib/WideScreen";
+import { boardRoom } from "@/lib/wideSize";
 import { BORDER, colors, fonts } from "@/theme/theme";
 
+import { useBoardStyles } from "./boardStyles";
 import { COVER, coverFont } from "./coverFont";
 
 const TONE = {
@@ -39,6 +44,7 @@ export function FeedbackBand({
   cover?: { width: number; height: number };
 }) {
   const t = useTranslations();
+  const board = useBoardStyles();
   const band = feedbackBandContent(state, t);
   const word =
     band?.word === "reveal"
@@ -65,7 +71,7 @@ export function FeedbackBand({
     >
       <Text
         allowFontScaling={!cover}
-        style={[styles.label, cover && styles.coverLabel]}
+        style={[styles.label, board?.bandLabel, cover && styles.coverLabel]}
       >
         {band.label}
       </Text>
@@ -73,14 +79,48 @@ export function FeedbackBand({
         <CoverWord t={{ ...word, reading: undefined }} cover={cover} />
       )}
       {word && !cover && (
-        <LangText
-          t={{ ...word, reading: undefined }}
-          numberOfLines={1}
-          adjustsFontSizeToFit
-          style={styles.word}
-        />
+        <BandWord t={{ ...word, reading: undefined }} label={band.label} />
       )}
     </SlideIn>
+  );
+}
+
+/** A band's word, on one line beside its label: a phone shrinks it itself, and a desktop's is worked out, by the website's steps. */
+function BandWord({
+  t,
+  label,
+}: {
+  t: ComponentProps<typeof LangText>["t"];
+  label: string;
+}) {
+  const wide = useWide();
+  const board = useBoardStyles();
+
+  if (!wide || !board) {
+    return (
+      <LangText
+        t={t}
+        numberOfLines={1}
+        adjustsFontSizeToFit
+        style={styles.word}
+      />
+    );
+  }
+
+  const { fontSize, letterSpacing } = board.bandLabel;
+  const { fontSize: most } = board.bandWord;
+  const taken =
+    pixelWidth(label, fontSize, letterSpacing) +
+    styles.band.columnGap +
+    2 * Number(board.band.paddingHorizontal);
+  const font =
+    most * fitStep([t.text], most, boardRoom(wide) - taken, BAND_STEPS);
+
+  return (
+    <LangText
+      t={t}
+      style={[styles.word, { fontSize: font, lineHeight: font }]}
+    />
   );
 }
 
@@ -117,6 +157,7 @@ function SlideIn({
   children: ReactNode;
 }) {
   const still = useReduceMotion();
+  const board = useBoardStyles();
   // Its own height once laid out; the band's least until then.
   const [height, setHeight] = useState(cover?.height ?? styles.band.minHeight);
   const clock = useSpriteClock({
@@ -138,6 +179,7 @@ function SlideIn({
       onLayout={(e) => setHeight(e.nativeEvent.layout.height)}
       style={[
         styles.band,
+        board?.band,
         cover && styles.cover,
         { backgroundColor: color },
         { transform: [{ translateY }] },

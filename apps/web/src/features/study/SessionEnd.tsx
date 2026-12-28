@@ -7,7 +7,7 @@ import {
 import { RATINGS } from "@fluency-arcade/core/game/fsrs/cardOf";
 import { useTranslations } from "next-intl";
 
-import { Button } from "../../components/ui/Button";
+import { Button } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
 
 import c from "./session.module.css";
 

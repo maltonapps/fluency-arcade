@@ -8,8 +8,9 @@ import {
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 
+import { Button } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
+
 import { EscapeBack } from "../../components/EscapeBack";
-import { Button } from "../../components/ui/Button";
 import type { LevelPlace } from "./LevelCheck";
 
 import n from "../../components/nav.module.css";

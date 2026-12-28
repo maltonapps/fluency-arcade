@@ -1,7 +1,8 @@
 import { RULES } from "@fluency-arcade/core/config/game";
 import type { DuelState } from "@fluency-arcade/core/game/duel";
-import { LangSpan } from "@fluency-arcade/web-ui/components/LangSpan.tsx";
 import { useTranslations } from "next-intl";
+
+import { LangSpan } from "@fluency-arcade/web-ui/components/LangSpan.tsx";
 
 import d from "./danceOff.module.css";
 

@@ -10,9 +10,11 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useId } from "react";
 
+import { LabelMeter } from "@fluency-arcade/web-ui/features/wordbook/LabelMeter.tsx";
+
 import { DueCount } from "./DueCount";
 import { DueTomorrow } from "./DueTomorrow";
-import { LABEL_CLASS, LabelMeter } from "./GroupHead";
+import { LABEL_CLASS } from "./GroupHead";
 import { ProgressCharts } from "./ProgressCharts";
 import { ProgressLinks } from "./ProgressLinks";
 

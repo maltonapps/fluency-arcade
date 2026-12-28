@@ -1,11 +1,11 @@
 import { GAME_NAME } from "@fluency-arcade/core/config/game";
 import type { InterfaceLang } from "@fluency-arcade/core/i18n/interfaceLangs";
 import { coursesFor } from "@fluency-arcade/core/packs/index";
-import { operatorFrom } from "@fluency-arcade/web-ui/features/legal/operator.ts";
-import { seoCopy } from "@fluency-arcade/web-ui/lib/seo.ts";
+import { isProductionSite } from "@fluency-arcade/server/config/deployment";
 import { getLocale, getTranslations } from "next-intl/server";
 
-import { isProductionSite } from "./deployment";
+import { operatorFrom } from "@fluency-arcade/web-ui/features/legal/operator.ts";
+import { seoCopy } from "@fluency-arcade/web-ui/lib/seo.ts";
 
 import "server-only";
 

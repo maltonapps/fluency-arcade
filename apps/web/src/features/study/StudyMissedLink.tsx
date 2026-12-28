@@ -5,10 +5,11 @@ import {
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 
-import { BookIcon } from "../../components/icons/BookIcon";
-import { LockIcon } from "../../components/icons/LockIcon";
+import { BookIcon } from "@fluency-arcade/web-ui/components/icons/BookIcon.tsx";
+import { LockIcon } from "@fluency-arcade/web-ui/components/icons/LockIcon.tsx";
+import { buttonClass } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
+
 import { useScreenAccount } from "../../components/ScreenAccount";
-import { buttonClass } from "../../components/ui/Button";
 
 import styles from "./studyMissed.module.css";
 

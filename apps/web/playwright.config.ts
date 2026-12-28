@@ -5,8 +5,8 @@ import { serverEnv } from "./e2e/fixtures/serverEnv";
 
 const port = 3387;
 
-/** The game app's tests, which run on their own (`playwright.gameApp.config.ts`). */
-const GAME_APP = "game-app/**";
+/** The game app's and the new website's tests, which run on their own (`playwright.gameApp.config.ts`, `playwright.website.config.ts`). */
+const OTHER_APPS = ["game-app/**", "website/**"];
 
 /**
  * The browser tests (ADR 0021): they play the app the way a player does, on a
@@ -17,7 +17,7 @@ const GAME_APP = "game-app/**";
  */
 export default defineConfig({
   testDir: "e2e",
-  testIgnore: GAME_APP,
+  testIgnore: OTHER_APPS,
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
   retries: 0,
@@ -37,7 +37,7 @@ export default defineConfig({
         viewport: { width: 1280, height: 800 },
       },
       // Phone layout rules only.
-      testIgnore: ["layout.spec.ts", GAME_APP],
+      testIgnore: ["layout.spec.ts", ...OTHER_APPS],
     },
     {
       name: "phone",

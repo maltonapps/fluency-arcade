@@ -1,3 +1,4 @@
+import { shownPackId } from "@fluency-arcade/core/features/language/packCookie";
 import { askedScript } from "@fluency-arcade/core/features/level-check/levelCheck";
 import {
   getPackShell,
@@ -12,7 +13,6 @@ import { CourseScreen } from "@/components/CourseScreen";
 import { AreaFallback } from "@/components/ScreenFallbacks";
 import { Skeleton } from "@/components/Skeleton";
 import { AreaScreen } from "@/features/hub/AreaScreen";
-import { shownPackId } from "@/features/language/packCookie";
 import type { TileScript } from "@/features/lessons/ScriptTile";
 import { SendHeldLessons } from "@/features/lessons/SendHeldLessons";
 import { loadTopicCounts } from "@/features/lessons/server/data/lessons";

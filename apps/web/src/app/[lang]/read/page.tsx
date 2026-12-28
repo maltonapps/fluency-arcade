@@ -1,3 +1,4 @@
+import { shownPackId } from "@fluency-arcade/core/features/language/packCookie";
 import { askedScript } from "@fluency-arcade/core/features/level-check/levelCheck";
 import { toneSyllables } from "@fluency-arcade/core/features/script/tones";
 import {
@@ -12,7 +13,6 @@ import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 
-import { shownPackId } from "@/features/language/packCookie";
 import { readChosenPack } from "@/features/language/server/chosenPack";
 import { scriptLeave } from "@/features/script-lesson/scriptLeave";
 import { ScriptLesson } from "@/features/script-lesson/ScriptLesson";

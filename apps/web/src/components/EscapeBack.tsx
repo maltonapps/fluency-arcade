@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 
-import { useEscape } from "@/lib/useEscape";
+import { useEscape } from "@fluency-arcade/web-ui/lib/useEscape.ts";
 
 /**
  * Escape goes to `href`, like the BACK beside it, unless a menu or dialog is

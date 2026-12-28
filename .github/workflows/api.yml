@@ -1,0 +1,43 @@
+# The API (ADR 0046): bundles the Worker, then runs it in Cloudflare's local runtime beside a production
+# build of today's site, on the browser tests' throwaway database (ADR 0021), and compares their answers;
+# checks saves, accounts apart and sign-in too. Nothing is deployed, and no Cloudflare account is used.
+name: API
+
+on:
+  pull_request:
+    paths:
+      - apps/api/**
+      - apps/site/src/features/account/apiEntrance.ts
+      - packages/core/**
+      - packages/server/**
+      - apps/web/drizzle/**
+      - apps/web/e2e/compose.yml
+      - apps/web/next.config.ts
+      - apps/web/package.json
+      - apps/web/scripts/localDatabase.mts
+      - apps/web/src/app/api/**
+      - package.json
+      - pnpm-lock.yaml
+      - pnpm-workspace.yaml
+      - .nvmrc
+      - .github/actions/setup/**
+      - .github/workflows/api.yml
+
+concurrency:
+  group: api-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  api:
+    name: API checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/setup
+
+      - name: Build the Worker and check it against today's site
+        run: pnpm test:api

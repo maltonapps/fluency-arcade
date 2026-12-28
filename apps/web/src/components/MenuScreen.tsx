@@ -1,11 +1,13 @@
 "use client";
 
 import type { LanguagePack, PackShell } from "@fluency-arcade/core/packs/types";
-import { packVars } from "@fluency-arcade/web-ui/components/packVars.ts";
 import { createContext, type ReactNode, use, useState } from "react";
 
 import { type Account, useAccount } from "@/features/account/useAccount";
 import { usePackContent } from "@/features/language/usePackContent";
+
+import { packVars } from "@fluency-arcade/web-ui/components/packVars.ts";
+import { PortalRoot } from "@fluency-arcade/web-ui/components/ui/PortalRoot.tsx";
 
 import type { ResetReturn } from "../features/account/resetReturn";
 import { SignInDialog } from "../features/account/SignInDialog";
@@ -14,7 +16,6 @@ import {
   useResetReturn,
 } from "../features/account/useResetReturn";
 import { useChosenPack } from "../features/language/ChosenPack";
-import { PortalRoot } from "./ui/PortalRoot";
 
 import styles from "../features/duel/game.module.css";
 import n from "./nav.module.css";

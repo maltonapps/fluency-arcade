@@ -1,4 +1,13 @@
 import { getPackShell } from "@fluency-arcade/core/packs/index";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { Suspense } from "react";
+
+import { siteCopy } from "@/config/site";
+import { learnShellParams } from "@/features/learn/learnShellParams";
+import { webLearnSite } from "@/features/learn/webLearnSite";
+import { InterfaceText } from "@/i18n/InterfaceText";
+
 import {
   learnGameAlternates,
   learnGameFor,
@@ -9,14 +18,6 @@ import {
 import { LearnGameScreen } from "@fluency-arcade/web-ui/features/learn/LearnGameScreen.tsx";
 import { learnLang } from "@fluency-arcade/web-ui/features/learn/learnPage.ts";
 import { learnGameMetadata } from "@fluency-arcade/web-ui/lib/seo.ts";
-import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import { Suspense } from "react";
-
-import { siteCopy } from "@/config/site";
-import { learnShellParams } from "@/features/learn/learnShellParams";
-import { webLearnSite } from "@/features/learn/webLearnSite";
-import { InterfaceText } from "@/i18n/InterfaceText";
 
 type Params = PageProps<"/[lang]/learn/[language]/[game]">["params"];
 

@@ -1,5 +1,5 @@
 import { useIsFocused } from "expo-router";
-import { useEffect, useEffectEvent } from "react";
+import { useEffectEvent, useLayoutEffect } from "react";
 
 /** Where a key belongs to something else: typing. */
 const OWNS_KEYS = "input, textarea, select";
@@ -30,7 +30,9 @@ export function useKey(key: string, onPress: () => void, enabled = true) {
   const listens = useIsFocused() && enabled;
   const press = useEffectEvent(onPress);
 
-  useEffect(() => {
+  // A layout effect, so it listens from the commit that shows the control: a
+  // passive one runs after paint, and a key pressed in between is lost (#1199).
+  useLayoutEffect(() => {
     if (!listens) {
       return;
     }

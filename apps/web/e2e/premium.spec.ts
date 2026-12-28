@@ -6,10 +6,10 @@ import {
 } from "@fluency-arcade/core/features/premium/premiumFeatures";
 import { planDateText } from "@fluency-arcade/core/features/premium/premiumOffer";
 import { en } from "@fluency-arcade/core/i18n/en";
+import * as schema from "@fluency-arcade/server/schema";
 import { expect, type Page } from "@playwright/test";
 import { hashPassword } from "better-auth/crypto";
 
-import * as schema from "../src/server/schema";
 import { test as guest } from "./fixtures/guest";
 import { expectHydrated } from "./fixtures/hydration";
 import { LIVE_SITE_URL } from "./fixtures/liveSite";

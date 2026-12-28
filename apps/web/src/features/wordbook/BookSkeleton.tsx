@@ -7,7 +7,9 @@ import { KindSwitch } from "./KindSwitch";
 import { ProgressBoardSkeleton } from "./ProgressBoardSkeleton";
 import { chevron, funnel } from "./WordbookIcons";
 
-import u from "../../components/ui/ui.module.css";
+import u from "@fluency-arcade/web-ui/components/ui/ui.module.css";
+import m from "@fluency-arcade/web-ui/features/wordbook/parts.module.css";
+
 import styles from "../duel/game.module.css";
 import w from "./wordbook.module.css";
 
@@ -71,7 +73,7 @@ export async function BookSkeleton({ shell = false }: { shell?: boolean }) {
       </p>
       <div className={w.skeleton} inert>
         <ProgressBoardSkeleton />
-        <div className={w.panel}>
+        <div className={m.panel}>
           <div className={w.listHead}>
             <KindSwitch />
             <div className={w.tools}>

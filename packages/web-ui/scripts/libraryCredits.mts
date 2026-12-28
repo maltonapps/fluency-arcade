@@ -20,12 +20,14 @@ const REPO = join(import.meta.dirname, "../../..");
 
 /** The apps and shared packages each website's Credits cover. */
 export const LISTS = {
-  "apps/web": ["apps/web"],
+  "apps/web": ["apps/web", "packages/server"],
   "apps/site": [
     "apps/site",
-    // The web game app, which is also the phone app. The API's app goes here too, once there is one (#1520).
+    // The web game app, which is also the phone app.
     "apps/mobile",
+    "apps/api",
     "packages/core",
+    "packages/server",
     "packages/web-ui",
   ],
 } as const satisfies Record<string, readonly string[]>;

@@ -11,16 +11,20 @@ import {
 } from "@fluency-arcade/core/game/types";
 import type { Topic } from "@fluency-arcade/core/packs/topics";
 import type { PackShell, WordItem } from "@fluency-arcade/core/packs/types";
-import {
-  LangSpan,
-  wordBreakStyle,
-} from "@fluency-arcade/web-ui/components/LangSpan.tsx";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useRef } from "react";
 
+import {
+  LangSpan,
+  wordBreakStyle,
+} from "@fluency-arcade/web-ui/components/LangSpan.tsx";
+import {
+  Button,
+  buttonClass,
+} from "@fluency-arcade/web-ui/components/ui/Button.tsx";
+
 import { CrossIcon, TickIcon } from "../../components/icons/MarkIcons";
-import { Button, buttonClass } from "../../components/ui/Button";
 import { useFocusIfLost } from "../script-lesson/useFocusIfLost";
 import { TOPICS_PATH } from "./topicsPath";
 

@@ -14,7 +14,11 @@ const nextConfig: NextConfig = {
   // Workers open their own server at 127.0.0.1; the dev server allows only localhost unless told.
   allowedDevOrigins: ["127.0.0.1"],
   // The shared packages ship as TypeScript source (ADR 0025).
-  transpilePackages: ["@fluency-arcade/core", "@fluency-arcade/web-ui"],
+  transpilePackages: [
+    "@fluency-arcade/core",
+    "@fluency-arcade/server",
+    "@fluency-arcade/web-ui",
+  ],
   redirects() {
     return [
       // A shell's own address isn't one (ADR 0037): it opens the page at its plain address.
