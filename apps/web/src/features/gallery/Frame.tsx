@@ -2,6 +2,7 @@
 
 import type { GalleryTopic } from "@fluency-arcade/core/features/gallery/galleryTopics";
 import {
+  freshCount,
   isFinished,
   type PaintCutOffs,
   paintCutOffs,
@@ -41,9 +42,7 @@ export function Frame({
   const name = t(`topics.names.${at.topic}`);
   const finished = isFinished(at);
   const now = paintCutOffs(at);
-  const fresh = paintedCells(at.topic, now, seen).filter(
-    (cell) => cell.newAt !== null,
-  ).length;
+  const fresh = freshCount(paintedCells(at.topic, now, seen));
   // The sparkle is for the visit that finds the picture finished, once its last pixels are in.
   const sparkles = finished && fresh > 0;
 

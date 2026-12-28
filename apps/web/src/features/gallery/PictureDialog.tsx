@@ -5,6 +5,7 @@ import {
   isFinished,
   paintCutOffs,
   paintedCells,
+  wordStates,
 } from "@fluency-arcade/core/features/gallery/paintedCells";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
@@ -31,11 +32,7 @@ export function PictureDialog({
   onClose: () => void;
 }) {
   const t = useTranslations();
-  const counts = {
-    painted: at.painted,
-    sketched: at.met - at.painted,
-    blank: at.words - at.met,
-  };
+  const counts = wordStates(at);
 
   return (
     <Dialog
