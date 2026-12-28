@@ -328,4 +328,31 @@ signedIn.describe("signed in", () => {
       );
     },
   );
+
+  signedIn(
+    "the website's PRACTISE opens study mode in the direction it asks for, which the player can still change",
+    async ({ page }) => {
+      const direction = page.getByRole("combobox", {
+        name: en.study.board.direction,
+      });
+      const type = page.getByRole("combobox", { name: en.study.board.type });
+
+      await page.goto(
+        "/study/session?deck=due&both=both&direction=toTarget&course=ko-en",
+      );
+      await expect(direction).toContainText(en.study.board.both);
+      // Read once: the address no longer asks for it.
+      await expect(page).toHaveURL("/study/session?deck=due&course=ko-en");
+
+      // A drill has no BOTH: it plays in the direction asked for.
+      await type.click();
+      await page
+        .getByRole("dialog")
+        .getByText(en.modes["word-strike"].toUpperCase(), { exact: true })
+        .click();
+      await expect(direction).toContainText(
+        t("study.board.way", { from: "EN", to: "KO" }),
+      );
+    },
+  );
 });
