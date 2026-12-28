@@ -13,3 +13,12 @@ export const ems = (grapheme: string) =>
     : FULL_WIDTH.test(grapheme)
       ? 1
       : 0.55;
+
+/**
+ * A letter's width in ems, closer than `ems`, which takes every Latin letter
+ * as 0.55: that gives thin letters and marks too much, which adds up over a
+ * row of tiles, and wide ones too little, which cuts a word in a narrow
+ * button. Rounded up from the words font.
+ */
+export const letterEms = (g: string) =>
+  /[il.,:;'’!¡I ]/.test(g) ? 0.35 : /[mw\p{Lu}]/u.test(g) ? 0.7 : ems(g);

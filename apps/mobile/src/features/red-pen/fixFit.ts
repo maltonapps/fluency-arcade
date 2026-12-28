@@ -1,6 +1,6 @@
 import { graphemes } from "@fluency-arcade/core/lib/graphemes";
 
-import { ems } from "../../lib/ems.ts";
+import { letterEms } from "../../lib/ems.ts";
 import { pickFont } from "../../lib/pickFont.ts";
 import { BORDER } from "../../theme/theme.ts";
 
@@ -21,7 +21,9 @@ const longestWord = (option: string) =>
     LEAST_PART,
     ...option
       .split(" ")
-      .map((word) => graphemes(word).reduce((w, letter) => w + ems(letter), 0)),
+      .map((word) =>
+        graphemes(word).reduce((w, letter) => w + letterEms(letter), 0),
+      ),
   );
 
 /**
@@ -45,13 +47,17 @@ export function fixFit(
     widths,
     font: Math.min(
       ...options.map((option, i) =>
-        pickFont([option], {
-          width: widths[i] - EDGES,
-          height: height - 2 * BORDER,
-          fontScale,
-          most: FONT.most,
-          least: FONT.least / fontScale,
-        }),
+        pickFont(
+          [option],
+          {
+            width: widths[i] - EDGES,
+            height: height - 2 * BORDER,
+            fontScale,
+            most: FONT.most,
+            least: FONT.least / fontScale,
+          },
+          letterEms,
+        ),
       ),
     ),
   });

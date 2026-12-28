@@ -8,14 +8,16 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import { redPenGaps } from "@fluency-arcade/core/features/red-pen/redPenRounds";
-import { graphemes } from "@fluency-arcade/core/lib/graphemes";
 import { listPacks, loadPack } from "@fluency-arcade/core/packs/index";
 
-import { ems } from "../../lib/ems.ts";
+import { drawnEms } from "../../theme/readWordsFont.mts";
 import { fixFit } from "./fixFit.ts";
 
 /** A 320dp phone's answer row, inside its padding. */
 const NARROW = { row: 296, gap: 8, height: 48, fontScale: 1 };
+
+/** A button's padding and edge, both sides: 6 and 4 points each. */
+const EDGES = 20;
 
 const sum = (values: readonly number[]) => values.reduce((a, b) => a + b, 0);
 
@@ -38,30 +40,35 @@ describe("fixFit", () => {
     assert.ok(Math.abs(sum(widths) + 2 * NARROW.gap - NARROW.row) < 1);
   });
 
-  it("keeps every word of every pack's options whole at 320", async () => {
+  it("keeps every word of every pack's options whole on narrow phones and with larger text", async () => {
+    // A script without spaces wraps between its letters.
+    const unspaced = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
+    const cut = new Set<string>();
+
     for (const { id } of listPacks()) {
-      const pack = await loadPack(id);
+      for (const { options } of redPenGaps(await loadPack(id))) {
+        for (const phone of [320, 360, 390]) {
+          for (const fontScale of [1, 1.3]) {
+            const { font, widths } = fixFit(options, {
+              ...NARROW,
+              row: phone - 24,
+              fontScale,
+            });
 
-      for (const { options } of redPenGaps(pack)) {
-        const { font, widths } = fixFit(options, NARROW);
-
-        options.forEach((option, i) => {
-          // A script without spaces wraps between its letters.
-          const words =
-            /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u.test(
-              option,
-            )
-              ? []
-              : option.split(" ");
-
-          for (const word of words) {
-            assert.ok(
-              sum(graphemes(word).map(ems)) * font <= widths[i] - 20,
-              `${id}: ${options.join(" / ")} at ${String(font)}`,
-            );
+            options.forEach((option, i) => {
+              for (const word of unspaced.test(option)
+                ? []
+                : option.split(" ")) {
+                if (drawnEms(word) * font * fontScale > widths[i] - EDGES) {
+                  cut.add(`${id} ${word} at ${String(phone)}`);
+                }
+              }
+            });
           }
-        });
+        }
       }
     }
+
+    assert.deepEqual([...cut], []);
   });
 });

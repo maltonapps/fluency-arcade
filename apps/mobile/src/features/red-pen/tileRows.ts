@@ -6,7 +6,7 @@
  */
 import { graphemes } from "@fluency-arcade/core/lib/graphemes";
 
-import { ems } from "../../lib/ems.ts";
+import { letterEms } from "../../lib/ems.ts";
 import { pickFont } from "../../lib/pickFont.ts";
 import { type BoardLayout, NOTE } from "./boardLayout.ts";
 
@@ -21,14 +21,6 @@ export const FORM = { font: 16, padX: 5 } as const;
 
 /** The least the note's meaning is set at, in points. */
 const NOTE_LEAST = 9;
-
-/**
- * A letter's width in ems, closer than `ems`, which takes every Latin letter
- * as 0.55: a row of eight tiles adds up what it gives thin letters and
- * marks too much, and wide ones too little. Rounded up from the words font.
- */
-const letterEms = (g: string) =>
-  /[il.,:;'’!¡I ]/.test(g) ? 0.35 : /[mw\p{Lu}]/u.test(g) ? 0.7 : ems(g);
 
 const emsOf = (text: string) =>
   graphemes(text).reduce((w, g) => w + letterEms(g), 0);
