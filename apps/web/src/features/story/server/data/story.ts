@@ -16,7 +16,7 @@ import {
   premiumOnSale,
   readPremium,
 } from "../../../premium/server/data/premium";
-import { loadStoryProgress } from "./storyProgress";
+import { loadStoryProgress } from "./storyProgressPage";
 
 import "server-only";
 

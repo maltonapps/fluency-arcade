@@ -11,10 +11,11 @@ import { updateTag } from "next/cache";
 import { headers } from "next/headers";
 import { z } from "zod";
 
-import { currentUserId, getAuth } from "../../../server/auth";
+import { getAuth } from "../../../server/auth";
 import { USER_TAG } from "../../../server/data/user";
 import { getDb } from "../../../server/db";
 import { account } from "../../../server/schema";
+import { signedInUserId } from "../../../server/signedIn";
 
 // A provider, or `credential`: email and password.
 const methodSchema = z.enum([...PROVIDERS, "credential"]);
@@ -29,7 +30,7 @@ export async function unlinkProvider(
   input: unknown,
 ): Promise<FreshSessionFailure | null> {
   const parsed = methodSchema.safeParse(input);
-  const userId = await currentUserId();
+  const userId = await signedInUserId();
 
   if (!parsed.success || !userId) {
     return "failed";

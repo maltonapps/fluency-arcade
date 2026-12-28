@@ -22,8 +22,6 @@ import { duel, itemStat, roundResult } from "../../../../server/schema";
 import { loadItemIds } from "./wordbookItems";
 import { firstSeenAt, misses, right } from "./wordbookTotals";
 
-import "server-only";
-
 /** One round of an item's log with its duel's game, direction and how it was answered, and a flashcard's rating. */
 export type ItemRound = LoggedRound & Pick<AnswerRow, "rating" | "answerBy">;
 

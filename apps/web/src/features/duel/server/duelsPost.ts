@@ -8,12 +8,12 @@
  * body that isn't JSON.
  */
 export function duelsPost(deps: {
-  currentUserId: () => Promise<string | null>;
+  currentUserId: (request: Request) => Promise<string | null>;
   /** Checks the duel itself, and keeps nothing it refuses. */
   writeDuel: (userId: string, input: unknown) => Promise<unknown>;
 }) {
   return async function POST(request: Request) {
-    const userId = await deps.currentUserId();
+    const userId = await deps.currentUserId(request);
 
     if (!userId) {
       return new Response(null, { status: 401 });

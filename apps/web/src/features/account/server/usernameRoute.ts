@@ -13,14 +13,14 @@ import { bodyField } from "./bodyField.ts";
  * sends it by hand.
  */
 export function usernamePost(deps: {
-  currentUserId: () => Promise<string | null>;
+  currentUserId: (request: Request) => Promise<string | null>;
   changeUsername: (
     userId: string,
     input: unknown,
   ) => Promise<UsernameFailure | null>;
 }) {
   return async function POST(request: Request) {
-    const userId = await deps.currentUserId();
+    const userId = await deps.currentUserId(request);
 
     if (!userId) {
       return new Response(null, { status: 401 });

@@ -1,17 +1,11 @@
-import {
-  secondsUntilNextDay,
-  utcDay,
-} from "@fluency-arcade/core/features/daily/daily";
 import type { DuelRecord } from "@fluency-arcade/core/features/duel/duelSchema";
-import {
-  trainingDone,
-  type TrainingMixes,
-  type TrainingSet,
+import type {
+  TrainingMixes,
+  TrainingSet,
 } from "@fluency-arcade/core/features/training/training";
 import { trainingMix } from "@fluency-arcade/core/features/training/trainingMix";
 import { loadPack, packItems } from "@fluency-arcade/core/packs/index";
 import { and, eq, sql } from "drizzle-orm";
-import { cacheLife, cacheTag } from "next/cache";
 
 import { readPremium } from "@/features/premium/server/data/premium";
 import { readAnsweredIds } from "@/features/study/server/data/answered";
@@ -22,11 +16,6 @@ import { training, user } from "@/server/schema";
 
 import { finishedSetOf, type TrainingDeps } from "../trainingOf";
 
-import "server-only";
-
-/** The tag on an account's cached DONE; starting a training and finishing a set update it. */
-export const TRAINING_TAG = "training";
-
 /** The account's row for a pack and UTC day. */
 const rowOf = (userId: string, packId: string, day: string) =>
   and(
@@ -35,7 +24,8 @@ const rowOf = (userId: string, packId: string, day: string) =>
     eq(training.day, day),
   );
 
-async function readSets(
+/** An account's sets for a pack and UTC day as kept; null when none was started. */
+export async function readSets(
   userId: string,
   packId: string,
   day: string,
@@ -115,21 +105,6 @@ export const trainingDeps: TrainingDeps = {
     ]);
   },
 };
-
-/** Whether the account has finished today's training in this pack, cached in this browser's router until the next UTC day. */
-export async function loadTrainingDone(
-  userId: string,
-  packId: string,
-): Promise<boolean> {
-  "use cache: private";
-  const now = new Date();
-  const seconds = secondsUntilNextDay(now);
-
-  cacheLife({ stale: seconds, revalidate: seconds, expire: seconds });
-  cacheTag(TRAINING_TAG);
-
-  return trainingDone((await readSets(userId, packId, utcDay(now))) ?? []);
-}
 
 /**
  * The write that finishes the set of a training this duel played, for the

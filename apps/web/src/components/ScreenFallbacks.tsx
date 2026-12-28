@@ -14,6 +14,8 @@ import c from "../features/coach/coach.module.css";
 import styles from "../features/duel/game.module.css";
 import n from "./nav.module.css";
 
+import "server-only";
+
 /*
  * What a page shows in its static shell while its Suspense hole reads the
  * chosen pack: the parts of the screen that don't depend on the pack, in the

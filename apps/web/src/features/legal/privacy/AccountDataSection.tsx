@@ -1,5 +1,7 @@
 import { premiumOnSale } from "../../premium/server/data/premium";
 
+import "server-only";
+
 /** Everything an account keeps, table by table (`src/server/schema.ts`). */
 export function AccountDataSection() {
   return (

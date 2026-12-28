@@ -20,7 +20,7 @@ describe("duelsGet", () => {
         return Promise.resolve(true);
       },
     });
-    const res = await GET();
+    const res = await GET(new Request("http://localhost/api"));
 
     assert.equal(res.status, 200);
     assert.deepEqual(await res.json(), { played: true });
@@ -34,7 +34,10 @@ describe("duelsGet", () => {
       hasPlayed: () => Promise.resolve(false),
     });
 
-    assert.deepEqual(await (await GET()).json(), { played: false });
+    assert.deepEqual(
+      await (await GET(new Request("http://localhost/api"))).json(),
+      { played: false },
+    );
   });
 
   it("answers 401 for a guest and reads nothing", async () => {
@@ -48,7 +51,7 @@ describe("duelsGet", () => {
       },
     });
 
-    assert.equal((await GET()).status, 401);
+    assert.equal((await GET(new Request("http://localhost/api"))).status, 401);
     assert.equal(read, false);
   });
 });

@@ -1,13 +1,11 @@
 import { eq } from "drizzle-orm";
 
+import { isProductionSite } from "@/config/deployment";
 import { PREMIUM_ON_SALE } from "@/config/premium";
-import { isProductionSite } from "@/config/site";
 import { getDb } from "@/server/db";
 import { premium } from "@/server/schema";
 
 import { premiumReader, premiumShows } from "../premiumOf";
-
-import "server-only";
 
 /** Whether premium shows here: a build's one answer, the same for every player (ADR 0040). */
 export const premiumOnSale = () =>

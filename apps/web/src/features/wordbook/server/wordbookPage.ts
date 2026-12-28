@@ -8,14 +8,12 @@ import type { Shown } from "@fluency-arcade/core/features/wordbook/wordbook";
 import { findItem, isPackId, loadPack } from "@fluency-arcade/core/packs/index";
 import { cacheLife, cacheTag } from "next/cache";
 
-import { currentUserId } from "../../../server/auth";
+import { WORDBOOK_TAG } from "../../../server/cacheTags";
+import { signedInUserId } from "../../../server/signedIn";
 import { readWordbookBoards } from "./wordbookBoards";
 import { readWordbookGroups } from "./wordbookGroups";
 
 import "server-only";
-
-/** The tag on every Wordbook page; a duel recorded updates it. */
-export const WORDBOOK_TAG = "wordbook";
 
 /**
  * The signed-in account's Wordbook in one pack for the `/wordbook` page,
@@ -35,7 +33,7 @@ export async function loadWordbookGroups(
   cacheLife("minutes");
   cacheTag(WORDBOOK_TAG);
 
-  const userId = await currentUserId();
+  const userId = await signedInUserId();
 
   if (!userId || !isPackId(packId)) {
     return null;
@@ -64,7 +62,7 @@ export async function loadWordbookBoards(packId: string) {
   cacheLife("minutes");
   cacheTag(WORDBOOK_TAG);
 
-  const userId = await currentUserId();
+  const userId = await signedInUserId();
 
   return userId && isPackId(packId) ? readWordbookBoards(userId, packId) : null;
 }

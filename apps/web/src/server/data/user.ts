@@ -6,7 +6,6 @@ import {
   type InterfaceLang,
   isInterfaceLang,
 } from "@fluency-arcade/core/i18n/interfaceLangs";
-import * as Sentry from "@sentry/nextjs";
 import { eq } from "drizzle-orm";
 import { cacheLife, cacheTag } from "next/cache";
 import { headers } from "next/headers";
@@ -15,6 +14,7 @@ import { cache } from "react";
 import { giveUsername } from "../../features/account/server/usernameStore";
 import { getAuth } from "../auth";
 import { getDb } from "../db";
+import { nameInErrorReports } from "../errorReports";
 import { account, user } from "../schema";
 
 import "server-only";
@@ -83,13 +83,13 @@ async function readCurrentUser(): Promise<AccountUser | null> {
 
 /**
  * The signed-in player for this request, read once per render. A request
- * read, so it sits behind a page's `<Suspense>`. The request's Sentry events
+ * read, so it sits behind a page's `<Suspense>`. The request's error reports
  * carry the account id, nothing else about the player (ADR 0020).
  */
 export const getCurrentUser = cache(async () => {
   const current = await readCurrentUser();
 
-  Sentry.setUser(current && { id: current.id });
+  nameInErrorReports(current?.id ?? null);
 
   return current;
 });

@@ -6,6 +6,8 @@ import { readShownProviders } from "../../server/socialProviders";
 
 import p from "./accountPage.module.css";
 
+import "server-only";
+
 /**
  * The account page's skeleton (`AccountSettings` in its own classes): the
  * board's headings, CHANGE, the providers and DELETE ACCOUNT as they will

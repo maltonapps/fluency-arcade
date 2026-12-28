@@ -13,21 +13,25 @@ const refuse = (status: number) =>
 
 /** Who asks and whether there is any training to ask about, passed in so the routes can be tested without a database (each `route.ts` passes the real ones). */
 type Access = {
-  currentUserId: () => Promise<string | null>;
+  currentUserId: (request: Request) => Promise<string | null>;
   onSale: () => boolean;
 };
 
 type Context = { params: Promise<{ packId: string }> };
 
 /** The account and the pack a request may ask about, or its refusal: 404 while premium isn't on sale (ADR 0040) and for an unknown pack, 401 for a guest. */
-async function allowed({ currentUserId, onSale }: Access, ctx: Context) {
+async function allowed(
+  { currentUserId, onSale }: Access,
+  request: Request,
+  ctx: Context,
+) {
   const { packId } = await ctx.params;
 
   if (!onSale() || !isPackId(packId)) {
     return refuse(404);
   }
 
-  const userId = await currentUserId();
+  const userId = await currentUserId(request);
 
   return userId ? { userId, packId } : refuse(401);
 }
@@ -38,8 +42,8 @@ const reader =
     read,
     ...access
   }: Access & { read: (userId: string, packId: string) => Promise<T> }) =>
-  async (_request: Request, ctx: Context) => {
-    const asked = await allowed(access, ctx);
+  async (request: Request, ctx: Context) => {
+    const asked = await allowed(access, request, ctx);
 
     return asked instanceof Response
       ? asked
@@ -79,7 +83,7 @@ export const trainingPost =
     start: (userId: string, input: unknown) => Promise<Training | null>;
   }) =>
   async (request: Request, ctx: Context) => {
-    const asked = await allowed(access, ctx);
+    const asked = await allowed(access, request, ctx);
 
     if (asked instanceof Response) {
       return asked;

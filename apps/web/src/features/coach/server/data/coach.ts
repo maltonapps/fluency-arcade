@@ -33,7 +33,8 @@ import {
   weakerDirection,
 } from "@/features/hub/hubRules";
 
-import { BESTS_TAG } from "../../../../server/data/bests";
+import { DAILY_TAG, WORDBOOK_TAG } from "../../../../server/cacheTags";
+import { BESTS_TAG } from "../../../../server/data/bestsPage";
 import { getDb } from "../../../../server/db";
 import {
   bestScore,
@@ -42,8 +43,6 @@ import {
   itemStat,
   roundResult,
 } from "../../../../server/schema";
-import { DAILY_TAG } from "../../../daily/server/data/daily";
-import { WORDBOOK_TAG } from "../../../wordbook/server/wordbookPage";
 
 import "server-only";
 

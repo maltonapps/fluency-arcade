@@ -46,8 +46,6 @@ import { readAnswerRows } from "./data/due";
 import { readFocusDeck } from "./data/focusDeck";
 import { readLastGame } from "./data/lastGame";
 
-import "server-only";
-
 const dealSchema = z
   .strictObject({
     packId: z.string().refine(isPackId),

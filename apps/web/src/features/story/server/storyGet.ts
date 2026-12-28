@@ -12,15 +12,15 @@ const PRIVATE = { "Cache-Control": "private, no-store" };
  * progress (ADR 0008), 404 for an unknown pack.
  */
 export function storyGet(deps: {
-  currentUserId: () => Promise<string | null>;
+  currentUserId: (request: Request) => Promise<string | null>;
   isPackId: (id: string) => boolean;
   readStory: (userId: string, packId: string) => Promise<StoryRead>;
 }) {
   return async function GET(
-    _request: Request,
-    ctx: RouteContext<"/api/packs/[packId]/story">,
+    request: Request,
+    ctx: { params: Promise<{ packId: string }> },
   ) {
-    const userId = await deps.currentUserId();
+    const userId = await deps.currentUserId(request);
 
     if (!userId) {
       return new Response(null, { status: 401, headers: PRIVATE });

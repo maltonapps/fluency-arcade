@@ -7,8 +7,6 @@ import { z } from "zod";
 import { getDb } from "../../../server/db";
 import { itemStat } from "../../../server/schema";
 
-import "server-only";
-
 /** The items missed in one game: at most a game's rounds, each an item id. */
 const missedSchema = z
   .array(z.string().min(1).max(100))

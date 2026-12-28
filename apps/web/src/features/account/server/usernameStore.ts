@@ -5,8 +5,6 @@ import { isDuplicate } from "../../../server/dbErrors";
 import { user } from "../../../server/schema";
 import { generateUsername } from "./usernames";
 
-import "server-only";
-
 /**
  * Gives an account its first username: a new one at sign-up, one made
  * before usernames on its first read that finds none. One conditional

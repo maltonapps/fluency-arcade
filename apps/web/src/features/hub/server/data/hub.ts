@@ -11,11 +11,11 @@ import { shownPackId } from "@/features/language/packCookie";
 
 import { getCurrentUser } from "../../../../server/data/user";
 import { loadHubTip } from "../../../coach/server/data/coach";
-import { loadDailyStatus } from "../../../daily/server/data/daily";
+import { loadDailyStatus } from "../../../daily/server/data/dailyPage";
 import { readChosenPack } from "../../../language/server/chosenPack";
 import { premiumOnSale } from "../../../premium/server/data/premium";
 import type { StoryHub } from "../../../story/StoryHubCard";
-import { loadTrainingDone } from "../../../training/server/data/training";
+import { loadTrainingDone } from "../../../training/server/data/trainingPage";
 import type { TrainingCardState } from "../../../training/TrainingCard";
 
 import "server-only";

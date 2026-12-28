@@ -1,17 +1,14 @@
 import { expo } from "@better-auth/expo";
 import { PROVIDERS } from "@fluency-arcade/core/features/account/providers";
-import * as Sentry from "@sentry/nextjs";
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
-import { headers } from "next/headers";
 
 import { giveUsername } from "../features/account/server/usernameStore";
 import { getDb } from "./db";
 import { sendConfirmEmail, sendExistingEmail, sendResetEmail } from "./email";
+import { nameInErrorReports } from "./errorReports";
 import * as schema from "./schema";
 import { socialProviders } from "./socialProviders";
-
-import "server-only";
 
 /** The mobile app's deep link scheme (`scheme` in `apps/mobile/app.json`). */
 const APP_SCHEME = "fluencyarcade://";
@@ -110,12 +107,14 @@ export function getAuth() {
   return instance;
 }
 
-/** The signed-in user's id for this request, or null for a guest. The request's Sentry events carry it (ADR 0020). */
-export async function currentUserId(): Promise<string | null> {
-  const session = await getAuth().api.getSession({ headers: await headers() });
+/** The signed-in user's id for a request, or null for a guest. The request's error reports carry it (ADR 0020). */
+export async function currentUserId({
+  headers,
+}: Pick<Request, "headers">): Promise<string | null> {
+  const session = await getAuth().api.getSession({ headers });
   const id = session?.user.id ?? null;
 
-  Sentry.setUser(id === null ? null : { id });
+  nameInErrorReports(id);
 
   return id;
 }

@@ -2,8 +2,8 @@
 
 import { updateTag } from "next/cache";
 
-import { currentUserId } from "../../../server/auth";
 import { USER_TAG } from "../../../server/data/user";
+import { signedInUserId } from "../../../server/signedIn";
 import { changePlayerLangOf } from "./playerLangChange";
 
 /**
@@ -13,7 +13,7 @@ import { changePlayerLangOf } from "./playerLangChange";
  * for a guest or a value that isn't an interface language.
  */
 export async function changePlayerLang(input: unknown): Promise<boolean> {
-  const userId = await currentUserId();
+  const userId = await signedInUserId();
 
   if (!userId || !(await changePlayerLangOf(userId, input))) {
     return false;

@@ -12,7 +12,8 @@ import { NextIntlClientProvider } from "next-intl";
 import { getLocale } from "next-intl/server";
 
 import { QueryProvider } from "@/components/QueryProvider";
-import { siteCopy, siteUrl } from "@/config/site";
+import { siteUrl } from "@/config/deployment";
+import { siteCopy } from "@/config/site";
 import { fill } from "@/fonts/fill";
 import { pixel } from "@/fonts/pixel";
 import { words } from "@/fonts/words";

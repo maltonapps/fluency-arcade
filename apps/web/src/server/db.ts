@@ -4,8 +4,6 @@ import { drizzle } from "drizzle-orm/neon-http";
 import { routeToLocalProxy } from "./localProxy";
 import * as schema from "./schema";
 
-import "server-only";
-
 function connect() {
   const url = process.env.DATABASE_URL;
 

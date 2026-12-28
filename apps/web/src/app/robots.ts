@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-import { isProductionSite, siteUrl } from "@/config/site";
+import { isProductionSite, siteUrl } from "@/config/deployment";
 
 /**
  * Production allows everything but the API and links the sitemap. Previews

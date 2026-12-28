@@ -26,7 +26,7 @@ async function bodyObject(request: Request): Promise<object | undefined> {
  * studies nothing (ADR 0008), 400 for a deal that doesn't read.
  */
 export function studyDealPost(deps: {
-  currentUserId: () => Promise<string | null>;
+  currentUserId: (request: Request) => Promise<string | null>;
   readStudyDeal: (
     userId: string,
     input: unknown,
@@ -34,9 +34,9 @@ export function studyDealPost(deps: {
 }) {
   return async function POST(
     request: Request,
-    ctx: RouteContext<"/api/packs/[packId]/study/deal">,
+    ctx: { params: Promise<{ packId: string }> },
   ) {
-    const userId = await deps.currentUserId();
+    const userId = await deps.currentUserId(request);
 
     if (!userId) {
       return new Response(null, { status: 401, headers: PRIVATE });

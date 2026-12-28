@@ -6,13 +6,8 @@ import type { FocusSet } from "@fluency-arcade/core/features/study/studySets";
 import { mixedUpIds } from "@fluency-arcade/core/features/wordbook/mixedUp";
 import { slowWordIds } from "@fluency-arcade/core/features/wordbook/slowWords";
 import { isPackId, loadPack } from "@fluency-arcade/core/packs/index";
-import { cacheLife, cacheTag } from "next/cache";
 
-import { currentUserId } from "../../../../server/auth";
 import { readRecentRows } from "../../../wordbook/server/data/recentRows";
-import { WORDBOOK_TAG } from "../../../wordbook/server/wordbookPage";
-
-import "server-only";
 
 /**
  * A WEAK SPOTS deck's words for an account in one pack, worst first, as
@@ -55,22 +50,4 @@ export async function readFocusStudyDeck(
   ]);
 
   return studyDeckOf(pack, itemIds);
-}
-
-/**
- * The signed-in account's WEAK SPOTS deck (`readFocusDeck`), for
- * `/study/session?deck=mixed` and `?deck=slow`; none for a guest. Kept like
- * the Wordbook (`WORDBOOK_TAG`), so a session recorded brings it up to date.
- */
-export async function loadFocusDeck(
-  packId: string,
-  deck: FocusSet,
-): Promise<string[]> {
-  "use cache: private";
-  cacheLife("minutes");
-  cacheTag(WORDBOOK_TAG);
-
-  const userId = await currentUserId();
-
-  return userId ? readFocusDeck(userId, packId, deck) : [];
 }

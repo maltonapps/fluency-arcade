@@ -4,8 +4,6 @@ import {
   shownProviders,
 } from "@fluency-arcade/core/features/account/providers";
 
-import "server-only";
-
 const ENV_PREFIX: Record<ProviderId, string> = {
   google: "GOOGLE",
   // A Services ID, and a client secret JWT signed with the Apple key, which

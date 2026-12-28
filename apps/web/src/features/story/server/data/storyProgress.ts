@@ -10,21 +10,15 @@ import { clearedDifficulty } from "@fluency-arcade/core/features/story/storyReco
 import { loadScenes, loadWordNotes } from "@fluency-arcade/core/packs/index";
 import type { Scene } from "@fluency-arcade/core/packs/types";
 import { and, eq } from "drizzle-orm";
-import { cacheLife, cacheTag } from "next/cache";
 
 import { getDb } from "../../../../server/db";
 import { duel } from "../../../../server/schema";
-
-import "server-only";
-
-/** The tag on an account's cached story progress; a story game recorded updates it. */
-export const STORY_TAG = "story";
 
 /**
  * Which of the pack's scenes the account has cleared (#594), from its story
  * games' rows: one that got through every YOU line. Read fresh.
  */
-async function readStoryProgress(
+export async function readStoryProgress(
   userId: string,
   packId: string,
   scenes: readonly Scene[],
@@ -55,22 +49,6 @@ async function readStoryProgress(
       return cleared ? [[scene.id, cleared]] : [];
     }),
   );
-}
-
-/**
- * `readStoryProgress`, cached in this browser's router; a story game
- * recorded updates `STORY_TAG`.
- */
-export async function loadStoryProgress(
-  userId: string,
-  packId: string,
-  scenes: readonly Scene[],
-): Promise<StoryProgress> {
-  "use cache: private";
-  cacheLife("minutes");
-  cacheTag(STORY_TAG);
-
-  return readStoryProgress(userId, packId, scenes);
 }
 
 /**

@@ -10,6 +10,8 @@ import { trainingDeps } from "./server/data/training";
 import { trainingLockedOf } from "./server/trainingOf";
 import { TrainingLock } from "./TrainingLock";
 
+import "server-only";
+
 /** The mark at the end of an account's TRAINING card: its chevron, or the padlock when GET PREMIUM stands in START's place. Premium is never cached, so it streams in after the card (ADR 0040). */
 export function TrainingMark() {
   return (

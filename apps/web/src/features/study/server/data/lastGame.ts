@@ -5,8 +5,6 @@ import { and, asc, desc, eq, ne } from "drizzle-orm";
 import { getDb } from "../../../../server/db";
 import { duel, roundResult } from "../../../../server/schema";
 
-import "server-only";
-
 /**
  * LAST GAME's game (#1090): the rounds of the account's most recent game in
  * one pack, any but a flashcard session, in the order played; null before

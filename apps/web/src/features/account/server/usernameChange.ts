@@ -3,8 +3,6 @@ import type { UsernameFailure } from "@fluency-arcade/core/features/account/user
 import { checkUsername } from "./usernames";
 import { saveUsername } from "./usernameStore";
 
-import "server-only";
-
 /**
  * Change an account's username, checked against every rule: the one change
  * behind the web's server action and the mobile app's route. Null once

@@ -22,7 +22,7 @@ import { shownPackId } from "@/features/language/packCookie";
 import { readChosenPack } from "@/features/language/server/chosenPack";
 import { premiumHref } from "@/features/premium/premiumBack";
 import { premiumOnSale } from "@/features/premium/server/data/premium";
-import { loadStatsLock } from "@/features/premium/server/data/statsLock";
+import { loadStatsLock } from "@/features/premium/server/data/statsLockPage";
 import { BreakdownCards } from "@/features/progress-page/BreakdownCards";
 import { BreakdownTable } from "@/features/progress-page/BreakdownTable";
 import { Findings } from "@/features/progress-page/Findings";
