@@ -61,6 +61,10 @@ test("an unknown language or game answers 404", async ({ page }) => {
     await expect(
       page.getByRole("heading", { name: en.notFound.title }),
     ).toBeVisible();
+    await expect(page.getByText(en.notFound.body)).toHaveCSS(
+      "font-family",
+      /Jua/,
+    );
   }
 });
 

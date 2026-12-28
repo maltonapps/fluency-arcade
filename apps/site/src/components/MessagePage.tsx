@@ -1,6 +1,8 @@
-import { GAME_NAME } from "@fluency-arcade/core/config/game";
+import { DEFAULT_PACK_ID, GAME_NAME } from "@fluency-arcade/core/config/game";
 import { en } from "@fluency-arcade/core/i18n/en";
 import { DEFAULT_INTERFACE_LANG } from "@fluency-arcade/core/i18n/interfaceLangs";
+import { getPackShell } from "@fluency-arcade/core/packs/index";
+import { packVars } from "@fluency-arcade/web-ui/components/packVars.ts";
 import { PublicBrand } from "@fluency-arcade/web-ui/components/PublicBrand.tsx";
 import l from "@fluency-arcade/web-ui/features/learn/learn.module.css";
 import g from "@fluency-arcade/web-ui/features/learn/learnGame.module.css";
@@ -14,7 +16,7 @@ export function MessagePage({ message }: { message: "notFound" | "error" }) {
     message === "notFound" ? t("notFound.pageTitle") : t("error.title");
 
   return (
-    <div className={l.page}>
+    <div className={l.page} style={packVars(getPackShell(DEFAULT_PACK_ID))}>
       <title>{`${name} · ${GAME_NAME}`}</title>
       <meta name="robots" content="noindex" />
       <header className={l.bar}>
