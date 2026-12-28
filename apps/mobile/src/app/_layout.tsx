@@ -1,14 +1,9 @@
-import { PixelifySans_400Regular } from "@expo-google-fonts/pixelify-sans/400Regular";
-import { PixelifySans_700Bold } from "@expo-google-fonts/pixelify-sans/700Bold";
 import { courseLang } from "@fluency-arcade/core/i18n/courseLang";
-import * as Sentry from "@sentry/react-native";
 import {
   focusManager,
   QueryClient,
   QueryClientProvider,
-  useQueryClient,
 } from "@tanstack/react-query";
-import { useFonts } from "expo-font";
 import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
@@ -17,9 +12,10 @@ import { AppState } from "react-native";
 
 import { authClient } from "@/features/account/authClient";
 import { sessionKnown } from "@/features/account/sessionKnown";
-import { feedbackIntegration } from "@/features/feedback/feedbackIntegration";
+import { useAccountReads } from "@/features/account/useAccountReads";
 import { signedOutScreen } from "@/features/level-check/firstScreen";
 import { OfflinePlayProvider } from "@/features/offline-play/OfflinePlayProvider";
+import { openedWith } from "@/features/play-link/startLink";
 import { useDailyReminder } from "@/features/reminder/useDailyReminder";
 import { readSettings } from "@/features/settings/deviceSettings";
 import {
@@ -28,37 +24,19 @@ import {
 } from "@/features/settings/SettingsProvider";
 import { StoryStepsProvider } from "@/features/story/StoryStepsProvider";
 import { InterfaceText } from "@/i18n/InterfaceText";
-import { breadcrumbWithoutQuery } from "@/lib/breadcrumbWithoutQuery";
-import { envText } from "@/lib/envText";
+import {
+  reportAccount,
+  startCrashReports,
+  withCrashReports,
+} from "@/lib/crashReports";
 import { ReduceMotionProvider } from "@/lib/ReduceMotionProvider";
 import { watchConnection } from "@/lib/watchConnection";
 import { colors } from "@/theme/theme";
+import { useAppFonts } from "@/theme/useAppFonts";
 
-import wordsFont from "../../assets/fonts/FluencyWords-Regular.ttf";
+import "@/i18n/pluralPolyfill";
 
-// Hermes has no Intl.PluralRules, which use-intl needs for the shared ICU
-// plural messages ("# ITEMS", "Due again in # days"): the polyfill adds it,
-// with the rules of every interface language (`PLURAL_RULES`; ADR 0023,
-// ADR 0037). Matt approved it (2026-12-08). Formatters are made at render,
-// after every import has run.
-import "@formatjs/intl-pluralrules/polyfill.js";
-import "@/i18n/pluralRules";
-
-// Crash and error reports, with the web's privacy (ADR 0020,
-// `apps/web/src/config/sentry.ts`): with no EXPO_PUBLIC_SENTRY_DSN (a
-// development build) Sentry is off and sends nothing. No tracing, replay or
-// logs; feedback from the account menu's SEND FEEDBACK. Of the player, only
-// the account id (`Sentry.setUser` in `Screens`): no default PII, so no IP
-// address, and no typed answer, and requests' breadcrumbs keep no query
-// string. Request bodies and stack frame variables have no switch: this SDK
-// never collects them.
-Sentry.init({
-  dsn: envText(process.env.EXPO_PUBLIC_SENTRY_DSN, ""),
-  // eslint-disable-next-line @typescript-eslint/no-deprecated -- core deprecates it for `dataCollection`, which the React Native SDK's options leave out: this is still its switch.
-  sendDefaultPii: false,
-  beforeBreadcrumb: breadcrumbWithoutQuery,
-  integrations: [feedbackIntegration],
-});
+startCrashReports();
 
 // The splash screen stays up until the fonts, the remembered settings and the stored session are in.
 void SplashScreen.preventAutoHideAsync();
@@ -105,7 +83,7 @@ function Screens() {
   const signedIn = data != null;
   const { packId } = useSettings();
   const userId = data?.user.id;
-  const queryClient = useQueryClient();
+  const readsReady = useAccountReads(userId);
 
   // No session with an error is a failed read (offline), not signed out.
   useDailyReminder(
@@ -115,16 +93,12 @@ function Screens() {
   // Error reports carry the account id and nothing else about the player;
   // signing out or deleting the account ends the session and clears it.
   useEffect(() => {
-    Sentry.setUser(userId ? { id: userId } : null);
+    reportAccount(userId);
   }, [userId]);
 
-  // However the session ended (run out, or ended elsewhere), the next account
-  // is never shown, nor has saved as its own, what this one read.
-  useEffect(() => {
-    if (userId == null) {
-      queryClient.removeQueries();
-    }
-  }, [userId, queryClient]);
+  if (!readsReady) {
+    return null;
+  }
 
   return (
     <OfflinePlayProvider key={userId} accountId={userId}>
@@ -188,17 +162,13 @@ function CourseText({ children }: { children: ReactNode }) {
  * (pixel style: no smooth motion).
  */
 function RootLayout() {
-  const [fontsLoaded] = useFonts({
-    PixelifySans_400Regular,
-    PixelifySans_700Bold,
-    FluencyWords: wordsFont,
-  });
+  const fontsLoaded = useAppFonts();
 
   // The remembered settings, read once each time the frame mounts, not once
   // per module: Android can end the app's screen and start it again with the
   // JavaScript still running (a density change), and the settings changed
   // since the app opened must come back with it (#1283).
-  const [stored] = useState(readSettings);
+  const [stored] = useState(async () => openedWith(await readSettings()));
 
   // The app back in front counts as focus, as TanStack Query's React Native
   // guide wires it: reads that may have changed (the daily status, after a
@@ -235,9 +205,4 @@ function RootLayout() {
   );
 }
 
-// Sentry's wrap, as its Expo guide has it: a report lists the taps before
-// it, named by the tapped element and never by its text, so a tapped answer
-// is never sent.
-export default Sentry.wrap(RootLayout, {
-  touchEventBoundaryProps: { extractTextFromChildren: false },
-});
+export default withCrashReports(RootLayout);

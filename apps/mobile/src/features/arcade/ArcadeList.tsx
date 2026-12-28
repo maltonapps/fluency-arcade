@@ -2,17 +2,12 @@ import { loadPack } from "@fluency-arcade/core/packs/index";
 import { usePrefetchQuery, useQuery } from "@tanstack/react-query";
 import { useFocusEffect, useRouter } from "expo-router";
 import { Suspense, use } from "react";
-import {
-  PixelRatio,
-  ScrollView,
-  StyleSheet,
-  useWindowDimensions,
-} from "react-native";
+import { PixelRatio, ScrollView, StyleSheet } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { AreaHeader } from "@/components/AreaHeader";
 import { Screen } from "@/components/Screen";
-import { bestQuery } from "@/features/duel/accountSaves";
+import { bestQuery } from "@/features/duel/bestScore";
 import { useSpeaks } from "@/game/minigames/listening/useDeviceVoices";
 import {
   APP_ARCADE_GAMES,
@@ -20,6 +15,7 @@ import {
   arcadeCardOff,
 } from "@/game/minigames/mobileMinigames";
 import { useInFlight } from "@/lib/useInFlight";
+import { useScreenSize } from "@/lib/useScreenSize";
 import { colors } from "@/theme/theme";
 
 import { arcadeBookQuery } from "./arcadeBook";
@@ -40,7 +36,7 @@ const OVERHANG = 8;
  */
 export function ArcadeList({ packId }: { packId: string }) {
   const t = useTranslations();
-  const { width, fontScale } = useWindowDimensions();
+  const { width, fontScale } = useScreenSize();
   const sizes = tileSizes({ width, scale: PixelRatio.get(), fontScale });
 
   usePrefetchQuery(arcadeBookQuery(packId));

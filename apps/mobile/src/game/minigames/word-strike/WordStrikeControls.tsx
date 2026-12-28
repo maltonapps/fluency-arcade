@@ -1,17 +1,13 @@
 import { isWrongScript } from "@fluency-arcade/core/lib/script";
-import {
-  type ComponentRef,
-  type ReactNode,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
-import { Animated, StyleSheet, Text, TextInput, View } from "react-native";
+import { type ReactNode, useEffect, useRef, useState } from "react";
+import { Animated, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { PixelButton } from "@/components/ui/PixelButton";
+import { type TypingField, TypingInput } from "@/components/ui/TypingInput";
 import type { ControlsProps } from "@/game/controlsProps";
 import { answerInput, PLAIN_TEXT } from "@/game/minigames/shared/answerInput";
+import { langProps } from "@/lib/langProps";
 import { keyframes } from "@/lib/pixelSteps";
 import { useAnnounce } from "@/lib/useAnnounce";
 import { useAnswerSizes } from "@/lib/useAnswerSizes";
@@ -30,7 +26,7 @@ const SHAKE_X = [0, -6, 6, -4, 4, 0, 0];
 export function WordStrikeControls({ round, phase, onSubmit }: ControlsProps) {
   const t = useTranslations();
   const { height, gap } = useAnswerSizes();
-  const inputRef = useRef<ComponentRef<typeof TextInput>>(null);
+  const inputRef = useRef<TypingField>(null);
   // What is typed for this prompt, and how many answers were caught on the
   // wrong keyboard; a new prompt starts empty at 0.
   const [typed, setTyped] = useState({ promptId: "", text: "", tries: 0 });
@@ -89,16 +85,15 @@ export function WordStrikeControls({ round, phase, onSubmit }: ControlsProps) {
     <View>
       <View style={[styles.row, { gap }]}>
         <ShakeField shakes={hint ? tries : 0}>
-          <TextInput
+          <TypingInput
             ref={inputRef}
+            freshKey={inGame ? promptId : undefined}
             accessibilityLabel={t("inputLabel")}
-            accessibilityLanguage={code}
+            {...langProps(code)}
             value={text}
             onChangeText={type}
             // The keyboard's own text: a fast typist's Enter can land before the last letter is in state.
             onSubmitEditing={(e) => submit(e.nativeEvent.text)}
-            // Enter sends the answer and the keyboard stays up for the next prompt.
-            submitBehavior="submit"
             placeholder={t("hintTypeIn", { language })}
             placeholderTextColor={colors.muted}
             // START AGAIN mounts the input mid-game: the native prop opens the keyboard with it.

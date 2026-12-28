@@ -8,11 +8,11 @@ import { useTranslations } from "use-intl";
 import { PixelArt } from "@/components/ui/PixelArt";
 import { PixelButton } from "@/components/ui/PixelButton";
 import { PixelDialog } from "@/components/ui/PixelDialog";
+import { SITE_URL } from "@/config/addresses";
 import { SLOP_44 } from "@/lib/tapSlop";
 import { colors, fonts } from "@/theme/theme";
 
 import { accountStyles } from "./accountStyles";
-import { API_URL } from "./authClient";
 import { MenuRow } from "./MenuRows";
 
 /** ABOUT's 3 × 7 "i". */
@@ -52,7 +52,7 @@ function AboutDialog({ onClose }: { onClose: () => void }) {
               key={path}
               accessibilityRole="link"
               accessibilityLabel={t(`account.about.${key}`)}
-              onPress={() => void openBrowserAsync(`${API_URL}${path}`)}
+              onPress={() => void openBrowserAsync(`${SITE_URL}${path}`)}
               style={styles.link}
             >
               <Text style={styles.linkName}>{t(`account.about.${key}`)}</Text>

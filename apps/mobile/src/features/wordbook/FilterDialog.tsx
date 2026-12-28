@@ -15,6 +15,7 @@ import {
 import { useLocale, useTranslations } from "use-intl";
 
 import { PixelButton } from "@/components/ui/PixelButton";
+import { langProps } from "@/lib/langProps";
 import { SLOP_44 } from "@/lib/tapSlop";
 import { useReduceMotion } from "@/lib/useReduceMotion";
 import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
@@ -56,7 +57,7 @@ export function FilterDialog({
           style={styles.dialog}
           accessibilityViewIsModal
           // The interface language, for VoiceOver (iOS only in React Native).
-          accessibilityLanguage={lang}
+          {...langProps(lang)}
         >
           <View style={styles.head}>
             <Text accessibilityRole="header" style={styles.title}>

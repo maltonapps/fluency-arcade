@@ -3,13 +3,14 @@ import { type WordbiesState } from "@fluency-arcade/core/features/wordbies/wordb
 import { inDanger } from "@fluency-arcade/core/features/wordbies/wordbiesDanger";
 import { waveSize } from "@fluency-arcade/core/features/wordbies/wordbiesWaves";
 import { padScore } from "@fluency-arcade/core/game/duel";
-import { StyleSheet, Text, useWindowDimensions, View } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { CappedText } from "@/components/ui/CappedText";
 import { HeartRow } from "@/components/ui/HeartRow";
 import { HUD_FIXED, HudRow } from "@/features/duel/DuelFrame";
 import { textScaleIn } from "@/lib/narrowText";
+import { useScreenSize } from "@/lib/useScreenSize";
 import { useTablet } from "@/lib/useTablet";
 import { colors, fonts, PHONE_HEART_PX } from "@/theme/theme";
 
@@ -23,7 +24,7 @@ import { colors, fonts, PHONE_HEART_PX } from "@/theme/theme";
 export function WordbiesHud({ state }: { state: WordbiesState }) {
   const t = useTranslations();
   const tablet = useTablet();
-  const maxScale = textScaleIn(useWindowDimensions().width, HUD_FIXED);
+  const maxScale = textScaleIn(useScreenSize().width, HUD_FIXED);
   const { hearts, wave, knocked, best, score, hurtKey } = state;
   const size = waveSize(wave);
 

@@ -1,12 +1,13 @@
 import { lessonMeanings } from "@fluency-arcade/core/features/lessons/topicLessons";
 import { langText, targetText } from "@fluency-arcade/core/game/types";
 import type { PackShell, WordItem } from "@fluency-arcade/core/packs/types";
-import { StyleSheet, useWindowDimensions, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 
 import { LangText } from "@/components/LangText";
 import { SCREEN_SIDES } from "@/features/script/lessonStyles";
 import { SayButton } from "@/features/sound/SayButton";
 import { pickFont } from "@/lib/pickFont";
+import { useScreenSize } from "@/lib/useScreenSize";
 import { BORDER, colors } from "@/theme/theme";
 
 import { ROW_HEIGHT, SHADOW } from "./lessonLayout";
@@ -35,7 +36,7 @@ export function WordRow({
   /** The panel's last row: no rule under it. */
   last: boolean;
 }) {
-  const { width, fontScale } = useWindowDimensions();
+  const { width, fontScale } = useScreenSize();
   const { target, base } = pack.meta;
   const fontSize = pickFont([word.target], {
     ...WORD,

@@ -29,11 +29,7 @@ export function WeekSquares({
 
   return (
     <View style={[styles.week, { height }]}>
-      <View
-        accessibilityElementsHidden
-        importantForAccessibility="no-hide-descendants"
-        style={[styles.squares, { gap: small ? 4 : 6 }]}
-      >
+      <View aria-hidden style={[styles.squares, { gap: small ? 4 : 6 }]}>
         {[1, 2, 3, 4, 5, 6, 7].map((d) => (
           <View
             key={d}

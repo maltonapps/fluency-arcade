@@ -21,8 +21,7 @@ export function useSceneSize() {
 
 /** Left out for screen readers: what happens is said in text around it. */
 export const DECORATION = {
-  accessibilityElementsHidden: true,
-  importantForAccessibility: "no-hide-descendants",
+  "aria-hidden": true,
 } as const;
 
 /** The box the road is drawn in, in a run and at game over. */

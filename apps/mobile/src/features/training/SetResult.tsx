@@ -30,11 +30,7 @@ export function SetResult({
   );
   const count = (
     // The bar says it to screen readers.
-    <Text
-      accessibilityElementsHidden
-      importantForAccessibility="no"
-      style={[text, tablet && styles.tabletCount]}
-    >
+    <Text aria-hidden style={[text, tablet && styles.tabletCount]}>
       {t("study.count", {
         n: set.right?.length ?? 0,
         total: set.itemIds.length,

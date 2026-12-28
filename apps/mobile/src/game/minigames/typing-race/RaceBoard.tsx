@@ -3,15 +3,18 @@ import { typedInput } from "@fluency-arcade/core/game/minigames/typing-race/race
 import { isWrongScript } from "@fluency-arcade/core/lib/script";
 import type { LanguageInfo, PackShell } from "@fluency-arcade/core/packs/types";
 import { type ComponentRef, useRef, useState } from "react";
-import { ScrollView, StyleSheet, Text, TextInput } from "react-native";
+import { ScrollView, StyleSheet, Text } from "react-native";
 import { useTranslations } from "use-intl";
 
+import { TypingInput } from "@/components/ui/TypingInput";
 import { Countdown } from "@/features/duel/Countdown";
+import { langProps } from "@/lib/langProps";
 import { useAnnounce } from "@/lib/useAnnounce";
+import { useWide } from "@/lib/WideScreen";
 import { colors, fonts } from "@/theme/theme";
 
 import { freshText } from "./raceField";
-import { RacePage, TEXT_SIZE } from "./RacePage";
+import { RacePage, useTextSize } from "./RacePage";
 import { RaceWords } from "./RaceWords";
 
 /**
@@ -23,11 +26,10 @@ import { RaceWords } from "./RaceWords";
 function useRaceField(
   target: LanguageInfo,
   { phase, typed }: RaceState,
-  onType: (value: string) => void,
+  onType: (value: string, composing: string) => void,
   onEnter: () => void,
 ) {
   const t = useTranslations();
-  const inputRef = useRef<ComponentRef<typeof TextInput>>(null);
   // The field's length, and how much of it the run has had as finished words (`freshText`).
   const field = useRef({ length: 0, used: 0 });
   // Words caught on the wrong keyboard in a row; a word on the right one clears it.
@@ -37,16 +39,15 @@ function useRaceField(
 
   useAnnounce(hint);
 
-  const change = (value: string) => {
+  const change = (value: string, composing: string) => {
     // The countdown takes no typing: GO starts on an empty word.
     const { fresh, used } =
       phase === "playing"
-        ? freshText(value, field.current.used)
+        ? freshText(value, field.current.used, composing)
         : { fresh: "", used: value.length };
 
     field.current = { length: value.length, used };
-    // React Native doesn't say which syllable a keyboard is still composing.
-    const input = typedInput(fresh, "", target.script);
+    const input = typedInput(fresh, composing, target.script);
 
     // The hint stays until a word is finished on the right keyboard.
     if (input.keyboard === "wrong") {
@@ -55,7 +56,7 @@ function useRaceField(
       setCaught(0);
     }
 
-    onType(input.value);
+    onType(input.value, composing);
   };
 
   const enter = () => {
@@ -69,16 +70,7 @@ function useRaceField(
     onEnter();
   };
 
-  /** A tap on the page can put the caret inside the unseen text: typing always goes on at its end. */
-  const keepCaretAtEnd = ({ start, end }: { start: number; end: number }) => {
-    const { length } = field.current;
-
-    if (start !== length || end !== length) {
-      inputRef.current?.setSelection(length, length);
-    }
-  };
-
-  return { inputRef, hint, change, enter, keepCaretAtEnd };
+  return { hint, change, enter };
 }
 
 /**
@@ -96,19 +88,15 @@ export function RaceBoard({
 }: {
   state: RaceState;
   pack: PackShell;
-  onType: (value: string) => void;
+  onType: (value: string, composing: string) => void;
   onEnter: () => void;
 }) {
   const t = useTranslations();
   const linesRef = useRef<ComponentRef<typeof ScrollView>>(null);
   const { target } = pack.meta;
-  const size = TEXT_SIZE;
-  const { inputRef, hint, change, enter, keepCaretAtEnd } = useRaceField(
-    target,
-    state,
-    onType,
-    onEnter,
-  );
+  const wide = useWide();
+  const size = useTextSize();
+  const { hint, change, enter } = useRaceField(target, state, onType, onEnter);
 
   /** Scrolls whole lines, so the current word's line is the first or second shown. */
   const keepInView = (top: number) => {
@@ -125,31 +113,32 @@ export function RaceBoard({
       label={t("race.textLabel")}
       box={
         state.phase === "countdown" ? (
-          <Countdown count={state.count} />
+          // A desktop counts down over the scene.
+          !wide && <Countdown count={state.count} />
         ) : (
           <ScrollView
             ref={linesRef}
             scrollEnabled={false}
-            accessibilityLanguage={target.code}
+            {...langProps(target.code)}
             style={styles.lines}
-            contentContainerStyle={[styles.words, { direction: target.dir }]}
+            contentContainerStyle={[
+              styles.words,
+              { columnGap: size.wordGap, direction: target.dir },
+            ]}
           >
             <RaceWords state={state} size={size} onCurrentTop={keepInView} />
           </ScrollView>
         )
       }
     >
-      <TextInput
-        ref={inputRef}
+      <TypingInput
+        unseen
         accessibilityLabel={t("race.inputLabel")}
-        accessibilityLanguage={target.code}
+        {...langProps(target.code)}
         onChangeText={change}
         onSubmitEditing={enter}
-        // Enter finishes the word and the keyboard stays up.
-        submitBehavior="submit"
         // START and START AGAIN mount the input: the native prop opens the keyboard with it.
         autoFocus
-        onSelectionChange={(e) => keepCaretAtEnd(e.nativeEvent.selection)}
         caretHidden
         contextMenuHidden
         autoCapitalize="none"
@@ -158,7 +147,15 @@ export function RaceBoard({
         autoComplete="off"
         style={styles.input}
       />
-      <Text accessibilityLiveRegion="polite" style={styles.hint}>
+      <Text
+        accessibilityLiveRegion="polite"
+        style={[
+          styles.hint,
+          // A desktop's takes no room until it shows, as on the website.
+          wide && { minHeight: 0, fontSize: 14 * wide.s },
+          wide && hint !== undefined && { marginTop: 8 * wide.s },
+        ]}
+      >
         {hint}
       </Text>
     </RacePage>
@@ -167,7 +164,7 @@ export function RaceBoard({
 
 const styles = StyleSheet.create({
   lines: { flex: 1, alignSelf: "stretch" },
-  words: { flexDirection: "row", flexWrap: "wrap", columnGap: 8 },
+  words: { flexDirection: "row", flexWrap: "wrap" },
   // Over the whole page and never seen: the text under it shows what is typed.
   input: {
     position: "absolute",

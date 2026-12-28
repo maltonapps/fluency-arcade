@@ -11,7 +11,7 @@ import { useTranslations } from "use-intl";
 import { AreaHeader } from "@/components/AreaHeader";
 import { Screen } from "@/components/Screen";
 import { TextLink } from "@/components/ui/TextLink";
-import { API_URL } from "@/features/account/authClient";
+import { SITE_URL } from "@/config/addresses";
 import { unanswered } from "@/features/account/readLimit";
 import { colors } from "@/theme/theme";
 
@@ -26,7 +26,7 @@ function PremiumLinks({ restore }: { restore: boolean }) {
   const t = useTranslations();
   const { styles } = usePremiumLayout();
   const web = (path: "/terms" | "/privacy") => () =>
-    void openBrowserAsync(`${API_URL}${path}`);
+    void openBrowserAsync(`${SITE_URL}${path}`);
 
   return (
     <View style={styles.links}>

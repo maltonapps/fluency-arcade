@@ -4,7 +4,7 @@ import {
 } from "@fluency-arcade/core/game/minigames/sentence-building/sentenceBuildingRounds";
 import type { Outcome, Phase, Round } from "@fluency-arcade/core/game/types";
 import { type ReactNode, useState } from "react";
-import { StyleSheet, useWindowDimensions, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { PixelButton } from "@/components/ui/PixelButton";
@@ -12,6 +12,7 @@ import { WordBank } from "@/game/minigames/sentence-building/WordBank";
 import { ChoiceControls } from "@/game/minigames/shared/ChoiceControls";
 import { choiceFit } from "@/game/minigames/shared/choiceFit";
 import { useAnswerSizes } from "@/lib/useAnswerSizes";
+import { useScreenSize } from "@/lib/useScreenSize";
 import { useTablet } from "@/lib/useTablet";
 
 import { firstFit, STRIP_PAD } from "./answerRoom";
@@ -80,7 +81,7 @@ function DancePicks({
   const t = useTranslations();
   const tablet = useTablet();
   const { height, tap, gap } = useAnswerSizes();
-  const { width, fontScale } = useWindowDimensions();
+  const { width, fontScale } = useScreenSize();
   const strip = Math.min(width, CARD_WIDTH) - 2 * STRIP_PAD;
   // Four in the row beside REPLAY and SLOWER, or two across the strip.
   const option = tablet

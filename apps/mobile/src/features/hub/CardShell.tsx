@@ -63,8 +63,7 @@ export function CardShell({
       <View
         accessible={!still}
         accessibilityLabel={still ? undefined : read}
-        accessibilityElementsHidden={still}
-        importantForAccessibility={still ? "no-hide-descendants" : "yes"}
+        aria-hidden={still}
         style={style}
       >
         {parts}

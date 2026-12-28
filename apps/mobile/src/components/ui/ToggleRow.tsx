@@ -8,6 +8,7 @@ import {
 } from "react-native";
 
 import { usePlaySound } from "@/features/sound/usePlaySound";
+import { langProps } from "@/lib/langProps";
 import { BORDER, colors, fonts } from "@/theme/theme";
 
 /** The options in rows of `cols`, the last row with what is left. */
@@ -75,7 +76,8 @@ export function ToggleRow<T extends string>({
               <Pressable
                 key={option.value}
                 accessibilityRole="radio"
-                accessibilityState={{ checked: on, disabled: option.off }}
+                aria-checked={on}
+                aria-disabled={option.off}
                 disabled={option.off}
                 onPress={() => {
                   if (!on) {
@@ -92,7 +94,7 @@ export function ToggleRow<T extends string>({
                 ]}
               >
                 <Text
-                  accessibilityLanguage={option.lang}
+                  {...(option.lang !== undefined && langProps(option.lang))}
                   numberOfLines={grid ? 2 : undefined}
                   style={
                     grid

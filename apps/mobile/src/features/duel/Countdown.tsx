@@ -44,7 +44,7 @@ const BEAT = { ms: 240, ...keyframes([0, 1], 3) };
 const BEAT_SCALE = [1.5, 1];
 
 /** One count's beat, mounted afresh for each; still with Reduce Motion. */
-function Beat({ children }: { children: ReactNode }) {
+export function Beat({ children }: { children: ReactNode }) {
   const still = useReduceMotion();
   const clock = useSpriteClock({
     ms: BEAT.ms,

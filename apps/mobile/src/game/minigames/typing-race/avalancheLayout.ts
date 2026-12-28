@@ -6,11 +6,6 @@
  */
 import type { SledPose } from "@fluency-arcade/core/game/minigames/typing-race/avalanche";
 
-import { ART } from "../../../lib/pixelSteps.ts";
-
-/** Art pixels as points. */
-export const pt = (art: number) => art * ART;
-
 /** A frame or a loop on a sheet: its first frame, how many frames loop, and one loop's length (ms). */
 export interface Pose {
   frame: number;
@@ -40,17 +35,8 @@ export const STIK = { width: 56, height: 40, frames: 11 } as const;
 export const WAVE = { width: 72, height: 100, frames: 5 } as const;
 export const FLAG = { width: 24, height: 44, frames: 2 } as const;
 
-/** Where Stik sits in the run, and in game over's strip. */
-export const STIK_X = 70;
-export const STRIP_STIK_X = 60;
+/** Where Stik stands on the slope. */
 export const STIK_BOTTOM = 14;
-
-/** How far back the wave's front is from Stik at a full lead. */
-const WAVE_RANGE = 76;
-
-/** The wave's left edge for Stik's `lead` (0 to 1), in whole art pixels. */
-export const waveLeft = (lead: number) =>
-  STIK_X - 54 - Math.round(lead * WAVE_RANGE);
 
 /** Stik's sheet: ride 0–1, stumble 3, tumble 4–7, dusted 8, cheer 9–10. */
 export const SLED_POSES: Record<SledPose, Pose> = {

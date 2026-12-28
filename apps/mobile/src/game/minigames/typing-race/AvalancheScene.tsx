@@ -1,24 +1,19 @@
 import type { avalancheView } from "@fluency-arcade/core/game/minigames/typing-race/avalancheView";
-import { useState } from "react";
+import { type ReactNode, useState } from "react";
 import { Animated, StyleSheet, View } from "react-native";
 
-import {
-  CHURN,
-  pt,
-  SKY,
-  SLED_POSES,
-  STIK_BOTTOM,
-  STIK_X,
-  STRIP_STIK_X,
-  SURGE,
-  waveLeft,
-} from "./avalancheLayout";
+import { useScreenSize } from "@/lib/useScreenSize";
+import { useWide } from "@/lib/WideScreen";
+
+import { CHURN, SKY, SLED_POSES, STIK_BOTTOM, SURGE } from "./avalancheLayout";
 import { AvalancheSprite } from "./AvalancheSprite";
-import { LeadMeter, METER_WIDTH } from "./LeadMeter";
+import { LeadMeter } from "./LeadMeter";
 import { Mountain } from "./Mountain";
 import { Edge, Flash, useShake } from "./SceneAlarm";
+import { PHONE_ART, waveLeft, wideArt } from "./sceneArt";
 import { SceneCalls } from "./SceneCalls";
 import { PlusOne, Puff, SpeedLines } from "./SceneFx";
+import { SceneArtContext } from "./useSceneArt";
 
 type AvalancheView = ReturnType<typeof avalancheView>;
 
@@ -77,98 +72,116 @@ function Wave({
 export function AvalancheScene({
   view,
   still,
+  children,
 }: {
   view: AvalancheView;
   still: boolean;
+  /** Over the scene: a desktop's countdown. */
+  children?: ReactNode;
 }) {
-  const [height, setHeight] = useState(0);
+  const wide = useWide();
+  const [size, setSize] = useState({ width: 0, height: 0 });
+  const { height } = size;
+  const art = wide ? wideArt(wide.s, size) : PHONE_ART;
+  const { stikX } = art;
   const { chase, pose, steeper, popped, pips, danger, word, streak, puff } =
     view;
   const transform = useShake(danger, popped);
 
   return (
-    <View
-      onLayout={(e) => setHeight(e.nativeEvent.layout.height)}
-      style={styles.scene}
-    >
-      <Animated.View
-        accessibilityElementsHidden
-        importantForAccessibility="no-hide-descendants"
-        style={[StyleSheet.absoluteFill, { transform }]}
+    <SceneArtContext value={art}>
+      <View
+        onLayout={(e) => {
+          const { width, height } = e.nativeEvent.layout;
+
+          setSize({ width, height });
+        }}
+        style={[styles.scene, { minHeight: 50 * PHONE_ART.art }]}
       >
-        <Mountain still={still} />
-        {steeper > 0 && (
-          <AvalancheSprite
-            sheet="flag"
-            x={STIK_X + 30}
-            bottom={17}
-            pose={{ frame: 0, frames: 2, ms: 400 }}
+        <Animated.View
+          aria-hidden
+          style={[StyleSheet.absoluteFill, { transform }]}
+        >
+          <Mountain still={still} />
+          {steeper > 0 && (
+            <AvalancheSprite
+              sheet="flag"
+              x={stikX + 30}
+              bottom={17}
+              pose={{ frame: 0, frames: 2, ms: 400 }}
+              still={still}
+              zIndex={2}
+            />
+          )}
+          <Wave
+            left={waveLeft(art, chase.lead)}
+            surge={pose === "tumble"}
             still={still}
-            zIndex={2}
+          />
+          {pose === "cheer" && <SpeedLines />}
+          {puff && <Puff />}
+          <AvalancheSprite
+            sheet="stik"
+            x={stikX}
+            bottom={STIK_BOTTOM}
+            pose={SLED_POSES[pose]}
+            still={still}
+            zIndex={3}
+          />
+          {word?.right && <PlusOne key={word.key} />}
+          {danger && <Edge />}
+          {popped && <Flash />}
+        </Animated.View>
+        {!still && (
+          <LeadMeter
+            pips={pips}
+            danger={danger}
+            slip={word?.right === false ? word.key : null}
+            height={height}
           />
         )}
-        <Wave
-          left={waveLeft(chase.lead)}
-          surge={pose === "tumble"}
-          still={still}
+        <SceneCalls
+          steeper={steeper}
+          streak={streak}
+          popped={popped}
+          height={height}
         />
-        {pose === "cheer" && <SpeedLines />}
-        {puff && <Puff />}
-        <AvalancheSprite
-          sheet="stik"
-          x={STIK_X}
-          bottom={STIK_BOTTOM}
-          pose={SLED_POSES[pose]}
-          still={still}
-          zIndex={3}
-        />
-        {word?.right && <PlusOne key={word.key} />}
-        {danger && <Edge />}
-        {popped && <Flash />}
-      </Animated.View>
-      {!still && (
-        <LeadMeter
-          pips={pips}
-          danger={danger}
-          slip={word?.right === false ? word.key : null}
-          style={{
-            bottom: Math.max(0, Math.min(pt(100), height - 40)),
-            left: pt(STIK_X + 28) - METER_WIDTH / 2,
-          }}
-        />
-      )}
-      <SceneCalls
-        steeper={steeper}
-        streak={streak}
-        popped={popped}
-        height={height}
-      />
-    </View>
+        {children}
+      </View>
+    </SceneArtContext>
   );
 }
+
+/** Game over's strip, in art pixels tall. */
+const STRIP_HEIGHT = 64;
 
 /**
  * Game over's strip over the result: Stik dusted with snow beside the wave
  * that caught him, the only way a run ends (#923).
  */
 export function AvalancheStrip() {
+  const wide = useWide();
+  const { width } = useScreenSize();
+  const art = wide ? wideArt(wide.s, { width, height: 0 }) : PHONE_ART;
+
   return (
-    <View
-      accessibilityElementsHidden
-      importantForAccessibility="no-hide-descendants"
-      style={[styles.scene, styles.strip]}
-    >
-      <Mountain still />
-      <Wave left={-20} surge={false} still />
-      <AvalancheSprite
-        sheet="stik"
-        x={STRIP_STIK_X}
-        bottom={STIK_BOTTOM}
-        pose={SLED_POSES.dusted}
-        still
-        zIndex={3}
-      />
-    </View>
+    <SceneArtContext value={art}>
+      <View
+        aria-hidden
+        style={[styles.scene, styles.strip, { height: STRIP_HEIGHT * art.art }]}
+      >
+        <Mountain still />
+        <Wave left={wide ? -6 : -20} surge={false} still />
+        <AvalancheSprite
+          sheet="stik"
+          x={wide ? 110 : 60}
+          bottom={STIK_BOTTOM}
+          pose={SLED_POSES.dusted}
+          still
+          zIndex={3}
+        />
+      </View>
+    </SceneArtContext>
   );
 }
 
@@ -177,9 +190,8 @@ const styles = StyleSheet.create({
     flexGrow: 1,
     flexShrink: 0,
     flexBasis: 0,
-    minHeight: pt(50),
     overflow: "hidden",
     backgroundColor: SKY,
   },
-  strip: { flexGrow: 0, flexBasis: "auto", height: pt(64), minHeight: 0 },
+  strip: { flexGrow: 0, flexBasis: "auto", minHeight: 0 },
 });

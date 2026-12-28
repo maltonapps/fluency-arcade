@@ -99,8 +99,7 @@ export function PicksRoom({
     <View
       style={[styles.row, { gap }, styles.unseen]}
       pointerEvents="none"
-      accessibilityElementsHidden
-      importantForAccessibility="no-hide-descendants"
+      aria-hidden
     >
       {BLANK.map((_, i) => (
         <ChoiceButton

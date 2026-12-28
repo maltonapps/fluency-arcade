@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import { Redirect } from "expo-router";
 import { Suspense, useEffect, useEffectEvent } from "react";
 
 import { Screen } from "@/components/Screen";
@@ -12,6 +13,7 @@ import {
 } from "@/features/level-check/firstScreen";
 import { LevelCheck } from "@/features/level-check/LevelCheck";
 import { playedQuery } from "@/features/level-check/levelQueries";
+import { useLinkedGame } from "@/features/play-link/startLink";
 import { useSettings } from "@/features/settings/SettingsProvider";
 
 /** The hub's loading state: the dark grid alone, as every screen has while it loads. */
@@ -22,9 +24,16 @@ const LOADING = <Screen>{null}</Screen>;
  * level check for an account with no game yet on a device that hasn't had
  * it (`firstScreen`), else the hub. Finishing or skipping the check
  * remembers it, which shows the hub. An account the server says has played
- * is remembered too, so its next opening shows the hub at once (#1440).
+ * is remembered too, so its next opening shows the hub at once (#1440). In a
+ * browser a PLAY link's game opens in its place (#1525).
  */
 export default function Home() {
+  const linked = useLinkedGame();
+
+  return linked ? <Redirect href={linked} /> : <FirstScreen />;
+}
+
+function FirstScreen() {
   const { packId, levelCheck, keepPlayed } = useSettings();
   const { data: session } = authClient.useSession();
   const opening = { packId, levelCheck, accountId: session?.user.id ?? null };

@@ -36,11 +36,7 @@ export function Spark({ row }: { row: Row | null }) {
   const last = heights.length - 1;
 
   return (
-    <View
-      accessibilityElementsHidden
-      importantForAccessibility="no-hide-descendants"
-      style={[styles.spark, styles.sparkBars]}
-    >
+    <View aria-hidden style={[styles.spark, styles.sparkBars]}>
       {heights.map((h, i) =>
         // Fixed while shown: one bar per point, oldest first.
         h === null ? (

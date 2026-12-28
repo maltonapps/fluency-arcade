@@ -4,23 +4,37 @@ import {
   raceScore,
   type RaceState,
 } from "@fluency-arcade/core/game/minigames/typing-race/race";
-import { StyleSheet, useWindowDimensions, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { CappedText } from "@/components/ui/CappedText";
 import { PixelArt } from "@/components/ui/PixelArt";
 import { HUD_FIXED, HudRow } from "@/features/duel/DuelFrame";
 import { textScaleIn } from "@/lib/narrowText";
+import { useScreenSize } from "@/lib/useScreenSize";
 import { useTablet } from "@/lib/useTablet";
+import { useWide } from "@/lib/WideScreen";
 import { colors, fonts } from "@/theme/theme";
 
 import { CLOCK_PX, HUD_TYPE, raceHudLayout, WIDEST_WPM } from "./raceHudLayout";
+import { WideRaceHud } from "./WideRaceHud";
+
+interface RaceHudProps {
+  state: RaceState;
+  /** The clock's last tick, for the WPM over the run so far. */
+  now: number;
+  secondsSurvived: number;
+}
+
+/** The run's HUD, a desktop's or a phone's. */
+export const RaceHud = (props: RaceHudProps) =>
+  useWide() ? <WideRaceHud {...props} /> : <PhoneRaceHud {...props} />;
 
 /** How far the HUD's text may grow, and its layout: a tablet's row always has room. */
 function useHudLayout() {
   const t = useTranslations();
   const tablet = useTablet();
-  const { width, fontScale } = useWindowDimensions();
+  const { width, fontScale } = useScreenSize();
   const maxScale = textScaleIn(width, HUD_FIXED);
   const layout = tablet
     ? { narrow: false, stacked: false }
@@ -44,16 +58,7 @@ function useHudLayout() {
  * figure: the sound button stays clear and the bar keeps its height all run,
  * from before the best is read, which its room is held for (#1425).
  */
-export function RaceHud({
-  state,
-  now,
-  secondsSurvived,
-}: {
-  state: RaceState;
-  /** The clock's last tick, for the WPM over the run so far. */
-  now: number;
-  secondsSurvived: number;
-}) {
+function PhoneRaceHud({ state, now, secondsSurvived }: RaceHudProps) {
   const t = useTranslations();
   const tablet = useTablet();
   const unit = t("race.wpm");
@@ -133,12 +138,14 @@ function BestLine({
   return (
     <View>
       <CappedText
+        aria-hidden
         maxScale={maxScale}
         style={[styles.best, styles.unseen, styles.widest]}
       >
         {t("race.best", { n: WIDEST_WPM })}
       </CappedText>
       <CappedText
+        aria-hidden={best == null}
         maxScale={maxScale}
         style={[styles.best, best == null && styles.unseen]}
       >

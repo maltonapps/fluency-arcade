@@ -29,7 +29,6 @@ import { raceRecord } from "@fluency-arcade/core/game/minigames/typing-race/race
 import { raceSave } from "@fluency-arcade/core/game/minigames/typing-race/raceSave";
 import type { AnswerBy, Direction } from "@fluency-arcade/core/game/types";
 import {
-  bestAddress,
   duelsAddress,
   gameOverAddress,
 } from "@fluency-arcade/core/lib/apiAddresses";
@@ -40,13 +39,16 @@ import {
 } from "@tanstack/react-query";
 import { randomUUID } from "expo-crypto";
 
+import { readerOf } from "@/features/account/accountReads";
 import { api } from "@/features/account/api";
+import { isSignedInAs } from "@/features/account/isSignedInAs";
 import { dailyQuery } from "@/features/daily/dailyStatus";
 import { storyQuery } from "@/features/story/storyQueries";
 import { studyShelfKey } from "@/features/study/studyShelfKey";
 import { trainingKey } from "@/features/training/trainingQueries";
 import { wordbookQuery } from "@/features/wordbook/wordbookQueries";
 
+import { saveBest } from "./bestScore";
 import { readDuelReadsAgain } from "./duelReads";
 import { runSave } from "./runSave";
 
@@ -59,35 +61,6 @@ export type DuelMeta = {
   training?: { day: string; set: number };
   answerBy?: AnswerBy;
 };
-
-/**
- * The account's best score in one minigame of a pack, 0 with none yet, as
- * it was when the app first asked.
- */
-export const bestQuery = (packId: string, minigameId: string) =>
-  queryOptions({
-    queryKey: ["best", packId, minigameId],
-    queryFn: async ({ client, queryKey }): Promise<number> => {
-      const response = await api(bestAddress(packId, minigameId));
-      const body: unknown = await response.json();
-
-      if (
-        body === null ||
-        typeof body !== "object" ||
-        !("best" in body) ||
-        typeof body.best !== "number"
-      ) {
-        throw new Error("Not a best score");
-      }
-
-      // A best saved while this was on its way is the newer one (OFFLINE PLAY reads it again).
-      return Math.max(client.getQueryData<number>(queryKey) ?? 0, body.best);
-    },
-    // Read once: the app raises it itself when it saves a new best, so an
-    // older read never replaces a best just saved. Signing out clears it, and
-    // one OFFLINE PLAY restored is read again (`savedProgress`).
-    staleTime: Infinity,
-  });
 
 /** Each round of a duel as game over's coach reads it: its item and whether it was right. */
 export const coachRounds = (state: Pick<DuelState, "rounds">) =>
@@ -165,7 +138,7 @@ type SaveMeta = Pick<DuelMeta, "packId" | "daily" | "training"> & {
  * be one (the server keeps the higher). A daily challenge's status is read
  * again once its run is in, so its streak is the new one, and a story game's
  * cleared scenes so a cleared scene shows. Sent again after a failure, the
- * record's id keeps it to one. Never rejects: answers whether all of it was saved.
+ * record's id keeps it to one. Never sent as an account that didn't play it. Never rejects: answers whether all of it was saved.
  */
 async function sendGame(
   queryClient: QueryClient,
@@ -175,6 +148,10 @@ async function sendGame(
   const { readFirst, offerBest, score } = game;
 
   try {
+    if (!(await isSignedInAs(readerOf(queryClient)))) {
+      return false;
+    }
+
     if (readFirst.length > 0) {
       // Game over's coach reads the misses before this game is among them.
       await queryClient.query(
@@ -190,15 +167,7 @@ async function sendGame(
     }
 
     if (offerBest) {
-      const { packId, minigameId } = meta;
-
-      await api(bestAddress(packId, minigameId), {
-        method: "PUT",
-        body: JSON.stringify({ score }),
-      });
-      queryClient.setQueryData(bestQuery(packId, minigameId).queryKey, (best) =>
-        Math.max(best ?? 0, score),
-      );
+      await saveBest(queryClient, meta, score);
     }
 
     if (meta.daily) {

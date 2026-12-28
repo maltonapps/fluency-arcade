@@ -3,17 +3,10 @@ import { inferAdditionalFields } from "better-auth/client/plugins";
 import { createAuthClient } from "better-auth/react";
 import * as SecureStore from "expo-secure-store";
 
+import { API_URL } from "@/config/addresses";
 import { envText } from "@/lib/envText";
 
-/**
- * The server the app signs in to and saves games on: the local web app in
- * development (`.env.development`), the live one in a Release build
- * (`.env.production`) or when neither is set.
- */
-export const API_URL = envText(
-  process.env.EXPO_PUBLIC_API_URL,
-  "https://www.fluencyarcade.com",
-);
+import { ACCOUNT_FIELDS } from "./accountFields";
 
 /** The app's deep link scheme (`scheme` in `app.json`); the server trusts it. */
 const SCHEME = "fluencyarcade";
@@ -39,13 +32,6 @@ export const authClient = createAuthClient({
   baseURL: API_URL,
   plugins: [
     expoClient({ scheme: SCHEME, storagePrefix: SCHEME, storage: SecureStore }),
-    // The account's username, which the server gives at sign-up, and its
-    // player language (I SPEAK), null until one is saved.
-    inferAdditionalFields({
-      user: {
-        username: { type: "string", required: false, input: false },
-        playerLang: { type: "string", required: false, input: false },
-      },
-    }),
+    inferAdditionalFields(ACCOUNT_FIELDS),
   ],
 });

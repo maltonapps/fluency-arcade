@@ -3,7 +3,7 @@ import {
   freshSessionFailureOf,
 } from "@fluency-arcade/core/features/account/freshSession";
 import { useState } from "react";
-import { StyleSheet, Text, useWindowDimensions, View } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { PixelButton } from "@/components/ui/PixelButton";
@@ -14,6 +14,7 @@ import { useSettings } from "@/features/settings/SettingsProvider";
 import { isNarrow } from "@/lib/narrowText";
 import { SLOP_44 } from "@/lib/tapSlop";
 import { useInFlight } from "@/lib/useInFlight";
+import { useScreenSize } from "@/lib/useScreenSize";
 import { colors, fonts } from "@/theme/theme";
 
 import { accountStyles } from "./accountStyles";
@@ -29,7 +30,7 @@ import { authClient } from "./authClient";
  */
 export function DeleteAccountDialog({ onClose }: { onClose: () => void }) {
   const t = useTranslations();
-  const { width, fontScale } = useWindowDimensions();
+  const { width, fontScale } = useScreenSize();
   const dropReads = useDropReads();
   const { setOfflinePlay } = useSettings();
   const accountId = authClient.useSession().data?.user.id;

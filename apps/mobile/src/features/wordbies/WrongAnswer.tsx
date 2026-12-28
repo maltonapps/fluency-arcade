@@ -44,12 +44,7 @@ export function StruckAnswer({
   t,
 }: Pick<ComponentProps<typeof LangText>, "t">) {
   return (
-    <View
-      pointerEvents="none"
-      accessibilityElementsHidden
-      importantForAccessibility="no-hide-descendants"
-      style={styles.struckBox}
-    >
+    <View pointerEvents="none" aria-hidden style={styles.struckBox}>
       <LangText
         t={t}
         numberOfLines={1}

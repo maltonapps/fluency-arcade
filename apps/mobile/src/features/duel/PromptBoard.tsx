@@ -5,6 +5,7 @@ import { StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { LangText } from "@/components/LangText";
+import { langProps } from "@/lib/langProps";
 import { colors, fonts } from "@/theme/theme";
 
 import { Countdown } from "./Countdown";
@@ -87,7 +88,7 @@ function RoundPrompt({
       {round.gap ? (
         <PromptFx key={fxKey} state={state} em={fitted}>
           <Text
-            accessibilityLanguage={round.prompt.lang}
+            {...langProps(round.prompt.lang)}
             onTextLayout={onTextLayout}
             numberOfLines={3}
             adjustsFontSizeToFit

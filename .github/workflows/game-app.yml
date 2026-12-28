@@ -1,0 +1,63 @@
+# The mobile app in a browser (ADR 0045): builds it as plain files, then plays it in desktop Chromium
+# and WebKit. Only for changes the app is made of; the website's own tests are in browser-tests.yml.
+name: Game app
+
+on:
+  pull_request:
+    paths:
+      - apps/mobile/**
+      - "!apps/mobile/store/**"
+      - packages/core/**
+      - apps/web/e2e/fixtures/**
+      - apps/web/e2e/game-app/**
+      - apps/web/playwright.gameApp.config.ts
+      - apps/web/scripts/serveGameApp.mts
+      - package.json
+      - pnpm-lock.yaml
+      - pnpm-workspace.yaml
+      - .nvmrc
+      - .github/actions/**
+      - .github/workflows/game-app.yml
+
+concurrency:
+  group: game-app-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Game app build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/setup
+
+      - name: Build for the web
+        run: pnpm --filter @fluency-arcade/mobile build:web
+
+  browser-tests:
+    name: Game app browser tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/setup
+      - uses: ./.github/actions/browsers
+
+      - name: Browser tests
+        run: pnpm test:e2e --config=playwright.gameApp.config.ts
+        env:
+          PW_TEST_CONNECT_WS_ENDPOINT: ws://127.0.0.1:3300/
+          # A placeholder, not a secret, as in browser-tests.yml.
+          BETTER_AUTH_SECRET: ci-placeholder-not-a-secret-0123456789abcdef
+
+      - name: Upload traces
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-traces-game-app
+          path: apps/web/test-results/
+          retention-days: 7

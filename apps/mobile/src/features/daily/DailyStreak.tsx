@@ -87,8 +87,7 @@ export function DailyStreak({ load }: { load: DailyLoad | undefined }) {
         <StreakCard status={status} />
       )}
       <Text
-        accessibilityElementsHidden={noCountdown}
-        importantForAccessibility={noCountdown ? "no-hide-descendants" : "yes"}
+        aria-hidden={noCountdown}
         style={[styles.next, noCountdown && styles.hidden]}
       >
         {left ? t("daily.nextIn", left) : " "}

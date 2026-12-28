@@ -2,13 +2,14 @@ import { FUSE_SEGMENTS } from "@fluency-arcade/core/config/game";
 import { ROAD_SIGNS } from "@fluency-arcade/core/config/roadSigns";
 import type { RoadSignsState } from "@fluency-arcade/core/features/road-signs/roadSigns";
 import { useState } from "react";
-import { StyleSheet, Text, useWindowDimensions, View } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { FuseBar } from "@/features/duel/FuseBar";
 import { ChoiceControls } from "@/game/minigames/shared/ChoiceControls";
 import { choiceFit } from "@/game/minigames/shared/choiceFit";
 import { useAnswerSizes } from "@/lib/useAnswerSizes";
+import { useScreenSize } from "@/lib/useScreenSize";
 import { useTablet } from "@/lib/useTablet";
 import { BORDER, colors, fonts } from "@/theme/theme";
 
@@ -30,7 +31,7 @@ export function SignAnswers({
   const t = useTranslations();
   const tablet = useTablet();
   const { height, gap } = useAnswerSizes();
-  const { fontScale } = useWindowDimensions();
+  const { fontScale } = useScreenSize();
   // The row's width once laid out: the answers are blank until long after.
   const [row, setRow] = useState(0);
   const { phase, step, turn, outcome, round, difficulty } = state;
@@ -45,8 +46,7 @@ export function SignAnswers({
       <View style={styles.clock}>
         {ROAD_SIGNS.signs[difficulty] > 1 && (
           <Text
-            accessibilityElementsHidden={!tagged}
-            importantForAccessibility={tagged ? "auto" : "no-hide-descendants"}
+            aria-hidden={!tagged}
             style={[styles.tag, !tagged && styles.tagOff]}
           >
             {turn === 0 ? t("roadSigns.first") : t("roadSigns.second")}

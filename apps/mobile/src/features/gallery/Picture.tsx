@@ -40,11 +40,7 @@ export function Picture({
   const size = PICTURE_SIZE * cell;
 
   return (
-    <View
-      accessibilityElementsHidden
-      importantForAccessibility="no-hide-descendants"
-      style={[styles.wood, finished && styles.gold]}
-    >
+    <View aria-hidden style={[styles.wood, finished && styles.gold]}>
       <View style={[styles.canvas, { width: size, height: size }]}>
         {/* As big as its box, which is whole device pixels: a size in points is cut to a pixel less at some densities. */}
         <Svg

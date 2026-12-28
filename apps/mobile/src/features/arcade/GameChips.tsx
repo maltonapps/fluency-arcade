@@ -7,20 +7,32 @@ import {
 import { danceHowToSteps } from "@fluency-arcade/core/game/minigames/listening/danceOffRounds";
 import { ticketHowToSteps } from "@fluency-arcade/core/game/minigames/numbers/ticketOffice";
 import type { MinigameOptions } from "@fluency-arcade/core/game/types";
-import type { LanguagePack } from "@fluency-arcade/core/packs/types";
+import type {
+  GrammarItem,
+  LanguagePack,
+} from "@fluency-arcade/core/packs/types";
+import { useRouter } from "expo-router";
 import { useTranslations } from "use-intl";
 
 import { useSettings } from "@/features/settings/SettingsProvider";
 
+import { GrammarChip } from "./GrammarChip";
 import { ReadyChips } from "./ReadyChips";
 import { useDifficultyChip, useLanguageChip } from "./useChips";
 
 /** Avalanche run's three how-to steps, by index. */
 const STEP_INDEXES = [0, 1, 2] as const;
 
-/** Avalanche run's row: difficulty; it plays sentences only (#1218), from the arcade's words (#1247). Its HOW TO PLAY is the web's. */
-export function RaceChips() {
+/** Avalanche run's row: difficulty and, from a PLAY link, its grammar `point`; it plays sentences only (#1218), from the arcade's words (#1247). Its HOW TO PLAY is the web's. */
+export function RaceChips({
+  pack,
+  point,
+}: {
+  pack: LanguagePack;
+  point: GrammarItem | undefined;
+}) {
   const t = useTranslations();
+  const router = useRouter();
 
   return (
     <ReadyChips
@@ -32,6 +44,15 @@ export function RaceChips() {
           seconds: AVALANCHE.checkpointEveryMs / 1000,
         }),
       ]}
+      chosen={
+        point && (
+          <GrammarChip
+            pack={pack}
+            point={point}
+            onClear={() => router.setParams({ grammar: undefined })}
+          />
+        )
+      }
     />
   );
 }

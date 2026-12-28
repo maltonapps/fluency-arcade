@@ -7,22 +7,20 @@ import type { MissedFrom } from "@fluency-arcade/core/features/study/missedLink"
 import { missedStudyIds } from "@fluency-arcade/core/features/study/studySets";
 import { type DuelState, missesOf } from "@fluency-arcade/core/game/duel";
 import type { MinigameId } from "@fluency-arcade/core/game/minigames/shared/ids";
-import { langText } from "@fluency-arcade/core/game/types";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import type { ReactNode } from "react";
-import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { ScrollView, StyleSheet } from "react-native";
 import { useTranslations } from "use-intl";
 
-import { LangText } from "@/components/LangText";
+import { Zoomed } from "@/components/Zoomed";
 import { GameOverCoach } from "@/features/coach/GameOverCoach";
 import { coachRounds } from "@/features/duel/accountSaves";
 import { useAnnounce } from "@/lib/useAnnounce";
-import { colors, fonts } from "@/theme/theme";
+import { useWide } from "@/lib/WideScreen";
 
+import { GameOverHeader } from "./GameOverHeader";
 import { GameOverStart } from "./GameOverStart";
-import { NotSaved } from "./NotSaved";
 import { ReviewList } from "./ReviewList";
-import { ScoreRow } from "./ScoreRow";
 
 /** The items of the rounds lost, as STUDY MISSED studies them. */
 const missedItems = (pack: LanguagePack, misses: ReturnType<typeof missesOf>) =>
@@ -79,6 +77,10 @@ export function GameOverPanel({
   const misses = missesOf(state.rounds);
 
   const score = result ?? t("finalScore", { score: state.score });
+  const list = review
+    ? review.list
+    : misses.length > 0 && <ReviewList misses={misses} />;
+  const wide = useWide();
   const itemIds = review?.itemIds ?? missedItems(pack, misses);
 
   useAnnounce(
@@ -88,81 +90,51 @@ export function GameOverPanel({
   return (
     <ScrollView
       accessibilityLiveRegion="polite"
-      contentContainerStyle={styles.panel}
+      style={wide && styles.widePanel}
+      contentContainerStyle={wide ? styles.wideContent : styles.panel}
     >
-      <View style={styles.header}>
-        <Text accessibilityRole="header" style={styles.title}>
-          {t("gameOver")}
-        </Text>
-        <ScoreRow
-          score={score}
-          tag={state.practice ? t("practice.tag") : undefined}
-          verdict={verdict}
-          newBest={toldBest(state)}
-        />
-        <NotSaved save={state.save} onRetry={onRetrySave} />
-        {resultLine != null && (
-          <Text style={styles.resultLine}>{resultLine}</Text>
-        )}
-        {detail != null && <Text style={styles.detail}>{detail}</Text>}
-        <Phrase pack={pack} />
-        <GameOverStart missed={{ itemIds, from }} onStart={onStart} />
-      </View>
-      {nudge}
-      {!isUnsaved(state) && (
-        <GameOverCoach
-          game={{
-            minigame: state.minigame,
-            startedAt: state.startedAt,
-            rounds: review?.rounds ?? coachRounds(state),
-            newBest: toldBest(state),
-          }}
+      <Zoomed style={styles.column}>
+        <GameOverHeader
+          state={state}
           pack={pack}
-        />
-      )}
-      {review
-        ? review.list
-        : misses.length > 0 && <ReviewList misses={misses} />}
+          onRetrySave={onRetrySave}
+          score={score}
+          resultLine={resultLine}
+          verdict={verdict}
+          detail={detail}
+          overList={Boolean(list)}
+        >
+          <GameOverStart missed={{ itemIds, from }} onStart={onStart} />
+        </GameOverHeader>
+        {nudge}
+        {!isUnsaved(state) && (
+          <GameOverCoach
+            game={{
+              minigame: state.minigame,
+              startedAt: state.startedAt,
+              rounds: review?.rounds ?? coachRounds(state),
+              newBest: toldBest(state),
+            }}
+            pack={pack}
+          />
+        )}
+        {list}
+      </Zoomed>
     </ScrollView>
-  );
-}
-
-/** The pack's game-over phrase, if it has one. */
-function Phrase({ pack }: { pack: LanguagePack }) {
-  const phrase = pack.feedback.gameOver;
-
-  return (
-    phrase != null && (
-      <LangText t={langText(pack.meta.target, phrase)} style={styles.phrase} />
-    )
   );
 }
 
 const styles = StyleSheet.create({
   panel: { gap: 22, paddingHorizontal: 20, paddingTop: 26, paddingBottom: 20 },
-  // Centred, as the web's game over is on a phone; the review list under it stays left-aligned.
-  header: { alignItems: "center", gap: 6 },
-  title: {
-    fontFamily: fonts.pixelBold,
-    fontSize: 40,
-    letterSpacing: 3,
-    color: colors.ink,
-    textAlign: "center",
+  // The website's desktop panel, 760 wide in the middle of the board.
+  widePanel: { flex: 1 },
+  wideContent: { flexGrow: 1, justifyContent: "center" },
+  column: {
+    alignSelf: "center",
+    width: "100%",
+    maxWidth: 840,
+    gap: 22,
+    paddingVertical: 24,
+    paddingHorizontal: 40,
   },
-  // The score's look (`ScoreRow`).
-  resultLine: {
-    fontFamily: fonts.pixel,
-    fontSize: 20,
-    color: colors.ink,
-    textAlign: "center",
-  },
-  // The web's `.overWords`.
-  detail: {
-    fontFamily: fonts.pixel,
-    fontSize: 17,
-    letterSpacing: 1,
-    color: colors.muted,
-    textAlign: "center",
-  },
-  phrase: { fontSize: 18, color: colors.muted, textAlign: "center" },
 });

@@ -2,6 +2,7 @@
 
 import { DEFAULT_DIFFICULTY } from "@fluency-arcade/core/config/game";
 import type { StoryDifficulty } from "@fluency-arcade/core/features/story/storyRounds";
+import { leavesOnEscape } from "@fluency-arcade/core/game/back";
 import { type DuelState, missesOf } from "@fluency-arcade/core/game/duel";
 import { progressSquares } from "@fluency-arcade/core/game/progressSquares";
 import type { LanguagePack, Scene } from "@fluency-arcade/core/packs/types";
@@ -13,7 +14,6 @@ import { sentenceBuilding } from "@/game/minigames/sentence-building/SentenceBui
 import { wordStrike } from "@/game/minigames/word-strike/WordStrike";
 import type { Minigame } from "@/game/types";
 import { useDuel } from "@/game/useDuel";
-import { leavesOnEscape } from "@/lib/keys";
 import { useEscape } from "@/lib/useEscape";
 
 import { DuelBoard } from "../duel/DuelBoard";

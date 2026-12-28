@@ -1,11 +1,15 @@
-import { useState } from "react";
-import { Pressable, StyleSheet, useWindowDimensions, View } from "react-native";
+import { type ReactNode, useState } from "react";
+import { Pressable, StyleSheet, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { CappedText } from "@/components/ui/CappedText";
+import { KeyTag } from "@/components/ui/KeyTag";
 import { PixelArt } from "@/components/ui/PixelArt";
 import { usePlaySound } from "@/features/sound/usePlaySound";
 import { textScaleIn } from "@/lib/narrowText";
+import { useKey } from "@/lib/useKey";
+import { useScreenSize } from "@/lib/useScreenSize";
+import { useWide } from "@/lib/WideScreen";
 import { colors, fonts, pixelShadow } from "@/theme/theme";
 
 import { CHIP_ICONS, ICON_PX } from "./chipIcons";
@@ -28,14 +32,18 @@ export function ReadyChips({
   language,
   steps,
   rules,
+  chosen,
 }: {
   difficulty: StepChip;
   /** The language answered in, for a game that has the choice (Wordbies). */
   language?: StepChip;
   steps: readonly string[];
   rules: readonly string[];
+  /** What a PLAY link chose (Avalanche run's grammar point), out of the row's flow. */
+  chosen?: ReactNode;
 }) {
   const t = useTranslations();
+  const wide = useWide();
   const [howToOpen, setHowToOpen] = useState(false);
   const playSound = usePlaySound();
   const press = (then: () => void) => () => {
@@ -47,17 +55,19 @@ export function ReadyChips({
     <View
       accessibilityRole="toolbar"
       accessibilityLabel={t("readyChips.label")}
-      style={styles.chips}
+      style={[styles.chips, wide && styles.wideChips]}
     >
       <Stepper
         chip={difficulty}
         icon="bars"
+        shortcut="1"
         onPress={press(difficulty.onStep)}
       />
       {language && (
         <Stepper
           chip={language}
           icon="speech"
+          shortcut="2"
           onPress={press(language.onStep)}
         />
       )}
@@ -67,12 +77,15 @@ export function ReadyChips({
         onPress={press(() => setHowToOpen(true))}
         style={({ pressed }) => [
           styles.chip,
+          wide && styles.wideChip,
           styles.help,
+          wide && styles.wideHelp,
           pressed && styles.pressed,
         ]}
       >
         <PixelArt rows={CHIP_ICONS.help} px={ICON_PX} color={colors.ink} />
       </Pressable>
+      {chosen}
       {howToOpen && (
         <HowToDialog
           steps={steps}
@@ -92,14 +105,20 @@ export function ReadyChips({
 function Stepper({
   chip,
   icon,
+  shortcut,
   onPress,
 }: {
   chip: StepChip;
   icon: "bars" | "speech";
+  /** The key that steps it in a browser. */
+  shortcut: string;
   onPress: () => void;
 }) {
   const t = useTranslations();
-  const maxScale = textScaleIn(useWindowDimensions().width, CHIPS_FIXED);
+  const maxScale = textScaleIn(useScreenSize().width, CHIPS_FIXED);
+  const wide = useWide();
+
+  useKey(shortcut, onPress);
 
   return (
     <Pressable
@@ -109,8 +128,13 @@ function Stepper({
         value: chip.names[chip.at] ?? "",
       })}
       onPress={onPress}
-      style={({ pressed }) => [styles.chip, pressed && styles.pressed]}
+      style={({ pressed }) => [
+        styles.chip,
+        wide && styles.wideChip,
+        pressed && styles.pressed,
+      ]}
     >
+      <KeyTag name={shortcut} offset={7} />
       <PixelArt rows={CHIP_ICONS[icon]} px={ICON_PX} color={colors.ink} />
       <View style={styles.values}>
         <View>
@@ -118,7 +142,11 @@ function Stepper({
             <CappedText
               key={name}
               maxScale={maxScale}
-              style={[styles.value, i !== chip.at && styles.off]}
+              style={[
+                styles.value,
+                wide && styles.wideValue,
+                i !== chip.at && styles.off,
+              ]}
             >
               {name}
             </CappedText>
@@ -164,6 +192,17 @@ const styles = StyleSheet.create({
   dots: { flexDirection: "row", gap: 3 },
   dot: { width: 5, height: 5, backgroundColor: colors.line },
   dotOn: { backgroundColor: colors.ink },
+  // The website's desktop sizes.
+  wideChips: { gap: 10 },
+  wideChip: {
+    gap: 10,
+    height: 46,
+    paddingLeft: 10,
+    paddingRight: 12,
+    boxShadow: pixelShadow(4, colors.ink),
+  },
+  wideHelp: { width: 46, paddingLeft: 0, paddingRight: 0 },
+  wideValue: { fontSize: 14, lineHeight: 17, letterSpacing: 1.5 },
   // A value not chosen: it keeps its width in the column but takes no height.
   off: { height: 0, opacity: 0 },
 });

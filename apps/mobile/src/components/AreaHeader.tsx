@@ -1,12 +1,13 @@
 import { graphemes } from "@fluency-arcade/core/lib/graphemes";
 import { type Href, useRouter } from "expo-router";
 import type { ReactNode } from "react";
-import { StyleSheet, Text, useWindowDimensions, View } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { PixelButton } from "@/components/ui/PixelButton";
 import { SoundButton } from "@/features/sound/SoundButton";
 import { goBack } from "@/lib/goBack";
+import { useScreenSize } from "@/lib/useScreenSize";
 import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 
 /** The most the device's font size grows a title in the bar: up to 1.5 times text the longest beside the sound button (S'ENTRAÎNER) keeps one line on a 320dp phone; at twice, its letter spacing, which isn't capped, breaks it onto a second. */
@@ -54,7 +55,7 @@ export function AreaHeader({
 }) {
   const t = useTranslations();
   const router = useRouter();
-  const narrow = useWindowDimensions().width < NARROW_WIDTH;
+  const narrow = useScreenSize().width < NARROW_WIDTH;
   const inBar = !ownRow && graphemes(title).length <= BAR_TITLE_MAX;
 
   return (

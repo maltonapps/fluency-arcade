@@ -6,7 +6,7 @@ import { useReduceMotion } from "@/lib/useReduceMotion";
 import { useSpriteClock } from "@/lib/useSpriteClock";
 import { colors, fonts } from "@/theme/theme";
 
-import { pt, STIK_X } from "./avalancheLayout";
+import { useSceneArt } from "./useSceneArt";
 
 /** The web's `rise`: +1 floats up 14 art pixels and fades from 60%, in 5 steps. */
 const RISE = { ms: 700, ...keyframes([0, 0.6, 1], 5) };
@@ -15,6 +15,7 @@ const PUFF = { ms: 600, ...keyframes([0, 1], 3) };
 
 /** +1 over Stik's head for a word typed right, in the player's colour outlined in ink; still with Reduce Motion. */
 export function PlusOne() {
+  const { pt, stikX } = useSceneArt();
   const t = useTranslations();
   const clock = useSpriteClock({
     ms: RISE.ms,
@@ -34,7 +35,15 @@ export function PlusOne() {
 
   return (
     <Animated.View
-      style={[styles.plusOne, { opacity, transform: [{ translateY }] }]}
+      style={[
+        styles.plusOne,
+        {
+          bottom: pt(54),
+          left: pt(stikX + 22),
+          opacity,
+          transform: [{ translateY }],
+        },
+      ]}
     >
       {/* The web's four ink text shadows: an outline two pixels wide. */}
       {OUTLINE.map(([x, y]) => (
@@ -68,6 +77,7 @@ const FLAKES = [
 
 /** GO's snow puff behind the sledge, drifting off; still with Reduce Motion. */
 export function Puff() {
+  const { pt, stikX } = useSceneArt();
   const clock = useSpriteClock({
     ms: PUFF.ms,
     easing: PUFF.easing,
@@ -82,6 +92,8 @@ export function Puff() {
       style={[
         styles.puff,
         {
+          bottom: pt(16),
+          left: pt(stikX - 6),
           opacity: range(1, 0),
           transform: [
             { translateX: range(0, -pt(6)) },
@@ -95,7 +107,13 @@ export function Puff() {
           key={`${String(x)},${String(y)}`}
           style={[
             styles.flake,
-            { left: pt(x), bottom: pt(y), backgroundColor: color },
+            {
+              left: pt(x),
+              bottom: pt(y),
+              width: pt(4),
+              height: pt(4),
+              backgroundColor: color,
+            },
           ]}
         />
       ))}
@@ -111,12 +129,19 @@ const DASHES = [
 ] as const;
 
 export function SpeedLines() {
+  const { pt, stikX } = useSceneArt();
+
   return DASHES.map(({ x, y, width }) => (
     <View
       key={x}
       style={[
         styles.dash,
-        { left: pt(STIK_X + x), bottom: pt(y), width: pt(width) },
+        {
+          left: pt(stikX + x),
+          bottom: pt(y),
+          width: pt(width),
+          height: pt(1),
+        },
       ]}
     />
   ));
@@ -125,8 +150,6 @@ export function SpeedLines() {
 const styles = StyleSheet.create({
   plusOne: {
     position: "absolute",
-    bottom: pt(54),
-    left: pt(STIK_X + 22),
     zIndex: 7,
   },
   plusText: {
@@ -137,15 +160,12 @@ const styles = StyleSheet.create({
   outline: { position: "absolute", color: colors.ink },
   puff: {
     position: "absolute",
-    bottom: pt(16),
-    left: pt(STIK_X - 6),
     zIndex: 2,
   },
-  flake: { position: "absolute", width: pt(4), height: pt(4) },
+  flake: { position: "absolute" },
   dash: {
     position: "absolute",
     zIndex: 2,
-    height: pt(1),
     backgroundColor: colors.muted,
   },
 });

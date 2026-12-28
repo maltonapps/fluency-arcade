@@ -26,7 +26,7 @@ export default defineConfig([
       "src/**/*.{ts,tsx,mts}",
       "scripts/**/*.{ts,mts}",
       "e2e/**/*.ts",
-      "playwright.config.ts",
+      "playwright*.config.ts",
     ],
     rules: {
       "standards/no-server-code-in-client": "error",

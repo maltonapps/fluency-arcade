@@ -48,8 +48,7 @@ export function DailyTile({
 
   return (
     <View
-      accessibilityElementsHidden
-      importantForAccessibility="no-hide-descendants"
+      aria-hidden
       onLayout={({ nativeEvent }) =>
         setPx(
           Math.max(

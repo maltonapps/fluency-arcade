@@ -3,7 +3,10 @@ import { StyleSheet, useWindowDimensions, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useLocale } from "use-intl";
 
+import { langProps } from "@/lib/langProps";
+import { usePhoneColumn } from "@/lib/phoneColumn";
 import { useTablet } from "@/lib/useTablet";
+import { useWide } from "@/lib/WideScreen";
 import { colors, GRID_CELL } from "@/theme/theme";
 
 /** The dark grid that covers every screen: the game is the screen, not a box on it. */
@@ -11,12 +14,7 @@ function GridBackground() {
   const { width, height } = useWindowDimensions();
 
   return (
-    <View
-      style={StyleSheet.absoluteFill}
-      pointerEvents="none"
-      accessibilityElementsHidden
-      importantForAccessibility="no-hide-descendants"
-    >
+    <View style={StyleSheet.absoluteFill} pointerEvents="none" aria-hidden>
       {/* Index keys: the lines are fixed while shown. */}
       {Array.from({ length: Math.ceil(width / GRID_CELL) }, (_, i) => (
         <View key={`x${i}`} style={[styles.down, { left: i * GRID_CELL }]} />
@@ -31,7 +29,9 @@ function GridBackground() {
 /**
  * A screen's frame: the dark grid, clear of the notch and the home bar. A
  * `game` runs edge to edge on a phone (round 74, option A): no margin
- * around it, only the safe areas.
+ * around it, only the safe areas. In a browser a screen with a desktop
+ * layout has the website's frame, and the rest a phone's width in the
+ * middle of a wide window.
  */
 export function Screen({
   game = false,
@@ -43,20 +43,25 @@ export function Screen({
   const insets = useSafeAreaInsets();
   const tablet = useTablet();
   const lang = useLocale();
+  const wide = useWide();
+  const column = usePhoneColumn();
   const margin = game && !tablet ? 0 : 12;
+  const across = wide ? 20 * wide.s : margin && 16;
+  const down = wide ? 24 * wide.s : margin;
 
   return (
     // The interface language, for VoiceOver (iOS only in React Native).
-    <View style={styles.screen} accessibilityLanguage={lang}>
+    <View style={styles.screen} {...langProps(lang)}>
       <GridBackground />
       <View
         style={[
           styles.frame,
           {
-            paddingTop: insets.top + margin,
-            paddingBottom: insets.bottom + margin,
-            paddingHorizontal: margin && 16,
+            paddingTop: insets.top + down,
+            paddingBottom: insets.bottom + down,
+            paddingHorizontal: across,
           },
+          wide ? [styles.wide, { maxWidth: 1220 * wide.s }] : column,
         ]}
       >
         {children}
@@ -68,6 +73,7 @@ export function Screen({
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.screen },
   frame: { flex: 1 },
+  wide: { width: "100%", alignSelf: "center" },
   down: {
     position: "absolute",
     top: 0,

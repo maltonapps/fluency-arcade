@@ -12,11 +12,12 @@ import {
   RATINGS,
 } from "@fluency-arcade/core/game/fsrs/cardOf";
 import type { ReactNode } from "react";
-import { StyleSheet, useWindowDimensions, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { PixelButton } from "@/components/ui/PixelButton";
 import { SCREEN_SIDES } from "@/features/script/lessonStyles";
+import { useScreenSize } from "@/lib/useScreenSize";
 import { colors } from "@/theme/theme";
 
 import {
@@ -40,7 +41,7 @@ export const RATING_COLORS = {
 /** The ratings' names and styles, one arrangement for the four and for their room. */
 function useRatingNames() {
   const t = useTranslations();
-  const { width, fontScale } = useWindowDimensions();
+  const { width, fontScale } = useScreenSize();
   const names = RATINGS.map((rating) => ({
     rating,
     name: t(`study.ratings.${rating}`),
@@ -118,12 +119,7 @@ export function RatingsRoom({ children }: { children: ReactNode }) {
 
   return (
     <View>
-      <View
-        pointerEvents="none"
-        accessibilityElementsHidden
-        importantForAccessibility="no-hide-descendants"
-        style={[row, styles.unseen]}
-      >
+      <View pointerEvents="none" aria-hidden style={[row, styles.unseen]}>
         {names.map(({ rating, name }) => (
           <PixelButton
             key={rating}

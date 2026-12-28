@@ -3,10 +3,10 @@
 import { isUnsaved } from "@fluency-arcade/core/features/duel/gameSave";
 import { trainingSquares } from "@fluency-arcade/core/features/training/trainingDraw";
 import { trainingSetName } from "@fluency-arcade/core/features/training/trainingSetName";
+import { leavesOnEscape } from "@fluency-arcade/core/game/back";
 import { missesOf } from "@fluency-arcade/core/game/duel";
 import { useTranslations } from "next-intl";
 
-import { leavesOnEscape } from "@/lib/keys";
 import { useEscape } from "@/lib/useEscape";
 
 import { DuelBoard } from "../duel/DuelBoard";

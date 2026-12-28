@@ -1,7 +1,8 @@
 import type { Label } from "@fluency-arcade/core/features/wordbook/itemLabel";
-import { StyleSheet, Text, useWindowDimensions, View } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
+import { useScreenSize } from "@/lib/useScreenSize";
 import { colors, fonts } from "@/theme/theme";
 
 import { LabelMeter } from "./LabelMeter";
@@ -27,7 +28,7 @@ export function LabelCount({
   const t = useTranslations();
   const isDue = label === "due";
   const loading = n === null;
-  const under = useWindowDimensions().width < NAME_UNDER_WIDTH;
+  const under = useScreenSize().width < NAME_UNDER_WIDTH;
 
   return (
     <>

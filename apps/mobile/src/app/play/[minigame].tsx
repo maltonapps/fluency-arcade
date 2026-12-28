@@ -1,4 +1,6 @@
 import { DIRECTIONS } from "@fluency-arcade/core/config/game";
+import { GRAMMAR_PARAM } from "@fluency-arcade/core/game/gamePaths";
+import { playedGrammar } from "@fluency-arcade/core/game/minigames/shared/grammarGaps";
 import type { Direction } from "@fluency-arcade/core/game/types";
 import { loadPack } from "@fluency-arcade/core/packs/index";
 import { Redirect, useLocalSearchParams, useRouter } from "expo-router";
@@ -23,10 +25,16 @@ import { goBack } from "@/lib/goBack";
  * The minigame in the route, in the chosen language and settings: a solo
  * duel, Typing race's run, or Ticket office. With `practice` (item ids, space-separated:
  * ids have no spaces), the Wordbook's practice duel of those items, in
- * `direction` when it names one.
+ * `direction` when it names one. With `grammar`, a PLAY link's grammar
+ * point for Avalanche run.
  */
 export default function Play() {
-  const { minigame, practice, direction } = useLocalSearchParams();
+  const {
+    minigame,
+    practice,
+    direction,
+    [GRAMMAR_PARAM]: grammar,
+  } = useLocalSearchParams();
   const { packId } = useSettings();
 
   // No language chosen yet, or a minigame the app doesn't have: back to the first screen.
@@ -44,6 +52,7 @@ export default function Play() {
             ? practice.split(" ").filter(Boolean)
             : null
         }
+        grammar={typeof grammar === "string" ? grammar : null}
         way={DIRECTIONS.find((d) => d === direction) ?? null}
       />
     </Suspense>
@@ -55,12 +64,15 @@ function PlayDuel({
   packId,
   minigameId,
   practice,
+  grammar,
   way,
 }: {
   packId: string;
   minigameId: MobileMinigameId;
   /** A practice duel's items; null for a duel of the whole pool. */
   practice: string[] | null;
+  /** Avalanche run's grammar point, by id, from a PLAY link. */
+  grammar: string | null;
   /** A practice duel's direction, over the remembered one. */
   way: Direction | null;
 }) {
@@ -90,6 +102,7 @@ function PlayDuel({
           pack={pack}
           difficulty={difficultyFor("typing-race")}
           book={book.arcade}
+          point={playedGrammar(pack, grammar)}
           onBack={onBack}
         />
       </StartHeld>
