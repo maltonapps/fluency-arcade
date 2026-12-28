@@ -14,8 +14,8 @@ export const textEms = (text: string) =>
 /**
  * How much a desktop's text shrinks to keep one line `width` wide: the
  * largest step at which every one of `texts` does, or the smallest, where
- * they wrap. Estimated, as `pickFont`, but by the website's steps, so the
- * same text has the same size on both.
+ * they wrap. The steps are the website's, but the width is estimated a little
+ * wide, as `pickFont`'s, so a text can be a step smaller than there.
  */
 export const fitStep = (
   texts: readonly string[],
