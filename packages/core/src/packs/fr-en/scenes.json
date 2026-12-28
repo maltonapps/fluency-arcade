@@ -2175,5 +2175,650 @@
         ]
       }
     ]
+  },
+  {
+    "id": "pharmacy",
+    "name": "At the pharmacy",
+    "target": "À la pharmacie",
+    "icon": "cross",
+    "premium": true,
+    "lines": [
+      {
+        "speaker": "staff",
+        "target": "Bonjour. Où avez-vous mal ?",
+        "base": "Hello. Where does it hurt?",
+        "items": [
+          {
+            "id": "où.where",
+            "form": "Où"
+          },
+          {
+            "id": "avoir.to-have",
+            "form": "avez"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Bonjour",
+            "base": "hello"
+          },
+          {
+            "text": "Où",
+            "base": "where"
+          },
+          {
+            "text": "avez-vous mal",
+            "base": "does it hurt you",
+            "note": "avoir mal means “to hurt”: literally “to have pain”",
+            "grammar": "grammar.avoir"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "J'ai mal à la gorge et je tousse.",
+        "base": "My throat hurts and I have a cough.",
+        "accepted": [
+          "Je tousse et j'ai mal à la gorge."
+        ],
+        "items": [
+          {
+            "id": "avoir.to-have",
+            "form": "J'ai"
+          },
+          {
+            "id": "la-gorge.throat",
+            "form": "gorge"
+          },
+          {
+            "id": "tousser.to-cough",
+            "form": "tousse"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "J'ai mal à",
+            "base": "my … hurts",
+            "note": "avoir mal à + a body part: “my … hurts”",
+            "grammar": "grammar.avoir"
+          },
+          {
+            "text": "la gorge",
+            "base": "my throat",
+            "note": "French says “the throat”, as mal à already says whose",
+            "grammar": "grammar.definite-article"
+          },
+          {
+            "text": "et",
+            "base": "and"
+          },
+          {
+            "text": "je tousse",
+            "base": "I cough",
+            "grammar": "grammar.present-er"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Vous avez de la fièvre ?",
+        "base": "Do you have a fever?",
+        "items": [
+          {
+            "id": "avoir.to-have",
+            "form": "avez"
+          },
+          {
+            "id": "la-fièvre.fever",
+            "form": "fièvre"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Vous avez",
+            "base": "do you have",
+            "grammar": "grammar.avoir"
+          },
+          {
+            "text": "de la fièvre",
+            "base": "a fever",
+            "note": "avoir de la fièvre: no un or une",
+            "grammar": "grammar.partitive"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Non, mais j'ai un peu mal à la tête.",
+        "base": "No, but my head hurts a little.",
+        "items": [
+          {
+            "id": "non.no",
+            "form": "Non"
+          },
+          {
+            "id": "mais.but",
+            "form": "mais"
+          },
+          {
+            "id": "la-tête.head",
+            "form": "tête"
+          },
+          {
+            "id": "peu.little",
+            "form": "peu"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Non",
+            "base": "no"
+          },
+          {
+            "text": "mais",
+            "base": "but"
+          },
+          {
+            "text": "j'ai",
+            "base": "I have",
+            "grammar": "grammar.avoir"
+          },
+          {
+            "text": "un peu",
+            "base": "a little"
+          },
+          {
+            "text": "mal à",
+            "base": "pain in",
+            "note": "avoir mal à + a body part: “my … hurts”"
+          },
+          {
+            "text": "la tête",
+            "base": "my head",
+            "grammar": "grammar.definite-article"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Prenez ce médicament trois fois par jour.",
+        "base": "Take this medicine three times a day.",
+        "items": [
+          {
+            "id": "prendre.to-take",
+            "form": "Prenez"
+          },
+          {
+            "id": "le-médicament.medicine",
+            "form": "médicament"
+          },
+          {
+            "id": "la-fois.time",
+            "form": "fois"
+          },
+          {
+            "id": "le-jour.day",
+            "form": "jour"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Prenez",
+            "base": "take",
+            "note": "The polite (vous) command of prendre"
+          },
+          {
+            "text": "ce médicament",
+            "base": "this medicine",
+            "grammar": "grammar.demonstrative"
+          },
+          {
+            "text": "trois fois",
+            "base": "three times"
+          },
+          {
+            "text": "par jour",
+            "base": "a day",
+            "note": "par means “per”"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Avant ou après le repas ?",
+        "base": "Before or after the meal?",
+        "accepted": [
+          "Avant le repas ou après ?",
+          "Avant ou après les repas ?"
+        ],
+        "items": [
+          {
+            "id": "avant.before",
+            "form": "Avant"
+          },
+          {
+            "id": "après.after",
+            "form": "après"
+          },
+          {
+            "id": "le-repas.meal",
+            "form": "repas"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Avant",
+            "base": "before"
+          },
+          {
+            "text": "ou",
+            "base": "or"
+          },
+          {
+            "text": "après le repas",
+            "base": "after the meal",
+            "grammar": "grammar.definite-article"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Après le repas, avec un verre d'eau.",
+        "base": "After the meal, with a glass of water.",
+        "items": [
+          {
+            "id": "après.after",
+            "form": "Après"
+          },
+          {
+            "id": "le-repas.meal",
+            "form": "repas"
+          },
+          {
+            "id": "avec.with"
+          },
+          {
+            "id": "le-verre.glass",
+            "form": "verre"
+          },
+          {
+            "id": "l'eau.water",
+            "form": "eau"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Après le repas",
+            "base": "after the meal"
+          },
+          {
+            "text": "avec",
+            "base": "with"
+          },
+          {
+            "text": "un verre",
+            "base": "a glass",
+            "grammar": "grammar.indefinite-article"
+          },
+          {
+            "text": "d'eau",
+            "base": "of water",
+            "note": "de + eau becomes d'eau: “of water”"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Très bien. Combien ça coûte ?",
+        "base": "Very good. How much is it?",
+        "accepted": [
+          "Très bien. Ça coûte combien ?",
+          "Très bien. C'est combien ?",
+          "Très bien. Ça fait combien ?"
+        ],
+        "items": [
+          {
+            "id": "très.very",
+            "form": "Très"
+          },
+          {
+            "id": "combien.how-much",
+            "form": "Combien"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Très bien",
+            "base": "very good"
+          },
+          {
+            "text": "Combien",
+            "base": "how much"
+          },
+          {
+            "text": "ça coûte",
+            "base": "it costs",
+            "note": "coûter “to cost”: ça coûte combien ? also works"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "clothes-shop",
+    "name": "At the clothes shop",
+    "target": "Au magasin de vêtements",
+    "icon": "shirt",
+    "premium": true,
+    "lines": [
+      {
+        "speaker": "staff",
+        "target": "Bonjour ! Je peux vous aider ?",
+        "base": "Hello! Can I help you?",
+        "items": [
+          {
+            "id": "pouvoir.can",
+            "form": "peux"
+          },
+          {
+            "id": "aider.to-help",
+            "form": "aider"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Bonjour",
+            "base": "hello"
+          },
+          {
+            "text": "Je peux",
+            "base": "can I",
+            "note": "From pouvoir “can”"
+          },
+          {
+            "text": "vous aider",
+            "base": "help you",
+            "note": "aider is “to help”"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Oui, je cherche une chemise bleue.",
+        "base": "Yes, I'm looking for a blue shirt.",
+        "accepted": [
+          "Oui, je voudrais une chemise bleue."
+        ],
+        "items": [
+          {
+            "id": "oui.yes",
+            "form": "Oui"
+          },
+          {
+            "id": "chercher.to-look-for",
+            "form": "cherche"
+          },
+          {
+            "id": "la-chemise.shirt",
+            "form": "chemise"
+          },
+          {
+            "id": "bleu.blue",
+            "form": "bleue"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Oui",
+            "base": "yes"
+          },
+          {
+            "text": "je cherche",
+            "base": "I'm looking for",
+            "note": "chercher “to look for”",
+            "grammar": "grammar.present-er"
+          },
+          {
+            "text": "une chemise",
+            "base": "a shirt",
+            "grammar": "grammar.indefinite-article"
+          },
+          {
+            "text": "bleue",
+            "base": "blue",
+            "note": "Bleu adds -e for a feminine word like chemise",
+            "grammar": "grammar.adjective-agreement"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Vous faites quelle taille ?",
+        "base": "What size are you?",
+        "items": [
+          {
+            "id": "la-taille.size",
+            "form": "taille"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Vous faites",
+            "base": "you wear",
+            "note": "French says faire for size: “you make which size”"
+          },
+          {
+            "text": "quelle taille",
+            "base": "what size",
+            "note": "taille is “size”"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Du M, je pense. Je peux l'essayer ?",
+        "base": "Size M, I think. Can I try it on?",
+        "accepted": [
+          "Du M, je pense. Est-ce que je peux l'essayer ?"
+        ],
+        "items": [
+          {
+            "id": "penser.to-think",
+            "form": "pense"
+          },
+          {
+            "id": "pouvoir.can",
+            "form": "peux"
+          },
+          {
+            "id": "essayer.to-try",
+            "form": "essayer"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Du M",
+            "base": "a size M",
+            "note": "du M: “the M size”, the shop way of saying a letter size",
+            "grammar": "grammar.contraction"
+          },
+          {
+            "text": "je pense",
+            "base": "I think",
+            "note": "penser “to think”"
+          },
+          {
+            "text": "Je peux",
+            "base": "can I",
+            "note": "From pouvoir “can”"
+          },
+          {
+            "text": "l'essayer",
+            "base": "try it on",
+            "note": "essayer also means “to try on”"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Bien sûr. Les cabines d'essayage sont là-bas.",
+        "base": "Of course. The fitting rooms are over there.",
+        "items": [
+          {
+            "id": "la-cabine-d'essayage.fitting-room",
+            "form": "cabines d'essayage"
+          },
+          {
+            "id": "là.there",
+            "form": "là"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Bien sûr",
+            "base": "of course"
+          },
+          {
+            "text": "Les cabines d'essayage",
+            "base": "the fitting rooms",
+            "grammar": "grammar.definite-article"
+          },
+          {
+            "text": "sont",
+            "base": "are",
+            "grammar": "grammar.etre"
+          },
+          {
+            "text": "là-bas",
+            "base": "over there",
+            "note": "là-bas is “over there”, a bit further away than là"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "C'est trop petit. Vous avez une taille au-dessus ?",
+        "base": "It's too small. Do you have a bigger size?",
+        "accepted": [
+          "C'est trop petit. Vous avez la taille au-dessus ?"
+        ],
+        "items": [
+          {
+            "id": "trop.too",
+            "form": "trop"
+          },
+          {
+            "id": "petit.small",
+            "form": "petit"
+          },
+          {
+            "id": "avoir.to-have",
+            "form": "avez"
+          },
+          {
+            "id": "la-taille.size",
+            "form": "taille"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "C'est",
+            "base": "it is",
+            "grammar": "grammar.etre"
+          },
+          {
+            "text": "trop",
+            "base": "too"
+          },
+          {
+            "text": "petit",
+            "base": "small",
+            "note": "After c'est, the adjective stays masculine"
+          },
+          {
+            "text": "Vous avez",
+            "base": "do you have",
+            "grammar": "grammar.avoir"
+          },
+          {
+            "text": "une taille au-dessus",
+            "base": "a bigger size",
+            "note": "au-dessus is “above”: the size above",
+            "grammar": "grammar.indefinite-article"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Oui, voici. Essayez celle-ci.",
+        "base": "Yes, here you are. Try this one.",
+        "items": [
+          {
+            "id": "essayer.to-try",
+            "form": "Essayez"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Oui",
+            "base": "yes"
+          },
+          {
+            "text": "voici",
+            "base": "here is",
+            "note": "voici points to what you hand over"
+          },
+          {
+            "text": "Essayez",
+            "base": "try",
+            "note": "The polite (vous) command of essayer"
+          },
+          {
+            "text": "celle-ci",
+            "base": "this one",
+            "note": "celle-ci stands for a feminine thing like chemise"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Parfait ! Je la prends. C'est combien ?",
+        "base": "It's perfect! I'll take it. How much is it?",
+        "accepted": [
+          "Parfait ! Je la prends. Ça coûte combien ?",
+          "Parfait ! Je la prends. Ça fait combien ?"
+        ],
+        "items": [
+          {
+            "id": "parfait.perfect",
+            "form": "Parfait"
+          },
+          {
+            "id": "prendre.to-take",
+            "form": "prends"
+          },
+          {
+            "id": "combien.how-much",
+            "form": "combien"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Parfait",
+            "base": "perfect"
+          },
+          {
+            "text": "Je la prends",
+            "base": "I'll take it",
+            "note": "prendre “to take”; la stands for the feminine chemise",
+            "grammar": "grammar.present-ir-re"
+          },
+          {
+            "text": "C'est combien",
+            "base": "how much is it"
+          }
+        ]
+      }
+    ]
   }
 ]

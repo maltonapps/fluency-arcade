@@ -2923,5 +2923,840 @@
         ]
       }
     ]
+  },
+  {
+    "id": "pharmacy",
+    "name": "At the pharmacy",
+    "target": "在药店",
+    "icon": "cross",
+    "premium": true,
+    "lines": [
+      {
+        "speaker": "staff",
+        "target": "您好，哪里不舒服？",
+        "base": "Hello. Where do you feel unwell?",
+        "tiles": [
+          "您好，",
+          "哪里",
+          "不",
+          "舒服？"
+        ],
+        "items": [
+          {
+            "id": "哪里.where"
+          },
+          {
+            "id": "不.not-general"
+          },
+          {
+            "id": "舒服.comfortable"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "您好",
+            "base": "hello",
+            "note": "您 is the polite “you”; 您好 is a polite hello"
+          },
+          {
+            "text": "哪里",
+            "base": "where"
+          },
+          {
+            "text": "不舒服",
+            "base": "unwell",
+            "note": "舒服 is “comfortable”; 不舒服 is the usual way to say you feel unwell",
+            "grammar": "grammar.bu-mei"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "我嗓子疼，还咳嗽。",
+        "base": "My throat hurts and I have a cough too.",
+        "accepted": [
+          "我咳嗽，嗓子也疼。",
+          "我嗓子疼，也咳嗽。",
+          "我嗓子疼还咳嗽。",
+          "我咳嗽嗓子也疼。",
+          "我嗓子疼也咳嗽。"
+        ],
+        "tiles": [
+          "我",
+          "嗓子",
+          "疼，",
+          "还",
+          "咳嗽。"
+        ],
+        "items": [
+          {
+            "id": "我.i"
+          },
+          {
+            "id": "嗓子.throat"
+          },
+          {
+            "id": "疼.painful"
+          },
+          {
+            "id": "咳嗽.to-cough"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "我",
+            "base": "I"
+          },
+          {
+            "text": "嗓子疼",
+            "base": "my throat hurts",
+            "note": "Chinese says “I throat hurt”: no word for “my” is needed"
+          },
+          {
+            "text": "还",
+            "base": "also",
+            "note": "还 before a verb adds another thing"
+          },
+          {
+            "text": "咳嗽",
+            "base": "cough",
+            "note": "咳嗽 is both “to cough” and “a cough”"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "您发烧了吗？",
+        "base": "Do you have a fever?",
+        "tiles": [
+          "您",
+          "发烧",
+          "了",
+          "吗？"
+        ],
+        "items": [
+          {
+            "id": "您.you-polite"
+          },
+          {
+            "id": "发烧.to-have-a-fever"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "您",
+            "base": "you",
+            "note": "The polite word for “you”"
+          },
+          {
+            "text": "发烧",
+            "base": "have a fever",
+            "note": "发烧 is “to have a fever”"
+          },
+          {
+            "text": "了",
+            "base": "(now)",
+            "note": "了 here says you have it now",
+            "grammar": "grammar.le"
+          },
+          {
+            "text": "吗",
+            "base": "(question)",
+            "note": "吗 at the end makes a yes-or-no question",
+            "grammar": "grammar.ma"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "没发烧，但是有点儿头疼。",
+        "base": "No fever, but my head hurts a little.",
+        "accepted": [
+          "没发烧，可是有点儿头疼。",
+          "没有发烧，但是有点儿头疼。",
+          "没发烧但是有点儿头疼。",
+          "没发烧可是有点儿头疼。",
+          "没有发烧但是有点儿头疼。"
+        ],
+        "tiles": [
+          "没",
+          "发烧，",
+          "但是",
+          "有点儿",
+          "头",
+          "疼。"
+        ],
+        "items": [
+          {
+            "id": "没.not-have-not"
+          },
+          {
+            "id": "发烧.to-have-a-fever"
+          },
+          {
+            "id": "但是.but"
+          },
+          {
+            "id": "头.head"
+          },
+          {
+            "id": "疼.painful"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "没发烧",
+            "base": "no fever",
+            "note": "没 before a verb says you don't have it",
+            "grammar": "grammar.bu-mei"
+          },
+          {
+            "text": "但是",
+            "base": "but"
+          },
+          {
+            "text": "有点儿",
+            "base": "a little",
+            "note": "有点儿 before a word adds “a bit”, often for something unwanted"
+          },
+          {
+            "text": "头疼",
+            "base": "headache",
+            "note": "头 “head” + 疼 “hurts”"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "一天吃三次药，每次一片。",
+        "base": "Take the medicine three times a day, one pill each time.",
+        "tiles": [
+          "一天",
+          "吃",
+          "三次",
+          "药，",
+          "每次",
+          "一片。"
+        ],
+        "items": [
+          {
+            "id": "吃.to-eat"
+          },
+          {
+            "id": "三.three"
+          },
+          {
+            "id": "药.medicine"
+          },
+          {
+            "id": "每.every"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "一天",
+            "base": "a day"
+          },
+          {
+            "text": "吃",
+            "base": "take",
+            "note": "吃 “to eat” is also used for taking medicine"
+          },
+          {
+            "text": "三次",
+            "base": "three times",
+            "note": "次 counts how many times"
+          },
+          {
+            "text": "药",
+            "base": "medicine"
+          },
+          {
+            "text": "每次",
+            "base": "each time"
+          },
+          {
+            "text": "一片",
+            "base": "one pill",
+            "note": "片 counts flat things like pills"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "饭前吃还是饭后吃？",
+        "base": "Before or after meals?",
+        "accepted": [
+          "饭前还是饭后吃？",
+          "是饭前吃还是饭后吃？"
+        ],
+        "tiles": [
+          "饭前",
+          "吃",
+          "还是",
+          "饭后",
+          "吃？"
+        ],
+        "items": [
+          {
+            "id": "还是.or-in-questions"
+          },
+          {
+            "id": "吃.to-eat"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "饭前",
+            "base": "before meals",
+            "note": "饭前 is “before the meal”"
+          },
+          {
+            "text": "吃",
+            "base": "take"
+          },
+          {
+            "text": "还是",
+            "base": "or",
+            "note": "还是 means “or” in a question"
+          },
+          {
+            "text": "饭后",
+            "base": "after meals"
+          },
+          {
+            "text": "吃",
+            "base": "take"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "饭后吃，用一杯水送服。",
+        "base": "After a meal, take it with a glass of water.",
+        "tiles": [
+          "饭后",
+          "吃，",
+          "用",
+          "一杯",
+          "水",
+          "送服。"
+        ],
+        "items": [
+          {
+            "id": "吃.to-eat"
+          },
+          {
+            "id": "水.water"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "饭后",
+            "base": "after a meal"
+          },
+          {
+            "text": "吃",
+            "base": "take"
+          },
+          {
+            "text": "用",
+            "base": "with",
+            "note": "用 shows what you use"
+          },
+          {
+            "text": "一杯",
+            "base": "a glass",
+            "note": "杯 counts drinks and glassfuls",
+            "grammar": "grammar.measure-two"
+          },
+          {
+            "text": "水",
+            "base": "water"
+          },
+          {
+            "text": "送服",
+            "base": "swallow down",
+            "note": "送服 is the word for taking medicine with a drink"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "好的。这个药多少钱？",
+        "base": "Okay. How much is this medicine?",
+        "accepted": [
+          "好的。这药多少钱？",
+          "好的。这个药要多少钱？"
+        ],
+        "tiles": [
+          "好的。",
+          "这",
+          "个",
+          "药",
+          "多少",
+          "钱？"
+        ],
+        "items": [
+          {
+            "id": "好.good"
+          },
+          {
+            "id": "药.medicine"
+          },
+          {
+            "id": "多少.how-many-any-number"
+          },
+          {
+            "id": "钱.money"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "好的",
+            "base": "okay"
+          },
+          {
+            "text": "这个",
+            "base": "this one",
+            "grammar": "grammar.measure-one"
+          },
+          {
+            "text": "药",
+            "base": "medicine"
+          },
+          {
+            "text": "多少钱",
+            "base": "how much",
+            "note": "多少 asks “how many”; 多少钱 asks the price"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "clothes-shop",
+    "name": "At the clothes shop",
+    "target": "在服装店",
+    "icon": "shirt",
+    "premium": true,
+    "lines": [
+      {
+        "speaker": "staff",
+        "target": "欢迎光临！您想买什么？",
+        "base": "Welcome! What would you like to buy?",
+        "tiles": [
+          "欢迎",
+          "光临！",
+          "您",
+          "想",
+          "买",
+          "什么？"
+        ],
+        "items": [
+          {
+            "id": "欢迎.welcome"
+          },
+          {
+            "id": "您.you-polite"
+          },
+          {
+            "id": "买.to-buy"
+          },
+          {
+            "id": "什么.what"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "欢迎光临",
+            "base": "welcome",
+            "note": "What a shop says to a customer"
+          },
+          {
+            "text": "您",
+            "base": "you",
+            "note": "The polite word for “you”"
+          },
+          {
+            "text": "想",
+            "base": "would like",
+            "grammar": "grammar.modals"
+          },
+          {
+            "text": "买",
+            "base": "buy"
+          },
+          {
+            "text": "什么",
+            "base": "what"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "我想找一件蓝色的衬衫。",
+        "base": "I'm looking for a blue shirt.",
+        "accepted": [
+          "我想找一件蓝色衬衫。"
+        ],
+        "tiles": [
+          "我",
+          "想",
+          "找",
+          "一",
+          "件",
+          "蓝色",
+          "的",
+          "衬衫。"
+        ],
+        "items": [
+          {
+            "id": "找.to-look-for"
+          },
+          {
+            "id": "蓝.blue"
+          },
+          {
+            "id": "衬衫.shirt"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "我",
+            "base": "I"
+          },
+          {
+            "text": "想",
+            "base": "would like to",
+            "grammar": "grammar.modals"
+          },
+          {
+            "text": "找",
+            "base": "look for"
+          },
+          {
+            "text": "一件",
+            "base": "a",
+            "note": "件 counts clothes",
+            "grammar": "grammar.measure-two"
+          },
+          {
+            "text": "蓝色的",
+            "base": "blue",
+            "note": "的 links a describing word to what it describes",
+            "grammar": "grammar.de-three"
+          },
+          {
+            "text": "衬衫",
+            "base": "shirt"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "您穿多大号的？",
+        "base": "What size do you wear?",
+        "tiles": [
+          "您",
+          "穿",
+          "多",
+          "大号",
+          "的？"
+        ],
+        "items": [
+          {
+            "id": "您.you-polite"
+          },
+          {
+            "id": "穿.to-wear-clothes"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "您",
+            "base": "you"
+          },
+          {
+            "text": "穿",
+            "base": "wear"
+          },
+          {
+            "text": "多大号",
+            "base": "what size",
+            "note": "号 here is the clothes size"
+          },
+          {
+            "text": "的",
+            "base": "(noun)",
+            "note": "的 at the end stands for the thing: “which size one”"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "我穿M号。可以试穿吗？",
+        "base": "I wear a size M. Can I try it on?",
+        "accepted": [
+          "我穿M码。可以试穿吗？",
+          "我穿M号。我可以试穿吗？"
+        ],
+        "tiles": [
+          "我",
+          "穿",
+          "M",
+          "号。",
+          "可以",
+          "试穿",
+          "吗？"
+        ],
+        "items": [
+          {
+            "id": "穿.to-wear-clothes"
+          },
+          {
+            "id": "可以.can-be-allowed-to"
+          },
+          {
+            "id": "试.to-try"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "我穿",
+            "base": "I wear"
+          },
+          {
+            "text": "M号",
+            "base": "size M"
+          },
+          {
+            "text": "可以",
+            "base": "may I",
+            "note": "可以 asks for permission",
+            "grammar": "grammar.modals"
+          },
+          {
+            "text": "试穿",
+            "base": "try on",
+            "note": "试 “to try” + 穿 “to wear”: to try clothes on"
+          },
+          {
+            "text": "吗",
+            "base": "(question)",
+            "grammar": "grammar.ma"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "可以，试衣间在那边。",
+        "base": "Yes, the fitting room is over there.",
+        "tiles": [
+          "可以，",
+          "试衣间",
+          "在",
+          "那边。"
+        ],
+        "items": [
+          {
+            "id": "可以.can-be-allowed-to"
+          },
+          {
+            "id": "试衣间.fitting-room"
+          },
+          {
+            "id": "那.that"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "可以",
+            "base": "yes, you may"
+          },
+          {
+            "text": "试衣间",
+            "base": "fitting room"
+          },
+          {
+            "text": "在",
+            "base": "is at",
+            "grammar": "grammar.zai"
+          },
+          {
+            "text": "那边",
+            "base": "over there",
+            "note": "那 “that” + 边 “side”"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "太小了。有大一号的吗？",
+        "base": "It's too small. Do you have a bigger size?",
+        "accepted": [
+          "太小了。有大一点的吗？"
+        ],
+        "tiles": [
+          "太",
+          "小",
+          "了。",
+          "有",
+          "大",
+          "一",
+          "号",
+          "的",
+          "吗？"
+        ],
+        "items": [
+          {
+            "id": "太.too"
+          },
+          {
+            "id": "小.small"
+          },
+          {
+            "id": "有.to-have"
+          },
+          {
+            "id": "大.big"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "太小了",
+            "base": "too small",
+            "note": "太 + adjective + 了 means “too …”",
+            "grammar": "grammar.le"
+          },
+          {
+            "text": "有",
+            "base": "do you have"
+          },
+          {
+            "text": "大一号",
+            "base": "one size bigger",
+            "note": "大 “big” + 一号 “one size”"
+          },
+          {
+            "text": "的",
+            "base": "(noun)",
+            "note": "的 at the end stands for the thing: “a bigger one”"
+          },
+          {
+            "text": "吗",
+            "base": "(question)",
+            "grammar": "grammar.ma"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "有，给您。您试试这件。",
+        "base": "Yes, here you are. Try this one.",
+        "tiles": [
+          "有，",
+          "给",
+          "您。",
+          "您",
+          "试",
+          "试",
+          "这",
+          "件。"
+        ],
+        "items": [
+          {
+            "id": "有.to-have"
+          },
+          {
+            "id": "给.to-give-hand-over"
+          },
+          {
+            "id": "这.this"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "有",
+            "base": "yes, we have"
+          },
+          {
+            "text": "给您",
+            "base": "here you are",
+            "note": "给 “to give” + 您: handing something over"
+          },
+          {
+            "text": "您",
+            "base": "you"
+          },
+          {
+            "text": "试试",
+            "base": "try",
+            "note": "Saying a verb twice makes it light: “give it a try”"
+          },
+          {
+            "text": "这件",
+            "base": "this one",
+            "note": "件 counts clothes",
+            "grammar": "grammar.measure-two"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "正好！我买这件。多少钱？",
+        "base": "Just right! I'll take this one. How much is it?",
+        "accepted": [
+          "正好！我要这件。多少钱？",
+          "合适！我买这件。多少钱？"
+        ],
+        "tiles": [
+          "正好！",
+          "我",
+          "买",
+          "这",
+          "件。",
+          "多少",
+          "钱？"
+        ],
+        "items": [
+          {
+            "id": "正好.just-right"
+          },
+          {
+            "id": "买.to-buy"
+          },
+          {
+            "id": "这.this"
+          },
+          {
+            "id": "多少.how-many-any-number"
+          },
+          {
+            "id": "钱.money"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "正好",
+            "base": "just right"
+          },
+          {
+            "text": "我买",
+            "base": "I'll buy"
+          },
+          {
+            "text": "这件",
+            "base": "this one",
+            "grammar": "grammar.measure-two"
+          },
+          {
+            "text": "多少钱",
+            "base": "how much",
+            "note": "多少 asks “how many”; 多少钱 asks the price"
+          }
+        ]
+      }
+    ]
   }
 ]

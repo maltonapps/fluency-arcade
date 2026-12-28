@@ -1486,5 +1486,457 @@
         ]
       }
     ]
+  },
+  {
+    "id": "pharmacy",
+    "target": "At the pharmacy",
+    "icon": "cross",
+    "premium": true,
+    "lines": [
+      {
+        "speaker": "staff",
+        "target": "Good afternoon. What hurts?",
+        "items": [
+          {
+            "id": "afternoon.오후",
+            "form": "afternoon"
+          },
+          {
+            "id": "what",
+            "form": "What"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Good afternoon"
+          },
+          {
+            "text": "What"
+          },
+          {
+            "text": "hurts"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "My throat hurts and I have a cough.",
+        "accepted": [
+          "I have a cough and my throat hurts.",
+          "I have a cough and a sore throat."
+        ],
+        "items": [
+          {
+            "id": "throat"
+          },
+          {
+            "id": "to-have.가지다",
+            "form": "have"
+          },
+          {
+            "id": "cough"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "My throat"
+          },
+          {
+            "text": "hurts"
+          },
+          {
+            "text": "and"
+          },
+          {
+            "text": "I have a cough"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Do you have a fever?",
+        "items": [
+          {
+            "id": "to-have.가지다",
+            "form": "have"
+          },
+          {
+            "id": "fever.열",
+            "form": "fever"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Do you have"
+          },
+          {
+            "text": "a fever"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "No, but my head hurts a little.",
+        "accepted": [
+          "No, but my head hurts a bit.",
+          "No, but I have a bit of a headache."
+        ],
+        "items": [
+          {
+            "id": "but"
+          },
+          {
+            "id": "head.머리",
+            "form": "head"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "No"
+          },
+          {
+            "text": "but"
+          },
+          {
+            "text": "my head"
+          },
+          {
+            "text": "hurts"
+          },
+          {
+            "text": "a little"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Take this medicine three times a day.",
+        "items": [
+          {
+            "id": "medicine.약",
+            "form": "medicine"
+          },
+          {
+            "id": "day.날",
+            "form": "day"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Take"
+          },
+          {
+            "text": "this medicine"
+          },
+          {
+            "text": "three times"
+          },
+          {
+            "text": "a day"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Before or after eating?",
+        "accepted": [
+          "Before or after a meal?",
+          "Before or after meals?"
+        ],
+        "items": [
+          {
+            "id": "before",
+            "form": "Before"
+          },
+          {
+            "id": "after",
+            "form": "after"
+          },
+          {
+            "id": "to-eat.먹다",
+            "form": "eating"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Before"
+          },
+          {
+            "text": "or"
+          },
+          {
+            "text": "after eating"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "After eating, with a glass of water.",
+        "items": [
+          {
+            "id": "after",
+            "form": "After"
+          },
+          {
+            "id": "to-eat.먹다",
+            "form": "eating"
+          },
+          {
+            "id": "glass.유리잔",
+            "form": "glass"
+          },
+          {
+            "id": "water.물",
+            "form": "water"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "After eating"
+          },
+          {
+            "text": "with"
+          },
+          {
+            "text": "a glass of water"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Okay. How much does the medicine cost?",
+        "accepted": [
+          "Okay. How much is the medicine?",
+          "Okay. How much is it?"
+        ],
+        "items": [
+          {
+            "id": "medicine.약",
+            "form": "medicine"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Okay"
+          },
+          {
+            "text": "How much"
+          },
+          {
+            "text": "does the medicine cost"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "clothes-shop",
+    "target": "At the clothes shop",
+    "icon": "shirt",
+    "premium": true,
+    "lines": [
+      {
+        "speaker": "staff",
+        "target": "Hello! Can I help you?",
+        "items": [
+          {
+            "id": "to-help.돕다",
+            "form": "help"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Hello"
+          },
+          {
+            "text": "Can I"
+          },
+          {
+            "text": "help you"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Yes, I'm looking for a blue shirt.",
+        "accepted": [
+          "Yes, I need a blue shirt."
+        ],
+        "items": [
+          {
+            "id": "blue.파랗다",
+            "form": "blue"
+          },
+          {
+            "id": "shirt.셔츠",
+            "form": "shirt"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Yes"
+          },
+          {
+            "text": "I'm looking for"
+          },
+          {
+            "text": "a blue shirt"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "What size do you wear?",
+        "items": [
+          {
+            "id": "size.크기",
+            "form": "size"
+          },
+          {
+            "id": "to-wear.입다",
+            "form": "wear"
+          },
+          {
+            "id": "what",
+            "form": "What"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "What size"
+          },
+          {
+            "text": "do you wear"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "A medium, I think. Can I try it on?",
+        "accepted": [
+          "Medium, I think. Can I try it on?"
+        ],
+        "items": [
+          {
+            "id": "to-think.생각하다",
+            "form": "think"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "A medium"
+          },
+          {
+            "text": "I think"
+          },
+          {
+            "text": "Can I"
+          },
+          {
+            "text": "try it on"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Of course. The fitting rooms are over there.",
+        "items": [
+          {
+            "id": "there",
+            "form": "there"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Of course"
+          },
+          {
+            "text": "The fitting rooms"
+          },
+          {
+            "text": "are over there"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "It's too small. Do you have a bigger size?",
+        "accepted": [
+          "It's too small. Do you have a larger size?",
+          "It's too small. Do you have it in a bigger size?"
+        ],
+        "items": [
+          {
+            "id": "small.작다",
+            "form": "small"
+          },
+          {
+            "id": "to-have.가지다",
+            "form": "have"
+          },
+          {
+            "id": "size.크기",
+            "form": "size"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "It's too small"
+          },
+          {
+            "text": "Do you have"
+          },
+          {
+            "text": "a bigger size"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Yes, here you are. Try this one on.",
+        "items": [
+          {
+            "id": "here",
+            "form": "here"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Yes"
+          },
+          {
+            "text": "here you are"
+          },
+          {
+            "text": "Try this one on"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Perfect! I'll take it. How much is it?",
+        "accepted": [
+          "Perfect! I'll take it. How much does it cost?",
+          "Perfect! I'll take it. What's the price?"
+        ],
+        "items": [
+          {
+            "id": "perfect.완벽하다",
+            "form": "Perfect"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Perfect"
+          },
+          {
+            "text": "I'll take it"
+          },
+          {
+            "text": "How much is it"
+          }
+        ]
+      }
+    ]
   }
 ]

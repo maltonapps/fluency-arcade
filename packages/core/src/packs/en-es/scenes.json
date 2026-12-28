@@ -871,5 +871,254 @@
         ]
       }
     ]
+  },
+  "pharmacy": {
+    "name": "En la farmacia",
+    "lines": [
+      {
+        "base": "Buenas tardes. ¿Qué le duele?",
+        "breakdown": [
+          {
+            "base": "Buenas tardes"
+          },
+          {
+            "base": "¿Qué"
+          },
+          {
+            "base": "le duele?",
+            "note": "doler funciona como gustar: le duele es “le duele a usted”"
+          }
+        ]
+      },
+      {
+        "base": "Me duele la garganta y tengo tos.",
+        "breakdown": [
+          {
+            "base": "La garganta"
+          },
+          {
+            "base": "me duele"
+          },
+          {
+            "base": "y"
+          },
+          {
+            "base": "tengo tos"
+          }
+        ]
+      },
+      {
+        "base": "¿Tiene fiebre?",
+        "breakdown": [
+          {
+            "base": "¿Tiene"
+          },
+          {
+            "base": "fiebre?",
+            "note": "En español no se usa un o una: tener fiebre"
+          }
+        ]
+      },
+      {
+        "base": "No, pero me duele un poco la cabeza.",
+        "breakdown": [
+          {
+            "base": "No"
+          },
+          {
+            "base": "pero"
+          },
+          {
+            "base": "la cabeza"
+          },
+          {
+            "base": "me duele"
+          },
+          {
+            "base": "un poco"
+          }
+        ]
+      },
+      {
+        "base": "Tome este medicamento tres veces al día.",
+        "breakdown": [
+          {
+            "base": "Tome",
+            "note": "Imperativo de usted del verbo tomar"
+          },
+          {
+            "base": "este medicamento"
+          },
+          {
+            "base": "tres veces"
+          },
+          {
+            "base": "al día",
+            "note": "En inglés se dice a day, “un día”, para decir “por día”"
+          }
+        ]
+      },
+      {
+        "base": "¿Antes o después de comer?",
+        "breakdown": [
+          {
+            "base": "Antes"
+          },
+          {
+            "base": "o"
+          },
+          {
+            "base": "después de comer"
+          }
+        ]
+      },
+      {
+        "base": "Después de comer, con un vaso de agua.",
+        "breakdown": [
+          {
+            "base": "Después de comer"
+          },
+          {
+            "base": "con"
+          },
+          {
+            "base": "un vaso de agua"
+          }
+        ]
+      },
+      {
+        "base": "Muy bien. ¿Cuánto cuesta el medicamento?",
+        "breakdown": [
+          {
+            "base": "Muy bien"
+          },
+          {
+            "base": "¿Cuánto"
+          },
+          {
+            "base": "cuesta el medicamento?"
+          }
+        ]
+      }
+    ]
+  },
+  "clothes-shop": {
+    "name": "En la tienda de ropa",
+    "lines": [
+      {
+        "base": "¡Hola! ¿Puedo ayudarle?",
+        "breakdown": [
+          {
+            "base": "¡Hola!"
+          },
+          {
+            "base": "¿Puedo"
+          },
+          {
+            "base": "ayudarle?"
+          }
+        ]
+      },
+      {
+        "base": "Sí, busco una camisa azul.",
+        "breakdown": [
+          {
+            "base": "Sí"
+          },
+          {
+            "base": "busco"
+          },
+          {
+            "base": "una camisa azul"
+          }
+        ]
+      },
+      {
+        "base": "¿Qué talla usa?",
+        "breakdown": [
+          {
+            "base": "¿Qué talla"
+          },
+          {
+            "base": "usa?",
+            "note": "En inglés se dice “wear” (llevar puesto) para la talla"
+          }
+        ]
+      },
+      {
+        "base": "Una M, creo. ¿Puedo probármela?",
+        "breakdown": [
+          {
+            "base": "Una M",
+            "note": "En inglés se dice “a medium”, la talla M"
+          },
+          {
+            "base": "creo"
+          },
+          {
+            "base": "¿Puedo"
+          },
+          {
+            "base": "probármela?"
+          }
+        ]
+      },
+      {
+        "base": "Claro. Los probadores están allí.",
+        "breakdown": [
+          {
+            "base": "Claro"
+          },
+          {
+            "base": "Los probadores"
+          },
+          {
+            "base": "están allí"
+          }
+        ]
+      },
+      {
+        "base": "Es demasiado pequeña. ¿Tiene una talla más grande?",
+        "breakdown": [
+          {
+            "base": "Es demasiado pequeña"
+          },
+          {
+            "base": "¿Tiene"
+          },
+          {
+            "base": "una talla más grande?"
+          }
+        ]
+      },
+      {
+        "base": "Sí, aquí tiene. Pruébese esta.",
+        "breakdown": [
+          {
+            "base": "Sí"
+          },
+          {
+            "base": "aquí tiene"
+          },
+          {
+            "base": "Pruébese esta"
+          }
+        ]
+      },
+      {
+        "base": "¡Perfecta! Me la llevo. ¿Cuánto cuesta?",
+        "breakdown": [
+          {
+            "base": "¡Perfecta!"
+          },
+          {
+            "base": "Me la llevo"
+          },
+          {
+            "base": "¿Cuánto cuesta?"
+          }
+        ]
+      }
+    ]
   }
 }

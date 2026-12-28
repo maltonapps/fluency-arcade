@@ -2308,5 +2308,641 @@
     ]
    }
   ]
- }
+ },
+  {
+    "id": "pharmacy",
+    "name": "At the pharmacy",
+    "target": "W aptece",
+    "icon": "cross",
+    "premium": true,
+    "lines": [
+      {
+        "speaker": "staff",
+        "target": "Dzień dobry. Co boli?",
+        "base": "Hello. What hurts?",
+        "items": [
+          {
+            "id": "boleć.to-hurt",
+            "form": "boli"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Dzień dobry",
+            "base": "hello",
+            "note": "Literally “good day”"
+          },
+          {
+            "text": "Co",
+            "base": "what"
+          },
+          {
+            "text": "boli",
+            "base": "hurts",
+            "note": "boleć “to hurt”: boli is it hurts"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Boli mnie gardło i mam kaszel.",
+        "base": "My throat hurts and I have a cough.",
+        "accepted": [
+          "Mam kaszel i boli mnie gardło."
+        ],
+        "items": [
+          {
+            "id": "boleć.to-hurt",
+            "form": "Boli"
+          },
+          {
+            "id": "gardło.throat"
+          },
+          {
+            "id": "mieć.to-have",
+            "form": "mam"
+          },
+          {
+            "id": "kaszel.cough"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Boli mnie",
+            "base": "hurts me",
+            "note": "boleć works with mnie: “it hurts me”"
+          },
+          {
+            "text": "gardło",
+            "base": "my throat",
+            "note": "Polish says “the throat”, as mnie already says whose"
+          },
+          {
+            "text": "i",
+            "base": "and"
+          },
+          {
+            "text": "mam kaszel",
+            "base": "I have a cough",
+            "grammar": "grammar.miec"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Czy ma pan gorączkę?",
+        "base": "Do you have a fever?",
+        "items": [
+          {
+            "id": "mieć.to-have",
+            "form": "ma"
+          },
+          {
+            "id": "gorączka.fever",
+            "form": "gorączkę"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Czy",
+            "base": "starts a yes/no question"
+          },
+          {
+            "text": "ma pan",
+            "base": "do you have",
+            "note": "pan is the polite “you” to a man (pani to a woman)",
+            "grammar": "grammar.miec"
+          },
+          {
+            "text": "gorączkę",
+            "base": "a fever",
+            "note": "gorączka after mieć takes this object form",
+            "grammar": "grammar.accusative"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Nie, ale trochę boli mnie głowa.",
+        "base": "No, but my head hurts a little.",
+        "accepted": [
+          "Nie, ale głowa trochę mnie boli."
+        ],
+        "items": [
+          {
+            "id": "nie.no",
+            "form": "Nie"
+          },
+          {
+            "id": "ale.but"
+          },
+          {
+            "id": "trochę.a-little"
+          },
+          {
+            "id": "boleć.to-hurt",
+            "form": "boli"
+          },
+          {
+            "id": "głowa.head"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Nie",
+            "base": "no"
+          },
+          {
+            "text": "ale",
+            "base": "but"
+          },
+          {
+            "text": "trochę",
+            "base": "a little"
+          },
+          {
+            "text": "boli mnie",
+            "base": "hurts me",
+            "note": "boleć works with mnie: “it hurts me”"
+          },
+          {
+            "text": "głowa",
+            "base": "my head",
+            "note": "Polish says “the head”, as mnie already says whose"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Proszę brać jedną tabletkę co osiem godzin.",
+        "base": "Take one pill every eight hours.",
+        "items": [
+          {
+            "id": "brać.to-take",
+            "form": "brać"
+          },
+          {
+            "id": "tabletka.pill",
+            "form": "tabletkę"
+          },
+          {
+            "id": "godzina.hour",
+            "form": "godzin"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Proszę brać",
+            "base": "please take",
+            "note": "Proszę + an infinitive is a polite instruction"
+          },
+          {
+            "text": "jedną tabletkę",
+            "base": "one pill",
+            "note": "tabletkę is the object form of tabletka",
+            "grammar": "grammar.accusative"
+          },
+          {
+            "text": "co osiem godzin",
+            "base": "every eight hours",
+            "note": "co + a time means “every”"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Przed posiłkiem czy po posiłku?",
+        "base": "Before or after a meal?",
+        "accepted": [
+          "Czy przed posiłkiem, czy po posiłku?",
+          "Przed jedzeniem czy po jedzeniu?"
+        ],
+        "items": [
+          {
+            "id": "przed.before",
+            "form": "Przed"
+          },
+          {
+            "id": "czy.whether",
+            "form": "czy"
+          },
+          {
+            "id": "po.after",
+            "form": "po"
+          },
+          {
+            "id": "posiłek.meal",
+            "form": "posiłkiem"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Przed posiłkiem",
+            "base": "before a meal",
+            "note": "przed + the instrumental form posiłkiem",
+            "grammar": "grammar.instrumental"
+          },
+          {
+            "text": "czy",
+            "base": "or",
+            "note": "czy also means “or” between two choices"
+          },
+          {
+            "text": "po posiłku",
+            "base": "after a meal",
+            "note": "po + the locative form posiłku",
+            "grammar": "grammar.locative"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Po posiłku, ze szklanką wody.",
+        "base": "After a meal, with a glass of water.",
+        "items": [
+          {
+            "id": "po.after",
+            "form": "Po"
+          },
+          {
+            "id": "posiłek.meal",
+            "form": "posiłku"
+          },
+          {
+            "id": "szklanka.glass-for-drinking",
+            "form": "szklanką"
+          },
+          {
+            "id": "woda.water",
+            "form": "wody"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Po posiłku",
+            "base": "after a meal",
+            "grammar": "grammar.locative"
+          },
+          {
+            "text": "ze szklanką",
+            "base": "with a glass",
+            "note": "z “with” takes the instrumental: szklanką",
+            "grammar": "grammar.instrumental"
+          },
+          {
+            "text": "wody",
+            "base": "of water",
+            "note": "Water is in the genitive after a glass of it"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Dobrze. Ile kosztuje to lekarstwo?",
+        "base": "Okay. How much does this medicine cost?",
+        "accepted": [
+          "Dobrze. Ile kosztuje ten lek?"
+        ],
+        "items": [
+          {
+            "id": "dobrze.well",
+            "form": "Dobrze"
+          },
+          {
+            "id": "ile.how-much",
+            "form": "Ile"
+          },
+          {
+            "id": "kosztować.to-cost",
+            "form": "kosztuje"
+          },
+          {
+            "id": "lekarstwo.medicine",
+            "form": "lekarstwo"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Dobrze",
+            "base": "okay"
+          },
+          {
+            "text": "Ile",
+            "base": "how much"
+          },
+          {
+            "text": "kosztuje",
+            "base": "does it cost",
+            "note": "kosztować “to cost”"
+          },
+          {
+            "text": "to lekarstwo",
+            "base": "this medicine",
+            "grammar": "grammar.demonstrative"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "clothes-shop",
+    "name": "At the clothes shop",
+    "target": "W sklepie z ubraniami",
+    "icon": "shirt",
+    "premium": true,
+    "lines": [
+      {
+        "speaker": "staff",
+        "target": "Dzień dobry! W czym mogę pomóc?",
+        "base": "Hello! How can I help you?",
+        "items": [
+          {
+            "id": "móc.can",
+            "form": "mogę"
+          },
+          {
+            "id": "pomagać.to-help",
+            "form": "pomóc"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Dzień dobry",
+            "base": "hello",
+            "note": "Literally “good day”"
+          },
+          {
+            "text": "W czym",
+            "base": "in what",
+            "note": "w + the locative form czym"
+          },
+          {
+            "text": "mogę",
+            "base": "can I",
+            "note": "From móc “can”"
+          },
+          {
+            "text": "pomóc",
+            "base": "help",
+            "note": "pomóc is the one-time form of pomagać “to help”"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Szukam niebieskiej koszuli.",
+        "base": "I'm looking for a blue shirt.",
+        "items": [
+          {
+            "id": "szukać.to-look-for",
+            "form": "Szukam"
+          },
+          {
+            "id": "niebieski.blue",
+            "form": "niebieskiej"
+          },
+          {
+            "id": "koszula.shirt",
+            "form": "koszuli"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Szukam",
+            "base": "I'm looking for",
+            "note": "szukać “to look for”",
+            "grammar": "grammar.present-ac"
+          },
+          {
+            "text": "niebieskiej koszuli",
+            "base": "a blue shirt",
+            "note": "szukać takes the genitive, so koszula becomes koszuli",
+            "grammar": "grammar.adjective-agreement"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Jaki rozmiar?",
+        "base": "What size?",
+        "items": [
+          {
+            "id": "jaki.what-kind-of",
+            "form": "Jaki"
+          },
+          {
+            "id": "rozmiar.size"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Jaki",
+            "base": "what kind of"
+          },
+          {
+            "text": "rozmiar",
+            "base": "size"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Chyba rozmiar M. Czy mogę to przymierzyć?",
+        "base": "Size M, I think. Can I try it on?",
+        "accepted": [
+          "Chyba M. Czy mogę ją przymierzyć?"
+        ],
+        "items": [
+          {
+            "id": "rozmiar.size"
+          },
+          {
+            "id": "móc.can",
+            "form": "mogę"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Chyba",
+            "base": "I think",
+            "note": "chyba means “probably” or “I guess”"
+          },
+          {
+            "text": "rozmiar M",
+            "base": "size M"
+          },
+          {
+            "text": "Czy",
+            "base": "starts a yes/no question"
+          },
+          {
+            "text": "mogę",
+            "base": "can I",
+            "note": "From móc “can”"
+          },
+          {
+            "text": "to",
+            "base": "it"
+          },
+          {
+            "text": "przymierzyć",
+            "base": "try on",
+            "note": "The one-time form of przymierzać “to try on”"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Oczywiście. Przymierzalnia jest tam.",
+        "base": "Of course. The fitting room is over there.",
+        "items": [
+          {
+            "id": "oczywiście.of-course",
+            "form": "Oczywiście"
+          },
+          {
+            "id": "przymierzalnia.fitting-room",
+            "form": "Przymierzalnia"
+          },
+          {
+            "id": "tam.there",
+            "form": "tam"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Oczywiście",
+            "base": "of course"
+          },
+          {
+            "text": "Przymierzalnia",
+            "base": "the fitting room",
+            "note": "Polish has no word for “the”"
+          },
+          {
+            "text": "jest tam",
+            "base": "is there",
+            "note": "jest is from być “to be”",
+            "grammar": "grammar.byc"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Jest za mała. Czy jest większy rozmiar?",
+        "base": "It's too small. Do you have a bigger size?",
+        "accepted": [
+          "Jest za mała. Macie większy rozmiar?"
+        ],
+        "items": [
+          {
+            "id": "mały.small",
+            "form": "mała"
+          },
+          {
+            "id": "rozmiar.size",
+            "form": "rozmiar"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Jest",
+            "base": "it is"
+          },
+          {
+            "text": "za mała",
+            "base": "too small",
+            "note": "za before an adjective means “too”; mała is feminine, like koszula",
+            "grammar": "grammar.adjective-agreement"
+          },
+          {
+            "text": "Czy jest",
+            "base": "is there",
+            "note": "Czy jest …? asks whether the shop has it"
+          },
+          {
+            "text": "większy rozmiar",
+            "base": "a bigger size",
+            "note": "większy is the “bigger” form of duży"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Tak, proszę bardzo.",
+        "base": "Yes, here you are.",
+        "items": [
+          {
+            "id": "tak.yes",
+            "form": "Tak"
+          },
+          {
+            "id": "proszę.please",
+            "form": "proszę"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Tak",
+            "base": "yes"
+          },
+          {
+            "text": "proszę bardzo",
+            "base": "here you are",
+            "note": "Said when you hand something over"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Idealna! Wezmę ją. Ile kosztuje?",
+        "base": "It's perfect! I'll take it. How much is it?",
+        "accepted": [
+          "Idealna! Biorę ją. Ile kosztuje?"
+        ],
+        "items": [
+          {
+            "id": "idealny.ideal",
+            "form": "Idealna"
+          },
+          {
+            "id": "brać.to-take",
+            "form": "Wezmę"
+          },
+          {
+            "id": "ile.how-much",
+            "form": "Ile"
+          },
+          {
+            "id": "kosztować.to-cost",
+            "form": "kosztuje"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Idealna",
+            "base": "perfect",
+            "note": "idealny “ideal” also means “perfect”; idealna is feminine, like koszula",
+            "grammar": "grammar.adjective-agreement"
+          },
+          {
+            "text": "Wezmę",
+            "base": "I'll take",
+            "note": "The one-time form of brać “to take”"
+          },
+          {
+            "text": "ją",
+            "base": "it",
+            "note": "ją stands for koszula",
+            "grammar": "grammar.accusative"
+          },
+          {
+            "text": "Ile kosztuje",
+            "base": "how much does it cost",
+            "note": "kosztować “to cost”"
+          }
+        ]
+      }
+    ]
+  }
 ]

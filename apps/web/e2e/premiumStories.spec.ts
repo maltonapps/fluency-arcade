@@ -83,9 +83,9 @@ signedIn(
     const locked = lockedStory(page);
 
     // In its place after the free ones, its name and counts readable, with no chip.
-    await expect(cards(page).last().getByRole("link")).toHaveAccessibleName(
-      `${story.name}, ${en.premium.title}`,
-    );
+    await expect(
+      cards(page).nth(free.length).getByRole("link"),
+    ).toHaveAccessibleName(`${story.name}, ${en.premium.title}`);
     await expect(locked).toContainText(
       new RegExp(`${String(story.lines.length)} lines`),
     );
@@ -143,7 +143,7 @@ guest(
     await expect(cards(page)).toHaveCount(scenes.length);
 
     const locked = cards(page)
-      .last()
+      .nth(free.length)
       .getByRole("button", { name: new RegExp(escapeRegExp(story.name)) });
 
     await expectHydrated(locked);

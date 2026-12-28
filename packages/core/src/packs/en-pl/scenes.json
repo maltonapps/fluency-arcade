@@ -872,5 +872,252 @@
         ]
       }
     ]
+  },
+  "pharmacy": {
+    "name": "W aptece",
+    "lines": [
+      {
+        "base": "Dzień dobry. Co boli?",
+        "breakdown": [
+          {
+            "base": "Dzień dobry"
+          },
+          {
+            "base": "Co"
+          },
+          {
+            "base": "boli?"
+          }
+        ]
+      },
+      {
+        "base": "Boli mnie gardło i mam kaszel.",
+        "breakdown": [
+          {
+            "base": "Gardło"
+          },
+          {
+            "base": "boli mnie"
+          },
+          {
+            "base": "i"
+          },
+          {
+            "base": "mam kaszel"
+          }
+        ]
+      },
+      {
+        "base": "Czy ma pan gorączkę?",
+        "breakdown": [
+          {
+            "base": "Czy ma pan"
+          },
+          {
+            "base": "gorączkę"
+          }
+        ]
+      },
+      {
+        "base": "Nie, ale trochę boli mnie głowa.",
+        "breakdown": [
+          {
+            "base": "Nie"
+          },
+          {
+            "base": "ale"
+          },
+          {
+            "base": "głowa"
+          },
+          {
+            "base": "boli mnie"
+          },
+          {
+            "base": "trochę"
+          }
+        ]
+      },
+      {
+        "base": "Proszę brać ten lek trzy razy dziennie.",
+        "breakdown": [
+          {
+            "base": "Proszę brać",
+            "note": "W aptece instrukcję podaje się właśnie tak: proszę + bezokolicznik"
+          },
+          {
+            "base": "ten lek"
+          },
+          {
+            "base": "trzy razy"
+          },
+          {
+            "base": "dziennie",
+            "note": "W angielskim a day znaczy „na dzień”"
+          }
+        ]
+      },
+      {
+        "base": "Przed jedzeniem czy po jedzeniu?",
+        "breakdown": [
+          {
+            "base": "Przed"
+          },
+          {
+            "base": "czy"
+          },
+          {
+            "base": "po jedzeniu"
+          }
+        ]
+      },
+      {
+        "base": "Po jedzeniu, ze szklanką wody.",
+        "breakdown": [
+          {
+            "base": "Po jedzeniu"
+          },
+          {
+            "base": "ze"
+          },
+          {
+            "base": "szklanką wody"
+          }
+        ]
+      },
+      {
+        "base": "Dobrze. Ile kosztuje ten lek?",
+        "breakdown": [
+          {
+            "base": "Dobrze"
+          },
+          {
+            "base": "Ile"
+          },
+          {
+            "base": "kosztuje ten lek"
+          }
+        ]
+      }
+    ]
+  },
+  "clothes-shop": {
+    "name": "W sklepie z ubraniami",
+    "lines": [
+      {
+        "base": "Dzień dobry! Czy mogę w czymś pomóc?",
+        "breakdown": [
+          {
+            "base": "Dzień dobry"
+          },
+          {
+            "base": "Czy mogę"
+          },
+          {
+            "base": "w czymś pomóc"
+          }
+        ]
+      },
+      {
+        "base": "Tak, szukam niebieskiej koszuli.",
+        "breakdown": [
+          {
+            "base": "Tak"
+          },
+          {
+            "base": "szukam"
+          },
+          {
+            "base": "niebieskiej koszuli"
+          }
+        ]
+      },
+      {
+        "base": "Jaki rozmiar pan nosi?",
+        "breakdown": [
+          {
+            "base": "Jaki rozmiar"
+          },
+          {
+            "base": "pan nosi",
+            "note": "W angielskim używa się wear („nosić”) przy rozmiarze"
+          }
+        ]
+      },
+      {
+        "base": "Chyba M. Czy mogę to przymierzyć?",
+        "breakdown": [
+          {
+            "base": "M",
+            "note": "W angielskim a medium to rozmiar M"
+          },
+          {
+            "base": "chyba"
+          },
+          {
+            "base": "Czy mogę"
+          },
+          {
+            "base": "to przymierzyć"
+          }
+        ]
+      },
+      {
+        "base": "Oczywiście. Przymierzalnie są tam.",
+        "breakdown": [
+          {
+            "base": "Oczywiście"
+          },
+          {
+            "base": "Przymierzalnie"
+          },
+          {
+            "base": "są tam"
+          }
+        ]
+      },
+      {
+        "base": "Jest za mała. Czy macie większy rozmiar?",
+        "breakdown": [
+          {
+            "base": "Jest za mała"
+          },
+          {
+            "base": "Czy macie"
+          },
+          {
+            "base": "większy rozmiar"
+          }
+        ]
+      },
+      {
+        "base": "Tak, proszę bardzo. Proszę to przymierzyć.",
+        "breakdown": [
+          {
+            "base": "Tak"
+          },
+          {
+            "base": "proszę bardzo"
+          },
+          {
+            "base": "Proszę to przymierzyć"
+          }
+        ]
+      },
+      {
+        "base": "Idealna! Wezmę ją. Ile kosztuje?",
+        "breakdown": [
+          {
+            "base": "Idealna"
+          },
+          {
+            "base": "Wezmę ją"
+          },
+          {
+            "base": "Ile kosztuje"
+          }
+        ]
+      }
+    ]
   }
 }

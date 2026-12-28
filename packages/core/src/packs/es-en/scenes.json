@@ -2308,5 +2308,336 @@
         ]
       }
     ]
+  },
+  {
+    "id": "clothes-shop",
+    "name": "At the clothes shop",
+    "target": "En la tienda de ropa",
+    "icon": "shirt",
+    "premium": true,
+    "lines": [
+      {
+        "speaker": "staff",
+        "target": "¡Hola! ¿Puedo ayudarle?",
+        "base": "Hello! Can I help you?",
+        "items": [
+          {
+            "id": "poder.to-be-able-to",
+            "form": "Puedo"
+          },
+          {
+            "id": "ayudar.to-help",
+            "form": "ayudar"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "¡Hola!",
+            "base": "hello"
+          },
+          {
+            "text": "¿Puedo",
+            "base": "can I",
+            "note": "From poder “can”"
+          },
+          {
+            "text": "ayudarle?",
+            "base": "help you",
+            "note": "ayudar + le: “help you” (polite)",
+            "grammar": "grammar.object-pronoun"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Sí, busco una camisa azul.",
+        "base": "Yes, I'm looking for a blue shirt.",
+        "accepted": [
+          "Sí, estoy buscando una camisa azul."
+        ],
+        "items": [
+          {
+            "id": "sí.yes",
+            "form": "Sí"
+          },
+          {
+            "id": "buscar.to-look-for",
+            "form": "busco"
+          },
+          {
+            "id": "la-camisa.shirt",
+            "form": "camisa"
+          },
+          {
+            "id": "azul.blue"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Sí",
+            "base": "yes"
+          },
+          {
+            "text": "busco",
+            "base": "I'm looking for",
+            "note": "buscar “to look for”",
+            "grammar": "grammar.present-ar"
+          },
+          {
+            "text": "una camisa",
+            "base": "a shirt",
+            "grammar": "grammar.indefinite-article"
+          },
+          {
+            "text": "azul",
+            "base": "blue",
+            "note": "Colour words come after the noun"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "¿Qué talla usa?",
+        "base": "What size do you wear?",
+        "items": [
+          {
+            "id": "la-talla.clothes-size",
+            "form": "talla"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "¿Qué talla",
+            "base": "what size",
+            "note": "talla is clothes size"
+          },
+          {
+            "text": "usa?",
+            "base": "do you wear",
+            "note": "Spanish says usar “to use” for the size you wear",
+            "grammar": "grammar.present-ar"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Una M, creo. ¿Puedo probármela?",
+        "base": "A medium, I think. Can I try it on?",
+        "accepted": [
+          "Una M, creo. ¿Me la puedo probar?"
+        ],
+        "items": [
+          {
+            "id": "creer.to-believe",
+            "form": "creo"
+          },
+          {
+            "id": "poder.to-be-able-to",
+            "form": "Puedo"
+          },
+          {
+            "id": "probar.to-try",
+            "form": "prob"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Una M",
+            "base": "a medium",
+            "note": "Una M is talla M: “a size M”"
+          },
+          {
+            "text": "creo",
+            "base": "I think",
+            "note": "creer “to believe” is used for “I think”",
+            "grammar": "grammar.present-er-ir"
+          },
+          {
+            "text": "¿Puedo",
+            "base": "can I",
+            "note": "From poder “can”"
+          },
+          {
+            "text": "probármela?",
+            "base": "try it on",
+            "note": "probar “to try” + me + la: “try it on (me)”",
+            "grammar": "grammar.object-pronoun"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Claro. Los probadores están allí.",
+        "base": "Of course. The fitting rooms are over there.",
+        "items": [
+          {
+            "id": "el-probador.fitting-room",
+            "form": "probadores"
+          },
+          {
+            "id": "allí.there",
+            "form": "allí"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Claro",
+            "base": "of course",
+            "note": "claro here means “of course”"
+          },
+          {
+            "text": "Los probadores",
+            "base": "the fitting rooms",
+            "grammar": "grammar.definite-article"
+          },
+          {
+            "text": "están",
+            "base": "are",
+            "note": "estar for where things are",
+            "grammar": "grammar.estar"
+          },
+          {
+            "text": "allí",
+            "base": "over there"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Es demasiado pequeña. ¿Tiene una talla más grande?",
+        "base": "It's too small. Do you have a bigger size?",
+        "items": [
+          {
+            "id": "pequeño.small",
+            "form": "pequeña"
+          },
+          {
+            "id": "tener.to-have",
+            "form": "Tiene"
+          },
+          {
+            "id": "la-talla.clothes-size",
+            "form": "talla"
+          },
+          {
+            "id": "grande.big",
+            "form": "grande"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Es",
+            "base": "it is",
+            "grammar": "grammar.ser"
+          },
+          {
+            "text": "demasiado",
+            "base": "too",
+            "note": "demasiado before an adjective means “too”"
+          },
+          {
+            "text": "pequeña",
+            "base": "small",
+            "note": "Feminine, like la camisa"
+          },
+          {
+            "text": "¿Tiene",
+            "base": "do you have",
+            "note": "The polite usted form",
+            "grammar": "grammar.present-er-ir"
+          },
+          {
+            "text": "una talla más grande",
+            "base": "a bigger size",
+            "note": "más grande: “bigger”",
+            "grammar": "grammar.comparative"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Sí, aquí tiene. Pruébese esta.",
+        "base": "Yes, here you are. Try this one on.",
+        "items": [
+          {
+            "id": "sí.yes",
+            "form": "Sí"
+          },
+          {
+            "id": "aquí.here",
+            "form": "aquí"
+          },
+          {
+            "id": "probar.to-try",
+            "form": "Prué"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Sí",
+            "base": "yes"
+          },
+          {
+            "text": "aquí tiene",
+            "base": "here you are",
+            "note": "Said when you hand something over"
+          },
+          {
+            "text": "Pruébese",
+            "base": "try on",
+            "note": "The polite (usted) command of probarse"
+          },
+          {
+            "text": "esta",
+            "base": "this one",
+            "grammar": "grammar.demonstrative"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "¡Perfecta! Me la llevo. ¿Cuánto cuesta?",
+        "base": "It's perfect! I'll take it. How much is it?",
+        "accepted": [
+          "¡Perfecta! Me la llevo. ¿Cuánto vale?"
+        ],
+        "items": [
+          {
+            "id": "perfecto.perfect",
+            "form": "Perfecta"
+          },
+          {
+            "id": "llevar.to-carry",
+            "form": "llevo"
+          },
+          {
+            "id": "cuánto.how-much",
+            "form": "Cuánto"
+          },
+          {
+            "id": "costar.to-cost",
+            "form": "cuesta"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "¡Perfecta!",
+            "base": "perfect",
+            "note": "Feminine, like la camisa"
+          },
+          {
+            "text": "Me la llevo",
+            "base": "I'll take it",
+            "note": "llevarse “to take away” is what you say for buying",
+            "grammar": "grammar.object-pronoun"
+          },
+          {
+            "text": "¿Cuánto cuesta?",
+            "base": "how much does it cost",
+            "note": "costar “to cost”"
+          }
+        ]
+      }
+    ]
   }
 ]
