@@ -1,18 +1,19 @@
-import { VISITOR_ADDRESS_HEADER } from "@fluency-arcade/core/lib/visitorAddress";
+import {
+  askThroughEntrance,
+  setUpApiEntrance,
+} from "../../../site/src/features/account/apiEntrance.ts";
 
-type Env = { API: { fetch: (request: Request) => Promise<Response> } };
+type Env = { API: Parameters<typeof setUpApiEntrance>[0] };
 
-/** Reads the API for a visitor as the website does: through its own way in, passing on the address Cloudflare gives. */
+/** Reads the API for a visitor with the website's own code, and gives back its answer as it is. */
 export default {
-  fetch(request: Request, env: Env) {
-    const headers = new Headers(request.headers);
+  fetch(request: Request, { API }: Env) {
+    const { pathname, search } = new URL(request.url);
 
-    headers.set(
-      VISITOR_ADDRESS_HEADER,
-      request.headers.get("cf-connecting-ip") ?? "",
-    );
-    headers.delete("cf-connecting-ip");
+    setUpApiEntrance(API);
 
-    return env.API.fetch(new Request(request, { headers }));
+    return askThroughEntrance(request, pathname + search, {
+      headers: request.headers,
+    });
   },
 };

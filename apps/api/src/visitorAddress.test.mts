@@ -25,8 +25,18 @@ it("is the one the website passes on, whatever address the website's Worker has"
   );
 });
 
-it("is none when the website passes none on", () => {
-  assert.equal(seen({ "cf-connecting-ip": "2a06:98c0:3600::103" }), null);
+it("is refused when the website passes none on, as everyone would be one visitor", () => {
+  const nothing: Record<string, string>[] = [
+    {},
+    { [VISITOR_ADDRESS_HEADER]: "" },
+  ];
+
+  for (const passedOn of nothing) {
+    assert.throws(
+      () => seen({ ...passedOn, "cf-connecting-ip": "2a06:98c0:3600::103" }),
+      { code: "NO_VISITOR_ADDRESS" },
+    );
+  }
 });
 
 it("leaves the rest of the request as it was", async () => {

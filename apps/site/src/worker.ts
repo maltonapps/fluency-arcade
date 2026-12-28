@@ -1,6 +1,10 @@
+import { env } from "cloudflare:workers";
 import { createRequestHandler } from "react-router";
 
+import { setUpApiEntrance } from "./features/account/apiEntrance";
 import { privately } from "./features/account/privately";
+
+setUpApiEntrance(env.API);
 
 const handle = createRequestHandler(
   () => import("virtual:react-router/server-build"),
