@@ -2,7 +2,7 @@ import { wordLetters } from "@fluency-arcade/core/features/level-check/wordLette
 import { StyleSheet, useWindowDimensions, type ViewStyle } from "react-native";
 
 import { useWide } from "@/lib/WideScreen";
-import { pageRoom, type Wide } from "@/lib/wideSize";
+import type { Wide } from "@/lib/wideSize";
 import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 
 /** Under this width the website keeps a phone's sizes for these pages (`level.module.css`). */
@@ -99,7 +99,7 @@ export function wideFont(
   wide: Wide,
   tile: { columns: number; gap: number; room: number; largest: number },
 ) {
-  const panel = Math.min(pageRoom(wide), PANEL.maxWidth);
+  const panel = Math.min(wide.inside, PANEL.maxWidth);
   const grid = panel - 2 * (PANEL.paddingHorizontal + BORDER);
   const width = (grid - (tile.columns - 1) * tile.gap) / tile.columns;
 

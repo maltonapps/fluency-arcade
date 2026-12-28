@@ -10,7 +10,6 @@ import { useTranslations } from "use-intl";
 import { groupProps } from "@/lib/ariaProps";
 import { useScreenSize } from "@/lib/useScreenSize";
 import { useWide } from "@/lib/WideScreen";
-import { pageRoom } from "@/lib/wideSize";
 
 import { LessonHeading } from "./LessonParts";
 import { SCREEN_SIDES } from "./lessonStyles";
@@ -46,7 +45,7 @@ export function MeetStep({
   const t = useTranslations();
   const { width } = useScreenSize();
   const framed = useWide();
-  const room = framed ? pageRoom(framed) : width - SCREEN_SIDES;
+  const room = framed ? framed.inside : width - SCREEN_SIDES;
   const [picked, setPicked] = useState(letters.at(0)?.letter);
   const count = letters.length;
   // The tiles and their gaps fit the screen, with room for the last one's shadow.

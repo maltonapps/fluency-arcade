@@ -1,6 +1,6 @@
 import { StyleSheet, type ViewStyle } from "react-native";
 
-import { pageRoom, type Wide } from "@/lib/wideSize";
+import type { Wide } from "@/lib/wideSize";
 import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 
 /** The screen's margins on both sides (`Screen`'s), which a row of tiles fits between. */
@@ -15,7 +15,7 @@ const SHADOW = 8;
 /** A desktop part's box: `most` wide, or the page's width less its shadow, in the middle. */
 export const wideBox = (wide: Wide, most: number): ViewStyle => ({
   alignSelf: "center",
-  width: Math.min(most, pageRoom(wide) - SHADOW),
+  width: Math.min(most, wide.inside - SHADOW),
   marginRight: 0,
 });
 
