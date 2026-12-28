@@ -1,0 +1,39 @@
+{
+  "name": "@fluency-arcade/site",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "26.x"
+  },
+  "scripts": {
+    "dev": "react-router dev",
+    "build": "react-router build",
+    "preview": "vite preview",
+    "typegen": "wrangler types && react-router typegen",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "lint:css": "stylelint \"src/**/*.css\"",
+    "test": "node --test \"src/**/*.test.mts\"",
+    "test:build": "node --test \"tests/*.test.mts\"",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@fluency-arcade/core": "workspace:*",
+    "@fluency-arcade/web-ui": "workspace:*",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-router": "^8.5.5",
+    "use-intl": "^4.15.1"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^1.72.4",
+    "@playwright/test": "^1.65.2",
+    "@react-router/dev": "^8.5.5",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "vite": "^8.0.3",
+    "wrangler": "^4.177.0"
+  }
+}

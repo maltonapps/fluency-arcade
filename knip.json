@@ -6,6 +6,17 @@
       "next": true,
       "project": ["src/**/*.{ts,tsx,mts}", "scripts/**/*.{ts,mts}"]
     },
+    "apps/site": {
+      "entry": ["src/**/*.test.mts", "tests/*.test.mts"],
+      "project": ["src/**/*.{ts,tsx,mts}", "tests/*.mts", "e2e/*.ts"],
+      // React Router's default server entry needs these; ours (`src/entry.server.tsx`) replaces it.
+      "ignoreDependencies": ["@react-router/node", "isbot"]
+    },
+    "packages/web-ui": {
+      "entry": ["src/**/*.test.mts"],
+      "project": ["src/**/*.{ts,tsx,mts}"],
+      "includeEntryExports": true
+    },
     "packages/core": {
       "entry": ["src/**/*.test.mts", "scripts/*.mts"],
       "project": ["src/**/*.{ts,mts}", "scripts/**/*.mts"],
