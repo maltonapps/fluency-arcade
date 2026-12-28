@@ -136,7 +136,8 @@ signedIn.describe("signed in", () => {
       await expect.poll(() => loadedFonts(page)).toContain(PIXEL_FONT);
       await watchForWrong(page);
 
-      const [first, second, ...rest] = await sentences(page, 1);
+      // A run goes to word history only once a whole gap sentence is typed, and a few hold two sentences.
+      const [first, second, ...rest] = await sentences(page, 2);
 
       // Muted mid-run: the click leaves the cursor in the box.
       await page.getByRole("switch", { name: en.sound.buttonAria }).click();
