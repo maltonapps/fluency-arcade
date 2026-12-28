@@ -10,5 +10,5 @@ export const API_URL = envText(
   "https://www.fluencyarcade.com",
 );
 
-/** The website, for its Credits, Privacy Policy and Terms: the server's own address. */
-export const SITE_URL = API_URL;
+/** The website, for its Credits, Privacy Policy and Terms: the server's own address unless set. */
+export const SITE_URL = envText(process.env.EXPO_PUBLIC_SITE_URL, API_URL);

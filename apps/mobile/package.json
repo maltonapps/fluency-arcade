@@ -57,6 +57,7 @@
     "sounds": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/renderSounds.mts",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
+    "lint:css": "stylelint \"src/**/*.css\"",
     "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test \"src/**/*.test.mts\""
   },
   "private": true,

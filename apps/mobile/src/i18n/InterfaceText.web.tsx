@@ -17,9 +17,19 @@ const LOADERS: Record<InterfaceLang, () => Promise<Messages>> = {
 
 const loaded = new Map<InterfaceLang, Promise<Messages>>();
 
+/** Reads a language's messages; a failed read is forgotten, so the next try reads again. */
+async function read(lang: InterfaceLang): Promise<Messages> {
+  try {
+    return await LOADERS[lang]();
+  } catch (error) {
+    loaded.delete(lang);
+    throw error;
+  }
+}
+
 /** A language's messages: one promise each, which `use` reads again on every render. */
 function messagesIn(lang: InterfaceLang): Promise<Messages> {
-  const messages = loaded.get(lang) ?? LOADERS[lang]();
+  const messages = loaded.get(lang) ?? read(lang);
 
   loaded.set(lang, messages);
 

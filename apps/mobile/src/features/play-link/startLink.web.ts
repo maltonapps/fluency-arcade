@@ -6,7 +6,10 @@ import { useEffect, useState } from "react";
 import { arcadeRoute } from "@/features/arcade/arcadeCards";
 import { saveSetting } from "@/features/settings/deviceSettings";
 import type { StoredSettings } from "@/features/settings/storedSettings";
-import { APP_ARCADE_GAMES } from "@/game/minigames/mobileMinigames";
+import {
+  APP_ARCADE_GAMES,
+  type AppArcadeGame,
+} from "@/game/minigames/mobileMinigames";
 
 /**
  * The website's PLAY link this page was opened with (`readPlayLink`), read
@@ -35,16 +38,19 @@ export function openedWith(stored: StoredSettings): StoredSettings {
   return { ...stored, packId: link.course };
 }
 
+/** Where a game is, on the link's grammar point if it has one. */
+function linkedRoute(id: AppArcadeGame): Href {
+  const route = arcadeRoute(id);
+
+  return link.grammar === null
+    ? route
+    : `${route}?${GRAMMAR_PARAM}=${encodeURIComponent(link.grammar)}`;
+}
+
 /** Where the link's game is, the first time the first screen shows; null after, and for a link with none the app has. */
 export function useLinkedGame(): Href | null {
   const [opens] = useState(() =>
-    waiting && game !== undefined
-      ? {
-          pathname: arcadeRoute(game),
-          params:
-            link.grammar === null ? {} : { [GRAMMAR_PARAM]: link.grammar },
-        }
-      : null,
+    waiting && game !== undefined ? linkedRoute(game) : null,
   );
 
   useEffect(() => {

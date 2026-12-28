@@ -32,5 +32,11 @@ export default defineConfig([
     },
   },
   ...last,
-  globalIgnores([".expo/**", "ios/**", "android/**", "expo-env.d.ts"]),
+  globalIgnores([
+    ".expo/**",
+    "dist/**",
+    "ios/**",
+    "android/**",
+    "expo-env.d.ts",
+  ]),
 ]);
