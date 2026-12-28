@@ -15,6 +15,7 @@ import { before, describe, it } from "node:test";
 import { interfaceLangInfo } from "@fluency-arcade/core/i18n/interfaceLangs";
 import { learnGamePaths } from "@fluency-arcade/web-ui/features/learn/learnGamePage.ts";
 import {
+  type LearnCourse,
   learnCourses,
   learnLang,
   learnPath,
@@ -26,10 +27,16 @@ const SITE = join(import.meta.dirname, "../build/client");
 const TODAY = join(import.meta.dirname, "../../web/.next/server/app");
 
 const paths = [...learnPaths(), ...(await learnGamePaths())];
+/** A course's language page and its game pages. */
+const pagesOf = (course: LearnCourse) =>
+  paths.filter((path) => `${path}/`.startsWith(`${learnPath(course)}/`));
 const newPage = (path: string) =>
   readFileSync(join(SITE, path, "index.html"), "utf8");
 const todaysPage = (path: string) =>
   readFileSync(join(TODAY, "en", `${path}.html`), "utf8");
+
+/** PLAY and a grammar point's button are links here; today's site has forms. */
+const PLAY = "https://play.fluencyarcade.com/";
 
 /** Tags whose content search engines and link previews read, not files' addresses. */
 const COMPARED =
@@ -57,6 +64,20 @@ const words = (html: string) =>
     .map((line) => line.trim())
     .filter(Boolean);
 
+/** Each value of an attribute in a page's body, in order. */
+const values = (html: string, attribute: "href" | "lang") =>
+  [
+    ...html
+      .slice(html.indexOf("<body"))
+      // Today's page names its language on a box round the screen; the new one on `<html>`.
+      .replace(/<div lang="[^"]*" dir="[^"]*" style="display:contents/, "<div")
+      .matchAll(new RegExp(` ${attribute}="([^"]*)"`, "g")),
+  ].map(([, value]) => value);
+
+/** Links within the site, and to the pack's sources. */
+const links = (html: string) =>
+  values(html, "href").filter((href) => !href.startsWith(PLAY));
+
 describe("the built Learn pages", () => {
   before(() => {
     assert.ok(existsSync(SITE), "Build the website first");
@@ -83,12 +104,45 @@ describe("the built Learn pages", () => {
       const lang = learnLang(course);
       const { dir } = interfaceLangInfo(lang);
 
-      assert.ok(
-        newPage(learnPath(course)).includes(
-          `<html lang="${lang}" dir="${dir}"`,
-        ),
-        course.id,
-      );
+      for (const path of pagesOf(course)) {
+        assert.ok(
+          newPage(path).includes(`<html lang="${lang}" dir="${dir}"`),
+          path,
+        );
+      }
+    }
+  });
+
+  it("marks each text's language, and links, as today's does on every page", () => {
+    for (const path of paths) {
+      const [page, today] = [newPage(path), todaysPage(path)];
+
+      assert.ok(values(today, "lang").length > 0, path);
+      assert.deepEqual(values(page, "lang"), values(today, "lang"), path);
+      assert.ok(links(today).length > 0, path);
+      assert.deepEqual(links(page), links(today), path);
+    }
+  });
+
+  it("names the page's own course and game in every PLAY link", () => {
+    for (const course of learnCourses()) {
+      for (const path of pagesOf(course)) {
+        const plays = values(newPage(path), "href")
+          .filter((href) => href.startsWith(PLAY))
+          .map((href) => new URL(href.replaceAll("&amp;", "&")).searchParams);
+        const game = path.slice(learnPath(course).length + 1);
+
+        assert.ok(plays.length >= 2, path);
+
+        for (const play of plays) {
+          assert.equal(play.get("course"), course.id, path);
+          assert.equal(
+            play.get("game") ?? "",
+            play.has("grammar") ? "avalanche-run" : game,
+            path,
+          );
+        }
+      }
     }
   });
 
