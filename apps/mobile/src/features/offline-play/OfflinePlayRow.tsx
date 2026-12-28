@@ -1,4 +1,4 @@
-import { Text, View } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { SwitchRow, switchRowStyles } from "@/components/ui/SwitchRow";
@@ -34,7 +34,7 @@ export function OfflinePlayRow({ locked }: { locked: boolean }) {
   }
 
   return (
-    <View>
+    <View style={styles.withFailure}>
       <SwitchRow name={name} value={on} disabled={busy} onChange={change} />
       {failed && (
         <Text accessibilityRole="alert" style={accountStyles.failure}>
@@ -44,3 +44,5 @@ export function OfflinePlayRow({ locked }: { locked: boolean }) {
     </View>
   );
 }
+
+const styles = StyleSheet.create({ withFailure: { gap: 8 } });
