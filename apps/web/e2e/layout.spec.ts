@@ -4556,8 +4556,11 @@ signedIn.describe("the ARCADE page in German", () => {
   );
 });
 
-// Scene names and counts fell out of the fixed-height cards at 320px (#1324). A guest's SIGN IN is the widest button.
-for (const pack of ["ja-en", "en-de"]) {
+// Scene names and counts fell out of the fixed-height cards at 320px (#1324), and German's BUSHALTESTELLE out of the desktop's narrow ones (#1471). Spanish has a premium story.
+for (const pack of [
+  "es-en",
+  ...new Set(INTERFACE_COURSES.map(([, id]) => id)),
+]) {
   test.describe(`the story list in ${pack}`, () => {
     test.beforeEach(async ({ context }) => {
       await context.addCookies([
@@ -4565,11 +4568,18 @@ for (const pack of ["ja-en", "en-de"]) {
       ]);
     });
 
-    test("keeps every scene card's text inside the card and clear of its button on a phone", async ({
+    test("keeps every scene card's text inside the card and clear of its button at every width", async ({
       page,
     }) => {
-      for (const width of [320, 390]) {
-        await page.setViewportSize({ width, height: 693 });
+      for (const [width, height] of [
+        [320, 693],
+        [390, 693],
+        [820, 1180],
+        [1068, 1307],
+        [1180, 820],
+        [1280, 800],
+      ]) {
+        await page.setViewportSize({ width, height });
         await page.goto("/story");
 
         const cards = page.getByRole("main").getByRole("listitem");
@@ -4591,7 +4601,12 @@ for (const pack of ["ja-en", "en-de"]) {
             return [...card.querySelectorAll("span")]
               .filter((part) => !button.contains(part))
               .flatMap((part) => {
-                const b = part.getBoundingClientRect();
+                // The text itself, which can run past its own box.
+                const text = document.createRange();
+
+                text.selectNodeContents(part);
+
+                const b = text.getBoundingClientRect();
 
                 if (b.width === 0) {
                   return [];
