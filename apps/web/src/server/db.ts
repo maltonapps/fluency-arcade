@@ -1,7 +1,7 @@
-import { neon, neonConfig } from "@neondatabase/serverless";
+import { neon } from "@neondatabase/serverless";
 import { drizzle } from "drizzle-orm/neon-http";
 
-import { localProxyEndpoint } from "./localProxy";
+import { routeToLocalProxy } from "./localProxy";
 import * as schema from "./schema";
 
 function connect() {
@@ -11,12 +11,7 @@ function connect() {
     throw new Error("DATABASE_URL is not set. See README: Accounts.");
   }
 
-  const local = localProxyEndpoint(url);
-
-  // Only the browser tests' local database; Neon's cloud keeps its own endpoint.
-  if (local) {
-    neonConfig.fetchEndpoint = local;
-  }
+  routeToLocalProxy(url);
 
   return drizzle(neon(url), { schema });
 }

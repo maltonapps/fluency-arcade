@@ -1,0 +1,25 @@
+# The development database (README: Accounts): the browser tests' Postgres and proxy (ADR 0021) under
+# another project name and other ports, so both can run at once. One for every worktree.
+# `pnpm db:up` starts it; `pnpm db:down` stops it and keeps its data in the volume.
+name: word-duel-dev
+
+services:
+  postgres:
+    extends:
+      file: e2e/compose.yml
+      service: postgres
+    # Only this machine: unlike the browser tests' database, it stays up and keeps its data.
+    ports: !override
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - data:/var/lib/postgresql/data
+
+  neon-proxy:
+    extends:
+      file: e2e/compose.yml
+      service: neon-proxy
+    ports: !override
+      - "127.0.0.1:4445:4444"
+
+volumes:
+  data:

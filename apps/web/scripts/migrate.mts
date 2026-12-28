@@ -27,7 +27,7 @@ const LOCK_TIMEOUT = "10min";
 export const migrationUrl = (env: NodeJS.Dict<string>) =>
   env.DATABASE_URL_UNPOOLED || env.DATABASE_URL || "";
 
-/** The host part of a Postgres URL, the one thing that tells the dev branch from prod; null if it isn't a URL. */
+/** The host part of a Postgres URL, the one thing that tells the dev database from prod; null if it isn't a URL. */
 export function hostOf(url: string) {
   return URL.canParse(url) ? new URL(url).host : null;
 }
@@ -42,7 +42,7 @@ export type MigrationLabel =
   "dev" | "throwaway branch" | "production" | "PRODUCTION";
 
 /**
- * Dev and throwaway-branch runs name the host, so a worker can check it reached the dev branch;
+ * Dev and throwaway-branch runs name the host, so a worker can check it reached the dev database;
  * production runs don't, since on Vercel the host is part of a sensitive env value and the build
  * log would show it redacted.
  */
