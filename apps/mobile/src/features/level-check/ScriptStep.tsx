@@ -6,14 +6,15 @@ import {
 } from "@fluency-arcade/core/features/level-check/levelCheck";
 import { langText } from "@fluency-arcade/core/game/types";
 import type { PackShell } from "@fluency-arcade/core/packs/types";
-import { useState } from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { type ComponentRef, useRef, useState } from "react";
+import { Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { LangText } from "@/components/LangText";
 import { PixelButton } from "@/components/ui/PixelButton";
+import { useArrowFocus } from "@/lib/useArrowFocus";
 
-import { AnswerTile, TILE_GAP, TILE_HEIGHT, tileStyles } from "./AnswerTile";
+import { AnswerTile, pairHeight, useTileStyles } from "./AnswerTile";
 import { levelStyles } from "./levelStyles";
 
 const ANSWERS = Object.keys(SCRIPT_ANSWERS) as ScriptAnswer[];
@@ -34,20 +35,25 @@ export function ScriptStep({
 }) {
   const t = useTranslations();
   const [answer, setAnswer] = useState<ScriptAnswer>(FIRST_SCRIPT);
+  const { wide, tiles, go, heading } = useTileStyles();
+  const group = useRef<ComponentRef<typeof View>>(null);
   const sample = t(`levelCheck.script.${script}.sample`);
+
+  useArrowFocus(group);
 
   return (
     <>
       <Text
         accessibilityRole="header"
-        style={[levelStyles.heading, levelStyles.screenHeading]}
+        style={[levelStyles.heading, levelStyles.screenHeading, heading]}
       >
         {t(`levelCheck.script.${script}.heading`)}
       </Text>
       <View
+        ref={group}
         accessibilityRole="radiogroup"
         accessibilityLabel={t(`levelCheck.script.${script}.label`)}
-        style={[tileStyles.tiles, styles.pair]}
+        style={[tiles, pairHeight(wide)]}
       >
         {ANSWERS.map((a, i) => (
           <AnswerTile
@@ -68,14 +74,9 @@ export function ScriptStep({
       <PixelButton
         label={t("levelCheck.continue")}
         onPress={() => onContinue(answer)}
-        style={[levelStyles.go, tileStyles.go]}
+        style={[levelStyles.go, go]}
         labelStyle={levelStyles.goLabel}
       />
     </>
   );
 }
-
-const styles = StyleSheet.create({
-  // Two rows' height, so CONTINUE sits where it does on WHERE ARE YOU?.
-  pair: { height: 2 * TILE_HEIGHT + TILE_GAP },
-});

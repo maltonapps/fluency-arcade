@@ -8,10 +8,13 @@ import { StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { PixelButton } from "@/components/ui/PixelButton";
-import { colors, fonts, pixelShadow } from "@/theme/theme";
+import { onePress } from "@/lib/onePress";
+import { useFirstFocus } from "@/lib/useFirstFocus";
+import { useWide } from "@/lib/WideScreen";
+import { colors, fonts } from "@/theme/theme";
 
 import { BandRows } from "./BandRows";
-import { levelStyles } from "./levelStyles";
+import { levelStyles, useLevelWide, wideGo, wideLevel } from "./levelStyles";
 
 /**
  * The result (board Lv59BPhone, fourth screen): YOUR LEVEL, the difficulty
@@ -31,12 +34,23 @@ export function ResultStep({
   onStart: (level: number) => void;
 }) {
   const t = useTranslations();
+  const wide = useLevelWide();
+  const go = useFirstFocus(useWide() !== null);
   const difficulty = difficultyForLevel(state.level);
   const name = t(`difficulty.names.${difficulty}`);
 
   return (
-    <View style={[levelStyles.panel, styles.panel]}>
-      <Text accessibilityRole="header" style={levelStyles.heading}>
+    <View
+      style={[
+        levelStyles.panel,
+        levelStyles.resultPanel,
+        wide && [wideLevel.panel, wideLevel.resultPanel],
+      ]}
+    >
+      <Text
+        accessibilityRole="header"
+        style={[levelStyles.heading, wide && wideLevel.heading]}
+      >
         {t("levelCheck.resultHeading")}
       </Text>
       <View
@@ -45,7 +59,7 @@ export function ResultStep({
         accessibilityLabel={t("levelCheck.resultSet", { difficulty: name })}
         style={styles.level}
       >
-        <Text style={styles.name}>{name}</Text>
+        <Text style={[styles.name, wide && styles.wideName]}>{name}</Text>
         <View style={styles.seg}>
           {DIFFICULTIES.map((d, i) => (
             <Text
@@ -61,7 +75,7 @@ export function ResultStep({
           ))}
         </View>
       </View>
-      <Text style={levelStyles.line}>
+      <Text style={[levelStyles.line, wide && styles.wideLine]}>
         {t(`levelCheck.resultLine.level${wordLevelFor(state.level)}`)}
       </Text>
       <BandRows
@@ -71,9 +85,10 @@ export function ResultStep({
       />
       <Text style={styles.keep}>{t("levelCheck.keepChecking")}</Text>
       <PixelButton
+        ref={go}
         label={t(topicsFollow ? "levelCheck.continue" : "levelCheck.start")}
-        onPress={() => onStart(state.level)}
-        style={levelStyles.go}
+        onPress={onePress(() => onStart(state.level))}
+        style={[levelStyles.go, wide && [wideGo(wide), wideLevel.goStart]]}
         labelStyle={levelStyles.goLabel}
       />
     </View>
@@ -81,11 +96,6 @@ export function ResultStep({
 }
 
 const styles = StyleSheet.create({
-  panel: {
-    gap: 16,
-    borderColor: colors.accent,
-    boxShadow: pixelShadow(8, colors.accent),
-  },
   level: {
     flexDirection: "row",
     flexWrap: "wrap",
@@ -98,6 +108,8 @@ const styles = StyleSheet.create({
     letterSpacing: 4,
     color: colors.ink,
   },
+  wideName: { fontSize: 44, lineHeight: 44 },
+  wideLine: { fontSize: 17, lineHeight: 23.8 },
   seg: { flexDirection: "row", borderWidth: 3, borderColor: colors.ink },
   segText: {
     paddingHorizontal: 12,

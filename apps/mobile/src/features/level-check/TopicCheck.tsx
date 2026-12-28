@@ -9,16 +9,15 @@ import {
 import { offeredTopics } from "@fluency-arcade/core/game/minigames/shared/topicWords";
 import type { Difficulty } from "@fluency-arcade/core/game/types";
 import { useReducer } from "react";
-import { ScrollView } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { unlessBusy } from "@/lib/unlessBusy";
 import { useDeviceBack } from "@/lib/useDeviceBack";
 
 import { BandStep } from "./BandStep";
-import { levelStyles } from "./levelStyles";
 import { QuickStep } from "./QuickStep";
 import { firstOf, withBack } from "./stepHistory";
+import { StepScroll } from "./StepScroll";
 import { TopicResultStep } from "./TopicResultStep";
 import { TopicsStep } from "./TopicsStep";
 
@@ -66,10 +65,7 @@ export function TopicCheck({
   );
 
   return (
-    <ScrollView
-      key={state.step === "band" ? state.topic : state.step}
-      contentContainerStyle={levelStyles.main}
-    >
+    <StepScroll key={state.step === "band" ? state.topic : state.step}>
       {state.step === "pick" && (
         <TopicsStep
           offered={offeredTopics(pack, "words")}
@@ -85,7 +81,8 @@ export function TopicCheck({
       {state.step === "band" && (
         <BandStep
           pack={pack}
-          heading={t(`topics.names.${state.topic}`)}
+          name={t(`topics.names.${state.topic}`)}
+          topic
           wordsLabel={t("levelCheck.topicWords", {
             topic: t(`topics.names.${state.topic}`),
           })}
@@ -109,6 +106,6 @@ export function TopicCheck({
           onStart={() => onLeave(state.saved)}
         />
       )}
-    </ScrollView>
+    </StepScroll>
   );
 }

@@ -1,0 +1,171 @@
+import {
+  type LangText as LangTextValue,
+  langText,
+} from "@fluency-arcade/core/game/types";
+import type { LanguageInfo } from "@fluency-arcade/core/packs/types";
+import { type ComponentRef, type Ref, useRef } from "react";
+import {
+  type GestureResponderEvent,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native";
+import { useTranslations } from "use-intl";
+
+import { LangText } from "@/components/LangText";
+import { usePlaySound } from "@/features/sound/usePlaySound";
+import { groupProps } from "@/lib/ariaProps";
+import { useArrowFocus } from "@/lib/useArrowFocus";
+import { useFirstFocus } from "@/lib/useFirstFocus";
+import { useKey } from "@/lib/useKey";
+import { useSettledPress } from "@/lib/useSettledPress";
+import { useWide } from "@/lib/WideScreen";
+import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
+
+import { useLevelWide, wideFont } from "./levelStyles";
+
+const GAP = 12;
+
+/** A desktop's row of four, each with its edges, padding and key beside the text. */
+const TYPE = { columns: 4, gap: GAP, room: 54, largest: 19 };
+
+/** One question's meanings; the next question mounts its own, so on a desktop the keys start on its first. */
+export function Meanings({
+  options,
+  lang,
+  onAnswer,
+}: {
+  options: readonly string[];
+  lang: LanguageInfo;
+  onAnswer: (option: string) => void;
+}) {
+  const t = useTranslations();
+  const wide = useLevelWide() !== null;
+  const keyed = useWide() !== null;
+  const settled = useSettledPress(options);
+  const playSound = usePlaySound();
+  const row = useRef<ComponentRef<typeof View>>(null);
+  const first = useFirstFocus(keyed);
+
+  useArrowFocus(row);
+
+  return (
+    <View
+      ref={row}
+      {...groupProps(t("levelCheck.meanings"))}
+      style={[styles.meanings, wide && styles.wideMeanings]}
+    >
+      {options.map((option, i) => (
+        <Meaning
+          key={option}
+          ref={i === 0 ? first : undefined}
+          keyNumber={keyed ? i + 1 : null}
+          text={langText(lang, option)}
+          onPress={settled(() => {
+            playSound("click");
+            onAnswer(option);
+          })}
+        />
+      ))}
+    </View>
+  );
+}
+
+/** One meaning to pick; on a desktop its number key picks it too. */
+function Meaning({
+  ref,
+  keyNumber,
+  text,
+  onPress,
+}: {
+  ref?: Ref<ComponentRef<typeof View>>;
+  /** Null on a phone's layout, which has no keys. */
+  keyNumber: number | null;
+  text: LangTextValue;
+  onPress: (press?: GestureResponderEvent) => void;
+}) {
+  const wide = useLevelWide();
+
+  useKey(String(keyNumber), onPress, keyNumber !== null);
+
+  return (
+    <Pressable
+      ref={ref}
+      accessibilityRole="button"
+      onPress={onPress}
+      style={({ pressed, hovered }) => [
+        styles.meaning,
+        wide && styles.wideMeaning,
+        wide && hovered && styles.hover,
+        pressed && styles.pressed,
+      ]}
+    >
+      {wide && (
+        <View aria-hidden style={styles.key}>
+          <Text style={styles.keyName}>{keyNumber}</Text>
+        </View>
+      )}
+      <LangText
+        t={text}
+        // A browser can't shrink a text itself, only cut it short.
+        numberOfLines={wide ? undefined : 2}
+        adjustsFontSizeToFit
+        style={[
+          styles.meaningText,
+          wide && [
+            styles.wideMeaningText,
+            { fontSize: wideFont(text.text, wide, TYPE) },
+          ],
+        ]}
+      />
+    </Pressable>
+  );
+}
+
+const styles = StyleSheet.create({
+  meanings: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    gap: GAP,
+    // Room for the right column's shadow.
+    paddingRight: 4,
+  },
+  meaning: {
+    width: "46%",
+    flexGrow: 1,
+    height: 60,
+    alignItems: "center",
+    justifyContent: "center",
+    paddingHorizontal: 8,
+    backgroundColor: colors.board,
+    borderWidth: BORDER,
+    borderColor: colors.ink,
+    boxShadow: pixelShadow(4, colors.ink),
+  },
+  // Pressed in: the tile moves onto its shadow.
+  pressed: { transform: [{ translateX: 2 }, { translateY: 2 }] },
+  wideMeanings: { flexWrap: "nowrap", paddingRight: 0 },
+  wideMeaning: {
+    flex: 1,
+    width: "auto",
+    height: "auto",
+    minHeight: 60,
+    flexDirection: "row",
+    gap: 8,
+  },
+  hover: { backgroundColor: colors.accentPale },
+  key: {
+    alignItems: "center",
+    justifyContent: "center",
+    minWidth: 20,
+    height: 20,
+    paddingHorizontal: 5,
+    borderWidth: 2,
+    borderColor: colors.ink,
+  },
+  keyName: { fontFamily: fonts.pixel, fontSize: 11, color: colors.ink },
+  // Beside its key: a long one wraps.
+  wideMeaningText: { flexShrink: 1 },
+  meaningText: { fontSize: 19, color: colors.ink, textAlign: "center" },
+});
