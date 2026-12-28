@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from "react";
+import { type AnimationEvent, useLayoutEffect, useRef, useState } from "react";
 
 import { revealRow } from "./revealRow";
 
@@ -8,10 +8,13 @@ import w from "./wordbook.module.css";
  * An opened row grows inside the list's scroll box: if it won't fit where it
  * is, the list scrolls to show it, once, as its drawer mounts (its stats already
  * in). Never again, not when the open animation ends, so nothing
- * moves under the player's eyes. Put the ref on the drawer.
+ * moves under the player's eyes. Its open animation plays once: a page shown
+ * again by BACK would replay it, and be too short to scroll to its old place.
+ * Spread what it returns on the drawer.
  */
 export function useRevealOpen() {
   const ref = useRef<HTMLDivElement>(null);
+  const [opening, setOpening] = useState(true);
 
   useLayoutEffect(() => {
     const drawer = ref.current;
@@ -32,5 +35,13 @@ export function useRevealOpen() {
     }
   }, []);
 
-  return ref;
+  return {
+    ref,
+    className: opening ? `${w.drawer} ${w.opening}` : w.drawer,
+    onAnimationEnd: (event: AnimationEvent) => {
+      if (event.target === event.currentTarget) {
+        setOpening(false);
+      }
+    },
+  };
 }

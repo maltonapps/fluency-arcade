@@ -1,3 +1,4 @@
+import { readStatsLock } from "@/features/premium/server/data/statsLock";
 import { wordbookGet } from "@/features/wordbook/server/wordbookGet";
 import { readAppWordbook } from "@/features/wordbook/server/wordbookRead";
 import { currentUserId } from "@/server/auth";
@@ -8,4 +9,8 @@ import { currentUserId } from "@/server/auth";
  * label, with PROGRESS's figures and what to work on (#600). An opened row's stats come
  * from `words/[itemId]/stats`, the web's own route.
  */
-export const GET = wordbookGet({ currentUserId, readAppWordbook });
+export const GET = wordbookGet({
+  currentUserId,
+  readStatsLock,
+  readAppWordbook,
+});

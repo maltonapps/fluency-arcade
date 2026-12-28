@@ -7,7 +7,13 @@ import type { ProgressWeek } from "./progressWeeks.ts";
 import type { TroubleWord } from "./troubleWords.ts";
 import type { WeakTopic } from "./weakestTopic.ts";
 import { WEAK_WAYS, type WeakWay } from "./weakWay.ts";
-import type { FocusToday, SlowWords, WordbookBoards } from "./wordbook.ts";
+import {
+  type FocusToday,
+  type LockedFindings,
+  type SlowWords,
+  WEAK_SPOTS,
+  type WordbookBoards,
+} from "./wordbook.ts";
 
 const isFocusKind = (v: unknown): v is FocusKind =>
   FOCUS_KINDS.some((k) => k === v);
@@ -56,8 +62,22 @@ const isSlowWords = (v: unknown): v is SlowWords =>
   typeof v.slowest.itemId === "string" &&
   typeof v.slowest.typicalMs === "number";
 
-/** The parts a server from before them leaves out: TRIPS YOU UP (#1211), MIXED UP and RIGHT BUT SLOW (#1212). */
-type Later = "weakWay" | "mixedUp" | "slow";
+/** What is locked, a spot this core doesn't know left out; null when it doesn't read. */
+function lockedFromJson(v: unknown): LockedFindings | null {
+  if (!isRecord(v) || !isCount(v.trouble) || !Array.isArray(v.spots)) {
+    return null;
+  }
+
+  const sent: unknown[] = v.spots;
+
+  return {
+    trouble: v.trouble,
+    spots: WEAK_SPOTS.filter((spot) => sent.includes(spot)),
+  };
+}
+
+/** The parts a server from before them leaves out: TRIPS YOU UP (#1211), MIXED UP and RIGHT BUT SLOW (#1212), and what is locked (#1435). */
+type Later = "weakWay" | "mixedUp" | "slow" | "locked";
 
 /** What to work on but its later parts (`Later`). */
 const isTodayRest = (
@@ -81,11 +101,15 @@ function todayFromJson(v: unknown): FocusToday | undefined {
     return undefined;
   }
 
+  const { locked: sent, ...rest } = v;
+  const locked = lockedFromJson(sent);
+
   return {
-    ...v,
+    ...rest,
     weakWay: isWeakWay(v.weakWay) ? v.weakWay : null,
     mixedUp: isMixedPair(v.mixedUp) ? v.mixedUp : null,
     slow: isSlowWords(v.slow) ? v.slow : null,
+    ...(locked && { locked }),
   };
 }
 

@@ -10,7 +10,10 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import type { BreakdownRow } from "@fluency-arcade/core/features/progress-page/breakdown";
-import type { Progress } from "@fluency-arcade/core/features/progress-page/progressJson";
+import {
+  type Progress,
+  progressFromJson,
+} from "@fluency-arcade/core/features/progress-page/progressJson";
 
 import { breakdownGet, progressGet } from "./progressGet.ts";
 
@@ -38,12 +41,16 @@ const ctx = (packId: string) => ({ params: Promise.resolve({ packId }) });
 const get = (path: string) => new Request(`http://localhost${path}`);
 const signedIn = () => Promise.resolve("u1");
 const guest = () => Promise.resolve(null);
+const unlocked = () => Promise.resolve(false);
+/** A free account while premium is on sale. */
+const locked = () => Promise.resolve(true);
 
 describe("progressGet", () => {
   it("answers the signed-in account's progress in the pack and window", async () => {
     const asked: unknown[] = [];
     const GET = progressGet({
       currentUserId: signedIn,
+      readStatsLock: unlocked,
       readAppProgress: (userId, packId, window) => {
         asked.push([userId, packId, window]);
 
@@ -65,6 +72,7 @@ describe("progressGet", () => {
     const asked: unknown[] = [];
     const GET = progressGet({
       currentUserId: signedIn,
+      readStatsLock: unlocked,
       readAppProgress: (_userId, _packId, window) => {
         asked.push(window);
 
@@ -81,6 +89,7 @@ describe("progressGet", () => {
   it("answers 401 for a guest, without reading anything", async () => {
     const GET = progressGet({
       currentUserId: guest,
+      readStatsLock: unlocked,
       readAppProgress: () => assert.fail("a guest has no progress"),
     });
     const res = await GET(get("/api/packs/es-en/progress"), ctx("es-en"));
@@ -91,11 +100,47 @@ describe("progressGet", () => {
   it("answers 404 when the read doesn't know the pack", async () => {
     const GET = progressGet({
       currentUserId: signedIn,
+      readStatsLock: unlocked,
       readAppProgress: () => Promise.resolve(null),
     });
     const res = await GET(get("/api/packs/xx-yy/progress"), ctx("xx-yy"));
 
     assert.equal(res.status, 404);
+  });
+});
+
+describe("progressGet for a free account", () => {
+  const read = async (window: string) => {
+    const GET = progressGet({
+      currentUserId: signedIn,
+      readStatsLock: locked,
+      readAppProgress: () => Promise.resolve(PROGRESS),
+    });
+
+    return (
+      await GET(get(`/api/packs/es-en/progress?window=${window}`), ctx("es-en"))
+    ).text();
+  };
+
+  it("sends no answer speed or share too slow, and says that they are locked", async () => {
+    const sent = await read("4w");
+
+    assert.doesNotMatch(sent, /2400|"tooSlow":0/);
+    assert.match(sent, /"right":0.8/);
+
+    const progress = progressFromJson(JSON.parse(sent));
+
+    assert.equal(progress?.locked, true);
+    assert.equal(progress.series.points.length, 1);
+  });
+
+  it("sends no point of 3 MONTHS or ALL TIME, in a shape every installed app reads", async () => {
+    for (const window of ["3m", "all"]) {
+      const sent = await read(window);
+
+      assert.doesNotMatch(sent, /2400|"tooSlow":0|"right":0/);
+      assert.deepEqual(progressFromJson(JSON.parse(sent))?.series.points, []);
+    }
   });
 });
 
@@ -115,6 +160,7 @@ describe("breakdownGet", () => {
     const asked: unknown[] = [];
     const GET = breakdownGet({
       currentUserId: signedIn,
+      readStatsLock: unlocked,
       readAppBreakdown: (userId, packId, window, by) => {
         asked.push([userId, packId, window, by]);
 
@@ -136,6 +182,7 @@ describe("breakdownGet", () => {
     const asked: unknown[] = [];
     const GET = breakdownGet({
       currentUserId: signedIn,
+      readStatsLock: unlocked,
       readAppBreakdown: (_userId, _packId, window, by) => {
         asked.push([window, by]);
 
@@ -163,6 +210,7 @@ describe("breakdownGet", () => {
   it("answers 401 for a guest, without reading anything", async () => {
     const GET = breakdownGet({
       currentUserId: guest,
+      readStatsLock: unlocked,
       readAppBreakdown: () => assert.fail("a guest has no breakdown"),
     });
     const res = await GET(
@@ -176,6 +224,7 @@ describe("breakdownGet", () => {
   it("answers 404 when the read doesn't know the pack", async () => {
     const GET = breakdownGet({
       currentUserId: signedIn,
+      readStatsLock: unlocked,
       readAppBreakdown: () => Promise.resolve(null),
     });
     const res = await GET(
@@ -184,5 +233,20 @@ describe("breakdownGet", () => {
     );
 
     assert.equal(res.status, 404);
+  });
+
+  it("answers a free account no rows, read by the app as never played, and reads none", async () => {
+    const GET = breakdownGet({
+      currentUserId: signedIn,
+      readStatsLock: locked,
+      readAppBreakdown: () => assert.fail("the breakdown is premium"),
+    });
+    const res = await GET(
+      get("/api/packs/ko-en/progress/breakdown"),
+      ctx("ko-en"),
+    );
+
+    assert.equal(res.status, 200);
+    assert.deepEqual(await res.json(), []);
   });
 });

@@ -612,6 +612,9 @@ a.way:hover {
   display: grid;
   grid-template-rows: 1fr;
   overflow: hidden;
+}
+
+.opening {
   animation: drawerOpen 160ms steps(4, end);
 }
 
@@ -802,7 +805,7 @@ a.way:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .drawer {
+  .opening {
     animation: none;
   }
 }

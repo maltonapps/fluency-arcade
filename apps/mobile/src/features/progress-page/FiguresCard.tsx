@@ -11,10 +11,9 @@ import { useTranslations } from "use-intl";
 
 import { colors } from "@/theme/theme";
 
-import { ChipSlot } from "./Chip";
-import { type Figure, Medal, medalStyle, RING } from "./Medal";
+import { LockedMedal, MedalSkeleton } from "./EmptyMedals";
+import { type Figure, Medal } from "./Medal";
 import { progressStyles as p } from "./progressStyles";
-import { Ring } from "./Ring";
 
 type Translator = ReturnType<typeof useTranslations<never>>;
 
@@ -100,39 +99,40 @@ const NAMES = (t: Translator) => [
  * by two as its phone board): SOLID, RIGHT, SPEED and TOO SLOW, each a
  * ring with its figure in it and its change on the window before under
  * it. While loading (`series` null) the rings are tracks and the figures
- * and chips flat blocks.
+ * and chips flat blocks. SPEED and TOO SLOW are premium.
  */
 export function FiguresCard({
   window,
   series,
   total,
+  locked,
 }: {
   window: ProgressWindow;
   series: ProgressSeries | null;
   /** The pack's items, all PACK COVERAGE's tiers together. */
   total: number;
+  locked: boolean;
 }) {
   const t = useTranslations();
+  const medals = series
+    ? figures(t, series, total).map((f, i) => (
+        // Fixed while shown: the four figures in order.
+        <Medal key={i} f={f} window={window} firstWeek={series.firstWeek} />
+      ))
+    : NAMES(t).map((name, i) => (
+        // Fixed while shown: the four figures in order.
+        <MedalSkeleton key={i} name={name} dashed={i === 2} />
+      ));
 
   return (
     <View style={[p.card, styles.medals]}>
-      {series
-        ? figures(t, series, total).map((f, i) => (
-            // Fixed while shown: the four figures in order.
-            <Medal key={i} f={f} window={window} firstWeek={series.firstWeek} />
-          ))
-        : NAMES(t).map((name, i) => (
-            // Fixed while shown: the four figures in order.
-            <View key={i} style={medalStyle}>
-              <Ring {...RING} shares={i === 2 ? [] : [null]} label={null}>
-                <View style={[p.block, styles.figureBlock]} />
-              </Ring>
-              {name}
-              <ChipSlot>
-                <View style={[p.block, p.chipBlock]} />
-              </ChipSlot>
-            </View>
-          ))}
+      {locked ? medals.slice(0, 2) : medals}
+      {locked && (
+        <>
+          <LockedMedal name={t("progressPage.speed.name")} />
+          <LockedMedal name={t("progressPage.names.tooSlow")} />
+        </>
+      )}
     </View>
   );
 }
@@ -148,5 +148,4 @@ const styles = StyleSheet.create({
   nameLine: { flexDirection: "row", alignItems: "center", gap: 8 },
   solidMark: { flexDirection: "row", gap: 2 },
   markSquare: { width: 6, height: 6, backgroundColor: colors.ink },
-  figureBlock: { width: 36, height: 18 },
 });

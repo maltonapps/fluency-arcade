@@ -1,6 +1,7 @@
 import type { SpeedRange } from "@fluency-arcade/core/features/wordbook/speedLanes";
 import { findItem, loadPack } from "@fluency-arcade/core/packs/index";
 import { useQuery } from "@tanstack/react-query";
+import { Redirect } from "expo-router";
 import { Suspense, use } from "react";
 import { ScrollView, View } from "react-native";
 import { useTranslations } from "use-intl";
@@ -56,6 +57,11 @@ function WordStats({
     (error instanceof ApiError && error.status === 404)
   ) {
     return <WordStatsNotFound />;
+  }
+
+  // A premium page (#1435): a free account's opens the premium screen.
+  if (data?.locked) {
+    return <Redirect href="/premium" />;
   }
 
   if (data?.label) {

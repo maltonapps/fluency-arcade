@@ -1,3 +1,4 @@
+import { readStatsLock } from "@/features/premium/server/data/statsLock";
 import { progressGet } from "@/features/progress-page/server/progressGet";
 import { readAppProgress } from "@/features/progress-page/server/progressRead";
 import { currentUserId } from "@/server/auth";
@@ -8,4 +9,8 @@ import { currentUserId } from "@/server/auth";
  * ANSWERS and SPEED over the window, and PACK COVERAGE, read as the web's
  * page reads them.
  */
-export const GET = progressGet({ currentUserId, readAppProgress });
+export const GET = progressGet({
+  currentUserId,
+  readStatsLock,
+  readAppProgress,
+});

@@ -1,6 +1,8 @@
 import { installedAppGames } from "@fluency-arcade/core/features/wordbook/installedAppGames";
 import type { WordbookDetail } from "@fluency-arcade/core/features/wordbook/wordbook";
 
+import { lockDetail } from "../../premium/server/lockedStats.ts";
+
 /** TanStack Query keeps the stats in the browser; no other cache may keep an account's stats. */
 const PRIVATE = { "Cache-Control": "private, no-store" };
 
@@ -13,6 +15,8 @@ const PRIVATE = { "Cache-Control": "private, no-store" };
  */
 export function wordStatsGet(read: {
   currentUserId: () => Promise<string | null>;
+  /** Whether the account's premium stats are locked in the pack (#1435). */
+  readStatsLock: (userId: string, packId: unknown) => Promise<boolean>;
   /** Null for an unknown pack or item, which it checks, or an item never answered. */
   loadWordbookItem: (
     userId: string,
@@ -32,13 +36,20 @@ export function wordStatsGet(read: {
     }
 
     const { packId, itemId } = await ctx.params;
-    const detail = await read.loadWordbookItem(userId, packId, itemId);
+    const [stats, locked] = await Promise.all([
+      read.loadWordbookItem(userId, packId, itemId),
+      read.readStatsLock(userId, packId),
+    ]);
 
-    return detail
-      ? Response.json(
-          { ...detail, games: installedAppGames(detail.answers) },
-          { headers: PRIVATE },
-        )
-      : new Response(null, { status: 404, headers: PRIVATE });
+    if (!stats) {
+      return new Response(null, { status: 404, headers: PRIVATE });
+    }
+
+    const detail = locked ? lockDetail(stats) : stats;
+
+    return Response.json(
+      { ...detail, games: installedAppGames(detail.answers) },
+      { headers: PRIVATE },
+    );
   };
 }

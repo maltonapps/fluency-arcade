@@ -10,7 +10,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import { BREAKDOWNS, SHOWN_BREAKDOWNS } from "./breakdown.ts";
-import { readBy, readWindow } from "./progressParams.ts";
+import { namesPremium, readBy, readWindow } from "./progressParams.ts";
 
 describe("readWindow", () => {
   it("reads the window, 4 WEEKS when missing or unknown", () => {
@@ -50,5 +50,21 @@ describe("readBy", () => {
       readBy({ by: "topic" }, ["skill", "difficulty", "prompt"], "skill"),
       "skill",
     );
+  });
+});
+
+describe("namesPremium", () => {
+  it("is true for a link to another window than 4 WEEKS, or to a breakdown", () => {
+    assert.equal(namesPremium({ window: "3m" }), true);
+    assert.equal(namesPremium({ window: ["all"] }), true);
+    assert.equal(namesPremium({ by: "topic" }), true);
+    assert.equal(namesPremium({ by: "skill" }), true);
+    assert.equal(namesPremium({ by: "game" }), true);
+  });
+
+  it("is false for the page itself, and for a name it doesn't know", () => {
+    assert.equal(namesPremium({}), false);
+    assert.equal(namesPremium({ window: "4w" }), false);
+    assert.equal(namesPremium({ window: "1y", by: "tier" }), false);
   });
 });

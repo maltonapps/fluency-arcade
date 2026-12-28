@@ -54,6 +54,7 @@ export function ProgressHead({
   window,
   by,
   series,
+  locked,
 }: {
   pack: PackShell;
   window: ProgressWindow;
@@ -61,6 +62,8 @@ export function ProgressHead({
   by: ShownBreakdown;
   /** Null while loading. */
   series: ProgressSeries | null;
+  /** A free account, whose longer windows are premium. */
+  locked: boolean;
 }) {
   return (
     <View style={styles.head}>
@@ -73,7 +76,7 @@ export function ProgressHead({
         </View>
         <HelpButton by={by} pack={pack} />
       </View>
-      <WindowSwitch window={window} />
+      <WindowSwitch window={window} locked={locked} />
     </View>
   );
 }
