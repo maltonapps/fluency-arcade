@@ -1,4 +1,5 @@
 import {
+  heldKeys,
   joinLessons,
   type LessonsDone,
   lessonsDoneKey,
@@ -6,7 +7,6 @@ import {
   withLessonDone,
   withoutLessons,
 } from "@fluency-arcade/core/features/lessons/lessonsDone";
-import { listPacks } from "@fluency-arcade/core/packs/index";
 import type { Topic } from "@fluency-arcade/core/packs/topics";
 
 /*
@@ -135,12 +135,7 @@ export async function sendHeld(
   account: string,
   add: (account: string, packId: string, done: LessonsDone) => Promise<boolean>,
 ): Promise<void> {
-  const stored = listPacks().flatMap(({ id }) => [
-    { id, key: lessonsDoneKey(id) },
-    { id, key: lessonsDoneKey(id, account) },
-  ]);
-
-  for (const { id, key } of stored) {
+  for (const { packId, key } of heldKeys(account)) {
     const done = read(key);
 
     if (Object.keys(done).length === 0) {
@@ -148,7 +143,7 @@ export async function sendHeld(
     }
 
     try {
-      if (!(await add(account, id, done))) {
+      if (!(await add(account, packId, done))) {
         // Another account has signed in since: they stay held.
         return;
       }
@@ -157,9 +152,9 @@ export async function sendHeld(
       return;
     }
 
-    const before = sent.get(sentKey(account, id)) ?? {};
+    const before = sent.get(sentKey(account, packId)) ?? {};
 
-    sent.set(sentKey(account, id), joinLessons(before, done));
+    sent.set(sentKey(account, packId), joinLessons(before, done));
     write(key, withoutLessons(read(key), done));
   }
 }

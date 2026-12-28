@@ -1,4 +1,5 @@
 import {
+  heldKeys,
   joinLessons,
   type LessonsDone,
   lessonsDoneKey,
@@ -8,7 +9,6 @@ import {
 } from "@fluency-arcade/core/features/lessons/lessonsDone";
 import type { LessonsSend } from "@fluency-arcade/core/features/lessons/lessonsJson";
 import { lessonsAddress } from "@fluency-arcade/core/lib/apiAddresses";
-import { listPacks } from "@fluency-arcade/core/packs/index";
 import type { Topic } from "@fluency-arcade/core/packs/topics";
 import {
   MutationObserver,
@@ -126,12 +126,7 @@ export function heldLessons(storage: LessonStorage, call: Call) {
    * server keeps a lesson once. Never rejects.
    */
   const send = async (client: QueryClient, account: string) => {
-    const stored = listPacks().flatMap(({ id }) => [
-      { id, key: lessonsDoneKey(id) },
-      { id, key: lessonsDoneKey(id, account) },
-    ]);
-
-    for (const { id, key } of stored) {
+    for (const { packId, key } of heldKeys(account)) {
       const done = await read(key);
 
       if (Object.keys(done).length === 0) {
@@ -139,7 +134,7 @@ export function heldLessons(storage: LessonStorage, call: Call) {
       }
 
       try {
-        await call(lessonsAddress(id), {
+        await call(lessonsAddress(packId), {
           method: "POST",
           body: JSON.stringify({ account, done } satisfies LessonsSend),
         });
@@ -148,13 +143,13 @@ export function heldLessons(storage: LessonStorage, call: Call) {
         return;
       }
 
-      const own = lessonsDoneKey(id, account);
+      const own = lessonsDoneKey(packId, account);
 
       sent.set(own, joinLessons(sent.get(own) ?? {}, done));
       await edit(client, { key, change: (held) => withoutLessons(held, done) });
       // Not waited for: `sent` stands until it answers.
       void client.invalidateQueries({
-        queryKey: lessonsQuery(id, call).queryKey,
+        queryKey: lessonsQuery(packId, call).queryKey,
       });
     }
   };
