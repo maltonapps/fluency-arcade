@@ -1,6 +1,6 @@
 /**
- * Shared by the scripts that run a local database (`src/server/localProxy.ts`): `pnpm db:up`,
- * `pnpm db:migrate` on a local URL, and `pnpm test:e2e`.
+ * Shared by the scripts that run a local database (`packages/server/src/localProxy.ts`): `pnpm db:up`,
+ * `pnpm db:migrate` on a local URL, `pnpm test:e2e` and `pnpm test:api`.
  */
 import { spawnSync } from "node:child_process";
 import { join } from "node:path";
