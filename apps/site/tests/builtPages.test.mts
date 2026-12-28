@@ -8,7 +8,7 @@
  *   pnpm --filter @fluency-arcade/site test:build
  */
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { before, describe, it } from "node:test";
 
@@ -143,6 +143,22 @@ describe("the built Learn pages", () => {
           );
         }
       }
+    }
+  });
+
+  it("keeps fonts out of the CSS, so a page loads only the parts its text needs", () => {
+    const css = readdirSync(join(SITE, "assets")).filter((file) =>
+      file.endsWith(".css"),
+    );
+
+    assert.ok(css.length > 0);
+
+    for (const file of css) {
+      assert.doesNotMatch(
+        readFileSync(join(SITE, "assets", file), "utf8"),
+        /url\(["']?data:(font|application)/,
+        file,
+      );
     }
   });
 
