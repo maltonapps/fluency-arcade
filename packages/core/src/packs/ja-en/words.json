@@ -12023,5 +12023,251 @@
     "tier": 2,
     "topics": ["travel", "free-time"],
     "wordType": "noun"
+  },
+  {
+    "id": "揚げる.to-deep-fry",
+    "kind": "word",
+    "target": "揚げる",
+    "reading": "あげる",
+    "base": ["to deep-fry"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "verb"
+  },
+  {
+    "id": "炒める.to-stir-fry",
+    "kind": "word",
+    "target": "炒める",
+    "reading": "いためる",
+    "base": ["to stir-fry"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "verb"
+  },
+  {
+    "id": "味噌.miso",
+    "kind": "word",
+    "target": "味噌",
+    "reading": "みそ",
+    "base": ["miso"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "ぶどう.grape",
+    "kind": "word",
+    "target": "ぶどう",
+    "base": ["grape"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "サラダ.salad",
+    "kind": "word",
+    "target": "サラダ",
+    "base": ["salad"],
+    "tier": 1,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "しょっぱい.salty",
+    "kind": "word",
+    "target": "しょっぱい",
+    "base": ["salty"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "adjective"
+  },
+  {
+    "id": "画面.screen",
+    "kind": "word",
+    "target": "画面",
+    "reading": "がめん",
+    "base": ["screen (of a device)"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "パスワード.password",
+    "kind": "word",
+    "target": "パスワード",
+    "base": ["password"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "メール.email",
+    "kind": "word",
+    "target": "メール",
+    "base": ["email"],
+    "tier": 1,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "キーボード.keyboard",
+    "kind": "word",
+    "target": "キーボード",
+    "base": ["keyboard"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "桜.cherry-blossom",
+    "kind": "word",
+    "target": "桜",
+    "reading": "さくら",
+    "base": ["cherry blossom"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "火山.volcano",
+    "kind": "word",
+    "target": "火山",
+    "reading": "かざん",
+    "base": ["volcano"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "滝.waterfall",
+    "kind": "word",
+    "target": "滝",
+    "reading": "たき",
+    "base": ["waterfall"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "猿.monkey",
+    "kind": "word",
+    "target": "猿",
+    "reading": "さる",
+    "base": ["monkey"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "ペンギン.penguin",
+    "kind": "word",
+    "target": "ペンギン",
+    "base": ["penguin"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "俳優.actor",
+    "kind": "word",
+    "target": "俳優",
+    "reading": "はいゆう",
+    "base": ["actor"],
+    "tier": 2,
+    "topics": ["work", "free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "歌手.singer",
+    "kind": "word",
+    "target": "歌手",
+    "reading": "かしゅ",
+    "base": ["singer"],
+    "tier": 2,
+    "topics": ["work", "free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "消防士.firefighter",
+    "kind": "word",
+    "target": "消防士",
+    "reading": "しょうぼうし",
+    "base": ["firefighter"],
+    "tier": 2,
+    "topics": ["work", "town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "いとこ.cousin",
+    "kind": "word",
+    "target": "いとこ",
+    "base": ["cousin"],
+    "tier": 2,
+    "topics": ["people"],
+    "wordType": "noun"
+  },
+  {
+    "id": "頑固.stubborn",
+    "kind": "word",
+    "target": "頑固",
+    "reading": "がんこ",
+    "base": ["stubborn"],
+    "tier": 2,
+    "topics": ["people"],
+    "wordType": "adjective"
+  },
+  {
+    "id": "舌.tongue",
+    "kind": "word",
+    "target": "舌",
+    "reading": "した",
+    "base": ["tongue"],
+    "tier": 2,
+    "topics": ["body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "ベルト.belt",
+    "kind": "word",
+    "target": "ベルト",
+    "base": ["belt"],
+    "tier": 2,
+    "topics": ["shopping", "body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "ボタン.button",
+    "kind": "word",
+    "target": "ボタン",
+    "base": ["button (on clothes)", "button"],
+    "tier": 2,
+    "topics": ["shopping", "body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "ピンク.pink",
+    "kind": "word",
+    "target": "ピンク",
+    "base": ["pink"],
+    "tier": 1,
+    "wordType": "noun"
+  },
+  {
+    "id": "紫.purple",
+    "kind": "word",
+    "target": "紫",
+    "reading": "むらさき",
+    "base": ["purple"],
+    "tier": 2,
+    "wordType": "noun"
+  },
+  {
+    "id": "茶色.brown",
+    "kind": "word",
+    "target": "茶色",
+    "reading": "ちゃいろ",
+    "base": ["brown"],
+    "tier": 1,
+    "wordType": "noun"
   }
 ]

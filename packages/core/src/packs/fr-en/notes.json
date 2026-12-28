@@ -1408,5 +1408,37 @@
   {
     "itemId": "déposer.to-drop-off",
     "note": "Déposer is to drop off a person or thing: Je te dépose à la gare; je dépose le colis."
+  },
+  {
+    "itemId": "discuter.to-discuss",
+    "note": "Discuter is to talk something over or argue it out; bavarder is to chat."
+  },
+  {
+    "itemId": "récupérer.to-get-back",
+    "note": "Récupérer is to get back what is yours, or to recover: récupérer ses clés."
+  },
+  {
+    "itemId": "marier.to-get-married",
+    "note": "Se marier is to get married; épouser takes a person: il épouse Léa."
+  },
+  {
+    "itemId": "ennuyeux.boring",
+    "note": "Ennuyeux is boring or annoying; s'ennuyer is to be bored: je m'ennuie."
+  },
+  {
+    "itemId": "bête.stupid",
+    "note": "Bête is stupid, a bit informal; la bête is also an animal, a beast."
+  },
+  {
+    "itemId": "le-chiffre.figure",
+    "note": "Un chiffre is a single digit or a figure; un nombre is a number like 25."
+  },
+  {
+    "itemId": "doux.soft",
+    "note": "Doux is soft to the touch, gentle or mild; the feminine is douce."
+  },
+  {
+    "itemId": "enlever.to-remove",
+    "note": "Enlever is to take off or take away: enlever son manteau."
   }
 ]

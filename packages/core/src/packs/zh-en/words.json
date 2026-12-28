@@ -12762,5 +12762,262 @@
     "tier": 3,
     "topics": ["work"],
     "wordType": "noun"
+  },
+  {
+    "id": "炒.to-stir-fry",
+    "kind": "word",
+    "target": "炒",
+    "reading": "chǎo",
+    "base": ["to stir-fry"],
+    "tier": 3,
+    "topics": ["food"],
+    "wordType": "verb"
+  },
+  {
+    "id": "煮.to-boil",
+    "kind": "word",
+    "target": "煮",
+    "reading": "zhǔ",
+    "base": ["to boil (food)"],
+    "tier": 3,
+    "topics": ["food"],
+    "wordType": "verb"
+  },
+  {
+    "id": "玉米.corn",
+    "kind": "word",
+    "target": "玉米",
+    "reading": "yùmǐ",
+    "base": ["corn"],
+    "tier": 3,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "大蒜.garlic",
+    "kind": "word",
+    "target": "大蒜",
+    "reading": "dàsuàn",
+    "base": ["garlic"],
+    "tier": 3,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "桃子.peach",
+    "kind": "word",
+    "target": "桃子",
+    "reading": "táozi",
+    "base": ["peach"],
+    "tier": 3,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "屏幕.screen",
+    "kind": "word",
+    "target": "屏幕",
+    "reading": "píngmù",
+    "base": ["screen (of a device)"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "键盘.keyboard",
+    "kind": "word",
+    "target": "键盘",
+    "reading": "jiànpán",
+    "base": ["keyboard"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "邮件.email",
+    "kind": "word",
+    "target": "邮件",
+    "reading": "yóujiàn",
+    "base": ["email"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "下载.to-download",
+    "kind": "word",
+    "target": "下载",
+    "reading": "xiàzài",
+    "base": ["to download"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "verb"
+  },
+  {
+    "id": "彩虹.rainbow",
+    "kind": "word",
+    "target": "彩虹",
+    "reading": "cǎihóng",
+    "base": ["rainbow"],
+    "tier": 3,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "雾.fog",
+    "kind": "word",
+    "target": "雾",
+    "reading": "wù",
+    "base": ["fog"],
+    "tier": 3,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "沙漠.desert",
+    "kind": "word",
+    "target": "沙漠",
+    "reading": "shāmò",
+    "base": ["desert"],
+    "tier": 3,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "瀑布.waterfall",
+    "kind": "word",
+    "target": "瀑布",
+    "reading": "pùbù",
+    "base": ["waterfall"],
+    "tier": 3,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "鸭子.duck",
+    "kind": "word",
+    "target": "鸭子",
+    "reading": "yāzi",
+    "base": ["duck"],
+    "tier": 3,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "歌手.singer",
+    "kind": "word",
+    "target": "歌手",
+    "reading": "gēshǒu",
+    "base": ["singer"],
+    "tier": 3,
+    "topics": ["work", "free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "牙医.dentist",
+    "kind": "word",
+    "target": "牙医",
+    "reading": "yáyī",
+    "base": ["dentist"],
+    "tier": 3,
+    "topics": ["work", "body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "自私.selfish",
+    "kind": "word",
+    "target": "自私",
+    "reading": "zìsī",
+    "base": ["selfish"],
+    "tier": 3,
+    "topics": ["people"],
+    "wordType": "adjective"
+  },
+  {
+    "id": "舌头.tongue",
+    "kind": "word",
+    "target": "舌头",
+    "reading": "shétou",
+    "base": ["tongue"],
+    "tier": 3,
+    "topics": ["body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "牙刷.toothbrush",
+    "kind": "word",
+    "target": "牙刷",
+    "reading": "yáshuā",
+    "base": ["toothbrush"],
+    "tier": 3,
+    "topics": ["home", "body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "紫色.purple",
+    "kind": "word",
+    "target": "紫色",
+    "reading": "zǐsè",
+    "base": ["purple"],
+    "tier": 3,
+    "wordType": "adjective"
+  },
+  {
+    "id": "粉色.pink",
+    "kind": "word",
+    "target": "粉色",
+    "reading": "fěnsè",
+    "base": ["pink"],
+    "tier": 3,
+    "wordType": "adjective"
+  },
+  {
+    "id": "棕色.brown",
+    "kind": "word",
+    "target": "棕色",
+    "reading": "zōngsè",
+    "base": ["brown"],
+    "tier": 3,
+    "wordType": "adjective"
+  },
+  {
+    "id": "邮票.stamp",
+    "kind": "word",
+    "target": "邮票",
+    "reading": "yóupiào",
+    "base": ["stamp (postage)"],
+    "tier": 3,
+    "topics": ["town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "包裹.parcel",
+    "kind": "word",
+    "target": "包裹",
+    "reading": "bāoguǒ",
+    "base": ["parcel", "package"],
+    "tier": 3,
+    "topics": ["shopping", "town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "卡车.lorry",
+    "kind": "word",
+    "target": "卡车",
+    "reading": "kǎchē",
+    "base": ["lorry", "truck"],
+    "tier": 3,
+    "topics": ["travel", "town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "乘客.passenger",
+    "kind": "word",
+    "target": "乘客",
+    "reading": "chéngkè",
+    "base": ["passenger"],
+    "tier": 3,
+    "topics": ["travel"],
+    "wordType": "noun"
   }
 ]

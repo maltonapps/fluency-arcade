@@ -14690,5 +14690,288 @@
     "tier": 2,
     "topics": ["people"],
     "wordType": "noun"
+  },
+  {
+    "id": "가난하다.poor",
+    "kind": "word",
+    "target": "가난하다",
+    "base": ["poor (without money)"],
+    "tier": 2,
+    "topics": ["people"],
+    "wordType": "adjective"
+  },
+  {
+    "id": "용감하다.brave",
+    "kind": "word",
+    "target": "용감하다",
+    "base": ["brave"],
+    "tier": 2,
+    "topics": ["people"],
+    "wordType": "adjective"
+  },
+  {
+    "id": "조심하다.to-be-careful",
+    "kind": "word",
+    "target": "조심하다",
+    "base": ["to be careful"],
+    "tier": 2,
+    "wordType": "verb"
+  },
+  {
+    "id": "긴장하다.nervous",
+    "kind": "word",
+    "target": "긴장하다",
+    "base": ["nervous"],
+    "tier": 2,
+    "topics": ["people"],
+    "wordType": "adjective"
+  },
+  {
+    "id": "젖다.to-get-wet",
+    "kind": "word",
+    "target": "젖다",
+    "base": ["to get wet"],
+    "tier": 2,
+    "wordType": "verb"
+  },
+  {
+    "id": "볶다.to-stir-fry",
+    "kind": "word",
+    "target": "볶다",
+    "base": ["to stir-fry"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "verb"
+  },
+  {
+    "id": "오이.cucumber",
+    "kind": "word",
+    "target": "오이",
+    "base": ["cucumber"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "옥수수.corn",
+    "kind": "word",
+    "target": "옥수수",
+    "base": ["corn"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "복숭아.peach",
+    "kind": "word",
+    "target": "복숭아",
+    "base": ["peach"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "샐러드.salad",
+    "kind": "word",
+    "target": "샐러드",
+    "base": ["salad"],
+    "tier": 1,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "짜다.salty",
+    "kind": "word",
+    "target": "짜다",
+    "base": ["salty"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "adjective"
+  },
+  {
+    "id": "프라이팬.frying-pan",
+    "kind": "word",
+    "target": "프라이팬",
+    "base": ["frying pan"],
+    "tier": 2,
+    "topics": ["food", "home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "비밀번호.password",
+    "kind": "word",
+    "target": "비밀번호",
+    "base": ["password"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "이메일.email",
+    "kind": "word",
+    "target": "이메일",
+    "base": ["email"],
+    "tier": 1,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "무지개.rainbow",
+    "kind": "word",
+    "target": "무지개",
+    "base": ["rainbow"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "안개.fog",
+    "kind": "word",
+    "target": "안개",
+    "base": ["fog"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "언덕.hill",
+    "kind": "word",
+    "target": "언덕",
+    "base": ["hill"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "해변.beach",
+    "kind": "word",
+    "target": "해변",
+    "base": ["beach"],
+    "tier": 2,
+    "topics": ["nature", "travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "원숭이.monkey",
+    "kind": "word",
+    "target": "원숭이",
+    "base": ["monkey"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "개구리.frog",
+    "kind": "word",
+    "target": "개구리",
+    "base": ["frog"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "고래.whale",
+    "kind": "word",
+    "target": "고래",
+    "base": ["whale"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "판사.judge",
+    "kind": "word",
+    "target": "판사",
+    "base": ["judge (in court)"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "치과-의사.dentist",
+    "kind": "word",
+    "target": "치과 의사",
+    "base": ["dentist"],
+    "tier": 2,
+    "topics": ["work", "body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "쌍둥이.twins",
+    "kind": "word",
+    "target": "쌍둥이",
+    "base": ["twins"],
+    "tier": 2,
+    "topics": ["people"],
+    "wordType": "noun"
+  },
+  {
+    "id": "손목.wrist",
+    "kind": "word",
+    "target": "손목",
+    "base": ["wrist"],
+    "tier": 2,
+    "topics": ["body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "단추.button",
+    "kind": "word",
+    "target": "단추",
+    "base": ["button (on clothes)"],
+    "tier": 2,
+    "topics": ["shopping", "body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "선글라스.sunglasses",
+    "kind": "word",
+    "target": "선글라스",
+    "base": ["sunglasses"],
+    "tier": 2,
+    "topics": ["shopping", "body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "분홍색.pink",
+    "kind": "word",
+    "target": "분홍색",
+    "base": ["pink"],
+    "tier": 1,
+    "wordType": "noun"
+  },
+  {
+    "id": "보라색.purple",
+    "kind": "word",
+    "target": "보라색",
+    "base": ["purple"],
+    "tier": 1,
+    "wordType": "noun"
+  },
+  {
+    "id": "갈색.brown",
+    "kind": "word",
+    "target": "갈색",
+    "base": ["brown"],
+    "tier": 1,
+    "wordType": "noun"
+  },
+  {
+    "id": "주유소.petrol-station",
+    "kind": "word",
+    "target": "주유소",
+    "base": ["petrol station"],
+    "tier": 2,
+    "topics": ["town", "travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "우표.stamp",
+    "kind": "word",
+    "target": "우표",
+    "base": ["stamp (postage)"],
+    "tier": 2,
+    "topics": ["town"],
+    "wordType": "noun"
   }
 ]

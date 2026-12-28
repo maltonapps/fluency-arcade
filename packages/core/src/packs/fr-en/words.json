@@ -10985,5 +10985,243 @@
     "base": ["no"],
     "tier": 1,
     "wordType": "other"
+  },
+  {
+    "id": "je.i",
+    "kind": "word",
+    "target": "je",
+    "base": ["I"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "tu.you",
+    "kind": "word",
+    "target": "tu",
+    "base": ["you (to a friend)"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "il.he",
+    "kind": "word",
+    "target": "il",
+    "base": ["he"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "elle.she",
+    "kind": "word",
+    "target": "elle",
+    "base": ["she"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "nous.we",
+    "kind": "word",
+    "target": "nous",
+    "base": ["we"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "et.and",
+    "kind": "word",
+    "target": "et",
+    "base": ["and"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "bouillir.to-boil",
+    "kind": "word",
+    "target": "bouillir",
+    "base": ["to boil"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "verb"
+  },
+  {
+    "id": "mélanger.to-mix",
+    "kind": "word",
+    "target": "mélanger",
+    "base": ["to mix"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "verb"
+  },
+  {
+    "id": "éplucher.to-peel",
+    "kind": "word",
+    "target": "éplucher",
+    "base": ["to peel"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "verb"
+  },
+  {
+    "id": "la-poire.pear",
+    "kind": "word",
+    "target": "la poire",
+    "base": ["pear"],
+    "tier": 1,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-cerise.cherry",
+    "kind": "word",
+    "target": "la cerise",
+    "base": ["cherry"],
+    "tier": 1,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-vinaigre.vinegar",
+    "kind": "word",
+    "target": "le vinaigre",
+    "base": ["vinegar"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "salé.salty",
+    "kind": "word",
+    "target": "salé",
+    "targetAlt": ["salée"],
+    "base": ["salty"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "adjective"
+  },
+  {
+    "id": "le-mot-de-passe.password",
+    "kind": "word",
+    "target": "le mot de passe",
+    "base": ["password"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "lécran.screen",
+    "kind": "word",
+    "target": "l'écran",
+    "base": ["screen (of a device)"],
+    "tier": 1,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-clavier.keyboard",
+    "kind": "word",
+    "target": "le clavier",
+    "base": ["keyboard"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "télécharger.to-download",
+    "kind": "word",
+    "target": "télécharger",
+    "base": ["to download"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "verb"
+  },
+  {
+    "id": "larc-en-ciel.rainbow",
+    "kind": "word",
+    "target": "l'arc-en-ciel",
+    "base": ["rainbow"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-volcan.volcano",
+    "kind": "word",
+    "target": "le volcan",
+    "base": ["volcano"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-fourmi.ant",
+    "kind": "word",
+    "target": "la fourmi",
+    "base": ["ant"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-plombier.plumber",
+    "kind": "word",
+    "target": "le plombier",
+    "base": ["plumber"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-coiffeur.hairdresser",
+    "kind": "word",
+    "target": "le coiffeur",
+    "base": ["hairdresser"],
+    "tier": 2,
+    "topics": ["work", "body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "paresseux.lazy",
+    "kind": "word",
+    "target": "paresseux",
+    "targetAlt": ["paresseuse"],
+    "base": ["lazy"],
+    "tier": 2,
+    "topics": ["people"],
+    "wordType": "adjective"
+  },
+  {
+    "id": "violet.purple",
+    "kind": "word",
+    "target": "violet",
+    "targetAlt": ["violette"],
+    "base": ["purple"],
+    "tier": 1,
+    "wordType": "adjective"
+  },
+  {
+    "id": "marron.brown",
+    "kind": "word",
+    "target": "marron",
+    "base": ["brown"],
+    "tier": 1,
+    "wordType": "adjective"
+  },
+  {
+    "id": "le-timbre.stamp",
+    "kind": "word",
+    "target": "le timbre",
+    "base": ["stamp (postage)"],
+    "tier": 2,
+    "topics": ["town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-ceinture.belt",
+    "kind": "word",
+    "target": "la ceinture",
+    "base": ["belt"],
+    "tier": 2,
+    "topics": ["shopping", "body"],
+    "wordType": "noun"
   }
 ]

@@ -624,5 +624,26 @@
     "target": "Padam z nóg.",
     "base": ["I'm exhausted.", "I'm worn out."],
     "tier": 3
+  },
+  {
+    "id": "phrase.what-time-do-you-close",
+    "kind": "phrase",
+    "target": "Do której godziny jest otwarte?",
+    "base": ["What time do you close?", "What time are you open until?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.is-there-a-pharmacy-near-here",
+    "kind": "phrase",
+    "target": "Czy jest tu w pobliżu apteka?",
+    "base": ["Is there a pharmacy near here?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.where-can-i-charge-my-phone",
+    "kind": "phrase",
+    "target": "Gdzie mogę naładować telefon?",
+    "base": ["Where can I charge my phone?"],
+    "tier": 2
   }
 ]

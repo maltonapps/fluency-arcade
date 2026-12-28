@@ -1474,5 +1474,53 @@
   {
     "itemId": "必ず.certainly",
     "note": "必ず is without fail, a firm promise; きっと is surely, a hope or guess."
+  },
+  {
+    "itemId": "記事.article-news",
+    "note": "記事 is a news or web article; a scholarly paper is 論文."
+  },
+  {
+    "itemId": "曲がる.to-turn-a-corner",
+    "note": "曲がる turns at a corner or bends by itself; 曲げる is to bend something."
+  },
+  {
+    "itemId": "転ぶ.to-fall-down-trip",
+    "note": "転ぶ is to fall over on level ground; 落ちる is to fall from a height."
+  },
+  {
+    "itemId": "任せる.to-entrust",
+    "note": "任せる leaves a job to someone: 友達に任せる. 頼む is to ask for a favour."
+  },
+  {
+    "itemId": "諦める.to-give-up",
+    "note": "諦める is to give up on a goal: 夢を諦める. 止める is to stop doing something."
+  },
+  {
+    "itemId": "過ぎる.to-pass-time",
+    "note": "過ぎる after a verb stem means too much: 食べ過ぎる is to eat too much."
+  },
+  {
+    "itemId": "塗る.to-paint",
+    "note": "塗る spreads paint or butter over a surface: パンにバターを塗る."
+  },
+  {
+    "itemId": "間に合う.to-be-in-time",
+    "note": "間に合う is to make it in time: 電車に間に合う. 遅れる is to be late."
+  },
+  {
+    "itemId": "伺う.to-visit-humble",
+    "note": "伺う is humble for visiting or asking: 明日伺います. Use it for your own acts."
+  },
+  {
+    "itemId": "沸かす.to-boil-water",
+    "note": "沸かす is to bring water to the boil; the water itself is 沸く."
+  },
+  {
+    "itemId": "懐かしい.nostalgic",
+    "note": "懐かしい is a happy longing for the past: 懐かしい歌."
+  },
+  {
+    "itemId": "やっと.at-last",
+    "note": "やっと is finally after a long wait; ついに is finally, a big event reached."
   }
 ]

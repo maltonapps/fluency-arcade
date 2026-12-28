@@ -14039,5 +14039,247 @@
     "base": ["lazy"],
     "tier": 2,
     "topics": ["people"]
+  },
+  {
+    "id": "rühren.to-stir",
+    "kind": "word",
+    "target": "rühren",
+    "base": ["to stir"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "verb"
+  },
+  {
+    "id": "schälen.to-peel",
+    "kind": "word",
+    "target": "schälen",
+    "base": ["to peel"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "verb"
+  },
+  {
+    "id": "die-bohne.bean",
+    "kind": "word",
+    "target": "die Bohne",
+    "base": ["bean"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "die-zitrone.lemon",
+    "kind": "word",
+    "target": "die Zitrone",
+    "base": ["lemon"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "die-wurst.sausage",
+    "kind": "word",
+    "target": "die Wurst",
+    "base": ["sausage"],
+    "tier": 1,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "salzig.salty",
+    "kind": "word",
+    "target": "salzig",
+    "base": ["salty"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "adjective"
+  },
+  {
+    "id": "roh.raw",
+    "kind": "word",
+    "target": "roh",
+    "base": ["raw"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "adjective"
+  },
+  {
+    "id": "das-passwort.password",
+    "kind": "word",
+    "target": "das Passwort",
+    "base": ["password"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "der-bildschirm.screen",
+    "kind": "word",
+    "target": "der Bildschirm",
+    "base": ["screen (of a device)"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "die-tastatur.keyboard",
+    "kind": "word",
+    "target": "die Tastatur",
+    "base": ["keyboard"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "herunterladen.to-download",
+    "kind": "word",
+    "target": "herunterladen",
+    "base": ["to download"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "verb"
+  },
+  {
+    "id": "der-regenbogen.rainbow",
+    "kind": "word",
+    "target": "der Regenbogen",
+    "base": ["rainbow"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "der-hügel.hill",
+    "kind": "word",
+    "target": "der Hügel",
+    "base": ["hill"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "die-höhle.cave",
+    "kind": "word",
+    "target": "die Höhle",
+    "base": ["cave"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "nass.wet",
+    "kind": "word",
+    "target": "nass",
+    "base": ["wet"],
+    "tier": 1,
+    "topics": ["nature"],
+    "wordType": "adjective"
+  },
+  {
+    "id": "der-schauspieler.actor",
+    "kind": "word",
+    "target": "der Schauspieler",
+    "base": ["actor"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "der-zahnarzt.dentist",
+    "kind": "word",
+    "target": "der Zahnarzt",
+    "base": ["dentist"],
+    "tier": 2,
+    "topics": ["work", "body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "der-metzger.butcher",
+    "kind": "word",
+    "target": "der Metzger",
+    "base": ["butcher"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "eifersüchtig.jealous",
+    "kind": "word",
+    "target": "eifersüchtig",
+    "base": ["jealous"],
+    "tier": 2,
+    "topics": ["people"],
+    "wordType": "adjective"
+  },
+  {
+    "id": "der-daumen.thumb",
+    "kind": "word",
+    "target": "der Daumen",
+    "base": ["thumb"],
+    "tier": 2,
+    "topics": ["body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "die-zunge.tongue",
+    "kind": "word",
+    "target": "die Zunge",
+    "base": ["tongue"],
+    "tier": 2,
+    "topics": ["body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "die-zahnbürste.toothbrush",
+    "kind": "word",
+    "target": "die Zahnbürste",
+    "base": ["toothbrush"],
+    "tier": 2,
+    "topics": ["home", "body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "die-sonnenbrille.sunglasses",
+    "kind": "word",
+    "target": "die Sonnenbrille",
+    "base": ["sunglasses"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "lila.purple",
+    "kind": "word",
+    "target": "lila",
+    "base": ["purple"],
+    "tier": 1,
+    "wordType": "adjective"
+  },
+  {
+    "id": "die-straßenbahn.tram",
+    "kind": "word",
+    "target": "die Straßenbahn",
+    "base": ["tram"],
+    "tier": 2,
+    "topics": ["travel", "town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "die-briefmarke.stamp",
+    "kind": "word",
+    "target": "die Briefmarke",
+    "base": ["stamp (postage)"],
+    "tier": 2,
+    "topics": ["town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "die-tankstelle.petrol-station",
+    "kind": "word",
+    "target": "die Tankstelle",
+    "base": ["petrol station"],
+    "tier": 2,
+    "topics": ["travel", "town"],
+    "wordType": "noun"
   }
 ]

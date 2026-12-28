@@ -684,5 +684,26 @@
     "target": "목말라요.",
     "base": ["I'm thirsty."],
     "tier": 1
+  },
+  {
+    "id": "phrase.what-time-do-you-close",
+    "kind": "phrase",
+    "target": "몇 시에 닫아요?",
+    "base": ["What time do you close?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.is-there-a-pharmacy-near-here",
+    "kind": "phrase",
+    "target": "이 근처에 약국이 있어요?",
+    "base": ["Is there a pharmacy near here?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.where-can-i-charge-my-phone",
+    "kind": "phrase",
+    "target": "어디에서 핸드폰을 충전할 수 있어요?",
+    "base": ["Where can I charge my phone?"],
+    "tier": 2
   }
 ]
