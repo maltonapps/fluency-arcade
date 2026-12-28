@@ -489,11 +489,15 @@ A message (a bug, an idea or something else, with a screenshot if the player add
 _Avoid_: Bug report, support ticket
 
 **Account page**:
-The page at `/account` that holds an account's settings: its username with CHANGE, its sign-in methods (each LINKED with UNLINK, or LINK; EMAIL shows only once the account has a password; the last one linked can't be unlinked) and DELETE ACCOUNT. Guests who open it land on the hub.
+The page at `/account` that holds an account's settings: its username with CHANGE, its sign-in methods (each LINKED with UNLINK, or LINK; EMAIL shows only once the account has a password; the last one linked can't be unlinked) and DELETE ACCOUNT. The mobile app's has NOTIFICATIONS (**daily reminder**) and, while premium is on sale, OFFLINE PLAY (**offline play**) too. Guests who open it land on the hub.
 
 **Premium**:
 What an account has while its subscription or free trial has not run out. A cancelled one counts until its paid time ends; a refunded one stops at once. It belongs to the account, so it is the same on the website and in the mobile app, and a guest never has it. It opens daily training after the first, the detailed stats and the premium stories (see **Scene**). Hidden on the live site until it goes on sale (`PREMIUM_ON_SALE`; ADR 0040).
 _Avoid_: Pro, plus, membership; paid account
+
+**Offline play**:
+What **premium** opens in the mobile app (#1472): with OFFLINE PLAY on on the **account page**, the account's progress is saved on that phone, so the app opens without a connection and shows it as last saved. It is saved for one language as the switch is turned on, and for each other as it is chosen, and read again, at most once an hour, as the app comes to the front online. Turning it off, signing out, deleting the account or the end of premium removes it from the phone. The website has none (ADR 0043).
+_Avoid_: Offline mode, download, sync
 
 **Word history**:
 An account's record of every round it played (solo, daily and practice), kept as the round log and item stats. Each recorded game has a mode: solo (or bot, for games against bots before they were removed in #525).
