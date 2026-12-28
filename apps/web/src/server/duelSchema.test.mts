@@ -1,6 +1,7 @@
 /**
  * Unit tests for the duel record the server accepts (ADR 0008): how its
- * answers were given (#1210) may be sent, null or left out by an older app.
+ * answers were given (#1210) and how long ago it ended (#1476) may be sent,
+ * null or left out by an older app.
  *
  *   pnpm test
  */
@@ -52,5 +53,26 @@ describe("duelSchema's answerBy", () => {
   it("refuses a value that isn't one of ANSWER BY's", () => {
     assert.equal(accepts("speak"), false);
     assert.equal(accepts(1), false);
+  });
+});
+
+describe("duelSchema's agoMs", () => {
+  const sent = (agoMs: unknown) =>
+    duelSchema.safeParse({ ...record, agoMs }).success;
+
+  it("accepts a game that just ended, up to one from 90 days ago", () => {
+    assert.equal(sent(0), true);
+    assert.equal(sent(90 * 24 * 60 * 60 * 1000), true);
+  });
+
+  it("accepts null, and a record from an app that doesn't send it", () => {
+    assert.equal(sent(null), true);
+    assert.equal(sent(undefined), true);
+  });
+
+  it("refuses an older game, one still to end, and part of a millisecond", () => {
+    assert.equal(sent(90 * 24 * 60 * 60 * 1000 + 1), false);
+    assert.equal(sent(-1), false);
+    assert.equal(sent(1.5), false);
   });
 });

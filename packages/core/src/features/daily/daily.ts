@@ -131,8 +131,9 @@ export function isDailyRun(
 }
 
 /**
- * The day a valid daily run counts for: only when it was dealt `today` and
- * asked every item, win or lose. A run that crossed midnight is plain history.
+ * The day a valid daily run counts for: only when it was dealt `today`, the
+ * UTC day it ended on, and asked every item, win or lose. A run that crossed
+ * midnight is plain history.
  */
 export function completedDay(
   run: DailyRunCheck & { day: string },
@@ -151,21 +152,29 @@ export interface StreakRow {
   current: number;
 }
 
+/** Whole days from `from` to `to`, negative when `to` is the earlier one. */
+const daysBetween = (from: string, to: string) =>
+  (Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / DAY_MS;
+
 /**
- * The streak after completing `today`: unchanged on a second completion the
- * same day, one more after yesterday, otherwise starting again at 1. The
- * upsert in `src/server/history.ts` does the same in SQL.
+ * The streak after completing `day`: one more the day after the last one, 1
+ * again after a missed day, unchanged on a second completion the same day. A
+ * daily sent late (#1476) can come before the last day: the day just before
+ * the run adds one to it, any other changes nothing. `keepStreak` in the web
+ * app's `src/server/duelWrite.ts` does the same in SQL.
  */
-export function streakAfter(row: StreakRow | null, today: string): number {
+export function streakAfter(row: StreakRow | null, day: string): StreakRow {
   if (!row) {
-    return 1;
+    return { lastDay: day, current: 1 };
   }
 
-  if (row.lastDay === today) {
-    return row.current;
+  const ahead = daysBetween(row.lastDay, day);
+
+  if (ahead > 0) {
+    return { lastDay: day, current: ahead === 1 ? row.current + 1 : 1 };
   }
 
-  return row.lastDay === dayBefore(today) ? row.current + 1 : 1;
+  return ahead === -row.current ? { ...row, current: row.current + 1 } : row;
 }
 
 /** The streak to show on `today`: still alive if completed today or yesterday, else 0. */
