@@ -141,6 +141,32 @@ test("PHRASES keeps the course, Back returns to WORDS", async ({
   await expect(wordRow(page, known.target)).toBeVisible();
 });
 
+test("a scrolled list is where it was after a reload and after coming back from another page", async ({
+  page,
+  signedIn: player,
+}) => {
+  await seedHistory(player.id, [
+    { daysAgo: 2, rounds: WORDS.slice(0, 45).map((word) => wrong(word)) },
+  ]);
+  await openWordbook(page, `${PLAIN}&due=45`);
+  // Past the end of a page that shows each group's first rows only.
+  await page.evaluate(() => {
+    scrollTo(0, 2600);
+  });
+
+  const before = await scrolled(page);
+
+  expect(before).toBeGreaterThan(2000);
+  await page.reload();
+  await wordbookReady(page);
+  expect(await scrolled(page)).toBe(before);
+
+  await page.goto(`/wordbook/progress?course=${PACK}`);
+  await page.goBack();
+  await wordbookReady(page);
+  expect(await scrolled(page)).toBe(before);
+});
+
 test("PRACTISE opens the game app's study mode on the due words, and the other links go where their pages are", async ({
   page,
   signedIn: player,

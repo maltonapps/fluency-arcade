@@ -8,6 +8,7 @@ import { homeUrl } from "../features/account/gameApp";
 import { INTERFACE_TEXT } from "../features/account/InterfaceText";
 import { orLost } from "../features/account/lostConnection";
 import { NoPlayer } from "../features/account/NoPlayer";
+import { PageFailed } from "../features/account/PageFailed";
 import { useLastRead } from "../features/account/useLastRead";
 import { type Frame, readVisit } from "../features/account/visit";
 import { WordbookPage } from "../features/wordbook/WordbookPage";
@@ -23,7 +24,11 @@ import w from "@fluency-arcade/web-ui/features/wordbook/wordbook.module.css";
 /** The page runs in the browser too (`root.tsx`). */
 export const handle = { scripts: true };
 
-/** The signed-in player's Wordbook (`/wordbook`), read from the API as them. */
+/**
+ * The signed-in player's Wordbook (`/wordbook`), read from the API as them.
+ * It waits for the list: React Router puts the scroll back once, as the
+ * document arrives, and a skeleton is shorter than the list it stands for.
+ */
 export async function loader({ request }: Route.LoaderArgs) {
   const { page, text, headers, frame } = await readVisit(
     request,
@@ -37,7 +42,7 @@ export async function loader({ request }: Route.LoaderArgs) {
       ...frame,
       title: `${text.wordbook.pageTitle} · ${GAME_NAME}`,
       siteUrl: env.SITE_URL,
-      reading: page,
+      book: await page,
     },
     { headers },
   );
@@ -74,10 +79,10 @@ function Screen({
   asked,
   visitor,
   siteUrl,
-  reading,
+  book,
 }: Frame & {
   siteUrl: string;
-  reading: Promise<WordbookData | "failed"> | null;
+  book: WordbookData | "failed" | null;
 }) {
   const t = useTranslations();
 
@@ -91,13 +96,9 @@ function Screen({
     >
       <main className={w.body}>
         <NoPlayer visitor={visitor} app={app} />
-        {reading && (
-          <WordbookPage
-            reading={reading}
-            app={app}
-            siteUrl={siteUrl}
-            asked={asked}
-          />
+        {book === "failed" && <PageFailed />}
+        {book && book !== "failed" && (
+          <WordbookPage data={book} app={app} siteUrl={siteUrl} asked={asked} />
         )}
       </main>
     </AccountScreen>
