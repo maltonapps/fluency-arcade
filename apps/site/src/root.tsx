@@ -47,7 +47,7 @@ export const links: LinksFunction = () => [
 
 /** The language the shown route's loader, or its layout's, names (`lang`); the default one on an error page. */
 function usePageLang(): InterfaceLang {
-  for (const { loaderData } of useMatches().reverse()) {
+  for (const { loaderData } of useMatches().toReversed()) {
     if (
       typeof loaderData === "object" &&
       loaderData !== null &&
