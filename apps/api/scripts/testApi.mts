@@ -8,8 +8,10 @@
  *   pnpm test:api
  *   pnpm test:api tests/saves.test.mts
  */
-import { type ChildProcess, spawn, spawnSync } from "node:child_process";
+import { type ChildProcess, spawn } from "node:child_process";
+import { once } from "node:events";
 import { mkdtempSync, openSync, readFileSync, writeFileSync } from "node:fs";
+import { connect } from "node:net";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
@@ -47,25 +49,71 @@ const logs = mkdtempSync(join(tmpdir(), "api-checks-"));
 const API_LOG = join(logs, "api.log");
 const SITE_LOG = join(logs, "site.log");
 
-/** Starts a server in a process group of its own, as each starts others that must stop with it. */
-function serve(
+const running = new Set<ChildProcess>();
+
+/** Starts a command in a process group of its own, as it may start others that must stop with it. */
+function start(
   cwd: string,
   args: string[],
-  { log, env }: { log: string; env: NodeJS.Dict<string> },
+  { log, env }: { log?: string; env?: NodeJS.Dict<string> } = {},
 ) {
-  const output = openSync(log, "a");
-
-  return spawn("pnpm", ["exec", ...args], {
+  const output = log ? openSync(log, "a") : "inherit";
+  const child = spawn("pnpm", ["exec", ...args], {
     cwd,
     env: { ...process.env, ...env },
     stdio: ["ignore", output, output],
     detached: true,
   });
+
+  running.add(child);
+  child.once("exit", () => running.delete(child));
+
+  return child;
 }
 
-function stop(server: ChildProcess) {
-  if (server.pid && server.exitCode === null) {
-    process.kill(-server.pid);
+/** Runs a command to its end, and returns its exit code. */
+async function run(cwd: string, args: string[], env: NodeJS.Dict<string> = {}) {
+  const [code] = (await once(start(cwd, args, { env }), "exit")) as unknown[];
+
+  return typeof code === "number" ? code : 1;
+}
+
+/** Stops whatever still runs, and removes the database. */
+function cleanUp() {
+  for (const { pid } of running) {
+    if (pid) {
+      process.kill(-pid);
+    }
+  }
+
+  running.clear();
+  compose(COMPOSE_FILE, ["down", "--volumes"]);
+}
+
+// Each command is in a group of its own, so Ctrl-C reaches only this script.
+for (const [signal, code] of [
+  ["SIGINT", 130],
+  ["SIGTERM", 143],
+] as const) {
+  process.once(signal, () => {
+    cleanUp();
+    process.exit(code);
+  });
+}
+
+/** Whether something already listens at `url`: it would answer the checks in place of the server they mean. */
+async function isTaken(url: string) {
+  const socket = connect(Number(new URL(url).port), "localhost");
+
+  try {
+    await once(socket, "connect");
+
+    return true;
+  } catch {
+    // Refused: the port is free.
+    return false;
+  } finally {
+    socket.destroy();
   }
 }
 
@@ -100,7 +148,7 @@ function startApi() {
       .join(""),
   );
 
-  return serve(
+  return start(
     ROOT,
     [
       "wrangler",
@@ -110,51 +158,45 @@ function startApi() {
       `--env-file=${settings}`,
       "--show-interactive-dev-session=false",
     ],
-    { log: API_LOG, env: {} },
+    { log: API_LOG },
   );
 }
 
 const startSite = () =>
-  serve(WEB, ["next", "start", `--port=${new URL(SITE_URL).port}`], {
+  start(WEB, ["next", "start", `--port=${new URL(SITE_URL).port}`], {
     log: SITE_LOG,
     env: { ...SETTINGS, BETTER_AUTH_URL: SITE_URL },
   });
-
-const run = (command: string, args: string[], cwd: string, env = {}) =>
-  spawnSync(command, args, {
-    stdio: "inherit",
-    cwd,
-    env: { ...process.env, ...env },
-  }).status ?? 1;
 
 async function check() {
   await waitForDatabase(TEST_DATABASE_URL);
   await migrateLocal(TEST_DATABASE_URL);
 
-  if (run("pnpm", ["exec", "next", "build"], WEB, SETTINGS) !== 0) {
+  if ((await run(WEB, ["next", "build"], SETTINGS)) !== 0) {
     return 1;
   }
 
   const api = startApi();
   const site = startSite();
 
-  try {
-    await Promise.all([
-      started(api, API_URL, API_LOG),
-      started(site, SITE_URL, SITE_LOG),
-    ]);
+  await Promise.all([
+    started(api, API_URL, API_LOG),
+    started(site, SITE_URL, SITE_LOG),
+  ]);
 
-    const files = process.argv.slice(2);
+  const files = process.argv.slice(2);
 
-    return run(
-      "node",
-      ["--test", ...(files.length ? files : ["tests/*.test.mts"])],
-      ROOT,
-      { API_URL, API_LOG, SITE_URL, SITE_LOG },
-    );
-  } finally {
-    stop(api);
-    stop(site);
+  return run(
+    ROOT,
+    ["node", "--test", ...(files.length ? files : ["tests/*.test.mts"])],
+    { API_URL, API_LOG, SITE_URL, SITE_LOG },
+  );
+}
+
+for (const url of [API_URL, SITE_URL]) {
+  if (await isTaken(url)) {
+    console.error(`✗ Something already runs at ${url}: stop it first.`);
+    process.exit(1);
   }
 }
 
@@ -168,7 +210,7 @@ let code = 1;
 try {
   code = await check();
 } finally {
-  compose(COMPOSE_FILE, ["down", "--volumes"]);
+  cleanUp();
 }
 
 if (code !== 0) {
