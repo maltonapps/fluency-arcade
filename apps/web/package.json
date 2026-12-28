@@ -17,6 +17,8 @@
     "credits:libraries": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/libraryCredits.mts",
     "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test \"src/**/*.test.mts\" \"scripts/**/*.test.mts\"",
     "test:e2e": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/testE2e.mts",
+    "db:up": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/dbUp.mts",
+    "db:down": "docker compose -f compose.yml down",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/dbMigrate.mts",
     "db:migrate:prod": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/dbMigrateProd.mts",

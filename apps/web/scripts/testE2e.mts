@@ -9,50 +9,17 @@
  */
 import { spawnSync } from "node:child_process";
 import { join } from "node:path";
-import { setTimeout as sleep } from "node:timers/promises";
 
-import { neon, neonConfig } from "@neondatabase/serverless";
-import { drizzle } from "drizzle-orm/neon-http";
-import { migrate } from "drizzle-orm/neon-http/migrator";
-
-import {
-  localProxyEndpoint,
-  TEST_DATABASE_URL,
-} from "../src/server/localProxy.ts";
+import { TEST_DATABASE_URL } from "../src/server/localProxy.ts";
+import { compose, migrateLocal, waitForDatabase } from "./localDatabase.mts";
 
 const ROOT = join(import.meta.dirname, "..");
-const COMPOSE = ["compose", "-f", join(ROOT, "e2e", "compose.yml")];
-
-/** How long the proxy may take to answer after its container starts. */
-const PROXY_WAIT_MS = 30_000;
+const COMPOSE_FILE = "e2e/compose.yml";
 
 const run = (command: string, args: string[]) =>
   spawnSync(command, args, { stdio: "inherit", cwd: ROOT }).status ?? 1;
 
-/** Waits for the proxy to answer, then applies every migration. */
-async function migrateTestDatabase() {
-  neonConfig.fetchEndpoint = localProxyEndpoint(TEST_DATABASE_URL) ?? "";
-  const sql = neon(TEST_DATABASE_URL);
-  const giveUpAt = Date.now() + PROXY_WAIT_MS;
-
-  for (;;) {
-    try {
-      await sql`SELECT 1`;
-      break;
-    } catch (error) {
-      if (Date.now() > giveUpAt) {
-        throw error;
-      }
-
-      await sleep(500);
-    }
-  }
-
-  await migrate(drizzle(sql), { migrationsFolder: join(ROOT, "drizzle") });
-  console.log("Migrated the test database");
-}
-
-if (run("docker", [...COMPOSE, "up", "--detach", "--wait"]) !== 0) {
+if (compose(COMPOSE_FILE, ["up", "--detach", "--wait"]) !== 0) {
   console.error("✗ The test database didn't start: is Docker running?");
   process.exit(1);
 }
@@ -60,10 +27,12 @@ if (run("docker", [...COMPOSE, "up", "--detach", "--wait"]) !== 0) {
 let code = 1;
 
 try {
-  await migrateTestDatabase();
+  await waitForDatabase(TEST_DATABASE_URL);
+  await migrateLocal(TEST_DATABASE_URL);
+  console.log("Migrated the test database");
   code = run("pnpm", ["exec", "playwright", "test", ...process.argv.slice(2)]);
 } finally {
-  run("docker", [...COMPOSE, "down", "--volumes"]);
+  compose(COMPOSE_FILE, ["down", "--volumes"]);
 }
 
 process.exit(code);
