@@ -15,6 +15,12 @@ const HALF_REST = 8 + 6 + 29;
 /** The pixel font's letter spacing on a card, as a part of its size. */
 export const NAME_TRACK = 0.118;
 
+/** The least a row of an upright hub is, with room for its picture: a shorter window scrolls. */
+export const MIN_ROW = 112;
+
+/** Left free beside the longest name: one exactly as wide as its card can be cut off by a rounding. */
+const ROUNDING = 1;
+
 const clamp = (least: number, value: number, most: number) =>
   Math.max(least, Math.min(value, most));
 
@@ -49,7 +55,7 @@ export function hubSizes({
 
   if (upright) {
     // Four rows; DAILY and TRAINING share one, as LESSONS and WORDBOOK do.
-    const row = Math.min(200, (room - 3 * 30) / 4);
+    const row = clamp(MIN_ROW, (room - 3 * 30) / 4, 200);
     const padding = clamp(14 / s, (0.1 * height - 88) / s, 22);
     const tall = row - 2 * padding - HALF_REST;
 
@@ -59,7 +65,7 @@ export function hubSizes({
       name: 28,
       half: {
         icon: Math.min(72, (tall * 7) / 6),
-        name: Math.min(24, (inside / 2 - 64) / longest),
+        name: Math.min(24, ((inside - 10 - 24) / 2 - 52 - ROUNDING) / longest),
         padding,
         gap: 24,
       },
@@ -68,6 +74,7 @@ export function hubSizes({
 
   // A quarter of the hub less its gaps, the padding and the border.
   const card = (inside - 10 - 3 * 30) / 4 - 52;
+  const fits = (card - ROUNDING) / longest;
   const padding = clamp(6 / s, (0.1 * height - 48) / s, 20);
   const gap = clamp(14 / s, (0.1 * height - 40) / s, 28);
   const tall = (Math.min(520, room) - gap) / 2 - 2 * padding - HALF_REST;
@@ -79,10 +86,10 @@ export function hubSizes({
       card * 0.75,
       Math.max(32 / s, (0.88 * height - 437) / s),
     ),
-    name: Math.min(27.2, card * Math.min(0.17, 1 / longest)),
+    name: Math.min(27.2, card * 0.17, fits),
     half: {
       icon: Math.min(66, card * 0.4, (tall * 7) / 6),
-      name: Math.min(24, card * Math.min(0.15, 1 / longest)),
+      name: Math.min(24, card * 0.15, fits),
       padding,
       gap,
     },

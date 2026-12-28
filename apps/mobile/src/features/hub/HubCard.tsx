@@ -35,8 +35,14 @@ export function HubCard({
   shadow = edge,
   light = false,
   dim = false,
+  across,
   ...shell
-}: CardProps & { shadow?: string; light?: boolean }) {
+}: CardProps & {
+  shadow?: string;
+  light?: boolean;
+  /** How many pixels wide the grid the picture is drawn on is, where it isn't 7 (`CardIcon`). */
+  across?: number;
+}) {
   const sizes = useHubSizes();
   const ink = light ? colors.ink : dim ? colors.line : colors.board;
 
@@ -60,7 +66,9 @@ export function HubCard({
             wideShadow(10, shadow),
           ]}
         >
-          <CardIcon width={sizes.icon}>{icon}</CardIcon>
+          <CardIcon width={sizes.icon} across={across}>
+            {icon}
+          </CardIcon>
           <Text
             numberOfLines={1}
             style={[

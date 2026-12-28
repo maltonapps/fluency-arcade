@@ -21,6 +21,7 @@ import logoBar from "../../../assets/brand/logoBar.png";
 import { HalfHubCard } from "./HalfHubCard";
 import { HubCard } from "./HubCard";
 import { HubPair } from "./HubPair";
+import { MIN_ROW } from "./hubSizes";
 import { type DesktopSizes, useHubSizes } from "./useHubSizes";
 
 /** The ARCADE card's 8 × 8 play arrow, the web app's. */
@@ -36,7 +37,7 @@ const PLAY_ROWS = [
 ] as const;
 
 /** A card per area the app has: STORY, ARCADE, DAILY (with TRAINING beside it, `DailyCards`), then LESSONS and WORDBOOK as a pair of half-size cards (#1416, round 79). */
-function Cards({ packId, playPx }: { packId: string; playPx: number }) {
+function Cards({ packId }: { packId: string }) {
   const t = useTranslations();
   const router = useRouter();
 
@@ -44,7 +45,8 @@ function Cards({ packId, playPx }: { packId: string; playPx: number }) {
     <>
       <StoryHubCard packId={packId} />
       <HubCard
-        icon={<PixelArt rows={PLAY_ROWS} px={playPx} color={colors.ink} />}
+        icon={<PixelArt rows={PLAY_ROWS} px={6} color={colors.ink} />}
+        across={8}
         name={t("nav.arcade")}
         edge={colors.accent}
         light
@@ -117,8 +119,7 @@ function WideHub({ packId, sizes }: { packId: string; sizes: DesktopSizes }) {
           accessibilityLabel={t("nav.areasLabel")}
           style={[styles.cards, rows && styles.cardRows]}
         >
-          {/* The website's play arrow is on a grid of 8 pixels, where the other pictures have 7. */}
-          <Cards packId={packId} playPx={5.25} />
+          <Cards packId={packId} />
         </View>
         <LegalLinks />
       </WideScroll>
@@ -150,7 +151,7 @@ export function Hub({ packId }: { packId: string }) {
             <AccountCorner />
           </View>
           <ScrollView contentContainerStyle={styles.content}>
-            <Cards packId={packId} playPx={6} />
+            <Cards packId={packId} />
           </ScrollView>
         </>
       )}
@@ -196,6 +197,7 @@ const styles = StyleSheet.create({
     paddingBottom: 10,
   },
   cardRows: {
+    minHeight: 4 * MIN_ROW + 3 * 30 + 10,
     flexDirection: "column",
     justifyContent: "center",
     maxHeight: "none",
