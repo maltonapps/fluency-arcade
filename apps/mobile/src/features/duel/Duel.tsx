@@ -147,6 +147,7 @@ function DuelOver({
       {dance && <DanceScene state={state} />}
       <GameOverPanel
         state={state}
+        from={state.minigame}
         pack={pack}
         onStart={onStart}
         onRetrySave={onRetrySave}

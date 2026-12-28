@@ -5,6 +5,7 @@ import { colors } from "@/theme/theme";
 
 import danceOff from "../../../assets/brand/arcade/dance-off.png";
 import numbers from "../../../assets/brand/arcade/numbers.png";
+import roadSigns from "../../../assets/brand/arcade/road-signs.png";
 import typingRace from "../../../assets/brand/arcade/typing-race.png";
 import wordbies from "../../../assets/brand/arcade/wordbies.png";
 import { TILE, type TileSizes } from "./tileSizes";
@@ -19,6 +20,7 @@ const ART = {
   "typing-race": typingRace,
   listening: danceOff,
   numbers,
+  "road-signs": roadSigns,
 } satisfies Record<AppArcadeGame, number>;
 
 /**

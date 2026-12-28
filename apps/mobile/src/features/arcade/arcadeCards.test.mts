@@ -16,8 +16,9 @@ const t = ((key: string, values?: object) =>
   values ? `${key} ${JSON.stringify(values)}` : key) as Translator;
 
 describe("arcadeRoute", () => {
-  it("opens a Wordbies run, or the minigame's ready screen", () => {
+  it("opens a game's own route, or the minigame's ready screen", () => {
     assert.equal(arcadeRoute("wordbies"), "/wordbies");
+    assert.equal(arcadeRoute("road-signs"), "/road-signs");
     assert.equal(arcadeRoute("typing-race"), "/play/typing-race");
     assert.equal(arcadeRoute("listening"), "/play/listening");
     assert.equal(arcadeRoute("numbers"), "/play/numbers");
@@ -40,6 +41,13 @@ describe("cardText", () => {
     assert.deepEqual(cardText(t, "numbers"), [
       "modes.numbers",
       "arcadePage.lines.numbers",
+    ]);
+  });
+
+  it("names Road signs' card, with the web's line (#1452)", () => {
+    assert.deepEqual(cardText(t, "road-signs"), [
+      "roadSigns.title",
+      "arcadePage.lines.road-signs",
     ]);
   });
 

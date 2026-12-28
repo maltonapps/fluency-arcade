@@ -3,6 +3,7 @@ import {
   type SavedGame,
   toldBest,
 } from "@fluency-arcade/core/features/duel/gameSave";
+import type { MissedFrom } from "@fluency-arcade/core/features/study/missedLink";
 import { missedStudyIds } from "@fluency-arcade/core/features/study/studySets";
 import { type DuelState, missesOf } from "@fluency-arcade/core/game/duel";
 import type { MinigameId } from "@fluency-arcade/core/game/minigames/shared/ids";
@@ -39,6 +40,7 @@ const missedItems = (pack: LanguagePack, misses: ReturnType<typeof missesOf>) =>
  */
 export function GameOverPanel({
   state,
+  from,
   pack,
   onStart,
   onRetrySave,
@@ -51,6 +53,8 @@ export function GameOverPanel({
 }: {
   state: Pick<DuelState, "startedAt" | "rounds" | "score" | "practice"> &
     SavedGame & { minigame: MinigameId };
+  /** The game played, as STUDY MISSED names it: a run kept as another minigame's (Road signs) is its own. */
+  from: MissedFrom;
   pack: LanguagePack;
   onStart: () => void;
   /** TRY AGAIN, when the game wasn't saved. */
@@ -102,10 +106,7 @@ export function GameOverPanel({
         )}
         {detail != null && <Text style={styles.detail}>{detail}</Text>}
         <Phrase pack={pack} />
-        <GameOverStart
-          missed={{ itemIds, from: state.minigame }}
-          onStart={onStart}
-        />
+        <GameOverStart missed={{ itemIds, from }} onStart={onStart} />
       </View>
       {nudge}
       {!isUnsaved(state) && (

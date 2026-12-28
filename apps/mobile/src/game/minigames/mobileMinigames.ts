@@ -63,6 +63,7 @@ export const APP_ARCADE_GAMES = [
   "typing-race",
   "listening",
   "numbers",
+  "road-signs",
 ] as const satisfies readonly ArcadeGame[];
 
 export type AppArcadeGame = (typeof APP_ARCADE_GAMES)[number];
@@ -70,10 +71,11 @@ export type AppArcadeGame = (typeof APP_ARCADE_GAMES)[number];
 /**
  * Whether a game's ARCADE card is dimmed, opening nothing: Listening or
  * Ticket office with no voice on the device that `speaks` the language, or a minigame the
- * pack has nothing for. Wordbies plays any pack's words.
+ * pack has nothing for. A game that isn't a minigame (Wordbies, Road signs)
+ * plays any pack's words.
  */
 export const arcadeCardOff = (
   game: AppArcadeGame,
   pack: LanguagePack,
   speaks: boolean,
-): boolean => game !== "wordbies" && !minigamesFor(pack, speaks).includes(game);
+): boolean => isMinigameId(game) && !minigamesFor(pack, speaks).includes(game);
