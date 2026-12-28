@@ -14,6 +14,10 @@ import { gameOverGet } from "../features/coach/server/gameOverGet.ts";
 import { dailyGet } from "../features/daily/server/dailyGet.ts";
 import { duelsGet } from "../features/duel/server/duelsGet.ts";
 import { duelsPost } from "../features/duel/server/duelsPost.ts";
+import {
+  lessonsGet,
+  lessonsPost,
+} from "../features/lessons/server/lessonsRoute.ts";
 import { premiumGet } from "../features/premium/server/premiumGet.ts";
 import {
   breakdownGet,
@@ -54,6 +58,8 @@ const ROUTES: Record<string, (asked: Asked) => Handler> = {
   dailyGet: (a) => dailyGet({ ...a, isPackId, readDailyStatus: never }),
   duelsGet: (a) => duelsGet({ ...a, hasPlayed: never }),
   duelsPost: (a) => duelsPost({ ...a, writeDuel: never }),
+  lessonsGet: (a) => lessonsGet({ ...a, isPackId, readLessonsDone: never }),
+  lessonsPost: (a) => lessonsPost({ ...a, isPackId, writeLessonsDone: never }),
   premiumGet: (a) => premiumGet({ ...a, readPremium: never }),
   progressGet: (a) =>
     progressGet({ ...a, readStatsLock: never, readAppProgress: never }),
