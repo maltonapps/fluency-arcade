@@ -20,6 +20,7 @@ import {
   interfaceLangInfo,
 } from "@fluency-arcade/core/i18n/interfaceLangs";
 import { FONT_CREDITS } from "@fluency-arcade/web-ui/features/legal/creditLists.ts";
+import type { LibraryCredit } from "@fluency-arcade/web-ui/features/legal/credits.ts";
 import { learnGamePaths } from "@fluency-arcade/web-ui/features/learn/learnGamePage.ts";
 import {
   type LearnCourse,
@@ -39,7 +40,7 @@ const libraries = JSON.parse(
     join(import.meta.dirname, "../src/features/legal/libraryCredits.json"),
     "utf8",
   ),
-) as { name: string }[];
+) as LibraryCredit[];
 
 const legalPaths = ["/privacy", "/terms", "/credits"];
 const paths = [...learnPaths(), ...(await learnGamePaths())];
@@ -106,22 +107,22 @@ const todaysTags = (path: string, lang: string) =>
     tag.replace("/opengraph-image", `/share/${lang}.png`),
   );
 
-/** A Credits page's words without its library list, and the list. */
-function splitLibraries(said: string[]) {
-  const start = said.indexOf(en.legal.creditsLibraries) + 1;
-  const end = said.indexOf(en.legal.creditsFonts);
+/** A Credits page without its library list, and the list. */
+function splitLibraries(html: string) {
+  const start = html.indexOf(`<h2>${en.legal.creditsLibraries}</h2>`);
+  const end = html.indexOf(`<h2>${en.legal.creditsFonts}</h2>`);
 
   assert.ok(start > 0 && end > start);
 
   return {
-    rest: [...said.slice(0, start), ...said.slice(end)],
-    listed: said.slice(start, end),
+    rest: html.slice(0, start) + html.slice(end),
+    listed: html.slice(start, end),
   };
 }
 
 /** Today's page as the live site says it: without its sound button, and without premium until it is on sale (a local build shows it). */
-const todaysLegalWords = (path: string) =>
-  words(todaysPage(path))
+const todaysLegalWords = (html: string) =>
+  words(html)
     .filter((line) => line !== `[${en.sound.buttonAria}]`)
     .map((line) =>
       PREMIUM_ON_SALE
@@ -142,35 +143,48 @@ describe("the built legal pages", () => {
 
   it("says what today's says, the Credits' libraries aside", () => {
     for (const path of ["/privacy", "/terms"]) {
-      const today = todaysLegalWords(path);
+      const today = todaysLegalWords(todaysPage(path));
 
       assert.ok(today.length > 30, path);
       assert.deepEqual(words(newPage(path)), today, path);
     }
 
     assert.deepEqual(
-      splitLibraries(words(newPage("/credits"))).rest,
-      splitLibraries(todaysLegalWords("/credits")).rest,
+      words(splitLibraries(newPage("/credits")).rest),
+      todaysLegalWords(splitLibraries(todaysPage("/credits")).rest),
     );
   });
 
-  it("credits its own libraries, and every font", () => {
-    const said = words(newPage("/credits"));
-    const { listed } = splitLibraries(said);
+  it("credits its own libraries, each with its address and licence, and every font", () => {
+    const html = newPage("/credits");
+    const said = words(html);
 
-    for (const { name } of libraries) {
-      assert.ok(listed.includes(name), name);
-    }
+    assert.ok(libraries.length > 0);
+    assert.deepEqual(
+      [...splitLibraries(html).listed.matchAll(/<li>(.*?)<\/li>/g)].map(
+        ([, credit]) => credit,
+      ),
+      libraries.map(({ name, url, licence }) =>
+        url
+          ? `<a href="${url}">${name}</a> (${licence})`
+          : `${name} (${licence})`,
+      ),
+    );
 
     for (const { family } of FONT_CREDITS) {
       assert.ok(said.includes(family), family);
     }
   });
 
-  it("links where today's do", () => {
+  it("links where today's do, the Credits' libraries aside", () => {
     for (const path of ["/privacy", "/terms"]) {
       assert.deepEqual(links(newPage(path)), links(todaysPage(path)), path);
     }
+
+    assert.deepEqual(
+      links(splitLibraries(newPage("/credits")).rest),
+      links(splitLibraries(todaysPage("/credits")).rest),
+    );
   });
 
   it("keeps the section the app stores link to", () => {
