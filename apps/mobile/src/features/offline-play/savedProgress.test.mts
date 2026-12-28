@@ -326,9 +326,11 @@ describe("turning OFFLINE PLAY on", () => {
     const storage = phone();
     const saved = savedProgress(newClient(), storage, "a1", false);
     const saving = saved.save(() => new Promise((r) => setTimeout(r, 5)));
+    // Listening before the wait: on a busy machine the save fails during it.
+    const failed = assert.rejects(saving);
 
     await saved.forget();
-    await assert.rejects(saving);
+    await failed;
     assert.equal(storage.kept.size, 0);
   });
 });
