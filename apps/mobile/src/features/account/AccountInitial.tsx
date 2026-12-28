@@ -20,6 +20,7 @@ export function AccountInitial({
 
 const styles = StyleSheet.create({
   initial: {
+    flexShrink: 0,
     width: 28,
     height: 28,
     fontFamily: fonts.pixelBold,
