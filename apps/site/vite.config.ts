@@ -7,8 +7,9 @@ import { defineConfig, type Plugin } from "vite";
 const operatorSet: Plugin = {
   name: "operator-set",
   apply: "build",
-  configResolved: ({ env }) => {
-    operatorFrom(env, true);
+  // Not when the config loads: `react-router typegen` and knip load it as a build too.
+  buildStart() {
+    operatorFrom(this.environment.config.env, true);
   },
 };
 
