@@ -1,7 +1,9 @@
-import { premiumOnSale } from "../../premium/server/data/premium";
-
 /** Everything an account keeps, table by table (`src/server/schema.ts`). */
-export function AccountDataSection() {
+export function AccountDataSection({
+  premiumShown,
+}: {
+  premiumShown: boolean;
+}) {
   return (
     <>
       <h2>What we keep when you sign in</h2>
@@ -33,7 +35,7 @@ export function AccountDataSection() {
           <strong>Your game data:</strong> your best score for each language and
           minigame; your daily challenge streak; each word lesson you finish
           (language, topic, lesson number and when we added it);{" "}
-          {premiumOnSale() &&
+          {premiumShown &&
             "each daily training you start (its day, its words and which you got right); "}
           each game you finish or leave part-way (language, minigame, direction,
           whether you played alone or in story mode and, for a story game, which

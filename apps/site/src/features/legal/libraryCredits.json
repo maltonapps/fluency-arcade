@@ -1,0 +1,202 @@
+[
+  {
+    "name": "@better-auth/expo",
+    "licence": "MIT",
+    "url": "https://www.better-auth.com/docs/integrations/expo"
+  },
+  {
+    "name": "@expo-google-fonts/pixelify-sans",
+    "licence": "MIT AND OFL-1.1",
+    "url": "https://github.com/expo/google-fonts/tree/master/font-packages/pixelify-sans#readme"
+  },
+  {
+    "name": "@formatjs/intl-pluralrules",
+    "licence": "MIT",
+    "url": "https://github.com/formatjs/formatjs"
+  },
+  {
+    "name": "@react-native-async-storage/async-storage",
+    "licence": "MIT",
+    "url": "https://github.com/react-native-async-storage/async-storage#readme"
+  },
+  {
+    "name": "@react-native-community/slider",
+    "licence": "MIT",
+    "url": "https://github.com/callstack/react-native-slider#readme"
+  },
+  {
+    "name": "@react-native-google-signin/google-signin",
+    "licence": "MIT",
+    "url": "https://github.com/react-native-google-signin/google-signin#readme"
+  },
+  {
+    "name": "@sentry/react-native",
+    "licence": "MIT",
+    "url": "https://github.com/getsentry/sentry-react-native"
+  },
+  {
+    "name": "@tanstack/query-async-storage-persister",
+    "licence": "MIT",
+    "url": "https://tanstack.com/query"
+  },
+  {
+    "name": "@tanstack/react-query",
+    "licence": "MIT",
+    "url": "https://tanstack.com/query"
+  },
+  {
+    "name": "@tanstack/react-query-persist-client",
+    "licence": "MIT",
+    "url": "https://tanstack.com/query"
+  },
+  {
+    "name": "better-auth",
+    "licence": "MIT",
+    "url": "https://better-auth.com"
+  },
+  {
+    "name": "expo",
+    "licence": "MIT",
+    "url": "https://github.com/expo/expo/tree/main/packages/expo"
+  },
+  {
+    "name": "expo-apple-authentication",
+    "licence": "MIT",
+    "url": "https://docs.expo.dev/versions/latest/sdk/apple-authentication/"
+  },
+  {
+    "name": "expo-audio",
+    "licence": "MIT",
+    "url": "https://docs.expo.dev/versions/latest/sdk/audio/"
+  },
+  {
+    "name": "expo-constants",
+    "licence": "MIT",
+    "url": "https://docs.expo.dev/versions/latest/sdk/constants/"
+  },
+  {
+    "name": "expo-crypto",
+    "licence": "MIT",
+    "url": "https://docs.expo.dev/versions/latest/sdk/crypto/"
+  },
+  {
+    "name": "expo-font",
+    "licence": "MIT",
+    "url": "https://docs.expo.dev/versions/latest/sdk/font/"
+  },
+  {
+    "name": "expo-linking",
+    "licence": "MIT",
+    "url": "https://docs.expo.dev/versions/latest/sdk/linking"
+  },
+  {
+    "name": "expo-localization",
+    "licence": "MIT",
+    "url": "https://docs.expo.dev/versions/latest/sdk/localization/"
+  },
+  {
+    "name": "expo-network",
+    "licence": "MIT",
+    "url": "https://docs.expo.dev/versions/latest/sdk/network/"
+  },
+  {
+    "name": "expo-notifications",
+    "licence": "MIT",
+    "url": "https://docs.expo.dev/versions/latest/sdk/notifications/"
+  },
+  {
+    "name": "expo-router",
+    "licence": "MIT",
+    "url": "https://docs.expo.dev/routing/introduction/"
+  },
+  {
+    "name": "expo-secure-store",
+    "licence": "MIT",
+    "url": "https://docs.expo.dev/versions/latest/sdk/securestore/"
+  },
+  {
+    "name": "expo-speech",
+    "licence": "MIT",
+    "url": "https://docs.expo.dev/versions/latest/sdk/speech/"
+  },
+  {
+    "name": "expo-splash-screen",
+    "licence": "MIT",
+    "url": "https://docs.expo.dev/versions/latest/sdk/splash-screen/"
+  },
+  {
+    "name": "expo-sqlite",
+    "licence": "MIT",
+    "url": "https://docs.expo.dev/versions/latest/sdk/sqlite/"
+  },
+  {
+    "name": "expo-status-bar",
+    "licence": "MIT",
+    "url": "https://docs.expo.dev/versions/latest/sdk/status-bar/"
+  },
+  {
+    "name": "expo-system-ui",
+    "licence": "MIT",
+    "url": "https://docs.expo.dev/versions/latest/sdk/system-ui"
+  },
+  {
+    "name": "expo-updates",
+    "licence": "MIT",
+    "url": "https://docs.expo.dev/versions/latest/sdk/updates/"
+  },
+  {
+    "name": "expo-web-browser",
+    "licence": "MIT",
+    "url": "https://docs.expo.dev/versions/latest/sdk/webbrowser/"
+  },
+  {
+    "name": "react",
+    "licence": "MIT",
+    "url": "https://react.dev/"
+  },
+  {
+    "name": "react-dom",
+    "licence": "MIT",
+    "url": "https://react.dev/"
+  },
+  {
+    "name": "react-native",
+    "licence": "MIT",
+    "url": "https://reactnative.dev/"
+  },
+  {
+    "name": "react-native-safe-area-context",
+    "licence": "MIT",
+    "url": "https://github.com/AppAndFlow/react-native-safe-area-context#readme"
+  },
+  {
+    "name": "react-native-screens",
+    "licence": "MIT",
+    "url": "https://github.com/software-mansion/react-native-screens#readme"
+  },
+  {
+    "name": "react-native-svg",
+    "licence": "MIT",
+    "url": "https://github.com/software-mansion/react-native-svg"
+  },
+  {
+    "name": "react-router",
+    "licence": "MIT",
+    "url": "https://github.com/remix-run/react-router"
+  },
+  {
+    "name": "ts-fsrs",
+    "licence": "MIT",
+    "url": "https://github.com/open-spaced-repetition/ts-fsrs#readme"
+  },
+  {
+    "name": "use-intl",
+    "licence": "MIT",
+    "url": "https://next-intl.dev"
+  },
+  {
+    "name": "zod",
+    "licence": "MIT",
+    "url": "https://zod.dev"
+  }
+]

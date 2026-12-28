@@ -1,9 +1,10 @@
-import { OperatorMail } from "./OperatorMail";
+import type { Operator } from "../operator.ts";
+import { OperatorMail } from "./OperatorMail.tsx";
 
 const ICO_COMPLAINTS = "https://ico.org.uk/make-a-complaint/";
 
 /** The player's UK GDPR rights and where to complain. */
-export function RightsSection() {
+export function RightsSection({ operator }: { operator: Operator }) {
   return (
     <>
       <h2>Your rights</h2>
@@ -18,9 +19,9 @@ export function RightsSection() {
         <li>stop or limit using it (objection and restriction).</li>
       </ul>
       <p>
-        Email <OperatorMail /> and we will reply within one month. If you are
-        unhappy with how we handle your data, you can complain to the
-        Information Commissioner&apos;s Office (
+        Email <OperatorMail operator={operator} /> and we will reply within one
+        month. If you are unhappy with how we handle your data, you can complain
+        to the Information Commissioner&apos;s Office (
         <a href={ICO_COMPLAINTS}>ico.org.uk</a>).
       </p>
     </>

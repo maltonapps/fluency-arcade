@@ -1,6 +1,5 @@
 /**
- * Credits the packs and `package.json` can't give: every font the app loads
- * (`src/fonts/`), and the licence we use of a dual-licensed library.
+ * Credits the packs and `package.json` can't give: every font the apps load, and the licence we use of a dual-licensed library.
  */
 
 export interface FontCredit {
@@ -13,7 +12,7 @@ export interface FontCredit {
 
 const OFL = "SIL Open Font License 1.1";
 
-/** The pixel font, the words font, then the fill font (`src/fonts/`). */
+/** The pixel font, the words font, then the fill font. */
 export const FONT_CREDITS: readonly FontCredit[] = [
   {
     family: "Pixelify Sans",

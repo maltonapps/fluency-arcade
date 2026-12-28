@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "lint:css": "stylelint \"src/**/*.css\"",
-    "test": "node --test \"src/**/*.test.mts\""
+    "credits:libraries": "node scripts/libraryCredits.mts",
+    "test": "node --test \"src/**/*.test.mts\" \"scripts/*.test.mts\""
   },
   "dependencies": {
     "@fluency-arcade/core": "workspace:*",
@@ -19,6 +20,7 @@
   },
   "devDependencies": {
     "@types/react": "^19",
-    "eslint-plugin-jsx-a11y": "^6.10.2"
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "zod": "^4.6.7"
   }
 }

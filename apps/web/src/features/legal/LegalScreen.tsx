@@ -1,6 +1,7 @@
 import { DEFAULT_PACK_ID } from "@fluency-arcade/core/config/game";
 import { getPackShell } from "@fluency-arcade/core/packs/index";
 import { packVars } from "@fluency-arcade/web-ui/components/packVars.ts";
+import { LegalText } from "@fluency-arcade/web-ui/features/legal/LegalText.tsx";
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 
@@ -38,14 +39,9 @@ export async function LegalScreen({
     <div className={`${styles.page} ${n.menuScale}`} style={packVars(pack)}>
       <div className={n.screen}>
         <AreaBar screen={screen} account={null} />
-        <main className={n.legalText}>
-          {updated && (
-            <p className={n.legalUpdated}>
-              {t("legal.lastUpdated", { date: updated })}
-            </p>
-          )}
+        <LegalText t={t} updated={updated}>
           {children}
-        </main>
+        </LegalText>
       </div>
     </div>
   );

@@ -1,10 +1,9 @@
 import { GAME_NAME } from "@fluency-arcade/core/config/game";
 import type { InterfaceLang } from "@fluency-arcade/core/i18n/interfaceLangs";
 import { coursesFor } from "@fluency-arcade/core/packs/index";
+import { operatorFrom } from "@fluency-arcade/web-ui/features/legal/operator.ts";
 import { seoCopy } from "@fluency-arcade/web-ui/lib/seo.ts";
 import { getLocale, getTranslations } from "next-intl/server";
-
-import { operatorFrom } from "@/features/legal/operator";
 
 import "server-only";
 
@@ -40,4 +39,4 @@ export async function siteCopy(lang?: InterfaceLang) {
 }
 
 /** Who runs the site and how to reach them, as the Privacy Policy and Terms of Service name them. */
-export const OPERATOR = operatorFrom(process.env);
+export const OPERATOR = operatorFrom(process.env, isProductionSite());
