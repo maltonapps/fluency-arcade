@@ -1,6 +1,6 @@
 import type { BreakdownRow as Row } from "@fluency-arcade/core/features/progress-page/breakdown";
 import { percentText } from "@fluency-arcade/core/features/progress-page/figureText";
-import type { ReactNode } from "react";
+import { type ReactNode, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
@@ -93,7 +93,9 @@ function CardHead({
  * it beside RIGHT's change this week and SOLID now with its change, SPEED
  * with five too-slow pips and the share across under them (a grammar
  * row's SOLID, its label, under SPEED), then the small chart. Tapping a
- * played card opens its charts (`children`) under it. While loading
+ * played card opens its charts (`children`) under it, or closes them, and
+ * leaves the other cards as they are, so nothing above it moves (#1484).
+ * While loading
  * (`row` null) the figures are flat blocks and the ring a track; a row
  * never played is a muted card with NOT PLAYED YET that doesn't open, as
  * tall as a played one.
@@ -103,8 +105,6 @@ export function BreakdownRow({
   spoken,
   point,
   row,
-  open,
-  onToggle,
   children,
 }: {
   /** A grammar row's form and meaning each in its own language. */
@@ -115,12 +115,11 @@ export function BreakdownRow({
   point: boolean;
   /** Null while loading. */
   row: Row | null;
-  open: boolean;
-  onToggle: () => void;
   /** The opened card's charts. */
   children: ReactNode;
 }) {
   const t = useTranslations();
+  const [open, setOpen] = useState(false);
   const series = row?.series ?? null;
   const unplayed = row !== null && series === null;
   const notPlayed = t("progressPage.breakdown.notPlayed");
@@ -141,7 +140,7 @@ export function BreakdownRow({
           accessibilityRole="button"
           accessibilityState={{ expanded: open }}
           accessibilityLabel={rowLabel({ ...row, series }, spoken, t)}
-          onPress={onToggle}
+          onPress={() => setOpen(!open)}
           style={styles.head}
         >
           {head}

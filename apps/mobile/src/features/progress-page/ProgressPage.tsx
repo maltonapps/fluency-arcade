@@ -3,7 +3,7 @@ import type { ProgressWindow } from "@fluency-arcade/core/features/progress-page
 import { getPackShell } from "@fluency-arcade/core/packs/index";
 import { useQuery } from "@tanstack/react-query";
 import { Redirect } from "expo-router";
-import { type ReactNode, Suspense } from "react";
+import { type ReactNode, Suspense, useState } from "react";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
@@ -135,6 +135,8 @@ export function ProgressPage({
   const t = useTranslations();
   const { data } = useQuery(progressQuery(packId, window));
   const locked = useStatsLocked(packId, data);
+  // How much of the page shows at once.
+  const [room, setRoom] = useState(0);
 
   if (locked && premium) {
     return <Redirect href="/premium" />;
@@ -142,7 +144,7 @@ export function ProgressPage({
 
   return (
     <Screen>
-      <ScrollView>
+      <ScrollView onLayout={(e) => setRoom(e.nativeEvent.layout.height)}>
         <View style={wordbookStyles.page}>
           <AreaHeader
             title={t("progressPage.title")}
@@ -155,7 +157,10 @@ export function ProgressPage({
             {locked ? (
               <LockedBreakdown packId={packId} />
             ) : (
-              <BreakdownTable packId={packId} window={window} by={by} />
+              // At least the room, so the page is never too short for where it is scrolled when a breakdown with fewer cards shows (#1484).
+              <View style={{ minHeight: room }}>
+                <BreakdownTable packId={packId} window={window} by={by} />
+              </View>
             )}
           </View>
         </View>
