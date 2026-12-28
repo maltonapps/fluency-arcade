@@ -66,11 +66,7 @@ export function Sprite({
   );
 
   return (
-    <View
-      accessibilityElementsHidden
-      importantForAccessibility="no-hide-descendants"
-      style={[{ ...frame, overflow: "hidden" }, style]}
-    >
+    <View aria-hidden style={[{ ...frame, overflow: "hidden" }, style]}>
       <Animated.Image
         source={source}
         fadeDuration={0}

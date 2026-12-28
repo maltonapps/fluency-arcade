@@ -43,8 +43,7 @@ function Rising({ state }: { state: DuelState }) {
 
   return (
     <Animated.View
-      accessibilityElementsHidden
-      importantForAccessibility="no-hide-descendants"
+      aria-hidden
       style={[styles.points, { transform: [{ translateY }] }]}
     >
       <Text style={styles.pointsText}>
