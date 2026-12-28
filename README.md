@@ -282,7 +282,7 @@ EXPO_PUBLIC_API_URL=http://localhost:$API EXPO_PUBLIC_SITE_URL=http://localhost:
 ```
 
 - Open `http://localhost:$METRO`. To be signed in without a real account, set the cookie `pnpm db:demo-account` prints on that address.
-- Leave `CI` unset: with it Metro doesn't see your edits.
+- Leave `CI` unset: with it Metro doesn't see your edits. After a change to `app.json`, start Metro once with `--clear`: it keeps the old settings otherwise.
 - `EXPO_PUBLIC_SITE_URL` is the website the Wordbook, Progress and legal links go to; without it, the live site.
 - `pnpm --filter @fluency-arcade/mobile build:web` writes the release build to `apps/mobile/dist/`: plain files, where every address that isn't a file answers with `index.html` and `/api` must reach the web app.
 - A PLAY link opens a game: `/?course=ko-en&game=avalanche-run`, with `&grammar=<id>` for one grammar point.
