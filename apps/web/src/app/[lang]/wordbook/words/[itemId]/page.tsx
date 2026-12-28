@@ -5,7 +5,7 @@ import {
   loadPack,
 } from "@fluency-arcade/core/packs/index";
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { type ReactNode, Suspense } from "react";
 
@@ -13,6 +13,8 @@ import { InScreen } from "@/components/InScreen";
 import { AreaFallback } from "@/components/ScreenFallbacks";
 import { shownPackId } from "@/features/language/packCookie";
 import { readChosenPack } from "@/features/language/server/chosenPack";
+import { premiumHref } from "@/features/premium/premiumBack";
+import { loadStatsLock } from "@/features/premium/server/data/statsLock";
 import { PageFailed } from "@/features/wordbook/PageFailed";
 import { loadWordStats } from "@/features/wordbook/server/data/wordStatsPage";
 import { WordStatsCard } from "@/features/wordbook/WordStatsCard";
@@ -106,6 +108,11 @@ async function Page({
   // Null for a guest, who is asked to sign in instead.
   if (!stats) {
     return null;
+  }
+
+  // A premium page (#1435): a free account's opens the premium screen, whose BACK goes to the list.
+  if (await loadStatsLock(packId)) {
+    redirect(premiumHref(listBack(readList(query))));
   }
 
   const item = findItem(await loadPack(packId), itemId);

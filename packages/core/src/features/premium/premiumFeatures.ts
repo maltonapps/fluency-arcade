@@ -19,7 +19,7 @@ export const PREMIUM_FEATURES: readonly PremiumFeature[] = [
   { id: "noAds", finished: false },
   { id: "dailyTraining", finished: true },
   { id: "weeklyReport", finished: false },
-  { id: "fullerStats", finished: false },
+  { id: "fullerStats", finished: true },
   { id: "extraStories", finished: false },
   { id: "offlinePlay", finished: false },
   { id: "memorySettings", finished: false },

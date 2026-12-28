@@ -9,9 +9,16 @@ import { Tabs } from "./Tabs";
 
 /**
  * The window switch (board Pg53D): 4 WEEKS, 3 MONTHS, ALL TIME, each
- * setting the screen's `window` route param, so the screen keeps it.
+ * setting the screen's `window` route param, so the screen keeps it. While
+ * they are locked, 3 MONTHS and ALL TIME open the premium screen.
  */
-export function WindowSwitch({ window }: { window: ProgressWindow }) {
+export function WindowSwitch({
+  window,
+  locked,
+}: {
+  window: ProgressWindow;
+  locked: boolean;
+}) {
   const t = useTranslations();
   const router = useRouter();
 
@@ -21,6 +28,7 @@ export function WindowSwitch({ window }: { window: ProgressWindow }) {
       options={WINDOWS.map((w) => ({
         value: w,
         label: t(`progressPage.windows.${w}`),
+        locked: locked && w !== "4w",
       }))}
       selected={window}
       onSelect={(w) => router.setParams({ window: w })}

@@ -12,7 +12,7 @@ import {
   wrong,
   wrongGap,
 } from "./fixtures/history";
-import { test } from "./fixtures/signedIn";
+import { test } from "./fixtures/premium";
 import { escapeRegExp, t } from "./fixtures/text";
 import {
   group,

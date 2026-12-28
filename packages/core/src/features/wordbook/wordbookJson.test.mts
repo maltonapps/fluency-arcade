@@ -406,3 +406,61 @@ describe("wordStatsFromJson", () => {
     }
   });
 });
+
+describe("premium parts locked", () => {
+  it("reads which findings a free account sees locked", () => {
+    const base = answer();
+    const today = { ...base.boards.today, weakTopic: null };
+    const read = (locked: unknown) =>
+      appWordbookFromJson({
+        ...base,
+        boards: { ...base.boards, today: { ...today, locked } },
+      })?.boards.today;
+
+    assert.deepEqual(
+      read({ trouble: 4, spots: ["weakTopic", "slow"] })?.locked,
+      {
+        trouble: 4,
+        spots: ["weakTopic", "slow"],
+      },
+    );
+    // A part a later release adds is left out, and an unreadable lock is none.
+    assert.deepEqual(read({ trouble: 0, spots: ["later", "slow"] })?.locked, {
+      trouble: 0,
+      spots: ["slow"],
+    });
+    assert.equal(read("yes")?.locked, undefined);
+    assert.equal(read(undefined)?.locked, undefined);
+  });
+
+  it("reads the games of a locked BY GAME", () => {
+    const stats = {
+      rightInARow: 1,
+      recall: 0.5,
+      right: 2,
+      total: 3,
+      firstSeenAt: "2026-12-01T10:00:00.000Z",
+      label: "learning",
+      answers: [],
+      lanes: {
+        at: "2026-12-08T10:00:00.000Z",
+        firstDay: "2026-12-01T10:00:00.000Z",
+        games: [],
+      },
+    };
+    const games = [
+      { minigame: "word-strike", direction: "toBase" },
+      { minigame: "gap-guard", direction: null },
+    ];
+
+    assert.deepEqual(
+      wordStatsFromJson({ ...stats, locked: { games } })?.locked,
+      { games },
+    );
+    assert.equal(wordStatsFromJson(stats)?.locked, undefined);
+    assert.equal(
+      wordStatsFromJson({ ...stats, locked: { games: [{}] } }),
+      null,
+    );
+  });
+});

@@ -7,20 +7,23 @@ import { useTranslations } from "next-intl";
 import { useId } from "react";
 
 import { LangSpan } from "../../components/LangSpan";
+import { LockedTrouble } from "./LockedFindings";
 
 import f from "./findings.module.css";
 
 /**
  * TROUBLE WORDS: the items the account keeps missing, all time, each with
  * its target word, main meaning and how many it got right. Rows are not
- * links.
+ * links. `locked` more follow for a free account.
  */
 export function TroubleWords({
   pack,
   trouble,
+  locked,
 }: {
   pack: LanguagePack;
   trouble: TroubleWord[];
+  locked: number;
 }) {
   const t = useTranslations();
   const id = useId();
@@ -34,6 +37,7 @@ export function TroubleWords({
         {trouble.map((word) => (
           <TroubleRow key={word.itemId} pack={pack} word={word} />
         ))}
+        {locked > 0 && <LockedTrouble count={locked} />}
       </ul>
     </section>
   );

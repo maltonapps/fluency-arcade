@@ -270,11 +270,18 @@ function lanesFromJson(v: unknown): WordLanes | null {
   return at && firstDay && games ? { at, firstDay, games } : null;
 }
 
+const lockedGameFromJson = (v: unknown) =>
+  isRecord(v) && typeof v.minigame === "string" && isDirection(v.direction)
+    ? { minigame: v.minigame, direction: v.direction }
+    : null;
+
 /** The word stats route's answer, an opened row's stats, its days back as dates; null when it doesn't read. */
 export function wordStatsFromJson(v: unknown): WordbookDetail | null {
   const answers = isRecord(v) ? listFromJson(v.answers, answerFromJson) : null;
   const firstSeenAt = isRecord(v) ? dayOf(v.firstSeenAt) : null;
   const lanes = isRecord(v) ? lanesFromJson(v.lanes) : null;
+  const locked = isRecord(v) && isRecord(v.locked) ? v.locked : null;
+  const lockedGames = locked && listFromJson(locked.games, lockedGameFromJson);
 
   if (
     !isRecord(v) ||
@@ -285,7 +292,8 @@ export function wordStatsFromJson(v: unknown): WordbookDetail | null {
     !isCount(v.rightInARow) ||
     !(v.recall === null || isCount(v.recall)) ||
     !isCount(v.right) ||
-    !isCount(v.total)
+    !isCount(v.total) ||
+    (locked && !lockedGames)
   ) {
     return null;
   }
@@ -299,5 +307,6 @@ export function wordStatsFromJson(v: unknown): WordbookDetail | null {
     label: v.label,
     answers,
     lanes,
+    ...(lockedGames && { locked: { games: lockedGames } }),
   };
 }

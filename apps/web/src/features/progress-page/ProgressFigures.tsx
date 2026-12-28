@@ -107,6 +107,7 @@ export function ProgressFigures({
   window,
   by,
   progress,
+  locked,
 }: {
   /** The pack's target language, as the interface names it; null in the page's shell, before the pack is read. */
   language: string | null;
@@ -116,6 +117,8 @@ export function ProgressFigures({
   by: ShownBreakdown;
   /** Null while loading. */
   progress: Progress | null;
+  /** Whether a free account sees the premium stats locked (`loadStatsLock`). */
+  locked: boolean;
 }) {
   const series = progress?.series ?? null;
 
@@ -131,12 +134,13 @@ export function ProgressFigures({
           <Since series={series} />
         </p>
         <Help by={by} pack={pack} />
-        <WindowSwitch window={window} by={by} />
+        <WindowSwitch window={window} by={by} locked={locked} />
       </div>
       <FiguresCard
         window={window}
         series={series}
         total={progress?.coverage.reduce((n, c) => n + c.size, 0) ?? 0}
+        locked={locked}
       />
     </>
   );

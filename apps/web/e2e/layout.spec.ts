@@ -49,6 +49,7 @@ import { fastForwardTo, gameOver, playToGameOver } from "./fixtures/duel";
 import { fakeSpeech, PACK as PRACTICE_PACK } from "./fixtures/guest";
 import { lastSaid, numberDigits } from "./fixtures/heard";
 import {
+  everyFinding,
   right,
   rightGap,
   seedHistory,
@@ -58,6 +59,8 @@ import {
 } from "./fixtures/history";
 import { expectHydrated } from "./fixtures/hydration";
 import { choosePractice, seedPractice } from "./fixtures/practice";
+import { givePremium } from "./fixtures/premium";
+import { showProgressSkeleton } from "./fixtures/progressSkeleton";
 import { allGood, hitBand, liveTile, onBoard, tiles } from "./fixtures/redPen";
 import { test as signedIn, testDb } from "./fixtures/signedIn";
 import { option, pickOption, startStudy } from "./fixtures/study";
@@ -1738,6 +1741,8 @@ signedIn(
       ],
       pack,
     );
+    // Locked without premium (#1435).
+    await givePremium(player.id);
     await openProgress(page);
 
     const part = page.getByRole("group", {
@@ -2394,6 +2399,7 @@ for (const meta of learnCourses()) {
 signedIn(
   "a word stats page with six games doesn't scroll sideways",
   async ({ page, signedIn: player }) => {
+    await givePremium(player.id);
     const word = WORDS[33];
 
     await page.context().addCookies([
@@ -2427,6 +2433,7 @@ signedIn(
 signedIn(
   "the Progress page's BREAKDOWN cards hold their figures and the longest grammar names at 320px",
   async ({ page, signedIn: player }) => {
+    await givePremium(player.id);
     await page.setViewportSize({ width: 320, height: 740 });
     await page.context().addCookies([
       {
@@ -2615,6 +2622,7 @@ async function seedPlayed(
 signedIn(
   "a topic row's SOLID stays on one line with the widest figure, at every layout",
   async ({ page, signedIn: player }) => {
+    await givePremium(player.id);
     await seedPlayed(page, player.id);
     await page.goto("/wordbook/progress?by=topic");
     const solid = page
@@ -2654,93 +2662,62 @@ signedIn(
 signedIn(
   "the BREAKDOWN skeleton's cards are as tall as the loaded cards, at every layout",
   async ({ page, signedIn: player }) => {
+    await givePremium(player.id);
     await seedPlayed(page, player.id);
 
     for (const by of ["skill", "topic"]) {
       const url = `/wordbook/progress?by=${by}`;
 
       await page.goto(url);
-      // The page's own streamed skeleton (the shell's), set beside the
-      // loaded table in its view's classes: the first row of each is played.
-      const html = await (await page.request.get(url)).text();
+      await expect(page.locator("main [inert]")).toHaveCount(0);
+      // The first row of each is played.
+      const row = page
+        .locator("main section[aria-labelledby=breakdown-name] li")
+        .first();
+      const heights = async () => {
+        const all = [];
 
-      await page.evaluate((source) => {
-        const live = document.querySelector(
-          "main section[aria-labelledby=breakdown-name]",
-        );
-        const skeleton = new DOMParser()
-          .parseFromString(source, "text/html")
-          .querySelector("[inert] section[aria-labelledby=breakdown-name]");
-
-        if (live && skeleton) {
-          const copy = document.importNode(skeleton, true);
-          const holder = document.createElement("div");
-
-          copy.className = live.className;
-          holder.inert = true;
-          holder.dataset.skeleton = "";
-          holder.append(copy);
-          live.after(holder);
+        for (const width of [390, 700, 1000, 1280]) {
+          await page.setViewportSize({ width, height: 900 });
+          all.push((await row.boundingBox())?.height);
         }
-      }, html);
 
-      const row = (scope: string) =>
-        page
-          .locator(`${scope} section[aria-labelledby=breakdown-name] li`)
-          .first();
+        return all;
+      };
+      const loaded = await heights();
 
-      for (const width of [390, 700, 1000, 1280]) {
-        await page.setViewportSize({ width, height: 900 });
-        const [loaded, skeleton] = await Promise.all([
-          row("main").boundingBox(),
-          row("[data-skeleton]").boundingBox(),
-        ]);
-
-        expect(skeleton?.height).toBe(loaded?.height);
-      }
+      await showProgressSkeleton(
+        page,
+        await (await page.request.get(url)).text(),
+      );
+      expect(await heights()).toEqual(loaded);
     }
   },
 );
 
-/** The heights of the Progress page's head, figures card and lanes row: the loaded ones, then those of the skeletons streamed in `html`, the page's own source, set beside them. The findings between them, there only with something to work on, are left out. */
-async function figureHeights(page: Page, html: string) {
-  return page.evaluate((source) => {
-    const main = document.querySelector("main");
-    // The shell's own, the first of each: the figures', the findings' and the lanes'.
-    const skeletons = [
-      ...new DOMParser()
-        .parseFromString(source, "text/html")
-        .querySelectorAll("main > [inert]"),
-    ].slice(0, 3);
+/** The heights of the Progress page's head, figures card and lanes row at every layout, of the loaded page or the skeleton set in its place; 0 for a part that isn't there. The findings between them, there only with something to work on, are left out. */
+async function figureHeights(page: Page) {
+  const all = [];
 
-    if (!main || skeletons.length < 3) {
-      return null;
-    }
+  for (const [width, height] of PROGRESS_SIZES) {
+    await page.setViewportSize({ width, height });
+    all.push(
+      await page.locator("main").evaluate((main) => {
+        const parts = [...main.children]
+          .flatMap((el) => (el.matches("[inert]") ? [...el.children] : [el]))
+          .filter((el) => !el.matches("template, [role=status]"));
+        const lanes = parts.find((el) =>
+          el.querySelector("[aria-labelledby=coverage-name]"),
+        );
 
-    const heights = (parts: Element[]) => {
-      const lanes = parts.find((el) =>
-        el.querySelector("[aria-labelledby=coverage-name]"),
-      );
+        return [parts[0], parts[1], lanes].map((el) =>
+          Math.round(el?.getBoundingClientRect().height ?? 0),
+        );
+      }),
+    );
+  }
 
-      return [parts[0], parts[1], lanes].map((el) =>
-        Math.round(el?.getBoundingClientRect().height ?? 0),
-      );
-    };
-    const loaded = heights([...main.children]);
-    const holder = document.createElement("div");
-
-    // The page's own column, so each skeleton is as wide as in the shell.
-    holder.className = main.className;
-    holder.style.padding = "0";
-    holder.setAttribute("data-skeleton", "");
-    holder.append(...skeletons.map((el) => document.importNode(el, true)));
-    main.append(holder);
-
-    return {
-      loaded,
-      skeleton: heights([...holder.children].flatMap((el) => [...el.children])),
-    };
-  }, html);
+  return all;
 }
 
 /**
@@ -2762,24 +2739,20 @@ const PROGRESS_SIZES = [
 
 // Round 73's rings and lanes (#1091): the head, figures and lanes don't move when they load, nor in a first week.
 signedIn(
-  "the Progress page's head, figures and lanes are as tall loading, loaded and in a first week, at every layout",
+  "the Progress page's head, figures and lanes are as tall loading, loaded, locked and in a first week, at every layout",
   async ({ page, signedIn: player }) => {
     const sizes = async () => {
       await page.goto("/wordbook/progress");
       await expect(page.locator("main [inert]")).toHaveCount(0);
-      // Read once for every layout: read again at each, it took most of the test's 30s on a slow runner.
+      const loaded = await figureHeights(page);
       const html = await (await page.request.get("/wordbook/progress")).text();
-      const all = [];
 
-      for (const [width, height] of PROGRESS_SIZES) {
-        await page.setViewportSize({ width, height });
-        all.push(await figureHeights(page, html));
-        await page.locator("main [data-skeleton]").evaluate((el) => {
-          el.remove();
-        });
-      }
+      await showProgressSkeleton(page, html);
+      const skeleton = await figureHeights(page);
 
-      return all;
+      await showProgressSkeleton(page, html, "shell");
+
+      return { loaded, skeleton, shell: await figureHeights(page) };
     };
     // Before a first round, in a first week with rounds, then played for months.
     const none = await sizes();
@@ -2787,14 +2760,20 @@ signedIn(
     await seedPlayed(page, player.id, [2, 1], WORDS.slice(4, 8));
     const firstWeek = await sizes();
 
+    // Free, with the premium parts locked, then with premium.
     await seedPlayed(page, player.id);
     const played = await sizes();
 
-    for (const state of [none, firstWeek, played]) {
-      state.forEach((s, i) => {
-        expect(s?.skeleton).toEqual(s?.loaded);
-        expect(s?.loaded).toEqual(played[i]?.loaded);
-      });
+    await givePremium(player.id);
+    const premium = await sizes();
+
+    for (const state of [none, firstWeek, played, premium]) {
+      expect(state.skeleton).toEqual(state.loaded);
+      expect(state.loaded).toEqual(played.loaded);
+      // The shell ends after the figures while premium is on sale (#1435).
+      expect(state.shell).toEqual(
+        state.loaded.map(([head, figures]) => [head, figures, 0]),
+      );
     }
   },
 );
@@ -2803,6 +2782,7 @@ signedIn(
 signedIn(
   "the Progress page's cards keep their rings, figures and opened charts inside them, at every layout",
   async ({ page, signedIn: player }) => {
+    await givePremium(player.id);
     await seedPlayed(page, player.id);
     // The longest figures a card shows: a two-digit time and a two-digit share too slow, on a word seedPlayed left out.
     const word = WORDS[4];
@@ -3054,8 +3034,10 @@ async function expectTitlePlace(page: Page, path: string, ownRow: boolean) {
 for (const lang of INTERFACE_LANG_CODES) {
   signedIn(
     `PROGRESS's counts, PRACTISE and the Progress page's window switch hold their words at every layout in ${lang}`,
-    async ({ page }) => {
+    async ({ page, signedIn: player }) => {
       const text = textIn(lang);
+      const packId = coursesFor(lang)[0].id;
+      const words = await loadPack(packId);
       /** Texts past the edge of their own tile, button or tab, or whose tile is past `at`'s. */
       const spills = (at: Locator) =>
         at.evaluate((root) => {
@@ -3091,6 +3073,9 @@ for (const lang of INTERFACE_LANG_CODES) {
             .map((el) => el.textContent);
         });
 
+      // Played, so 3 MONTHS and ALL TIME have their locks (#1435).
+      await seedHistory(player.id, everyFinding(words), packId);
+
       for (const [url, part] of [
         [
           "/wordbook",
@@ -3105,7 +3090,7 @@ for (const lang of INTERFACE_LANG_CODES) {
           }),
         ],
       ] as const) {
-        await openInPack(page, coursesFor(lang)[0].id, url);
+        await openInPack(page, packId, url);
         await expect(page.locator("main [inert]")).toHaveCount(0);
         await page.evaluate(() => document.fonts.ready);
 
@@ -3123,6 +3108,8 @@ for (const lang of INTERFACE_LANG_CODES) {
   signedIn(
     `every page's title is in the top bar, clear of its corner, at 320 and 390 in ${lang}, unless it is a named exception (#1404)`,
     async ({ page, signedIn: player }) => {
+      // A word stats page is premium.
+      await givePremium(player.id);
       const pack = coursesFor(lang)[0].id;
       const [word] = (await loadPack(pack)).words;
 

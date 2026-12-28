@@ -3,21 +3,27 @@ import { useFocusEffect, useRouter } from "expo-router";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
+import { LockedPress } from "@/features/premium/LockedPress";
+import { LockIcon } from "@/features/premium/LockIcon";
 import { useInFlight } from "@/lib/useInFlight";
 import { colors, fonts } from "@/theme/theme";
 
 import { StatsKey } from "./StatsKey";
 
-/** An opened row's footer, the web card's: its charts' key, and MORE › on the right, which opens the word's stats page. */
+const MORE_SLOP = { top: 12, bottom: 12, left: 12, right: 12 };
+
+/** An opened row's footer, the web card's: its charts' key, and MORE › on the right, which opens the word's stats page, premium for a free account (`locked`). */
 export function CardFoot({
   pack,
   itemId,
   chartKey,
+  locked,
 }: {
   pack: LanguagePack;
   itemId: string;
   /** Whether BY GAME shows, whose charts the key reads. */
   chartKey: boolean;
+  locked: boolean;
 }) {
   const t = useTranslations();
   const router = useRouter();
@@ -30,22 +36,33 @@ export function CardFoot({
   return (
     <View style={styles.foot}>
       {chartKey && <StatsKey />}
-      <Pressable
-        accessibilityRole="link"
-        accessibilityLabel={t("wordStats.moreAria")}
-        hitSlop={12}
-        onPress={() => {
-          if (opening.start(true)) {
-            router.push({
-              pathname: "/wordbook/[itemId]",
-              params: { itemId, pack: pack.meta.id },
-            });
-          }
-        }}
-        style={styles.more}
-      >
-        <Text style={styles.moreText}>{t("wordStats.more")} ›</Text>
-      </Pressable>
+      {locked ? (
+        <LockedPress
+          name={t("wordStats.moreAria")}
+          hitSlop={MORE_SLOP}
+          style={[styles.more, styles.lockedMore]}
+        >
+          <Text style={styles.moreText}>{t("wordStats.more")}</Text>
+          <LockIcon />
+        </LockedPress>
+      ) : (
+        <Pressable
+          accessibilityRole="link"
+          accessibilityLabel={t("wordStats.moreAria")}
+          hitSlop={MORE_SLOP}
+          onPress={() => {
+            if (opening.start(true)) {
+              router.push({
+                pathname: "/wordbook/[itemId]",
+                params: { itemId, pack: pack.meta.id },
+              });
+            }
+          }}
+          style={styles.more}
+        >
+          <Text style={styles.moreText}>{t("wordStats.more")} ›</Text>
+        </Pressable>
+      )}
     </View>
   );
 }
@@ -60,6 +77,7 @@ const styles = StyleSheet.create({
     rowGap: 8,
   },
   more: { marginLeft: "auto" },
+  lockedMore: { flexDirection: "row", alignItems: "center", gap: 8 },
   moreText: {
     fontFamily: fonts.pixelBold,
     fontSize: 12,

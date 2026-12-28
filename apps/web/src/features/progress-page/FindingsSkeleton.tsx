@@ -1,4 +1,8 @@
+import { WEAK_SPOTS } from "@fluency-arcade/core/features/wordbook/wordbook";
 import { useTranslations } from "next-intl";
+
+import { LockedSpots } from "./Findings";
+import { LockedTrouble } from "./LockedFindings";
 
 import f from "./findings.module.css";
 import p from "./progress.module.css";
@@ -61,10 +65,40 @@ function PartSkeleton({
   );
 }
 
-/** TROUBLE WORDS and WEAK SPOTS while they load: both cards whole, in the loaded cards' own classes. Inert, with no status line of its own: the figures over it have one. */
-export function FindingsSkeleton() {
+/** WEAK SPOTS while it loads, whole. */
+function SpotsSkeleton() {
   const t = useTranslations();
   const study = t("study.study");
+
+  return (
+    <section className={f.card}>
+      <h2 className={f.title}>{t("wordbook.focus.weakSpots")}</h2>
+      <PartSkeleton
+        caption={t("wordbook.focus.weakTopicTitle")}
+        action={study}
+      />
+      <PartSkeleton
+        caption={t("wordbook.focus.tripsTitle")}
+        action={t("wordbook.play")}
+        row={f.tripsRow}
+      />
+      <PartSkeleton
+        caption={t("wordbook.focus.mixedTitle")}
+        action={study}
+        row={f.pairRow}
+      />
+      <PartSkeleton
+        caption={t("wordbook.focus.slowTitle")}
+        action={study}
+        row={f.slowRow}
+      />
+    </section>
+  );
+}
+
+/** TROUBLE WORDS and WEAK SPOTS while they load: both cards whole, in the loaded cards' own classes, the locked parts already locked for a free account. Inert, with no status line of its own: the figures over it have one. */
+export function FindingsSkeleton({ locked }: { locked: boolean }) {
+  const t = useTranslations();
 
   return (
     <div className={p.skeleton} inert>
@@ -72,33 +106,13 @@ export function FindingsSkeleton() {
         <section className={f.card}>
           <h2 className={f.title}>{t("wordbook.focus.troubleTitle")}</h2>
           <ul className={f.troubleBox}>
-            {ROWS.map(([word, meaning]) => (
+            {(locked ? ROWS.slice(0, 1) : ROWS).map(([word, meaning]) => (
               <RowSkeleton key={word} word={word} meaning={meaning} />
             ))}
+            {locked && <LockedTrouble count={ROWS.length - 1} />}
           </ul>
         </section>
-        <section className={f.card}>
-          <h2 className={f.title}>{t("wordbook.focus.weakSpots")}</h2>
-          <PartSkeleton
-            caption={t("wordbook.focus.weakTopicTitle")}
-            action={study}
-          />
-          <PartSkeleton
-            caption={t("wordbook.focus.tripsTitle")}
-            action={t("wordbook.play")}
-            row={f.tripsRow}
-          />
-          <PartSkeleton
-            caption={t("wordbook.focus.mixedTitle")}
-            action={study}
-            row={f.pairRow}
-          />
-          <PartSkeleton
-            caption={t("wordbook.focus.slowTitle")}
-            action={study}
-            row={f.slowRow}
-          />
-        </section>
+        {locked ? <LockedSpots spots={WEAK_SPOTS} /> : <SpotsSkeleton />}
       </div>
     </div>
   );
