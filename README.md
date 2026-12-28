@@ -250,7 +250,7 @@ It listens on http://localhost:8787 and takes its settings from `apps/web/.env.l
 
 Its settings beyond today's site's, all empty until it goes live (#1522):
 
-- `AUTH_COOKIE_DOMAIN`: the parent domain one sign-in covers (`fluencyarcade.com`). Setting it signs everyone out once (ADR 0006). Today's site reads it too: set it on both together.
+- `AUTH_COOKIE_DOMAIN`: the parent domain one sign-in covers (`fluencyarcade.com`). Setting it signs everyone out once (ADR 0006). Today's site reads it too: set it on both together. Each time it changes, on or off, give both a new `BETTER_AUTH_SECRET` with it, or an older sign-in could come back. Go back by changing the settings, never by restoring an old deployment.
 - `BETTER_AUTH_TRUSTED_ORIGINS`: our other sites' addresses, separated by commas.
 - `SENTRY_DSN`: where errors are reported.
 
