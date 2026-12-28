@@ -13,6 +13,7 @@ import { LangText } from "@/components/LangText";
 import { PixelArt } from "@/components/ui/PixelArt";
 import { usePlaySound } from "@/features/sound/usePlaySound";
 import { pressedProps } from "@/lib/ariaProps";
+import { useWide } from "@/lib/WideScreen";
 import type { Wide } from "@/lib/wideSize";
 import { colors, fonts, pixelShadow } from "@/theme/theme";
 
@@ -25,18 +26,23 @@ export const TICK = ["000001", "000010", "100100", "011000", "001000"] as const;
 export const WIDE_GAP = 12;
 const TYPE = { columns: 5, gap: WIDE_GAP, room: 8, largest: 22 };
 
+/** In a window from 600 to 720 wide: a phone's three columns and type (`BandStep`'s grid). */
+const NARROW_TYPE = { columns: 3, gap: 8, room: 8, largest: 19 };
+
 /** A desktop tile's entry: it wraps between its words, and none is split, at a hyphen or in a script without spaces. */
 function WideWord({
   text,
   lang,
   wide,
+  type,
 }: {
   text: string;
   lang: LanguageInfo;
   wide: Wide;
+  type: typeof TYPE;
 }) {
   return (
-    <Text style={[styles.wideWord, { fontSize: wideFont(text, wide, TYPE) }]}>
+    <Text style={[styles.wideWord, { fontSize: wideFont(text, wide, type) }]}>
       {/* Index keys: the words are fixed while shown. */}
       {text.split(" ").map((word, i) => (
         <Fragment key={i}>
@@ -66,7 +72,8 @@ export function BandTile({
   onToggle: () => void;
 }) {
   const playSound = usePlaySound();
-  const wide = useLevelWide();
+  const wide = useWide();
+  const five = useLevelWide() !== null;
 
   return (
     <Pressable
@@ -80,12 +87,18 @@ export function BandTile({
       style={({ hovered }) => [
         styles.tile,
         wide && styles.wideTile,
+        five && styles.fiveTile,
         wide && hovered && styles.hover,
         on && styles.tileOn,
       ]}
     >
       {wide ? (
-        <WideWord text={text} lang={lang} wide={wide} />
+        <WideWord
+          text={text}
+          lang={lang}
+          wide={wide}
+          type={five ? TYPE : NARROW_TYPE}
+        />
       ) : (
         <LangText
           t={langText(lang, text)}
@@ -122,13 +135,9 @@ const styles = StyleSheet.create({
     borderWidth: 3,
     borderColor: colors.line,
   },
-  // Five to a row, each row as tall as its tallest.
-  wideTile: {
-    width: "17%",
-    height: "auto",
-    minHeight: 64,
-    paddingHorizontal: 1,
-  },
+  // Each row as tall as its tallest.
+  wideTile: { height: "auto", minHeight: 50, paddingHorizontal: 1 },
+  fiveTile: { width: "17%", minHeight: 64 },
   hover: { borderColor: colors.ink },
   // Over the tile's corner, clear of the word (#1394).
   wideTick: {
