@@ -12,6 +12,7 @@ import { useTranslations } from "use-intl";
 import { wordbookQuery } from "@/features/wordbook/wordbookQueries";
 
 import { FindingsSkeleton } from "./FindingsSkeleton";
+import { LockedSpots } from "./LockedFindings";
 import { MixedUp } from "./MixedUp";
 import { progressStyles as p } from "./progressStyles";
 import { RightButSlow } from "./RightButSlow";
@@ -40,21 +41,38 @@ function WeakSpots({ pack, spots }: { pack: LanguagePack; spots: Spots }) {
  * What the account's rounds say to work on (round 79, #1414), under the
  * rings: TROUBLE WORDS and WEAK SPOTS, each left out with nothing in it.
  * They come with the Wordbook's own read, so the window switch doesn't
- * change them; if that fails, the page does without them.
+ * change them; if that fails, the page does without them. A free account has
+ * its first trouble word, and the rest locked in place.
  */
-export function Findings({ packId }: { packId: string }) {
+export function Findings({
+  packId,
+  locked: waitLocked,
+}: {
+  packId: string;
+  /** Whether the parts are locked as far as is known, for the skeleton. */
+  locked: boolean;
+}) {
   const pack = use(loadPack(packId));
   const { data, isError } = useQuery(wordbookQuery(packId));
 
   if (!data) {
-    return isError ? null : <FindingsSkeleton />;
+    return isError ? null : <FindingsSkeleton locked={waitLocked} />;
   }
 
-  const { trouble, spots } = findingsOf(pack, data.boards.today);
+  const { trouble, spots, locked } = findingsOf(pack, data.boards.today);
 
   return (
     <>
-      {trouble.length > 0 && <TroubleWords pack={pack} trouble={trouble} />}
+      {trouble.length > 0 && (
+        <TroubleWords
+          pack={pack}
+          trouble={trouble}
+          locked={locked?.trouble ?? 0}
+        />
+      )}
+      {locked && locked.spots.length > 0 && (
+        <LockedSpots spots={locked.spots} />
+      )}
       {spots && <WeakSpots pack={pack} spots={spots} />}
     </>
   );

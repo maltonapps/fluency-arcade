@@ -1,5 +1,7 @@
 import type { AppWordbook } from "@fluency-arcade/core/features/wordbook/wordbook";
 
+import { lockBoards, withoutTimes } from "../../premium/server/lockedStats.ts";
+
 /** The app keeps the Wordbook with TanStack Query; no other cache may keep an account's words. */
 const PRIVATE = { "Cache-Control": "private, no-store" };
 
@@ -13,6 +15,8 @@ const PRIVATE = { "Cache-Control": "private, no-store" };
  */
 export function wordbookGet(deps: {
   currentUserId: () => Promise<string | null>;
+  /** Whether the account's premium stats are locked in the pack (#1435). */
+  readStatsLock: (userId: string, packId: unknown) => Promise<boolean>;
   /** Null for a pack it doesn't know; it checks the pack. */
   readAppWordbook: (
     userId: string,
@@ -30,10 +34,23 @@ export function wordbookGet(deps: {
     }
 
     const { packId } = await ctx.params;
-    const book = await deps.readAppWordbook(userId, packId);
+    const [read, locked] = await Promise.all([
+      deps.readAppWordbook(userId, packId),
+      deps.readStatsLock(userId, packId),
+    ]);
 
-    return book
-      ? Response.json(book, { headers: PRIVATE })
-      : new Response(null, { status: 404, headers: PRIVATE });
+    if (!read) {
+      return new Response(null, { status: 404, headers: PRIVATE });
+    }
+
+    const book: AppWordbook = locked
+      ? {
+          ...read,
+          book: withoutTimes(read.book),
+          boards: lockBoards(read.boards),
+        }
+      : read;
+
+    return Response.json(book, { headers: PRIVATE });
   };
 }

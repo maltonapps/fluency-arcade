@@ -8,7 +8,7 @@ import { expect, type Page } from "@playwright/test";
 import { PACK } from "./fixtures/guest";
 import { right, rightGap, seedHistory, WORDS, wrong } from "./fixtures/history";
 import { expectHydrated } from "./fixtures/hydration";
-import { test } from "./fixtures/signedIn";
+import { test } from "./fixtures/premium";
 import { escapeRegExp } from "./fixtures/text";
 import { openWordbook } from "./fixtures/wordbook";
 

@@ -1,5 +1,5 @@
 /** The Progress page's switches as an address names them: the web's `?window=` and `?by=`, the app's route params. */
-import type { Breakdown } from "./breakdown.ts";
+import { type Breakdown, BREAKDOWNS } from "./breakdown.ts";
 import { type ProgressWindow, WINDOWS } from "./progressSeries.ts";
 
 type Params = Record<string, string | string[] | undefined>;
@@ -22,4 +22,11 @@ export function readBy<B extends Breakdown>(
   const v = first(params.by);
 
   return offers.find((b) => b === v) ?? fallback;
+}
+
+/** Whether the address names a part that is premium (#1435): a window past 4 WEEKS, or a breakdown (an old GAME link included). */
+export function namesPremium(params: Params): boolean {
+  const by = first(params.by);
+
+  return readWindow(params) !== "4w" || BREAKDOWNS.some((b) => b === by);
 }

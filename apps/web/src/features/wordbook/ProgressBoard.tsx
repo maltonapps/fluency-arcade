@@ -5,7 +5,7 @@ import {
   type Label,
   LABELS,
 } from "@fluency-arcade/core/features/wordbook/itemLabel";
-import type { WordbookBoards } from "@fluency-arcade/core/features/wordbook/wordbook";
+import type { ProgressWeek } from "@fluency-arcade/core/features/wordbook/progressWeeks";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useId } from "react";
@@ -17,6 +17,12 @@ import { ProgressCharts } from "./ProgressCharts";
 import { ProgressLinks } from "./ProgressLinks";
 
 import b from "./boards.module.css";
+
+/** What PROGRESS reads: its weeks, and the items due today. */
+export type ProgressBoards = {
+  weeks: ProgressWeek[];
+  due: readonly DueItem[];
+};
 
 /**
  * PROGRESS, first on the Wordbook (round 79, option A; board Wb52Progress):
@@ -30,7 +36,7 @@ export function ProgressBoard({
   counts,
   countHref,
   tomorrow,
-  boards: { weeks, today },
+  boards: { weeks, due },
 }: {
   /** Every item's label counts, both kinds. */
   counts: Record<Label, number>;
@@ -38,7 +44,7 @@ export function ProgressBoard({
   countHref: (label: Label) => string | null;
   /** Items coming due tomorrow, following the search and filters; null while they load. */
   tomorrow: number | null;
-  boards: WordbookBoards;
+  boards: ProgressBoards;
 }) {
   const t = useTranslations();
   const id = useId();
@@ -64,7 +70,7 @@ export function ProgressBoard({
             n={counts[label]}
             href={countHref(label)}
             tomorrow={tomorrow}
-            due={today?.due ?? []}
+            due={due}
           />
         ))}
       </div>

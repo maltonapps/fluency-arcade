@@ -10,6 +10,8 @@ import {
 } from "@fluency-arcade/core/features/progress-page/progressParams";
 import type { ProgressWindow } from "@fluency-arcade/core/features/progress-page/progressSeries";
 
+import { lockProgress } from "../../premium/server/lockedStats.ts";
+
 /** The app keeps its progress with TanStack Query; no other cache may keep an account's progress. */
 const PRIVATE = { "Cache-Control": "private, no-store" };
 
@@ -55,6 +57,8 @@ function accountGet<T>(
  */
 export const progressGet = (deps: {
   currentUserId: () => Promise<string | null>;
+  /** Whether the account's premium stats are locked in the pack (#1435). */
+  readStatsLock: (userId: string, packId: unknown) => Promise<boolean>;
   /** Null for a pack it doesn't know; it checks the pack. */
   readAppProgress: (
     userId: string,
@@ -62,19 +66,29 @@ export const progressGet = (deps: {
     window: ProgressWindow,
   ) => Promise<Progress | null>;
 }) =>
-  accountGet(deps.currentUserId, (userId, packId, params) =>
-    deps.readAppProgress(userId, packId, readWindow(params)),
-  );
+  accountGet(deps.currentUserId, async (userId, packId, params) => {
+    const window = readWindow(params);
+    const [progress, locked] = await Promise.all([
+      deps.readAppProgress(userId, packId, window),
+      deps.readStatsLock(userId, packId),
+    ]);
+
+    return progress && locked ? lockProgress(progress, window) : progress;
+  });
 
 /**
  * The breakdown route's GET, for the mobile app's BREAKDOWN (#1055): the
  * account's rows in the pack for the breakdown `?by=` names (GAME when
  * missing or unknown: app builds already installed ask for GAME or name
  * none, #604) over the window `?window=` names, as the web's
- * table reads them (`readBreakdown`).
+ * table reads them (`readBreakdown`). While they are locked it sends no
+ * rows, which the app reads as never played; that they are locked, the
+ * progress route says.
  */
 export const breakdownGet = (deps: {
   currentUserId: () => Promise<string | null>;
+  /** Whether the account's premium stats are locked in the pack (#1435). */
+  readStatsLock: (userId: string, packId: unknown) => Promise<boolean>;
   /** Null for a pack it doesn't know; it checks the pack. */
   readAppBreakdown: (
     userId: string,
@@ -83,11 +97,13 @@ export const breakdownGet = (deps: {
     by: Breakdown,
   ) => Promise<BreakdownRow[] | null>;
 }) =>
-  accountGet(deps.currentUserId, (userId, packId, params) =>
-    deps.readAppBreakdown(
-      userId,
-      packId,
-      readWindow(params),
-      readBy(params, BREAKDOWNS, "game"),
-    ),
+  accountGet(deps.currentUserId, async (userId, packId, params) =>
+    (await deps.readStatsLock(userId, packId))
+      ? []
+      : deps.readAppBreakdown(
+          userId,
+          packId,
+          readWindow(params),
+          readBy(params, BREAKDOWNS, "game"),
+        ),
   );

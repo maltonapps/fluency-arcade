@@ -4,7 +4,7 @@ import { expect, type Page } from "@playwright/test";
 
 import { isTeal } from "./fixtures/colour";
 import { right, seedHistory, WORDS, wrong } from "./fixtures/history";
-import { test } from "./fixtures/signedIn";
+import { test } from "./fixtures/premium";
 import { t } from "./fixtures/text";
 import { openRow } from "./fixtures/wordbook";
 

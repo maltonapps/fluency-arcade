@@ -4,6 +4,7 @@ import { useTranslations } from "use-intl";
 import { boardStyles } from "@/features/wordbook/boardStyles";
 
 import { findingsStyles as f } from "./findingsStyles";
+import { LOCKED_WORDS, LockedSpots, LockedTrouble } from "./LockedFindings";
 import { progressStyles as p } from "./progressStyles";
 
 /** Trouble word and meaning widths, as round 56's loading board draws them. */
@@ -37,9 +38,25 @@ function Part({ caption, row }: { caption: string; row?: "long" | "pair" }) {
   );
 }
 
-/** TROUBLE WORDS and WEAK SPOTS while they load: both cards whole, blocks in the loaded cards' own rows; hidden from screen readers, as the figures over them have the LOADING… line. */
-export function FindingsSkeleton() {
+/** WEAK SPOTS while it loads, whole. */
+function SpotsSkeleton() {
   const t = useTranslations();
+
+  return (
+    <View style={p.card}>
+      <Text style={p.name}>{t("wordbook.focus.weakSpots")}</Text>
+      <Part caption={t("wordbook.focus.weakTopicTitle")} />
+      <Part caption={t("wordbook.focus.tripsTitle")} row="long" />
+      <Part caption={t("wordbook.focus.mixedTitle")} row="pair" />
+      <Part caption={t("wordbook.focus.slowTitle")} row="long" />
+    </View>
+  );
+}
+
+/** TROUBLE WORDS and WEAK SPOTS while they load: both cards whole, blocks in the loaded cards' own rows, the locked parts already locked for a free account; hidden from screen readers, as the figures over them have the LOADING… line. */
+export function FindingsSkeleton({ locked }: { locked: boolean }) {
+  const t = useTranslations();
+  const words = locked ? TROUBLE.slice(0, 1) : TROUBLE;
 
   return (
     <View
@@ -51,25 +68,23 @@ export function FindingsSkeleton() {
       <View style={p.card}>
         <Text style={p.name}>{t("wordbook.focus.troubleTitle")}</Text>
         <View style={f.troubleBox}>
-          {TROUBLE.map(([word, meaning], i) => (
+          {words.map(([word, meaning], i) => (
             <View
               key={word}
-              style={[f.troubleRow, i === TROUBLE.length - 1 && f.lastRow]}
+              style={[
+                f.troubleRow,
+                !locked && i === words.length - 1 && f.lastRow,
+              ]}
             >
               <View style={[p.block, styles.word, { width: word }]} />
               <View style={[p.block, styles.meaning, { width: meaning }]} />
               <View style={[p.block, styles.stat]} />
             </View>
           ))}
+          {locked && <LockedTrouble count={LOCKED_WORDS} />}
         </View>
       </View>
-      <View style={p.card}>
-        <Text style={p.name}>{t("wordbook.focus.weakSpots")}</Text>
-        <Part caption={t("wordbook.focus.weakTopicTitle")} />
-        <Part caption={t("wordbook.focus.tripsTitle")} row="long" />
-        <Part caption={t("wordbook.focus.mixedTitle")} row="pair" />
-        <Part caption={t("wordbook.focus.slowTitle")} row="long" />
-      </View>
+      {locked ? <LockedSpots /> : <SpotsSkeleton />}
     </View>
   );
 }

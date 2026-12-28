@@ -1,5 +1,7 @@
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
+import { LockedPress } from "@/features/premium/LockedPress";
+import { LockIcon } from "@/features/premium/LockIcon";
 import { SLOP_44 } from "@/lib/tapSlop";
 import { colors, fonts } from "@/theme/theme";
 
@@ -10,7 +12,8 @@ const ROW_SLOP = { top: SLOP_44, bottom: SLOP_44 };
  * The Progress page's switches (round 73, option B's phone board): one tab
  * per option, the chosen one in teal. On the dark grid (the window switch)
  * the others are dark, in one row; on a white card (BREAKDOWN's) they are
- * white, edged in ink, two to a line, an odd last one across the line.
+ * white, edged in ink, two to a line, an odd last one across the line. A
+ * `locked` one opens the premium screen instead (round 80).
  */
 export function Tabs<T extends string>({
   label,
@@ -21,7 +24,7 @@ export function Tabs<T extends string>({
 }: {
   /** The switch's name, read out. */
   label: string;
-  options: readonly { value: T; label: string }[];
+  options: readonly { value: T; label: string; locked?: boolean }[];
   selected: T;
   onSelect: (value: T) => void;
   onCard?: boolean;
@@ -34,6 +37,20 @@ export function Tabs<T extends string>({
     >
       {options.map((o) => {
         const on = o.value === selected;
+
+        if (o.locked) {
+          return (
+            <LockedPress
+              key={o.value}
+              name={o.label}
+              hitSlop={ROW_SLOP}
+              style={[styles.option, styles.optionOnGrid, styles.optionLocked]}
+            >
+              <Text style={[styles.label, styles.labelLocked]}>{o.label}</Text>
+              <LockIcon px={2} color={colors.line} />
+            </LockedPress>
+          );
+        }
 
         return (
           <Pressable
@@ -97,6 +114,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 4,
     backgroundColor: colors.board,
   },
+  // Closer than the others, so MIESIĄCE keeps one line beside its lock at 320dp.
+  optionLocked: { flexDirection: "row", gap: 4, paddingHorizontal: 3 },
   optionOn: { backgroundColor: colors.player },
   label: {
     fontFamily: fonts.pixel,
@@ -105,6 +124,7 @@ const styles = StyleSheet.create({
     letterSpacing: 1,
     color: colors.board,
   },
+  labelLocked: { flexShrink: 1 },
   labelOnCard: { color: colors.ink },
   labelOn: { fontFamily: fonts.pixelBold, color: colors.ink },
 });

@@ -1,5 +1,6 @@
 import { SHOWN_BREAKDOWNS } from "@fluency-arcade/core/features/progress-page/breakdown";
 import {
+  namesPremium,
   readBy,
   readWindow,
 } from "@fluency-arcade/core/features/progress-page/progressParams";
@@ -30,6 +31,7 @@ export default function ProgressRoute() {
       packId={packId}
       window={readWindow(params)}
       by={readBy(params, SHOWN_BREAKDOWNS, "skill")}
+      premium={namesPremium(params)}
     />
   );
 }

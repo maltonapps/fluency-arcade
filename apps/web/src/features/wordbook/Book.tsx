@@ -13,10 +13,7 @@ import {
   LABELS,
 } from "@fluency-arcade/core/features/wordbook/itemLabel";
 import { shownGroups } from "@fluency-arcade/core/features/wordbook/shownGroups";
-import type {
-  WordbookBoards,
-  WordbookGroups,
-} from "@fluency-arcade/core/features/wordbook/wordbook";
+import type { WordbookGroups } from "@fluency-arcade/core/features/wordbook/wordbook";
 import { isFiltering } from "@fluency-arcade/core/features/wordbook/wordbookFilter";
 import { findItem } from "@fluency-arcade/core/packs/index";
 import { useRouter } from "next/navigation";
@@ -25,7 +22,7 @@ import { useTranslations } from "next-intl";
 import { Groups } from "./Groups";
 import { ListHead } from "./ListHead";
 import { Empty, EmptyBook, LoadFailed, Message } from "./Messages";
-import { ProgressBoard } from "./ProgressBoard";
+import { ProgressBoard, type ProgressBoards } from "./ProgressBoard";
 import { useBook } from "./useBook";
 import { useWordbookNav, type WordbookNav } from "./useWordbookNav";
 import { WordbookLink } from "./WordbookLink";
@@ -45,7 +42,7 @@ function NoWords({
   boards,
 }: {
   book: WordbookGroups;
-  boards: WordbookBoards | null;
+  boards: ProgressBoards | null;
 }) {
   return (
     <>
@@ -99,7 +96,7 @@ export function Book({
   /** Null for a failed read. */
   book: KindBook | null;
   /** PROGRESS's weeks and DUE items; null for a failed read, which leaves them out. */
-  boards: WordbookBoards | null;
+  boards: ProgressBoards | null;
 }) {
   const { pack } = useBook();
   const router = useRouter();

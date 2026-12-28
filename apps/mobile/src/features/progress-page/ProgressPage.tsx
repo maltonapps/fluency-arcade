@@ -2,6 +2,7 @@ import type { ShownBreakdown } from "@fluency-arcade/core/features/progress-page
 import type { ProgressWindow } from "@fluency-arcade/core/features/progress-page/progressSeries";
 import { getPackShell } from "@fluency-arcade/core/packs/index";
 import { useQuery } from "@tanstack/react-query";
+import { Redirect } from "expo-router";
 import { type ReactNode, Suspense } from "react";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
@@ -20,24 +21,29 @@ import { FiguresCard } from "./FiguresCard";
 import { Findings } from "./Findings";
 import { FindingsSkeleton } from "./FindingsSkeleton";
 import { LanesCard } from "./LanesCard";
+import { LockedBreakdown } from "./LockedBreakdown";
 import { ProgressHead } from "./ProgressHead";
 import { progressStyles as p } from "./progressStyles";
+import { useStatsLocked } from "./useStatsLocked";
 
 /**
  * The head, the figure rings, what to work on (`Findings`), the lanes and
  * PACK COVERAGE, for the window. While its figures load (a new window never
  * shows the last one's) every name is in place and the numbers are flat
  * blocks, so nothing moves when they arrive; if the read fails, the
- * load-failed line with RETRY, alone.
+ * load-failed line with RETRY, alone. A free account's premium parts are
+ * `locked`.
  */
 function Charts({
   packId,
   window,
   by,
+  locked,
 }: {
   packId: string;
   window: ProgressWindow;
   by: ShownBreakdown;
+  locked: boolean;
 }) {
   const t = useTranslations();
   const { data, isError, refetch } = useQuery(progressQuery(packId, window));
@@ -63,6 +69,7 @@ function Charts({
         window={window}
         by={by}
         series={series}
+        locked={locked}
       />
       {!data && (
         <Text
@@ -78,13 +85,14 @@ function Charts({
           window={window}
           series={series}
           total={coverage?.reduce((n, c) => n + c.size, 0) ?? 0}
+          locked={locked}
         />
       </Part>
-      <Suspense fallback={<FindingsSkeleton />}>
-        <Findings packId={packId} />
+      <Suspense fallback={<FindingsSkeleton locked={locked} />}>
+        <Findings packId={packId} locked={locked} />
       </Suspense>
       <Part still={!data}>
-        <LanesCard window={window} series={series} />
+        <LanesCard window={window} series={series} locked={locked} />
         <CoverageCard coverage={coverage} />
       </Part>
     </>
@@ -109,18 +117,28 @@ function Part({ still, children }: { still: boolean; children: ReactNode }) {
  * The Progress page (#606, round 73 option B's phone boards, #1093): BACK
  * to the Wordbook and the title in the top bar, over the window's figures, what
  * to work on (#1414) and BREAKDOWN (#1055), in one scroll; each reads on its own, so a new breakdown keeps
- * the charts.
+ * the charts. A free account sees the premium parts locked while premium is
+ * on sale (#1435), and a route that names one opens the premium screen.
  */
 export function ProgressPage({
   packId,
   window,
   by,
+  premium,
 }: {
   packId: string;
   window: ProgressWindow;
   by: ShownBreakdown;
+  /** Whether the route names a premium part (`namesPremium`). */
+  premium: boolean;
 }) {
   const t = useTranslations();
+  const { data } = useQuery(progressQuery(packId, window));
+  const locked = useStatsLocked(packId, data);
+
+  if (locked && premium) {
+    return <Redirect href="/premium" />;
+  }
 
   return (
     <Screen>
@@ -133,8 +151,12 @@ export function ProgressPage({
             sound={false}
           />
           <View style={styles.parts}>
-            <Charts packId={packId} window={window} by={by} />
-            <BreakdownTable packId={packId} window={window} by={by} />
+            <Charts packId={packId} window={window} by={by} locked={locked} />
+            {locked ? (
+              <LockedBreakdown packId={packId} />
+            ) : (
+              <BreakdownTable packId={packId} window={window} by={by} />
+            )}
           </View>
         </View>
       </ScrollView>

@@ -15,14 +15,20 @@ import p from "./progress.module.css";
 export function ProgressLanes({
   window,
   progress,
+  locked,
 }: {
   window: ProgressWindow;
   /** Null while loading. */
   progress: Progress | null;
+  locked: boolean;
 }) {
   return (
     <div className={p.row}>
-      <LanesCard window={window} series={progress?.series ?? null} />
+      <LanesCard
+        window={window}
+        series={progress?.series ?? null}
+        locked={locked}
+      />
       <CoverageCard coverage={progress?.coverage ?? null} />
     </div>
   );
