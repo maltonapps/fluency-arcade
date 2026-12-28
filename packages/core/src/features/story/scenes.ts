@@ -109,7 +109,8 @@ export const saidOnce = (line: SceneLine, form: string): boolean =>
   line.target.split(form).length === 2;
 
 /**
- * What is wrong with a pack's scenes: ids used once, every tagged item real
+ * What is wrong with a pack's scenes: ids used once, the premium stories
+ * after the free ones and never first (a guest plays the first), every tagged item real
  * and said in its line, at least one YOU line, and every YOU line tagged with
  * at least one item (the item its round counts against), one of them said
  * only once in it (the one Medium can gap), every line's tiles joining back
@@ -123,8 +124,13 @@ export function sceneProblems(
   const byId = new Map(items.map((i) => [i.id, i]));
   const seen = new Set<string>();
   const problems: string[] = [];
+  const firstPremium = scenes.findIndex((s) => s.premium);
 
-  for (const scene of scenes) {
+  if (firstPremium === 0) {
+    problems.push(`scenes.json ${scenes[0].id}: the first scene must be free`);
+  }
+
+  for (const [index, scene] of scenes.entries()) {
     const at = `scenes.json ${scene.id}`;
 
     if (seen.has(scene.id)) {
@@ -133,6 +139,10 @@ export function sceneProblems(
     }
 
     seen.add(scene.id);
+
+    if (!scene.premium && firstPremium >= 0 && index > firstPremium) {
+      problems.push(`${at}: a free scene after a premium one`);
+    }
 
     if (youLines(scene).length === 0) {
       problems.push(`${at}: no YOU line`);

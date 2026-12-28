@@ -44,7 +44,8 @@ export function HubFallback() {
  * button) over its frame, empty or holding `children` (the screen's own
  * skeleton). A story mode scene's pages pass `scene`: their strip waits
  * empty for the scene's name, never naming STORY first, and BACK waits
- * inert, as where it goes depends on the scene.
+ * inert, as where it goes depends on the scene. The premium screen's BACK waits
+ * inert too: only the address says which page opened it.
  */
 export function AreaFallback({
   screen,
@@ -73,6 +74,7 @@ export function AreaFallback({
         <AreaBar
           screen={screen}
           scene={scene ? { name: "\u00a0", back: null } : undefined}
+          back={screen === "premium" ? null : undefined}
           status={status}
         />
         {children}

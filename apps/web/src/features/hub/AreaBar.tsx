@@ -87,7 +87,7 @@ const PARENTS: Partial<Record<BarScreen, string>> = {
  * the account. BACK goes to the hub, or to the screen that opens this
  * one: the Wordbook for study mode, the gallery and its Progress page (#1416); a story mode `scene`'s page names its scene in the strip,
  * and it or study mode opened from a scene goes back where `scene` says (a
- * scene page's fallback holds BACK inert, `back` null). Escape goes back too, unless a menu or dialog is open (it
+ * scene page's fallback, and the premium screen's, hold BACK inert, `back` null). Escape goes back too, unless a menu or dialog is open (it
  * closes that instead) or the player is typing.
  */
 export async function AreaBar({
@@ -100,8 +100,8 @@ export async function AreaBar({
   screen: BarScreen;
   /** Opened from a story mode scene (#594): where BACK goes (null while a scene page's fallback waits), and on the scene's own pages its name, in story mode's strip. */
   scene?: { name?: string; back: string | null };
-  /** Where BACK goes when it isn't the screen's own place: a word stats page's Wordbook list, or the page the premium screen was opened from. */
-  back?: string;
+  /** Where BACK goes when it isn't the screen's own place: a word stats page's Wordbook list, or the page the premium screen was opened from; null while the premium screen's fallback can't tell yet. */
+  back?: string | null;
   /** Shown just before the corner: study mode's Anki export. */
   status?: ReactNode;
   /** The `AccountCorner`; undefined in a page's fallback, before the account is read; null on a page that reads no account. */
@@ -113,7 +113,8 @@ export async function AreaBar({
   // A scene's name always has its own row, so its page's fallback, which doesn't know the name, matches.
   const ownRow =
     scene?.name !== undefined || graphemes(name).length > BAR_TITLE_MAX;
-  const back = scene ? scene.back : (backTo ?? PARENTS[screen] ?? "/");
+  const ownPlace = PARENTS[screen] ?? "/";
+  const back = scene ? scene.back : backTo === undefined ? ownPlace : backTo;
   // Every screen's button reads BACK (#1347); a word stats page's says where to for screen readers.
   const backLabel = {
     text: t("nav.back"),
