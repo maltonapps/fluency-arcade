@@ -36,6 +36,10 @@ export const dueAddress = (packId: string) => `${packAddress(packId)}/due`;
 export const gameOverAddress = (packId: string, missed: readonly string[]) =>
   `${packAddress(packId)}/game-over?${listQuery("item", missed)}`;
 
+/** The account's done word lessons: read, and added to. */
+export const lessonsAddress = (packId: string) =>
+  `${packAddress(packId)}/lessons`;
+
 export const missedAddress = (packId: string, kinds: readonly PromptKind[]) =>
   `${packAddress(packId)}/missed?${listQuery("kind", kinds)}`;
 
