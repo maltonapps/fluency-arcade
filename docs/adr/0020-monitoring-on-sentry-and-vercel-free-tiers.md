@@ -22,6 +22,10 @@ The mobile app reports crashes and errors with the official `@sentry/react-nativ
 
 Player feedback (2026-12-20, #1110) goes to the mobile project too: the signed-in account menu's SEND FEEDBACK opens Sentry's own React Native form (`feedbackIntegration` in `apps/mobile/src/features/feedback/feedbackIntegration.ts`, `Sentry.showFeedbackForm()`), with the message and the account id only (no name or email field, no screenshots, no shake-to-report), and the same email to Matt for each new one. With no DSN the row doesn't show.
 
+## Update (2026-12-28, #1521): the API reports with `@sentry/cloudflare`
+
+The API's Worker (ADR 0046, not live yet) reports with the official `@sentry/cloudflare` SDK, off with no `SENTRY_DSN`. The same data rules, in `apps/api/src/reports.ts`: the SDK's `dataCollection` switches, database values included, no breadcrumbs, and a `beforeSend` for what no switch covers. That takes out the address asked for (a password reset's holds its token; the route's name stays), logged values, the visitor's time zone, the values Drizzle writes at the end of a failed query's message, and any email in an error's text. A logged error is reported too, as on today's site: Better Auth answers for its own errors and only logs them. `pnpm test:api` catches whole reports from the built Worker and fails if one holds anything of the player's but the account id.
+
 ## Considered options
 
 - **Hand-rolled reporting** (a route handler that logs errors, or a fetch to Sentry's API). Rejected: the SDK handles uncaught errors, rejections, stack traces, source maps and Next's request errors, all tested by Sentry.

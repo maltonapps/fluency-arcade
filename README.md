@@ -248,7 +248,13 @@ pnpm dev:api
 
 It listens on http://localhost:8787 and takes its settings from `apps/web/.env.local`, today's site's (Accounts, Local setup), so it uses the same local development database. Only this command runs without a `BETTER_AUTH_SECRET`: anywhere else the API then answers every request with an empty 500. Emails aren't sent: their links are in its output.
 
-`pnpm test:api` runs its checks with Docker running, in about a minute: it starts the browser tests' throwaway database, the built Worker (port 8788), a second one with no sign-in secret (port 8790) and a production build of today's site (port 3389), and compares their answers to every request the phone app makes, then checks that a duel is saved whole and once, that accounts stay apart, sign-in from sign-up to deletion, and sign-in's protections. Name a file to run one: `pnpm test:api tests/saves.test.mts`. `pnpm build:api` bundles the Worker and prints its size; it uploads nothing.
+Its settings beyond today's site's, all empty until it goes live (#1522):
+
+- `AUTH_COOKIE_DOMAIN`: the parent domain one sign-in covers (`fluencyarcade.com`). Setting it signs everyone out once (ADR 0006). Today's site reads it too: set it on both together.
+- `BETTER_AUTH_TRUSTED_ORIGINS`: our other sites' addresses, separated by commas.
+- `SENTRY_DSN`: where errors are reported.
+
+`pnpm test:api` runs its checks with Docker running, in about two minutes: it starts the browser tests' throwaway database, the built Worker four times (port 8788; 8790 with no sign-in secret; 8791 with a parent domain, asked at `www.localtest.me` and `play.localtest.me`; 8792 with no database), a stand-in for the website's Worker (8793), stand-ins for Sentry and Resend (8794) and a production build of today's site (3389). It compares their answers to every request the phone app makes, then checks that a duel is saved whole and once, that accounts stay apart, sign-in from sign-up to deletion and across two sites, sign-in's protections and limits, and what an error report holds. Name a file to run one: `pnpm test:api tests/saves.test.mts`. `pnpm build:api` bundles the Worker and prints its size; it uploads nothing.
 
 ### New website
 
