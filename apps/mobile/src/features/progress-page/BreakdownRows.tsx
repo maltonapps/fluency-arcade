@@ -15,7 +15,7 @@ import {
 } from "@fluency-arcade/core/features/progress-page/rowName";
 import { getPackShell } from "@fluency-arcade/core/packs/index";
 import type { PackShell } from "@fluency-arcade/core/packs/types";
-import { type ReactNode, useState } from "react";
+import type { ReactNode } from "react";
 import { StyleSheet, View } from "react-native";
 import { useTranslations } from "use-intl";
 
@@ -60,9 +60,8 @@ function nameOf(
 }
 
 /**
- * BREAKDOWN's cards (round 73, option B; the web's `BreakdownList`), one
- * under another, each opening to its charts and closing the one open
- * before; while `rows` loads (null) every name is in place and the
+ * BREAKDOWN's cards (round 73, option B; the web's `BreakdownCards`), one
+ * under another, each opening to its charts; while `rows` loads (null) every name is in place and the
  * figures are flat blocks.
  */
 export function Rows({
@@ -79,7 +78,6 @@ export function Rows({
   rows: Row[] | null;
 }) {
   const t = useTranslations();
-  const [open, setOpen] = useState<string | null>(null);
   const pack = getPackShell(packId);
   const entries: { k: RowKey; row: Row | null }[] = rows
     ? rows.map((row) => ({ k: row, row }))
@@ -89,7 +87,6 @@ export function Rows({
     <View style={styles.cards}>
       {entries.map(({ k, row }) => {
         const { name, spoken, where } = nameOf(k, pack, offered, t);
-        const isOpen = open === k.key && row?.series != null;
 
         return (
           <BreakdownRow
@@ -98,10 +95,6 @@ export function Rows({
             spoken={spoken}
             point={k.by === "grammar"}
             row={row}
-            open={isOpen}
-            onToggle={() => {
-              setOpen(isOpen ? null : k.key);
-            }}
           >
             {row?.series && (
               <RowCharts

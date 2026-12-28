@@ -11,7 +11,7 @@ import { useTranslations } from "use-intl";
 import { useInFlight } from "@/lib/useInFlight";
 
 /**
- * A part of the stats a free account sees locked (the web's `LockedLink`):
+ * A part of the stats, or a premium story, a free account sees locked (the web's `LockedLink`):
  * all of it opens the premium screen, whose BACK returns to this one as it
  * was left.
  */

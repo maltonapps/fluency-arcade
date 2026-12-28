@@ -1,3 +1,4 @@
+import { shownScenes } from "@fluency-arcade/core/features/story/sceneList";
 import { sceneWordIds } from "@fluency-arcade/core/features/story/scenes";
 import {
   missedOfParams,
@@ -17,6 +18,7 @@ import { InScreen } from "@/components/InScreen";
 import { AreaFallback } from "@/components/ScreenFallbacks";
 import { shownPackId } from "@/features/language/packCookie";
 import { readChosenPack } from "@/features/language/server/chosenPack";
+import { premiumOnSale } from "@/features/premium/server/data/premium";
 import { loadFocusDeck } from "@/features/study/server/data/focusDeck";
 import { loadStudyShelf } from "@/features/study/server/data/studyShelf";
 import type { LinkedSet } from "@/features/study/studyDealing";
@@ -144,7 +146,10 @@ async function linkedSet(
     loadScenes(packId),
     loadPack(packId),
   ]);
-  const scene = scenes.find((s) => s.id === params.scene);
+  // A premium story's words are free to study (#1471), but it has no page to come from until premium is on sale.
+  const scene = shownScenes(scenes, premiumOnSale()).find(
+    (s) => s.id === params.scene,
+  );
 
   return scene
     ? {

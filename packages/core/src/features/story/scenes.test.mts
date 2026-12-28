@@ -157,6 +157,37 @@ describe("sceneProblems", () => {
   });
 });
 
+describe("sceneProblems on premium stories", () => {
+  const free = (id: string): Scene => ({ ...CAFE, id });
+  const premium = (id: string): Scene => ({ ...CAFE, id, premium: true });
+
+  it("passes them after the free ones", () => {
+    assert.deepEqual(
+      sceneProblems([free("cafe"), premium("bank"), premium("gym")], ITEMS),
+      [],
+    );
+  });
+
+  it("finds a free scene after a premium one", () => {
+    assert.deepEqual(
+      sceneProblems(
+        [free("cafe"), premium("bank"), free("train"), free("bus")],
+        ITEMS,
+      ),
+      [
+        "scenes.json train: a free scene after a premium one",
+        "scenes.json bus: a free scene after a premium one",
+      ],
+    );
+  });
+
+  it("finds a premium first scene, the one a guest plays", () => {
+    assert.deepEqual(sceneProblems([premium("bank")], ITEMS), [
+      "scenes.json bank: the first scene must be free",
+    ]);
+  });
+});
+
 describe("sceneProblems on repeated words", () => {
   it("finds a YOU line whose every item it says twice, so Medium has no gap", () => {
     const scene = {

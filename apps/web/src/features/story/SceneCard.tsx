@@ -10,6 +10,7 @@ import { LockIcon } from "../../components/icons/LockIcon";
 import { LangSpan } from "../../components/LangSpan";
 import { useMenuScreen } from "../../components/MenuScreen";
 import { Button } from "../../components/ui/Button";
+import { LockedLink } from "../premium/LockedLink";
 import { PlayIcon } from "../study/DeckIcons";
 import { CheckIcon } from "./StoryGlyphs";
 import { SceneIcon } from "./StoryIcons";
@@ -21,9 +22,10 @@ const CARD_CLASS: Record<SceneState, string> = {
   next: `${s.sceneCard} ${s.sceneNext}`,
   later: s.sceneCard,
   locked: `${s.sceneCard} ${s.sceneLocked}`,
+  premium: `${s.sceneCard} ${s.sceneLocked}`,
 };
 
-/** A scene's chip: CLEARED, PLAY (lit for the next scene, outlined after it), or the lock and SIGN IN. */
+/** A scene's chip: CLEARED, PLAY (lit for the next scene, outlined after it), or the lock. */
 function SceneChip({ state }: { state: SceneState }) {
   const t = useTranslations();
 
@@ -48,6 +50,7 @@ function SceneChip({ state }: { state: SceneState }) {
         </span>
       );
     case "locked":
+    case "premium":
       return (
         <span className={s.lock}>
           <LockIcon className={s.glyph} />
@@ -65,7 +68,8 @@ function SceneChip({ state }: { state: SceneState }) {
 /**
  * One scene on the list (board St57BScenes): its icon, number, names and
  * counts, and its chip. It opens the scene's page; a guest's locked scene
- * opens sign-in instead.
+ * opens sign-in instead, and a premium story locked for a free account the
+ * premium screen (#1471).
  */
 export function SceneCard({
   scene,
@@ -109,6 +113,18 @@ export function SceneCard({
       >
         {face}
       </Button>
+    );
+  }
+
+  if (state === "premium") {
+    return (
+      <LockedLink
+        name={scene.name}
+        from="/story"
+        className={CARD_CLASS.premium}
+      >
+        {face}
+      </LockedLink>
     );
   }
 

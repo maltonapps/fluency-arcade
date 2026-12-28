@@ -346,7 +346,19 @@ export const languagePackSchema = z.strictObject({
 });
 
 /** The pixel icons a scene can show; the apps draw each one. */
-export const SCENE_ICONS = ["cup", "train", "apple", "bus", "bowl"] as const;
+export const SCENE_ICONS = [
+  "cup",
+  "train",
+  "apple",
+  "bus",
+  "bowl",
+  "cross",
+  "shirt",
+  "envelope",
+  "key",
+  "ticket",
+  "phone",
+] as const;
 
 /** One item a scene line uses, and the form it takes in the line when that isn't its target word ("주세요" for 주다). */
 const sceneItemSchema = z.strictObject({
@@ -396,6 +408,8 @@ const sceneTarget = {
   /** The scene's name in the target language, e.g. "카페에서". */
   target: text,
   icon: z.enum(SCENE_ICONS),
+  /** A premium story (#1471, ADR 0040): locked for an account without premium. They come after the free ones. */
+  premium: z.literal(true).optional(),
 };
 const sceneBase = {
   /** The scene's name in the base language, e.g. "At the café". */

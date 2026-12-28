@@ -39,8 +39,6 @@ export const pixelWidth = (
 /** How a text is set: each character's width in ems, and whether a word stays whole in a script with no spaces too. */
 type Setting = { emsOf: (grapheme: string) => number; whole: boolean };
 
-const WORDS: Setting = { emsOf: ems, whole: false };
-
 /** The text's parts a line can't break inside: its words, or each character of a script with no spaces. */
 const unbreakable = (text: string, { emsOf, whole }: Setting) =>
   text.split(" ").flatMap((word) =>
@@ -112,10 +110,15 @@ function largestFit(
  * `least`, at which each fits `width` and `height` with every word whole. It
  * is estimated: one size for several texts can't come from React Native's
  * layout of any one of them, and its own shrinking breaks a word that is
- * wider than the line.
+ * wider than the line. `emsOf` measures a letter: `letterEms` where a button
+ * is narrow enough for one wide letter to matter.
  */
-export const pickFont = (texts: readonly string[], room: Room): number =>
-  largestFit(texts, room, () => WORDS) ?? room.least;
+export const pickFont = (
+  texts: readonly string[],
+  room: Room,
+  emsOf: (grapheme: string) => number = ems,
+): number =>
+  largestFit(texts, room, () => ({ emsOf, whole: false })) ?? room.least;
 
 /**
  * `pickFont` for names in the bold pixel font's capitals (the ratings, a

@@ -4,7 +4,7 @@ import {
   TICK_ROWS,
 } from "@fluency-arcade/core/config/pixelArt";
 import type { Miss } from "@fluency-arcade/core/game/types";
-import { type ReactNode, useState } from "react";
+import { type ComponentProps, type ReactNode, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
@@ -15,6 +15,9 @@ import { colors, fonts } from "@/theme/theme";
 /** The marks are 7 art pixels square, 2 points each. */
 const ICON_PX = 2;
 const ICON = 7 * ICON_PX;
+
+/** The accepted answer's line height. */
+const ANSWER_LINE = 31;
 
 /** A miss line's height. */
 const LINE = 28;
@@ -91,8 +94,60 @@ export function MarkLine({
   );
 }
 
+/** A missed round: what was `asked`, the accepted answer (`children`, a `ReviewAnswer`), and what the player did (`given`). */
+export function MissedRow({
+  asked,
+  given,
+  children,
+}: {
+  asked: ComponentProps<typeof LangText>["t"] | null | undefined;
+  given: ReactNode;
+  children: ReactNode;
+}) {
+  return (
+    <View style={styles.row}>
+      {asked && <LangText t={asked} style={styles.asked} />}
+      <MarkLine mark="tick" lineHeight={ANSWER_LINE}>
+        {children}
+      </MarkLine>
+      {given}
+    </View>
+  );
+}
+
+/** The accepted answer, a sentence with its missing or corrected `piece` marked. */
+export function ReviewAnswer({
+  t,
+  piece,
+}: {
+  t: ComponentProps<typeof LangText>["t"];
+  piece?: { before: string; marked: string; after: string } | null;
+}) {
+  if (!piece) {
+    return <LangText t={t} style={styles.answer} />;
+  }
+
+  return (
+    <Text
+      accessibilityLanguage={t.lang}
+      style={[styles.answer, { writingDirection: t.dir }]}
+    >
+      {piece.before}
+      <Text style={styles.piece}>{piece.marked}</Text>
+      {piece.after}
+    </Text>
+  );
+}
+
 /** Under the accepted answer: what the player answered, struck (round 68), or TOO SLOW. */
-export function MissLine({ miss }: { miss: Miss }) {
+export function MissLine({
+  miss,
+  said,
+}: {
+  miss: Miss;
+  /** What was answered, when it isn't in the round's language (Red pen's ALL GOOD). */
+  said?: ComponentProps<typeof LangText>["t"];
+}) {
   const t = useTranslations();
   const { reason, given, round } = miss;
 
@@ -104,15 +159,17 @@ export function MissLine({ miss }: { miss: Miss }) {
     );
   }
 
-  return given ? (
+  const answered = said ?? {
+    text: given ?? "",
+    lang: round.answerLang.code,
+    dir: round.answerLang.dir,
+  };
+
+  return answered.text ? (
     <MarkLine mark="cross" lineHeight={LINE}>
       <LangText
-        t={{
-          text: given,
-          lang: round.answerLang.code,
-          dir: round.answerLang.dir,
-        }}
-        accessibilityLabel={`${t("youAnswered")} ${given}`}
+        t={answered}
+        accessibilityLabel={`${t("youAnswered")} ${answered.text}`}
         style={styles.given}
       />
     </MarkLine>
@@ -120,6 +177,22 @@ export function MissLine({ miss }: { miss: Miss }) {
 }
 
 const styles = StyleSheet.create({
+  row: {
+    gap: 4,
+    paddingVertical: 14,
+    borderTopWidth: 4,
+    borderColor: colors.track,
+  },
+  // What was asked lines up with the text beside the icons.
+  asked: { paddingLeft: 22, fontSize: 17, lineHeight: 22, color: colors.muted },
+  answer: {
+    flex: 1,
+    fontFamily: fonts.words,
+    fontSize: 24,
+    lineHeight: ANSWER_LINE,
+    color: colors.ink,
+  },
+  piece: { backgroundColor: colors.player },
   heading: {
     flexShrink: 1,
     fontFamily: fonts.pixelBold,

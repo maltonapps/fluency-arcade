@@ -21,7 +21,7 @@ import { useTranslations } from "use-intl";
 
 import { Screen } from "@/components/Screen";
 import { useSettings } from "@/features/settings/SettingsProvider";
-import { useScenes } from "@/features/story/storyQueries";
+import { useShownScenes } from "@/features/story/useShownScenes";
 import { Study } from "@/features/study/Study";
 import type { LinkedSet } from "@/features/study/useStudyBoard";
 import { minigameName } from "@/game/minigames/minigameName";
@@ -64,7 +64,10 @@ export default function StudyPage() {
 function StudyFor({ packId, params }: { packId: string; params: Params }) {
   const t = useTranslations();
   const pack = use(loadPack(packId));
-  const scene = useScenes(packId).find((s) => s.id === params.scene);
+  // A premium story's words are free to study (#1471).
+  const scene = useShownScenes(packId).scenes.find(
+    (s) => s.id === params.scene,
+  );
   const missed = missedOfParams(params);
   const missedIds = missed ? missedStudyIds(pack, missed.itemIds) : [];
   const linked: LinkedSet | null = missed
@@ -95,7 +98,7 @@ function StudyFor({ packId, params }: { packId: string; params: Params }) {
   );
 }
 
-/** The game a MISSED deck came from, by the name the app gives it; Letter soup and Red pen are web games (#1290, #1308), named for a link from there. */
+/** The game a MISSED deck came from, by the name the app gives it; Letter soup is a web game (#1290), named for a link from there. */
 const gameName = (
   t: ReturnType<typeof useTranslations<never>>,
   from: MissedFrom,

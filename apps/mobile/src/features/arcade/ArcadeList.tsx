@@ -119,7 +119,7 @@ function Card({
   sizes: TileSizes;
   onPress: (() => void) | undefined;
 }) {
-  // Wordbies' and Road signs' bests are kept under their own ids, the games'.
+  // Wordbies', Red pen's and Road signs' bests are kept under their own ids, the games'.
   const { data: best } = useQuery(bestQuery(packId, game));
 
   return (

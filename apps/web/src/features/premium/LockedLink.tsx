@@ -7,8 +7,8 @@ import { premiumHref } from "./premiumBack";
 import l from "./locked.module.css";
 
 /**
- * A part of the stats a free account sees locked (round 80, page 2, option
- * B): greyed, all of it opening the premium screen, whose BACK returns to
+ * A part of the stats, or a premium story, a free account sees locked (round
+ * 80, page 2, option B): greyed, all of it opening the premium screen, whose BACK returns to
  * `from`.
  */
 export function LockedLink({
