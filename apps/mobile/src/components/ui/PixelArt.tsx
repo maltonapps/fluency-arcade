@@ -22,8 +22,7 @@ export function PixelArt({
 
   return (
     <View
-      accessibilityElementsHidden
-      importantForAccessibility="no-hide-descendants"
+      aria-hidden
       style={{
         width: edge(rows.at(0)?.length ?? 0),
         height: edge(rows.length),

@@ -1,7 +1,9 @@
 import type { ReactNode } from "react";
 import { StyleSheet, View } from "react-native";
 
+import { Zoomed } from "@/components/Zoomed";
 import { StartButton } from "@/features/duel/StartButton";
+import { useWide } from "@/lib/WideScreen";
 import { READY_INSET } from "@/theme/theme";
 
 /**
@@ -19,12 +21,21 @@ export function ReadyLayer({
   onStart: () => void;
   settings: ReactNode;
 }) {
+  const wide = useWide();
+  // The website's desktop insets, its Avalanche's tallest parts.
+  const inset = wide && {
+    top: (wide.upright ? 110 : 80) * wide.s,
+    bottom: (wide.upright ? 195 : 143) * wide.s,
+  };
+
   return (
-    <View pointerEvents="box-none" style={styles.layer}>
+    <View pointerEvents="box-none" style={[styles.layer, inset]}>
       <View style={styles.above} />
       <View style={styles.ready}>
-        <StartButton onPress={onStart} />
-        {settings}
+        <Zoomed style={styles.wideReady}>
+          <StartButton onPress={onStart} />
+          {settings}
+        </Zoomed>
       </View>
       <View style={styles.below} />
     </View>
@@ -45,4 +56,5 @@ const styles = StyleSheet.create({
   below: { flex: 4 },
   // Room between START and the row under it.
   ready: { alignItems: "center", gap: 22 },
+  wideReady: { alignItems: "center", gap: 16 },
 });

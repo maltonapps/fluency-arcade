@@ -1,17 +1,14 @@
 import { AVALANCHE } from "@fluency-arcade/core/config/game";
-import {
-  Animated,
-  type StyleProp,
-  StyleSheet,
-  View,
-  type ViewStyle,
-} from "react-native";
+import { Animated, StyleSheet, View } from "react-native";
 import { useTranslations } from "use-intl";
 
+import { Zoomed } from "@/components/Zoomed";
 import { keyframes } from "@/lib/pixelSteps";
 import { useReduceMotion } from "@/lib/useReduceMotion";
 import { useSpriteClock } from "@/lib/useSpriteClock";
 import { BORDER, colors } from "@/theme/theme";
+
+import { useSceneArt } from "./useSceneArt";
 
 const PIPS = Array.from({ length: AVALANCHE.maxLead }, (_, i) => i);
 
@@ -19,9 +16,8 @@ const PIPS = Array.from({ length: AVALANCHE.maxLead }, (_, i) => i);
 const PIP = 20;
 const GAP = 5;
 
-/** The meter's width, for centring it over a point. */
-export const METER_WIDTH =
-  AVALANCHE.maxLead * PIP + (AVALANCHE.maxLead - 1) * GAP;
+/** Room for the meter at any size, centred over a point. */
+const ROOM = 400;
 
 /** The web's `pipBlink`: lit pips red, then white, every 400 ms while the snow is close. */
 const BLINK = { ms: 400, ...keyframes([0, 0.5, 1]) };
@@ -93,20 +89,23 @@ function MissedPip({ lit }: { lit: boolean }) {
  * word Stik is ahead of the snow. Lit pips blink red while the snow is
  * close; after a wrong word the pip a right one would have lit flashes red.
  * Pips only: the name is for screen readers (#962). `slip` is the wrong
- * word's count, so each one flashes anew.
+ * word's count, so each one flashes anew. It sits over the slope ahead of the
+ * wave, centred on Stik.
  */
 export function LeadMeter({
   pips,
   danger,
   slip,
-  style,
+  height,
 }: {
   pips: number;
   danger: boolean;
   slip: number | null;
-  style: StyleProp<ViewStyle>;
+  /** The scene's height, so a short one keeps the meter inside. */
+  height: number;
 }) {
   const t = useTranslations();
+  const { pt, stikX } = useSceneArt();
   const missed = Math.min(pips, AVALANCHE.maxLead - 1);
 
   return (
@@ -117,23 +116,34 @@ export function LeadMeter({
         n: pips,
         max: AVALANCHE.maxLead,
       })}
-      style={[styles.meter, style]}
+      style={[
+        styles.place,
+        {
+          bottom: Math.max(0, Math.min(pt(100), height - 40)),
+          left: pt(stikX + 28) - ROOM / 2,
+        },
+      ]}
     >
-      {PIPS.map((i) =>
-        i < pips && danger ? (
-          <DangerPip key={i} />
-        ) : slip != null && i === missed ? (
-          <MissedPip key={`${String(i)}-${String(slip)}`} lit={i < pips} />
-        ) : (
-          <View key={i} style={[styles.pip, i < pips && styles.lit]} />
-        ),
-      )}
+      <Zoomed>
+        <View style={styles.meter}>
+          {PIPS.map((i) =>
+            i < pips && danger ? (
+              <DangerPip key={i} />
+            ) : slip != null && i === missed ? (
+              <MissedPip key={`${String(i)}-${String(slip)}`} lit={i < pips} />
+            ) : (
+              <View key={i} style={[styles.pip, i < pips && styles.lit]} />
+            ),
+          )}
+        </View>
+      </Zoomed>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  meter: { position: "absolute", zIndex: 7, flexDirection: "row", gap: GAP },
+  place: { position: "absolute", zIndex: 7, width: ROOM, alignItems: "center" },
+  meter: { flexDirection: "row", gap: GAP },
   pip: {
     width: PIP,
     height: PIP,

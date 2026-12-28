@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { StyleSheet, View } from "react-native";
 
+import { useWide } from "@/lib/WideScreen";
 import { colors } from "@/theme/theme";
 
 /** The lines of text on show; finished lines scroll away above them. Above the keyboard the scene gives way first, then the text down to `MIN_LINES`. */
@@ -8,7 +9,44 @@ const LINES = 4;
 const MIN_LINES = 2;
 
 /** The text's size: sentences (#1218), with more to fit on a line than single words had. */
-export const TEXT_SIZE = { fontSize: 23, lineHeight: 38 };
+const TEXT_SIZE = { fontSize: 23, lineHeight: 38, wordGap: 8 };
+
+/** The text's size on this screen: a desktop's is the website's (`race.module.css`). */
+export function useTextSize() {
+  const wide = useWide();
+
+  if (!wide) {
+    return TEXT_SIZE;
+  }
+
+  const fontSize = (wide.upright ? 26 : 27) * wide.s;
+
+  return { fontSize, lineHeight: 1.6 * fontSize, wordGap: 0.5 * fontSize };
+}
+
+/** The page's room round the text and the text's widest, on a desktop: two lines, as on the website. */
+function useWidePage() {
+  const wide = useWide();
+
+  if (!wide) {
+    return null;
+  }
+
+  const { s, upright } = wide;
+
+  return {
+    lines: 2,
+    page: {
+      paddingVertical: (upright ? 28 : 20) * s,
+      paddingHorizontal: (upright ? 38 : 46) * s,
+    },
+    box: {
+      width: "100%",
+      maxWidth: (upright ? 608 : 750) * s,
+      alignSelf: "center",
+    },
+  } as const;
+}
 
 /**
  * The page under the scene: the text's box (`box`: the text, the countdown
@@ -24,14 +62,23 @@ export function RacePage({
   label?: string;
   children?: ReactNode;
 }) {
-  const { lineHeight } = TEXT_SIZE;
+  const { lineHeight } = useTextSize();
+  const wide = useWidePage();
 
   return (
-    <View accessibilityLabel={label} style={styles.page}>
+    <View
+      role={label ? "group" : undefined}
+      accessibilityLabel={label}
+      style={[styles.page, wide?.page]}
+    >
       <View
         style={[
           styles.box,
-          { height: LINES * lineHeight, minHeight: MIN_LINES * lineHeight },
+          wide?.box,
+          {
+            height: (wide?.lines ?? LINES) * lineHeight,
+            minHeight: MIN_LINES * lineHeight,
+          },
         ]}
       >
         {box}
@@ -52,16 +99,12 @@ const GHOST_WORDS = [
  * text ahead. The hint's empty line is kept under them.
  */
 export function RaceGhost() {
-  const { fontSize, lineHeight } = TEXT_SIZE;
+  const { fontSize, lineHeight } = useTextSize();
 
   return (
     <RacePage
       box={
-        <View
-          accessibilityElementsHidden
-          importantForAccessibility="no-hide-descendants"
-          style={[styles.ghost, { columnGap: fontSize / 2 }]}
-        >
+        <View aria-hidden style={[styles.ghost, { columnGap: fontSize / 2 }]}>
           {GHOST_WORDS.map((n, i) => (
             <View
               key={i}

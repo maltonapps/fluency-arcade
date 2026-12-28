@@ -2,39 +2,47 @@ import type { ReactNode } from "react";
 import { Animated, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
+import { Zoomed } from "@/components/Zoomed";
 import { keyframes } from "@/lib/pixelSteps";
 import { useAnnounce } from "@/lib/useAnnounce";
 import { useReduceMotion } from "@/lib/useReduceMotion";
 import { useSpriteClock } from "@/lib/useSpriteClock";
+import { useWide } from "@/lib/WideScreen";
 import { colors, fonts, pixelShadow } from "@/theme/theme";
 
-import { pt, STIK_X } from "./avalancheLayout";
+import { useSceneArt } from "./useSceneArt";
 
 /** The web's `chipIn`: the streak chip pops in big, settles, and fades at the end of its 1.5 s. */
 const CHIP_IN = { ms: 1_500, ...keyframes([0, 0.08, 0.16, 0.9, 1]) };
 
-/** Where a call over Stik's shoulder sits: at its art height, or lower in a short scene so `room` stays above it. */
-const shoulder = (height: number, room: number) =>
-  Math.max(0, Math.min(pt(66), height - room));
+/** Where the calls sit over Stik's shoulder on a phone and in a desktop's wider scene, in art pixels from him and from the bottom. */
+const CALLS = {
+  phone: { band: "22%", streak: { x: 34, y: 66 }, pop: { x: 54, y: 66 } },
+  wide: { band: "30%", streak: { x: 60, y: 40 }, pop: { x: 66, y: 76 } },
+} as const;
 
 /**
- * A call over Stik's shoulder: `x` art pixels from the scene's left, as on
+ * A call over Stik's shoulder, `at` art pixels from him, as on
  * the web, or as far right as fits in a narrower scene (a 320-wide phone),
  * where its room before it gives way.
  */
 function Shoulder({
-  x,
-  bottom,
+  at,
+  most,
   children,
 }: {
-  x: number;
-  bottom: number;
+  at: { x: number; y: number };
+  /** How high it may sit, so a short scene keeps it inside. */
+  most: number;
   children: ReactNode;
 }) {
+  const { pt, stikX } = useSceneArt();
+  const bottom = Math.max(0, Math.min(pt(at.y), most));
+
   return (
     <View style={[styles.shoulder, { bottom }]}>
-      <View style={{ width: pt(x), flexShrink: 1 }} />
-      {children}
+      <View style={{ width: pt(stikX + at.x), flexShrink: 1 }} />
+      <Zoomed>{children}</Zoomed>
     </View>
   );
 }
@@ -92,6 +100,7 @@ export function SceneCalls({
   height: number;
 }) {
   const t = useTranslations();
+  const calls = CALLS[useWide() ? "wide" : "phone"];
 
   useAnnounce(
     popped
@@ -110,24 +119,26 @@ export function SceneCalls({
       style={styles.calls}
     >
       {steeper > 0 && (
-        // 22% down the scene, as on the web, or higher in a short scene so the band stays whole.
+        // Part of the way down the scene, as on the web, or higher in a short scene so the band stays whole.
         <View style={styles.bandSlot}>
-          <View style={styles.bandAbove} />
+          <View style={[styles.bandAbove, { height: calls.band }]} />
           <View style={styles.band}>
-            <Text style={styles.bandTitle}>{t("race.steeper")}</Text>
-            <Text style={styles.bandLine}>
-              {t("race.checkpoint", { n: steeper })}
-            </Text>
+            <Zoomed>
+              <Text style={styles.bandTitle}>{t("race.steeper")}</Text>
+              <Text style={styles.bandLine}>
+                {t("race.checkpoint", { n: steeper })}
+              </Text>
+            </Zoomed>
           </View>
         </View>
       )}
       {streak > 0 && (
-        <Shoulder x={STIK_X + 34} bottom={shoulder(height, 70)}>
+        <Shoulder at={calls.streak} most={height - 70}>
           <StreakChip key={streak} n={streak} />
         </Shoulder>
       )}
       {popped && (
-        <Shoulder x={STIK_X + 54} bottom={shoulder(height, 84)}>
+        <Shoulder at={calls.pop} most={height - 84}>
           <Text style={styles.pop}>{t("race.caughtPop")}</Text>
         </Shoulder>
       )}
@@ -138,7 +149,7 @@ export function SceneCalls({
 const styles = StyleSheet.create({
   calls: { ...StyleSheet.absoluteFill, zIndex: 7 },
   bandSlot: { ...StyleSheet.absoluteFill },
-  bandAbove: { height: "22%", flexShrink: 1 },
+  bandAbove: { flexShrink: 1 },
   // Its lines wrap in a longer language rather than run off a narrow phone.
   band: {
     alignItems: "center",

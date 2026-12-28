@@ -2,6 +2,8 @@ import type { ReactNode } from "react";
 import { Modal, Pressable, StyleSheet, Text, View } from "react-native";
 import { useLocale, useTranslations } from "use-intl";
 
+import { langProps } from "@/lib/langProps";
+import { usePhoneColumn } from "@/lib/phoneColumn";
 import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 
 /**
@@ -23,6 +25,7 @@ export function PixelDialog({
 }) {
   const t = useTranslations();
   const lang = useLocale();
+  const column = usePhoneColumn();
 
   return (
     <Modal transparent animationType="none" onRequestClose={onClose}>
@@ -30,11 +33,12 @@ export function PixelDialog({
         <View
           style={[
             styles.dialog,
+            column,
             width !== undefined && { width, alignSelf: "center" },
           ]}
           accessibilityViewIsModal
           // The interface language, for VoiceOver (iOS only in React Native).
-          accessibilityLanguage={lang}
+          {...langProps(lang)}
         >
           <View style={styles.head}>
             <Text accessibilityRole="header" style={styles.title}>

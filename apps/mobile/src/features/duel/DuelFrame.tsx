@@ -2,31 +2,20 @@ import { createContext, type ReactNode, use } from "react";
 import {
   Animated,
   KeyboardAvoidingView,
-  Pressable,
   ScrollView,
   StyleSheet,
   View,
 } from "react-native";
-import { useTranslations } from "use-intl";
 
-import { PixelArt } from "@/components/ui/PixelArt";
 import { SoundButton } from "@/features/sound/SoundButton";
 import { keyframes } from "@/lib/pixelSteps";
 import { useReduceMotion } from "@/lib/useReduceMotion";
 import { useSpriteClock } from "@/lib/useSpriteClock";
 import { useTablet } from "@/lib/useTablet";
+import { useWide } from "@/lib/WideScreen";
 import { BORDER, colors, pixelShadow } from "@/theme/theme";
 
-/** BACK's pixel `<`, the web's 4 × 7 chevron. */
-const CHEVRON = [
-  "0001",
-  "0010",
-  "0100",
-  "1000",
-  "0100",
-  "0010",
-  "0001",
-] as const;
+import { BackButton, ModeBar } from "./FrameBars";
 
 /** The web's `boardJolt`: 360 ms, side to side and settling from 75%. */
 const JOLT = {
@@ -57,7 +46,8 @@ const FrameNavContext = createContext<FrameNav | null>(null);
  * does, and Android keeps the focused box in view; `scroll` "fixed" holds it
  * to the screen's height, for a game over that scrolls its own panel. A tap
  * anywhere leaves the keyboard up, as without the scroll: the answer box
- * keeps it between rounds.
+ * keeps it between rounds. On a desktop layout the board fills the frame,
+ * with BACK and sound in a bar above it (`ModeBar`), as on the website.
  */
 export function DuelFrame({
   onBack,
@@ -72,6 +62,7 @@ export function DuelFrame({
   children: ReactNode;
 }) {
   const tablet = useTablet();
+  const wide = useWide();
   const reduceMotion = useReduceMotion();
   const clock = useSpriteClock({
     ms: JOLT.ms,
@@ -90,18 +81,22 @@ export function DuelFrame({
     <Animated.View
       style={[
         styles.board,
-        tablet && styles.card,
+        wide ? styles.wideCard : tablet && styles.card,
         { transform: [{ translateX }] },
       ]}
     >
-      <FrameNavContext value={{ onBack, backLabel, status }}>
+      <FrameNavContext value={wide ? null : { onBack, backLabel, status }}>
         {children}
       </FrameNavContext>
     </Animated.View>
   );
 
   return (
-    <KeyboardAvoidingView behavior="padding" style={styles.fill}>
+    <KeyboardAvoidingView
+      behavior="padding"
+      style={[styles.fill, wide && { gap: 14 * wide.s }]}
+    >
+      {wide && <ModeBar s={wide.s} onBack={onBack} backLabel={backLabel} />}
       {scroll === undefined ? (
         content
       ) : (
@@ -137,87 +132,9 @@ export function HudRow({ children }: { children: ReactNode }) {
   );
 }
 
-/**
- * The game bar of a screen with no HUD (the daily learn screen): BACK's
- * frameless `<`, then `lead` beside it (its DAILY strip), `status` at the
- * right, and the sound button.
- */
-export function FrameBar({
-  onBack,
-  backLabel,
-  lead,
-  status,
-}: {
-  onBack: () => void;
-  backLabel?: string;
-  lead?: ReactNode;
-  status?: ReactNode;
-}) {
-  return (
-    <View style={styles.bar}>
-      <BackButton onBack={onBack} label={backLabel} />
-      {lead}
-      <View style={styles.status}>{status}</View>
-      <SoundButton frameless />
-    </View>
-  );
-}
-
-/** BACK: the frameless pixel `<`, accent while pressed; on the light board (`onBoard`), muted, dark while pressed. */
-function BackButton({
-  onBack,
-  label,
-  onBoard = false,
-}: {
-  onBack: () => void;
-  label?: string;
-  onBoard?: boolean;
-}) {
-  const t = useTranslations();
-
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={label ?? t("menuAria")}
-      onPress={onBack}
-      style={styles.back}
-    >
-      {({ pressed }) => (
-        <PixelArt
-          rows={CHEVRON}
-          px={2}
-          color={
-            onBoard
-              ? pressed
-                ? colors.ink
-                : colors.muted
-              : pressed
-                ? colors.accent
-                : colors.line
-          }
-        />
-      )}
-    </Pressable>
-  );
-}
-
 const styles = StyleSheet.create({
   fill: { flex: 1 },
   scrollGrow: { flexGrow: 1 },
-  bar: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 10,
-    // In line with the board's right edge, clear of its shadow.
-    marginRight: 8,
-  },
-  status: { flex: 1, alignItems: "flex-end" },
-  back: {
-    alignItems: "center",
-    justifyContent: "center",
-    minWidth: 44,
-    minHeight: 44,
-  },
   board: { flex: 1, backgroundColor: colors.board },
   // A tablet's card: 720 wide (round 74's slider), with room for its shadow.
   card: {
@@ -226,6 +143,12 @@ const styles = StyleSheet.create({
     alignSelf: "center",
     marginRight: 8,
     marginBottom: 8,
+    borderWidth: BORDER,
+    borderColor: colors.ink,
+    boxShadow: pixelShadow(8),
+  },
+  // The website's board, with room for its shadow in the screen's padding.
+  wideCard: {
     borderWidth: BORDER,
     borderColor: colors.ink,
     boxShadow: pixelShadow(8),

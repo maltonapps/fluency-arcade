@@ -7,7 +7,8 @@ import { useSpriteClock } from "@/lib/useSpriteClock";
 import ground from "../../../../assets/brand/avalanche/mountain-ground.png";
 import hills from "../../../../assets/brand/avalanche/mountain-hills.png";
 import sky from "../../../../assets/brand/avalanche/mountain-sky.png";
-import { LAYER_HEIGHT, LAYER_WIDTH, pt, SCROLL } from "./avalancheLayout";
+import { LAYER_HEIGHT, LAYER_WIDTH, SCROLL } from "./avalancheLayout";
+import { useSceneArt } from "./useSceneArt";
 
 const SHEETS = { sky, hills, ground } as const;
 
@@ -28,6 +29,7 @@ function Layer({
   still: boolean;
 }) {
   const reduceMotion = useReduceMotion();
+  const { pt } = useSceneArt();
   const { ms, steps } = SCROLL[layer];
   const clock = useSpriteClock({ ms, still: still || reduceMotion });
   const translateX = clock.interpolate(stepRange(steps, 0, -pt(LAYER_WIDTH)));

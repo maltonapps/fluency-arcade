@@ -16,17 +16,20 @@ export function ScoreRow({
   tag,
   verdict,
   newBest,
+  start = false,
 }: {
   score: string;
   tag?: string;
   verdict?: string;
   /** Null while its save is on its way: NEW BEST's room is kept, unseen. */
   newBest: boolean | null;
+  /** Set from the left, in a desktop's row, rather than centred. */
+  start?: boolean;
 }) {
   const t = useTranslations();
 
   return (
-    <View style={styles.row}>
+    <View style={[styles.row, start && styles.start]}>
       <Text style={styles.score}>{score}</Text>
       {tag != null && <Text style={styles.tag}>{tag}</Text>}
       {verdict != null && <Text style={styles.verdict}>{verdict}</Text>}
@@ -65,6 +68,7 @@ const styles = StyleSheet.create({
     columnGap: 10,
     rowGap: 6,
   },
+  start: { justifyContent: "flex-start" },
   score: {
     fontFamily: fonts.pixel,
     fontSize: 20,

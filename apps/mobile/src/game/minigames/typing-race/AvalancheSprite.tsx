@@ -6,7 +6,8 @@ import { useReduceMotion } from "@/lib/useReduceMotion";
 import flag from "../../../../assets/brand/avalanche/checkpoint-flag.png";
 import wave from "../../../../assets/brand/avalanche/snow-wave.png";
 import stik from "../../../../assets/brand/avalanche/stik-sledge.png";
-import { FLAG, type Pose, pt, STIK, WAVE } from "./avalancheLayout";
+import { FLAG, type Pose, STIK, WAVE } from "./avalancheLayout";
+import { useSceneArt } from "./useSceneArt";
 
 /** The web's Avalanche run sheets (`apps/web/public/brand/avalanche/`), their frames side by side. */
 const SHEETS = {
@@ -43,6 +44,7 @@ export function AvalancheSprite({
   zIndex: number;
 }) {
   const reduceMotion = useReduceMotion();
+  const { pt } = useSceneArt();
   const { source, width, height, frames: across } = SHEETS[sheet];
   const { frame, frames = 1, ms = 0 } = pose;
 
