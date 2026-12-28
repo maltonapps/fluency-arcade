@@ -1,6 +1,10 @@
 import { randomUUID } from "node:crypto";
 
 import { en } from "@fluency-arcade/core/i18n/en";
+import {
+  bestAddress,
+  duelsAddress,
+} from "@fluency-arcade/core/lib/apiAddresses";
 import { expect, type Page } from "@playwright/test";
 import { hashPassword } from "better-auth/crypto";
 import { eq } from "drizzle-orm";
@@ -40,6 +44,13 @@ const words = (page: Page) => page.locator("[lang='ko'] > div > div");
 
 const accuracy = (page: Page, n: number) =>
   page.getByRole("img", { name: t("race.accuracyAria", { n }) });
+
+/** The text's first sentence, word by word: a run goes to word history only once it has a whole one. */
+async function firstSentence(page: Page) {
+  const shown = await words(page).allInnerTexts();
+
+  return shown.slice(0, shown.findIndex((word) => /[.?!]$/.test(word)) + 1);
+}
 
 /** Opens Avalanche run from its PLAY link and starts it with Enter, as START has the focus; ends at GO. */
 async function play(page: Page) {
@@ -137,7 +148,7 @@ signedIn.describe("signed in", () => {
       await expect.poll(() => loadedFonts(page)).toContain(PIXEL_FONT);
       await watchForWrong(page);
 
-      const [first, second] = await words(page).allInnerTexts();
+      const [first, second, ...rest] = await firstSentence(page);
 
       // Muted mid-run: the click leaves the cursor in the box.
       await page.getByRole("switch", { name: en.sound.buttonAria }).click();
@@ -166,15 +177,25 @@ signedIn.describe("signed in", () => {
       await expect(accuracy(page, 50)).toBeVisible();
       expect(await wrongSeen(page)).not.toEqual([]);
 
+      for (const word of rest) {
+        await box(page).pressSequentially(`${word} `);
+      }
+
       // Nothing more typed: the snow catches Stik.
-      const saved = page.waitForResponse(
+      const history = page.waitForResponse(
         (answer) =>
-          answer.url().includes("/api/") &&
+          answer.url().endsWith(duelsAddress()) &&
           answer.request().method() === "POST",
+      );
+      const best = page.waitForResponse(
+        (answer) =>
+          answer.url().endsWith(bestAddress("ko-en", "typing-race")) &&
+          answer.request().method() === "PUT",
       );
 
       await fastForwardTo(page, page.getByText(en.gameOver));
-      expect((await saved).ok()).toBe(true);
+      expect((await history).ok()).toBe(true);
+      expect((await best).ok()).toBe(true);
       await expect(page.getByText(en.newBest)).toBeVisible();
       await expect(start(page)).toBeFocused();
 
@@ -230,22 +251,38 @@ signedIn.describe("signed in", () => {
       await play(page);
       await expect(page.getByText(t("race.best", { n: 77 }))).toBeVisible();
 
-      const [word] = await words(page).allInnerTexts();
+      for (const word of await firstSentence(page)) {
+        await box(page).pressSequentially(`${word} `);
+      }
 
-      await box(page).pressSequentially(`${word} `);
+      const sent: string[] = [];
+
+      page.on("request", (request) => {
+        if (
+          request.method() === "POST" &&
+          request.url().endsWith(duelsAddress())
+        ) {
+          sent.push(request.postData() ?? "");
+        }
+      });
 
       // As a sign-out and a sign-in on the website leave it: another session, and no message to this page.
       await context.clearCookies();
 
       const second = await signInNewPlayer(context, baseURL ?? "");
 
+      // Before the game left part way is sent, the page asks whose session it would go with.
+      const asked = page.waitForResponse(/disableCookieCache=true/);
+
       await page.evaluate(() =>
         document.dispatchEvent(new Event("visibilitychange")),
       );
       await expect(page.getByText(t("race.best", { n: 77 }))).toBeHidden();
+      await asked;
 
       await page.goto(PLAY_LINK);
       await expect(page.getByText(t("race.best", { n: 0 }))).toBeVisible();
+      expect(sent).toEqual([]);
       expect(
         await testDb
           .select()
