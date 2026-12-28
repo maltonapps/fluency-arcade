@@ -10,11 +10,15 @@ import { type Topic, TOPICS } from "../../packs/topics.ts";
 export type LessonsDone = Partial<Record<Topic, number[]>>;
 
 /**
- * The browser storage key for a pack's done lessons not yet on an account.
- * It names no player: a guest's join the account that signs in next.
+ * The storage key for a pack's done lessons not yet on an account: with no
+ * `account` a guest's, which join the account that signs in next; else that
+ * account's own, which wait for it and no other reads.
  */
-export const lessonsDoneKey = (packId: string): string =>
-  `word-duel:lessons:${packId}`;
+export const lessonsDoneKey = (
+  packId: string,
+  account: string | null = null,
+): string =>
+  `word-duel:lessons:${packId}${account === null ? "" : `:${account}`}`;
 
 const isLessonNumber = (v: unknown): v is number =>
   typeof v === "number" &&

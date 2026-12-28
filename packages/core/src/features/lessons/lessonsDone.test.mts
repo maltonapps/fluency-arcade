@@ -174,10 +174,15 @@ describe("a topic tile's lesson squares", () => {
 });
 
 describe("the storage key", () => {
-  it("is one per pack and names no player, so a guest's squares are still there after signing in", () => {
+  it("is one per pack with no name for a guest's lessons", () => {
     assert.equal(lessonsDoneKey("ko-en"), "word-duel:lessons:ko-en");
-    assert.notEqual(lessonsDoneKey("ja-en"), lessonsDoneKey("ko-en"));
-    assert.equal(lessonsDoneKey.length, 1);
+    assert.equal(lessonsDoneKey("ko-en", null), "word-duel:lessons:ko-en");
+    assert.equal(lessonsDoneKey("ja-en"), "word-duel:lessons:ja-en");
+  });
+
+  it("names the account for one's own unsent lessons, so no other account reads them", () => {
+    assert.equal(lessonsDoneKey("ko-en", "a1"), "word-duel:lessons:ko-en:a1");
+    assert.equal(lessonsDoneKey("ko-en", "b2"), "word-duel:lessons:ko-en:b2");
   });
 });
 

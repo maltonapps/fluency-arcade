@@ -21,7 +21,12 @@ import { duel, lessonDone, roundResult } from "../src/server/schema";
 import { test } from "./fixtures/guest";
 import { lastSaid } from "./fixtures/heard";
 import { expectHydrated } from "./fixtures/hydration";
-import { signInNewPlayer, test as signedIn, testDb } from "./fixtures/signedIn";
+import {
+  signIn,
+  signInNewPlayer,
+  test as signedIn,
+  testDb,
+} from "./fixtures/signedIn";
 import { t, textIn } from "./fixtures/text";
 
 /**
@@ -445,9 +450,12 @@ signedIn.describe("signed in", () => {
     return rows.map((r) => `${r.packId} ${r.topic} ${String(r.lesson)}`).sort();
   };
   const row = (n: number) => `${PACK} ${TOPIC} ${String(n)}`;
-  /** What the browser still holds of the pack's done lessons. */
-  const held = (page: Page) =>
-    page.evaluate((key) => localStorage.getItem(key), lessonsDoneKey(PACK));
+  /** What the browser still holds of the pack's done lessons: an account's own unsent ones, or those with no name. */
+  const held = (page: Page, account?: string) =>
+    page.evaluate(
+      (key) => localStorage.getItem(key),
+      lessonsDoneKey(PACK, account),
+    );
 
   signedIn(
     "a guest's lessons join the account's and leave the browser, which then shows them to no one else; another browser has them all (#1480)",
@@ -497,8 +505,8 @@ signedIn.describe("signed in", () => {
   );
 
   signedIn(
-    "a lesson that couldn't be sent still counts, and is added once the next time LESSONS opens (#1480)",
-    async ({ page, signedIn: player }) => {
+    "a lesson that couldn't be sent waits for its account: another one gets nothing, and it is added once the first is back (#1480)",
+    async ({ page, context, baseURL, signedIn: player }) => {
       const all = await lessons();
       let cut = true;
 
@@ -515,19 +523,39 @@ signedIn.describe("signed in", () => {
       await playLesson(page, all[0]);
       await page.goto(TOPICS_URL);
       await expect(tile(page, 1, all.length)).toBeVisible();
-      expect(await held(page)).toBe(JSON.stringify({ [TOPIC]: [1] }));
+      expect(await held(page, player.id)).toBe(
+        JSON.stringify({ [TOPIC]: [1] }),
+      );
+      expect(await held(page)).toBeNull();
       expect(await lessonRows(player.id)).toEqual([]);
-
       cut = false;
-      await page.reload();
-      await expect.poll(() => lessonRows(player.id)).toEqual([row(1)]);
+
+      // Another account opens LESSONS on this browser. A guest's lesson goes
+      // to it, which shows its send has run; the first account's stays.
+      const next = await signInNewPlayer(context, baseURL ?? "");
+
+      await page.evaluate(
+        ([key, value]) => localStorage.setItem(key, value),
+        [lessonsDoneKey(PACK), JSON.stringify({ [TOPIC]: [5] })],
+      );
+      await page.goto(TOPICS_URL);
       await expect.poll(() => held(page)).toBeNull();
+      await expect(tile(page, 1, all.length)).toBeVisible();
+      expect(await lessonRows(next.id)).toEqual([row(5)]);
+      expect(await lessonRows(player.id)).toEqual([]);
+      expect(await held(page, player.id)).not.toBeNull();
+
+      // The first is back, and gets it.
+      await signIn(context, baseURL ?? "", player.token);
+      await page.goto(TOPICS_URL);
+      await expect.poll(() => lessonRows(player.id)).toEqual([row(1)]);
+      await expect.poll(() => held(page, player.id)).toBeNull();
       await expect(tile(page, 1, all.length)).toBeVisible();
 
       // Held again, as when the server's reply was lost: sent twice, kept once.
       await page.evaluate(
         ([key, value]) => localStorage.setItem(key, value),
-        [lessonsDoneKey(PACK), JSON.stringify({ [TOPIC]: [1, 2] })],
+        [lessonsDoneKey(PACK, player.id), JSON.stringify({ [TOPIC]: [1, 2] })],
       );
       await page.reload();
       await expect.poll(() => lessonRows(player.id)).toEqual([row(1), row(2)]);
@@ -568,7 +596,7 @@ signedIn.describe("signed in", () => {
       );
 
       await expect.poll(() => lessonRows(player.id)).toEqual([row(3)]);
-      await expect.poll(() => held(page)).toBeNull();
+      await expect.poll(() => held(page, player.id)).toBeNull();
 
       // Back by the page's own link, with no reload.
       await page.keyboard.press("Escape");

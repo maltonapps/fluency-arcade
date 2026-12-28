@@ -39,7 +39,7 @@ export function useLesson(
 ) {
   const packId = pack.meta.id;
   const speech = useSpeech(pack.meta.target.code);
-  const account = useScreenAccount().user?.id;
+  const account = useScreenAccount().user?.id ?? null;
   const [state, dispatch] = useReducer(
     (s: LessonState, a: LessonAction) => wordLesson(words, s, a),
     FIRST_STEP,
@@ -82,7 +82,7 @@ export function useLesson(
     if (isFinished(after)) {
       const record = lessonRecordOf(duelId.current, packId, after);
 
-      holdLesson(packId, topic, n);
+      holdLesson(account, packId, topic, n);
 
       if (account) {
         void sendHeld(account, addLessons);
