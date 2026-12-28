@@ -85,6 +85,11 @@
     "url": "http://github.com/sql-js/sql.js"
   },
   {
+    "name": "use-intl",
+    "licence": "MIT",
+    "url": "https://next-intl.dev"
+  },
+  {
     "name": "zod",
     "licence": "MIT",
     "url": "https://zod.dev"
