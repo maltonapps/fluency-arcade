@@ -251,7 +251,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  height: calc(64px * var(--s));
+  min-height: calc(64px * var(--s));
   padding: 0 1px;
   font-family: var(--font-words);
   font-size: min(
@@ -637,7 +637,7 @@
   .bandTile {
     --size: 19px;
 
-    height: 50px;
+    min-height: 50px;
   }
 
   .topicTiles {
