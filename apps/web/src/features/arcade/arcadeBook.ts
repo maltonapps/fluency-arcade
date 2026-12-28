@@ -19,6 +19,13 @@ export const setWordLevel = (level: WordLevel) => {
   wordLevelSetting.set(String(level));
 };
 
+/** The word level kept in this browser. */
+export function useWordLevel(): WordLevel {
+  const stored = wordLevelSetting.useValue();
+
+  return WORD_LEVELS.find((l) => String(l) === stored) ?? 1;
+}
+
 /** What an arcade run deals from, and whether START waits for it. */
 export interface ArcadeBookState {
   arcade: ArcadeBook;
@@ -36,7 +43,7 @@ export function useArcadeBook(
   packId: string,
   signedIn: boolean,
 ): ArcadeBookState {
-  const stored = wordLevelSetting.useValue();
+  const level = useWordLevel();
   const { data, isPending } = useQuery({
     ...wordbookQuery(packId),
     enabled: signedIn,
@@ -45,7 +52,7 @@ export function useArcadeBook(
   return {
     arcade: {
       book: signedIn && data ? recallOrder(data.book.groups) : null,
-      level: WORD_LEVELS.find((l) => String(l) === stored) ?? 1,
+      level,
     },
     waiting: signedIn && isPending,
   };

@@ -13,7 +13,10 @@ import { getCurrentUser } from "../../../../server/data/user";
 import { loadHubTip } from "../../../coach/server/data/coach";
 import { loadDailyStatus } from "../../../daily/server/data/daily";
 import { readChosenPack } from "../../../language/server/chosenPack";
+import { premiumOnSale } from "../../../premium/server/data/premium";
 import type { StoryHub } from "../../../story/StoryHubCard";
+import { loadTrainingDone } from "../../../training/server/data/training";
+import type { TrainingCardState } from "../../../training/TrainingCard";
 
 import "server-only";
 
@@ -21,6 +24,8 @@ import "server-only";
 export type HubData = {
   /** Null for a guest, who has no streak (ADR 0008). */
   daily: DailyStatus | null;
+  /** Daily training's card (#1436); null while premium isn't on sale (ADR 0040). */
+  training: TrainingCardState | null;
   /** Story mode's card (#594); null for a pack without scenes. */
   story: StoryHub | null;
   tip: CoachTip;
@@ -51,14 +56,23 @@ export async function loadHub(): Promise<HubData> {
   ]);
   const packId = shownPackId(chosen);
   const userId = user?.id ?? null;
-  const [daily, tip, now, story] = await Promise.all([
+  const [daily, tip, now, story, trained] = await Promise.all([
     userId ? loadDailyStatus(userId, packId) : null,
     loadHubTip(userId, packId),
     readNow(),
     loadStoryHub(packId),
+    userId && premiumOnSale() ? loadTrainingDone(userId, packId) : false,
   ]);
 
-  return { daily, story, tip, now };
+  const training = !premiumOnSale()
+    ? null
+    : !userId
+      ? "guest"
+      : trained
+        ? "done"
+        : "ready";
+
+  return { daily, training, story, tip, now };
 }
 
 /** STORY's card: the voice its scenes are said in; null for a pack without scenes. */

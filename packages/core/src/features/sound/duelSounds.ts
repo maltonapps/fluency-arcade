@@ -25,18 +25,18 @@ export interface SoundView {
 }
 
 /**
- * How a solo duel ended, for its last sound: a daily challenge is always
- * DAILY DONE, otherwise a NEW BEST! wins. A guest or practice duel never has
+ * How a solo duel ended, for its last sound: a daily challenge or a set of a
+ * training is always DAILY DONE, otherwise a NEW BEST! wins. A guest or practice duel never has
  * a new best, so it ends on lose.
  */
 export function soloResult(
-  state: Pick<DuelState, "phase" | "dailyTotal"> & SavedGame,
+  state: Pick<DuelState, "phase" | "dailyTotal" | "training"> & SavedGame,
 ): SoundView["result"] {
   if (state.phase !== "gameOver") {
     return null;
   }
 
-  if (state.dailyTotal != null) {
+  if (state.dailyTotal != null || state.training != null) {
     return "dailyDone";
   }
 

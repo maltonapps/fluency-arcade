@@ -201,8 +201,17 @@ test("a random pot found by keyboard up to BOWL 2, then the run lost, and a diff
 
   // Each word by its first letter, then its last: its clue is ticked and shows the word.
   for (const [i, { cells: word, word: shown }] of first.entries()) {
+    const last = word[word.length - 1];
+
+    // A random pot can start a word on the letter that just ended one. Pressed again, that letter
+    // holds nothing until another is pressed, so another is held and let go first.
+    if (i > 0 && word[0] === first[i - 1].cells.at(-1)) {
+      await press(last);
+      await press(last);
+    }
+
     await press(word[0]);
-    await press(word[word.length - 1]);
+    await press(last);
     await expect(found(page)).toHaveCount(i + 1);
     await expect(clues(page).nth(i)).toContainText(shown);
   }

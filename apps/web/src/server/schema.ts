@@ -8,6 +8,7 @@ import {
   PREMIUM_PERIODS,
   PREMIUM_STORES,
 } from "@fluency-arcade/core/features/premium/premium";
+import type { TrainingSet } from "@fluency-arcade/core/features/training/training";
 import { RATINGS } from "@fluency-arcade/core/game/fsrs/cardOf";
 import type {
   Direction,
@@ -21,6 +22,7 @@ import {
   date,
   index,
   integer,
+  jsonb,
   pgTable,
   primaryKey,
   text,
@@ -267,6 +269,21 @@ export const premium = pgTable("premium", {
   /** When we last heard about it from whoever keeps track of payments. */
   heardAt: timestamp("heard_at").notNull(),
 });
+
+/**
+ * An account's **daily trainings** (#1436), one per pack and UTC day once
+ * started: the sets as dealt, each with its result once it is finished.
+ */
+export const training = pgTable(
+  "training",
+  {
+    userId: userId(),
+    packId: text("pack_id").notNull(),
+    day: date("day", { mode: "string" }).notNull(),
+    sets: jsonb("sets").$type<TrainingSet[]>().notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.packId, t.day] })],
+);
 
 /**
  * Challenge ratings: how hard each challenge (an item asked in one prompt

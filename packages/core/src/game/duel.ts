@@ -43,6 +43,12 @@ export interface DuelState extends SavedGame {
    * Null otherwise.
    */
   storyLines: number | null;
+  /**
+   * One set of a daily training (#1436): the words it asks. It ends once each
+   * is settled (`asksAll`), breaks no heart of yours, has no stages and keeps
+   * no best score. Null otherwise.
+   */
+  training: readonly string[] | null;
   /** The duel's minigame, whose fuse it plays at (`FUSE`). */
   minigame: RoundMinigameId;
   /**
@@ -173,20 +179,21 @@ export function afterRounds(
 
 /**
  * What kind of duel: a solo duel of one `minigame` (a practice duel, a
- * daily challenge or a story game too). It must name its minigame, since its
+ * daily challenge, a story game or a training's set too). It must name its minigame, since its
  * fuse is that game's.
  */
 export interface DuelKind {
   practice?: boolean;
   dailyTotal?: number | null;
   storyLines?: number | null;
+  training?: readonly string[] | null;
   minigame: RoundMinigameId;
 }
 
 /** The fields that say what kind of duel a state is, kept across play again. */
 type KindOf = Pick<
   DuelState,
-  "practice" | "dailyTotal" | "storyLines" | "minigame"
+  "practice" | "dailyTotal" | "storyLines" | "training" | "minigame"
 >;
 
 /** The fuse of a round dealt at this stage: the round's own (`fuse`), or its game's at NORMAL. */
@@ -204,6 +211,7 @@ export function initialDuel(sample: Round, kind: DuelKind): DuelState {
     practice: kind.practice ?? false,
     dailyTotal: kind.dailyTotal ?? null,
     storyLines: kind.storyLines ?? null,
+    training: kind.training ?? null,
     minigame: kind.minigame,
   });
 }
@@ -211,7 +219,7 @@ export function initialDuel(sample: Round, kind: DuelKind): DuelState {
 /** A duel of this kind on its ready screen; play again starts from one too. */
 function freshDuel(
   sample: Round,
-  { practice, dailyTotal, storyLines, minigame }: KindOf,
+  { practice, dailyTotal, storyLines, training, minigame }: KindOf,
 ): DuelState {
   const hearts = RULES.startHearts;
 
@@ -225,6 +233,7 @@ function freshDuel(
     practice,
     dailyTotal,
     storyLines,
+    training,
     minigame,
     lastMissed: null,
     hearts: { you: hearts, rival: RULES.startHearts },

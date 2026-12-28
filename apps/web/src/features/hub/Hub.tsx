@@ -7,6 +7,8 @@ import { MenuScreen } from "../../components/MenuScreen";
 import { TopBar } from "../../components/TopBar";
 import { MenuAccountCorner } from "../account/AccountCorner";
 import { DailyCard } from "../daily/DailyCard";
+import { TrainingCard } from "../training/TrainingCard";
+import { TrainingMark } from "../training/TrainingMark";
 import { HubCards } from "./HubCards";
 import { HubCoach } from "./HubCoach";
 
@@ -41,6 +43,15 @@ export function HubScreen({
         <HubCoach key={hub.now} tip={hub.tip} />
         <HubCards
           hub={{ story: hub.story }}
+          training={
+            hub.training && (
+              <TrainingCard
+                state={hub.training}
+                /* Reads premium, never cached: on any other card it would make the browser load the whole hub again on every way back. */
+                mark={hub.training === "ready" && <TrainingMark />}
+              />
+            )
+          }
           daily={
             <DailyCard
               status={hubDailyStatus(hub.daily, hasDaily)}
