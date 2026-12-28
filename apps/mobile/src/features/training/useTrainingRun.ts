@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useSettings } from "@/features/settings/SettingsProvider";
 import { useInFlight } from "@/lib/useInFlight";
 
-import { startTraining, trainingQuery } from "./trainingQueries";
+import { startTraining, trainingKey, trainingQuery } from "./trainingQueries";
 import { type AppTraining, leftView, withResult } from "./trainingSteps";
 
 /**
@@ -33,8 +33,8 @@ export function useTrainingRun(packId: string) {
         if (dealt) {
           setRun(dealt);
         } else {
-          // It can't be played after all: the screen as it now is.
-          void queryClient.invalidateQueries(trainingQuery(packId));
+          // It can't be played after all: the screen and the hub's card as they now are.
+          void queryClient.invalidateQueries({ queryKey: trainingKey(packId) });
         }
       },
       onSettled: inFlight.stop,
