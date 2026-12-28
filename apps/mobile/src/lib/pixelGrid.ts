@@ -11,3 +11,7 @@ export const pixelEdge = (
   px: number,
   round: (points: number) => number,
 ) => round(i * px);
+
+/** A length of `points` as a whole number of device pixels (`scale` to a point), never more. */
+export const wholePixels = (points: number, scale: number) =>
+  Math.floor(points * scale) / scale;
