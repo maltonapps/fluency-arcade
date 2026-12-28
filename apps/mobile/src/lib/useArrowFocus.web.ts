@@ -2,8 +2,9 @@ import { arrowTarget } from "@fluency-arcade/core/lib/arrowFocus";
 import { type ComponentRef, type RefObject, useEffect } from "react";
 import type { View } from "react-native";
 
-/** What react-native-web makes of a `Pressable` that isn't disabled, and links. */
-const CONTROLS = '[tabindex="0"], a[href]';
+/** What react-native-web makes of a `Pressable` that isn't disabled, a `Text` with the role `button`, and links. */
+const CONTROLS =
+  '[tabindex="0"], a[href], button:not(:disabled, [tabindex="-1"])';
 
 /**
  * The arrow keys move focus between the tiles or choices inside `container`,
@@ -34,7 +35,10 @@ export function useArrowFocus(
 
       const items = Array.from(
         inside.querySelectorAll<HTMLElement>(CONTROLS),
-      ).filter((el) => el.getClientRects().length > 0);
+      ).filter(
+        (el) =>
+          el.getClientRects().length > 0 && !el.closest('[aria-hidden="true"]'),
+      );
       const here = items.find((el) => el.contains(target));
 
       if (!here) {
