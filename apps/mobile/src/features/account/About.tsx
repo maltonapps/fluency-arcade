@@ -13,7 +13,7 @@ import { SLOP_44 } from "@/lib/tapSlop";
 import { colors, fonts } from "@/theme/theme";
 
 import { accountStyles } from "./accountStyles";
-import { MenuRow } from "./MenuRows";
+import { MenuRow } from "./MenuRow";
 
 /** ABOUT's 3 × 7 "i". */
 const INFO_ROWS = ["010", "000", "110", "010", "010", "010", "111"] as const;

@@ -1,7 +1,7 @@
 import { CROWN_ART } from "@fluency-arcade/core/features/premium/premiumArt";
 import { useTranslations } from "use-intl";
 
-import { MenuRow } from "@/features/account/MenuRows";
+import { MenuRow } from "@/features/account/MenuRow";
 
 import { PremiumPicture } from "./PremiumPicture";
 
