@@ -48,19 +48,19 @@ const CHIP_CORE = [
   "0011100",
 ] as const;
 
-/** The daily streak's pixel flame: on the hub's card in the card's colour, or the streak chip's small orange one. */
-export function PixelFlame({ card }: { card?: { color: string } }) {
+/** The daily streak's pixel flame: on the hub's card in the card's colour and pixel size, or the streak chip's small orange one. */
+export function PixelFlame({ card }: { card?: { color: string; px: number } }) {
   return (
     <View>
       <PixelArt
         rows={card ? CARD_ROWS : CHIP_ROWS}
-        px={card ? 6 : 2}
+        px={card?.px ?? 2}
         color={card ? card.color : colors.flame}
       />
       <View style={StyleSheet.absoluteFill}>
         <PixelArt
           rows={card ? CARD_CORE : CHIP_CORE}
-          px={card ? 6 : 2}
+          px={card?.px ?? 2}
           color={colors.board}
         />
       </View>

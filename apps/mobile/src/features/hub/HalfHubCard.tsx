@@ -1,46 +1,58 @@
-import type { ReactNode } from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
+import { useTranslations } from "use-intl";
 
 import { PixelArt } from "@/components/ui/PixelArt";
+import { LockIcon } from "@/features/premium/LockIcon";
 import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 
+import { type CardProps, CardShell } from "./CardShell";
 import { CHEVRON_ROWS } from "./HubCard";
 
 /**
- * One of the hub's pair of half-size cards (#1416, round 79, option F): the
- * icon and the chevron on top, the name under them on one line, smaller when
- * the card is too narrow for it. The same colours and press as `HubCard`.
+ * One of a pair of the hub's half-size cards (#1416, round 79, option F;
+ * DAILY and TRAINING, #1463): the icon and the chevron on top, the name under
+ * them on one line, smaller when the card is too narrow for it. The same
+ * colours, badge and press as `HubCard`. `locked` has the padlock in the
+ * chevron's place.
  */
 export function HalfHubCard({
   icon,
   name,
   edge,
-  onPress,
-}: {
-  icon: ReactNode;
-  name: string;
-  edge: string;
-  onPress: () => void;
-}) {
+  dim = false,
+  locked = false,
+  ...shell
+}: CardProps & { locked?: boolean }) {
+  const t = useTranslations();
+  const ink = dim ? colors.line : colors.board;
+
   return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={name}
-      onPress={onPress}
-      style={({ pressed }) => [
+    <CardShell
+      {...shell}
+      label={locked ? `${name}, ${t("training.locked")}` : name}
+      edge={edge}
+      dim={dim}
+      style={[
         styles.card,
         { borderColor: edge, boxShadow: pixelShadow(8, edge) },
-        pressed && styles.pressed,
       ]}
     >
       <View style={styles.top}>
         {icon}
-        <PixelArt rows={CHEVRON_ROWS} px={4} color={colors.board} />
+        {locked ? (
+          <LockIcon px={3.5} color={colors.line} />
+        ) : (
+          <PixelArt rows={CHEVRON_ROWS} px={4} color={ink} />
+        )}
       </View>
-      <Text numberOfLines={1} adjustsFontSizeToFit style={styles.name}>
+      <Text
+        numberOfLines={1}
+        adjustsFontSizeToFit
+        style={[styles.name, { color: ink }]}
+      >
         {name}
       </Text>
-    </Pressable>
+    </CardShell>
   );
 }
 
@@ -53,8 +65,6 @@ const styles = StyleSheet.create({
     backgroundColor: colors.tile,
     borderWidth: BORDER,
   },
-  // Pressed in: the card moves onto its shadow.
-  pressed: { transform: [{ translateX: 2 }, { translateY: 2 }] },
   top: {
     flexDirection: "row",
     alignItems: "flex-start",
@@ -64,6 +74,5 @@ const styles = StyleSheet.create({
     fontFamily: fonts.pixelBold,
     fontSize: 17,
     letterSpacing: 1,
-    color: colors.board,
   },
 });
