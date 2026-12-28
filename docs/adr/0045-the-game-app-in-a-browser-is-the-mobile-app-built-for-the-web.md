@@ -1,6 +1,6 @@
 # The game app in a browser is the mobile app, built for the web
 
-The games and the account's screens were written twice, once for the website and once for the mobile app. The mobile app now also builds for browsers (#1525, Matt, 2026-12-28), so one app is the game on phones and on the web, and a trial of Avalanche run showed it looks and plays like today's website. Avalanche run is the first game laid out for a desktop; every other screen opens at phone width in the middle of the window until its own turn.
+The games and the account's screens were written twice, once for the website and once for the mobile app. The mobile app now also builds for browsers (#1525, Matt, 2026-12-28), so one app is the game on phones and on the web, and a trial of Avalanche run showed it looks and plays like today's website. Avalanche run was the first game laid out for a desktop, then Word Strike, Gap Guard and Multiple choice (#1534); every other screen opens at phone width in the middle of the window until its own turn.
 
 **Expo's own web support, as plain files.** `expo export --platform web` with React Native Web, Expo Router and Metro, all at the versions Expo's installer picks. `web.output` is `single`: one `index.html` for every address, with no server of its own. Expo splits the code by screen.
 

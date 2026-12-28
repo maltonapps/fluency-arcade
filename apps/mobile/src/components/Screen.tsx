@@ -38,6 +38,7 @@ const wideFrame = ({ s, zoomed, frame }: Wide): ViewStyle =>
     ? ({ zoom: s, ...frame } as ViewStyle)
     : {
         maxWidth: frame.maxWidth * s,
+        maxHeight: frame.maxHeight && frame.maxHeight * s,
         paddingHorizontal: frame.paddingHorizontal * s,
         paddingVertical: frame.paddingTop * s,
       };
@@ -71,7 +72,7 @@ export function Screen({
         style={[
           styles.frame,
           wide
-            ? [styles.wide, wideFrame(wide)]
+            ? [styles.wide, wide.upright && styles.upright, wideFrame(wide)]
             : [
                 {
                   paddingTop: insets.top + margin,
@@ -92,6 +93,8 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.screen },
   frame: { flex: 1 },
   wide: { width: "100%", alignSelf: "center" },
+  // In the middle of a tall window, where it doesn't fill it (a duel's).
+  upright: { marginVertical: "auto" },
   down: {
     position: "absolute",
     top: 0,

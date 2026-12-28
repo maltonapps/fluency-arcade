@@ -15,6 +15,7 @@ import { useTablet } from "@/lib/useTablet";
 import { useWide } from "@/lib/WideScreen";
 import { BORDER, colors, pixelShadow } from "@/theme/theme";
 
+import { useBoardStyles } from "./boardStyles";
 import { BackButton, ModeBar } from "./FrameBars";
 
 /** The web's `boardJolt`: 360 ms, side to side and settling from 75%. */
@@ -126,9 +127,15 @@ export function DuelFrame({
 export function HudRow({ children }: { children: ReactNode }) {
   const nav = use(FrameNavContext);
   const tablet = useTablet();
+  const board = useBoardStyles();
 
   return (
-    <View style={[styles.hud, tablet ? styles.hudTablet : styles.hudPhone]}>
+    <View
+      style={[
+        styles.hud,
+        board?.hud ?? (tablet ? styles.hudTablet : styles.hudPhone),
+      ]}
+    >
       {nav && <BackButton onBack={nav.onBack} label={nav.backLabel} onBoard />}
       {children}
       {nav?.status}

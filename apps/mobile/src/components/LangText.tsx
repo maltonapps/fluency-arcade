@@ -8,6 +8,7 @@ import {
 } from "react-native";
 
 import { langProps } from "@/lib/langProps";
+import { wordBreak } from "@/lib/wordBreak";
 import { fonts } from "@/theme/theme";
 
 /**
@@ -20,14 +21,14 @@ export function LangText({
   readingStyle,
   ...props
 }: {
-  t: Pick<LangTextValue, "text" | "lang" | "dir" | "reading">;
+  t: Pick<LangTextValue, "text" | "lang" | "dir" | "reading" | "wordBreak">;
   style?: StyleProp<TextStyle>;
   readingStyle?: StyleProp<TextStyle>;
 } & Omit<TextProps, "style" | "children">) {
   return (
     <Text
       {...langProps(t.lang)}
-      style={[styles.words, { writingDirection: t.dir }, style]}
+      style={[styles.words, { writingDirection: t.dir }, wordBreak(t), style]}
       {...props}
     >
       {t.text}

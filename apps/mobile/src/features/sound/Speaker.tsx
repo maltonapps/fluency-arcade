@@ -32,7 +32,7 @@ const CROSS = [
 ] as const;
 
 /**
- * The sound setting's pixel speaker, 3 points a pixel: the body in `color`,
+ * The sound setting's pixel speaker, `px` points a pixel: the body in `color`,
  * the waves in `waveColor` when sound is on, a small × in `color` when off.
  * Decorative; the control around it says what it is.
  */
@@ -40,18 +40,20 @@ export function Speaker({
   on,
   color,
   waveColor,
+  px = 3,
 }: {
   on: boolean;
   color: string;
   waveColor: string;
+  px?: number;
 }) {
   return (
     <View>
-      <PixelArt rows={SPEAKER} px={3} color={color} />
+      <PixelArt rows={SPEAKER} px={px} color={color} />
       <View style={StyleSheet.absoluteFill}>
         <PixelArt
           rows={on ? WAVES : CROSS}
-          px={3}
+          px={px}
           color={on ? waveColor : color}
         />
       </View>
