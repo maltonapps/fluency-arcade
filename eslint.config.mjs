@@ -104,43 +104,55 @@ const PAGE_CODE = /^(?:"use server"|import "server-only");/m;
 
 // Server code reads the database; a client file gets its data as props, and calls only server actions.
 // A plain `.ts` helper outside the server folders counts as client code, as a client file may import it.
+// A component with no directive becomes client code the same way, so one that imports server code not
+// itself marked `server-only` carries the mark, and the build refuses it in a client file.
 // A type-only import is erased at build time, so it is allowed.
 const noServerCodeInClient = {
   meta: { type: "problem", schema: [] },
   create: (context) => {
+    const { filename, sourceCode } = context;
     const src = path.join(context.cwd, "src") + path.sep;
-    const helper =
-      context.filename.startsWith(src) &&
-      context.filename.endsWith(".ts") &&
-      !inServerFolder(context.filename) &&
-      !context.filename.startsWith(path.join(src, "app") + path.sep);
+    const client = isClientFile(sourceCode);
 
-    if (!helper && !isClientFile(context.sourceCode)) {
+    if (
+      !client &&
+      (!filename.startsWith(src) ||
+        !/\.tsx?$/.test(filename) ||
+        filename.startsWith(path.join(src, "app") + path.sep) ||
+        inServerFolder(filename) ||
+        PAGE_CODE.test(sourceCode.getText()))
+    ) {
       return {};
     }
 
-    return {
-      ImportDeclaration(node) {
-        const file = importedFile(context, node.source.value);
-        const typeOnly =
-          node.importKind === "type" ||
-          (node.specifiers.length > 0 &&
-            node.specifiers.every((spec) => spec.importKind === "type"));
+    const component = !client && filename.endsWith(".tsx");
+    const allowed = component ? PAGE_CODE : ACTIONS;
 
-        if (
-          file &&
-          inServerFolder(file) &&
-          !typeOnly &&
-          !ACTIONS.test(fs.readFileSync(file, "utf8"))
-        ) {
-          context.report({
-            node,
-            message:
-              'A "use client" file or a helper imports nothing from a server/ folder but server actions (docs/standards/react-and-nextjs.md section 10): read it in a server component and pass the result as props.',
-          });
-        }
-      },
+    const check = (node) => {
+      const source = node.source.value;
+      const file =
+        typeof source === "string" ? importedFile(context, source) : null;
+      const typeOnly =
+        node.importKind === "type" ||
+        (node.specifiers?.length > 0 &&
+          node.specifiers.every((spec) => spec.importKind === "type"));
+
+      if (
+        file &&
+        inServerFolder(file) &&
+        !typeOnly &&
+        !allowed.test(fs.readFileSync(file, "utf8"))
+      ) {
+        context.report({
+          node,
+          message: component
+            ? 'A component that imports server code also imports "server-only" (docs/standards/react-and-nextjs.md section 3), so the build keeps it out of client files.'
+            : 'A "use client" file or a helper imports nothing from a server/ folder but server actions (docs/standards/react-and-nextjs.md section 10): read it in a server component and pass the result as props.',
+        });
+      }
     };
+
+    return { ImportDeclaration: check, ImportExpression: check };
   },
 };
 
