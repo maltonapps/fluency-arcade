@@ -5134,5 +5134,105 @@
     "answer": "Oui",
     "options": ["Oui", "Non", "Qui"],
     "topics": ["food"]
+  },
+  {
+    "id": "gap.forgot-password-cant-log-in",
+    "kind": "gap",
+    "tests": "le-mot-de-passe.password",
+    "sentence": "J'ai oublié mon ___ et je ne peux pas me connecter.",
+    "translation": "I forgot my password and I can't log in.",
+    "answer": "mot de passe",
+    "options": ["mot de passe", "parapluie", "pantalon"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.plumber-fixes-bathroom-leak",
+    "kind": "gap",
+    "tests": "le-plombier.plumber",
+    "sentence": "Le ___ répare la fuite dans la salle de bains.",
+    "translation": "The plumber is fixing the leak in the bathroom.",
+    "answer": "plombier",
+    "options": ["plombier", "chanteur", "facteur"],
+    "topics": ["work", "home"]
+  },
+  {
+    "id": "gap.phone-fell-screen-cracked",
+    "kind": "gap",
+    "tests": "lécran.screen",
+    "sentence": "Mon téléphone est tombé et son ___ est fissuré.",
+    "translation": "My phone fell and its screen is cracked.",
+    "answer": "écran",
+    "options": ["écran", "lundi", "café"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.hairdresser-cut-hair",
+    "kind": "gap",
+    "tests": "le-coiffeur.hairdresser",
+    "sentence": "Chez le ___, je me fais couper les cheveux.",
+    "translation": "At the hairdresser I get my hair cut.",
+    "answer": "coiffeur",
+    "options": ["coiffeur", "boucher", "dentiste"],
+    "topics": ["body", "shopping"]
+  },
+  {
+    "id": "gap.too-much-salt-soup-salty",
+    "kind": "gap",
+    "tests": "salé.salty",
+    "sentence": "Il y a trop de sel dans cette soupe : elle est trop ___.",
+    "translation": "There is too much salt in this soup: it is too salty.",
+    "answer": "salée",
+    "options": ["salée", "sucrée", "longue"],
+    "topics": ["food"]
+  },
+  {
+    "id": "gap.type-text-with-keyboard",
+    "kind": "gap",
+    "tests": "le-clavier.keyboard",
+    "sentence": "Je tape ce texte avec le ___ de l'ordinateur.",
+    "translation": "I type this text with the computer keyboard.",
+    "answer": "clavier",
+    "options": ["clavier", "couteau", "verre"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.stick-stamp-on-envelope",
+    "kind": "gap",
+    "tests": "le-timbre.stamp",
+    "sentence": "Il faut coller un ___ sur l'enveloppe avant de l'envoyer.",
+    "translation": "You have to stick a stamp on the envelope before sending it.",
+    "answer": "timbre",
+    "options": ["timbre", "chapeau", "fromage"],
+    "topics": ["town"]
+  },
+  {
+    "id": "gap.trousers-too-big-need-belt",
+    "kind": "gap",
+    "tests": "la-ceinture.belt",
+    "sentence": "Mon pantalon est trop grand : il me faut une ___.",
+    "translation": "My trousers are too big: I need a belt.",
+    "answer": "ceinture",
+    "options": ["ceinture", "cerise", "fourmi"],
+    "topics": ["shopping", "body"]
+  },
+  {
+    "id": "gap.we-live-in-lyon-five-years",
+    "kind": "gap",
+    "tests": "nous.we",
+    "sentence": "___ habitons à Lyon depuis cinq ans.",
+    "translation": "We have lived in Lyon for five years.",
+    "answer": "Nous",
+    "options": ["Nous", "Je", "Tu"],
+    "topics": ["people"]
+  },
+  {
+    "id": "gap.boil-water-before-pasta",
+    "kind": "gap",
+    "tests": "bouillir.to-boil",
+    "sentence": "Il faut faire ___ l'eau avant d'ajouter les pâtes.",
+    "translation": "You have to boil the water before adding the pasta.",
+    "answer": "bouillir",
+    "options": ["bouillir", "dormir", "danser"],
+    "topics": ["food"]
   }
 ]
