@@ -2277,6 +2277,9 @@
         "speaker": "you",
         "target": "Muy bien. ¿Cuánto cuesta la medicina?",
         "base": "Very good. How much does the medicine cost?",
+        "accepted": [
+          "Muy bien. ¿Cuánto vale la medicina?"
+        ],
         "items": [
           {
             "id": "costar.to-cost",
