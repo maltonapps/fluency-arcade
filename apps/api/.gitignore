@@ -1,3 +1,4 @@
-# Wrangler's local state, and the bundle a dry run writes.
+# Wrangler's local state, its generated types, and the bundle a dry run writes.
 .wrangler/
 dist/
+worker-configuration.d.ts

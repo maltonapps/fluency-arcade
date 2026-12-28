@@ -19,4 +19,5 @@ apps/api/dist/
 # Made by React Router's and Wrangler's type generators.
 apps/site/.react-router/
 apps/site/.wrangler/
+apps/api/worker-configuration.d.ts
 apps/site/worker-configuration.d.ts

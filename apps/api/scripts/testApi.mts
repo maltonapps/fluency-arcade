@@ -31,6 +31,15 @@ const API_URL = "http://localhost:8788";
 const SITE_URL = "http://localhost:3389";
 /** A second Worker, given no sign-in secret. */
 const NO_SECRET_URL = "http://localhost:8790";
+/** A third, set up as the live one will be: one sign-in for the sites under a parent domain. Its other settings lead to the stand-ins. */
+const SHARED_URL = "http://www.localtest.me:8791";
+const SHARED_PLAY_URL = "http://play.localtest.me:8791";
+/** A fourth, whose every question to the database fails. */
+const FAILING_URL = "http://localhost:8792";
+/** The website's Worker, as far as reading the API goes (`tests/website`). */
+const WEBSITE_URL = "http://localhost:8793";
+/** Where a check stands in for Sentry and Resend (`tests/afterAnswer.test.mts`). */
+const STAND_INS_URL = "http://localhost:8794";
 
 /** How long a server may take to answer once it is started. */
 const START_WAIT_MS = 60_000;
@@ -51,6 +60,13 @@ const logs = mkdtempSync(join(tmpdir(), "api-checks-"));
 const API_LOG = join(logs, "api.log");
 const SITE_LOG = join(logs, "site.log");
 const NO_SECRET_LOG = join(logs, "no-secret.log");
+const SHARED_LOG = join(logs, "shared.log");
+const FAILING_LOG = join(logs, "failing.log");
+const WEBSITE_LOG = join(logs, "website.log");
+/** Where the Workers find each other: their own place, so another worktree's never answer. */
+const WORKERS = { WRANGLER_REGISTRY_PATH: join(logs, "workers") };
+
+const SENTRY_DSN = `${STAND_INS_URL.replace("//", "//checks@")}/1`;
 
 const running = new Set<ChildProcess>();
 
@@ -140,8 +156,15 @@ async function started(server: ChildProcess, url: string, log: string) {
   }
 }
 
-/** Runs the bundle a deploy would upload, as it is. Wrangler gives a Worker its settings from a file. */
-function startApi(url: string, log: string, settings: Record<string, string>) {
+const portOf = (url: string) => `--port=${new URL(url).port}`;
+
+/** Runs the bundle a deploy would upload, as it is. Wrangler gives a Worker its settings from a file. Only the first has the name the website looks for. */
+function startApi(
+  url: string,
+  log: string,
+  settings: Record<string, string>,
+  name = "fluency-arcade-api",
+) {
   const file = `${log}.env`;
 
   writeFileSync(
@@ -158,14 +181,29 @@ function startApi(url: string, log: string, settings: Record<string, string>) {
       "dev",
       "dist/index.js",
       "--no-bundle",
-      `--port=${new URL(url).port}`,
+      `--name=${name}`,
+      portOf(url),
       "--inspector-port=0",
       `--env-file=${file}`,
       "--show-interactive-dev-session=false",
     ],
-    { log },
+    { log, env: WORKERS },
   );
 }
+
+const startWebsite = () =>
+  start(
+    ROOT,
+    [
+      "wrangler",
+      "dev",
+      "--config=tests/website/wrangler.jsonc",
+      portOf(WEBSITE_URL),
+      "--inspector-port=0",
+      "--show-interactive-dev-session=false",
+    ],
+    { log: WEBSITE_LOG, env: WORKERS },
+  );
 
 const startSite = () =>
   start(WEB, ["next", "start", `--port=${new URL(SITE_URL).port}`], {
@@ -186,15 +224,44 @@ async function check() {
   }
 
   const api = startApi(API_URL, API_LOG, SETTINGS);
-  const refusing = startApi(NO_SECRET_URL, NO_SECRET_LOG, {
-    ...SETTINGS,
-    BETTER_AUTH_SECRET: "",
-  });
+  const refusing = startApi(
+    NO_SECRET_URL,
+    NO_SECRET_LOG,
+    { ...SETTINGS, BETTER_AUTH_SECRET: "" },
+    "no-secret",
+  );
+  const shared = startApi(
+    SHARED_URL,
+    SHARED_LOG,
+    {
+      ...SETTINGS,
+      AUTH_COOKIE_DOMAIN: "localtest.me",
+      BETTER_AUTH_TRUSTED_ORIGINS: SHARED_PLAY_URL,
+      RESEND_API_KEY: "placeholder",
+      RESEND_BASE_URL: STAND_INS_URL,
+      SENTRY_DSN,
+    },
+    "shared",
+  );
+  const failing = startApi(
+    FAILING_URL,
+    FAILING_LOG,
+    {
+      ...SETTINGS,
+      DATABASE_URL: TEST_DATABASE_URL.replace(/main$/, "none"),
+      SENTRY_DSN,
+    },
+    "failing",
+  );
+  const website = startWebsite();
   const site = startSite();
 
   await Promise.all([
     started(api, API_URL, API_LOG),
     started(refusing, NO_SECRET_URL, NO_SECRET_LOG),
+    started(shared, SHARED_URL, SHARED_LOG),
+    started(failing, FAILING_URL, FAILING_LOG),
+    started(website, WEBSITE_URL, WEBSITE_LOG),
     started(site, SITE_URL, SITE_LOG),
   ]);
 
@@ -208,6 +275,14 @@ async function check() {
       API_LOG,
       NO_SECRET_URL,
       NO_SECRET_LOG,
+      SHARED_URL,
+      SHARED_PLAY_URL,
+      SHARED_LOG,
+      FAILING_URL,
+      FAILING_LOG,
+      WEBSITE_URL,
+      WEBSITE_LOG,
+      STAND_INS_URL,
       SITE_URL,
       SITE_LOG,
       BETTER_AUTH_SECRET: SETTINGS.BETTER_AUTH_SECRET,
@@ -215,7 +290,15 @@ async function check() {
   );
 }
 
-for (const url of [API_URL, NO_SECRET_URL, SITE_URL]) {
+for (const url of [
+  API_URL,
+  NO_SECRET_URL,
+  SHARED_URL,
+  FAILING_URL,
+  WEBSITE_URL,
+  STAND_INS_URL,
+  SITE_URL,
+]) {
   if (await isTaken(url)) {
     console.error(`✗ Something already runs at ${url}: stop it first.`);
     process.exit(1);
