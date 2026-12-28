@@ -7,7 +7,7 @@ import { TABLET_WIDTH } from "../../theme/theme.ts";
 const SIDES = 40;
 
 /** A picture's border, both sides: 4 of ink and 8 of wood. */
-export const WOOD = 24;
+const WOOD = 24;
 
 /** The dialog's own padding and border, both sides. */
 const DIALOG_SIDES = 40;

@@ -46,9 +46,10 @@ export function Picture({
       style={[styles.wood, finished && styles.gold]}
     >
       <View style={[styles.canvas, { width: size, height: size }]}>
+        {/* As big as its box, which is whole device pixels: a size in points is cut to a pixel less at some densities. */}
         <Svg
-          width={size}
-          height={size}
+          width="100%"
+          height="100%"
           viewBox={`0 0 ${String(PICTURE_SIZE)} ${String(PICTURE_SIZE)}`}
         >
           <Path fill={colors.line} d={CANVAS_DOTS} />
