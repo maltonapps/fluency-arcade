@@ -9,10 +9,10 @@ import {
 import { en } from "@fluency-arcade/core/i18n/en";
 import scenesJson from "@fluency-arcade/core/packs/es-en/scenes.json";
 import { scenesSchema } from "@fluency-arcade/core/packs/schema";
+import * as schema from "@fluency-arcade/server/schema";
 import { expect, type Page } from "@playwright/test";
 import { eq } from "drizzle-orm";
 
-import * as schema from "../src/server/schema";
 import { test as guest } from "./fixtures/guest";
 import { expectHydrated } from "./fixtures/hydration";
 import { LIVE_SITE_URL } from "./fixtures/liveSite";

@@ -2,10 +2,10 @@ import { ROAD_SIGNS_ID, RULES } from "@fluency-arcade/core/config/game";
 import { en } from "@fluency-arcade/core/i18n/en";
 import { withoutClarifier } from "@fluency-arcade/core/lib/matching";
 import { loadPack } from "@fluency-arcade/core/packs/index";
+import { bestScore, duel, roundResult } from "@fluency-arcade/server/schema";
 import { expect, type Page } from "@playwright/test";
 import { desc, eq } from "drizzle-orm";
 
-import { bestScore, duel, roundResult } from "../src/server/schema";
 import { setChip } from "./fixtures/chips";
 import { fastForwardTo, gameOver, hearts, runOutFuse } from "./fixtures/duel";
 import { PACK, test } from "./fixtures/guest";

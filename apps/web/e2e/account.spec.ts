@@ -6,10 +6,10 @@ import {
 } from "@fluency-arcade/core/features/account/providers";
 import { utcDay } from "@fluency-arcade/core/features/daily/daily";
 import { en } from "@fluency-arcade/core/i18n/en";
+import * as schema from "@fluency-arcade/server/schema";
 import { expect, type Page } from "@playwright/test";
 import { eq } from "drizzle-orm";
 
-import * as schema from "../src/server/schema";
 import { PACK } from "./fixtures/guest";
 import { seedHistory, WORDS, wrong } from "./fixtures/history";
 import { expectHydrated } from "./fixtures/hydration";

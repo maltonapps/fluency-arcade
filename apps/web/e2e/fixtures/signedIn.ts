@@ -1,5 +1,10 @@
 import { randomBytes, randomUUID } from "node:crypto";
 
+import {
+  routeToLocalProxy,
+  TEST_DATABASE_URL,
+} from "@fluency-arcade/server/localProxy";
+import * as schema from "@fluency-arcade/server/schema";
 import { neon } from "@neondatabase/serverless";
 import { loadEnvConfig } from "@next/env";
 import type { BrowserContext, Page } from "@playwright/test";
@@ -7,11 +12,6 @@ import { getCookies } from "better-auth/cookies";
 import { makeSignature } from "better-auth/crypto";
 import { drizzle } from "drizzle-orm/neon-http";
 
-import {
-  routeToLocalProxy,
-  TEST_DATABASE_URL,
-} from "../../src/server/localProxy";
-import * as schema from "../../src/server/schema";
 import { test as guest } from "./guest";
 import { t } from "./text";
 

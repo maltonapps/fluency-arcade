@@ -1,8 +1,8 @@
+import { WORDBOOK_TAG } from "@fluency-arcade/server/cacheTags";
+import { readWordbookItem } from "@fluency-arcade/server/features/wordbook/data/wordbookDetail";
 import { cacheLife, cacheTag } from "next/cache";
 
-import { WORDBOOK_TAG } from "../../../../server/cacheTags";
 import { signedInUserId } from "../../../../server/signedIn";
-import { readWordbookItem } from "./wordbookDetail";
 
 import "server-only";
 

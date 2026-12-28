@@ -1,9 +1,8 @@
 import type { StoryProgress } from "@fluency-arcade/core/features/story/storyRead";
 import type { Scene } from "@fluency-arcade/core/packs/types";
+import { STORY_TAG } from "@fluency-arcade/server/cacheTags";
+import { readStoryProgress } from "@fluency-arcade/server/features/story/data/storyProgress";
 import { cacheLife, cacheTag } from "next/cache";
-
-import { STORY_TAG } from "../../../../server/cacheTags";
-import { readStoryProgress } from "./storyProgress";
 
 import "server-only";
 

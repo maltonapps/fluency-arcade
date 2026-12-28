@@ -32,6 +32,8 @@ Fluency Arcade turns vocabulary practice into short arcade runs. You pick a lang
 | [`apps/web`](apps/web) | The web app (Next.js), deployed on Vercel |
 | [`apps/site`](apps/site) | The new website (React Router on Cloudflare), with the Learn pages; built and tested, not live yet |
 | [`apps/mobile`](apps/mobile) | The iPhone and Android app (Expo) |
+| [`apps/api`](apps/api) | The API (Hono on Cloudflare Workers); built and tested, not live yet |
+| [`packages/server`](packages/server) | `@fluency-arcade/server`: the database, sign-in, emails and API routes the API and today's site share |
 | [`packages/core`](packages/core) | `@fluency-arcade/core`: the game rules, language packs and interface text both apps share |
 | [`packages/web-ui`](packages/web-ui) | `@fluency-arcade/web-ui`: the React parts and styles both websites show |
 | [`docs`](docs) | Standards, decisions (ADRs) and the design record |
@@ -86,6 +88,8 @@ Run commands from the repo root: its scripts run in every workspace (`pnpm lint`
 
 **Game app** (`.github/workflows/game-app.yml`) runs on pull requests that change the mobile app or the shared package, as two checks: **Game app build** (the mobile app exported for browsers) and **Game app browser tests** (`apps/web/e2e/game-app/` on the exported files in desktop Chromium and WebKit, with their own config, `playwright.gameApp.config.ts`). Not required, so pull requests without them can still merge.
 
+**API** (`.github/workflows/api.yml`) runs on pull requests that change the API, the server code, core or today's site's routes, as one check, **API checks**: it builds the Worker and runs `pnpm test:api` (see [API](#api)). Not required, so pull requests without it can still merge.
+
 **Browser tests** (`.github/workflows/browser-tests.yml`) run the E2E tests in `apps/web/e2e/` on every pull request as four checks, each browser split into two shards with Playwright's `--shard`: **Browser tests (desktop Chromium, 1 of 2)**, **Browser tests (desktop Chromium, 2 of 2)**, **Browser tests (phone WebKit, 1 of 2)** and **Browser tests (phone WebKit, 2 of 2)**: Playwright plays a production build as a guest or a signed-in player would, against a throwaway Postgres behind Neon's local HTTP proxy, empty and migrated for each run (ADR 0021). On CI the browsers run in Playwright's Docker image, so nothing is installed for them. Run them locally with Docker running:
 
 ```bash
@@ -123,7 +127,9 @@ Paths starting `src/`, `e2e/`, `scripts/` or `drizzle/` are the web app's, under
 | `src/components/ui/` | Shared controls: Button, Choice button, Text input, Dialog, Menu, Toggle group, Panel, and the pixel heart (Radix behaviour, our pixel styles; ADR 0013) |
 | `src/lib/` | Generic helpers and hooks only: dates, keys, swipe, paging, stored settings |
 | `packages/core/src/lib/` | The generic helpers the rules use: answer matching (`matching.ts`), random, script |
-| `src/server/` | Server infrastructure only: Drizzle schema, database, Better Auth, session, word history (`reads.ts`: the few reads made after the player acts) |
+| `packages/server/src/` | The server code the API and today's site share (ADR 0046): the Drizzle schema (`schema.ts`), database, Better Auth (`auth.ts`), emails and the duel write; every API route in `routes/`; an area's reads and checks in `features/<area>/` |
+| `apps/api/` | The API: its addresses in `src/app.ts`, its checks in `tests/`. See [API](#api) |
+| `src/server/` | What only today's site's pages need: the session for a page, and the server actions several areas share (`reads.ts`: the few reads made after the player acts) |
 | `src/server/data/` | Reads several areas share, made with each page in its Suspense hole: the current user, best scores, the screen's account data (ADR 0018) |
 | `drizzle/` | Generated SQL migrations |
 
@@ -220,7 +226,7 @@ In Vercel, `BETTER_AUTH_URL` and `BETTER_AUTH_SECRET` have different values for 
 
 **Feedback**: the account menu's SEND FEEDBACK opens Sentry's User Feedback form, which sends to the web Sentry project (ADR 0020). It shows only when `NEXT_PUBLIC_SENTRY_DSN` is set, so locally it needs that line in `.env.local`. The email to Matt for each new one is a Sentry issue alert on the User Feedback category, set in Sentry's dashboard.
 
-**Schema changes** (ADR 0014): edit `src/server/schema.ts`, run `pnpm db:generate` and commit the new file in `drizzle/`, then `pnpm db:migrate` to apply it to the local database. Never edit a migration that is already on `main`; add a new one.
+**Schema changes** (ADR 0014): edit `packages/server/src/schema.ts`, run `pnpm db:generate` and commit the new file in `drizzle/`, then `pnpm db:migrate` to apply it to the local database. Never edit a migration that is already on `main`; add a new one.
 
 - On the PR, the Migration test makes a throwaway Neon branch from prod, migrates it twice (the second run must find nothing), checks that `schema.ts` and `drizzle/` agree, runs the tests against it and deletes it, even on failure. A PR that touches neither passes in seconds. It needs the `NEON_API_KEY` secret and the `NEON_PROJECT_ID` variable in the repo's Actions settings.
 - On merge, the Vercel production build applies the pending migrations before `next build`, holding an advisory lock. A failing migration fails the deploy, and the previous deployment keeps serving. Every other build prints that it skips.
@@ -230,6 +236,19 @@ In Vercel, `BETTER_AUTH_URL` and `BETTER_AUTH_SECRET` have different values for 
 Better Auth's four tables (user, session, account, verification) must keep its field names.
 
 Server actions (in `src/server/` and each feature's `server/` folder) check the session themselves; never trust a user id sent from the browser.
+
+### API
+
+`apps/api` will answer `/api` for every app when the move off Next.js is done (#1516, ADR 0046); today's site answers it until then, with the same code from `packages/server`. It runs in Cloudflare's runtime on your machine, and needs no Cloudflare account:
+
+```bash
+pnpm db:up
+pnpm dev:api
+```
+
+It listens on http://localhost:8787 and takes its settings from `apps/web/.env.local`, today's site's (Accounts, Local setup), so it uses the same local development database. Only this command runs without a `BETTER_AUTH_SECRET`: anywhere else the API then answers every request with an empty 500. Emails aren't sent: their links are in its output.
+
+`pnpm test:api` runs its checks with Docker running, in about a minute: it starts the browser tests' throwaway database, the built Worker (port 8788), a second one with no sign-in secret (port 8790) and a production build of today's site (port 3389), and compares their answers to every request the phone app makes, then checks that a duel is saved whole and once, that accounts stay apart, sign-in from sign-up to deletion, and sign-in's protections. Name a file to run one: `pnpm test:api tests/saves.test.mts`. `pnpm build:api` bundles the Worker and prints its size; it uploads nothing.
 
 ### New website
 

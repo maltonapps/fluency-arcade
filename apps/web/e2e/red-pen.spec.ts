@@ -8,10 +8,10 @@ import {
 import { en } from "@fluency-arcade/core/i18n/en";
 import { loadPack } from "@fluency-arcade/core/packs/index";
 import { GAP_MARKER, type GapPrompt } from "@fluency-arcade/core/packs/types";
+import { bestScore, duel, roundResult } from "@fluency-arcade/server/schema";
 import { expect, type Locator, type Page } from "@playwright/test";
 import { eq } from "drizzle-orm";
 
-import { bestScore, duel, roundResult } from "../src/server/schema";
 import { setChip } from "./fixtures/chips";
 import {
   band,

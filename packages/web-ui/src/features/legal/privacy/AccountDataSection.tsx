@@ -1,4 +1,4 @@
-/** Everything an account keeps, table by table (`src/server/schema.ts`). */
+/** Everything an account keeps, table by table (`packages/server/src/schema.ts`). */
 export function AccountDataSection({
   premiumShown,
 }: {

@@ -28,6 +28,8 @@ The root keeps what the whole workspace shares: `pnpm-workspace.yaml`, the lockf
 
 **Vercel** builds the web app with its Root Directory set to `apps/web`.
 
+**A second shared package holds the server code (2026-12-28, #1520).** `packages/server` has the database, auth, email and API routes, for `apps/api` and today's site; it imports core, and core never imports it (ADR 0046).
+
 ## Considered options
 
 - **Turborepo on top of pnpm workspaces.** Rejected: pnpm is already the package manager, and two apps and one package don't need a task cache.

@@ -19,8 +19,6 @@ import {
   INTERFACE_LANG_CODES,
   interfaceLangInfo,
 } from "@fluency-arcade/core/i18n/interfaceLangs";
-import { FONT_CREDITS } from "@fluency-arcade/web-ui/features/legal/creditLists.ts";
-import type { LibraryCredit } from "@fluency-arcade/web-ui/features/legal/credits.ts";
 import { learnGamePaths } from "@fluency-arcade/web-ui/features/learn/learnGamePage.ts";
 import {
   type LearnCourse,
@@ -29,6 +27,8 @@ import {
   learnPath,
   learnPaths,
 } from "@fluency-arcade/web-ui/features/learn/learnPage.ts";
+import { FONT_CREDITS } from "@fluency-arcade/web-ui/features/legal/creditLists.ts";
+import type { LibraryCredit } from "@fluency-arcade/web-ui/features/legal/credits.ts";
 
 const SITE = join(import.meta.dirname, "../build/client");
 /** Next.js's prerendered pages: a Learn page is served from the default language's shell. */

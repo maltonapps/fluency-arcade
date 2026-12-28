@@ -6,6 +6,10 @@
       "next": true,
       "project": ["src/**/*.{ts,tsx,mts}", "scripts/**/*.{ts,mts}"]
     },
+    "apps/api": {
+      "entry": ["src/**/*.test.mts", "tests/*.test.mts"],
+      "project": ["src/**/*.{ts,mts}", "tests/*.mts", "scripts/*.mts"]
+    },
     "apps/site": {
       "entry": ["src/**/*.test.mts", "tests/*.test.mts"],
       "project": ["src/**/*.{ts,tsx,mts}", "tests/*.mts", "e2e/*.ts"],
@@ -15,6 +19,11 @@
     "packages/web-ui": {
       "entry": ["src/**/*.test.mts", "scripts/*.mts"],
       "project": ["src/**/*.{ts,tsx,mts}", "scripts/*.mts"],
+      "includeEntryExports": true
+    },
+    "packages/server": {
+      "entry": ["src/**/*.test.mts"],
+      "project": ["src/**/*.{ts,mts}"],
       "includeEntryExports": true
     },
     "packages/core": {

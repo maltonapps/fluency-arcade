@@ -1,6 +1,6 @@
 # Migration test (ADR 0014): every PR's migrations are applied to a throwaway Neon branch made from
 # prod, checked there, and the branch is deleted again, even when a step fails. A PR that changes
-# nothing under apps/web/drizzle/ or apps/web/src/server/schema.ts passes in seconds without making a branch.
+# nothing under apps/web/drizzle/ or packages/server/src/schema.ts passes in seconds without making a branch.
 name: Migration test
 
 on:
@@ -39,7 +39,7 @@ jobs:
         id: changes
         run: |
           # HEAD is the merge commit, and its first parent is main, so this is exactly the PR's diff.
-          changes=$(git diff --name-status HEAD^1 HEAD -- apps/web/drizzle apps/web/src/server/schema.ts)
+          changes=$(git diff --name-status HEAD^1 HEAD -- apps/web/drizzle packages/server/src/schema.ts)
           if [ -z "$changes" ]; then
             echo "No migration changes: skipped"
             echo "test=false" >> "$GITHUB_OUTPUT"
@@ -135,7 +135,7 @@ jobs:
           pnpm db:generate
           if [ -n "$(git status --porcelain apps/web/drizzle)" ]; then
             git status --porcelain apps/web/drizzle
-            echo "::error::apps/web/src/server/schema.ts and apps/web/drizzle/ disagree: run \`pnpm db:generate\` and commit the new migration"
+            echo "::error::packages/server/src/schema.ts and apps/web/drizzle/ disagree: run \`pnpm db:generate\` and commit the new migration"
             exit 1
           fi
 

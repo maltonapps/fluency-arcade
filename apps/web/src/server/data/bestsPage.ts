@@ -1,6 +1,5 @@
+import { readBests } from "@fluency-arcade/server/data/bests";
 import { cacheLife, cacheTag } from "next/cache";
-
-import { readBests } from "./bests";
 
 import "server-only";
 

@@ -3,11 +3,9 @@ import {
   utcDay,
 } from "@fluency-arcade/core/features/daily/daily";
 import { trainingDone } from "@fluency-arcade/core/features/training/training";
+import { TRAINING_TAG } from "@fluency-arcade/server/cacheTags";
+import { readSets } from "@fluency-arcade/server/features/training/data/training";
 import { cacheLife, cacheTag } from "next/cache";
-
-import { TRAINING_TAG } from "@/server/cacheTags";
-
-import { readSets } from "./training";
 
 import "server-only";
 
