@@ -79,7 +79,7 @@ type ScreenSize = {
 };
 
 /** One art pixel in points, in whole device pixels: two points, three on a big tablet. */
-export const artSize = ({ screenHeight, scale, tablet }: ScreenSize) =>
+const artSize = ({ screenHeight, scale, tablet }: ScreenSize) =>
   wholePixels(tablet && screenHeight >= BIG_ART_SCREEN ? 3 : 2, scale);
 
 const noteHeight = ({ noteLine }: Sizes) => 2 * noteLine + NOTE_EDGES;
