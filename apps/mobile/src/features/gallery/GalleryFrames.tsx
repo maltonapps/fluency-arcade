@@ -1,13 +1,15 @@
 import type { GalleryTopic } from "@fluency-arcade/core/features/gallery/galleryTopics";
 import {
+  freshCount,
   isFinished,
   paintCutOffs,
+  paintedCells,
 } from "@fluency-arcade/core/features/gallery/paintedCells";
 import {
   parseSeen,
   seenText,
 } from "@fluency-arcade/core/features/gallery/seenPaint";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useTranslations } from "use-intl";
 
 import { useReduceMotion } from "@/lib/useReduceMotion";
@@ -40,9 +42,19 @@ export function GalleryFrames({
   raw: string | null;
 }) {
   const t = useTranslations();
-  const elapsed = useDrawClock(useReduceMotion());
   const study = useStudyTopic();
   const seen = parseSeen(raw);
+  // Asked once, as the frames come: pixels new since then (a game played from
+  // STUDY) show at once on the way back.
+  const [nothingNew] = useState(() =>
+    topics.every(
+      (at) =>
+        freshCount(
+          paintedCells(at.topic, paintCutOffs(at), seen[at.topic] ?? null),
+        ) === 0,
+    ),
+  );
+  const elapsed = useDrawClock(useReduceMotion() || nothingNew);
   const now = seenText(
     Object.fromEntries(topics.map((at) => [at.topic, paintCutOffs(at)])),
   );
