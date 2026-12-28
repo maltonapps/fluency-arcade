@@ -2012,5 +2012,298 @@
         ]
       }
     ]
+  },
+  {
+    "id": "pharmacy",
+    "name": "At the pharmacy",
+    "target": "En la farmacia",
+    "icon": "cross",
+    "premium": true,
+    "lines": [
+      {
+        "speaker": "staff",
+        "target": "Buenas tardes. ¿Qué le duele?",
+        "base": "Good afternoon. What hurts?",
+        "items": [
+          {
+            "id": "doler.to-hurt",
+            "form": "duele"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Buenas tardes",
+            "base": "good afternoon"
+          },
+          {
+            "text": "¿Qué",
+            "base": "what"
+          },
+          {
+            "text": "le duele",
+            "base": "hurts you",
+            "note": "doler works like gustar: le duele is “it hurts you” (polite)"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Me duele la garganta y tengo tos.",
+        "base": "My throat hurts and I have a cough.",
+        "accepted": [
+          "Tengo tos y me duele la garganta."
+        ],
+        "items": [
+          {
+            "id": "doler.to-hurt",
+            "form": "duele"
+          },
+          {
+            "id": "la-garganta.throat",
+            "form": "garganta"
+          },
+          {
+            "id": "tener.to-have",
+            "form": "tengo"
+          },
+          {
+            "id": "la-tos.cough",
+            "form": "tos"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Me duele",
+            "base": "hurts me"
+          },
+          {
+            "text": "la garganta",
+            "base": "my throat",
+            "grammar": "grammar.definite-article",
+            "note": "Spanish says “the throat”, as me already says whose"
+          },
+          {
+            "text": "y",
+            "base": "and"
+          },
+          {
+            "text": "tengo tos",
+            "base": "I have a cough",
+            "grammar": "grammar.present-er-ir"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "¿Tiene fiebre?",
+        "base": "Do you have a fever?",
+        "items": [
+          {
+            "id": "tener.to-have",
+            "form": "Tiene"
+          },
+          {
+            "id": "la-fiebre.fever",
+            "form": "fiebre"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "¿Tiene",
+            "base": "do you have",
+            "grammar": "grammar.present-er-ir",
+            "note": "The polite usted form"
+          },
+          {
+            "text": "fiebre",
+            "base": "a fever",
+            "note": "No un or una: tener fiebre"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "No, pero me duele un poco la cabeza.",
+        "base": "No, but my head hurts a little.",
+        "accepted": [
+          "No, pero me duele la cabeza un poco.",
+          "No, pero la cabeza me duele un poco."
+        ],
+        "items": [
+          {
+            "id": "doler.to-hurt",
+            "form": "duele"
+          },
+          {
+            "id": "la-cabeza.head",
+            "form": "cabeza"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "No",
+            "base": "no"
+          },
+          {
+            "text": "pero",
+            "base": "but"
+          },
+          {
+            "text": "me duele",
+            "base": "hurts me"
+          },
+          {
+            "text": "un poco",
+            "base": "a little"
+          },
+          {
+            "text": "la cabeza",
+            "base": "my head",
+            "grammar": "grammar.definite-article"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Tome una pastilla cada ocho horas.",
+        "base": "Take one pill every eight hours.",
+        "items": [
+          {
+            "id": "tomar.to-take",
+            "form": "Tome"
+          },
+          {
+            "id": "la-pastilla.pill",
+            "form": "pastilla"
+          },
+          {
+            "id": "cada.each"
+          },
+          {
+            "id": "la-hora.hour",
+            "form": "horas"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Tome",
+            "base": "take",
+            "note": "Tome is the polite (usted) command of tomar"
+          },
+          {
+            "text": "una pastilla",
+            "base": "one pill",
+            "grammar": "grammar.indefinite-article"
+          },
+          {
+            "text": "cada ocho horas",
+            "base": "every eight hours"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "¿Antes o después de comer?",
+        "base": "Before or after eating?",
+        "accepted": [
+          "¿Antes de comer o después?"
+        ],
+        "items": [
+          {
+            "id": "antes.before",
+            "form": "Antes"
+          },
+          {
+            "id": "después.afterwards"
+          },
+          {
+            "id": "comer.to-eat"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "¿Antes",
+            "base": "before"
+          },
+          {
+            "text": "o",
+            "base": "or"
+          },
+          {
+            "text": "después de comer",
+            "base": "after eating",
+            "note": "después de + a verb is “after …ing”"
+          }
+        ]
+      },
+      {
+        "speaker": "staff",
+        "target": "Después de comer, con un vaso de agua.",
+        "base": "After eating, with a glass of water.",
+        "items": [
+          {
+            "id": "después.afterwards",
+            "form": "Después"
+          },
+          {
+            "id": "comer.to-eat"
+          },
+          {
+            "id": "el-vaso.glass",
+            "form": "vaso"
+          },
+          {
+            "id": "el-agua.water",
+            "form": "agua"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Después de comer",
+            "base": "after eating"
+          },
+          {
+            "text": "con",
+            "base": "with"
+          },
+          {
+            "text": "un vaso de agua",
+            "base": "a glass of water",
+            "grammar": "grammar.indefinite-article"
+          }
+        ]
+      },
+      {
+        "speaker": "you",
+        "target": "Muy bien. ¿Cuánto cuesta la medicina?",
+        "base": "Very good. How much does the medicine cost?",
+        "items": [
+          {
+            "id": "costar.to-cost",
+            "form": "cuesta"
+          },
+          {
+            "id": "la-medicina.medicine",
+            "form": "medicina"
+          }
+        ],
+        "breakdown": [
+          {
+            "text": "Muy bien",
+            "base": "very good"
+          },
+          {
+            "text": "¿Cuánto cuesta",
+            "base": "how much does it cost",
+            "note": "From costar “to cost”"
+          },
+          {
+            "text": "la medicina",
+            "base": "the medicine",
+            "grammar": "grammar.definite-article"
+          }
+        ]
+      }
+    ]
   }
 ]
