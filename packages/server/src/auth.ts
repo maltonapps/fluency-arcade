@@ -31,9 +31,10 @@ let host: Host | undefined;
 
 /**
  * Called once as a server starts that isn't Next.js. Better Auth limits
- * sign-in tries, refuses its own public secret and hides its error page only
- * where `NODE_ENV` says production, which Next.js sets as it runs and other
- * hosts may not: here they are on whatever it says.
+ * sign-in tries and hides its error page only where `NODE_ENV` says
+ * production, which Next.js sets as it runs and other hosts may not: here
+ * both are on whatever it says, and a missing secret is refused. Its own
+ * public secret, set by hand, is still refused only in production.
  */
 export function setUpAuth(options: Host) {
   host = options;
