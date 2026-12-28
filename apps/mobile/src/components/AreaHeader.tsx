@@ -2,12 +2,12 @@ import { graphemes } from "@fluency-arcade/core/lib/graphemes";
 import { type Href, useRouter } from "expo-router";
 import type { ReactNode } from "react";
 import { StyleSheet, Text, View } from "react-native";
-import { useTranslations } from "use-intl";
 
-import { PixelButton } from "@/components/ui/PixelButton";
+import { PageBack } from "@/components/PageBack";
 import { SoundButton } from "@/features/sound/SoundButton";
 import { goBack } from "@/lib/goBack";
 import { useScreenSize } from "@/lib/useScreenSize";
+import { useWide } from "@/lib/WideScreen";
 import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 
 /** The most the device's font size grows a title in the bar: up to 1.5 times text the longest beside the sound button (S'ENTRAÎNER) keeps one line on a 320dp phone; at twice, its letter spacing, which isn't capped, breaks it onto a second. */
@@ -18,6 +18,46 @@ const BAR_TITLE_MAX = 16;
 
 /** Narrower than this, a title in the bar is set smaller, as the web's. */
 const NARROW_WIDTH = 360;
+
+/** The title on its strip, in the bar; `large` at the website's desktop size. */
+function BarTitle({
+  title,
+  strip,
+  shadow,
+  large,
+}: {
+  title: string;
+  strip: string;
+  shadow: string;
+  large: boolean;
+}) {
+  const narrow = useScreenSize().width < NARROW_WIDTH;
+
+  return (
+    <View
+      style={[
+        styles.barTitle,
+        large && styles.largeTitle,
+        {
+          backgroundColor: strip,
+          boxShadow: pixelShadow(large ? 6 : 5, shadow),
+        },
+      ]}
+    >
+      <Text
+        accessibilityRole="header"
+        maxFontSizeMultiplier={BAR_TITLE_MAX_SCALE}
+        style={[
+          styles.barTitleText,
+          narrow && styles.barTitleNarrow,
+          large && styles.largeTitleText,
+        ]}
+      >
+        {title}
+      </Text>
+    </View>
+  );
+}
 
 /**
  * An area's top: BACK, the area's title on a strip in its colour (`strip`),
@@ -30,7 +70,7 @@ const NARROW_WIDTH = 360;
  * this one, unless `onBack` says otherwise (a flashcard session's BACK, to
  * the shelf). `backLabel` is what BACK is read out as. `status` sits beside
  * the sound button (the session's card count). The Wordbook's screens have
- * no sound button (`sound`).
+ * no sound button (`sound`). On a desktop layout it is the website's top bar.
  */
 export function AreaHeader({
   title,
@@ -53,36 +93,22 @@ export function AreaHeader({
   status?: ReactNode;
   sound?: boolean;
 }) {
-  const t = useTranslations();
   const router = useRouter();
-  const narrow = useScreenSize().width < NARROW_WIDTH;
-  const inBar = !ownRow && graphemes(title).length <= BAR_TITLE_MAX;
+  const wide = useWide();
+  // A desktop's bar has room for any title, at the website's size.
+  const large = wide !== null && !wide.shortBar;
+  const inBar = large || (!ownRow && graphemes(title).length <= BAR_TITLE_MAX);
 
   return (
     <View>
-      <View style={styles.bar}>
-        <PixelButton
-          variant="quiet"
-          label="<"
-          accessibilityLabel={backLabel ?? t("nav.backAria")}
+      <View style={[styles.bar, wide && styles.wideBar]}>
+        <PageBack
+          label={backLabel}
           onPress={onBack ?? (() => goBack(router, back))}
           style={styles.back}
         />
         {inBar && (
-          <View
-            style={[
-              styles.barTitle,
-              { backgroundColor: strip, boxShadow: pixelShadow(5, shadow) },
-            ]}
-          >
-            <Text
-              accessibilityRole="header"
-              maxFontSizeMultiplier={BAR_TITLE_MAX_SCALE}
-              style={[styles.barTitleText, narrow && styles.barTitleNarrow]}
-            >
-              {title}
-            </Text>
-          </View>
+          <BarTitle title={title} strip={strip} shadow={shadow} large={large} />
         )}
         <View style={styles.side}>
           {status}
@@ -117,6 +143,7 @@ const styles = StyleSheet.create({
   },
   // One width at every font size, so large text leaves the title its room.
   back: { width: 44, paddingHorizontal: 0 },
+  wideBar: { marginRight: 0 },
   side: {
     flexDirection: "row",
     alignItems: "center",
@@ -136,6 +163,8 @@ const styles = StyleSheet.create({
     color: colors.ink,
   },
   barTitleNarrow: { fontSize: 14, letterSpacing: 1 },
+  largeTitle: { paddingHorizontal: 22 },
+  largeTitleText: { fontSize: 20, letterSpacing: 4 },
   title: {
     marginTop: 14,
     // Room for the strip's shadow.

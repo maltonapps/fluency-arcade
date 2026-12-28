@@ -65,6 +65,7 @@ export function YourPlan({ plan }: { plan: PremiumPlan | undefined }) {
         label={t("manage")}
         onPress={() => undefined}
         style={[accountStyles.outlined, styles.manage]}
+        hoverStyle={accountStyles.outlinedHover}
         labelStyle={[accountStyles.outlinedLabel, styles.manageLabel]}
         hitSlop={SLOP_44}
       />

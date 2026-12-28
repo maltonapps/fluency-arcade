@@ -16,6 +16,16 @@ export const accountStyles = StyleSheet.create({
     borderColor: colors.ink,
     backgroundColor: colors.white,
   },
+  outlinedHover: { backgroundColor: colors.track },
+  // The website's desktop sizes: the page's CHANGE, its LINK and UNLINK, and a dialog's buttons.
+  wideChange: { minHeight: 37, paddingHorizontal: 16, paddingVertical: 0 },
+  wideChangeLabel: { fontSize: 12, letterSpacing: 2 },
+  wideMethod: { minHeight: 30, paddingHorizontal: 10, paddingVertical: 0 },
+  wideMethodLabel: { fontSize: 11.2 },
+  wideButton: { paddingHorizontal: 14 },
+  wideButtonLabel: { fontSize: 16 },
+  /** The line between the board's parts. */
+  rule: { height: BORDER, backgroundColor: colors.track },
   outlinedLabel: {
     fontFamily: fonts.pixel,
     fontSize: 13,

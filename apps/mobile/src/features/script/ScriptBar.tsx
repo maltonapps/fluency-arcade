@@ -2,6 +2,7 @@ import type { AskedScript } from "@fluency-arcade/core/features/level-check/leve
 import { StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
+import { PageBack } from "@/components/PageBack";
 import { PixelButton } from "@/components/ui/PixelButton";
 import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 
@@ -26,13 +27,7 @@ export function ScriptBar({
 
   return (
     <View style={styles.bar}>
-      <PixelButton
-        variant="quiet"
-        label="<"
-        accessibilityLabel={t("nav.backAria")}
-        onPress={onLeave}
-        style={styles.back}
-      />
+      <PageBack onPress={onLeave} style={styles.back} />
       <Text accessibilityRole="header" style={styles.strip}>
         {t(`script.${script}.title`)}
       </Text>

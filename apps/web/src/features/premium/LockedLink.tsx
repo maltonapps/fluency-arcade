@@ -1,8 +1,7 @@
+import { premiumHref } from "@fluency-arcade/core/features/premium/premiumBack";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
-
-import { premiumHref } from "./premiumBack";
 
 import l from "./locked.module.css";
 

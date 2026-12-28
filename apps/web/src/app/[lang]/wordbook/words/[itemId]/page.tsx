@@ -1,3 +1,4 @@
+import { premiumHref } from "@fluency-arcade/core/features/premium/premiumBack";
 import { readRange } from "@fluency-arcade/core/features/wordbook/speedParams";
 import {
   findItem,
@@ -13,7 +14,6 @@ import { InScreen } from "@/components/InScreen";
 import { AreaFallback } from "@/components/ScreenFallbacks";
 import { shownPackId } from "@/features/language/packCookie";
 import { readChosenPack } from "@/features/language/server/chosenPack";
-import { premiumHref } from "@/features/premium/premiumBack";
 import { loadStatsLock } from "@/features/premium/server/data/statsLockPage";
 import { PageFailed } from "@/features/wordbook/PageFailed";
 import { loadWordStats } from "@/features/wordbook/server/data/wordStatsPage";

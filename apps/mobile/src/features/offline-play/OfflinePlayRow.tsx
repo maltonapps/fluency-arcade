@@ -22,26 +22,32 @@ export function OfflinePlayRow({ locked }: { locked: boolean }) {
 
   if (locked) {
     return (
-      <LockedPress
-        name={name}
-        style={switchRowStyles.row}
-        hitSlop={{ top: SLOP_44, bottom: SLOP_44 }}
-      >
-        <Text style={switchRowStyles.name}>{name}</Text>
-        <LockIcon />
-      </LockedPress>
+      <>
+        <View style={accountStyles.rule} />
+        <LockedPress
+          name={name}
+          style={switchRowStyles.row}
+          hitSlop={{ top: SLOP_44, bottom: SLOP_44 }}
+        >
+          <Text style={switchRowStyles.name}>{name}</Text>
+          <LockIcon />
+        </LockedPress>
+      </>
     );
   }
 
   return (
-    <View style={styles.withFailure}>
-      <SwitchRow name={name} value={on} disabled={busy} onChange={change} />
-      {failed && (
-        <Text accessibilityRole="alert" style={accountStyles.failure}>
-          {t("account.offlinePlayFailed")}
-        </Text>
-      )}
-    </View>
+    <>
+      <View style={accountStyles.rule} />
+      <View style={styles.withFailure}>
+        <SwitchRow name={name} value={on} disabled={busy} onChange={change} />
+        {failed && (
+          <Text accessibilityRole="alert" style={accountStyles.failure}>
+            {t("account.offlinePlayFailed")}
+          </Text>
+        )}
+      </View>
+    </>
   );
 }
 

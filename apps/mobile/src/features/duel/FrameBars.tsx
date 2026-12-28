@@ -63,10 +63,24 @@ export function ModeBar({
         onPress={onBack}
         style={[styles.modeBack, { gap: 8 * s, paddingHorizontal: 6 * s }]}
       >
-        <PixelArt rows={CHEVRON} px={2 * s} color={colors.line} />
-        <Text style={[styles.modeBackText, { fontSize: 16 * s }]}>
-          {t("nav.back")}
-        </Text>
+        {({ hovered }) => (
+          <>
+            <PixelArt
+              rows={CHEVRON}
+              px={2 * s}
+              color={hovered ? colors.accent : colors.line}
+            />
+            <Text
+              style={[
+                styles.modeBackText,
+                { fontSize: 16 * s },
+                hovered && styles.modeBackHover,
+              ]}
+            >
+              {t("nav.back")}
+            </Text>
+          </>
+        )}
       </Pressable>
       <SoundButton frameless />
     </View>
@@ -133,4 +147,5 @@ const styles = StyleSheet.create({
   },
   modeBack: { flexDirection: "row", alignItems: "center", height: "100%" },
   modeBackText: { fontFamily: fonts.pixel, color: colors.board },
+  modeBackHover: { color: colors.accent },
 });
