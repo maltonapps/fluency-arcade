@@ -42,6 +42,7 @@ const over = {
   best: 500,
   dailyTotal: null,
   practice: false,
+  training: null,
 } as const;
 
 describe("duelSave", () => {
@@ -108,5 +109,17 @@ describe("duelSave", () => {
 
     assert.equal(save.offerBest, false);
     assert.deepEqual(save.readFirst, ["perro.dog", "pez.fish"]);
+  });
+
+  it("only sends a training's set: it has no best score and no coach (#1463)", () => {
+    assert.deepEqual(
+      duelSave({
+        ...over,
+        best: null,
+        training: ["gato.cat", "perro.dog", "pez.fish"],
+        rounds: ROUNDS,
+      }),
+      { readFirst: [], offerBest: false },
+    );
   });
 });
