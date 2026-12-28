@@ -6,7 +6,8 @@ import { Suspense, use } from "react";
 import { Screen } from "@/components/Screen";
 import { useSettings } from "@/features/settings/SettingsProvider";
 import { ListenScreen } from "@/features/story/ListenScreen";
-import { useScenes } from "@/features/story/storyQueries";
+import { SceneRedirect } from "@/features/story/SceneRedirect";
+import { useOpenScene } from "@/features/story/useOpenScene";
 import { goBack } from "@/lib/goBack";
 
 /** A scene's LISTEN step (#782). */
@@ -25,7 +26,7 @@ export default function ListenPage() {
   );
 }
 
-/** LISTEN, once the pack's grammar points, its scenes and the device's voices are read; a scene it doesn't have goes back to the list. */
+/** LISTEN, once the pack's grammar points, its scenes and the device's voices are read; one that can't open goes elsewhere (`useOpenScene`). */
 function Listen({
   packId,
   sceneId,
@@ -35,11 +36,13 @@ function Listen({
 }) {
   const router = useRouter();
   const pack = use(loadPack(packId));
-  const scene = useScenes(packId).find((s) => s.id === sceneId);
+  const opened = useOpenScene(packId, sceneId);
 
-  if (!scene) {
-    return <Redirect href="/story" />;
+  if (!opened.scene) {
+    return <SceneRedirect to={opened.elsewhere} />;
   }
+
+  const { scene } = opened;
 
   return (
     <ListenScreen
