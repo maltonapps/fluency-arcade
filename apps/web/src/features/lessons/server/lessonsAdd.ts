@@ -1,11 +1,11 @@
 "use server";
 
+import { writeLessonsDone } from "@fluency-arcade/server/features/lessons/data/lessonsDone";
+import { playedAs } from "@fluency-arcade/server/playedAs";
 import { updateTag } from "next/cache";
 
-import { playedAs } from "@/server/playedAs";
 import { signedInUserId } from "@/server/signedIn";
 
-import { writeLessonsDone } from "./data/lessonsDone";
 import { LESSONS_TAG } from "./data/lessonsDonePage";
 
 /**

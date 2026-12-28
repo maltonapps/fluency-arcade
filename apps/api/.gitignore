@@ -1,0 +1,3 @@
+# Wrangler's local state, and the bundle a dry run writes.
+.wrangler/
+dist/

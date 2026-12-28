@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "fluency-arcade-api",
+  "main": "./src/index.ts",
+  // From August 2026 on, a Worker has Node's modules and reads its settings from process.env, as the server code does.
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+  "vars": {
+    // A deploy fills this in only where code names it in full; Better Auth looks it up as it runs.
+    "NODE_ENV": "production",
+  },
+}

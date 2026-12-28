@@ -1,4 +1,5 @@
-import * as schema from "../../src/server/schema";
+import * as schema from "@fluency-arcade/server/schema";
+
 import { test as signedIn, testDb } from "./signedIn";
 
 const DAY_MS = 24 * 60 * 60 * 1000;

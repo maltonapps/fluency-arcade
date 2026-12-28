@@ -1,7 +1,6 @@
 import type { LessonsDone } from "@fluency-arcade/core/features/lessons/lessonsDone";
+import { readLessonsDone } from "@fluency-arcade/server/features/lessons/data/lessonsDone";
 import { cacheLife, cacheTag } from "next/cache";
-
-import { readLessonsDone } from "./lessonsDone";
 
 import "server-only";
 

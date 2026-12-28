@@ -1,9 +1,8 @@
+import { premiumOnSale } from "@fluency-arcade/server/features/premium/data/premium";
+import { readStatsLock } from "@fluency-arcade/server/features/premium/data/statsLock";
 import { connection } from "next/server";
 
 import { getCurrentUser } from "@/server/data/user";
-
-import { premiumOnSale } from "./premium";
-import { readStatsLock } from "./statsLock";
 
 import "server-only";
 

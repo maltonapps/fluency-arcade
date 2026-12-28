@@ -5,7 +5,7 @@ import { defineConfig } from "drizzle-kit";
 loadEnvConfig(process.cwd(), true);
 
 export default defineConfig({
-  schema: "./src/server/schema.ts",
+  schema: "../../packages/server/src/schema.ts",
   out: "./drizzle",
   dialect: "postgresql",
   dbCredentials: {

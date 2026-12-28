@@ -13,11 +13,11 @@ import {
 } from "@fluency-arcade/core/packs/index";
 import notes from "@fluency-arcade/core/packs/ko-en/notes.json";
 import type { WordItem } from "@fluency-arcade/core/packs/types";
+import { duel, lessonDone, roundResult } from "@fluency-arcade/server/schema";
 import { expect, type Page } from "@playwright/test";
 import { getCookies } from "better-auth/cookies";
 import { eq } from "drizzle-orm";
 
-import { duel, lessonDone, roundResult } from "../src/server/schema";
 import { test } from "./fixtures/guest";
 import { lastSaid } from "./fixtures/heard";
 import { expectHydrated } from "./fixtures/hydration";

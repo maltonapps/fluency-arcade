@@ -4,10 +4,10 @@ import { dayBefore, utcDay } from "@fluency-arcade/core/features/daily/daily";
 import { dailyItems } from "@fluency-arcade/core/features/daily/dailySet";
 import { STREAK_CASES } from "@fluency-arcade/core/features/daily/streakCases";
 import { loadPack } from "@fluency-arcade/core/packs/index";
+import * as schema from "@fluency-arcade/server/schema";
 import { expect, type Page } from "@playwright/test";
 import { eq } from "drizzle-orm";
 
-import * as schema from "../src/server/schema";
 import { PACK } from "./fixtures/guest";
 import { right, WORDS, wrong } from "./fixtures/history";
 import { test, testDb } from "./fixtures/signedIn";

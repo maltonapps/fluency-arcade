@@ -1,9 +1,9 @@
 "use server";
 
+import { writeDuel } from "@fluency-arcade/server/duelWrite";
+import { playedAs } from "@fluency-arcade/server/playedAs";
 import { updateTag } from "next/cache";
 
-import { writeDuel } from "./duelWrite";
-import { playedAs } from "./playedAs";
 import { signedInUserId } from "./signedIn";
 
 /**

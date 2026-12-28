@@ -6,16 +6,16 @@ import {
 import type { StoryProgress } from "@fluency-arcade/core/features/story/storyRead";
 import { loadScenes } from "@fluency-arcade/core/packs/index";
 import type { Scene } from "@fluency-arcade/core/packs/types";
+import {
+  premiumOnSale,
+  readPremium,
+} from "@fluency-arcade/server/features/premium/data/premium";
 import { notFound, redirect } from "next/navigation";
 import { connection } from "next/server";
 
 import { getCurrentUser } from "../../../../server/data/user";
 import { shownPackId } from "../../../language/packCookie";
 import { readChosenPack } from "../../../language/server/chosenPack";
-import {
-  premiumOnSale,
-  readPremium,
-} from "../../../premium/server/data/premium";
 import { loadStoryProgress } from "./storyProgressPage";
 
 import "server-only";
