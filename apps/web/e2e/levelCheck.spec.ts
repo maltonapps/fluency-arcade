@@ -1,5 +1,8 @@
 import { LEVEL_CHECK, SETTING_KEYS } from "@fluency-arcade/core/config/game";
-import { dealBand } from "@fluency-arcade/core/features/level-check/levelCheck";
+import {
+  type Band,
+  dealBand,
+} from "@fluency-arcade/core/features/level-check/levelCheck";
 import { racePool } from "@fluency-arcade/core/game/minigames/typing-race/raceText";
 import type { Difficulty } from "@fluency-arcade/core/game/types";
 import { en } from "@fluency-arcade/core/i18n/en";
@@ -204,6 +207,73 @@ for (const [pack, language] of [
   });
 }
 
+/** Opens the French pack's band `tier`, dealt with `word` in it; answers its tiles. */
+async function openBandWith(page: Page, tier: Band, word: string) {
+  const pack = await loadPack("fr-en");
+  const deck = { pack, madeUp: await loadMadeUp("fr-en") };
+  // The page deals its band from Math.random: one that deals the word.
+  const deal = Array.from({ length: 999 }, (_, i) => (i + 1) / 1000).find((n) =>
+    dealBand(deck, tier, String(n), 0).some((x) => x.text === word),
+  );
+
+  expect(deal).toBeDefined();
+  await page.addInitScript((n) => {
+    Math.random = () => n;
+  }, deal ?? 0);
+  await page.goto("/");
+
+  const start = page.getByRole("radio", {
+    name: new RegExp(en.levelCheck.where.chats.name),
+  });
+
+  await expectHydrated(start);
+  await start.click();
+  await page.getByRole("button", { name: en.levelCheck.continue }).click();
+
+  const tiles = bandWords(page, tier).getByRole("button");
+
+  await expect(tiles).toHaveCount(15);
+  await page.evaluate(() => document.fonts.ready);
+
+  return tiles;
+}
+
+/** Each tile's text, type size, lines, place in the grid and whether its text is inside its borders. */
+const lookAt = (tiles: Locator) =>
+  tiles.evaluateAll((all) =>
+    all.map((tile) => {
+      const range = document.createRange();
+
+      range.selectNodeContents(tile);
+
+      const text = range.getBoundingClientRect();
+      const box = tile.getBoundingClientRect();
+      // Its place in the grid, whatever a tap scrolls.
+      const grid = tile.parentElement?.getBoundingClientRect() ?? box;
+      const tops = Array.from(tile.querySelectorAll("span > span"), (word) =>
+        Math.round(word.getBoundingClientRect().top),
+      );
+
+      return {
+        text: tile.textContent,
+        size: parseFloat(getComputedStyle(tile).fontSize),
+        lines: new Set(tops).size,
+        inside:
+          text.width > 0 &&
+          text.left >= box.left + tile.clientLeft &&
+          text.right <= box.right - tile.clientLeft,
+        // Half a pixel for rounding: a tall tile is exactly its text's height.
+        insideHeight:
+          text.height > 0 &&
+          text.top >= box.top + tile.clientTop - 0.5 &&
+          text.bottom <= box.bottom - tile.clientTop + 0.5,
+        tile: [box.x - grid.x, box.y - grid.y, box.width, box.height].map(
+          Math.round,
+        ),
+      };
+    }),
+  );
+
 test.describe("fr-en, on a narrow phone", () => {
   test.use({ guestPack: "fr-en", viewport: { width: 320, height: 700 } });
 
@@ -247,59 +317,10 @@ test.describe("fr-en, on a narrow phone", () => {
   test("the course's longest word fits on one line in its tile, tapped or not, and the others keep their size (#1447)", async ({
     page,
   }) => {
-    const pack = await loadPack("fr-en");
-    const deck = { pack, madeUp: await loadMadeUp("fr-en") };
     const word = "malheureusement";
     const tier = 2;
-    // The page deals its band from Math.random: one that deals the word.
-    const deal = Array.from({ length: 999 }, (_, i) => (i + 1) / 1000).find(
-      (n) => dealBand(deck, tier, String(n), 0).some((x) => x.text === word),
-    );
-
-    expect(deal).toBeDefined();
-    await page.addInitScript((n) => {
-      Math.random = () => n;
-    }, deal ?? 0);
-    await page.goto("/");
-
-    const start = page.getByRole("radio", {
-      name: new RegExp(en.levelCheck.where.chats.name),
-    });
-
-    await expectHydrated(start);
-    await start.click();
-    await page.getByRole("button", { name: en.levelCheck.continue }).click();
-
-    const tiles = bandWords(page, tier).getByRole("button");
-
-    await expect(tiles).toHaveCount(15);
-    await page.evaluate(() => document.fonts.ready);
-
-    const look = () =>
-      tiles.evaluateAll((all) =>
-        all.map((tile) => {
-          const range = document.createRange();
-
-          range.selectNodeContents(tile);
-
-          const text = range.getBoundingClientRect();
-          const box = tile.getBoundingClientRect();
-          // Its place in the grid, whatever a tap scrolls.
-          const grid = tile.parentElement?.getBoundingClientRect() ?? box;
-
-          return {
-            text: tile.textContent,
-            size: parseFloat(getComputedStyle(tile).fontSize),
-            inside:
-              text.width > 0 &&
-              text.left >= box.left + tile.clientLeft &&
-              text.right <= box.right - tile.clientLeft,
-            tile: [box.x - grid.x, box.y - grid.y, box.width, box.height].map(
-              Math.round,
-            ),
-          };
-        }),
-      );
+    const tiles = await openBandWith(page, tier, word);
+    const look = () => lookAt(tiles);
     const before = await look();
     const sizeOf = (all: typeof before) =>
       all.find((x) => x.text === word)?.size ?? 0;
@@ -320,6 +341,31 @@ test.describe("fr-en, on a narrow phone", () => {
 
     expect(after.map((x) => [x.size, x.tile])).toEqual(
       before.map((x) => [x.size, x.tile]),
+    );
+  });
+
+  test("an entry of three lines is inside its tile, its row stays level, and a tap changes no size (#1497)", async ({
+    page,
+  }) => {
+    const word = "la machine à laver";
+    const tiles = await openBandWith(page, 2, word);
+    const before = await lookAt(tiles);
+    const tall = before.find((x) => x.text === word);
+    const row = before.filter((x) => x.tile[1] === tall?.tile[1]);
+
+    expect(tall?.lines).toBe(3);
+    expect(before.filter((x) => !x.inside || !x.insideHeight)).toEqual([]);
+    expect(row).toHaveLength(3);
+    expect(new Set(row.map((x) => x.tile[3])).size).toBe(1);
+
+    const tile = tiles.and(
+      page.getByRole("button", { name: word, exact: true }),
+    );
+
+    await tile.click();
+    await expect(tile).toHaveAttribute("aria-pressed", "true");
+    expect((await lookAt(tiles)).map((x) => x.tile)).toEqual(
+      before.map((x) => x.tile),
     );
   });
 });
