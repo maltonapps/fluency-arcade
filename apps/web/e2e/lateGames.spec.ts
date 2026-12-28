@@ -50,13 +50,20 @@ const game = (rounds: ReturnType<typeof right>[], agoMs?: number) => ({
   ...(agoMs !== undefined && { agoMs }),
 });
 
-/** A daily challenge of `day`'s set, every item right. */
-async function daily(day: string, agoMs: number) {
-  const items = dailyItems(await loadPack(PACK), day);
+const setOf = async (day: string) => dailyItems(await loadPack(PACK), day);
 
+/** A daily challenge of `day`, every item right: its set's, or the `items` given. */
+async function daily(
+  day: string,
+  agoMs?: number,
+  items?: { id: string; target: string }[],
+) {
   return {
     ...game(
-      items.map((item) => ({ ...right(item), promptKind: "toBase" as const })),
+      (items ?? (await setOf(day))).map((item) => ({
+        ...right(item),
+        promptKind: "toBase" as const,
+      })),
       agoMs,
     ),
     minigameId: "multiple-choice",
@@ -274,6 +281,47 @@ test("a daily sent the next day counts if it was finished before midnight UTC", 
   expect(await duels(signedIn.id)).toHaveLength(2);
   expect(await streak(signedIn.id)).toEqual({
     lastDay: day,
+    current: 1,
+    best: 1,
+  });
+});
+
+test("a late daily counts though the pack has gained words since", async ({
+  page,
+  signedIn,
+}) => {
+  const played = daysAgo(1);
+  const today = daysAgo(0);
+  const noon = since(played, "12:00");
+  /** `day`'s set with its first item swapped, as another version of the pack would deal it. */
+  const older = async (day: string) => {
+    const set = await setOf(day);
+    const other = WORDS.filter((w) => !set.some((i) => i.id === w.id))[0];
+
+    return [other, ...set.slice(1)];
+  };
+  const items = await older(played);
+
+  // Not late: only the set dealt today will do.
+  await send(page, await daily(today, undefined, await older(today)));
+  // Late, but no daily: an item twice, a sixth round, another minigame.
+  await send(page, await daily(played, noon, [...items.slice(1), items[1]]));
+  await send(
+    page,
+    await daily(played, noon, [...items, (await setOf(played))[0]]),
+  );
+  await send(page, {
+    ...(await daily(played, noon, items)),
+    minigameId: "word-strike",
+    direction: "toBase",
+  });
+  expect(await duels(signedIn.id)).toHaveLength(0);
+
+  await send(page, await daily(played, noon, items));
+  expect(await duels(signedIn.id)).toHaveLength(1);
+  expect(await roundTimes(signedIn.id)).toHaveLength(items.length);
+  expect(await streak(signedIn.id)).toEqual({
+    lastDay: played,
     current: 1,
     best: 1,
   });

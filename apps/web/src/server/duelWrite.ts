@@ -2,6 +2,7 @@ import { FLASHCARDS_ID } from "@fluency-arcade/core/config/game";
 import {
   completedDay,
   isDailyRun,
+  isLateDailyRun,
   utcDay,
 } from "@fluency-arcade/core/features/daily/daily";
 import {
@@ -162,8 +163,15 @@ async function parseDuel(input: unknown): Promise<DuelRecord | null> {
     return d;
   }
 
-  return d.minigameId !== FLASHCARDS_ID &&
-    isDailyRun(runOf(d, d.minigameId), pack, d.daily.day)
+  if (d.minigameId === FLASHCARDS_ID) {
+    return null;
+  }
+
+  const run = runOf(d, d.minigameId);
+
+  return (
+    d.agoMs == null ? isDailyRun(run, pack, d.daily.day) : isLateDailyRun(run)
+  )
     ? d
     : null;
 }

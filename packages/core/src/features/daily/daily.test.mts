@@ -21,6 +21,7 @@ import {
   hubDailyStatus,
   isDailyRun,
   isDailyStatus,
+  isLateDailyRun,
   menuDaily,
   msUntilNextDay,
   secondsUntilNextDay,
@@ -262,6 +263,41 @@ describe("daily run checks", () => {
         withPhrases,
         day,
       ),
+    );
+  });
+  it("takes a late run of items today's pack wouldn't deal, whole or as far as it got", () => {
+    // The set before the pack gained words: none of it is the day's now.
+    const itemIds = ["w1", "w2", "w3", "w5", "w6"];
+    const late = { ...run, itemIds };
+
+    assert.ok(!isDailyRun(late, withPhrases, day));
+    assert.ok(isLateDailyRun(late));
+    assert.ok(
+      isLateDailyRun({
+        ...late,
+        itemIds: itemIds.slice(0, 4),
+        promptKinds: run.promptKinds.slice(0, 4),
+      }),
+    );
+    assert.equal(completedDay({ ...late, day }, withPhrases, day), day);
+  });
+  it("rejects a late run with an item twice, a sixth round, another minigame or a round asked the other way", () => {
+    assert.ok(
+      !isLateDailyRun({ ...run, itemIds: [...ids.slice(0, 4), ids[0]] }),
+    );
+    assert.ok(
+      !isLateDailyRun({
+        ...run,
+        itemIds: [...ids, "w1"],
+        promptKinds: [...run.promptKinds, "toBase"],
+      }),
+    );
+    assert.ok(!isLateDailyRun({ ...run, minigameId: "word-strike" }));
+    assert.ok(
+      !isLateDailyRun({
+        ...run,
+        promptKinds: ["toTarget", ...run.promptKinds.slice(1)],
+      }),
     );
   });
   it("counts only a full run dealt today", () => {
