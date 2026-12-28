@@ -1,6 +1,7 @@
 import { Platform, Pressable, StyleSheet } from "react-native";
 import { useTranslations } from "use-intl";
 
+import { KEEPS_FOCUS } from "@/lib/keepsFocus";
 import { BORDER, colors } from "@/theme/theme";
 
 import { Speaker } from "./Speaker";
@@ -12,7 +13,8 @@ import { useSoundToggle } from "./useSoundToggle";
  * on. Speech in Listening plays either way. `frameless` draws it as round
  * 54 option A's glyph (a game bar's): a lilac speaker with no 4px box,
  * yellow while pressed. `onBoard` (a game's HUD row, round 74): the
- * glyph in muted ink on the light board, dark while pressed.
+ * glyph in muted ink on the light board, dark while pressed. Muting
+ * mid-round leaves the cursor in the answer box.
  */
 export function SoundButton({
   frameless = false,
@@ -34,6 +36,7 @@ export function SoundButton({
       accessibilityLabel={t("sound.buttonAria")}
       aria-checked={on}
       onPress={toggle}
+      {...KEEPS_FOCUS}
       style={({ pressed }) => [
         styles.button,
         !frameless && styles.framed,
