@@ -79,12 +79,7 @@ function RoundPrompt({
   const { em, text, style, blank } = usePromptType(round, hit);
   const fxKey = `${round.promptId}-${state.fxKey}`;
   const prompt = (
-    <LangText
-      t={round.prompt}
-      {...text}
-      style={[styles.prompt, style, tone]}
-      readingStyle={style && { fontSize: Math.max(0.42 * em, 11) }}
-    />
+    <LangText t={round.prompt} {...text} style={[styles.prompt, style, tone]} />
   );
 
   return (
