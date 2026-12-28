@@ -1,7 +1,7 @@
 import { Image, StyleSheet, View } from "react-native";
 
 import type { AppArcadeGame } from "@/game/minigames/mobileMinigames";
-import { colors } from "@/theme/theme";
+import { BORDER, colors } from "@/theme/theme";
 
 import danceOff from "../../../assets/brand/arcade/dance-off.png";
 import numbers from "../../../assets/brand/arcade/numbers.png";
@@ -32,13 +32,16 @@ const ART = {
  */
 export function GameArt({
   game,
-  sizes: { art, room },
+  sizes: { art, room, desktop },
 }: {
   game: AppArcadeGame;
   sizes: TileSizes;
 }) {
   return (
-    <View aria-hidden style={[styles.screen, { width: room }]}>
+    <View
+      aria-hidden
+      style={[styles.screen, desktop && styles.wide, { width: room }]}
+    >
       <Image source={ART[game]} fadeDuration={0} style={art} />
     </View>
   );
@@ -54,4 +57,5 @@ const styles = StyleSheet.create({
     outlineWidth: TILE.border,
     outlineColor: colors.night,
   },
+  wide: { outlineWidth: BORDER },
 });
