@@ -313,3 +313,25 @@ describe("sending the held lessons", () => {
     );
   });
 });
+
+describe("an account that is deleted", () => {
+  it("leaves none of its own lessons on the phone, in any pack, and every other one there", async () => {
+    const storage = phone();
+    const web = server();
+    const app = open(storage, web);
+
+    web.offline = true;
+    storage.kept.set(lessonsDoneKey(PACK), '{"food":[3]}');
+    await app.finish("a", 1);
+    await app.finish("a", 1, "es-en");
+    await app.finish("b", 2);
+    await app.lessons.forget(app.client, "a");
+
+    assert.deepEqual(
+      new Set(storage.kept.keys()),
+      new Set([lessonsDoneKey(PACK), lessonsDoneKey(PACK, "b")]),
+    );
+    assert.deepEqual(held(storage, null), { food: [3] });
+    assert.deepEqual(held(storage, "b"), { food: [2] });
+  });
+});

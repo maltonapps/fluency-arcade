@@ -9,6 +9,7 @@ import {
 } from "@fluency-arcade/core/features/lessons/lessonsDone";
 import type { LessonsSend } from "@fluency-arcade/core/features/lessons/lessonsJson";
 import { lessonsAddress } from "@fluency-arcade/core/lib/apiAddresses";
+import { listPacks } from "@fluency-arcade/core/packs/index";
 import type { Topic } from "@fluency-arcade/core/packs/topics";
 import {
   MutationObserver,
@@ -157,6 +158,14 @@ export function heldLessons(storage: LessonStorage, call: Call) {
   return {
     query,
     send,
+    /** Removes a deleted account's own lessons from the device, in every pack: nobody can sign in to send them. */
+    forget: async (client: QueryClient, account: string) => {
+      const own = listPacks().map(({ id }) => lessonsDoneKey(id, account));
+
+      await Promise.all(
+        own.map((key) => edit(client, { key, change: () => ({}) })),
+      );
+    },
     /** Counts a lesson as done for the account that did it, then sends it. */
     finish: async (
       client: QueryClient,

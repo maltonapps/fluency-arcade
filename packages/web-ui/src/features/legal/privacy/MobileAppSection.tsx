@@ -32,10 +32,12 @@ export function MobileAppSection() {
           A word lesson you finish is kept in the app storage only until it is
           added to your account; one that could not be sent stays there, under
           your account&apos;s id, until you open LESSONS or finish a lesson
-          signed in to that account again. Deleting the app removes all of this,
-          except that iPhone may keep Keychain items after an app is deleted;
-          the session stops working within a week of the last time you opened
-          the app.
+          signed in to that account again, or until you delete the account in
+          the app. Lessons an older version of the app kept have no id: they are
+          added to the next account that opens LESSONS or finishes a lesson on
+          the device. Deleting the app removes all of this, except that iPhone
+          may keep Keychain items after an app is deleted; the session stops
+          working within a week of the last time you opened the app.
         </li>
         <li>
           <strong>Speech:</strong> when the app says a word aloud (in Listening,
