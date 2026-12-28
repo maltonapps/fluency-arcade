@@ -304,7 +304,52 @@ test("TRIPS YOU UP's PLAY opens Wordbies in the weak way's direction", async ({
   );
 });
 
-test("Wordbies ignores an unknown ?difficulty= and plays a known one, as TRIPS YOU UP's TYPING links it, both dropped from the address", async ({
+test("TRIPS YOU UP names TYPING when typed trails picked on the same words, and PLAY puts Wordbies on NORMAL, which types", async ({
+  page,
+  signedIn,
+}) => {
+  const words = WORDS.slice(0, 10);
+
+  // Half right typed, all right picked from four.
+  await seedHistory(signedIn.id, [
+    {
+      daysAgo: 1,
+      answerBy: "type",
+      rounds: words.map((w, i) => (i % 2 ? wrong(w) : right(w))),
+    },
+    { daysAgo: 1, minigameId: "multiple-choice", rounds: words.map(right) },
+  ]);
+  await openProgress(page);
+  await page.evaluate(
+    ([key]) => localStorage.setItem(key, "easy"),
+    [DIFFICULTY_KEY],
+  );
+
+  const part = spots(page).getByRole("group", {
+    name: en.wordbook.focus.tripsTitle,
+  });
+  const name = en.wordbook.focus.ways.typing;
+
+  await expect(part).toContainText(name.toUpperCase());
+  await expect(part).toContainText(
+    t("wordbook.focus.tripsTyping", { right: 50, rest: 100 }),
+  );
+
+  const play = part.getByRole("link", {
+    name: t("wordbook.focus.tripsPlayAria.wordbies", {
+      name: name.toLowerCase(),
+    }),
+  });
+
+  await expectHydrated(play);
+  await play.click();
+  await expect(page).toHaveURL(/\/arcade\/wordbies$/);
+  await expect(chip(page, en.difficulty.label)).toHaveAccessibleName(
+    chipName(en.difficulty.label, en.difficulty.names.normal),
+  );
+});
+
+test("Wordbies ignores an unknown ?difficulty= and drops it from the address", async ({
   page,
 }) => {
   await page.goto("/arcade/wordbies");
@@ -316,12 +361,6 @@ test("Wordbies ignores an unknown ?difficulty= and plays a known one, as TRIPS Y
   await expect(page).toHaveURL(/\/arcade\/wordbies$/);
   await expect(chip(page, en.difficulty.label)).toHaveAccessibleName(
     chipName(en.difficulty.label, en.difficulty.names.easy),
-  );
-
-  await page.goto("/arcade/wordbies?difficulty=normal");
-  await expect(page).toHaveURL(/\/arcade\/wordbies$/);
-  await expect(chip(page, en.difficulty.label)).toHaveAccessibleName(
-    chipName(en.difficulty.label, en.difficulty.names.normal),
   );
 });
 
