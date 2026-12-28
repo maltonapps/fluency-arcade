@@ -49,8 +49,15 @@ export function GuestPrompt({ onSignIn }: { onSignIn: () => void }) {
 /**
  * The load-failed line and RETRY. When it replaces a page whose arrow had
  * focus, that arrow is gone and focus falls to the page; RETRY takes it.
+ * `retrying` dims RETRY, which keeps the focus, while the page is read again.
  */
-export function LoadFailed({ onRetry }: { onRetry: () => void }) {
+export function LoadFailed({
+  onRetry,
+  retrying = false,
+}: {
+  onRetry: () => void;
+  retrying?: boolean;
+}) {
   const t = useTranslations();
 
   const retryRef = useRef<HTMLButtonElement>(null);
@@ -66,7 +73,12 @@ export function LoadFailed({ onRetry }: { onRetry: () => void }) {
       <ErrorStik />
       <p className={m.messageText}>{t("wordbook.loadFailed")}</p>
       <div className={m.messageActions}>
-        <Button ref={retryRef} className={m.plain} onClick={onRetry}>
+        <Button
+          ref={retryRef}
+          className={m.plain}
+          aria-disabled={retrying || undefined}
+          onClick={retrying ? undefined : onRetry}
+        >
           {t("wordbook.retry")}
         </Button>
       </div>

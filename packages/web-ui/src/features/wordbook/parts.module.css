@@ -65,6 +65,11 @@
   border: var(--border);
 }
 
+.plain[aria-disabled="true"] {
+  cursor: default;
+  opacity: 0.6;
+}
+
 .gold {
   --focus-shadow: 4px;
 
