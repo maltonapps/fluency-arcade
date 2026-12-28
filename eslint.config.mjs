@@ -176,6 +176,7 @@ const TYPED = [
   "src/**/*.{ts,tsx,mts}",
   "scripts/**/*.{ts,mts}",
   "e2e/**/*.ts",
+  "tests/**/*.mts",
   "playwright*.config.ts",
 ];
 
