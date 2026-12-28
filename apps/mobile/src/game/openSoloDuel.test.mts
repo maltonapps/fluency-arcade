@@ -54,6 +54,29 @@ function answered(itemId: string, missed: string[] | null) {
   });
 }
 
+describe("a daily training's set", () => {
+  it("costs no heart for a wrong answer, and ends once each of its words is asked", () => {
+    const play = (state: DuelState, itemId: string, at: number) =>
+      duelReducer(
+        duelReducer(state, { type: "start", round: roundOf(itemId), at }),
+        { type: "resolve", loser: "you", reason: "wrong", at: at + 1 },
+      );
+    const opened = openSoloDuel(pack, multipleChoiceRules, opts, {
+      practice: false,
+      daily: null,
+      story: null,
+      training: [met],
+    });
+    const over = duelReducer(
+      play(duelReducer(opened, { type: "countdown" }), met, 0),
+      { type: "next", round: roundOf(met), at: 2 },
+    );
+
+    assert.equal(over.phase, "gameOver");
+    assert.equal(over.hearts.you, over.maxHearts);
+  });
+});
+
 describe("a practice duel's COMEBACK", () => {
   it("shows for a word the account last missed", () => {
     assert.equal(answered(met, [met]).outcome?.comeback, true);

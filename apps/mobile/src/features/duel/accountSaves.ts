@@ -39,16 +39,18 @@ import { api } from "@/features/account/api";
 import { dailyQuery } from "@/features/daily/dailyStatus";
 import { storyQuery } from "@/features/story/storyQueries";
 import { studyShelfKey } from "@/features/study/studyShelfKey";
+import { trainingKey } from "@/features/training/trainingQueries";
 
 import { readDuelReadsAgain } from "./duelReads";
 import { runSave } from "./runSave";
 
-/** Which account's game this is: the pack, the minigame, the direction it asked in, for a daily challenge the UTC day of its set, and for Dance-off how its difficulty has it answered. */
+/** Which account's game this is: the pack, the minigame, the direction it asked in, for a daily challenge the UTC day of its set, for a daily training's set that training's day and the set's place in it, and for Dance-off how its difficulty has it answered. */
 export type DuelMeta = {
   packId: string;
   minigameId: MinigameId;
   direction: Direction | null;
   daily?: { day: string };
+  training?: { day: string; set: number };
   answerBy?: AnswerBy;
 };
 
@@ -149,8 +151,8 @@ type GameSave = {
     | null;
 };
 
-/** Which game a save is of, and what else it moves: a daily challenge's streak, a story's cleared scenes. */
-type SaveMeta = Pick<DuelMeta, "packId" | "daily"> & {
+/** Which game a save is of, and what else it moves: a daily challenge's streak, a training's sets, a story's cleared scenes. */
+type SaveMeta = Pick<DuelMeta, "packId" | "daily" | "training"> & {
   minigameId: string;
   story?: true;
 };
@@ -250,6 +252,13 @@ const toSave = (
   send: () => sendGame(queryClient, meta, game),
   after: async (saved) => {
     if (saved) {
+      if (meta.training) {
+        // The hub's card and the start screen: nothing waits for them.
+        void queryClient.invalidateQueries({
+          queryKey: trainingKey(meta.packId),
+        });
+      }
+
       await readAgain(queryClient, meta.packId);
     }
   },
