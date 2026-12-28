@@ -121,13 +121,13 @@ test("the level check by keyboard, from the first screen to the hub: bands, numb
   await expect(button(page, en.levelCheck.continue)).toBeFocused();
   await page.keyboard.press("Enter");
 
-  // 2 picks the second topic; Enter checks it, though the first has the focus.
+  // 5 picks the fifth topic; Enter checks it, though the first has the focus.
   const food = button(page, en.topics.names.food);
   const travel = button(page, en.topics.names.travel);
 
   await expect(food).toBeFocused();
   await expect(button(page, en.levelCheck.check)).toBeDisabled();
-  await page.keyboard.press("2");
+  await page.keyboard.press("5");
   await expect(travel).toHaveAttribute("aria-pressed", "true");
   await expect(food).toHaveAttribute("aria-pressed", "false");
   await page.keyboard.press("Enter");
