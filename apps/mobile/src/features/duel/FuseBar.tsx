@@ -1,12 +1,18 @@
 import { FUSE_SEGMENTS } from "@fluency-arcade/core/config/game";
 import { fuseSegmentOn } from "@fluency-arcade/core/game/roundClock";
-import { StyleSheet, View } from "react-native";
+import { type StyleProp, StyleSheet, View, type ViewStyle } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { colors } from "@/theme/theme";
 
 /** The fuse under the prompt. It burns in from both ends toward the middle. */
-export function FuseBar({ lit }: { lit: number }) {
+export function FuseBar({
+  lit,
+  style,
+}: {
+  lit: number;
+  style?: StyleProp<ViewStyle>;
+}) {
   const t = useTranslations();
 
   return (
@@ -15,7 +21,7 @@ export function FuseBar({ lit }: { lit: number }) {
       accessibilityRole="progressbar"
       accessibilityLabel={t("timeLeftAria")}
       accessibilityValue={{ min: 0, max: FUSE_SEGMENTS, now: lit }}
-      style={styles.fuse}
+      style={[styles.fuse, style]}
     >
       {/* Index keys: the segments are fixed while shown. */}
       {Array.from({ length: FUSE_SEGMENTS }, (_, i) => (

@@ -41,6 +41,7 @@ import { storyQuery } from "@/features/story/storyQueries";
 import { studyShelfKey } from "@/features/study/studyShelfKey";
 
 import { readDuelReadsAgain } from "./duelReads";
+import { runSave } from "./runSave";
 
 /** Which account's game this is: the pack, the minigame, the direction it asked in, for a daily challenge the UTC day of its set, and for Dance-off how its difficulty has it answered. */
 export type DuelMeta = {
@@ -338,6 +339,24 @@ export const wordbiesToSave = (
       offerBest: wordbiesOffersBest(state),
       record: wordbiesRecord(randomUUID(), packId, direction, state, endedAt),
     },
+  );
+
+/**
+ * The account's finished or abandoned arcade run that plays by the duel's
+ * rules but isn't a minigame (Road signs, #1452): `recordOf` makes its
+ * record for word history, and its score goes as the best under the game's own id (`gameId`)
+ * when it may be one.
+ */
+export const runToSave = (
+  queryClient: QueryClient,
+  { packId, gameId }: { packId: string; gameId: string },
+  state: DuelState,
+  recordOf: (id: string) => ReturnType<typeof duelRecordOf>,
+) =>
+  toSave(
+    queryClient,
+    { packId, minigameId: gameId },
+    runSave(state, recordOf(randomUUID())),
   );
 
 /**

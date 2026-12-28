@@ -65,6 +65,7 @@ export function RaceGameOver({
           newBest: state.newBest,
           save: state.save,
         }}
+        from="typing-race"
         pack={pack}
         onStart={onStart}
         onRetrySave={onRetrySave}

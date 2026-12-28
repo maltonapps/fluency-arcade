@@ -541,6 +541,14 @@ export const ko = {
     hearAgain: "다시 듣기",
     choicesAria: "뜻을 고르세요",
   },
+  training: {
+    pageTitle: "훈련",
+    title: "훈련",
+    locked: "잠김",
+    done: "훈련 완료",
+    ofRight: "/ {n, number}개 정답",
+    rightAtLast: "드디어 맞힘",
+  },
   coach: {
     guest: "로그인하면 기록을 남겨 둘게요.",
     signIn: "로그인",

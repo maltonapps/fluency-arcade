@@ -77,6 +77,7 @@ export function TicketOfficeScreen({
             <ClosedOffice state={state} />
             <GameOverPanel
               state={state}
+              from="numbers"
               pack={pack}
               onStart={start}
               onRetrySave={retry}

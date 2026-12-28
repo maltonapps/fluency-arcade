@@ -40,6 +40,8 @@ export function duelRecordOf(
     minigameId: MinigameId | StoryGameId;
     direction: Direction | null;
     daily?: { day: string };
+    /** The set of a daily training it plays (#1436). */
+    training?: { day: string; set: number };
     /** How the run was answered, for a game with more than one way (Wordbies, Dance-off). */
     answerBy?: AnswerBy;
   },

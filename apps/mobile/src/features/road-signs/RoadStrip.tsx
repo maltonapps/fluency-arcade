@@ -1,0 +1,29 @@
+import { PixelRatio, useWindowDimensions, View } from "react-native";
+
+import { useTablet } from "@/lib/useTablet";
+
+import { Rider } from "./Rider";
+import { RoadArt } from "./RoadArt";
+import { wholePixels } from "./roadLayout";
+import { DECORATION, SCENE_BOX, useSceneSize } from "./sceneBox";
+
+/** Game over's strip over the result: the road standing still, Stik's scooter parked on it. */
+export function RoadStrip() {
+  const tablet = useTablet();
+  const { width: screen } = useWindowDimensions();
+  const { size, onLayout } = useSceneSize();
+  // Drawn from the first frame, so game over never opens on an empty sky.
+  const width = size?.width ?? screen;
+  const art = wholePixels(tablet ? 3 : 2, PixelRatio.get());
+
+  return (
+    <View
+      {...DECORATION}
+      style={[SCENE_BOX, { height: tablet ? 192 : 128 }]}
+      onLayout={onLayout}
+    >
+      <RoadArt width={width} art={art} loopMs={0} still sky={false} />
+      <Rider ride="parked" fxKey={0} width={width} art={art} />
+    </View>
+  );
+}

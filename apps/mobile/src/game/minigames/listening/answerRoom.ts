@@ -1,12 +1,9 @@
 /**
- * How Dance-off's answers fit under the floor (#1251): the strip's room,
- * the limits of the type size the four meanings share, and the step its sentence box and
+ * How Dance-off's answers fit under the floor (#1251): the strip's room
+ * and the step its sentence box and
  * tiles are drawn at (#1306). Plain values and functions
  * with no React; loadable by `node --test`.
  */
-
-/** The type size the four meanings share at its largest, and the smallest it shrinks to (`pickFont`). */
-export const PICK_FONT = { most: 20, least: 9 } as const;
 
 /** The strip's room at the sides: a shadow's, so the longest sentence's tiles fit two rows on a 320dp phone (#1306). */
 export const STRIP_PAD = 4;

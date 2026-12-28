@@ -10,6 +10,7 @@ import {
   type StoryDifficulty,
   storyRound,
 } from "@fluency-arcade/core/features/story/storyRounds";
+import { trainingDraw } from "@fluency-arcade/core/features/training/trainingDraw";
 import { keepOnly } from "@fluency-arcade/core/features/wordbook/wordbookFilter";
 import { answered } from "@fluency-arcade/core/game/answer";
 import {
@@ -56,6 +57,13 @@ export interface StoryRun {
   difficulty: StoryDifficulty;
 }
 
+/** The set of a daily training a duel plays (#1436): the training's UTC day, the set's place in it and its words. */
+export interface TrainingRun {
+  day: string;
+  set: number;
+  itemIds: string[];
+}
+
 /**
  * Solo duel controller: wires the pure reducer to timers, the CPU rival, best
  * scores and word history (accounts only).
@@ -72,6 +80,10 @@ export interface StoryRun {
  * A story game (#594) plays its scene's YOU lines in order, as the minigame
  * that `minigame` names, and ends after the last or out of hearts; it keeps
  * no best score, and is kept as a story duel of its scene (accounts only).
+ *
+ * A training's set (#1436, accounts only) asks each of its words once, with
+ * no hearts, and ends after the last; it keeps no best score, and its rounds
+ * go into word history and finish the set.
  */
 export function useDuel(
   pack: LanguagePack,
@@ -82,10 +94,12 @@ export function useDuel(
   practice: readonly string[] | null = null,
   daily: DailyRun | null = null,
   story: StoryRun | null = null,
+  training: TrainingRun | null = null,
 ) {
   const practising = practice != null;
-  // Neither keeps a best score.
-  const noBest = practising || daily != null || story != null;
+  // None of these keeps a best score.
+  const noBest =
+    practising || daily != null || story != null || training != null;
   // Opens on the ready screen; START runs the countdown, then the first round.
   const [state, dispatch] = useReducer(duelReducer, undefined, () => ({
     ...initialDuel(
@@ -96,6 +110,7 @@ export function useDuel(
         practice: practising,
         dailyTotal: daily && dailyItems(pack, daily.day).length,
         storyLines: story && youLines(story.scene).length,
+        training: training?.itemIds,
         minigame: minigame.id,
       },
     ),
@@ -226,6 +241,9 @@ export function useDuel(
             minigameId: minigame.id,
             direction: minigame.usesDirection ? opts.direction : null,
             daily: daily ?? undefined,
+            training: training
+              ? { day: training.day, set: training.set }
+              : undefined,
             answerBy: opts.answerBy,
           },
           duel,
@@ -286,6 +304,10 @@ export function useDuel(
 
     if (story) {
       return startStoryDraw(pack, story.scene, story.difficulty);
+    }
+
+    if (training) {
+      return trainingDraw(pack, minigame, opts, training.itemIds);
     }
 
     const missed = stateRef.current.lastMissed ?? loadedMissedRef.current;

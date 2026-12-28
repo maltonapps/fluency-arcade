@@ -1,6 +1,6 @@
 /**
  * Unit tests for the app's minigames: which an ARCADE card can open (all
- * four, Listening and Ticket office only where the device can say the
+ * of them, Listening and Ticket office only where the device can say the
  * language), and that
  * the practice games stay playable from the Wordbook and the daily.
  *
@@ -9,10 +9,12 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
+import { ARCADE_GAMES } from "@fluency-arcade/core/features/arcade/arcadeGames";
 import type { Difficulty } from "@fluency-arcade/core/game/types";
 import { loadPack } from "@fluency-arcade/core/packs/index";
 
 import {
+  APP_ARCADE_GAMES,
   arcadeCardOff,
   MINIGAME_RULES,
   minigamesFor,
@@ -20,14 +22,27 @@ import {
 
 const pack = await loadPack("es-en");
 
-describe("arcadeCardOff", () => {
-  it("lights every card where the device speaks the language", () => {
-    for (const game of [
+describe("APP_ARCADE_GAMES", () => {
+  it("lists the app's games in the website's order, Road signs last (#1452)", () => {
+    assert.deepEqual(APP_ARCADE_GAMES, [
       "wordbies",
       "typing-race",
       "listening",
       "numbers",
-    ] as const) {
+      "road-signs",
+    ]);
+    assert.deepEqual(
+      ARCADE_GAMES.filter((game) =>
+        APP_ARCADE_GAMES.some((known) => known === game),
+      ),
+      APP_ARCADE_GAMES,
+    );
+  });
+});
+
+describe("arcadeCardOff", () => {
+  it("lights every card where the device speaks the language", () => {
+    for (const game of APP_ARCADE_GAMES) {
       assert.equal(arcadeCardOff(game, pack, true), false, game);
     }
   });
@@ -36,6 +51,11 @@ describe("arcadeCardOff", () => {
     assert.equal(arcadeCardOff("listening", pack, false), true);
     assert.equal(arcadeCardOff("numbers", pack, false), true);
     assert.equal(arcadeCardOff("typing-race", pack, false), false);
+  });
+
+  it("never dims a game that isn't a minigame: it plays any pack's words, voice or not", () => {
+    assert.equal(arcadeCardOff("wordbies", pack, false), false);
+    assert.equal(arcadeCardOff("road-signs", pack, false), false);
   });
 
   it("dims a game the pack has no content for", () => {

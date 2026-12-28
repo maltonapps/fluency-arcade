@@ -2969,6 +2969,7 @@ const TITLED_PAGES = [
   "/wordbook/gallery",
   "/account",
   "/premium",
+  "/training",
   "/daily",
   "/privacy",
   "/terms",

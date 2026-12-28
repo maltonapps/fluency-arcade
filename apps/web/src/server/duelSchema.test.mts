@@ -54,3 +54,20 @@ describe("duelSchema's answerBy", () => {
     assert.equal(accepts(1), false);
   });
 });
+
+describe("duelSchema's training", () => {
+  const sent = (training: unknown) =>
+    duelSchema.safeParse({ ...record, training }).success;
+
+  it("accepts a set of a day's training, or none", () => {
+    assert.equal(sent({ day: "2026-12-27", set: 3 }), true);
+    assert.equal(sent(undefined), true);
+  });
+
+  it("refuses a day that isn't one, and a place no training has", () => {
+    assert.equal(sent({ day: "today", set: 0 }), false);
+    assert.equal(sent({ day: "2026-12-27", set: -1 }), false);
+    assert.equal(sent({ day: "2026-12-27", set: 1.5 }), false);
+    assert.equal(sent({ day: "2026-12-27" }), false);
+  });
+});

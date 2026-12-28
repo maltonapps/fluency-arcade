@@ -11,10 +11,10 @@ import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { type DuelMeta, duelToSave, storyToSave } from "./accountSaves";
 
 /**
- * Saves the account's solo game (a duel, a Typing race run or a
- * Wordbies run) once, at game over or when the player leaves
- * it mid-game (ADR 0008), as `toSave` makes it (`duelToSave`, `raceToSave` or
- * `wordbiesToSave`). A game with nothing to keep (`played` false: no round, nor
+ * Saves the account's solo game (a duel, or a Typing race, Wordbies or
+ * Road signs run) once, at game over or when the player leaves
+ * it mid-game (ADR 0008), as `toSave` makes it (`duelToSave`, `raceToSave`,
+ * `wordbiesToSave` or `runToSave`). A game with nothing to keep (`played` false: no round, nor
  * a best to offer) saves nothing. Each step of the save goes to `onStep`, the
  * game's reducer, which keeps what game over says of it.
  */

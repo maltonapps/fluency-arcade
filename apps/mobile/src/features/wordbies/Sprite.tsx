@@ -6,7 +6,7 @@ import {
   type ViewStyle,
 } from "react-native";
 
-import { stepRange } from "@/lib/pixelSteps";
+import { heldRange, stepRange } from "@/lib/pixelSteps";
 import { useSpriteClock } from "@/lib/useSpriteClock";
 
 import wordbieSheet from "../../../assets/brand/wordbies/wordbie.png";
@@ -17,7 +17,9 @@ type Size = { width: number; height: number };
 /**
  * One sprite of a sheet, its frames side by side: frames
  * `first` to `first + frames - 1` play over `ms`, one jump a frame, on a
- * loop or `once` (holding the last), after `delayMs` on the first frame.
+ * loop or `once` (holding the last, then calling `onEnd`), after `delayMs`
+ * on the first frame. `order` plays these frames in turn instead, for a
+ * move that repeats one (Road signs' wheelie). A new `replay` plays it again.
  * `still` holds the first frame (reduced motion, or a paused run).
  * Decorative: what it shows is said around it.
  */
@@ -27,27 +29,40 @@ export function Sprite({
   sheet,
   first = 0,
   frames,
+  order,
   ms,
   once = false,
   delayMs = 0,
   still = false,
+  replay,
+  onEnd,
   style,
 }: {
   source: ImageSourcePropType;
   frame: Size;
   sheet: Size;
   first?: number;
-  frames: number;
   ms: number;
   once?: boolean;
   delayMs?: number;
   still?: boolean;
+  replay?: number | string;
+  onEnd?: () => void;
   style?: StyleProp<ViewStyle>;
-}) {
-  const progress = useSpriteClock({ ms, still, once, delayMs });
+} & (
+  | { frames: number; order?: never }
+  | { order: readonly number[]; frames?: never }
+)) {
+  const progress = useSpriteClock({ ms, still, once, delayMs, replay, onEnd });
 
   const translateX = progress.interpolate(
-    stepRange(frames, -first * frame.width, -(first + frames) * frame.width),
+    order
+      ? heldRange(order.map((cell) => -cell * frame.width))
+      : stepRange(
+          frames,
+          -first * frame.width,
+          -(first + frames) * frame.width,
+        ),
   );
 
   return (
