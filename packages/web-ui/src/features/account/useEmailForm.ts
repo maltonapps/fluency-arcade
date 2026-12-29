@@ -5,8 +5,9 @@ import {
 } from "@fluency-arcade/core/features/account/emailPanel";
 import { useActionState } from "react";
 
-import { emailRequest, field } from "./emailAuth";
-import type { ResetReturn } from "./resetReturn";
+import type { SignInReturns } from "./accountSite.ts";
+import { emailRequest, field } from "./emailAuth.ts";
+import type { ResetReturn } from "./resetReturn.ts";
 
 /**
  * The email form's state and what refills its fields (React resets a form
@@ -28,6 +29,7 @@ export type EmailFormState = {
  */
 export function useEmailForm(
   reset: ResetReturn | null,
+  returns: () => SignInReturns,
   onSignedIn: () => Promise<void>,
 ) {
   return useActionState(
@@ -46,7 +48,12 @@ export function useEmailForm(
         };
       }
 
-      const panel = await emailRequest(mode, form, reset?.token ?? null);
+      const panel = await emailRequest(
+        mode,
+        form,
+        reset?.token ?? null,
+        returns(),
+      );
 
       if (mode === "signIn" && panel.notice === null) {
         await onSignedIn();

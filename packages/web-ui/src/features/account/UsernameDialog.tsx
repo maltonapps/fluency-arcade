@@ -1,13 +1,13 @@
 "use client";
 
 import { USERNAME } from "@fluency-arcade/core/config/game";
-import { useTranslations } from "next-intl";
+import type { UsernameFailure } from "@fluency-arcade/core/features/account/usernameFailure";
 import { useId, useRef } from "react";
+import { useTranslations } from "use-intl";
 
-import { Button } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
-import { Dialog } from "@fluency-arcade/web-ui/components/ui/Dialog.tsx";
-
-import { useUsernameSave } from "./useUsernameSave";
+import { Button } from "../../components/ui/Button.tsx";
+import { Dialog } from "../../components/ui/Dialog.tsx";
+import { useUsernameSave } from "./useUsernameSave.ts";
 
 import a from "./account.module.css";
 
@@ -19,16 +19,23 @@ import a from "./account.module.css";
  */
 export function UsernameDialog({
   username,
+  changeUsername,
   onClose,
 }: {
   username: string;
+  /** Null once saved, which the page shows at once; else why not. */
+  changeUsername: (input: unknown) => Promise<UsernameFailure | null>;
   onClose: () => void;
 }) {
   const t = useTranslations();
 
   const field = useRef<HTMLInputElement>(null);
   const problemId = useId();
-  const [{ failure, tried }, save, saving] = useUsernameSave(username, onClose);
+  const [{ failure, tried }, save, saving] = useUsernameSave(
+    username,
+    changeUsername,
+    onClose,
+  );
 
   return (
     <Dialog

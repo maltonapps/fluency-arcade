@@ -4,8 +4,9 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
+import { FlameIcon } from "@fluency-arcade/web-ui/components/icons/FlameIcon.tsx";
+
 import { EscapeBack } from "../../components/EscapeBack";
-import { FlameIcon } from "../../components/icons/FlameIcon";
 import { TopBar } from "../../components/TopBar";
 
 import n from "../../components/nav.module.css";

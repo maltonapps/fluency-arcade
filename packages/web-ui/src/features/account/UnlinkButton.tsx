@@ -1,8 +1,8 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useTranslations } from "use-intl";
 
-import { Button } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
+import { Button } from "../../components/ui/Button.tsx";
 
 import p from "./accountPage.module.css";
 

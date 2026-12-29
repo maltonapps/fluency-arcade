@@ -9,8 +9,7 @@ import { offeredTopics } from "@fluency-arcade/core/game/minigames/shared/topicW
 import { useRouter, useSearchParams } from "next/navigation";
 import { type MouseEvent, useOptimistic, useState, useTransition } from "react";
 
-import { writeMemory } from "@/features/wordbook/wordbookMemory";
-
+import { writeMemory } from "@fluency-arcade/web-ui/features/wordbook/wordbookMemory.ts";
 import type { WordbookNav } from "@fluency-arcade/web-ui/features/wordbook/wordbookNav.ts";
 import {
   placeLinks,

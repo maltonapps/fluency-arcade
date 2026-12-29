@@ -1,8 +1,7 @@
 import type { ComponentProps } from "react";
 
-import { Button } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
-
-import { AccountInitial } from "./AccountInitial";
+import { Button } from "../../components/ui/Button.tsx";
+import { AccountInitial } from "./AccountInitial.tsx";
 
 import a from "./account.module.css";
 

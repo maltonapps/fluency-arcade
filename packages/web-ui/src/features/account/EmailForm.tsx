@@ -4,13 +4,12 @@ import {
   type EmailMode,
   isProblem,
 } from "@fluency-arcade/core/features/account/emailPanel";
-import { useTranslations } from "next-intl";
 import type { ComponentProps, RefObject } from "react";
 import { useFormStatus } from "react-dom";
+import { useTranslations } from "use-intl";
 
-import { Button } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
-
-import type { EmailFormState } from "./useEmailForm";
+import { Button } from "../../components/ui/Button.tsx";
+import type { EmailFormState } from "./useEmailForm.ts";
 
 import a from "./account.module.css";
 

@@ -1,24 +1,22 @@
 "use client";
 
+import type { FreshSessionFailure } from "@fluency-arcade/core/features/account/freshSession";
 import {
   canUnlink,
   type ProviderId,
   type SignInMethod,
 } from "@fluency-arcade/core/features/account/providers";
-import { useTranslations } from "next-intl";
 import { useId } from "react";
+import { useTranslations } from "use-intl";
 
-import type { LinkResult } from "@/features/account/useAccount";
-
-import { Button } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
-import type { Translator } from "@fluency-arcade/web-ui/i18n/translator.ts";
-
-import { ProviderMark } from "../../components/icons/ProviderMark";
-import { useScreenAccount } from "../../components/ScreenAccount";
-import { EmailMethodRow } from "./EmailMethodRow";
-import { LinkedTick } from "./LinkedTick";
-import { UnlinkButton } from "./UnlinkButton";
-import { type UnlinkFailed, useMethodActions } from "./useMethodActions";
+import { ProviderMark } from "../../components/icons/ProviderMark.tsx";
+import type { Translator } from "../../i18n/translator.ts";
+import { EmailMethodRow } from "./EmailMethodRow.tsx";
+import { LinkButton } from "./LinkButton.tsx";
+import { LinkedTick } from "./LinkedTick.tsx";
+import { UnlinkButton } from "./UnlinkButton.tsx";
+import type { LinkResult } from "./useLink.ts";
+import { type UnlinkFailed, useMethodActions } from "./useMethodActions.ts";
 
 import a from "./account.module.css";
 import p from "./accountPage.module.css";
@@ -63,20 +61,28 @@ function failureLine(
 export function SignInMethods({
   linked,
   email,
+  providers,
   linkResult,
   onLink,
+  onUnlink,
 }: {
   /** The account's linked sign-in methods, from the session. */
   linked: SignInMethod[];
   /** The account's email, shown on EMAIL. */
   email: string;
+  /** The providers a player can link. */
+  providers: readonly ProviderId[];
   linkResult: LinkResult | null;
   onLink: (provider: ProviderId) => Promise<boolean>;
+  /** Null once unlinked, which the page shows at once; else why not. */
+  onUnlink: (method: SignInMethod) => Promise<FreshSessionFailure | null>;
 }) {
   const t = useTranslations();
-  const { shownProviders } = useScreenAccount();
 
-  const { busy, unlinkFailed, link, unlink } = useMethodActions(onLink);
+  const { busy, unlinkFailed, link, unlink } = useMethodActions(
+    onLink,
+    onUnlink,
+  );
   const headingId = useId();
 
   const failure = failureLine(t, unlinkFailed, linkResult);
@@ -87,7 +93,7 @@ export function SignInMethods({
         {t("account.signInMethods")}
       </h2>
       <ul className={p.methods}>
-        {shownProviders.map((provider) => {
+        {providers.map((provider) => {
           const providerName = t(`account.providers.${provider}`);
           const isLinked = linked.includes(provider);
 
@@ -110,17 +116,12 @@ export function SignInMethods({
                 />
               )}
               {!isLinked && (
-                <Button
-                  className={a.linkButton}
+                <LinkButton
+                  name={providerName}
+                  busy={busy === provider}
                   disabled={busy != null}
-                  aria-busy={busy === provider || undefined}
-                  aria-label={t("account.linkAria", {
-                    provider: providerName,
-                  })}
                   onClick={() => void link(provider)}
-                >
-                  {t("account.link")}
-                </Button>
+                />
               )}
             </li>
           );

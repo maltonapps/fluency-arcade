@@ -6,10 +6,7 @@ import {
 } from "@fluency-arcade/core/features/wordbook/wordbookFilter";
 import { TOPICS } from "@fluency-arcade/core/packs/topics";
 
-import {
-  inPack,
-  type PackOffer,
-} from "@fluency-arcade/web-ui/features/wordbook/wordbookUrl.ts";
+import { inPack, type PackOffer } from "./wordbookUrl.ts";
 
 /** One key per language pack: the whole Wordbook keeps one search and filters. */
 const keyOf = (packId: string) => `word-duel:wordbook:${packId}`;

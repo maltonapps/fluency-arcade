@@ -1,13 +1,14 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import type { ReactNode } from "react";
+import { useTranslations } from "use-intl";
 
-import { PersonIcon } from "@fluency-arcade/web-ui/components/icons/PersonIcon.tsx";
-import { Button } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
-
-import { Menu, MenuItem } from "../../components/ui/Menu";
-import { LanguageRow, PremiumRow } from "./MenuRows";
-import { SoundMenuRow } from "./SoundMenuRow";
+import { PersonIcon } from "../../components/icons/PersonIcon.tsx";
+import { Button } from "../../components/ui/Button.tsx";
+import { Menu, MenuItem } from "../../components/ui/Menu.tsx";
+import type { MenuSite } from "./accountSite.ts";
+import { LanguageRow } from "./MenuRows.tsx";
+import { SoundMenuRow } from "./SoundMenuRow.tsx";
 
 import a from "./account.module.css";
 
@@ -17,8 +18,13 @@ import a from "./account.module.css";
  * hidden, and SIGN IN sits beside the sound button instead.
  */
 export function GuestMenuButton({
+  site,
+  premium,
   onOpenSignIn,
 }: {
+  site: MenuSite;
+  /** The PREMIUM row, while premium shows. */
+  premium: ReactNode;
   onOpenSignIn: () => void;
 }) {
   const t = useTranslations();
@@ -37,8 +43,8 @@ export function GuestMenuButton({
       }
     >
       <SoundMenuRow />
-      <PremiumRow />
-      <LanguageRow />
+      {premium}
+      <LanguageRow site={site} />
       <MenuItem asChild onSelect={onOpenSignIn}>
         <Button variant="outlined" className={a.menuButton}>
           {t("account.signIn")}

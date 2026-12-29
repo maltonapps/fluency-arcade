@@ -1,17 +1,15 @@
 "use client";
 
-import type { ProviderId } from "@fluency-arcade/core/features/account/providers";
-import Link from "next/link";
-import { useTranslations } from "next-intl";
 import { useRef } from "react";
+import { useTranslations } from "use-intl";
 
-import { Button } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
-import { Dialog } from "@fluency-arcade/web-ui/components/ui/Dialog.tsx";
-
-import { EmailForm } from "./EmailForm";
-import { ProviderButtons } from "./ProviderButtons";
-import type { ResetReturn } from "./resetReturn";
-import { useEmailForm } from "./useEmailForm";
+import { Button } from "../../components/ui/Button.tsx";
+import { Dialog } from "../../components/ui/Dialog.tsx";
+import type { SignInSite } from "./accountSite.ts";
+import { EmailForm } from "./EmailForm.tsx";
+import { ProviderButtons } from "./ProviderButtons.tsx";
+import type { ResetReturn } from "./resetReturn.ts";
+import { useEmailForm } from "./useEmailForm.ts";
 
 import a from "./account.module.css";
 
@@ -23,20 +21,24 @@ import a from "./account.module.css";
  * Focus starts on the first provider, or on the form's first field.
  */
 export function SignInDialog({
+  site,
   reset,
+  refused = false,
   onClose,
-  onSignIn,
   onEmailSignIn,
 }: {
+  site: SignInSite;
   /** The reset link's return, when the panel opened from it. */
   reset: ResetReturn | null;
+  /** The panel opened as a provider, or a confirm link, refused. */
+  refused?: boolean;
   onClose: () => void;
-  onSignIn: (provider: ProviderId) => Promise<boolean>;
-  /** Signed in with email: the page renders again as the account's. */
+  /** Signed in with email: shows the page as the account's, or waits while the browser loads another. */
   onEmailSignIn: () => Promise<void>;
 }) {
   const t = useTranslations();
-  const [form, submit] = useEmailForm(reset, async () => {
+  const { Link } = site;
+  const [form, submit] = useEmailForm(reset, site.returns, async () => {
     await onEmailSignIn();
     onClose();
   });
@@ -61,7 +63,7 @@ export function SignInDialog({
       {withProviders && (
         <>
           <p className={a.body}>{t("account.panelBody")}</p>
-          <ProviderButtons first={first} onSignIn={onSignIn} />
+          <ProviderButtons site={site} first={first} refused={refused} />
           <p className={a.or}>{t("account.email.or")}</p>
         </>
       )}

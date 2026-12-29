@@ -1,12 +1,12 @@
 "use client";
 
 import type { FreshSessionFailure } from "@fluency-arcade/core/features/account/freshSession";
-import { useTranslations } from "next-intl";
 import { useState } from "react";
+import { useTranslations } from "use-intl";
 
-import { Button } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
-import { Dialog } from "@fluency-arcade/web-ui/components/ui/Dialog.tsx";
-import { Stik } from "@fluency-arcade/web-ui/features/coach/Stik.tsx";
+import { Button } from "../../components/ui/Button.tsx";
+import { Dialog } from "../../components/ui/Dialog.tsx";
+import { Stik } from "../coach/Stik.tsx";
 
 import a from "./account.module.css";
 

@@ -1,8 +1,6 @@
 import type { UsernameFailure } from "@fluency-arcade/core/features/account/usernameFailure";
 import { useActionState } from "react";
 
-import { changeUsername } from "@/features/account/server/username";
-
 /** The dialog's form after a save: why it wasn't saved, and the name that was tried. */
 type SaveState = { failure: UsernameFailure | null; tried: string };
 
@@ -11,7 +9,11 @@ type SaveState = { failure: UsernameFailure | null; tried: string };
  * one comes back with the reason, and `tried` refills the field (React resets
  * a form's fields to their default after its action), so the player can fix it.
  */
-export function useUsernameSave(username: string, onSaved: () => void) {
+export function useUsernameSave(
+  username: string,
+  changeUsername: (input: unknown) => Promise<UsernameFailure | null>,
+  onSaved: () => void,
+) {
   return useActionState(
     async (_prev: SaveState, form: FormData): Promise<SaveState> => {
       const typed = form.get("username");

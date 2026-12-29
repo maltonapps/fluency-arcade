@@ -1,20 +1,21 @@
-import Link from "next/link";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "use-intl";
 
-import { BookIcon } from "@fluency-arcade/web-ui/components/icons/BookIcon.tsx";
-
-import { MenuItem } from "../../components/ui/Menu";
+import { BookIcon } from "../../components/icons/BookIcon.tsx";
+import { MenuItem } from "../../components/ui/Menu.tsx";
+import type { SiteLink } from "../progress-page/progressSite.ts";
 
 import a from "../account/account.module.css";
 
 /** The account menu's Wordbook row, with the missed count when there is one. */
 export function WordbookRow({
+  Link,
   missed,
   href,
 }: {
-  /** The missed count, read with the page. */
+  Link: SiteLink;
+  /** The missed count, null for none, or not read yet. */
   missed: number | null;
-  /** Where the row leads (`useWordbookHref`). */
+  /** Where the row leads (`useWordbookMemory`). */
   href: string;
 }) {
   const t = useTranslations();

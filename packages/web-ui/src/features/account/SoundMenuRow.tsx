@@ -1,12 +1,11 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useTranslations } from "use-intl";
 
-import { SpeakerIcon } from "@fluency-arcade/web-ui/components/icons/SpeakerIcon.tsx";
-import { setSoundOn } from "@fluency-arcade/web-ui/features/sound/sound.ts";
-import { useSoundOn } from "@fluency-arcade/web-ui/features/sound/soundSetting.ts";
-
-import { MenuCheckboxItem } from "../../components/ui/Menu";
+import { SpeakerIcon } from "../../components/icons/SpeakerIcon.tsx";
+import { MenuCheckboxItem } from "../../components/ui/Menu.tsx";
+import { setSoundOn } from "../sound/sound.ts";
+import { useSoundOn } from "../sound/soundSetting.ts";
 
 import a from "./account.module.css";
 

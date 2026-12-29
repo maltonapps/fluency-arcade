@@ -3,10 +3,10 @@
 import { DropdownMenu as Radix } from "radix-ui";
 import type { ComponentProps, ReactNode } from "react";
 
-import { usePortalContainer } from "@fluency-arcade/web-ui/components/ui/PortalRoot.tsx";
-import { playPressSound } from "@fluency-arcade/web-ui/features/sound/sound.ts";
+import { playPressSound } from "../../features/sound/sound.ts";
+import { usePortalContainer } from "./PortalRoot.tsx";
 
-import u from "@fluency-arcade/web-ui/components/ui/ui.module.css";
+import u from "./ui.module.css";
 
 /**
  * A button that opens a menu under it. Arrow keys move through the items,

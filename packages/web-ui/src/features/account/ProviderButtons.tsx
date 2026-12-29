@@ -1,14 +1,14 @@
 "use client";
 
 import type { ProviderId } from "@fluency-arcade/core/features/account/providers";
-import { useTranslations } from "next-intl";
 import { type RefObject, useRef, useState } from "react";
+import { useTranslations } from "use-intl";
 
-import { Button } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
-import { useArrowFocus } from "@fluency-arcade/web-ui/lib/useArrowFocus.ts";
-
-import { ProviderMark } from "../../components/icons/ProviderMark";
-import { useScreenAccount } from "../../components/ScreenAccount";
+import { ProviderMark } from "../../components/icons/ProviderMark.tsx";
+import { Button } from "../../components/ui/Button.tsx";
+import { useArrowFocus } from "../../lib/useArrowFocus.ts";
+import { signInWith } from "./accountCalls.ts";
+import type { SignInSite } from "./accountSite.ts";
 
 import a from "./account.module.css";
 
@@ -17,18 +17,20 @@ import a from "./account.module.css";
  * line if sign-in didn't start. ↑ ↓ move along them.
  */
 export function ProviderButtons({
+  site,
   first,
-  onSignIn,
+  refused,
 }: {
+  site: SignInSite;
   /** The first provider's button, which the panel focuses first. */
   first: RefObject<HTMLButtonElement | null>;
-  onSignIn: (provider: ProviderId) => Promise<boolean>;
+  /** The visitor is back from a sign-in that was refused. */
+  refused: boolean;
 }) {
   const t = useTranslations();
-  const { shownProviders: shown } = useScreenAccount();
 
   const [busy, setBusy] = useState<ProviderId | null>(null);
-  const [failed, setFailed] = useState(false);
+  const [failed, setFailed] = useState(refused);
   const providers = useRef<HTMLDivElement>(null);
 
   useArrowFocus(providers);
@@ -40,7 +42,7 @@ export function ProviderButtons({
     let ok: boolean;
 
     try {
-      ok = await onSignIn(provider);
+      ok = await signInWith(provider, site.returns());
     } catch {
       ok = false;
     }
@@ -54,7 +56,7 @@ export function ProviderButtons({
   return (
     <>
       <div ref={providers} className={a.providers}>
-        {shown.map((p, i) => (
+        {site.providers.map((p, i) => (
           <Button
             key={p}
             ref={i === 0 ? first : undefined}

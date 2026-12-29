@@ -4,11 +4,11 @@ import {
   canUnlink,
   type SignInMethod,
 } from "@fluency-arcade/core/features/account/providers";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "use-intl";
 
-import { EmailMark } from "./EmailMark";
-import { LinkedTick } from "./LinkedTick";
-import { UnlinkButton } from "./UnlinkButton";
+import { EmailMark } from "./EmailMark.tsx";
+import { LinkedTick } from "./LinkedTick.tsx";
+import { UnlinkButton } from "./UnlinkButton.tsx";
 
 import a from "./account.module.css";
 import p from "./accountPage.module.css";

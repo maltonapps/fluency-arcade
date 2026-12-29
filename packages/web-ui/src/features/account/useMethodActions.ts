@@ -5,8 +5,6 @@ import type {
 } from "@fluency-arcade/core/features/account/providers";
 import { useState } from "react";
 
-import { unlinkProvider } from "./server/unlink";
-
 /** Why the last unlink didn't happen, and of which method. */
 export type UnlinkFailed = {
   method: SignInMethod;
@@ -20,6 +18,7 @@ export type UnlinkFailed = {
  */
 export function useMethodActions(
   onLink: (provider: ProviderId) => Promise<boolean>,
+  onUnlink: (method: SignInMethod) => Promise<FreshSessionFailure | null>,
 ) {
   // The method being linked or unlinked; one at a time.
   const [busy, setBusy] = useState<SignInMethod | null>(null);
@@ -49,7 +48,7 @@ export function useMethodActions(
 
     try {
       // Unlinked, the page's account is read again without it.
-      failure = await unlinkProvider(method);
+      failure = await onUnlink(method);
     } catch (error) {
       // Offline: the same line as a refused unlink.
       console.error(error);
