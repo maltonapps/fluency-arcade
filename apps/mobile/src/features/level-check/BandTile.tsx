@@ -13,6 +13,7 @@ import { LangText } from "@/components/LangText";
 import { PixelArt } from "@/components/ui/PixelArt";
 import { usePlaySound } from "@/features/sound/usePlaySound";
 import { pressedProps } from "@/lib/ariaProps";
+import { LEAST_FONT } from "@/lib/fitStep";
 import { useNarrow } from "@/lib/useNarrow";
 import { useWide } from "@/lib/WideScreen";
 import { colors, fonts, pixelShadow } from "@/theme/theme";
@@ -41,7 +42,7 @@ const narrowType = (narrow: number) => {
   return { ...NARROW_TYPE, columns, room: 12 };
 };
 
-/** A browser tile's entry: it wraps between its words, and none is split, at a hyphen or in a script without spaces. */
+/** A browser tile's entry: it wraps between its words, and none is split, at a hyphen or in a script without spaces, unless it is too wide at `LEAST_FONT`. */
 function WebWord({
   text,
   lang,
@@ -57,7 +58,10 @@ function WebWord({
       {text.split(" ").map((word, i) => (
         <Fragment key={i}>
           {i > 0 && " "}
-          <LangText t={langText(lang, word)} style={NO_WRAP} />
+          <LangText
+            t={langText(lang, word)}
+            style={font > LEAST_FONT && NO_WRAP}
+          />
         </Fragment>
       ))}
     </Text>
@@ -157,6 +161,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.ink,
   },
   webWord: {
+    maxWidth: "100%",
     fontFamily: fonts.words,
     textAlign: "center",
     color: colors.ink,

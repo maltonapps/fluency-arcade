@@ -1,6 +1,7 @@
 import { wordLetters } from "@fluency-arcade/core/features/level-check/wordLetters";
 import { StyleSheet, useWindowDimensions, type ViewStyle } from "react-native";
 
+import { LEAST_FONT } from "@/lib/fitStep";
 import { useWide } from "@/lib/WideScreen";
 import type { Wide } from "@/lib/wideSize";
 import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
@@ -114,9 +115,9 @@ export const phoneTile = (
 const tileFont = (text: string, width: number, { room, largest }: TileType) =>
   Math.min(largest, (width - room) / (wordLetters(text) * 0.53));
 
-/** `wideFont` for a phone's tile, in a browser. */
+/** `wideFont` for a phone's tile, in a browser, down to `LEAST_FONT`: a word too long for it then breaks. */
 export const narrowFont = (text: string, narrow: number, tile: TileType) =>
-  tileFont(text, phoneTile(narrow, tile), tile);
+  Math.max(LEAST_FONT, tileFont(text, phoneTile(narrow, tile), tile));
 
 /** A desktop tile's type, in one of `columns` in the panel, `room` of its width not the word's: a word too long for its tile shrinks to fit it, as the website's (`.bandTile` in `level.module.css`, #1447). */
 export function wideFont(text: string, wide: Wide, tile: TileType) {

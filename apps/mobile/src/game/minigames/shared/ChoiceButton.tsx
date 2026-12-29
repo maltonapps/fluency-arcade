@@ -105,6 +105,7 @@ export function ChoiceButton({
         readingStyle={readingStyle}
         style={[
           styles.text,
+          inBrowser && styles.webText,
           textStyle,
           barred && styles.barredText,
           mark === "wrong" && styles.struck,
@@ -160,6 +161,8 @@ const styles = StyleSheet.create({
   wideBadge: { top: -9, end: -9, width: 24, height: 24 },
   pressed: { transform: [{ translateX: 2 }, { translateY: 2 }] },
   text: { fontSize: 24, color: colors.ink, textAlign: "center" },
+  // No wider than its button, so a word too long for it breaks.
+  webText: { maxWidth: "100%" },
   // As a disabled ALL GOOD (the web's `.choiceBarred`).
   barred: {
     backgroundColor: colors.line,

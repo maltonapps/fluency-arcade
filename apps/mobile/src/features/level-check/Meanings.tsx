@@ -17,6 +17,7 @@ import { LangText } from "@/components/LangText";
 import { usePlaySound } from "@/features/sound/usePlaySound";
 import { groupProps } from "@/lib/ariaProps";
 import { letterEms } from "@/lib/ems";
+import { LEAST_FONT } from "@/lib/fitStep";
 import { pickFont } from "@/lib/pickFont";
 import { useArrowFocus } from "@/lib/useArrowFocus";
 import { useFirstFocus } from "@/lib/useFirstFocus";
@@ -45,7 +46,7 @@ const narrowFont = (text: string, narrow: number) =>
       height: HEIGHT - 2 * BORDER,
       fontScale: 1,
       most: 19,
-      least: 9,
+      least: LEAST_FONT,
     },
     letterEms,
   );
@@ -117,6 +118,7 @@ function Meaning({
       onPress={onPress}
       style={({ pressed, hovered }) => [
         styles.meaning,
+        narrow !== null && styles.webMeaning,
         wide && styles.wideMeaning,
         wide && hovered && styles.hover,
         pressed && styles.pressed,
@@ -134,7 +136,10 @@ function Meaning({
         adjustsFontSizeToFit
         style={[
           styles.meaningText,
-          narrow !== null && { fontSize: narrowFont(text.text, narrow) },
+          narrow !== null && [
+            styles.webText,
+            { fontSize: narrowFont(text.text, narrow) },
+          ],
           wide && [
             styles.wideMeaningText,
             { fontSize: wideFont(text.text, wide, TYPE) },
@@ -164,6 +169,9 @@ const styles = StyleSheet.create({
     borderColor: colors.ink,
     boxShadow: pixelShadow(4, colors.ink),
   },
+  // As tall as its lines, and no wider than its tile: a word too long for it breaks.
+  webMeaning: { height: "auto", minHeight: HEIGHT },
+  webText: { maxWidth: "100%" },
   // Pressed in: the tile moves onto its shadow.
   pressed: { transform: [{ translateX: 2 }, { translateY: 2 }] },
   wideMeanings: { flexWrap: "nowrap", paddingRight: 0 },

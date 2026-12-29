@@ -14,7 +14,7 @@ import {
 } from "@fluency-arcade/core/packs/index";
 
 import { drawnEms } from "../theme/readWordsFont.mts";
-import { fitStep, fitWords, textEms } from "./fitStep.ts";
+import { fitStep, fitWords, LEAST_FONT, textEms } from "./fitStep.ts";
 
 describe("fitStep", () => {
   it("leaves a text that fits at its full size", () => {
@@ -43,12 +43,12 @@ describe("fitWords", () => {
     assert.equal(fitWords(["choice (selection)"], 24, 147), 24 * 0.6);
   });
 
-  it("shrinks past the last step where a word is wider than its line", () => {
+  it("shrinks past the last step where a word is wider than its line, but never under 11px, where it breaks", () => {
     const word = "Vorstellungsgespräch";
-    const font = fitWords([word], 24, 90);
 
-    assert.ok(font < 12);
-    assert.ok(drawnEms(word) * font <= 90);
+    assert.ok(fitWords([word], 24, 122) < 12);
+    assert.equal(fitWords([word], 24, 90), LEAST_FONT);
+    assert.equal(fitWords(["ちゅうしゃじょう".repeat(2)], 16, 90), LEAST_FONT);
   });
 
   it("lets a script with no spaces wrap instead", () => {

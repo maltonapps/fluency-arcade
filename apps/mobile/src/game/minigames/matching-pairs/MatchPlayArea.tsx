@@ -27,6 +27,7 @@ import { FeedbackBand } from "@/features/duel/FeedbackBand";
 import { FuseBar } from "@/features/duel/FuseBar";
 import type { PlayAreaProps } from "@/game/controlsProps";
 import { letterEms } from "@/lib/ems";
+import { LEAST_FONT } from "@/lib/fitStep";
 import { pickFont } from "@/lib/pickFont";
 import { keyframes } from "@/lib/pixelSteps";
 import { useNarrow } from "@/lib/useNarrow";
@@ -60,7 +61,7 @@ const narrowFont = ({ text, reading }: LangTextValue, narrow: number) =>
       height: WORDS_HEIGHT - (reading ? READING_LINE : 0),
       fontScale: 1,
       most: TEXT,
-      least: 6,
+      least: LEAST_FONT,
     },
     letterEms,
   );
@@ -233,7 +234,10 @@ function MatchTile({
           minimumFontScale={0.6}
           style={[
             styles.text,
-            font !== null && { fontSize: font, lineHeight: font * 1.2 },
+            font !== null && [
+              styles.webText,
+              { fontSize: font, lineHeight: font * 1.2 },
+            ],
             state === "dead" && styles.deadText,
           ]}
         />
@@ -282,5 +286,7 @@ const styles = StyleSheet.create({
     color: colors.ink,
     textAlign: "center",
   },
+  // No wider than its tile, so a word too long for it breaks.
+  webText: { maxWidth: "100%" },
   deadText: { color: colors.muted },
 });
