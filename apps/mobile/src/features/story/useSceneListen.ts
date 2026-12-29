@@ -2,7 +2,7 @@ import { STORY_LISTEN } from "@fluency-arcade/core/config/game";
 import { sceneVoices } from "@fluency-arcade/core/features/sound/voices";
 import { sayingMaxMs } from "@fluency-arcade/core/features/story/scenes";
 import type { LanguageInfo, Scene } from "@fluency-arcade/core/packs/types";
-import { useEffect, useEffectEvent, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 
 import { useDeviceVoices } from "@/game/minigames/listening/useDeviceVoices";
 import { sayLine, stopSpeech } from "@/game/minigames/listening/useSpokenWord";
@@ -24,6 +24,11 @@ export function useSceneListen(scene: Scene, target: LanguageInfo) {
   const voices = useSceneVoices(target);
   const [at, setAt] = useState({ index: 0, playing: true, take: 0 });
   const last = scene.lines.length - 1;
+  const saidTake = useRef(-1);
+  /** Voices a browser lists late say the line again, but not once PAUSE stopped it. */
+  const staysQuiet = useEffectEvent(
+    () => !at.playing && saidTake.current === at.take,
+  );
 
   /** A line has been said: go on to the next while playing. */
   const said = useEffectEvent(() => {
@@ -33,6 +38,12 @@ export function useSceneListen(scene: Scene, target: LanguageInfo) {
   });
 
   useEffect(() => {
+    if (staysQuiet()) {
+      return;
+    }
+
+    saidTake.current = at.take;
+
     const line = scene.lines[at.index];
     let live = true;
     let gap: ReturnType<typeof setTimeout> | undefined;

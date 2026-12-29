@@ -3,7 +3,9 @@ import type { LanguageInfo } from "@fluency-arcade/core/packs/types";
 import { Pressable, StyleSheet } from "react-native";
 import { useTranslations } from "use-intl";
 
+import { SAY_SIDE } from "@/features/duel/usePromptType";
 import { Speaker } from "@/features/sound/Speaker";
+import { useWide } from "@/lib/WideScreen";
 import { BORDER, colors } from "@/theme/theme";
 
 import { useSayItems } from "./useSayItems";
@@ -23,6 +25,7 @@ export function DailySay({
   target: LanguageInfo;
 }) {
   const t = useTranslations();
+  const wide = useWide();
   const { saying, canSay, sayOne } = useSayItems(
     [{ id: round.promptId, target: round.prompt.text }],
     target,
@@ -33,17 +36,25 @@ export function DailySay({
   }
 
   const lit = saying != null;
+  // One size at every step, as the website's.
+  const side = wide && SAY_SIDE / wide.s;
 
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={t("daily.hearAgain")}
       onPress={() => sayOne(round.promptId)}
-      style={({ pressed }) => [styles.say, (lit || pressed) && styles.lit]}
+      style={({ pressed, hovered }) => [
+        styles.say,
+        side !== null && { width: side, height: side },
+        hovered && styles.hovered,
+        (lit || pressed) && styles.lit,
+      ]}
     >
       <Speaker
         on
         color={colors.ink}
+        px={wide ? 2 / wide.s : undefined}
         waveColor={lit ? colors.ink : colors.accent}
       />
     </Pressable>
@@ -60,5 +71,6 @@ const styles = StyleSheet.create({
     borderWidth: BORDER,
     borderColor: colors.ink,
   },
+  hovered: { backgroundColor: colors.track },
   lit: { backgroundColor: colors.accent },
 });

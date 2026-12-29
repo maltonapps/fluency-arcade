@@ -56,8 +56,14 @@ export function Hud({
   return (
     <Zoomed>
       <HudRow>
-        {/* A daily challenge and a training have no hearts of yours (round 45, option A). */}
-        {!heartless && (
+        {/* A daily challenge and a training have no hearts of yours (round 45, option A): on a desktop their name stands there. */}
+        {heartless ? (
+          board && (
+            <Text style={[styles.you, board.you]}>
+              {t(daily ? "daily.tag" : "training.title")}
+            </Text>
+          )
+        ) : (
           <>
             {tablet && <Text style={[styles.you, board?.you]}>{t("you")}</Text>}
             <HeartRow
@@ -79,12 +85,11 @@ export function Hud({
         <HudScore state={state} arcade={arcade} combo={combo} />
       </HudRow>
       {!arcade &&
-        !(wide && state.round.board) &&
         (progress ??
           (daily ? (
             <DailyProgress state={state} />
           ) : (
-            <StageProgress state={state} />
+            !(wide && state.round.board) && <StageProgress state={state} />
           )))}
     </Zoomed>
   );

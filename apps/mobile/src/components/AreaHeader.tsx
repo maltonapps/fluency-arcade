@@ -33,15 +33,25 @@ export function BarTitle({
   large: boolean;
 }) {
   const narrow = useScreenSize().width < NARROW_WIDTH;
+  const wide = useWide();
+  // On a narrow window the website's strip stays this size at every step.
+  const px = wide && !large ? 1 / wide.s : null;
 
   return (
     <View
       style={[
         styles.barTitle,
         large && styles.largeTitle,
+        px !== null && {
+          alignSelf: "center",
+          // Whole, on one line: what is beside it gives way.
+          flexShrink: 0,
+          minHeight: 44 * px,
+          paddingHorizontal: 14 * px,
+        },
         {
           backgroundColor: strip,
-          boxShadow: pixelShadow(large ? 6 : 5, shadow),
+          boxShadow: pixelShadow(large ? 6 : 5 * (px ?? 1), shadow),
         },
       ]}
     >
@@ -52,6 +62,7 @@ export function BarTitle({
           styles.barTitleText,
           narrow && styles.barTitleNarrow,
           large && styles.largeTitleText,
+          px !== null && { fontSize: 16 * px, letterSpacing: 3 * px },
         ]}
       >
         {title}
@@ -73,7 +84,8 @@ export function BarTitle({
  * the sound button (the session's card count). The Wordbook's screens have
  * no sound button (`sound`). On a desktop layout it is the website's top bar,
  * with the sound button and the account button in its corner; a lesson's and
- * a flashcard session's have the sound button alone (`account`).
+ * a flashcard session's have the sound button alone (`account`), and so has
+ * the daily's, whose Escape waits for its quiz's end (`escape`).
  */
 export function AreaHeader({
   title,
@@ -86,6 +98,7 @@ export function AreaHeader({
   status,
   sound = true,
   account = true,
+  escape,
 }: {
   title: string;
   strip: string;
@@ -97,6 +110,7 @@ export function AreaHeader({
   status?: ReactNode;
   sound?: boolean;
   account?: boolean;
+  escape?: boolean;
 }) {
   const router = useRouter();
   const wide = useWide();
@@ -109,6 +123,7 @@ export function AreaHeader({
       <View style={[styles.bar, wide && styles.wideBar]}>
         <PageBack
           label={backLabel}
+          escape={escape}
           onPress={onBack ?? (() => goBack(router, back))}
           style={styles.back}
         />

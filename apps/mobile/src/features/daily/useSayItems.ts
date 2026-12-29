@@ -2,7 +2,8 @@ import { voiceFor } from "@fluency-arcade/core/features/sound/voices";
 import { sayingMaxMs } from "@fluency-arcade/core/features/story/scenes";
 import { withoutClarifier } from "@fluency-arcade/core/lib/matching";
 import type { LanguageInfo } from "@fluency-arcade/core/packs/types";
-import { useEffect, useRef, useState } from "react";
+import { useFocusEffect } from "expo-router";
+import { useCallback, useRef, useState } from "react";
 
 import { useDeviceVoices } from "@/game/minigames/listening/useDeviceVoices";
 import { sayLine, stopSpeech } from "@/game/minigames/listening/useSpokenWord";
@@ -16,8 +17,8 @@ import { nextSaid } from "./dailySteps";
  * the last to be said, or for the longest it could take when the device
  * never says so. `saying` is the id of the item being said, null when
  * quiet; `canSay` is false when no voice on the device speaks the language.
- * A new saying cuts off the one going, PLAY ALL's included; unmounting stops
- * it. Speech plays even with the sound button off: the player asked for it.
+ * A new saying cuts off the one going, PLAY ALL's included; leaving the
+ * screen, or opening another over it, stops it. Speech plays even with the sound button off: the player asked for it.
  * Suspends until the device's voices are known.
  */
 export function useSayItems(
@@ -61,14 +62,17 @@ export function useSayItems(
     sayLine(withoutClarifier(item.target), target.code, voice, ended);
   };
 
-  // Leaving the screen, or the round, cuts the saying off.
-  useEffect(
-    () => () => {
-      current.current += 1;
-      clearTimeout(wait.current);
-      void stopSpeech();
-    },
-    [],
+  // Leaving the screen, or opening another over it, or the round's end cuts the saying off.
+  useFocusEffect(
+    useCallback(
+      () => () => {
+        current.current += 1;
+        clearTimeout(wait.current);
+        setSaying(null);
+        void stopSpeech();
+      },
+      [],
+    ),
   );
 
   return {

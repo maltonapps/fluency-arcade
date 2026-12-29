@@ -3,6 +3,7 @@ import { StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { LangText } from "@/components/LangText";
+import { useWide } from "@/lib/WideScreen";
 import { BORDER, colors, fonts } from "@/theme/theme";
 
 /**
@@ -12,13 +13,18 @@ import { BORDER, colors, fonts } from "@/theme/theme";
  */
 export function DailyReview({ misses }: { misses: Miss[] }) {
   const t = useTranslations();
+  const wide = useWide();
+  const rule = wide && { borderTopWidth: BORDER / wide.s };
 
   return (
     <View>
-      <Text accessibilityRole="header" style={styles.heading}>
+      <Text
+        accessibilityRole="header"
+        style={[styles.heading, wide && wideStyles.heading]}
+      >
         {t("toReview")}
       </Text>
-      <View style={styles.list}>
+      <View style={[styles.list, rule]}>
         {/* Index keys: the list is fixed while shown. */}
         {misses.map((miss, i) => (
           <MissRow key={i} miss={miss} />
@@ -31,16 +37,30 @@ export function DailyReview({ misses }: { misses: Miss[] }) {
 function MissRow({ miss }: { miss: Miss }) {
   const t = useTranslations();
   const { round } = miss;
+  const wide = useWide();
 
   return (
-    <View style={styles.row}>
-      <LangText t={round.prompt} style={styles.asked} />
-      <Text aria-hidden style={styles.arrow}>
+    <View
+      style={[
+        styles.row,
+        wide && [wideStyles.row, { borderBottomWidth: BORDER / wide.s }],
+      ]}
+    >
+      <LangText
+        t={round.prompt}
+        style={[styles.asked, wide && wideStyles.asked]}
+      />
+      <Text aria-hidden style={[styles.arrow, wide && wideStyles.small]}>
         →
       </Text>
-      <LangText t={round.reveal} style={styles.answer} />
+      <LangText
+        t={round.reveal}
+        style={[styles.answer, wide && wideStyles.answer]}
+      />
       {miss.reason === "timeout" ? (
-        <Text style={[styles.what, styles.slow]}>{t("tooSlowShort")}</Text>
+        <Text style={[styles.what, styles.slow, wide && wideStyles.small]}>
+          {t("tooSlowShort")}
+        </Text>
       ) : (
         miss.given != null &&
         miss.given !== "" && (
@@ -51,7 +71,7 @@ function MissRow({ miss }: { miss: Miss }) {
               dir: round.answerLang.dir,
             }}
             accessibilityLabel={`${t("youAnswered")} ${miss.given}`}
-            style={[styles.what, styles.given]}
+            style={[styles.what, styles.given, wide && wideStyles.small]}
           />
         )
       )}
@@ -90,4 +110,14 @@ const styles = StyleSheet.create({
     color: colors.wrongInk,
     textDecorationLine: "line-through",
   },
+});
+
+/** The desktop sizes over `styles`. */
+const wideStyles = StyleSheet.create({
+  heading: { marginBottom: 8.5, fontSize: 11.5 },
+  row: { columnGap: 8.5, paddingHorizontal: 3, paddingVertical: 11.5 },
+  asked: { fontSize: 20, lineHeight: 22 },
+  answer: { fontSize: 18.5, lineHeight: 20.35 },
+  // The arrow, and what the player did.
+  small: { fontSize: 11.5 },
 });

@@ -5,6 +5,7 @@ import { Animated, StyleSheet, type TextLayoutEvent } from "react-native";
 import { keyframes } from "@/lib/pixelSteps";
 import { useReduceMotion } from "@/lib/useReduceMotion";
 import { useSpriteClock } from "@/lib/useSpriteClock";
+import { useWide } from "@/lib/WideScreen";
 
 import { ComebackSparks } from "./ComebackSparks";
 
@@ -23,7 +24,7 @@ const MISS = {
   values: [0, -6, 6, -5, 5, 0, 0],
 } as const;
 
-/** Around the prompt, mounted afresh for each outcome (keyed on `fxKey`): its hit or miss, and a comeback's sparks `em` apart. Still, with no sparks, with Reduce Motion. `besideIt` takes what is left of a row beside a speaker. */
+/** Around the prompt, mounted afresh for each outcome (keyed on `fxKey`): its hit or miss, and a comeback's sparks `em` apart. Still, with no sparks, with Reduce Motion. `besideIt` takes what is left of a row beside a speaker, on a desktop no more than its words. */
 export function PromptFx({
   state: { outcome, phase },
   em,
@@ -36,6 +37,7 @@ export function PromptFx({
   children: ReactNode;
 }) {
   const reduceMotion = useReduceMotion();
+  const wide = useWide() !== null;
   // Whose heart broke picks the motion.
   const landed =
     outcome?.loser === "rival" ? HIT : outcome?.loser === "you" ? MISS : null;
@@ -58,7 +60,7 @@ export function PromptFx({
     <Animated.View
       style={[
         styles.fx,
-        besideIt && styles.besideIt,
+        besideIt && (wide ? styles.wideBesideIt : styles.besideIt),
         {
           transform: [
             moving.axis === "translateY"
@@ -96,4 +98,5 @@ export function useFittedSize(size: number) {
 const styles = StyleSheet.create({
   fx: { alignSelf: "stretch" },
   besideIt: { flex: 1 },
+  wideBesideIt: { flexShrink: 1 },
 });

@@ -2,6 +2,7 @@ import type { TrainingSet } from "@fluency-arcade/core/features/training/trainin
 import { StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
+import { useWide } from "@/lib/WideScreen";
 import { colors, fonts } from "@/theme/theme";
 
 import { TrainingBar } from "./TrainingBar";
@@ -19,18 +20,22 @@ export function SetResult({
   last: boolean;
 }) {
   const t = useTranslations();
-  const text = [styles.resultText, tablet && styles.tabletResultText];
+  const wide = useWide() !== null;
+  const text = [styles.resultText, tablet && !wide && styles.tabletResultText];
   const bar = (
     <TrainingBar
       parts={set.itemIds.map((id) =>
         set.right?.includes(id) ? "right" : "missed",
       )}
-      style={tablet ? styles.tabletBar : styles.bar}
+      style={[tablet ? styles.tabletBar : styles.bar, wide && wideStyles.bar]}
     />
   );
   const count = (
     // The bar says it to screen readers.
-    <Text aria-hidden style={[text, tablet && styles.tabletCount]}>
+    <Text
+      aria-hidden
+      style={[text, tablet && styles.tabletCount, wide && wideStyles.count]}
+    >
       {t("study.count", {
         n: set.right?.length ?? 0,
         total: set.itemIds.length,
@@ -43,6 +48,7 @@ export function SetResult({
       style={[
         styles.result,
         tablet && styles.tabletResult,
+        wide && wideStyles.result,
         last && styles.lastResult,
       ]}
     >
@@ -101,4 +107,12 @@ const styles = StyleSheet.create({
   bar: { height: 16 },
   tabletBar: { flex: 1.25, height: 16 },
   tabletCount: { width: 80, textAlign: "right" },
+});
+
+/** The desktop sizes over a tablet's. */
+const wideStyles = StyleSheet.create({
+  // The lines share the height.
+  result: { flexBasis: 0, minHeight: 40, paddingVertical: 0 },
+  bar: { height: 13 },
+  count: { width: 64 },
 });
