@@ -15,7 +15,8 @@ import { useTranslations } from "use-intl";
 
 import { LangText } from "@/components/LangText";
 import { DottedRule } from "@/features/wordbook/DottedRule";
-import { fitStep } from "@/lib/fitStep";
+import { letterEms } from "@/lib/ems";
+import { widestPart } from "@/lib/pickFont";
 import { colors } from "@/theme/theme";
 
 import { CardFront } from "./CardFront";
@@ -93,8 +94,10 @@ function Back({
   const wide = size !== null;
   const word = targetText(target, item);
   // Each of its words on one line: German's longest is wider than the card.
-  const font =
-    WIDE_ANSWER * fitStep(word.text.split(" "), WIDE_ANSWER, CARD_ROOM);
+  const font = Math.min(
+    WIDE_ANSWER,
+    CARD_ROOM / widestPart(word.text, letterEms),
+  );
   const answer = (
     <>
       <LangText
