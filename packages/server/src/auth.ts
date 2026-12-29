@@ -87,8 +87,9 @@ const ACCOUNT_CHANGES = ["/delete-user", "/link-social", "/unlink-account"];
  * Refuses one of them made as another account than the one signed in, which
  * can have changed in another tab since the page opened (#1566). In the
  * request that makes the change, so nothing can change in between. The
- * session is read past its copy in the cookie, as deleting and linking do;
- * a request with none is left to the endpoint, which answers 401.
+ * session is read past its copy in the cookie, as deleting and linking do.
+ * Better Auth gives none too when that read fails, so none is refused here:
+ * the endpoint would read it again, and could find the other account's.
  */
 const refuseAnotherAccount = createAuthMiddleware(async (ctx) => {
   if (
@@ -100,7 +101,14 @@ const refuseAnotherAccount = createAuthMiddleware(async (ctx) => {
 
   const session = await getSessionFromCtx(ctx, { disableCookieCache: true });
 
-  if (session && madeAsAnother(session.user.id, ctx.headers)) {
+  if (!session) {
+    throw APIError.from("UNAUTHORIZED", {
+      message: "Unauthorized",
+      code: "UNAUTHORIZED",
+    });
+  }
+
+  if (madeAsAnother(session.user.id, ctx.headers)) {
     throw new APIError(ANOTHER_ACCOUNT, ANOTHER_ACCOUNT_BODY);
   }
 });
