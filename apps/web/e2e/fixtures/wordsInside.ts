@@ -25,3 +25,13 @@ export const wordsInside = (button: Locator) =>
       );
     });
   });
+
+/** The smallest type in a button, in px, a word's reading counted. */
+export const smallestType = (button: Locator) =>
+  button.evaluate((box) =>
+    Math.min(
+      ...Array.from(box.querySelectorAll("[lang], [lang] *"), (el) =>
+        Number.parseFloat(getComputedStyle(el).fontSize),
+      ),
+    ),
+  );

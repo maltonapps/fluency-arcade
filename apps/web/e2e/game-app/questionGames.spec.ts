@@ -8,7 +8,7 @@ import { answersTo, gapAnswers, targetFor } from "../fixtures/answers";
 import { fastForwardTo, hearts } from "../fixtures/duel";
 import { PACK } from "../fixtures/guest";
 import { test } from "../fixtures/signedIn";
-import { wordsInside } from "../fixtures/wordsInside";
+import { smallestType, wordsInside } from "../fixtures/wordsInside";
 
 const start = (page: Page) =>
   page.getByRole("button", { name: en.start, exact: true });
@@ -113,7 +113,7 @@ test("Enter held down from the last answer to game over starts no new game until
   await expect(hearts(page, RULES.startHearts)).toBeVisible();
 });
 
-/** A practice duel of one item whose answers are long, in its course. */
+/** A practice duel of items whose answers are long, or have long readings, in their course. */
 const LONG_ANSWERS = [
   { game: "gap-guard", course: "ko-en", item: "grammar.want-to" },
   {
@@ -124,10 +124,20 @@ const LONG_ANSWERS = [
   { game: "multiple-choice", course: "ko-en", item: "환승하다.transfer" },
   { game: "multiple-choice", course: "zh-en", item: "公共汽车.bus" },
   { game: "matching-pairs", course: "ko-en", item: "환승하다.transfer" },
+  {
+    game: "matching-pairs",
+    course: "zh-en",
+    item: "公交车站.bus-stop 电影院.cinema 停车场.car-park 公共汽车.bus 工程师.engineer 火车站.train-station",
+  },
+  {
+    game: "matching-pairs",
+    course: "pl-en",
+    item: "niebezpieczeństwo.danger prawdopodobnie.probably",
+  },
 ];
 
 for (const { game, course, item } of LONG_ANSWERS) {
-  test(`${game}'s long answers are whole at phone width, in ${course}: ${item}`, async ({
+  test(`${game}'s long answers are whole and readable at phone width, in ${course}: ${item}`, async ({
     page,
   }) => {
     // Multiple choice asks for the meaning, but for Chinese's, with its readings.
@@ -158,6 +168,7 @@ for (const { game, course, item } of LONG_ANSWERS) {
 
       for (const answer of await answers.all()) {
         await expect.poll(() => wordsInside(answer)).toBe(true);
+        expect(await smallestType(answer)).toBeGreaterThanOrEqual(11);
       }
     }
   });
