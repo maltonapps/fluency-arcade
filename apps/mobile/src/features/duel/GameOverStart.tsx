@@ -39,7 +39,7 @@ export function GameOverStart({
 
 const styles = StyleSheet.create({
   // Not full-width: the block is as wide as its widest button's words need.
-  actions: { alignSelf: "center", gap: 12, marginTop: 10 },
+  actions: { alignSelf: "center", gap: 12 },
   start: { minHeight: 52 },
   // Clear of the corners START has while it has focus.
   wideActions: { gap: 22 },
