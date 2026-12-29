@@ -50,6 +50,15 @@ const unbreakable = (text: string, { emsOf, whole }: Setting) =>
     ),
   );
 
+/** The width in ems of the widest part of `text` a line can't break inside. */
+export const widestPart = (
+  text: string,
+  emsOf: (grapheme: string) => number,
+): number =>
+  Math.max(
+    ...unbreakable(text, { emsOf, whole: false }).map((part) => part.width),
+  );
+
 /** The lines `text` wraps to in a line `room` ems wide; none (null) when a word is wider than the line. */
 function linesOf(text: string, room: number, setting: Setting): number | null {
   let lines = 1;

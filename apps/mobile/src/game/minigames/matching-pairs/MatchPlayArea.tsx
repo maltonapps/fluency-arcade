@@ -26,13 +26,44 @@ import { LangText } from "@/components/LangText";
 import { FeedbackBand } from "@/features/duel/FeedbackBand";
 import { FuseBar } from "@/features/duel/FuseBar";
 import type { PlayAreaProps } from "@/game/controlsProps";
+import { letterEms } from "@/lib/ems";
+import { pickFont } from "@/lib/pickFont";
 import { keyframes } from "@/lib/pixelSteps";
+import { useNarrow } from "@/lib/useNarrow";
 import { useReduceMotion } from "@/lib/useReduceMotion";
 import { useSpriteClock } from "@/lib/useSpriteClock";
 import { BORDER, colors, pixelShadow } from "@/theme/theme";
 
 /** Tiles to a row: a full board is four rows of three. */
 const COLUMNS = 3;
+
+/** The gap between tiles, and the room at the board's sides. */
+const GAP = 10;
+const SIDES = 12;
+
+/** A tile's padding, and the height its words have on the shortest screen. */
+const PAD = 6;
+const WORDS_HEIGHT = 84;
+
+/** A tile's type at its largest, and a reading's line under it. */
+const TEXT = 20;
+const READING_LINE = 22;
+
+/** The type size of a tile's words in a browser `narrow` wide, which can't shrink them itself: every one whole, wrapping between words. */
+const narrowFont = ({ text, reading }: LangTextValue, narrow: number) =>
+  pickFont(
+    [text],
+    {
+      width:
+        (narrow - 2 * SIDES - (COLUMNS - 1) * GAP) / COLUMNS -
+        2 * (PAD + BORDER),
+      height: WORDS_HEIGHT - (reading ? READING_LINE : 0),
+      fontScale: 1,
+      most: TEXT,
+      least: 6,
+    },
+    letterEms,
+  );
 
 /**
  * Matching pairs' board: one fuse over the tiles, paired by two taps in either
@@ -180,6 +211,8 @@ function MatchTile({
   const moving = {
     transform: [right ? { scale: value } : { translateX: value }],
   };
+  const narrow = useNarrow();
+  const font = narrow && narrowFont(text, narrow);
   // One line for a lone word, so a long one shrinks to fit rather than breaking in two.
   const lines = (text.text.includes(" ") ? 2 : 1) + (text.reading ? 1 : 0);
 
@@ -195,10 +228,14 @@ function MatchTile({
       >
         <LangText
           t={text}
-          numberOfLines={lines}
+          numberOfLines={font === null ? lines : undefined}
           adjustsFontSizeToFit
           minimumFontScale={0.6}
-          style={[styles.text, state === "dead" && styles.deadText]}
+          style={[
+            styles.text,
+            font !== null && { fontSize: font, lineHeight: font * 1.2 },
+            state === "dead" && styles.deadText,
+          ]}
         />
       </Pressable>
     </Animated.View>
@@ -209,20 +246,20 @@ const styles = StyleSheet.create({
   area: {
     flex: 1,
     alignItems: "center",
-    gap: 10,
-    paddingHorizontal: 12,
+    gap: GAP,
+    paddingHorizontal: SIDES,
     paddingBottom: 12,
     overflow: "hidden",
   },
-  grid: { flex: 1, alignSelf: "stretch", gap: 10 },
-  row: { flex: 1, flexDirection: "row", gap: 10 },
+  grid: { flex: 1, alignSelf: "stretch", gap: GAP },
+  row: { flex: 1, flexDirection: "row", gap: GAP },
   tileSlot: { flex: 1 },
   tile: {
     flex: 1,
     alignItems: "center",
     justifyContent: "center",
     minHeight: 44,
-    paddingHorizontal: 6,
+    paddingHorizontal: PAD,
     backgroundColor: colors.board,
     borderWidth: BORDER,
     borderColor: colors.ink,
@@ -240,7 +277,7 @@ const styles = StyleSheet.create({
     boxShadow: undefined,
   },
   text: {
-    fontSize: 20,
+    fontSize: TEXT,
     lineHeight: 24,
     color: colors.ink,
     textAlign: "center",

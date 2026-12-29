@@ -7,16 +7,13 @@ import { Animated, StyleSheet, Text } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { LangText } from "@/components/LangText";
-import { BAND_STEPS, fitStep } from "@/lib/fitStep";
-import { pixelWidth } from "@/lib/pickFont";
 import { keyframes } from "@/lib/pixelSteps";
 import { useAnnounce } from "@/lib/useAnnounce";
 import { useReduceMotion } from "@/lib/useReduceMotion";
 import { useSpriteClock } from "@/lib/useSpriteClock";
-import { useWide } from "@/lib/WideScreen";
-import { boardRoom } from "@/lib/wideSize";
 import { BORDER, colors, fonts } from "@/theme/theme";
 
+import { BAND, BandWord } from "./BandWord";
 import { useBoardStyles } from "./boardStyles";
 import { COVER, coverFont } from "./coverFont";
 
@@ -82,45 +79,6 @@ export function FeedbackBand({
         <BandWord t={{ ...word, reading: undefined }} label={band.label} />
       )}
     </SlideIn>
-  );
-}
-
-/** A band's word, on one line beside its label: a phone shrinks it itself, and a desktop's is worked out, by the website's steps. */
-function BandWord({
-  t,
-  label,
-}: {
-  t: ComponentProps<typeof LangText>["t"];
-  label: string;
-}) {
-  const wide = useWide();
-  const board = useBoardStyles();
-
-  if (!wide || !board) {
-    return (
-      <LangText
-        t={t}
-        numberOfLines={1}
-        adjustsFontSizeToFit
-        style={styles.word}
-      />
-    );
-  }
-
-  const { fontSize, letterSpacing } = board.bandLabel;
-  const { fontSize: most } = board.bandWord;
-  const taken =
-    pixelWidth(label, fontSize, letterSpacing) +
-    styles.band.columnGap +
-    2 * Number(board.band.paddingHorizontal);
-  const font =
-    most * fitStep([t.text], most, boardRoom(wide) - taken, BAND_STEPS);
-
-  return (
-    <LangText
-      t={t}
-      style={[styles.word, { fontSize: font, lineHeight: font }]}
-    />
   );
 }
 
@@ -200,18 +158,17 @@ const styles = StyleSheet.create({
     flexWrap: "wrap",
     alignItems: "center",
     justifyContent: "center",
-    columnGap: 14,
+    columnGap: BAND.gap,
     rowGap: 2,
     minHeight: 56,
-    paddingHorizontal: 16,
+    paddingHorizontal: BAND.pad,
     paddingVertical: 6,
     borderTopWidth: BORDER,
     borderColor: colors.ink,
   },
   label: {
     fontFamily: fonts.pixelBold,
-    fontSize: 18,
-    letterSpacing: 2,
+    ...BAND.label,
     color: colors.ink,
   },
   cover: {
@@ -225,5 +182,4 @@ const styles = StyleSheet.create({
   },
   coverLabel: { lineHeight: COVER.label },
   coverWord: { color: colors.ink, textAlign: "center" },
-  word: { flexShrink: 1, fontSize: 26, color: colors.ink },
 });

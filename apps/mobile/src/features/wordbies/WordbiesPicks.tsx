@@ -8,6 +8,7 @@ import { Animated, StyleSheet, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { ChoiceButton } from "@/game/minigames/shared/ChoiceButton";
+import { useChoiceFonts } from "@/game/minigames/shared/useChoiceFonts";
 import { useAnswerSizes } from "@/lib/useAnswerSizes";
 import { useReduceMotion } from "@/lib/useReduceMotion";
 
@@ -47,6 +48,11 @@ export function WordbiesPicks({
   const struck = struckAnswer(state);
   const live = state.phase === "playing" && front != null;
   const { code, dir } = answerLang;
+  const type = useChoiceFonts(
+    front?.round.options ?? [],
+    front?.round.readings,
+    2,
+  );
 
   return (
     <View>
@@ -73,6 +79,8 @@ export function WordbiesPicks({
             disabled={!live}
             onPress={() => onAnswer(option)}
             style={styles.pick}
+            textStyle={type && { fontSize: type.option }}
+            readingStyle={type && { fontSize: type.reading }}
           />
         ))}
       </Animated.View>
