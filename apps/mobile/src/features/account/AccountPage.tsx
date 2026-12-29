@@ -136,7 +136,7 @@ export function AccountPage() {
             onChange={() => setDialog("username")}
           />
           <View style={accountStyles.rule} />
-          <SignInMethods email={data.user.email} />
+          <SignInMethods account={data.user} />
           <NotificationsRow />
           {premium?.onSale && <OfflinePlayRow locked={!premium.premium} />}
         </View>
@@ -150,7 +150,10 @@ export function AccountPage() {
         />
       )}
       {dialog === "delete" && (
-        <DeleteAccountDialog onClose={() => setDialog(null)} />
+        <DeleteAccountDialog
+          account={data.user.id}
+          onClose={() => setDialog(null)}
+        />
       )}
     </Screen>
   );

@@ -126,6 +126,20 @@ export async function signInNewPlayer(
   return { id, name: PLAYER_NAME, token };
 }
 
+/** Gives the account two sign-in methods, Google and email, so either can be unlinked; their rows' ids. */
+export async function addMethods(userId: string) {
+  const rows = (["google", "credential"] as const).map((providerId) => ({
+    id: randomUUID(),
+    accountId: randomUUID(),
+    providerId,
+    userId,
+  }));
+
+  await testDb.insert(schema.account).values(rows);
+
+  return rows.map((r) => r.id);
+}
+
 /**
  * A guest's setup (the pack picked, speech faked, the clock installed), then
  * a fresh test player, one per test so no test sees another's progress, and

@@ -2,9 +2,9 @@ import {
   type ProviderId,
   PROVIDERS,
 } from "@fluency-arcade/core/features/account/providers";
+import { playedAsHeaders } from "@fluency-arcade/core/lib/playedAsHeader";
 import { useEffect, useState, useSyncExternalStore } from "react";
 
-import { isSignedInAs } from "./accountCalls.ts";
 import { authClient } from "./authClient.ts";
 
 /** How a provider link went, read from the URL the link redirect returns to. */
@@ -92,18 +92,11 @@ export function useLink(id: string, page: string) {
     const back = `${page}${page.includes("?") ? "&" : "?"}${LINK_PARAM}=${provider}`;
 
     try {
-      // Never to another account than the one the player was shown.
-      if (!(await isSignedInAs(id))) {
-        setResult({ provider, error: "failed" });
-
-        return false;
-      }
-
-      const { error } = await authClient.linkSocial({
-        provider,
-        callbackURL: back,
-        errorCallbackURL: back,
-      });
+      // The server refuses when another account than the one shown is signed in.
+      const { error } = await authClient.linkSocial(
+        { provider, callbackURL: back, errorCallbackURL: back },
+        { headers: playedAsHeaders(id) },
+      );
 
       if (error) {
         setResult({ provider, error: "failed" });

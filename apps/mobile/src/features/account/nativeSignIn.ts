@@ -1,3 +1,4 @@
+import { playedAsHeaders } from "@fluency-arcade/core/lib/playedAsHeader";
 import { GoogleSignin } from "@react-native-google-signin/google-signin";
 import * as AppleAuthentication from "expo-apple-authentication";
 import * as Crypto from "expo-crypto";
@@ -132,11 +133,12 @@ export async function signInNatively(
 }
 
 /**
- * Links the provider to the signed-in account through its native sheet
+ * Links the provider to `account` through its native sheet
  * (the account page's LINK). Null once linked or when the player closed the
  * sheet, else why it wasn't; throws when the sheet failed.
  */
 export async function linkNatively(
+  account: string,
   provider: NativeProvider,
 ): Promise<LinkFailure | null> {
   const idToken = await nativeIdToken(provider);
@@ -146,10 +148,10 @@ export async function linkNatively(
   }
 
   // Apple's name is for a new account only; linking keeps the account's own.
-  const { error } = await authClient.linkSocial({
-    provider,
-    idToken: { token: idToken.token, nonce: idToken.nonce },
-  });
+  const { error } = await authClient.linkSocial(
+    { provider, idToken: { token: idToken.token, nonce: idToken.nonce } },
+    { headers: playedAsHeaders(account) },
+  );
 
   return error ? linkFailureOf(error.code) : null;
 }

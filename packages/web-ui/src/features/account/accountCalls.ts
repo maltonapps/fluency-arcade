@@ -3,6 +3,7 @@ import {
   freshSessionFailureOf,
 } from "@fluency-arcade/core/features/account/freshSession";
 import type { ProviderId } from "@fluency-arcade/core/features/account/providers";
+import { playedAsHeaders } from "@fluency-arcade/core/lib/playedAsHeader";
 
 import type { SignInReturns } from "./accountSite.ts";
 import { authClient } from "./authClient.ts";
@@ -40,25 +41,14 @@ export async function signOut(): Promise<boolean> {
   }
 }
 
-/** Whether the account a page shows is still the one signed in: another tab may have changed it. Asks the server, past the copy of the session its cookies keep. */
-export async function isSignedInAs(id: string): Promise<boolean> {
-  const { data } = await authClient.getSession({
-    query: { disableCookieCache: true },
-  });
-
-  return data?.user.id === id;
-}
-
-/** Deletes the account `id`, the one signed in, and all it keeps, which signs it out: null once gone, else why not. */
+/** Deletes the account `id`, and all it keeps, which signs it out: null once gone, else why not. The server refuses when another one is signed in. */
 export async function deleteAccount(
   id: string,
 ): Promise<FreshSessionFailure | null> {
-  // Never another account than the one the player was shown.
-  if (!(await isSignedInAs(id))) {
-    return "failed";
-  }
-
-  const { error } = await authClient.deleteUser();
+  const { error } = await authClient.deleteUser(
+    {},
+    { headers: playedAsHeaders(id) },
+  );
 
   return error ? freshSessionFailureOf(error.code) : null;
 }

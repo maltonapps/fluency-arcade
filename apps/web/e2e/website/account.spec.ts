@@ -5,9 +5,10 @@ import {
   RESET_PATH,
 } from "@fluency-arcade/core/features/account/emailPanel";
 import { en } from "@fluency-arcade/core/i18n/en";
+import { ANOTHER_ACCOUNT } from "@fluency-arcade/core/lib/playedAsHeader";
 import * as schema from "@fluency-arcade/server/schema";
 import { type BrowserContext, expect, type Page } from "@playwright/test";
-import { inArray } from "drizzle-orm";
+import { and, eq, inArray } from "drizzle-orm";
 
 import { confirmLink, resetLink } from "../fixtures/email";
 import {
@@ -21,6 +22,7 @@ import { PACK, test as guest } from "../fixtures/guest";
 import { seedHistory, WORDS, wrong } from "../fixtures/history";
 import { expectHydrated } from "../fixtures/hydration";
 import {
+  addMethods,
   newPasswordPlayer,
   newSession,
   signIn,
@@ -96,6 +98,8 @@ async function openAccountThenSwitch(page: Page, context: BrowserContext) {
   });
   await page.goto(ACCOUNT);
   await expectHydrated(anyAccountChip(page));
+  // As a sign-out and a sign-in in another tab leave it: this page isn't told.
+  await context.clearCookies();
   await signIn(context, SITE_URL, await newSession(id));
 
   return id;
@@ -418,23 +422,72 @@ signedIn(
 signedIn(
   "LINK links nothing once another account is signed in",
   async ({ page, context }) => {
-    const asked: string[] = [];
-
-    // Never on to Google, whose keys a local run has.
-    await page.route("**/api/auth/link-social", (route) => {
-      asked.push(route.request().url());
-
-      return route.fulfill({ status: 500, json: {} });
-    });
     await openAccountThenSwitch(page, context);
+
+    const refused = page.waitForResponse("**/api/auth/link-social");
+
     await page
       .getByRole("button", {
         name: t("account.linkAria", { provider: "Google" }),
       })
       .click();
+    expect((await refused).status()).toBe(ANOTHER_ACCOUNT);
     await expect(
       page.getByText(t("account.linkFailed", { provider: "Google" })),
     ).toBeVisible();
-    expect(asked).toEqual([]);
+  },
+);
+
+signedIn(
+  "the username and UNLINK change nothing once another account is signed in",
+  async ({ page, context, signedIn: player }) => {
+    await addMethods(player.id);
+
+    const id = await openAccountThenSwitch(page, context);
+
+    await addMethods(id);
+    await page
+      .getByRole("button", { name: en.account.username.changeAria })
+      .click();
+
+    const dialog = page.getByRole("dialog", {
+      name: en.account.username.title,
+    });
+
+    await dialog
+      .getByRole("textbox", { name: en.account.username.label })
+      .fill("Not Theirs");
+    await dialog
+      .getByRole("button", { name: en.account.username.save })
+      .click();
+    await expect(
+      dialog.getByText(en.account.username.problems.failed),
+    ).toBeVisible();
+    await dialog
+      .getByRole("button", { name: en.account.username.cancel })
+      .click();
+    await page
+      .getByRole("button", {
+        name: t("account.unlinkAria", { provider: "Google" }),
+      })
+      .click();
+    await expect(
+      page.getByText(t("account.unlinkFailed", { provider: "Google" })),
+    ).toBeVisible();
+
+    const ids = [player.id, id];
+
+    expect(
+      await testDb.$count(schema.account, inArray(schema.account.userId, ids)),
+    ).toBe(4);
+    expect(
+      await testDb.$count(
+        schema.user,
+        and(
+          inArray(schema.user.id, ids),
+          eq(schema.user.username, "Not Theirs"),
+        ),
+      ),
+    ).toBe(0);
   },
 );

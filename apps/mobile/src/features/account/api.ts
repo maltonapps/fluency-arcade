@@ -1,4 +1,4 @@
-import { PLAYED_AS_HEADER } from "@fluency-arcade/core/lib/playedAsHeader";
+import { playedAsHeaders } from "@fluency-arcade/core/lib/playedAsHeader";
 
 import { API_URL } from "@/config/addresses";
 
@@ -46,7 +46,7 @@ export async function saveAs(
     ...init,
     headers: {
       "Content-Type": "application/json",
-      [PLAYED_AS_HEADER]: account,
+      ...playedAsHeaders(account),
     },
   });
 }

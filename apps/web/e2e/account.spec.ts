@@ -1,5 +1,3 @@
-import { randomUUID } from "node:crypto";
-
 import {
   type ProviderId,
   PROVIDERS,
@@ -15,6 +13,7 @@ import { seedHistory, WORDS, wrong } from "./fixtures/history";
 import { expectHydrated } from "./fixtures/hydration";
 import {
   accountChip,
+  addMethods,
   PLAYER_NAME,
   signIn,
   signInNewPlayer,
@@ -30,18 +29,6 @@ async function openAccountMenu(page: Page) {
   await accountChip(page).click();
 
   return page.getByRole("menu");
-}
-
-/** Gives the account two sign-in methods, Google and email, so either can be unlinked. */
-async function addMethods(userId: string) {
-  await testDb.insert(schema.account).values(
-    (["google", "credential"] as const).map((providerId) => ({
-      id: randomUUID(),
-      accountId: randomUUID(),
-      providerId,
-      userId,
-    })),
-  );
 }
 
 test("signing out returns to the guest view, with the providers to sign in again", async ({
