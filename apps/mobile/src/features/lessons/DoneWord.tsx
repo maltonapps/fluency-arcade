@@ -21,11 +21,12 @@ import { wideColumn } from "./lessonLayout";
 export const DONE_GAP = 10;
 /** The room its shadow takes at the row's end. */
 export const DONE_SHADOW = 4;
-/** A word's type sizes in its tile, smaller only where a long one would break inside. */
-const WORD = { most: 22, least: 13, height: 2 * 22 * 1.2 } as const;
+/** The type sizes of a word and its meaning in the tile: smaller for a long one, which past the smallest breaks inside itself. */
+const WORD = { most: 22, least: 11, height: 2 * 22 * 1.2 } as const;
+const MEANING = { most: 14, least: 11, height: 3 * 14 * 1.2 } as const;
 
-/** A desktop word's type size, so its longest part keeps one line in its tile, a fifth of the board. */
-function useWideWord(text: string) {
+/** A desktop tile's type sizes, so the longest part of the word and of its meaning keeps one line in a fifth of the board where it can. */
+function useWideFonts(word: string, meaning: string) {
   const wide = useWide();
 
   if (!wide) {
@@ -39,7 +40,10 @@ function useWideWord(text: string) {
   const width =
     (row - 4 * DONE_GAP) / 5 - 2 * (BORDER + wideStyles.row.paddingHorizontal);
 
-  return pickFont([text], { ...WORD, width, fontScale: 1 });
+  return {
+    word: pickFont([word], { ...WORD, width, fontScale: 1 }),
+    meaning: pickFont([meaning], { ...MEANING, width, fontScale: 1 }),
+  };
 }
 
 /** One of the lesson's words: the word, its main meaning, and its tick or cross at the end. */
@@ -54,19 +58,25 @@ export function DoneWord({
 }) {
   const t = useTranslations();
   const { target, base } = pack.meta;
-  const font = useWideWord(word.target);
-  const wide = font !== null;
+  const fonts = useWideFonts(word.target, mainMeaning(word));
+  const wide = fonts !== null;
 
   return (
     <View style={[styles.row, wide && wideStyles.row]}>
       <View style={[styles.text, wide && wideStyles.text]}>
         <LangText
           t={targetText(target, word)}
-          style={[styles.word, wide && [wideStyles.word, { fontSize: font }]]}
+          style={[
+            styles.word,
+            fonts && [wideStyles.word, { fontSize: fonts.word }],
+          ]}
         />
         <LangText
           t={langText(base, mainMeaning(word))}
-          style={[styles.meaning, wide && wideStyles.meaning]}
+          style={[
+            styles.meaning,
+            fonts && [wideStyles.word, { fontSize: fonts.meaning }],
+          ]}
         />
       </View>
       <View
@@ -125,7 +135,7 @@ const wideStyles = StyleSheet.create({
     paddingHorizontal: 6,
   },
   text: { flexDirection: "column", flexWrap: "nowrap", rowGap: 4 },
-  word: { textAlign: "center" },
-  meaning: { textAlign: "center" },
+  // No wider than the tile, so a word too long for it breaks.
+  word: { maxWidth: "100%", textAlign: "center" },
   mark: { position: "absolute", top: 5, right: 5 },
 });
