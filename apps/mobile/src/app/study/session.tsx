@@ -25,6 +25,7 @@ import { useShownScenes } from "@/features/story/useShownScenes";
 import { Study } from "@/features/study/Study";
 import type { LinkedSet } from "@/features/study/useStudyBoard";
 import { minigameName } from "@/game/minigames/minigameName";
+import { WideScreen } from "@/lib/WideScreen";
 
 /** The links study mode reads: a scene's STUDY step, STUDY MISSED's items and game, or MIXED UP's and RIGHT BUT SLOW's STUDY on the Progress page. */
 type Params = Partial<
@@ -50,9 +51,11 @@ export default function StudyPage() {
   }
 
   return (
-    <Suspense fallback={<Screen>{null}</Screen>}>
-      <StudyFor packId={packId} params={params} />
-    </Suspense>
+    <WideScreen frame="menu">
+      <Suspense fallback={<Screen>{null}</Screen>}>
+        <StudyFor packId={packId} params={params} />
+      </Suspense>
+    </WideScreen>
   );
 }
 

@@ -11429,5 +11429,266 @@
     "tier": 2,
     "topics": ["shopping"],
     "wordType": "noun"
+  },
+  {
+    "id": "żyrafa.giraffe",
+    "kind": "word",
+    "target": "żyrafa",
+    "base": ["giraffe"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "jeleń.deer",
+    "kind": "word",
+    "target": "jeleń",
+    "base": ["deer"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "wiewiórka.squirrel",
+    "kind": "word",
+    "target": "wiewiórka",
+    "base": ["squirrel"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "wieloryb.whale",
+    "kind": "word",
+    "target": "wieloryb",
+    "base": ["whale"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "delfin.dolphin",
+    "kind": "word",
+    "target": "delfin",
+    "base": ["dolphin"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "pingwin.penguin",
+    "kind": "word",
+    "target": "pingwin",
+    "base": ["penguin"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "koza.goat",
+    "kind": "word",
+    "target": "koza",
+    "base": ["goat"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "gniazdo.nest",
+    "kind": "word",
+    "target": "gniazdo",
+    "base": ["nest"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "owad.insect",
+    "kind": "word",
+    "target": "owad",
+    "base": ["insect"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "wodospad.waterfall",
+    "kind": "word",
+    "target": "wodospad",
+    "base": ["waterfall"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "pustynia.desert",
+    "kind": "word",
+    "target": "pustynia",
+    "base": ["desert (dry land)", "desert"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "powódź.flood",
+    "kind": "word",
+    "target": "powódź",
+    "base": ["flood"],
+    "tier": 3,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "dynia.pumpkin",
+    "kind": "word",
+    "target": "dynia",
+    "base": ["pumpkin"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "szpinak.spinach",
+    "kind": "word",
+    "target": "szpinak",
+    "base": ["spinach"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "jogurt.yoghurt",
+    "kind": "word",
+    "target": "jogurt",
+    "base": ["yoghurt", "yogurt"],
+    "tier": 1,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "sałata.lettuce",
+    "kind": "word",
+    "target": "sałata",
+    "base": ["lettuce (leaf)", "lettuce"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "pokrywka.lid",
+    "kind": "word",
+    "target": "pokrywka",
+    "base": ["lid (of a pot or box)", "lid"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "puszka.tin",
+    "kind": "word",
+    "target": "puszka",
+    "base": ["tin (of food)", "tin", "can"],
+    "tier": 2,
+    "topics": ["food", "shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "gąbka.sponge",
+    "kind": "word",
+    "target": "gąbka",
+    "base": ["sponge"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "klej.glue",
+    "kind": "word",
+    "target": "klej",
+    "base": ["glue"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "krem-z-filtrem.sun-cream",
+    "kind": "word",
+    "target": "krem z filtrem",
+    "base": ["sun cream", "sunscreen"],
+    "tier": 2,
+    "topics": ["travel", "body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "opona.tyre",
+    "kind": "word",
+    "target": "opona",
+    "base": ["tyre", "tire"],
+    "tier": 2,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "pas-bezpieczeństwa.seat-belt",
+    "kind": "word",
+    "target": "pas bezpieczeństwa",
+    "base": ["seat belt", "seatbelt"],
+    "tier": 2,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "kask.helmet",
+    "kind": "word",
+    "target": "kask",
+    "base": ["helmet"],
+    "tier": 2,
+    "topics": ["travel", "free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "pilot.pilot-plane",
+    "kind": "word",
+    "target": "pilot",
+    "base": ["pilot (of a plane)", "pilot"],
+    "tier": 2,
+    "topics": ["work", "travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "ogrodnik.gardener",
+    "kind": "word",
+    "target": "ogrodnik",
+    "base": ["gardener"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "ziewać.to-yawn",
+    "kind": "word",
+    "target": "ziewać",
+    "base": ["to yawn"],
+    "tier": 2,
+    "topics": ["body"],
+    "wordType": "verb"
+  },
+  {
+    "id": "klaskać.to-clap",
+    "kind": "word",
+    "target": "klaskać",
+    "base": ["to clap (applaud)", "to clap"],
+    "tier": 2,
+    "topics": ["free-time"],
+    "wordType": "verb"
+  },
+  {
+    "id": "rozlać.to-spill",
+    "kind": "word",
+    "target": "rozlać",
+    "base": ["to spill"],
+    "tier": 2,
+    "topics": ["food", "home"],
+    "wordType": "verb"
   }
 ]

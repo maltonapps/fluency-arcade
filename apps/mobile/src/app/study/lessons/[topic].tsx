@@ -10,6 +10,7 @@ import { topicLessonsQuery } from "@/features/lessons/lessonQueries";
 import { topicHref } from "@/features/lessons/lessonsShown";
 import { useLessonsDone } from "@/features/lessons/useLessonsDone";
 import { useSettings } from "@/features/settings/SettingsProvider";
+import { WideScreen } from "@/lib/WideScreen";
 
 /**
  * A word lesson (#1342): `/study/lessons/<topic>?n=3` is the topic's third
@@ -30,13 +31,15 @@ export default function LessonPage() {
   }
 
   return (
-    <Suspense fallback={<LessonFallback topic={topic} />}>
-      {params.n === undefined ? (
-        <NextLesson packId={packId} topic={topic} />
-      ) : (
-        <LessonOf packId={packId} topic={topic} n={params.n} />
-      )}
-    </Suspense>
+    <WideScreen frame="menu">
+      <Suspense fallback={<LessonFallback topic={topic} />}>
+        {params.n === undefined ? (
+          <NextLesson packId={packId} topic={topic} />
+        ) : (
+          <LessonOf packId={packId} topic={topic} n={params.n} />
+        )}
+      </Suspense>
+    </WideScreen>
   );
 }
 

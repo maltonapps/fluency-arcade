@@ -11,11 +11,11 @@ import { findItem } from "@fluency-arcade/core/packs/index";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useMutation } from "@tanstack/react-query";
 import { useRouter } from "expo-router";
-import { useEffect, useState } from "react";
-import { BackHandler } from "react-native";
+import { useState } from "react";
 
 import { useSaveGame } from "@/features/duel/useSaveGame";
 import { useSettings } from "@/features/settings/SettingsProvider";
+import { useDeviceBack } from "@/lib/useDeviceBack";
 import { useInFlight } from "@/lib/useInFlight";
 
 import { drillRoute } from "./studyDrill";
@@ -132,19 +132,7 @@ export function useStudyRun(pack: LanguagePack, linked: LinkedSet | null) {
   const open = run?.open ?? false;
   const close = () => setRun((r) => r && { ...r, open: false });
 
-  useEffect(() => {
-    if (!open) {
-      return;
-    }
-
-    const sub = BackHandler.addEventListener("hardwareBackPress", () => {
-      setRun((r) => r && { ...r, open: false });
-
-      return true;
-    });
-
-    return () => sub.remove();
-  }, [open]);
+  useDeviceBack(open, close);
 
   return {
     run,

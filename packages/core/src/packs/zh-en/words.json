@@ -13514,5 +13514,255 @@
     "tier": 3,
     "topics": ["home"],
     "wordType": "noun"
+  },
+  {
+    "id": "长颈鹿.giraffe",
+    "kind": "word",
+    "target": "长颈鹿",
+    "reading": "chángjǐnglù",
+    "base": ["giraffe"],
+    "tier": 3,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "鹿.deer",
+    "kind": "word",
+    "target": "鹿",
+    "reading": "lù",
+    "base": ["deer"],
+    "tier": 3,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "松鼠.squirrel",
+    "kind": "word",
+    "target": "松鼠",
+    "reading": "sōngshǔ",
+    "base": ["squirrel"],
+    "tier": 3,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "鲸鱼.whale",
+    "kind": "word",
+    "target": "鲸鱼",
+    "reading": "jīngyú",
+    "base": ["whale"],
+    "tier": 3,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "海豚.dolphin",
+    "kind": "word",
+    "target": "海豚",
+    "reading": "hǎitún",
+    "base": ["dolphin"],
+    "tier": 3,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "企鹅.penguin",
+    "kind": "word",
+    "target": "企鹅",
+    "reading": "qǐ'é",
+    "base": ["penguin"],
+    "tier": 3,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "山羊.goat",
+    "kind": "word",
+    "target": "山羊",
+    "reading": "shānyáng",
+    "base": ["goat"],
+    "tier": 3,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "鸟窝.nest",
+    "kind": "word",
+    "target": "鸟窝",
+    "reading": "niǎowō",
+    "base": ["nest (bird's)", "nest"],
+    "tier": 3,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "昆虫.insect",
+    "kind": "word",
+    "target": "昆虫",
+    "reading": "kūnchóng",
+    "base": ["insect"],
+    "tier": 3,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "南瓜.pumpkin",
+    "kind": "word",
+    "target": "南瓜",
+    "reading": "nánguā",
+    "base": ["pumpkin"],
+    "tier": 3,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "菠菜.spinach",
+    "kind": "word",
+    "target": "菠菜",
+    "reading": "bōcài",
+    "base": ["spinach"],
+    "tier": 3,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "樱桃.cherry",
+    "kind": "word",
+    "target": "樱桃",
+    "reading": "yīngtáo",
+    "base": ["cherry (fruit)", "cherry"],
+    "tier": 3,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "酸奶.yoghurt",
+    "kind": "word",
+    "target": "酸奶",
+    "reading": "suānnǎi",
+    "base": ["yoghurt", "yogurt"],
+    "tier": 3,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "醋.vinegar",
+    "kind": "word",
+    "target": "醋",
+    "reading": "cù",
+    "base": ["vinegar"],
+    "tier": 3,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "盖子.lid",
+    "kind": "word",
+    "target": "盖子",
+    "reading": "gàizi",
+    "base": ["lid (of a pot or box)", "lid"],
+    "tier": 3,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "罐头.tin",
+    "kind": "word",
+    "target": "罐头",
+    "reading": "guàntou",
+    "base": ["tin (of food)", "tin", "can"],
+    "tier": 3,
+    "topics": ["food", "shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "海绵.sponge",
+    "kind": "word",
+    "target": "海绵",
+    "reading": "hǎimián",
+    "base": ["sponge"],
+    "tier": 3,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "胶水.glue",
+    "kind": "word",
+    "target": "胶水",
+    "reading": "jiāoshuǐ",
+    "base": ["glue"],
+    "tier": 3,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "防晒霜.sun-cream",
+    "kind": "word",
+    "target": "防晒霜",
+    "reading": "fángshàishuāng",
+    "base": ["sun cream", "sunscreen"],
+    "tier": 3,
+    "topics": ["travel", "body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "轮胎.tyre",
+    "kind": "word",
+    "target": "轮胎",
+    "reading": "lúntāi",
+    "base": ["tyre", "tire"],
+    "tier": 3,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "安全带.seat-belt",
+    "kind": "word",
+    "target": "安全带",
+    "reading": "ānquándài",
+    "base": ["seat belt", "seatbelt"],
+    "tier": 3,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "头盔.helmet",
+    "kind": "word",
+    "target": "头盔",
+    "reading": "tóukuī",
+    "base": ["helmet"],
+    "tier": 3,
+    "topics": ["travel", "free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "飞行员.pilot",
+    "kind": "word",
+    "target": "飞行员",
+    "reading": "fēixíngyuán",
+    "base": ["pilot"],
+    "tier": 3,
+    "topics": ["work", "travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "园丁.gardener",
+    "kind": "word",
+    "target": "园丁",
+    "reading": "yuándīng",
+    "base": ["gardener"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "打哈欠.to-yawn",
+    "kind": "word",
+    "target": "打哈欠",
+    "reading": "dǎ hāqian",
+    "base": ["to yawn"],
+    "tier": 3,
+    "topics": ["body"],
+    "wordType": "verb"
   }
 ]

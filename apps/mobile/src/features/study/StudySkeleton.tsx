@@ -4,10 +4,11 @@ import { useTranslations } from "use-intl";
 
 import { colors } from "@/theme/theme";
 
-import { RowFace, rowStyles } from "./BoardRows";
+import { RowFace } from "./BoardRows";
 import { BoardScreen } from "./BoardScreen";
 import { CardRoom } from "./FirstCard";
 import { BoardFrame } from "./OptionsBoard";
+import { rowStyles } from "./rowStyles";
 import { GoRow } from "./SessionGo";
 import { SizeRow } from "./SizeRow";
 

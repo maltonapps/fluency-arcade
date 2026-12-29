@@ -1548,5 +1548,53 @@
   {
     "itemId": "消失.to-disappear",
     "note": "消失 is to disappear from sight; 失去 is to lose something you had."
+  },
+  {
+    "itemId": "敢.to-dare",
+    "note": "敢 is to dare, before a verb: 我不敢去; 勇敢 is brave."
+  },
+  {
+    "itemId": "环境.environment",
+    "note": "环境 is the environment or surroundings; 周围 is what is around you."
+  },
+  {
+    "itemId": "怀疑.to-doubt",
+    "note": "怀疑 is to doubt or suspect; 相信 is its opposite, to believe."
+  },
+  {
+    "itemId": "肯定.certainly",
+    "note": "肯定 is certainly: 他肯定来; 一定 is must, or definitely about a plan."
+  },
+  {
+    "itemId": "另外.in-addition",
+    "note": "另外 is in addition, often starting a sentence; 别的 is other, before a noun."
+  },
+  {
+    "itemId": "禁止.to-prohibit",
+    "note": "禁止 is to ban, often on signs: 禁止吸烟; 不许 is the spoken 'not allowed'."
+  },
+  {
+    "itemId": "任何.any",
+    "note": "任何 is any at all, usually with 都: 任何人都可以."
+  },
+  {
+    "itemId": "弄.to-do-handle",
+    "note": "弄 is a casual do, make or fix: 弄坏 is to break it; 做 is the plain make."
+  },
+  {
+    "itemId": "迟到.to-be-late",
+    "note": "迟到 is to arrive late; 晚 is late in time, as in 太晚了."
+  },
+  {
+    "itemId": "几乎.almost",
+    "note": "几乎 is almost, with 都 or a negative: 几乎没有; 差不多 is about the same."
+  },
+  {
+    "itemId": "讲.to-speak",
+    "note": "讲 is to tell or speak about something: 讲故事; 说 is the everyday say."
+  },
+  {
+    "itemId": "照顾.to-look-after",
+    "note": "照顾 is to look after a person or pet; 看 is to look at or watch."
   }
 ]

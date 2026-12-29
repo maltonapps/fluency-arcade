@@ -1389,5 +1389,49 @@
   {
     "itemId": "la-firma.signature",
     "note": "La firma is your signature; el autógrafo is a famous person's signature."
+  },
+  {
+    "itemId": "el-cerebro.brain",
+    "note": "El cerebro is the organ; la mente is the mind and la cabeza is the head."
+  },
+  {
+    "itemId": "terco.stubborn",
+    "note": "Terco is stubborn; testarudo is the same, and cabezota is the casual one."
+  },
+  {
+    "itemId": "entre.between",
+    "note": "Entre is between or among; after it use tú and yo: entre tú y yo, not ti."
+  },
+  {
+    "itemId": "abajo.downstairs",
+    "note": "Abajo is down or below with no object; debajo de is under something."
+  },
+  {
+    "itemId": "el-sueldo.salary",
+    "note": "El sueldo is regular pay from a job; la paga is pocket money or a one-off payment."
+  },
+  {
+    "itemId": "confiar.to-trust",
+    "note": "Confiar en is to trust someone; fiarse de is almost the same; creer is to believe."
+  },
+  {
+    "itemId": "romper.to-break",
+    "note": "Romper is to break something; romperse is when it breaks: se rompió el vaso."
+  },
+  {
+    "itemId": "echar.to-throw-out",
+    "note": "Echar is to throw out or pour in; echar de menos is to miss someone."
+  },
+  {
+    "itemId": "parecer.to-seem",
+    "note": "Parecer is to seem: parece fácil; parecerse a is to look like someone."
+  },
+  {
+    "itemId": "luchar.to-fight",
+    "note": "Luchar is to fight for a cause or struggle on; pelear is to brawl or quarrel."
+  },
+  {
+    "itemId": "pelear.to-fight",
+    "note": "Pelear is to fight with fists or words; pelearse con is to fall out with someone."
   }
 ]

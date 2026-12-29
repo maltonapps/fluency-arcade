@@ -17,7 +17,7 @@ import { ko } from "@fluency-arcade/core/i18n/ko";
 import { pl } from "@fluency-arcade/core/i18n/pl";
 import { zh } from "@fluency-arcade/core/i18n/zh";
 
-import { ratingsLayout } from "./ratingsLayout.ts";
+import { ratingsLayout, WIDE_RATINGS } from "./ratingsLayout.ts";
 
 const TEXT = { de, en, es, fr, ja, ko, pl, zh };
 
@@ -67,6 +67,22 @@ describe("ratingsLayout", () => {
     assert.deepEqual(on(390, "fr"), twoRows);
     // むずかしい stays whole, though Japanese may break between any two characters.
     assert.deepEqual(on(390, "ja"), twoRows);
+  });
+
+  it("keeps one row at a desktop's sizes, the names as big as fit", () => {
+    const onDesktop = (lang: keyof typeof TEXT) =>
+      ratingsLayout(
+        RATINGS.map((r) => TEXT[lang].study.ratings[r]),
+        608,
+        1,
+        WIDE_RATINGS,
+      );
+
+    assert.deepEqual(onDesktop("en"), { fontSize: 18, twoRows: false });
+
+    for (const lang of Object.keys(TEXT) as (keyof typeof TEXT)[]) {
+      assert.equal(onDesktop(lang).twoRows, false, lang);
+    }
   });
 
   it("counts the phone's own text size", () => {

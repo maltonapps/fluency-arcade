@@ -1,7 +1,6 @@
 import { WORD_LESSON } from "@fluency-arcade/core/config/game";
 import { lessonsDoneKey } from "@fluency-arcade/core/features/lessons/lessonsDone";
 import { topicLessons } from "@fluency-arcade/core/features/lessons/topicLessons";
-import { mainMeaning } from "@fluency-arcade/core/game/types";
 import { en } from "@fluency-arcade/core/i18n/en";
 import { lessonsAddress } from "@fluency-arcade/core/lib/apiAddresses";
 import { loadPack } from "@fluency-arcade/core/packs/index";
@@ -11,6 +10,7 @@ import { expect, type Page } from "@playwright/test";
 import { eq } from "drizzle-orm";
 
 import { fastForwardTo } from "../fixtures/duel";
+import { DRILL_ROUNDS, drillAnswer, drillRound } from "../fixtures/lesson";
 import { test as signedIn, testDb } from "../fixtures/signedIn";
 import { t } from "../fixtures/text";
 
@@ -46,27 +46,9 @@ async function press(page: Page, name: string) {
 
 /** Plays the drill with every pick right, to LESSON DONE. */
 async function playDrill(page: Page, words: readonly WordItem[]) {
-  const of = 2 * WORD_LESSON.words;
-
-  for (let n = 1; n <= of; n++) {
-    const squares = page.getByRole("img", {
-      name: t("script.progress", { n, of }),
-    });
-
-    await fastForwardTo(page, squares);
-
-    // The card holds the round squares, which have no text, and the prompt.
-    const card = (await squares.locator("..").textContent()) ?? "";
-    const wordRound = n <= WORD_LESSON.words;
-    const word = words.find((w) =>
-      wordRound ? card.startsWith(w.target) : card === mainMeaning(w),
-    );
-
-    if (!word) {
-      throw new Error(`No word of the lesson is the prompt "${card}"`);
-    }
-
-    await press(page, wordRound ? mainMeaning(word) : word.target);
+  for (let n = 1; n <= DRILL_ROUNDS; n++) {
+    await fastForwardTo(page, drillRound(page, n));
+    await press(page, await drillAnswer(page, words, n));
   }
 
   await fastForwardTo(

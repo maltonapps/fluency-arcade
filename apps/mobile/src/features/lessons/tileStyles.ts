@@ -1,11 +1,14 @@
 import { StyleSheet } from "react-native";
 
-import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
+import { BORDER, colors, fonts, pixelShadow, wideShadow } from "@/theme/theme";
+
+import { NAME_SPACING, WIDE_PADDING, WIDE_SHADOW } from "./wideTiles";
 
 const PADDING = 10;
 
-/** A tile's edges and padding, both sides. */
+/** A tile's edges and padding, both sides, and a desktop's. */
 export const TILE_BOX = 2 * (BORDER + PADDING);
+export const WIDE_BOX = 2 * (BORDER + WIDE_PADDING);
 
 /** The most a tile's text grows with the phone's own text size: more, and a topic's longest word breaks in a 320dp phone's tile. */
 export const TILE_TEXT_SCALE = 1.1;
@@ -31,4 +34,19 @@ export const tileStyles = StyleSheet.create({
     letterSpacing: 1,
     color: colors.board,
   },
+});
+
+/** The desktop sizes over `tileStyles`. */
+export const wideTile = StyleSheet.create({
+  tile: {
+    gap: 12,
+    paddingHorizontal: WIDE_PADDING,
+    paddingTop: 18,
+    paddingBottom: 14,
+    ...wideShadow(WIDE_SHADOW, colors.player),
+  },
+  // So five rows fit an upright tablet.
+  upright: { paddingTop: 14, paddingBottom: 12 },
+  hover: { backgroundColor: colors.tileHover },
+  name: { fontSize: 16, lineHeight: 18.4, letterSpacing: NAME_SPACING },
 });

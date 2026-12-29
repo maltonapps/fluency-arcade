@@ -8,9 +8,10 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { LangText } from "@/components/LangText";
+import { useWide } from "@/lib/WideScreen";
 import { colors } from "@/theme/theme";
 
-import { tileStyles } from "./tileStyles";
+import { tileStyles, wideTile } from "./tileStyles";
 
 /** A letter's square. */
 const LETTER = 32;
@@ -34,6 +35,7 @@ export function ScriptTile({
   onPress: () => void;
 }) {
   const t = useTranslations();
+  const wide = useWide();
   const name = t(`script.${script}.title`);
 
   return (
@@ -41,13 +43,18 @@ export function ScriptTile({
       accessibilityRole="button"
       accessibilityLabel={name}
       onPress={onPress}
-      style={({ pressed }) => [
+      style={({ pressed, hovered }) => [
         tileStyles.tile,
+        wide && [
+          wideTile.tile,
+          wide.upright && wideTile.upright,
+          hovered && wideTile.hover,
+        ],
         styles.tile,
         pressed && tileStyles.pressed,
       ]}
     >
-      <Text style={tileStyles.name}>{name}</Text>
+      <Text style={[tileStyles.name, wide && wideTile.name]}>{name}</Text>
       <View style={styles.letters}>
         {letters.slice(0, SCRIPT_LESSON.tileSample).map((l) => (
           <View key={l.letter} style={styles.square}>
