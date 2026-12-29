@@ -8,8 +8,9 @@ import { TOPICS } from "@fluency-arcade/core/packs/topics";
 
 import { inPack, type PackOffer } from "./wordbookUrl.ts";
 
-/** One key per language pack: the whole Wordbook keeps one search and filters. */
-const keyOf = (packId: string) => `word-duel:wordbook:${packId}`;
+/** One key per language pack, and per `account` where the site names it: the whole Wordbook keeps one search and filters. */
+const keyOf = (packId: string, account?: string) =>
+  `word-duel:wordbook:${packId}${account ? `:${account}` : ""}`;
 
 const pick = <T extends string>(
   v: unknown,
@@ -52,9 +53,9 @@ export function parseMemory(
 }
 
 /** The stored string for one pack, for `parseMemory`; null when none or storage is blocked. */
-export function storedMemory(packId: string): string | null {
+export function storedMemory(packId: string, account?: string): string | null {
   try {
-    return window.localStorage.getItem(keyOf(packId));
+    return window.localStorage.getItem(keyOf(packId, account));
   } catch {
     return null;
   }
@@ -64,9 +65,10 @@ export function storedMemory(packId: string): string | null {
 export function writeMemory(
   packId: string,
   filters: WordbookFilters | null,
+  account?: string,
 ): void {
   try {
-    const key = keyOf(packId);
+    const key = keyOf(packId, account);
 
     if (!filters || !isFiltering(filters)) {
       window.localStorage.removeItem(key);

@@ -25,6 +25,7 @@ import {
   newPasswordPlayer,
   newSession,
   signIn,
+  signInNewPlayer,
   test as signedIn,
   testDb,
 } from "../fixtures/signedIn";
@@ -281,7 +282,7 @@ guest(
 
 signedIn(
   "the account menu shows the missed count and leads where each page is, the Wordbook with the filters last used",
-  async ({ page, baseURL = "", signedIn: player }) => {
+  async ({ page, context, baseURL = "", signedIn: player }) => {
     await seedHistory(player.id, [
       { daysAgo: 2, rounds: [wrong(WORDS[0]), wrong(WORDS[1])] },
     ]);
@@ -314,6 +315,13 @@ signedIn(
     );
     await row(en.account.menu.account).click();
     await expect(page).toHaveURL(ACCOUNT);
+
+    // The next account in this browser starts with no search.
+    await signOut(page);
+    await signInNewPlayer(context, baseURL);
+    await page.goto(PROGRESS);
+    await openMenu(page);
+    await expect(row(en.wordbook.title)).toHaveAttribute("href", LANDING);
   },
 );
 

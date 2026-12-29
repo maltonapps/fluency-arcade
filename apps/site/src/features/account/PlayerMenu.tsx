@@ -21,14 +21,21 @@ import { premiumUrl } from "./gameApp";
 import { menuStatsPath, siteMenu } from "./siteMenu";
 import { useFrame } from "./useFrame";
 
-/** The WORDBOOK and DAILY rows. WORDBOOK opens it in the search and filters last used in the course, which the course's content says are still offered. */
-function Rows({ stats }: { stats: MenuStats | null }) {
+/** The WORDBOOK and DAILY rows. WORDBOOK opens it in the search and filters the account last used in the course, which the course's content says are still offered. */
+function Rows({
+  stats,
+  account,
+}: {
+  stats: MenuStats | null;
+  account: string;
+}) {
   const { app, asked } = useFrame();
   const pack = use(loadPack(app.packId));
-  const place = useWordbookMemory(app.packId, {
-    tiers: packTiers(pack),
-    topics: offeredTopics(pack, "words"),
-  });
+  const place = useWordbookMemory(
+    app.packId,
+    { tiers: packTiers(pack), topics: offeredTopics(pack, "words") },
+    account,
+  );
 
   return (
     <StatsRows
@@ -61,7 +68,7 @@ export function PlayerMenu({ player }: { player: Visitor }) {
             />
           }
         >
-          <Rows stats={data ?? null} />
+          <Rows stats={data ?? null} account={player.id} />
         </Suspense>
       }
       premium={

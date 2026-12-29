@@ -15,6 +15,7 @@ export function WordbookPage({
   app,
   siteUrl,
   asked,
+  account,
 }: {
   data: WordbookData;
   app: GameApp;
@@ -22,9 +23,11 @@ export function WordbookPage({
   siteUrl: string;
   /** The course the page's address names. */
   asked: string | null;
+  /** The player's id. */
+  account: string;
 }) {
   const pack = use(loadPack(app.packId));
-  const nav = useWordbookNav(pack);
+  const nav = useWordbookNav(pack, account);
 
   return (
     <WordbookParts value={{ app, opened }}>

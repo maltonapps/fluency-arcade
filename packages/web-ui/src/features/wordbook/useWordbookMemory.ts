@@ -18,10 +18,12 @@ const onStorage = (changed: () => void) => {
 export function useWordbookMemory(
   packId: string,
   offer: PackOffer,
+  /** Whose they are; without it, the browser's. */
+  account?: string,
 ): WordbookPlace {
   const stored = useSyncExternalStore(
     onStorage,
-    () => storedMemory(packId),
+    () => storedMemory(packId, account),
     () => null,
   );
 
