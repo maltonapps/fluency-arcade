@@ -11,6 +11,7 @@ import { StartHeld } from "@/features/duel/StartButton";
 import { RoadSignsScreen } from "@/features/road-signs/RoadSignsScreen";
 import { useSettings } from "@/features/settings/SettingsProvider";
 import { goBack } from "@/lib/goBack";
+import { WideScreen } from "@/lib/WideScreen";
 
 /** A Road signs run (#1452) in the chosen language, at its own difficulty, from the arcade's words (#1247). */
 export default function RoadSignsPage() {
@@ -22,9 +23,11 @@ export default function RoadSignsPage() {
   }
 
   return (
-    <Suspense fallback={<Screen>{null}</Screen>}>
-      <RoadSignsRun packId={packId} />
-    </Suspense>
+    <WideScreen>
+      <Suspense fallback={<Screen game>{null}</Screen>}>
+        <RoadSignsRun packId={packId} />
+      </Suspense>
+    </WideScreen>
   );
 }
 

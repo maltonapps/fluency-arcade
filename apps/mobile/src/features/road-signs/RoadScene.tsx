@@ -2,16 +2,19 @@ import type { RoadSignsState } from "@fluency-arcade/core/features/road-signs/ro
 import type { PackShell } from "@fluency-arcade/core/packs/types";
 import { PixelRatio, StyleSheet, View } from "react-native";
 
+import { Zoomed } from "@/components/Zoomed";
 import { Countdown } from "@/features/duel/Countdown";
 import { FeedbackBand } from "@/features/duel/FeedbackBand";
+import { SceneCountdown } from "@/game/minigames/typing-race/SceneCountdown";
+import { useWide } from "@/lib/WideScreen";
 
 import { Rider } from "./Rider";
 import { RoadArt } from "./RoadArt";
 import { LaneFlash, SpeedLines } from "./RoadFx";
 import {
-  artSize,
   FROM_BOTTOM,
   rideOf,
+  roadLook,
   roadLoopMs,
   SCENE_MIN,
 } from "./roadLayout";
@@ -38,6 +41,7 @@ export function RoadScene({
 }) {
   const { size, onLayout } = useSceneSize();
   const { phase, outcome, count } = state;
+  const wide = useWide();
 
   return (
     <View style={styles.scene} onLayout={onLayout}>
@@ -48,20 +52,23 @@ export function RoadScene({
         <OutcomeCard
           state={state}
           bottom={
-            FROM_BOTTOM.board * artSize({ ...size, scale: PixelRatio.get() })
+            FROM_BOTTOM.board * roadLook(size, wide, PixelRatio.get()).art
           }
         />
       )}
-      {phase === "countdown" && (
+      {phase === "countdown" && wide && <SceneCountdown count={count} />}
+      {phase === "countdown" && !wide && (
         <View pointerEvents="none" style={styles.countdown}>
           <Countdown count={count} />
         </View>
       )}
       {/* The card names a right or wrong sign; the band is for the stage it clears. */}
-      <FeedbackBand
-        state={outcome?.stageCleared ? state : { ...state, outcome: null }}
-        pack={pack}
-      />
+      <Zoomed style={styles.bandRow}>
+        <FeedbackBand
+          state={outcome?.stageCleared ? state : { ...state, outcome: null }}
+          pack={pack}
+        />
+      </Zoomed>
     </View>
   );
 }
@@ -78,7 +85,7 @@ function Stage({
 }) {
   const { phase, outcome, step, turn, round, signMs, fxKey } = state;
   const { width } = size;
-  const art = artSize({ ...size, scale: PixelRatio.get() });
+  const { art, s } = roadLook(size, useWide(), PixelRatio.get());
   const waiting = phase === "idle" || phase === "countdown";
   const resolving = phase === "resolving" && outcome != null;
 
@@ -98,7 +105,7 @@ function Stage({
         {resolving && outcome.stageCleared && (
           <SpeedLines width={width} art={art} />
         )}
-        {waiting && <BlankSign art={art} />}
+        {waiting && <BlankSign art={art} s={s} />}
       </View>
       {phase === "playing" && step === "sign" && (
         <PassingSign
@@ -108,6 +115,7 @@ function Stage({
           signMs={signMs}
           {...size}
           art={art}
+          s={s}
         />
       )}
       <View
@@ -130,6 +138,8 @@ const styles = StyleSheet.create({
     flexBasis: 0,
     minHeight: SCENE_MIN,
   },
+  // On a desktop, the scene's bottom edge: the band is placed from it.
+  bandRow: { position: "absolute", right: 0, bottom: 0, left: 0, height: 0 },
   countdown: {
     ...StyleSheet.absoluteFill,
     alignItems: "center",

@@ -1,4 +1,3 @@
-import { ROAD_SIGNS } from "@fluency-arcade/core/config/roadSigns";
 import {
   initialRoadSigns,
   moreToAnswer,
@@ -17,6 +16,7 @@ import { AppState } from "react-native";
 import { useSoloDuelSounds } from "@/features/sound/useSoloDuelSounds";
 import { useRoundClock } from "@/game/useRoundClock";
 
+import { signUpMs } from "./roadLayout";
 import { roadWatch } from "./roadWatch";
 
 /**
@@ -111,8 +111,7 @@ export function useRoadSigns(
       return;
     }
 
-    const ms =
-      2 * ROAD_SIGNS.rideMs + signMs + (last ? 0 : ROAD_SIGNS.betweenMs);
+    const ms = signUpMs(signMs, last);
 
     watch.signUp(performance.now() + ms);
     const t = setTimeout(() => {
