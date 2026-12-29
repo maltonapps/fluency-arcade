@@ -14,7 +14,6 @@ import { useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 import { BackHandler } from "react-native";
 
-import { readerOf } from "@/features/account/accountReads";
 import { useSaveGame } from "@/features/duel/useSaveGame";
 import { useSettings } from "@/features/settings/SettingsProvider";
 import { useInFlight } from "@/lib/useInFlight";
@@ -107,33 +106,27 @@ export function useStudyRun(pack: LanguagePack, linked: LinkedSet | null) {
 
   useSaveGame(
     { startedAt: run?.session.startedAt ?? 0, played, over },
-    (queryClient) => {
-      // Read as the session ends: TRY AGAIN sends it as the same account.
-      const player = readerOf(queryClient);
-
-      return {
-        startedAt: run?.session.startedAt ?? 0,
-        best: null,
-        send: () =>
-          run
-            ? saveStudy(
-                queryClient,
-                run.deal.direction === "both"
-                  ? {
-                      packId,
-                      direction: null,
-                      directions: new Map(
-                        run.cards.map((c) => [c.itemId, c.direction]),
-                      ),
-                    }
-                  : { packId, direction: run.deal.direction },
-                run.session,
-                Date.now(),
-                player,
-              )
-            : Promise.resolve(false),
-      };
-    },
+    (queryClient) => ({
+      startedAt: run?.session.startedAt ?? 0,
+      best: null,
+      send: () =>
+        run
+          ? saveStudy(
+              queryClient,
+              run.deal.direction === "both"
+                ? {
+                    packId,
+                    direction: null,
+                    directions: new Map(
+                      run.cards.map((c) => [c.itemId, c.direction]),
+                    ),
+                  }
+                : { packId, direction: run.deal.direction },
+              run.session,
+              Date.now(),
+            )
+          : Promise.resolve(false),
+    }),
     setSaved,
   );
   const open = run?.open ?? false;

@@ -102,15 +102,14 @@ export async function dealStudy(
  * Sends a flashcard session to word history as a solo duel of
  * `flashcards` (`studyRecordOf`), the way every game is sent; it keeps no
  * best score and has no coach. Once kept, the shelf and the Wordbook are
- * read again so their counts are current. `player` is the account that
- * played it. Never rejects: answers whether it was sent.
+ * read again so their counts are current. Never rejects: answers whether
+ * it was sent.
  */
 export async function saveStudy(
   queryClient: QueryClient,
   meta: { packId: string } & StudyRecordDirection,
   session: StudySession,
   endedAt: number,
-  player: string | undefined,
 ): Promise<boolean> {
   return saveGame(
     queryClient,
@@ -123,6 +122,5 @@ export async function saveStudy(
       // The id keeps a session sent twice to one row.
       record: studyRecordOf(randomUUID(), meta, session, endedAt),
     },
-    player,
   );
 }

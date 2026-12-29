@@ -196,14 +196,13 @@ async function readAgain(queryClient: QueryClient, packId: string) {
   await queryClient.invalidateQueries(wordbookQuery(packId));
 }
 
-/** `sendGame`, then what it changes read again, for a game with no game over (a flashcard session, a lesson's drill). `player` is left out only when it is sent as soon as it is played. */
+/** `sendGame`, then what it changes read again, for a game with no game over (a flashcard session, a lesson's drill). */
 export async function saveGame(
   queryClient: QueryClient,
   meta: SaveMeta,
   game: GameSave,
-  player = readerOf(queryClient),
 ): Promise<boolean> {
-  const saved = await sendGame(queryClient, meta, game, player);
+  const saved = await sendGame(queryClient, meta, game, readerOf(queryClient));
 
   if (saved) {
     await readAgain(queryClient, meta.packId);
