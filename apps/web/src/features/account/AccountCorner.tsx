@@ -7,8 +7,6 @@ import type { Account } from "@/features/account/useAccount";
 import { SignInButton } from "@fluency-arcade/web-ui/features/account/SignInButton.tsx";
 
 import { useMenuScreen } from "../../components/MenuScreen";
-import { PagePremiumRow } from "./PagePremiumRow";
-import { webMenu } from "./webMenu";
 
 /*
  * The menus are split out of the page's first chunk; both still render on the
@@ -19,16 +17,12 @@ import { webMenu } from "./webMenu";
  * A guest's menu is only shown on a phone, but CSS picks the width, so every
  * guest page loads its chunk (Radix's menu) from tablet up too: accepted, so
  * the corner is right at first paint at every width with nothing jumping.
+ * Their rows are imported there, never here: a row brings the menu's code.
  */
 const PlayerMenu = dynamic(
   async () => (await import("./PlayerMenu")).PlayerMenu,
 );
-const GuestMenuButton = dynamic(
-  async () =>
-    (
-      await import("@fluency-arcade/web-ui/features/account/GuestMenuButton.tsx")
-    ).GuestMenuButton,
-);
+const GuestMenu = dynamic(async () => (await import("./GuestMenu")).GuestMenu);
 
 /**
  * The top bar's account corner: for a guest, SIGN IN from tablet up and a
@@ -51,11 +45,7 @@ function AccountCorner({
     return (
       <>
         <SignInButton onClick={onOpenSignIn} />
-        <GuestMenuButton
-          site={webMenu}
-          premium={<PagePremiumRow />}
-          onOpenSignIn={onOpenSignIn}
-        />
+        <GuestMenu onOpenSignIn={onOpenSignIn} />
       </>
     );
   }
