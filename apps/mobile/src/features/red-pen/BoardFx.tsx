@@ -2,6 +2,7 @@ import { Image, StyleSheet, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { Sprite } from "@/features/wordbies/Sprite";
+import { imageProps } from "@/lib/ariaProps";
 import { useReduceMotion } from "@/lib/useReduceMotion";
 
 import cross from "../../../assets/brand/red-pen/cross.png";
@@ -18,8 +19,7 @@ export function Tick({ art }: { art: number }) {
 
   return (
     <View
-      accessible
-      accessibilityLabel={t("redPen.nothingWrong")}
+      {...imageProps(t("redPen.nothingWrong"))}
       pointerEvents="none"
       style={[styles.tick, { marginTop: -22 * art, marginLeft: -32 * art }]}
     >

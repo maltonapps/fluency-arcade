@@ -48,6 +48,34 @@
   z-index: 1;
 }
 
+/* Red pen's tile, under the mouse or with the focus, lifts off the board on a
+   desktop, as the website's (`redPen.module.css`); it has no edge, so its
+   corners sit closer. */
+@media (width >= 600px) {
+  [data-pen-tile]:focus-visible:not(:disabled) {
+    z-index: 1;
+    box-shadow: 0 8px 0 #24543e;
+    transform: translateY(-4px);
+  }
+
+  [data-pen-tile]:focus-visible:not(:disabled)::after {
+    inset: -8px -12px -12px -8px;
+  }
+}
+
+@media (width >= 600px) and (hover: hover) {
+  [data-pen-tile]:hover:not(:disabled) {
+    box-shadow: 0 8px 0 #24543e;
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-pen-tile]:not(:disabled) {
+    transform: none;
+  }
+}
+
 /* A field can't draw ::after: its edge lights up. */
 input:focus-visible {
   outline: 3px solid #3dd6c0;

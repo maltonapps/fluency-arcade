@@ -4,10 +4,12 @@ import type { ReactNode } from "react";
 import { Animated, StyleSheet, View } from "react-native";
 
 import { Countdown } from "@/features/duel/Countdown";
+import { SceneCountdown } from "@/game/minigames/typing-race/SceneCountdown";
 import { keyframes } from "@/lib/pixelSteps";
 import { useReduceMotion } from "@/lib/useReduceMotion";
 import { useSpriteClock } from "@/lib/useSpriteClock";
 import { useTablet } from "@/lib/useTablet";
+import { useWide } from "@/lib/WideScreen";
 
 import { BoardFrame, Tray } from "./BoardFrame";
 import { Dust, FxSprites, Tick } from "./BoardFx";
@@ -82,6 +84,7 @@ export function RedPenBoard({
   onTap: (index: number) => void;
 }) {
   const tablet = useTablet();
+  const wide = useWide();
   const { phase, round, outcome, step, tapped, count, roundShownAt } = state;
   const { pen, translation } = round;
   const dealt = phase === "playing" || phase === "resolving";
@@ -125,7 +128,8 @@ export function RedPenBoard({
       <Tray art={art} />
       <Dust missed={missed} fxKey={state.fxKey} art={art} />
       <FxSprites art={art} />
-      {phase === "countdown" && (
+      {phase === "countdown" && wide && <SceneCountdown count={count} />}
+      {phase === "countdown" && !wide && (
         <View pointerEvents="none" style={styles.countdown}>
           <Countdown count={count} light />
         </View>

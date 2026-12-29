@@ -1,13 +1,17 @@
 import type { Tapped } from "@fluency-arcade/core/features/red-pen/redPenRun";
 import type { LangText, PenSentence } from "@fluency-arcade/core/game/types";
+import { type ComponentRef, useRef } from "react";
 import { Animated, StyleSheet, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { heldRange } from "@/lib/pixelSteps";
 import { SLOP_44 } from "@/lib/tapSlop";
+import { useArrowFocus } from "@/lib/useArrowFocus";
 import { useReduceMotion } from "@/lib/useReduceMotion";
 import { useScreenSize } from "@/lib/useScreenSize";
 import { useSpriteClock } from "@/lib/useSpriteClock";
+import { useTileFocus } from "@/lib/useTileFocus";
+import { useWide } from "@/lib/WideScreen";
 
 import duster from "../../../assets/brand/red-pen/duster.png";
 import type { BoardLayout } from "./boardLayout";
@@ -55,6 +59,25 @@ function Duster({ width, art }: { width: number; art: number }) {
   );
 }
 
+/** A desktop's keys on the tiles: the arrows move between them, and the first takes the focus at each new sentence. */
+function useTileKeys(
+  pen: PenSentence,
+  live: boolean,
+  rows: readonly (readonly unknown[])[],
+) {
+  const tiles = useRef<ComponentRef<typeof View>>(null);
+  const wide = useWide() !== null;
+
+  useArrowFocus(tiles);
+  useTileFocus(tiles, {
+    live: live && wide,
+    tiles: pen.tiles,
+    columns: rows.map((row) => row.length).join(),
+  });
+
+  return tiles;
+}
+
 /**
  * The sentence's tiles in order (#1453), chalked on behind a duster, in rows
  * worked out before they are drawn (`tileRows`). Mounted afresh for each
@@ -95,10 +118,13 @@ export function PenTiles({
     };
   };
 
+  const tiles = useTileKeys(pen, live, rows);
+
   return (
     <>
       <Reveal {...WIPE} width={roomWidth + 2 * OUT} style={styles.wipe}>
         <View
+          ref={tiles}
           role="group"
           aria-label={t("redPen.sentenceAria")}
           style={styles.tiles}
@@ -115,6 +141,7 @@ export function PenTiles({
                 return (
                   <PenTile
                     key={index}
+                    keyNumber={index + 1}
                     t={{ ...lang, text }}
                     font={font}
                     shift={
