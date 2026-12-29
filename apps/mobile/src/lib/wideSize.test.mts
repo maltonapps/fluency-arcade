@@ -31,6 +31,22 @@ describe("wideSize", () => {
     assert.equal(wideSize(1200, 1600)?.upright, false);
   });
 
+  it("is a desktop's from 1200 wide, whatever its height", () => {
+    assert.equal(wideSize(1199, 800)?.desktop, false);
+    assert.equal(wideSize(1200, 800)?.desktop, true);
+    assert.equal(wideSize(1200, 1600)?.desktop, true);
+  });
+
+  it("gives a duel's height inside its margins, before the step, no taller than its frame", () => {
+    const tall = (width: number, height: number) =>
+      Math.round(wideSize(width, height, "duel")?.tall ?? 0);
+
+    assert.equal(tall(1366, 608), 560);
+    assert.equal(tall(1280, 800), 619);
+    // The website's frame is 820 with its margins.
+    assert.equal(tall(768, 1024), 772);
+  });
+
   it("steps a menu page as the website's --s-menu does", () => {
     const step = (width: number, height: number) =>
       wideSize(width, height, "menu")?.s;
