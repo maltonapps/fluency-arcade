@@ -1,3 +1,5 @@
+import { saverOf } from "../../playedAs.ts";
+
 /** The app keeps the best with TanStack Query; no other cache may keep an account's best. */
 const PRIVATE = { "Cache-Control": "private, no-store" };
 
@@ -43,8 +45,8 @@ export function bestGet(deps: {
  * The best score route's PUT, for the mobile app, which can't call the web's
  * server action: saves `{ score }` as the account's best in the path's pack
  * and minigame (the write checks all three and keeps the higher). 204 once
- * saved, 401 for a guest, 400 for a body that isn't JSON or a best the write
- * refuses. The session cookie is SameSite=Lax, so another site's page can't
+ * saved, 401 for a guest or 412 for another account's score (`saverOf`), 400
+ * for a body that isn't JSON or a best the write refuses. The session cookie is SameSite=Lax, so another site's page can't
  * send it with a PUT; the app sends it by hand.
  */
 export function bestPut(deps: {
@@ -53,10 +55,10 @@ export function bestPut(deps: {
   writeBest: (userId: string, entry: unknown) => Promise<boolean>;
 }) {
   return async function PUT(request: Request, ctx: Ctx) {
-    const userId = await deps.currentUserId(request);
+    const userId = await saverOf(deps.currentUserId, request);
 
-    if (!userId) {
-      return new Response(null, { status: 401 });
+    if (userId instanceof Response) {
+      return userId;
     }
 
     const { packId, minigameId } = await ctx.params;

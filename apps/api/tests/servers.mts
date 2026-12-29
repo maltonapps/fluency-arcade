@@ -7,6 +7,7 @@ import { readFileSync } from "node:fs";
 import { setTimeout as sleep } from "node:timers/promises";
 import { stripVTControlCharacters } from "node:util";
 
+import { PLAYED_AS_HEADER } from "@fluency-arcade/core/lib/playedAsHeader";
 import { getDb } from "@fluency-arcade/server/db";
 import { TEST_DATABASE_URL } from "@fluency-arcade/server/localProxy";
 
@@ -134,12 +135,18 @@ export class Client {
   }
 }
 
-export type Asked = { method?: string; path: string; body?: unknown };
+/** `playedAs` is the account an app says a save was made as; an installed app from before that says none. */
+export type Asked = {
+  method?: string;
+  path: string;
+  body?: unknown;
+  playedAs?: string;
+};
 
 /** One request, with nothing kept from it. A `body` that is a string is sent as it is. */
 export async function ask(
   server: Server,
-  { method = "GET", path, body }: Asked,
+  { method = "GET", path, body, playedAs }: Asked,
   cookie = "",
   headers: Record<string, string> = newVisitor(),
 ): Promise<Answer> {
@@ -149,6 +156,7 @@ export async function ask(
     headers: {
       ...headers,
       ...(cookie && { cookie }),
+      ...(playedAs !== undefined && { [PLAYED_AS_HEADER]: playedAs }),
       ...(body !== undefined && { "content-type": "application/json" }),
     },
     ...(body !== undefined && {

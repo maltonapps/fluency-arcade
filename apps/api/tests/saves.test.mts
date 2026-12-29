@@ -1,6 +1,7 @@
 /**
  * A duel sent to the API is saved whole or not at all, and once however
- * often it is sent (#1520).
+ * often it is sent (#1520). A save is only ever for the account it was made
+ * as (#1532).
  *
  *   pnpm test:api
  */
@@ -8,11 +9,14 @@ import assert from "node:assert/strict";
 import { before, describe, it } from "node:test";
 
 import type { DuelRecord } from "@fluency-arcade/core/features/duel/duelSchema";
-import { duelsAddress } from "@fluency-arcade/core/lib/apiAddresses";
+import {
+  bestAddress,
+  duelsAddress,
+} from "@fluency-arcade/core/lib/apiAddresses";
 import * as schema from "@fluency-arcade/server/schema";
 import { eq, sql } from "drizzle-orm";
 
-import { newPlayer, type Player, wordStrike } from "./players.mts";
+import { newPlayer, PACK_ID, type Player, wordStrike } from "./players.mts";
 import { API, ask, testDb } from "./servers.mts";
 
 const ROUNDS = 10;
@@ -106,5 +110,74 @@ describe("a duel sent to the API", () => {
 
     assert.equal(await send(duel), 204);
     assert.deepEqual(await kept(), games(3));
+  });
+});
+
+describe("a save that names the account it was made as", () => {
+  const best = bestAddress(PACK_ID, "word-strike");
+  const { bestScore, duel } = schema;
+  let ana: Player;
+  let ben: Player;
+
+  before(async () => {
+    ana = await newPlayer(API);
+    ben = await newPlayer(API);
+  });
+
+  /** Sends one game and its score with `session`, as `playedAs` or naming nobody. */
+  async function save(session: Player, score: number, playedAs?: string) {
+    const answers = [
+      await ask(
+        API,
+        {
+          method: "POST",
+          path: duelsAddress(),
+          body: wordStrike({ rounds: 1 }),
+          playedAs,
+        },
+        session.token,
+      ),
+      await ask(
+        API,
+        { method: "PUT", path: best, body: { score }, playedAs },
+        session.token,
+      ),
+    ];
+
+    return answers.map(({ status, body }) => [status, body]);
+  }
+
+  /** How many games and which best an account has. */
+  async function has({ id }: Player) {
+    const [games, bests] = await Promise.all([
+      db.$count(duel, eq(duel.userId, id)),
+      db.select().from(bestScore).where(eq(bestScore.userId, id)),
+    ]);
+
+    return { games, best: bests.at(0)?.score ?? null };
+  }
+
+  it("is kept when that account is signed in", async () => {
+    assert.deepEqual(await save(ana, 100, ana.id), [
+      [204, ""],
+      [204, ""],
+    ]);
+    assert.deepEqual(await has(ana), { games: 1, best: 100 });
+  });
+
+  it("is refused, and saved to neither, when another one is", async () => {
+    const refused = [412, '{"reason":"another-account"}'];
+
+    assert.deepEqual(await save(ben, 900, ana.id), [refused, refused]);
+    assert.deepEqual(await has(ben), { games: 0, best: null });
+    assert.deepEqual(await has(ana), { games: 1, best: 100 });
+  });
+
+  it("is kept for the one signed in when it names nobody, as installed apps send it", async () => {
+    assert.deepEqual(await save(ben, 200), [
+      [204, ""],
+      [204, ""],
+    ]);
+    assert.deepEqual(await has(ben), { games: 1, best: 200 });
   });
 });
