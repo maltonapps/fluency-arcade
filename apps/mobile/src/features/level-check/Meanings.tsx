@@ -16,19 +16,39 @@ import { useTranslations } from "use-intl";
 import { LangText } from "@/components/LangText";
 import { usePlaySound } from "@/features/sound/usePlaySound";
 import { groupProps } from "@/lib/ariaProps";
+import { letterEms } from "@/lib/ems";
+import { pickFont } from "@/lib/pickFont";
 import { useArrowFocus } from "@/lib/useArrowFocus";
 import { useFirstFocus } from "@/lib/useFirstFocus";
 import { useKey } from "@/lib/useKey";
+import { useNarrow } from "@/lib/useNarrow";
 import { useSettledPress } from "@/lib/useSettledPress";
 import { useWide } from "@/lib/WideScreen";
 import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 
-import { useLevelWide, wideFont } from "./levelStyles";
+import { phoneTile, useLevelWide, wideFont } from "./levelStyles";
 
 const GAP = 12;
+const HEIGHT = 60;
+/** The right column's, inside the panel. */
+const SHADOW = 4;
 
 /** A desktop's row of four, each with its edges, padding and key beside the text. */
 const TYPE = { columns: 4, gap: GAP, room: 54, largest: 19 };
+
+/** A phone's two by two, in a browser: the largest type at which a meaning is whole in its tile. */
+const narrowFont = (text: string, narrow: number) =>
+  pickFont(
+    [text],
+    {
+      width: phoneTile(narrow - SHADOW, { columns: 2, gap: GAP }) - 24,
+      height: HEIGHT - 2 * BORDER,
+      fontScale: 1,
+      most: 19,
+      least: 9,
+    },
+    letterEms,
+  );
 
 /** One question's meanings; the next question mounts its own, so on a desktop the keys start on its first. */
 export function Meanings({
@@ -86,6 +106,7 @@ function Meaning({
   onPress: (press?: GestureResponderEvent) => void;
 }) {
   const wide = useLevelWide();
+  const narrow = useNarrow();
 
   useKey(String(keyNumber), onPress, keyNumber !== null);
 
@@ -109,10 +130,11 @@ function Meaning({
       <LangText
         t={text}
         // A browser can't shrink a text itself, only cut it short.
-        numberOfLines={wide ? undefined : 2}
+        numberOfLines={wide || narrow ? undefined : 2}
         adjustsFontSizeToFit
         style={[
           styles.meaningText,
+          narrow !== null && { fontSize: narrowFont(text.text, narrow) },
           wide && [
             styles.wideMeaningText,
             { fontSize: wideFont(text.text, wide, TYPE) },
@@ -128,13 +150,12 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     flexWrap: "wrap",
     gap: GAP,
-    // Room for the right column's shadow.
-    paddingRight: 4,
+    paddingRight: SHADOW,
   },
   meaning: {
     width: "46%",
     flexGrow: 1,
-    height: 60,
+    height: HEIGHT,
     alignItems: "center",
     justifyContent: "center",
     paddingHorizontal: 8,
@@ -150,7 +171,7 @@ const styles = StyleSheet.create({
     flex: 1,
     width: "auto",
     height: "auto",
-    minHeight: 60,
+    minHeight: HEIGHT,
     flexDirection: "row",
     gap: 8,
   },

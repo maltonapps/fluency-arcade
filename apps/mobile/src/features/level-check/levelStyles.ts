@@ -93,18 +93,36 @@ export const wideLevel = StyleSheet.create({
   goStart: { alignSelf: "flex-start" },
 });
 
+interface TileType {
+  columns: number;
+  gap: number;
+  /** What of a tile's width is not the word's. */
+  room: number;
+  largest: number;
+}
+
+/** What a phone's page and panel take of the screen's width: their padding, edges and the panel's room for its shadow. */
+const PHONE_SIDES = 2 * (16 + 16 + BORDER) + 8;
+
+/** The width of a tile in a phone's panel, on a screen `narrow` wide. */
+export const phoneTile = (
+  narrow: number,
+  { columns, gap }: { columns: number; gap: number },
+) => (narrow - PHONE_SIDES - (columns - 1) * gap) / columns;
+
+/** The type size of a word in a tile `width` wide: one too long for it shrinks to fit. */
+const tileFont = (text: string, width: number, { room, largest }: TileType) =>
+  Math.min(largest, (width - room) / (wordLetters(text) * 0.53));
+
+/** `wideFont` for a phone's tile, in a browser. */
+export const narrowFont = (text: string, narrow: number, tile: TileType) =>
+  tileFont(text, phoneTile(narrow, tile), tile);
+
 /** A desktop tile's type, in one of `columns` in the panel, `room` of its width not the word's: a word too long for its tile shrinks to fit it, as the website's (`.bandTile` in `level.module.css`, #1447). */
-export function wideFont(
-  text: string,
-  wide: Wide,
-  tile: { columns: number; gap: number; room: number; largest: number },
-) {
+export function wideFont(text: string, wide: Wide, tile: TileType) {
   const panel = Math.min(wide.inside, PANEL.maxWidth);
   const grid = panel - 2 * (PANEL.paddingHorizontal + BORDER);
   const width = (grid - (tile.columns - 1) * tile.gap) / tile.columns;
 
-  return Math.min(
-    tile.largest,
-    (width - tile.room) / (wordLetters(text) * 0.53),
-  );
+  return tileFont(text, width, tile);
 }
