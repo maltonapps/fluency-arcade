@@ -4,15 +4,11 @@ import type { LangText as LangTextValue } from "@fluency-arcade/core/game/types"
 import { StyleSheet, View } from "react-native";
 
 import { LangText } from "@/components/LangText";
+import { useWide } from "@/lib/WideScreen";
 import { colors } from "@/theme/theme";
 
-import {
-  HINT,
-  hintFont,
-  TAG,
-  wholeWordFont,
-  WORDBIE_SIZE,
-} from "./wordbiesLayout";
+import { useSceneLook } from "./useSceneLook";
+import { hintFont, wholeWordFont } from "./wordbiesLayout";
 
 /**
  * A Wordbie's word on its paper tag, centred over it at `bottom`: edged red
@@ -33,14 +29,31 @@ export function Tag({
   bottom: number;
   tone: "plain" | "closest" | "hit" | "miss";
 }) {
-  const font = hint ? hintFont(hint.text) : HINT.font;
-  const wordFont = wholeWordFont(t.text, TAG.font);
+  const wide = useWide() !== null;
+  const { tag, wordbie } = useSceneLook();
+  const font = hint ? hintFont(hint.text, tag) : tag.hint.font;
+  const lineHeight = Math.round(tag.font * 1.15);
 
   return (
-    <View pointerEvents="none" style={[styles.tagSlot, { bottom }]}>
+    <View
+      pointerEvents="none"
+      style={[
+        styles.tagSlot,
+        {
+          bottom,
+          left: (wordbie.width - tag.maxWidth) / 2,
+          width: tag.maxWidth,
+        },
+      ]}
+    >
       <View
         style={[
           styles.tag,
+          {
+            paddingHorizontal: tag.padX,
+            paddingVertical: tag.padY,
+            borderWidth: tag.edge,
+          },
           tone === "closest" && styles.tagClosest,
           tone === "hit" && styles.tagHit,
           tone === "miss" && styles.tagMiss,
@@ -51,12 +64,12 @@ export function Tag({
           allowFontScaling={false}
           style={[
             styles.tagText,
-            { fontSize: wordFont },
+            { fontSize: wholeWordFont(t.text, tag.font, tag), lineHeight },
             tone === "miss" && styles.tagTextMiss,
           ]}
           readingStyle={
             t.reading != null && {
-              fontSize: wholeWordFont(t.reading, TAG.readingFont),
+              fontSize: wholeWordFont(t.reading, tag.readingFont, tag),
             }
           }
         />
@@ -64,11 +77,15 @@ export function Tag({
           <LangText
             t={hint}
             allowFontScaling={false}
-            numberOfLines={1}
+            // A browser cuts a text at its last line, where a desktop's long answer breaks.
+            numberOfLines={wide ? undefined : 1}
             style={[
               styles.tagText,
-              styles.hint,
-              { fontSize: font, letterSpacing: HINT.spacing * font },
+              {
+                fontSize: font,
+                lineHeight: tag.hint.lineHeight,
+                letterSpacing: tag.hint.spacing * font,
+              },
             ]}
           />
         )}
@@ -89,15 +106,10 @@ const styles = StyleSheet.create({
   // As wide as the widest tag, centred on the Wordbie, so the tag centres in it.
   tagSlot: {
     position: "absolute",
-    left: (WORDBIE_SIZE.width - TAG.maxWidth) / 2,
-    width: TAG.maxWidth,
     alignItems: "center",
   },
   tag: {
-    paddingHorizontal: TAG.padX,
-    paddingVertical: TAG.padY,
     backgroundColor: colors.board,
-    borderWidth: TAG.edge,
     borderColor: colors.night,
     boxShadow: `4px 4px 0 ${colors.night}`,
   },
@@ -106,10 +118,5 @@ const styles = StyleSheet.create({
   // Game over's miss colour.
   tagMiss: { backgroundColor: colors.wrongInk },
   tagTextMiss: { color: colors.board },
-  hint: { lineHeight: HINT.lineHeight },
-  tagText: {
-    lineHeight: Math.round(TAG.font * 1.15),
-    color: colors.ink,
-    textAlign: "center",
-  },
+  tagText: { color: colors.ink, textAlign: "center" },
 });

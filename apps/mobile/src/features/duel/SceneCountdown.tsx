@@ -2,9 +2,10 @@ import { StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { Zoomed } from "@/components/Zoomed";
-import { Beat } from "@/features/duel/Countdown";
 import { useAnnounce } from "@/lib/useAnnounce";
 import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
+
+import { Beat } from "./Countdown";
 
 /** A desktop's 3 · 2 · 1 · GO! over the scene (round 77, the website's `ArcadeCountdown`): one gold box, the same height for each. */
 export function SceneCountdown({ count }: { count: number }) {

@@ -11,6 +11,7 @@ import { useTranslations } from "use-intl";
 import { LangText } from "@/components/LangText";
 import { PixelArt } from "@/components/ui/PixelArt";
 import { langProps } from "@/lib/langProps";
+import { useWide } from "@/lib/WideScreen";
 import { colors, fonts } from "@/theme/theme";
 
 /** The marks are 7 art pixels square, 2 points each. */
@@ -51,6 +52,7 @@ export function ReviewFold({
   heading: string;
   children: ReactNode;
 }) {
+  const wide = useWide() !== null;
   const [open, setOpen] = useState(false);
 
   return (
@@ -59,7 +61,7 @@ export function ReviewFold({
         accessibilityRole="button"
         aria-expanded={open}
         onPress={() => setOpen(!open)}
-        style={styles.fold}
+        style={[styles.fold, wide && styles.wideFold]}
       >
         <PixelArt
           rows={open ? FOLD_OPEN : FOLD_CLOSED}
@@ -209,6 +211,7 @@ const styles = StyleSheet.create({
     minHeight: 48,
     marginTop: 14,
   },
+  wideFold: { minHeight: 0, paddingVertical: 4 },
   line: { flexDirection: "row", alignItems: "flex-start", gap: 8 },
   given: {
     flex: 1,

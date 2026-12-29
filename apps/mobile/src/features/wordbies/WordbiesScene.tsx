@@ -1,4 +1,3 @@
-import { RULES } from "@fluency-arcade/core/config/game";
 import {
   arrivesAt,
   walkedAt,
@@ -6,16 +5,31 @@ import {
   type WordbiesState,
 } from "@fluency-arcade/core/features/wordbies/wordbies";
 import { type ReactNode, useState } from "react";
-import { Image, StyleSheet, View } from "react-native";
+import { StyleSheet, View } from "react-native";
+import { useTranslations } from "use-intl";
 
-import { Stik } from "@/features/coach/Stik";
-import { ART } from "@/lib/pixelSteps";
 import { useReduceMotion } from "@/lib/useReduceMotion";
+import { useScreenSize } from "@/lib/useScreenSize";
+import { useWide } from "@/lib/WideScreen";
 import { colors } from "@/theme/theme";
 
-import graveyard from "../../../assets/brand/wordbies/graveyard.png";
-import { GROUND, STIK_LEFT, STOP, TAG, WORDBIE_SIZE } from "./wordbiesLayout";
-import { Knockout, Miss, type SceneSize, Walker } from "./WordbiesWalkers";
+import { Graveyard } from "./Graveyard";
+import { Knockout, Miss } from "./HeldWordbies";
+import { SceneStik } from "./SceneStik";
+import { SceneLookContext } from "./useSceneLook";
+import { Walker } from "./Walker";
+import { PHONE_LOOK, roomOf, type SceneSize, wideLook } from "./wordbiesLayout";
+
+/** Before the scene is measured. */
+const NO_SIZE: SceneSize = { width: 0, height: 0 };
+
+/** How a scene of this size is drawn: a phone's way, or on a desktop the website's. */
+function useLookAt(): (scene: SceneSize) => typeof PHONE_LOOK {
+  const wide = useWide();
+  const { width } = useScreenSize();
+
+  return (scene) => (wide ? wideLook(wide.s, width, scene) : PHONE_LOOK);
+}
 
 /**
  * The graveyard (round 53, option A): Stik at the left, the Wordbies walking
@@ -24,7 +38,7 @@ import { Knockout, Miss, type SceneSize, Walker } from "./WordbiesWalkers";
  * band. Everything stops while the run is paused. It takes the board's
  * room left over, so with the keyboard up it shrinks and stays in view, and
  * sends its walk and widest tag (`onRoom`) so Wordbies and tags never
- * overlap on a narrow phone (#1115).
+ * overlap on a narrow phone (#1115). A desktop's art grows with it (`wideLook`).
  */
 export function WordbiesScene({
   state,
@@ -33,12 +47,44 @@ export function WordbiesScene({
 }: {
   state: WordbiesState;
   overlay: ReactNode;
-  onRoom: (walk: number, wordbie: number, tag: number) => void;
+  onRoom: (room: ReturnType<typeof roomOf>) => void;
 }) {
-  const reduceMotion = useReduceMotion();
+  const wide = useWide() !== null;
+  const lookAt = useLookAt();
   const [scene, setScene] = useState<SceneSize | null>(null);
+  const look = lookAt(scene ?? NO_SIZE);
+
+  return (
+    <SceneLookContext value={look}>
+      <View
+        onLayout={(e) => {
+          const { width, height } = e.nativeEvent.layout;
+
+          setScene({ width, height });
+          onRoom(roomOf(lookAt({ width, height }), { width, height }));
+        }}
+        style={[styles.scene, { minHeight: look.minHeight }]}
+      >
+        {/* A desktop's waits for its size, which its art is drawn at. */}
+        {(scene ?? !wide) && (
+          <>
+            <Graveyard art={look.art} width={scene?.width ?? 0} />
+            <SceneStik state={state} />
+          </>
+        )}
+        {scene && <Walkers state={state} scene={scene} />}
+        {overlay}
+      </View>
+    </SceneLookContext>
+  );
+}
+
+/** Every Wordbie on screen: a list with its name on a desktop, as on the website. */
+function Walkers({ state, scene }: { state: WordbiesState; scene: SceneSize }) {
+  const t = useTranslations();
+  const wide = useWide() !== null;
+  const reduceMotion = useReduceMotion();
   const paused = state.pausedAt !== null;
-  const banded = state.bandUntil !== null;
   // The first to arrive (Hermes has no `toSorted`, and the run's list stays as it is).
   const closest = state.walking.reduce<Wordbie | undefined>(
     (first, w) => (first && arrivesAt(first) <= arrivesAt(w) ? first : w),
@@ -47,55 +93,41 @@ export function WordbiesScene({
 
   return (
     <View
-      onLayout={(e) => {
-        const { width, height } = e.nativeEvent.layout;
-
-        setScene({ width, height });
-        onRoom(width - STOP, WORDBIE_SIZE.width, TAG.maxWidth);
-      }}
-      style={styles.scene}
+      {...(wide && {
+        role: "list",
+        accessibilityLabel: t("wordbies.sceneAria"),
+      })}
+      pointerEvents="box-none"
+      style={styles.walkers}
     >
-      <Image source={graveyard} aria-hidden style={styles.graveyard} />
-      <Stik
-        key={banded ? `wave-${state.wave}` : `hurt-${state.hurtKey}`}
-        pose={banded ? "right" : state.hurtKey > 0 ? "miss" : "idle"}
-        reactMs={RULES.hitPauseMs}
-        still={paused}
-        style={styles.stik}
-      />
-      {scene && (
-        <>
-          {state.fallen.map((f) => (
-            <Knockout
-              key={`ko-${f.wordbie.id}`}
-              fallen={f}
-              scene={scene}
-              still={reduceMotion || paused}
-            />
-          ))}
-          {state.reached.map((r) => (
-            <Miss
-              key={`miss-${r.wordbie.id}`}
-              reached={r}
-              scene={scene}
-              still={reduceMotion || paused}
-            />
-          ))}
-          {state.walking.map((b) => (
-            <Walker
-              key={`${b.id}-${state.resumedAt ?? 0}`}
-              wordbie={b}
-              at={state.clockAt}
-              walked={walkedAt(state, b)}
-              scene={scene}
-              closest={b === closest}
-              paused={paused}
-              still={reduceMotion}
-            />
-          ))}
-        </>
-      )}
-      {overlay}
+      {state.fallen.map((f) => (
+        <Knockout
+          key={`ko-${f.wordbie.id}`}
+          fallen={f}
+          scene={scene}
+          still={reduceMotion || paused}
+        />
+      ))}
+      {state.reached.map((r) => (
+        <Miss
+          key={`miss-${r.wordbie.id}`}
+          reached={r}
+          scene={scene}
+          still={reduceMotion || paused}
+        />
+      ))}
+      {state.walking.map((b) => (
+        <Walker
+          key={`${b.id}-${state.resumedAt ?? 0}`}
+          wordbie={b}
+          at={state.clockAt}
+          walked={walkedAt(state, b)}
+          scene={scene}
+          closest={b === closest}
+          paused={paused}
+          still={reduceMotion}
+        />
+      ))}
     </View>
   );
 }
@@ -103,19 +135,11 @@ export function WordbiesScene({
 const styles = StyleSheet.create({
   scene: {
     flex: 1,
-    minHeight: 60 * ART,
     overflow: "hidden",
     backgroundColor: colors.night,
     borderTopWidth: 4,
     borderColor: colors.ink,
   },
-  // The art's own size, held to the bottom left; the night fills above and to the right.
-  graveyard: {
-    position: "absolute",
-    bottom: 0,
-    left: 0,
-    width: 768,
-    height: 240,
-  },
-  stik: { position: "absolute", bottom: GROUND, left: STIK_LEFT, zIndex: 1 },
+  // Over Stik, whose taps still reach him.
+  walkers: { ...StyleSheet.absoluteFill, zIndex: 2 },
 });
