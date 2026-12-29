@@ -34,7 +34,12 @@ export async function LanguageStepScreen({
             withBack={withBack}
             courses={coursesFor(lang).map((p) => p.id)}
             brand={<Brand place="languageStep" />}
-            playerLang={user && <PlayerLangButton lang={lang} />}
+            playerLang={
+              // Another account's open dialog isn't this one's.
+              user && (
+                <PlayerLangButton key={user.id} account={user.id} lang={lang} />
+              )
+            }
             legalLinks={<LegalLinks locale={lang} />}
           />
         </InterfaceText>

@@ -20,13 +20,17 @@ export function AccountContents() {
     return null;
   }
 
+  const { id } = account.user;
+
   return (
     <AccountSettings
+      // Another account's open dialog isn't this one's.
+      key={id}
       account={account.user}
       providers={shownProviders}
       page="/account"
-      changeUsername={changeUsername}
-      unlink={unlinkProvider}
+      changeUsername={(input) => changeUsername(id, input)}
+      unlink={(method) => unlinkProvider(id, method)}
       onDeleted={async () => {
         await account.renderAgain();
         // Signed out now: the player lands on the hub, with SIGN IN in the corner.
