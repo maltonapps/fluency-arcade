@@ -2,7 +2,12 @@ import { packTiers } from "@fluency-arcade/core/features/wordbook/wordbookFilter
 import { offeredTopics } from "@fluency-arcade/core/game/minigames/shared/topicWords";
 import { loadPack } from "@fluency-arcade/core/packs/index";
 import { Suspense, use } from "react";
-import { useFetcher, useLocation, useRevalidator } from "react-router";
+import {
+  useFetcher,
+  useLocation,
+  useNavigate,
+  useRevalidator,
+} from "react-router";
 
 import { signOut } from "@fluency-arcade/web-ui/features/account/accountCalls.ts";
 import {
@@ -50,6 +55,7 @@ function Rows({
 export function PlayerMenu({ player }: { player: Visitor }) {
   const { app, asked } = useFrame();
   const { pathname, search } = useLocation();
+  const navigate = useNavigate();
   const { revalidate } = useRevalidator();
   const { load, data } = useFetcher<typeof clientLoader>();
   const menu = siteMenu(app, asked);
@@ -82,6 +88,8 @@ export function PlayerMenu({ player }: { player: Visitor }) {
           return false;
         }
 
+        // Only the course stays in the address, so the next account starts with no search.
+        await navigate(withCourse(pathname, asked), { replace: true });
         // The page is read again, as a visitor's.
         await revalidate();
 
