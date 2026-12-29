@@ -45,7 +45,7 @@ function answer(
   { name, solid, word }: (typeof ACCOUNTS)[string],
 ) {
   if (path.startsWith("/api/auth/get-session")) {
-    return { session: {}, user: { name } };
+    return { session: {}, user: { id: name, name } };
   }
 
   if (path === "/api/account/premium") {

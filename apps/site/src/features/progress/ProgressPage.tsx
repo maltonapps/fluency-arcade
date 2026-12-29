@@ -87,10 +87,13 @@ export function ProgressPage({
   data: { progress, found, rows, ...data },
   lang,
   app,
+  asked,
 }: {
   data: ProgressPageData;
   lang: InterfaceLang;
   app: GameApp;
+  /** The course the page's address names. */
+  asked: string | null;
 }) {
   const view: ProgressView = {
     ...data,
@@ -100,7 +103,7 @@ export function ProgressPage({
       Link: "a",
       SwitchLink,
       practiceHref: (practice) => practiceUrl(app, practice),
-      premiumHref: () => premiumUrl(app),
+      premiumHref: (from) => premiumUrl(app, withCourse(from, asked)),
     },
   };
 

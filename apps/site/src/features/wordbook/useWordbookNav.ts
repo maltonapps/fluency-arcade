@@ -6,6 +6,7 @@ import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { startTransition, useOptimistic, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router";
 
+import { writeMemory } from "@fluency-arcade/web-ui/features/wordbook/wordbookMemory.ts";
 import type { WordbookNav } from "@fluency-arcade/web-ui/features/wordbook/wordbookNav.ts";
 import {
   placeLinks,
@@ -70,8 +71,13 @@ export function useWordbookNav(pack: LanguagePack): WordbookNav {
         { shown: FIRST_SHOWN, kind: kindWith(asked.kind, filters), filters },
         null,
       );
+      writeMemory(pack.meta.id, filters);
     },
     ...placeLinks(asked, hrefOf),
+    /** Following CLEAR FILTERS forgets the search and filters. */
+    onClear: () => {
+      writeMemory(pack.meta.id, null);
+    },
     open,
     pressed: open === pressed,
     list: listOf(params.toString()),

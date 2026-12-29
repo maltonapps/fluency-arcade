@@ -68,7 +68,7 @@ export default function Wordbook({
       visitor={visitor}
     >
       <main className={w.body}>
-        <NoPlayer visitor={visitor} app={app} />
+        <NoPlayer visitor={visitor} />
         {book === "failed" && <PageFailed />}
         {book && book !== "failed" && (
           <WordbookPage data={book} app={app} siteUrl={siteUrl} asked={asked} />

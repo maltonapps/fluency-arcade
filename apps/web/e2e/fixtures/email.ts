@@ -11,15 +11,15 @@ import { secret, testDb } from "./signedIn";
  * app's secret, the reset link's code is read from the test database.
  */
 
-/** The confirm-your-email link sent to `email` at sign-up. */
-export async function confirmLink(email: string) {
+/** The confirm-your-email link sent to `email` at sign-up, which then opens `next`. */
+export async function confirmLink(email: string, next = "/") {
   const token = await createEmailVerificationToken(secret(), email);
 
-  return `/api/auth/verify-email?token=${token}&callbackURL=%2F`;
+  return `/api/auth/verify-email?token=${token}&callbackURL=${encodeURIComponent(next)}`;
 }
 
-/** The last FORGOT PASSWORD? link sent to `email`. */
-export async function resetLink(email: string) {
+/** The last FORGOT PASSWORD? link sent to `email`, which then opens `next`. */
+export async function resetLink(email: string, next = RESET_PATH) {
   const row = (
     await testDb
       .select({ identifier: schema.verification.identifier })
@@ -41,5 +41,5 @@ export async function resetLink(email: string) {
 
   const token = row.identifier.slice("reset-password:".length);
 
-  return `/api/auth/reset-password/${token}?callbackURL=${encodeURIComponent(RESET_PATH)}`;
+  return `/api/auth/reset-password/${token}?callbackURL=${encodeURIComponent(next)}`;
 }

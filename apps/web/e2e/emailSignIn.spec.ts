@@ -1,85 +1,27 @@
-import { randomInt, randomUUID } from "node:crypto";
+import { randomUUID } from "node:crypto";
 
 import { EMAIL_ACCOUNT_NAME } from "@fluency-arcade/core/features/account/emailPanel";
 import { en } from "@fluency-arcade/core/i18n/en";
 import * as schema from "@fluency-arcade/server/schema";
-import { expect, type Page } from "@playwright/test";
+import { expect } from "@playwright/test";
 
 import { confirmLink, resetLink } from "./fixtures/email";
-import { test as guest } from "./fixtures/guest";
-import { expectHydrated } from "./fixtures/hydration";
+import {
+  anyAccountChip,
+  panel,
+  sendForm,
+  signOut,
+  switchTo,
+  test,
+} from "./fixtures/emailPanel";
 import { testDb } from "./fixtures/signedIn";
 import { openSignIn } from "./fixtures/signInPanel";
-import { escapeRegExp, t } from "./fixtures/text";
-
-/**
- * Each test signs in from its own address, as two players would: Better Auth
- * allows 3 sign-ins per 10 seconds from one IP, and the tests run in
- * parallel on one machine.
- */
-const test = guest.extend({
-  // Named `provide`, not `use`: the React hooks lint would take it for React's `use`.
-  extraHTTPHeaders: async ({ extraHTTPHeaders }, provide) => {
-    await provide({
-      ...extraHTTPHeaders,
-      "x-forwarded-for": `10.${randomInt(256)}.${randomInt(256)}.${randomInt(1, 255)}`,
-    });
-  },
-});
+import { t } from "./fixtures/text";
 
 const PASSWORD = "first-pass-1";
 const NEW_PASSWORD = "second-pass-2";
 
 const text = en.account.email;
-
-/** The sign-in panel, in whichever state it shows. */
-const panel = (page: Page) => page.getByRole("dialog");
-
-/** The top bar's account chip, whoever is signed in. */
-const accountChip = (page: Page) =>
-  page.getByRole("button", {
-    name: new RegExp(
-      `^${escapeRegExp(t("account.accountAria", { name: "" }))}`,
-    ),
-  });
-
-/**
- * Follows one of the panel's links to another state and waits for it. The
- * link submits the form, and React clears the fields when that request ends,
- * so filling them before the new title shows could be undone.
- */
-async function switchTo(page: Page, link: string, title: string) {
-  await panel(page).getByRole("button", { name: link, exact: true }).click();
-  await expect(page.getByRole("dialog", { name: title })).toBeVisible();
-}
-
-/** Fills the panel's email form (no password field when `password` is null) and presses its main button. */
-async function sendForm(
-  page: Page,
-  button: string,
-  email: string | null,
-  password: string | null,
-) {
-  if (email != null) {
-    await panel(page).getByLabel(text.email).fill(email);
-  }
-
-  if (password != null) {
-    await panel(page)
-      .getByLabel(text.password, { exact: true })
-      .or(panel(page).getByLabel(text.newPassword))
-      .fill(password);
-  }
-
-  await panel(page).getByRole("button", { name: button, exact: true }).click();
-}
-
-async function signOut(page: Page) {
-  await expectHydrated(accountChip(page));
-  await accountChip(page).click();
-  await page.getByRole("menuitem", { name: en.account.signOut }).click();
-  await expect(accountChip(page)).toBeHidden();
-}
 
 test("CREATE ACCOUNT and SIGN IN keep the email and password already typed, FORGOT PASSWORD? only the email", async ({
   page,
@@ -131,7 +73,7 @@ test("a guest makes an account with email and password, confirms it and signs in
   await page.goto(await confirmLink(email));
   await expect(page).toHaveURL("/");
   // The account has the generic name, never part of the email.
-  await expect(accountChip(page)).toHaveAccessibleName(
+  await expect(anyAccountChip(page)).toHaveAccessibleName(
     t("account.accountAria", { name: EMAIL_ACCOUNT_NAME }),
   );
 
@@ -142,7 +84,7 @@ test("a guest makes an account with email and password, confirms it and signs in
 
   // The email is kept after a wrong password.
   await sendForm(page, text.signIn, null, PASSWORD);
-  await expect(accountChip(page)).toBeVisible();
+  await expect(anyAccountChip(page)).toBeVisible();
   await expect(panel(page)).toBeHidden();
 });
 
@@ -181,7 +123,7 @@ test("FORGOT PASSWORD? adds a password to an account made with a provider", asyn
   await expect(panel(page).getByText(text.notices.passwordSaved)).toBeVisible();
 
   await sendForm(page, text.signIn, email, NEW_PASSWORD);
-  await expect(accountChip(page)).toBeVisible();
+  await expect(anyAccountChip(page)).toBeVisible();
 
   // The account page lists the new EMAIL method beside the account's email.
   await page.goto("/account");

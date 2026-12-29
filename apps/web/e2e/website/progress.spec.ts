@@ -9,7 +9,12 @@ import { expectHydrated } from "../fixtures/hydration";
 import { test } from "../fixtures/premium";
 import { PLAYER_NAME, test as signedIn } from "../fixtures/signedIn";
 import { escapeRegExp, t } from "../fixtures/text";
-import { expectOwnPages, failRead, GAME_APP } from "./site";
+import {
+  expectOwnPages,
+  expectSignInPanel,
+  failRead,
+  premiumFrom,
+} from "./site";
 
 /**
  * The new website's Progress page (#1548): today's page, whose parts have
@@ -52,10 +57,10 @@ test("a signed-in player's page switches window and breakdown in its address wit
 
   expect(answer?.headers()["cache-control"]).toBe("private, no-store");
   await expect(
-    page.getByRole("link", {
+    page.getByRole("button", {
       name: t("account.accountAria", { name: PLAYER_NAME }),
     }),
-  ).toHaveAttribute("href", `${GAME_APP}/account?course=${PACK}`);
+  ).toBeVisible();
   await expect(windowLink(page, "4w")).toHaveAttribute("aria-current", "page");
 
   await byLink(page, "difficulty").scrollIntoViewIfNeeded();
@@ -161,7 +166,7 @@ test("a window asked for with no connection says it didn't load, and TRY AGAIN s
 
 signedIn(
   "a free account that has played sees its premium parts locked, each leading to the game app's premium screen",
-  async ({ page, signedIn: player }) => {
+  async ({ page, baseURL = "", signedIn: player }) => {
     await seedHistory(player.id, history);
     await page.goto("/wordbook/progress");
 
@@ -171,7 +176,7 @@ signedIn(
 
     await expect(locks.first()).toHaveAttribute(
       "href",
-      `${GAME_APP}/premium?course=${PACK}`,
+      premiumFrom(`${baseURL}/wordbook/progress`),
     );
     await expect(
       breakdown(page).getByRole("button", { expanded: false }),
@@ -180,26 +185,13 @@ signedIn(
 );
 
 guest(
-  "a visitor who isn't signed in sees the sign-in message, whose button opens the game app's sign-in",
+  "a visitor who isn't signed in sees the sign-in message, whose button opens the sign-in panel over the page",
   async ({ page }) => {
-    const signInUrl = `${GAME_APP}/sign-in?course=${PACK}`;
-
-    await page.route(`${GAME_APP}/**`, (route) => route.fulfill({ body: "" }));
     await page.goto("/wordbook/progress");
     await expect(
       page.getByRole("heading", { name: en.wordbook.guestTitle }),
     ).toBeVisible();
-    await expect(
-      page.getByRole("link", { name: en.account.signInAria }),
-    ).toHaveAttribute("href", signInUrl);
-
-    const signIn = page
-      .getByRole("main")
-      .getByRole("button", { name: en.account.signIn });
-
-    await expectHydrated(signIn);
-    await signIn.click();
-    await expect(page).toHaveURL(signInUrl);
+    await expectSignInPanel(page);
   },
 );
 

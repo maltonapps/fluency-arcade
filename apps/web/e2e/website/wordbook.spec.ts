@@ -18,7 +18,7 @@ import {
   wordbookReady,
   wordRow,
 } from "../fixtures/wordbook";
-import { expectOwnPages, failRead, GAME_APP } from "./site";
+import { expectOwnPages, expectSignInPanel, failRead, GAME_APP } from "./site";
 
 /**
  * The new website's Wordbook (#1549): today's list, whose parts have their
@@ -291,23 +291,13 @@ signedIn(
 );
 
 guest(
-  "a visitor who isn't signed in sees the sign-in message, whose button opens the game app's sign-in",
+  "a visitor who isn't signed in sees the sign-in message, whose button opens the sign-in panel over the page",
   async ({ page }) => {
-    const signInUrl = `${GAME_APP}/sign-in?course=${PACK}`;
-
-    await page.route(`${GAME_APP}/**`, (route) => route.fulfill({ body: "" }));
     await page.goto(PLAIN);
     await expect(
       page.getByRole("heading", { name: text.guestTitle }),
     ).toBeVisible();
-
-    const signIn = page
-      .getByRole("main")
-      .getByRole("button", { name: en.account.signIn });
-
-    await expectHydrated(signIn);
-    await signIn.click();
-    await expect(page).toHaveURL(signInUrl);
+    await expectSignInPanel(page);
   },
 );
 
