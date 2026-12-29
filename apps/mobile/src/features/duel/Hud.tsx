@@ -23,7 +23,8 @@ const DESKTOP_HEART = { px: 5, gap: 4 };
  * hearts (YOU named only on a tablet), the score, and stage progress underneath (a
  * daily challenge's squares, or `progress`, instead). An `arcade` game with
  * a scene (Ticket office, Dance-off) has no stage bar: its stage is named
- * over the score. A game with `combo` (Ticket office) has its combo beside
+ * over the score, and nor has Matching pairs on a desktop, whose fuse is
+ * there. A game with `combo` (Ticket office) has its combo beside
  * the score, its points shown in the scene.
  */
 export function Hud({
@@ -78,6 +79,7 @@ export function Hud({
         <HudScore state={state} arcade={arcade} combo={combo} />
       </HudRow>
       {!arcade &&
+        !(wide && state.round.board) &&
         (progress ??
           (daily ? (
             <DailyProgress state={state} />

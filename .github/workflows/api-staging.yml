@@ -1,0 +1,135 @@
+# Deploys the API to its staging address on a push to main that changes it (ADR 0046): Cloudflare's Worker
+# fluency-arcade-api-staging, on a Neon project of its own with no player's data. The migrations run first, so a
+# failed one leaves the running version in place. Never reaches the live database.
+name: API staging
+
+on:
+  push:
+    branches: [main]
+    # Only what the Worker is made of.
+    paths:
+      - apps/api/**
+      - apps/web/drizzle/**
+      - packages/core/**
+      - packages/server/**
+      - pnpm-lock.yaml
+      - .github/actions/deploy-api/**
+      - .github/workflows/api-staging.yml
+
+# One at a time, none cancelled: a run that has started finishes, and later merges wait their turn.
+concurrency:
+  group: api-staging
+  queue: max
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  settings:
+    name: Look for staging's settings
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: staging
+    outputs:
+      ready: ${{ steps.look.outputs.ready }}
+    steps:
+      - name: Look for the database's address and the live one's host
+        id: look
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          NEON_PROD_HOST: ${{ secrets.NEON_PROD_HOST }}
+        run: |
+          if [ -z "$DATABASE_URL" ]; then
+            echo "::notice::Not deployed: the staging environment has no secret DATABASE_URL (README: API)"
+            exit 0
+          fi
+          if [ -z "$NEON_PROD_HOST" ]; then
+            echo "::error::The staging environment has no secret NEON_PROD_HOST, so the live database can't be refused (README: API)"
+            exit 1
+          fi
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    name: Deploy the API to staging
+    needs: settings
+    if: needs.settings.outputs.ready == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # Holds staging's own secrets (README: API); only main may use it.
+    environment:
+      name: staging
+      url: https://fluency-arcade-api-staging.fluencyarcade.workers.dev
+    steps:
+      # main as it is now, as in mobile-update.yml: GitHub doesn't promise the order of waiting runs.
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: ./.github/actions/setup
+
+      # GitHub masks the whole address; its parts are masked here, before anything can print them.
+      - name: Use staging's database, never the live one
+        env:
+          STAGING: ${{ secrets.DATABASE_URL }}
+          NEON_PROD_HOST: ${{ secrets.NEON_PROD_HOST }}
+        run: |
+          password=${STAGING#*://*:}
+          echo "::add-mask::${password%%@*}"
+          host=${STAGING#*@}
+          host=${host%%/*}
+          echo "::add-mask::$host"
+          if [ "${host/-pooler./.}" = "$NEON_PROD_HOST" ]; then
+            echo "::error::Staging's DATABASE_URL is the live database's"
+            exit 1
+          fi
+          {
+            echo "DATABASE_URL=$STAGING"
+            echo "DATABASE_URL_UNPOOLED=$STAGING"
+            echo "CI_DB_HOST=$host"
+            echo "NEON_PROD_HOST=$NEON_PROD_HOST"
+          } >> "$GITHUB_ENV"
+
+      - name: Migrate staging's database
+        run: pnpm db:migrate
+
+      # Nobody needs to know it, so it is made here and kept only by Cloudflare. A new one ends every sign-in on staging.
+      - name: Make a sign-in secret, unless staging has one
+        working-directory: apps/api
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if pnpm exec wrangler secret list --env staging | grep '"BETTER_AUTH_SECRET"' > /dev/null; then
+            exit 0
+          fi
+          secret=$(openssl rand -base64 32)
+          echo "::add-mask::$secret"
+          echo "BETTER_AUTH_SECRET=$secret" >> "$GITHUB_ENV"
+
+      - name: Write the Worker's secrets to a file
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          APPLE_CLIENT_ID: ${{ secrets.APPLE_CLIENT_ID }}
+          APPLE_CLIENT_SECRET: ${{ secrets.APPLE_CLIENT_SECRET }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
+        run: |
+          jq -n '$ENV | {DATABASE_URL, BETTER_AUTH_SECRET, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, APPLE_CLIENT_ID, APPLE_CLIENT_SECRET, RESEND_API_KEY, SENTRY_DSN}
+            | with_entries(select(.value // "" | . != ""))' > "$RUNNER_TEMP/settings.json"
+
+      - uses: ./.github/actions/deploy-api
+        with:
+          environment: staging
+          settings: ${{ runner.temp }}/settings.json
+          cloudflare-api-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          cloudflare-account-id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          sentry-auth-token: ${{ secrets.SENTRY_AUTH_TOKEN }}
+          sentry-org: ${{ vars.SENTRY_ORG }}
+          sentry-project: ${{ vars.SENTRY_PROJECT }}
+
+      - name: Check that it answers
+        run: curl -fsS --retry 5 --retry-all-errors https://fluency-arcade-api-staging.fluencyarcade.workers.dev/api/auth/ok

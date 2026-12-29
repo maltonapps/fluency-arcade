@@ -1,0 +1,60 @@
+name: Deploy the API
+description: Builds the API's Worker, gives Sentry its source maps and deploys it to one environment of apps/api/wrangler.jsonc.
+
+inputs:
+  environment:
+    description: staging or live.
+    required: true
+  settings:
+    description: Path of a JSON file with the Worker's secrets, by name. A secret that isn't in it stays as it is.
+    required: true
+  cloudflare-api-token:
+    description: The token Wrangler deploys with.
+    required: true
+  cloudflare-account-id:
+    description: The Cloudflare account.
+    required: true
+  sentry-auth-token:
+    description: Uploads the source maps. Without one they aren't uploaded.
+    required: false
+  sentry-org:
+    description: The Sentry organization's slug.
+    required: false
+  sentry-project:
+    description: The Sentry project's slug.
+    required: false
+
+runs:
+  using: composite
+  steps:
+    - name: Build the Worker
+      shell: bash
+      run: pnpm build:api
+
+    # Marks the built file and its map with one id, by which Sentry finds the map of a report (ADR 0020), so the marked file is the one deployed.
+    - name: Give Sentry the source maps
+      shell: bash
+      working-directory: apps/api
+      env:
+        SENTRY_AUTH_TOKEN: ${{ inputs.sentry-auth-token }}
+        SENTRY_ORG: ${{ inputs.sentry-org }}
+        SENTRY_PROJECT: ${{ inputs.sentry-project }}
+      run: |
+        if [ -z "$SENTRY_AUTH_TOKEN" ]; then
+          echo "::notice::Source maps not uploaded: SENTRY_AUTH_TOKEN isn't set, so error reports will name no source files"
+          exit 0
+        fi
+        pnpm exec sentry-cli sourcemaps inject dist
+        pnpm exec sentry-cli sourcemaps upload --strict --wait dist
+
+    - name: Deploy
+      shell: bash
+      working-directory: apps/api
+      env:
+        CLOUDFLARE_API_TOKEN: ${{ inputs.cloudflare-api-token }}
+        CLOUDFLARE_ACCOUNT_ID: ${{ inputs.cloudflare-account-id }}
+        ENVIRONMENT: ${{ inputs.environment }}
+        SETTINGS: ${{ inputs.settings }}
+      run: |
+        pnpm exec wrangler deploy dist/index.js --no-bundle --env "$ENVIRONMENT" --secrets-file "$SETTINGS" --tag "$(git rev-parse --short HEAD)"
+        rm "$SETTINGS"

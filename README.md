@@ -90,6 +90,8 @@ Run commands from the repo root: its scripts run in every workspace (`pnpm lint`
 
 **API** (`.github/workflows/api.yml`) runs on pull requests that change the API, the server code, core or today's site's routes, as one check, **API checks**: it builds the Worker and runs `pnpm test:api` (see [API](#api)). Not required, so pull requests without it can still merge.
 
+**API staging** (`.github/workflows/api-staging.yml`) runs on a push to `main` that changes the API, the server code, core or the migrations, and deploys the API to its staging address. **API live** (`.github/workflows/api-live.yml`) deploys the live one, only when someone starts it by hand (see [API](#api)).
+
 **Browser tests** (`.github/workflows/browser-tests.yml`) run the E2E tests in `apps/web/e2e/` on every pull request as four checks, each browser split into two shards with Playwright's `--shard`: **Browser tests (desktop Chromium, 1 of 2)**, **Browser tests (desktop Chromium, 2 of 2)**, **Browser tests (phone WebKit, 1 of 2)** and **Browser tests (phone WebKit, 2 of 2)**: Playwright plays a production build as a guest or a signed-in player would, against a throwaway Postgres behind Neon's local HTTP proxy, empty and migrated for each run (ADR 0021). On CI the browsers run in Playwright's Docker image, so nothing is installed for them. Run them locally with Docker running:
 
 ```bash
@@ -248,11 +250,27 @@ pnpm dev:api
 
 It listens on http://localhost:8787 and takes its settings from `apps/web/.env.local`, today's site's (Accounts, Local setup), so it uses the same local development database. Only this command runs without a `BETTER_AUTH_SECRET`: anywhere else the API then answers every request with an empty 500. Emails aren't sent: their links are in its output.
 
-Its settings beyond today's site's, all empty until it goes live (#1522):
+Its settings beyond today's site's:
 
-- `AUTH_COOKIE_DOMAIN`: the parent domain one sign-in covers (`fluencyarcade.com`). Setting it signs everyone out once (ADR 0006). Today's site reads it too: set it on both together. Each time it changes, on or off, give both the same new `BETTER_AUTH_SECRET` with it, or an older sign-in could come back. Go back by changing the settings, never by restoring an old deployment.
+- `LIVE_SITE`: `true` only on the live API. Without it the API is a test copy, which emails nobody but the addresses on `EMAIL_ALLOW_LIST` (separated by commas).
+- `SITE_URL`: the site's address, which emails link to.
+- `AUTH_COOKIE_DOMAIN`: the parent domain one sign-in covers (`fluencyarcade.com`). Setting it signs everyone out once (ADR 0006). Today's site reads it too: set it on both together. Each time it changes, on or off, give both the same new `BETTER_AUTH_SECRET` with it, or an older sign-in could come back. Go back by changing the settings, never by restoring an old deployment. Not set anywhere yet.
 - `BETTER_AUTH_TRUSTED_ORIGINS`: our other sites' addresses, separated by commas.
-- `SENTRY_DSN`: where errors are reported.
+- `SENTRY_DSN`: where errors are reported, and `SENTRY_ENVIRONMENT` the name they carry (`staging` or `production`).
+
+**Staging** is https://fluency-arcade-api-staging.fluencyarcade.workers.dev, on a Neon project of its own (free, London, the live database's Postgres version), which starts empty: no player's data goes in, and it is tried with accounts made there. Its direct address (Neon's Connect, connection pooling off) is the secret `DATABASE_URL` of the `staging` environment. A push to `main` that changes the API deploys it (`.github/workflows/api-staging.yml`): the migrations run first, and if one fails the running version stays. Without that secret nothing is deployed, and the run says so. It refuses the live database's host, which it knows from the secret `NEON_PROD_HOST` (the direct one, without `-pooler`), and fails without it. Delete the project when the move is done (#1516).
+
+**Going live** is a step of its own: Actions → API live → Run workflow, on `main`. It stops while the `live` environment lacks one of its settings, and the live Worker has no address on the internet until the switch. It runs no migrations: today's site's production build still does (ADR 0014).
+
+**Undo a deploy** with one command, after `pnpm --filter @fluency-arcade/api exec wrangler login` once on your machine:
+
+```bash
+pnpm --filter @fluency-arcade/api exec wrangler rollback --env staging
+```
+
+It puts the version before back; name a version (`wrangler versions list --env staging`) to go further back, and use `--env live` for the live one. The database stays as it is: migrations work with the code before them too. After giving staging a new database, deploy again instead of going back: an older version keeps the older address. The next push to `main` deploys again.
+
+**Settings and secrets**: what may be read is in `apps/api/wrangler.jsonc`, for staging and live apart. Secrets are in the repo's Settings → Environments, `staging` and `live`, which only `main` can use; each deploy hands them to Cloudflare. Both take `DATABASE_URL`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `APPLE_CLIENT_ID`, `APPLE_CLIENT_SECRET`, `RESEND_API_KEY`, `SENTRY_DSN` and `SENTRY_AUTH_TOKEN` (uploads the source maps), and the variables `SENTRY_ORG` and `SENTRY_PROJECT`; `live` takes `BETTER_AUTH_SECRET` too, and needs them all. Staging makes its own `BETTER_AUTH_SECRET` and works with only its database: a provider with no secret can't sign in, and with no `RESEND_API_KEY` the link of an email to an address on the list is in the Worker's log. `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` are the repo's own Actions secrets for now, which a workflow on any pushed branch can use: before `live` gets any secret, put both in both environments and delete the repo's copies. The workflows need no change for that.
 
 `pnpm test:api` runs its checks with Docker running, in about two minutes: it starts the browser tests' throwaway database, the built Worker four times (port 8788; 8790 with no sign-in secret; 8791 with a parent domain, asked at `www.localtest.me` and `play.localtest.me`, public names for this computer, as the database's is, so the checks need a connection that looks them up; 8792 with no database), a stand-in for the website's Worker (8793), stand-ins for Sentry and Resend (8794) and a production build of today's site (3389). It compares their answers to every request the phone app makes, then checks that a duel is saved whole and once, that accounts stay apart, sign-in from sign-up to deletion and across two sites, sign-in's protections and limits, and what an error report holds. Name a file to run one: `pnpm test:api tests/saves.test.mts`. `pnpm build:api` bundles the Worker and prints its size; it uploads nothing.
 
@@ -340,10 +358,12 @@ EXPO_PUBLIC_API_URL=http://localhost:$API EXPO_PUBLIC_SITE_URL=http://localhost:
 - `EXPO_PUBLIC_SITE_URL` is the website the Wordbook, Progress and legal links go to; without it, the live site.
 - `pnpm --filter @fluency-arcade/mobile build:web` writes the release build to `apps/mobile/dist/`: plain files, where every address that isn't a file answers with `index.html` and `/api` must reach the web app.
 - A PLAY link opens a game: `/?course=ko-en&game=avalanche-run`, with `&grammar=<id>` for one grammar point. `?course=` on any other screen opens it in that course. A signed-out player signs in first, then gets the page they asked for.
-- A page gets the website's desktop layout with `<WideScreen frame="menu">` (`"wordbook"` for the Wordbook's narrower page) around it in its route: `Screen` then draws it all at the window's step, so its `wide &&` styles (`useWide()`) are the website's `--s: 1` sizes. `AreaHeader` brings the sound and account buttons (`PageCorner`), and with `PageBack` BACK and Escape; `WideScroll` is what scrolls under the bar, to the window's edges; `useArrowFocus(ref)` the arrow keys between the controls inside `ref`, `useFirstFocus()` the control the keys start on, `hoverStyle` a button's hover on the light board, and `PixelDialog`'s `wideWidth` the website's width for a dialog.
-- A game on the shared board (`Duel`) gets the website's desktop layout once its id is in `WIDE` in `apps/mobile/src/features/duel/Duel.tsx`, which puts `<WideScreen frame="duel">` around it. The score row, name plate, question, band, fuse, countdown, START and game over then need nothing more; the game's own controls take their desktop sizes from `useBoardStyles()` (null at phone width) and type that must fit from `fitStep`. `ChoiceControls` brings the number keys, arrows and first focus. A game not in the list stays at phone width.
+- A page gets the website's desktop layout with `<WideScreen frame="menu">` (`"wordbook"` for the Wordbook's narrower page) around it in its route: `Screen` then draws it all at the window's step, so its `wide &&` styles (`useWide()`) are the website's `--s: 1` sizes. `AreaHeader` brings the sound and account buttons (`PageCorner`; the sound button alone with `account={false}`, inside a lesson), and with `PageBack` BACK and Escape; `WideScroll` is what scrolls under the bar, to the window's edges; `useArrowFocus(ref)` the arrow keys between the controls inside `ref`, `useFirstFocus()` the control the keys start on, `useGroupEnter()` Enter for a screen's next step while an answer has the focus, `hoverStyle` a button's hover on the light board, and `PixelDialog`'s `wideWidth` the website's width for a dialog.
+- A game on the shared board (`Duel`) gets the website's desktop layout once its id is in `WIDE` in `apps/mobile/src/features/duel/Duel.tsx`, which puts `<WideScreen frame="duel">` around it. The score row, name plate, question, band, fuse, countdown, START and game over then need nothing more; the game's own controls take their desktop sizes from `useBoardStyles()` (null at phone width) and type that must fit from `fitStep`. `ChoiceControls` brings the number keys, arrows and first focus. A game's own play area is drawn at the window's step too, so its sizes are the website's `--s: 1`; `WordBank` has the desktop's word bank, with the number keys once it is given `tileRefs`. A game not in the list stays at phone width.
 - What differs in a browser is in `.web.ts` and `.web.tsx` files beside the phone's. TypeScript reads the phone's file, so both export the same names.
-- `onePress` keeps a double-click's second click, and `useNoHeldEnter()` a held Enter, from pressing what the first press brought up.
+- `onePress` keeps a double-click's second click from pressing what the first press brought up; `Screen` does the same for a held Enter (`useNoHeldEnter`).
+- A browser ignores `adjustsFontSizeToFit` and cuts a text at `numberOfLines`. At phone width a text that must be whole gets its size from `useNarrow()` (null in the phone app) with `fitWords` or `pickFont`; the shared answer buttons' is `useChoiceFonts`.
+- Letters the two fonts lack (Japanese's, Chinese's) are drawn in the course's `fonts.system`, which `PackFonts` puts in `--pack-fonts`.
 
 #### Install on your iPhone
 

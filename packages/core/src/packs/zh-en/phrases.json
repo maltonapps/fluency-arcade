@@ -701,5 +701,66 @@
     "target": "我的钱包丢了。",
     "base": ["I've lost my wallet.", "I have lost my wallet."],
     "tier": 2
+  },
+  {
+    "id": "phrase.cancel-my-booking",
+    "kind": "phrase",
+    "target": "我想取消预订。",
+    "base": [
+      "I'd like to cancel my booking.",
+      "I would like to cancel my booking.",
+      "I'd like to cancel my reservation."
+    ],
+    "tier": 2
+  },
+  {
+    "id": "phrase.air-conditioning-not-working",
+    "kind": "phrase",
+    "target": "空调坏了。",
+    "base": [
+      "The air conditioning isn't working.",
+      "The air conditioning is not working.",
+      "The air conditioning is broken."
+    ],
+    "tier": 2
+  },
+  {
+    "id": "phrase.good-restaurant-near-here",
+    "kind": "phrase",
+    "target": "这附近有不错的餐厅吗？",
+    "base": [
+      "Is there a good restaurant near here?",
+      "Is there a good restaurant around here?"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "phrase.another-towel",
+    "kind": "phrase",
+    "target": "可以再给我一条毛巾吗？",
+    "base": [
+      "Could I have another towel, please?",
+      "Could I get another towel, please?",
+      "Could you give me another towel, please?"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "phrase.missed-my-train",
+    "kind": "phrase",
+    "target": "我没赶上火车。",
+    "base": [
+      "I've missed my train.",
+      "I missed my train.",
+      "I have missed my train."
+    ],
+    "tier": 2
+  },
+  {
+    "id": "phrase.check-out-time",
+    "kind": "phrase",
+    "target": "几点退房？",
+    "base": ["What time is check-out?", "What time is checkout?"],
+    "tier": 2
   }
 ]

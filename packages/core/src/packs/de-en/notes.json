@@ -1770,5 +1770,125 @@
   {
     "itemId": "genießen.to-enjoy",
     "note": "Genießen is to enjoy a taste or a moment; Spaß haben is to have fun."
+  },
+  {
+    "itemId": "ihnen.them",
+    "note": "Ihnen is to them; capital Ihnen is to you, formal; ihm is to him."
+  },
+  {
+    "itemId": "die-wirkung.effect",
+    "note": "Die Wirkung is the effect a thing has, like a medicine; die Folge is a consequence."
+  },
+  {
+    "itemId": "herstellen.to-produce",
+    "note": "Herstellen is to produce, as in a factory; machen is the everyday make."
+  },
+  {
+    "itemId": "allerdings.however",
+    "note": "Allerdings is however; as a one-word answer it means yes, indeed."
+  },
+  {
+    "itemId": "eintreten.to-enter",
+    "note": "Eintreten is to step in; eintreten in is to join a club or a political party."
+  },
+  {
+    "itemId": "der-unterricht.lessons",
+    "note": "Der Unterricht is teaching in general, with no plural; die Stunde is one lesson."
+  },
+  {
+    "itemId": "etwa.about",
+    "note": "Etwa is about before a number: etwa zehn Leute; ungefähr is the same."
+  },
+  {
+    "itemId": "gar.at-all",
+    "note": "Gar nicht is not at all; gar nichts is nothing at all."
+  },
+  {
+    "itemId": "vorher.before",
+    "note": "Vorher is earlier, on its own; the joining word is bevor."
+  },
+  {
+    "itemId": "nachher.afterwards",
+    "note": "Nachher is afterwards, on its own; the joining word is nachdem."
+  },
+  {
+    "itemId": "bevor.before",
+    "note": "Bevor joins two clauses: bevor ich gehe; with a noun use vor: vor dem Essen."
+  },
+  {
+    "itemId": "außer.except",
+    "note": "Außer is except and takes the dative: alle außer ihm."
+  },
+  {
+    "itemId": "draußen.outside",
+    "note": "Draußen is where you are outside; nach draußen is going out."
+  },
+  {
+    "itemId": "drinnen.inside",
+    "note": "Drinnen is where you are inside; nach drinnen is going in."
+  },
+  {
+    "itemId": "leise.quiet",
+    "note": "Leise is quiet in volume; ruhig is calm and peaceful."
+  },
+  {
+    "itemId": "weit.far",
+    "note": "Weit is far or loose-fitting; breit is wide in size, like a road or river."
+  },
+  {
+    "itemId": "nah.near",
+    "note": "Nah is near; in der Nähe is nearby, and der Nahverkehr is local transport."
+  },
+  {
+    "itemId": "seltsam.odd",
+    "note": "Seltsam is odd or strange; komisch is the casual word, also funny."
+  },
+  {
+    "itemId": "drücken.to-push-button",
+    "note": "Drücken is to press or push a button or door; schieben is to push something along."
+  },
+  {
+    "itemId": "fallen.to-fall",
+    "note": "Fallen is to fall by itself; fällen is to chop down, and hinfallen is to fall over."
+  },
+  {
+    "itemId": "benutzen.to-use",
+    "note": "Benutzen is to use something; verwenden is the same, a little more formal."
+  },
+  {
+    "itemId": "gewinnen.to-win",
+    "note": "Gewinnen is to win; verlieren is to lose, and der Gewinn is the prize or profit."
+  },
+  {
+    "itemId": "erinnern.to-remind",
+    "note": "Erinnern is to remind someone; sich erinnern an plus accusative is to remember."
+  },
+  {
+    "itemId": "entscheiden.to-decide",
+    "note": "Entscheiden is to decide; sich entscheiden für is to choose or opt for."
+  },
+  {
+    "itemId": "umsteigen.to-change",
+    "note": "Umsteigen is to change trains; einsteigen is to get on, aussteigen to get off."
+  },
+  {
+    "itemId": "anmachen.to-switch-on",
+    "note": "Anmachen is the casual switch on; einschalten is the standard, neutral word."
+  },
+  {
+    "itemId": "ausmachen.to-switch-off",
+    "note": "Ausmachen is the casual switch off; ausschalten is the standard, neutral word."
+  },
+  {
+    "itemId": "berühren.to-touch",
+    "note": "Berühren is to touch lightly; anfassen is to take hold of with the hand."
+  },
+  {
+    "itemId": "üben.to-practise",
+    "note": "Üben is to practise: ein Instrument üben; the noun is die Übung."
+  },
+  {
+    "itemId": "sofort.immediately",
+    "note": "Sofort is immediately; gleich is right away, and also in a moment."
   }
 ]

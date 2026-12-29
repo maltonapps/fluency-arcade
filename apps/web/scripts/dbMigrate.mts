@@ -1,7 +1,7 @@
 /**
  * Applies the migrations in `drizzle/` to the database `.env.local` points at: the local
- * development database or the Neon dev project, never prod (README: Accounts). Agents may run it. In CI (the Migration test)
- * it only runs against that run's throwaway branch (ADR 0014).
+ * development database or the Neon dev project, never prod (README: Accounts). Agents may run it. In CI (the Migration test,
+ * staging's deploy) it only runs against that run's own Neon branch (ADR 0014).
  *
  *   pnpm db:migrate
  */
@@ -59,4 +59,4 @@ if (localProxyEndpoint(url)) {
   process.exit(0);
 }
 
-process.exit(await migrate(url, process.env.CI ? "throwaway branch" : "dev"));
+process.exit(await migrate(url, process.env.CI ? "Neon branch" : "dev"));

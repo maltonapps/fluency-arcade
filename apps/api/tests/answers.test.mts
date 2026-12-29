@@ -146,6 +146,18 @@ for (const [name, who] of [
   });
 }
 
+it("an address the API doesn't have is an empty 404 no cache keeps", async () => {
+  for (const path of ["/", "/api/nope"]) {
+    const { status, body, headers } = await ask(API, { path });
+
+    assert.deepEqual(
+      [status, body, headers.get("cache-control")],
+      [404, "", "private, no-store"],
+      path,
+    );
+  }
+});
+
 describe("what the account reads is really compared", () => {
   it("the large account's Wordbook has its answers, and the visitor's is refused", async () => {
     const path = "/api/packs/ko-en/wordbook";

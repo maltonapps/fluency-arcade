@@ -1548,5 +1548,101 @@
   {
     "itemId": "消失.to-disappear",
     "note": "消失 is to disappear from sight; 失去 is to lose something you had."
+  },
+  {
+    "itemId": "敢.to-dare",
+    "note": "敢 is to dare, before a verb: 我不敢去; 勇敢 is brave."
+  },
+  {
+    "itemId": "环境.environment",
+    "note": "环境 is the environment or surroundings; 周围 is what is around you."
+  },
+  {
+    "itemId": "怀疑.to-doubt",
+    "note": "怀疑 is to doubt or suspect; 相信 is its opposite, to believe."
+  },
+  {
+    "itemId": "肯定.certainly",
+    "note": "肯定 is certainly: 他肯定来; 一定 is must, or definitely about a plan."
+  },
+  {
+    "itemId": "另外.in-addition",
+    "note": "另外 is in addition, often starting a sentence; 别的 is other, before a noun."
+  },
+  {
+    "itemId": "禁止.to-prohibit",
+    "note": "禁止 is to ban, often on signs: 禁止吸烟; 不许 is the spoken 'not allowed'."
+  },
+  {
+    "itemId": "任何.any",
+    "note": "任何 is any at all, usually with 都: 任何人都可以."
+  },
+  {
+    "itemId": "弄.to-do-handle",
+    "note": "弄 is a casual do, make or fix: 弄坏 is to break it; 做 is the plain make."
+  },
+  {
+    "itemId": "迟到.to-be-late",
+    "note": "迟到 is to arrive late; 晚 is late in time, as in 太晚了."
+  },
+  {
+    "itemId": "几乎.almost",
+    "note": "几乎 is almost, with 都 or a negative: 几乎没有; 差不多 is about the same."
+  },
+  {
+    "itemId": "讲.to-speak",
+    "note": "讲 is to tell or speak about something: 讲故事; 说 is the everyday say."
+  },
+  {
+    "itemId": "照顾.to-look-after",
+    "note": "照顾 is to look after a person or pet; 看 is to look at or watch."
+  },
+  {
+    "itemId": "打算.to-plan",
+    "note": "打算 is to plan or intend, with a verb: 我打算去; 计划 is a formal plan."
+  },
+  {
+    "itemId": "跟.with",
+    "note": "跟 is the casual with or and: 我跟你去 is I go with you; 和 is the neutral and."
+  },
+  {
+    "itemId": "换.to-change",
+    "note": "换 is to swap one thing for another; 变 is to become different."
+  },
+  {
+    "itemId": "遇到.to-come-across",
+    "note": "遇到 is to run into or come across, a person or a problem, by chance."
+  },
+  {
+    "itemId": "疼.painful",
+    "note": "疼 is for pain you feel: 头疼; 痛 is the written word for pain."
+  },
+  {
+    "itemId": "刷.to-brush",
+    "note": "刷 is to brush or scrub: 刷牙 is to brush your teeth; 洗 is to wash."
+  },
+  {
+    "itemId": "放.to-put",
+    "note": "放 is to put or let go: 放在桌子上 is to put on the table; 放假 is a holiday."
+  },
+  {
+    "itemId": "关.to-close",
+    "note": "关 is to close or switch off: 关门, 关灯; 开 is its opposite."
+  },
+  {
+    "itemId": "离开.to-leave",
+    "note": "离开 is to leave a place or person; 走 is the everyday go or walk away."
+  },
+  {
+    "itemId": "决定.to-decide",
+    "note": "决定 is to decide, and the decision itself: 我决定去; 选择 is to choose."
+  },
+  {
+    "itemId": "解决.to-solve",
+    "note": "解决 is to solve a problem; 回答 is to answer a question."
+  },
+  {
+    "itemId": "检查.to-check",
+    "note": "检查 is to check or inspect; 看 is the casual look, and 查 is to look up."
   }
 ]

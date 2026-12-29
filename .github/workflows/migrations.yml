@@ -79,40 +79,45 @@ jobs:
             echo "::error::Couldn't find the main branch's host in Neon project $NEON_PROJECT_ID"
             exit 1
           fi
-          echo "Prod host: $prod_host"
+          echo "::add-mask::$prod_host"
           echo "NEON_PROD_HOST=$prod_host" >> "$GITHUB_ENV"
+          echo "NEON_MAIN_ID=$main_id" >> "$GITHUB_ENV"
 
-      - name: Set the branch to expire in an hour
-        id: expiry
-        if: steps.changes.outputs.test == 'true'
-        run: echo "at=$(date -u --date '+1 hour' +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
-
+      # Asked of Neon here, not through its action. An answer stays in a variable, an error shows only its status, and
+      # the address is masked before anything else can hold it: never a step's output or `env`.
       - name: Create the throwaway Neon branch
-        id: branch
-        if: steps.changes.outputs.test == 'true'
-        uses: neondatabase/create-branch-action@v6
-        with:
-          api_key: ${{ secrets.NEON_API_KEY }}
-          project_id: ${{ vars.NEON_PROJECT_ID }}
-          parent_branch: main
-          branch_name: ${{ env.BRANCH }}
-          # Removed by Neon after an hour in case the delete step never runs.
-          expires_at: ${{ steps.expiry.outputs.at }}
-
-      - name: Use the throwaway branch
         if: steps.changes.outputs.test == 'true'
         env:
-          DB_URL: ${{ steps.branch.outputs.db_url }}
-          DB_PASSWORD: ${{ steps.branch.outputs.password }}
-          DB_HOST: ${{ steps.branch.outputs.db_host }}
+          NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
+          NEON_PROJECT_ID: ${{ vars.NEON_PROJECT_ID }}
         run: |
-          echo "::add-mask::$DB_PASSWORD"
-          echo "::add-mask::$DB_URL"
-          echo "Created Neon branch $BRANCH from main at $DB_HOST"
+          api="https://console.neon.tech/api/v2/projects/$NEON_PROJECT_ID"
+          auth="Authorization: Bearer $NEON_API_KEY"
+          fail() { echo "::error::$1"; exit 1; }
+
+          # Removed by Neon after an hour in case the delete step never runs.
+          expires_at=$(date -u --date '+1 hour' +%Y-%m-%dT%H:%M:%SZ)
+          branch=$(jq -n --arg name "$BRANCH" --arg parent "$NEON_MAIN_ID" --arg at "$expires_at" \
+            '{branch: {name: $name, parent_id: $parent, expires_at: $at}, endpoints: [{type: "read_write"}]}')
+          answer=$(curl -fs -w '\n%{http_code}' -H "$auth" -H 'Content-Type: application/json' -d "$branch" "$api/branches") \
+            || fail "Neon didn't make the branch: HTTP ${answer##*$'\n'}"
+          id=$(jq -r '.branch.id // empty' <<< "${answer%$'\n'*}" 2> /dev/null) || true
+          [ -n "$id" ] || fail "Neon's answer names no branch: HTTP ${answer##*$'\n'}"
+
+          answer=$(curl -fs --retry 5 --retry-all-errors -w '\n%{http_code}' -G -H "$auth" \
+            -d "branch_id=$id" -d database_name=neondb -d role_name=neondb_owner -d pooled=false "$api/connection_uri") \
+            || fail "Neon didn't give the branch's address: HTTP ${answer##*$'\n'}"
+          url=$(jq -r '.uri // empty' <<< "${answer%$'\n'*}" 2> /dev/null) || true
+          [[ "$url" =~ ^postgres(ql)?://[^:/@]+:([^@/]+)@([^/]+)/ ]] || fail "Neon's answer has no whole address: HTTP ${answer##*$'\n'}"
+          password=${BASH_REMATCH[2]}
+          host=${BASH_REMATCH[3]}
+          echo "::add-mask::$url"
+          echo "::add-mask::$password"
+          echo "Created Neon branch $BRANCH from main at $host"
           {
-            echo "DATABASE_URL=$DB_URL"
-            echo "DATABASE_URL_UNPOOLED=$DB_URL"
-            echo "CI_DB_HOST=$DB_HOST"
+            echo "DATABASE_URL=$url"
+            echo "DATABASE_URL_UNPOOLED=$url"
+            echo "CI_DB_HOST=$host"
           } >> "$GITHUB_ENV"
 
       - name: Migrate the throwaway branch
@@ -143,16 +148,19 @@ jobs:
         if: steps.changes.outputs.test == 'true'
         run: pnpm test
 
-      # Runs whenever a branch was made, even if a later step failed or the run was cancelled.
+      # Runs even if an earlier step failed or the run was cancelled, and looks for the branch by its name.
       - name: Delete the throwaway Neon branch
-        id: delete
-        if: always() && steps.branch.outcome != 'skipped' && steps.branch.outputs.branch_id != ''
-        uses: neondatabase/delete-branch-action@v3
-        with:
-          api_key: ${{ secrets.NEON_API_KEY }}
-          project_id: ${{ vars.NEON_PROJECT_ID }}
-          branch: ${{ env.BRANCH }}
-
-      - name: Report the deletion
-        if: always() && steps.delete.outcome == 'success'
-        run: echo "Deleted Neon branch $BRANCH"
+        if: always() && steps.changes.outputs.test == 'true'
+        env:
+          NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
+          NEON_PROJECT_ID: ${{ vars.NEON_PROJECT_ID }}
+        run: |
+          api="https://console.neon.tech/api/v2/projects/$NEON_PROJECT_ID"
+          auth="Authorization: Bearer $NEON_API_KEY"
+          id=$(curl -fsS --retry 5 --retry-all-errors -G -H "$auth" -d "search=$BRANCH" "$api/branches" | jq -r --arg name "$BRANCH" '.branches[] | select(.name == $name) | .id')
+          if [ -z "$id" ]; then
+            echo "No Neon branch $BRANCH to delete"
+            exit 0
+          fi
+          curl -fsS --retry 5 --retry-all-errors -o /dev/null -X DELETE -H "$auth" "$api/branches/$id"
+          echo "Deleted Neon branch $BRANCH"

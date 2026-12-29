@@ -696,5 +696,66 @@
     "target": "財布をなくしました。",
     "base": ["I've lost my wallet.", "I have lost my wallet."],
     "tier": 2
+  },
+  {
+    "id": "phrase.cancel-my-booking",
+    "kind": "phrase",
+    "target": "予約をキャンセルしたいのですが。",
+    "base": [
+      "I'd like to cancel my booking.",
+      "I would like to cancel my booking.",
+      "I'd like to cancel my reservation."
+    ],
+    "tier": 2
+  },
+  {
+    "id": "phrase.air-conditioning-not-working",
+    "kind": "phrase",
+    "target": "エアコンが動きません。",
+    "base": [
+      "The air conditioning isn't working.",
+      "The air conditioning is not working.",
+      "The air conditioning doesn't work."
+    ],
+    "tier": 2
+  },
+  {
+    "id": "phrase.good-restaurant-near-here",
+    "kind": "phrase",
+    "target": "この近くにいいレストランはありますか。",
+    "base": [
+      "Is there a good restaurant near here?",
+      "Is there a good restaurant around here?"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "phrase.another-towel",
+    "kind": "phrase",
+    "target": "タオルをもう一枚いただけますか。",
+    "base": [
+      "Could I have another towel, please?",
+      "Could I get another towel, please?",
+      "Could I have one more towel, please?"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "phrase.missed-my-train",
+    "kind": "phrase",
+    "target": "電車に乗り遅れました。",
+    "base": [
+      "I've missed my train.",
+      "I missed my train.",
+      "I have missed my train."
+    ],
+    "tier": 2
+  },
+  {
+    "id": "phrase.check-out-time",
+    "kind": "phrase",
+    "target": "チェックアウトは何時ですか。",
+    "base": ["What time is check-out?", "What time is checkout?"],
+    "tier": 2
   }
 ]

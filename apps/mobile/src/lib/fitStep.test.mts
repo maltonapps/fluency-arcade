@@ -6,8 +6,15 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
+import {
+  askableGaps,
+  askableWords,
+  listPacks,
+  loadPack,
+} from "@fluency-arcade/core/packs/index";
+
 import { drawnEms } from "../theme/readWordsFont.mts";
-import { fitStep, textEms } from "./fitStep.ts";
+import { fitStep, fitWords, LEAST_FONT, textEms } from "./fitStep.ts";
 
 describe("fitStep", () => {
   it("leaves a text that fits at its full size", () => {
@@ -27,6 +34,52 @@ describe("fitStep", () => {
   it("stops at the smallest step, where the text wraps", () => {
     assert.equal(fitStep(["語".repeat(100)], 88, 800), 0.5);
     assert.equal(fitStep(["語".repeat(100)], 28, 800, [1, 0.6]), 0.6);
+  });
+});
+
+describe("fitWords", () => {
+  it("shrinks texts by the website's steps, as fitStep", () => {
+    assert.equal(fitWords(["house", "hill"], 24, 147), 24);
+    assert.equal(fitWords(["choice (selection)"], 24, 147), 24 * 0.6);
+  });
+
+  it("shrinks past the last step where a word is wider than its line, but never under 11px, where it breaks", () => {
+    const word = "Vorstellungsgespräch";
+
+    assert.ok(fitWords([word], 24, 122) < 12);
+    assert.equal(fitWords([word], 24, 90), LEAST_FONT);
+    assert.equal(fitWords(["ちゅうしゃじょう".repeat(2)], 16, 90), LEAST_FONT);
+  });
+
+  it("lets a script with no spaces wrap instead", () => {
+    assert.equal(fitWords(["語".repeat(20)], 24, 120), 12);
+  });
+
+  it("keeps every word of every pack whole in a phone's answers, at 320 and 375 wide", async () => {
+    for (const { id } of listPacks()) {
+      const pack = await loadPack(id);
+      const answers = [
+        ...askableGaps(pack).flatMap((gap) => gap.options),
+        ...askableWords(pack).flatMap((word) => [word.target, ...word.base]),
+      ];
+
+      for (const width of [120, 147]) {
+        for (const answer of answers) {
+          const font = fitWords([answer], 24, width);
+
+          for (const word of answer.split(" ")) {
+            // The system's font draws a kana or hanzi a whole em wide, and breaks between any two.
+            if (
+              !/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u.test(
+                word,
+              )
+            ) {
+              assert.ok(drawnEms(word) * font <= width, `${id}: ${answer}`);
+            }
+          }
+        }
+      }
+    }
   });
 });
 

@@ -17,18 +17,18 @@ test("outside CI, db:migrate may run against any host", () => {
   assert.equal(ciRefusal(PROD, {}), null);
 });
 
-test("in CI, db:migrate runs only against this run's throwaway branch", () => {
+test("in CI, db:migrate runs only against this run's Neon branch", () => {
   assert.equal(
     ciRefusal(BRANCH, { CI: "1", CI_DB_HOST: BRANCH, NEON_PROD_HOST: PROD }),
     null,
   );
   assert.equal(
     ciRefusal("other.example", { CI: "1", CI_DB_HOST: BRANCH }),
-    "Refusing to migrate other.example from CI: it isn't this run's throwaway branch",
+    "Refusing to migrate other.example from CI: it isn't this run's Neon branch",
   );
 });
 
-test("in CI, db:migrate refuses when no throwaway branch was set", () => {
+test("in CI, db:migrate refuses when no Neon branch was set", () => {
   assert.notEqual(ciRefusal(BRANCH, { CI: "1" }), null);
 });
 
@@ -104,8 +104,8 @@ test("dev and throwaway-branch runs name the host they reach", () => {
     `Migrating the dev database at ${BRANCH}`,
   );
   assert.equal(
-    migratingLine("throwaway branch", BRANCH),
-    `Migrating the throwaway branch database at ${BRANCH}`,
+    migratingLine("Neon branch", BRANCH),
+    `Migrating the Neon branch database at ${BRANCH}`,
   );
 });
 

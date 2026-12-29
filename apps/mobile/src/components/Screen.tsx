@@ -10,6 +10,7 @@ import { useLocale } from "use-intl";
 
 import { langProps } from "@/lib/langProps";
 import { usePhoneColumn } from "@/lib/phoneColumn";
+import { useNoHeldEnter } from "@/lib/useNoHeldEnter";
 import { useTablet } from "@/lib/useTablet";
 import { useWide } from "@/lib/WideScreen";
 import type { Wide } from "@/lib/wideSize";
@@ -48,7 +49,8 @@ const wideFrame = ({ s, zoomed, frame }: Wide): ViewStyle =>
  * `game` runs edge to edge on a phone (round 74, option A): no margin
  * around it, only the safe areas. In a browser a screen with a desktop
  * layout has the website's frame, and the rest a phone's width in the
- * middle of a wide window.
+ * middle of a wide window, and a held Enter presses once: held as a game
+ * ends, it never starts the next.
  */
 export function Screen({
   game = false,
@@ -63,6 +65,8 @@ export function Screen({
   const wide = useWide();
   const column = usePhoneColumn();
   const margin = game && !tablet ? 0 : 12;
+
+  useNoHeldEnter();
 
   return (
     // The interface language, for VoiceOver (iOS only in React Native).

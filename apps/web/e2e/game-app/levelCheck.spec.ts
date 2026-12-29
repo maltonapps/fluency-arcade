@@ -1,11 +1,14 @@
 import { SCRIPT_LESSON } from "@fluency-arcade/core/config/game";
+import { dealBand } from "@fluency-arcade/core/features/level-check/levelCheck";
 import { en } from "@fluency-arcade/core/i18n/en";
+import { loadMadeUp, loadPack } from "@fluency-arcade/core/packs/index";
 import madeUp from "@fluency-arcade/core/packs/ko-en/madeUp.json";
 import letters from "@fluency-arcade/core/packs/ko-en/script.json";
 import { expect, type Locator, type Page } from "@playwright/test";
 
 import { test } from "../fixtures/signedIn";
 import { t } from "../fixtures/text";
+import { wordsInside } from "../fixtures/wordsInside";
 
 /**
  * The level check and LEARN HANGUL on a desktop (#1536), by keyboard, on
@@ -31,14 +34,14 @@ const bandWords = (page: Page, n: number) =>
   group(page, t("levelCheck.bandWords", { n })).getByRole("button");
 
 /** Opens the app at `path` in the course, every deal the same. */
-async function open(page: Page, path: string) {
-  await page.addInitScript(() => {
-    Math.random = () => 0.3;
-  });
-  await page.goto(`/?course=${PACK}`);
+async function open(page: Page, path: string, course = PACK, seed = 0.3) {
+  await page.addInitScript((random) => {
+    Math.random = () => random;
+  }, seed);
+  await page.goto(`/?course=${course}`);
   await expect
     .poll(() => page.evaluate(() => localStorage.getItem("word-duel:pack")))
-    .toBe(PACK);
+    .toBe(course);
   await page.goto(path);
 }
 
@@ -173,6 +176,47 @@ test("the level check taken again: Escape is SKIP on TOPICS YOU KNOW?, and BACK 
   await page.keyboard.press("Escape");
   await expect(page).toHaveURL("/arcade");
 });
+
+/** A band 2 with both of French's long words, whatever its other words are. */
+async function longWordsSeed() {
+  const deck = {
+    pack: await loadPack("fr-en"),
+    madeUp: await loadMadeUp("fr-en"),
+  };
+  const seed = Array.from({ length: 20_000 }, (_, i) => i / 20_000).find((n) =>
+    LONG.every((word) =>
+      dealBand(deck, 2, String(n), 0).some((tile) => tile.text === word),
+    ),
+  );
+
+  if (seed === undefined) {
+    throw new Error("No deal has both words.");
+  }
+
+  return seed;
+}
+
+const LONG = ["complètement", "probablement"];
+
+for (const width of [375, 320]) {
+  test(`the level check's long words are whole in their tiles, ${width} wide`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 667 });
+    await open(page, "/level", "fr-en", await longWordsSeed());
+    await answerTile(page, en.levelCheck.where.chats.name).click();
+    await button(page, en.levelCheck.continue).click();
+    await expect(bandWords(page, 2)).toHaveCount(15);
+    await page.evaluate(() => document.fonts.ready);
+
+    for (const word of LONG) {
+      const tile = bandWords(page, 2).filter({ hasText: word });
+
+      await expect(tile).toHaveText(word);
+      await expect.poll(() => wordsInside(tile)).toBe(true);
+    }
+  });
+}
 
 const practise = (page: Page) => button(page, en.script.practise);
 

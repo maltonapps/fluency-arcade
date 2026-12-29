@@ -1601,5 +1601,129 @@
   {
     "itemId": "특히.especially",
     "note": "특히 is especially: 특히 좋아요; 특별히 is specially, on purpose."
+  },
+  {
+    "itemId": "가정.home",
+    "note": "가정 is a home as a family or household; 집 is the house you live in."
+  },
+  {
+    "itemId": "방문하다.visit",
+    "note": "방문하다 is a formal visit to a place or person; 놀러 가다 is a casual one."
+  },
+  {
+    "itemId": "지원하다.apply",
+    "note": "지원하다 is to apply for a job or a school; 신청하다 is to apply for a service."
+  },
+  {
+    "itemId": "규모.scale",
+    "note": "규모 is the scale of a thing, like a company or an event; 크기 is plain size."
+  },
+  {
+    "itemId": "의무.duty",
+    "note": "의무 is a duty you must do; 권리 is a right."
+  },
+  {
+    "itemId": "당기다.pull",
+    "note": "당기다 is to pull toward you; 밀다 is to push, and 끌다 is to drag."
+  },
+  {
+    "itemId": "넘어지다.fall-over",
+    "note": "넘어지다 is to fall over from standing; 떨어지다 is to fall from a height."
+  },
+  {
+    "itemId": "그만두다.quit",
+    "note": "그만두다 is to quit a job or a habit; 그만하다 is to stop doing something."
+  },
+  {
+    "itemId": "젊다.young",
+    "note": "젊다 is young and lively, for adults; 어리다 is young as a child."
+  },
+  {
+    "itemId": "얇다.thin",
+    "note": "얇다 is thin like paper or a shirt; 가늘다 is thin like a thread."
+  },
+  {
+    "itemId": "두껍다.thick",
+    "note": "두껍다 is thick like a book or a coat; 굵다 is thick like a rope or a finger."
+  },
+  {
+    "itemId": "낮다.low",
+    "note": "낮다 is low, like a price or a wall; 낮 is daytime, so keep them apart."
+  },
+  {
+    "itemId": "늦다.to-be-late",
+    "note": "늦다 is to be late; 느리다 is to be slow."
+  },
+  {
+    "itemId": "놓치다.miss-bus",
+    "note": "놓치다 is to miss a bus, a ball or a chance; 보고 싶다 is to miss a person."
+  },
+  {
+    "itemId": "거의.almost",
+    "note": "거의 is almost; with a negative it means hardly: 거의 없어요."
+  },
+  {
+    "itemId": "풀.glue",
+    "note": "풀 here is paste glue; the same 풀 also means grass."
+  },
+  {
+    "itemId": "직진하다.go-straight",
+    "note": "직진하다 is to go straight ahead on a road; 똑바로 is straight, in a line."
+  },
+  {
+    "itemId": "결론.conclusion",
+    "note": "결론 is the conclusion you reach; 끝 is the end, and 마지막 is the last."
+  },
+  {
+    "itemId": "좁다.narrow",
+    "note": "좁다 is narrow or cramped; the opposite is 넓다, wide or spacious."
+  },
+  {
+    "itemId": "짓다.build",
+    "note": "짓다 is to build a house or make rice or a poem; the ㅅ drops: 지어요."
+  },
+  {
+    "itemId": "세다.to-count",
+    "note": "세다 is to count; the same 세다 also means strong: 힘이 세요."
+  },
+  {
+    "itemId": "잡다.catch",
+    "note": "잡다 is to catch or grab: 손을 잡다 is to hold hands; 받다 is to receive."
+  },
+  {
+    "itemId": "놓다.put",
+    "note": "놓다 is to put or set down; 두다 is to leave something in place."
+  },
+  {
+    "itemId": "바꾸다.change",
+    "note": "바꾸다 is to change or swap something; 변하다 is to change by itself."
+  },
+  {
+    "itemId": "싸우다.fight",
+    "note": "싸우다 is to fight or argue with 와/과 someone: 친구와 싸웠어요."
+  },
+  {
+    "itemId": "느끼다.feel",
+    "note": "느끼다 is to feel a sense or emotion; 기분이 좋다 is to feel good."
+  },
+  {
+    "itemId": "움직이다.move",
+    "note": "움직이다 is to move or budge; 이사하다 is to move house."
+  },
+  {
+    "itemId": "외롭다.lonely",
+    "note": "외롭다 is lonely, a feeling; 혼자 is alone, a plain fact."
+  },
+  {
+    "itemId": "긴장하다.nervous",
+    "note": "긴장하다 is to be nervous or tense; 떨리다 is to tremble or have butterflies."
+  },
+  {
+    "itemId": "젖다.to-get-wet",
+    "note": "젖다 is to get wet; 적시다 is to wet something."
+  },
+  {
+    "itemId": "연락하다.to-contact",
+    "note": "연락하다 is to get in touch: 친구에게 연락하다; 연락 is the noun, contact."
   }
 ]

@@ -8,3 +8,8 @@ export const groupProps = (label: string): ViewProps => ({
   role: "group",
   "aria-label": label,
 });
+
+export const imageProps = (label: string): ViewProps => ({
+  role: "img",
+  "aria-label": label,
+});

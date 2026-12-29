@@ -15632,5 +15632,480 @@
     "base": ["grey"],
     "tier": 2,
     "wordType": "noun"
+  },
+  {
+    "id": "기린.giraffe",
+    "kind": "word",
+    "target": "기린",
+    "base": ["giraffe"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "사슴.deer",
+    "kind": "word",
+    "target": "사슴",
+    "base": ["deer"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "다람쥐.squirrel",
+    "kind": "word",
+    "target": "다람쥐",
+    "base": ["squirrel"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "돌고래.dolphin",
+    "kind": "word",
+    "target": "돌고래",
+    "base": ["dolphin"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "펭귄.penguin",
+    "kind": "word",
+    "target": "펭귄",
+    "base": ["penguin"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "염소.goat",
+    "kind": "word",
+    "target": "염소",
+    "base": ["goat"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "곤충.insect",
+    "kind": "word",
+    "target": "곤충",
+    "base": ["insect"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "폭포.waterfall",
+    "kind": "word",
+    "target": "폭포",
+    "base": ["waterfall"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "사막.desert",
+    "kind": "word",
+    "target": "사막",
+    "base": ["desert (dry land)", "desert"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "홍수.flood",
+    "kind": "word",
+    "target": "홍수",
+    "base": ["flood"],
+    "tier": 3,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "호박.pumpkin",
+    "kind": "word",
+    "target": "호박",
+    "base": ["pumpkin"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "시금치.spinach",
+    "kind": "word",
+    "target": "시금치",
+    "base": ["spinach"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "요구르트.yoghurt",
+    "kind": "word",
+    "target": "요구르트",
+    "base": ["yoghurt", "yogurt"],
+    "tier": 1,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "식초.vinegar",
+    "kind": "word",
+    "target": "식초",
+    "base": ["vinegar"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "뚜껑.lid",
+    "kind": "word",
+    "target": "뚜껑",
+    "base": ["lid (of a pot or box)", "lid"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "통조림.tin",
+    "kind": "word",
+    "target": "통조림",
+    "base": ["tin (of food)", "tin", "can"],
+    "tier": 2,
+    "topics": ["food", "shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "양동이.bucket",
+    "kind": "word",
+    "target": "양동이",
+    "base": ["bucket"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "스펀지.sponge",
+    "kind": "word",
+    "target": "스펀지",
+    "base": ["sponge"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "풀.glue",
+    "kind": "word",
+    "target": "풀",
+    "base": ["glue (paste)", "glue"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "선크림.sun-cream",
+    "kind": "word",
+    "target": "선크림",
+    "base": ["sun cream", "sunscreen"],
+    "tier": 2,
+    "topics": ["travel", "body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "타이어.tyre",
+    "kind": "word",
+    "target": "타이어",
+    "base": ["tyre", "tire"],
+    "tier": 2,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "안전벨트.seat-belt",
+    "kind": "word",
+    "target": "안전벨트",
+    "base": ["seat belt", "seatbelt"],
+    "tier": 2,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "헬멧.helmet",
+    "kind": "word",
+    "target": "헬멧",
+    "base": ["helmet"],
+    "tier": 2,
+    "topics": ["travel", "free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "조종사.pilot",
+    "kind": "word",
+    "target": "조종사",
+    "base": ["pilot"],
+    "tier": 2,
+    "topics": ["work", "travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "정원사.gardener",
+    "kind": "word",
+    "target": "정원사",
+    "base": ["gardener"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "하품하다.to-yawn",
+    "kind": "word",
+    "target": "하품하다",
+    "base": ["to yawn"],
+    "tier": 2,
+    "topics": ["body"],
+    "wordType": "verb"
+  },
+  {
+    "id": "박수를-치다.to-clap",
+    "kind": "word",
+    "target": "박수를 치다",
+    "base": ["to clap (applaud)", "to clap"],
+    "tier": 2,
+    "topics": ["free-time"],
+    "wordType": "verb"
+  },
+  {
+    "id": "쏟다.to-spill",
+    "kind": "word",
+    "target": "쏟다",
+    "base": ["to spill"],
+    "tier": 2,
+    "topics": ["food", "home"],
+    "wordType": "verb"
+  },
+  {
+    "id": "게.crab",
+    "kind": "word",
+    "target": "게",
+    "base": ["crab (animal)", "crab"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "거북이.turtle",
+    "kind": "word",
+    "target": "거북이",
+    "base": ["turtle", "tortoise"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "악어.crocodile",
+    "kind": "word",
+    "target": "악어",
+    "base": ["crocodile"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "낙타.camel",
+    "kind": "word",
+    "target": "낙타",
+    "base": ["camel"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "깃털.feather",
+    "kind": "word",
+    "target": "깃털",
+    "base": ["feather"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "가지.aubergine",
+    "kind": "word",
+    "target": "가지",
+    "base": ["aubergine (vegetable)", "aubergine", "eggplant"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "양배추.cabbage",
+    "kind": "word",
+    "target": "양배추",
+    "base": ["cabbage"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "완두콩.peas",
+    "kind": "word",
+    "target": "완두콩",
+    "base": ["peas", "pea"],
+    "tier": 2,
+    "wordType": "noun"
+  },
+  {
+    "id": "코코넛.coconut",
+    "kind": "word",
+    "target": "코코넛",
+    "base": ["coconut"],
+    "tier": 2,
+    "wordType": "noun"
+  },
+  {
+    "id": "초.candle",
+    "kind": "word",
+    "target": "초",
+    "base": ["candle (wax)", "candle"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "성냥.matches-for-lighting",
+    "kind": "word",
+    "target": "성냥",
+    "base": ["matches (for lighting)", "matches"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "드라이버.screwdriver",
+    "kind": "word",
+    "target": "드라이버",
+    "base": ["screwdriver"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "손전등.torch-flashlight",
+    "kind": "word",
+    "target": "손전등",
+    "base": ["torch (flashlight)", "torch", "flashlight"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "슬리퍼.slippers",
+    "kind": "word",
+    "target": "슬리퍼",
+    "base": ["slippers"],
+    "tier": 2,
+    "topics": ["home", "shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "샌들.sandals",
+    "kind": "word",
+    "target": "샌들",
+    "base": ["sandals"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "비옷.raincoat",
+    "kind": "word",
+    "target": "비옷",
+    "base": ["raincoat"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "팔찌.bracelet",
+    "kind": "word",
+    "target": "팔찌",
+    "base": ["bracelet"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "립스틱.lipstick",
+    "kind": "word",
+    "target": "립스틱",
+    "base": ["lipstick"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "짖다.to-bark",
+    "kind": "word",
+    "target": "짖다",
+    "base": ["to bark"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "verb"
+  },
+  {
+    "id": "휘파람을-불다.to-whistle",
+    "kind": "word",
+    "target": "휘파람을 불다",
+    "base": ["to whistle"],
+    "tier": 2,
+    "topics": ["free-time"],
+    "wordType": "verb"
+  },
+  {
+    "id": "속삭이다.to-whisper",
+    "kind": "word",
+    "target": "속삭이다",
+    "base": ["to whisper"],
+    "tier": 2,
+    "topics": ["people"],
+    "wordType": "verb"
+  },
+  {
+    "id": "목걸이.necklace",
+    "kind": "word",
+    "target": "목걸이",
+    "base": ["necklace"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "이어폰.earphones",
+    "kind": "word",
+    "target": "이어폰",
+    "base": ["earphones"],
+    "tier": 2,
+    "topics": ["shopping", "free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "손자.grandson",
+    "kind": "word",
+    "target": "손자",
+    "base": ["grandson"],
+    "tier": 2,
+    "topics": ["people"],
+    "wordType": "noun"
+  },
+  {
+    "id": "손녀.granddaughter",
+    "kind": "word",
+    "target": "손녀",
+    "base": ["granddaughter"],
+    "tier": 2,
+    "topics": ["people"],
+    "wordType": "noun"
   }
 ]
