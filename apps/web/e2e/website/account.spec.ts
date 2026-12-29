@@ -332,11 +332,19 @@ signedIn(
     await row(en.account.menu.account).click();
     await expect(page).toHaveURL(ACCOUNT);
 
-    // The next account in this browser starts with no search.
+    // The next account in this browser starts with no search, in the address or the menu.
+    await page.goto(filtered);
+    await wordbookReady(page);
     await signOut(page);
-    await signInNewPlayer(context, baseURL);
+    await expect(page).toHaveURL(LANDING);
+
+    const next = await signInNewPlayer(context, baseURL);
+
+    await seedHistory(next.id, [{ daysAgo: 2, rounds: [wrong(WORDS[2])] }]);
     await page.goto(PROGRESS);
     await openMenu(page);
+    // The count comes with the remembered search's link: until then the row has a plain one.
+    await expect(row(en.wordbook.title)).toContainText("1");
     await expect(row(en.wordbook.title)).toHaveAttribute("href", LANDING);
   },
 );
