@@ -12763,5 +12763,241 @@
     "tier": 2,
     "topics": ["free-time"],
     "wordType": "noun"
+  },
+  {
+    "id": "キリン.giraffe",
+    "kind": "word",
+    "target": "キリン",
+    "base": ["giraffe"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "鹿.deer",
+    "kind": "word",
+    "target": "鹿",
+    "reading": "しか",
+    "base": ["deer"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "リス.squirrel",
+    "kind": "word",
+    "target": "リス",
+    "base": ["squirrel"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "クジラ.whale",
+    "kind": "word",
+    "target": "クジラ",
+    "base": ["whale"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "ヤギ.goat",
+    "kind": "word",
+    "target": "ヤギ",
+    "base": ["goat"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "巣.nest",
+    "kind": "word",
+    "target": "巣",
+    "reading": "す",
+    "base": ["nest"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "砂漠.desert",
+    "kind": "word",
+    "target": "砂漠",
+    "reading": "さばく",
+    "base": ["desert (dry land)", "desert"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "洪水.flood",
+    "kind": "word",
+    "target": "洪水",
+    "reading": "こうずい",
+    "base": ["flood"],
+    "tier": 3,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "かぼちゃ.pumpkin",
+    "kind": "word",
+    "target": "かぼちゃ",
+    "base": ["pumpkin"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "ほうれん草.spinach",
+    "kind": "word",
+    "target": "ほうれん草",
+    "reading": "ほうれんそう",
+    "base": ["spinach"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "さくらんぼ.cherry",
+    "kind": "word",
+    "target": "さくらんぼ",
+    "base": ["cherry (fruit)", "cherry"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "ヨーグルト.yoghurt",
+    "kind": "word",
+    "target": "ヨーグルト",
+    "base": ["yoghurt", "yogurt"],
+    "tier": 1,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "酢.vinegar",
+    "kind": "word",
+    "target": "酢",
+    "reading": "す",
+    "base": ["vinegar"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "蓋.lid",
+    "kind": "word",
+    "target": "蓋",
+    "reading": "ふた",
+    "base": ["lid (of a pot or box)", "lid"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "缶詰.tin",
+    "kind": "word",
+    "target": "缶詰",
+    "reading": "かんづめ",
+    "base": ["tin (of food)", "tin"],
+    "tier": 2,
+    "topics": ["food", "shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "スポンジ.sponge",
+    "kind": "word",
+    "target": "スポンジ",
+    "base": ["sponge"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "日焼け止め.sun-cream",
+    "kind": "word",
+    "target": "日焼け止め",
+    "reading": "ひやけどめ",
+    "base": ["sun cream", "sunscreen"],
+    "tier": 2,
+    "topics": ["travel", "body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "タイヤ.tyre",
+    "kind": "word",
+    "target": "タイヤ",
+    "base": ["tyre", "tire"],
+    "tier": 2,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "シートベルト.seat-belt",
+    "kind": "word",
+    "target": "シートベルト",
+    "base": ["seat belt", "seatbelt"],
+    "tier": 2,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "ヘルメット.helmet",
+    "kind": "word",
+    "target": "ヘルメット",
+    "base": ["helmet"],
+    "tier": 2,
+    "topics": ["travel", "free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "パイロット.pilot",
+    "kind": "word",
+    "target": "パイロット",
+    "base": ["pilot"],
+    "tier": 2,
+    "topics": ["work", "travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "庭師.gardener",
+    "kind": "word",
+    "target": "庭師",
+    "reading": "にわし",
+    "base": ["gardener"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "あくびをする.to-yawn",
+    "kind": "word",
+    "target": "あくびをする",
+    "base": ["to yawn"],
+    "tier": 2,
+    "topics": ["body"],
+    "wordType": "verb"
+  },
+  {
+    "id": "拍手する.to-clap",
+    "kind": "word",
+    "target": "拍手する",
+    "reading": "はくしゅする",
+    "base": ["to clap (applaud)", "to clap"],
+    "tier": 2,
+    "topics": ["free-time"],
+    "wordType": "verb"
+  },
+  {
+    "id": "こぼす.to-spill",
+    "kind": "word",
+    "target": "こぼす",
+    "base": ["to spill"],
+    "tier": 2,
+    "topics": ["food", "home"],
+    "wordType": "verb"
   }
 ]

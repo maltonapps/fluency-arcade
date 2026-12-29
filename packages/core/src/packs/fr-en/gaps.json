@@ -5554,5 +5554,205 @@
     "answer": "Ce soir",
     "options": ["Ce soir", "Ce matin", "Ce midi"],
     "topics": ["free-time"]
+  },
+  {
+    "id": "gap.mother-works-office-centre",
+    "kind": "gap",
+    "tests": "le-bureau.office",
+    "sentence": "Ma mère travaille dans un ___ au centre-ville.",
+    "translation": "My mother works in an office in the town centre.",
+    "answer": "bureau",
+    "options": ["bureau", "nuage", "gâteau"],
+    "topics": ["work", "town"]
+  },
+  {
+    "id": "gap.boss-gave-day-off",
+    "kind": "gap",
+    "tests": "le-patron.boss",
+    "sentence": "Mon ___ m'a donné un jour de congé.",
+    "translation": "My boss gave me a day off.",
+    "answer": "patron",
+    "options": ["patron", "stylo", "frigo"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.must-work-factory-eight",
+    "kind": "gap",
+    "tests": "travailler.to-work",
+    "sentence": "Elle doit ___ à l'usine de huit heures à dix-sept heures.",
+    "translation": "She has to work at the factory from eight o'clock to five.",
+    "answer": "travailler",
+    "options": ["travailler", "nager", "neiger"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.long-journey-train",
+    "kind": "gap",
+    "tests": "le-voyage.journey",
+    "sentence": "Nous partons demain pour un long ___ en train.",
+    "translation": "Tomorrow we are leaving on a long journey by train.",
+    "answer": "voyage",
+    "options": ["voyage", "fromage", "nuage"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.like-to-travel-plane",
+    "kind": "gap",
+    "tests": "voyager.to-travel",
+    "sentence": "J'aime ___ en avion pour découvrir d'autres pays.",
+    "translation": "I like to travel by plane to discover other countries.",
+    "answer": "voyager",
+    "options": ["voyager", "ranger", "nettoyer"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.plane-leaves-already-airport",
+    "kind": "gap",
+    "tests": "l-aéroport.airport",
+    "sentence": "Notre avion part dans une heure, nous sommes déjà à l'___.",
+    "translation": "Our plane leaves in an hour, we are already at the airport.",
+    "answer": "aéroport",
+    "options": ["aéroport", "hôpital", "église"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.cross-lake-boat",
+    "kind": "gap",
+    "tests": "le-bateau.boat",
+    "sentence": "Pour traverser le lac, nous prenons un ___.",
+    "translation": "To cross the lake, we take a boat.",
+    "answer": "bateau",
+    "options": ["bateau", "stylo", "gâteau"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.two-wheels-pedals",
+    "kind": "gap",
+    "tests": "le-vélo.bike",
+    "sentence": "Le ___ a deux roues et on pédale avec les pieds.",
+    "translation": "A bike has two wheels and you pedal with your feet.",
+    "answer": "vélo",
+    "options": ["vélo", "camion", "train"],
+    "topics": ["travel", "free-time"]
+  },
+  {
+    "id": "gap.children-play-grass-park",
+    "kind": "gap",
+    "tests": "le-parc.park",
+    "sentence": "Les enfants jouent sur l'herbe dans le ___.",
+    "translation": "The children play on the grass in the park.",
+    "answer": "parc",
+    "options": ["parc", "cinéma", "magasin"],
+    "topics": ["town", "nature"]
+  },
+  {
+    "id": "gap.price-coat-hundred",
+    "kind": "gap",
+    "tests": "le-prix.price",
+    "sentence": "Le ___ de ce manteau est de cent euros.",
+    "translation": "The price of this coat is a hundred euros.",
+    "answer": "prix",
+    "options": ["prix", "ciel", "pain"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.pay-bank-card-supermarket",
+    "kind": "gap",
+    "tests": "la-carte.card",
+    "sentence": "Je paie avec ma ___ bancaire au supermarché.",
+    "translation": "I pay with my bank card at the supermarket.",
+    "answer": "carte",
+    "options": ["carte", "chaise", "porte"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.bit-lip-bleeding",
+    "kind": "gap",
+    "tests": "la-lèvre.lip",
+    "sentence": "Il s'est mordu la ___ et ça saigne.",
+    "translation": "He bit his lip and it is bleeding.",
+    "answer": "lèvre",
+    "options": ["lèvre", "chaise", "porte"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.giraffe-very-long-neck",
+    "kind": "gap",
+    "tests": "la-girafe.giraffe",
+    "sentence": "La ___ a un très long cou.",
+    "translation": "The giraffe has a very long neck.",
+    "answer": "girafe",
+    "options": ["girafe", "vache", "souris"],
+    "topics": ["nature"]
+  },
+  {
+    "id": "gap.forest-saw-deer-antlers",
+    "kind": "gap",
+    "tests": "le-cerf.deer",
+    "sentence": "Dans la forêt, nous avons vu un ___ avec de grands bois.",
+    "translation": "In the forest we saw a deer with big antlers.",
+    "answer": "cerf",
+    "options": ["cerf", "poisson", "oiseau"],
+    "topics": ["nature"]
+  },
+  {
+    "id": "gap.whale-biggest-sea-animal",
+    "kind": "gap",
+    "tests": "la-baleine.whale",
+    "sentence": "La ___ est le plus grand animal de la mer.",
+    "translation": "The whale is the biggest animal in the sea.",
+    "answer": "baleine",
+    "options": ["baleine", "souris", "fourmi"],
+    "topics": ["nature"]
+  },
+  {
+    "id": "gap.halloween-pumpkin-head",
+    "kind": "gap",
+    "tests": "la-citrouille.pumpkin",
+    "sentence": "Pour Halloween, on creuse un visage dans une grosse ___ orange.",
+    "translation": "For Halloween we carve a face in a big orange pumpkin.",
+    "answer": "citrouille",
+    "options": ["citrouille", "cerise", "fourchette"],
+    "topics": ["food", "free-time"]
+  },
+  {
+    "id": "gap.my-car-tyre-flat",
+    "kind": "gap",
+    "tests": "le-pneu.tyre",
+    "sentence": "Le ___ de ma voiture est crevé.",
+    "translation": "The tyre of my car is flat.",
+    "answer": "pneu",
+    "options": ["pneu", "livre", "verre"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.sleepy-keep-yawning",
+    "kind": "gap",
+    "tests": "bâiller.to-yawn",
+    "sentence": "J'ai sommeil et je n'arrête pas de ___.",
+    "translation": "I am sleepy and I keep yawning.",
+    "answer": "bâiller",
+    "options": ["bâiller", "nager", "cuisiner"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.wipe-table-wet-sponge",
+    "kind": "gap",
+    "tests": "l-éponge.sponge",
+    "sentence": "Je nettoie la table avec une ___ humide.",
+    "translation": "I clean the table with a damp sponge.",
+    "answer": "éponge",
+    "options": ["éponge", "montagne", "fenêtre"],
+    "topics": ["home"]
+  },
+  {
+    "id": "gap.breakfast-yoghurt-fruit",
+    "kind": "gap",
+    "tests": "le-yaourt.yoghurt",
+    "sentence": "Au petit déjeuner, je mange un ___ avec des fruits.",
+    "translation": "For breakfast I eat a yoghurt with fruit.",
+    "answer": "yaourt",
+    "options": ["yaourt", "tapis", "cahier"],
+    "topics": ["food"]
   }
 ]

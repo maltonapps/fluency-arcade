@@ -7850,5 +7850,205 @@
     "answer": "Wasserhahn",
     "options": ["Wasserhahn", "Staubsauger", "Schuh"],
     "topics": ["home"]
+  },
+  {
+    "id": "gap.open-mouth-look-throat",
+    "kind": "gap",
+    "tests": "der-mund.mouth",
+    "sentence": "Mach bitte den ___ auf, ich möchte in deinen Hals schauen.",
+    "translation": "Please open your mouth, I would like to look at your throat.",
+    "answer": "Mund",
+    "options": ["Mund", "Schuh", "Tisch"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.bit-lip-bleeding",
+    "kind": "gap",
+    "tests": "die-lippe.lip",
+    "sentence": "Ich habe mir auf die ___ gebissen und es blutet.",
+    "translation": "I bit my lip and it is bleeding.",
+    "answer": "Lippe",
+    "options": ["Lippe", "Tür", "Tasche"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.big-meal-belly-hurts",
+    "kind": "gap",
+    "tests": "der-bauch.belly",
+    "sentence": "Nach dem großen Essen tut mir der ___ weh.",
+    "translation": "After the big meal my stomach hurts.",
+    "answer": "Bauch",
+    "options": ["Bauch", "Stuhl", "Hut"],
+    "topics": ["body", "food"]
+  },
+  {
+    "id": "gap.apples-vegetables-healthy",
+    "kind": "gap",
+    "tests": "gesund.healthy",
+    "sentence": "Äpfel und Gemüse sind ___ und gut für den Körper.",
+    "translation": "Apples and vegetables are healthy and good for the body.",
+    "answer": "gesund",
+    "options": ["gesund", "müde", "leer"],
+    "topics": ["body", "food"]
+  },
+  {
+    "id": "gap.office-desk-computer",
+    "kind": "gap",
+    "tests": "das-büro.office",
+    "sentence": "Im ___ stehen ein Schreibtisch und ein Computer.",
+    "translation": "In the office there are a desk and a computer.",
+    "answer": "Büro",
+    "options": ["Büro", "Wald", "Kino"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.new-job-more-money",
+    "kind": "gap",
+    "tests": "der-job.job",
+    "sentence": "Er hat einen neuen ___ und verdient jetzt mehr Geld.",
+    "translation": "He has a new job and now earns more money.",
+    "answer": "Job",
+    "options": ["Job", "Berg", "Löffel"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.sister-big-company-hamburg",
+    "kind": "gap",
+    "tests": "die-firma.company",
+    "sentence": "Meine Schwester arbeitet bei einer großen ___ in Hamburg.",
+    "translation": "My sister works at a big company in Hamburg.",
+    "answer": "Firma",
+    "options": ["Firma", "Wiese", "Gabel"],
+    "topics": ["work", "town"]
+  },
+  {
+    "id": "gap.shop-corner-bread-milk",
+    "kind": "gap",
+    "tests": "der-laden.shop",
+    "sentence": "Im ___ an der Ecke kaufe ich Brot und Milch.",
+    "translation": "I buy bread and milk in the shop on the corner.",
+    "answer": "Laden",
+    "options": ["Laden", "Wald", "Garten"],
+    "topics": ["shopping", "town"]
+  },
+  {
+    "id": "gap.cold-hand-glove",
+    "kind": "gap",
+    "tests": "der-handschuh.glove",
+    "sentence": "Meine Hand ist kalt, ich ziehe den ___ an.",
+    "translation": "My hand is cold, I am putting on the glove.",
+    "answer": "Handschuh",
+    "options": ["Handschuh", "Tisch", "Regen"],
+    "topics": ["shopping", "body"]
+  },
+  {
+    "id": "gap.big-square-fountain",
+    "kind": "gap",
+    "tests": "der-platz.square",
+    "sentence": "Auf dem großen ___ in der Stadt steht ein Brunnen.",
+    "translation": "On the big square in the town there is a fountain.",
+    "answer": "Platz",
+    "options": ["Platz", "Schrank", "Löffel"],
+    "topics": ["town"]
+  },
+  {
+    "id": "gap.show-way-station",
+    "kind": "gap",
+    "tests": "der-weg.way",
+    "sentence": "Entschuldigung, können Sie mir den ___ zum Bahnhof zeigen?",
+    "translation": "Excuse me, could you show me the way to the station?",
+    "answer": "Weg",
+    "options": ["Weg", "Tisch", "Hund"],
+    "topics": ["town", "travel"]
+  },
+  {
+    "id": "gap.how-much-apples-cost",
+    "kind": "gap",
+    "tests": "kosten.to-cost",
+    "sentence": "Wie viel ___ die Äpfel? Ich möchte ein Kilo kaufen.",
+    "translation": "How much do the apples cost? I would like to buy a kilo.",
+    "answer": "kosten",
+    "options": ["kosten", "laufen", "schlafen"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.giraffe-long-neck",
+    "kind": "gap",
+    "tests": "die-giraffe.giraffe",
+    "sentence": "Die ___ hat einen sehr langen Hals.",
+    "translation": "The giraffe has a very long neck.",
+    "answer": "Giraffe",
+    "options": ["Giraffe", "Kuh", "Maus"],
+    "topics": ["nature"]
+  },
+  {
+    "id": "gap.forest-deer-antlers",
+    "kind": "gap",
+    "tests": "der-hirsch.deer",
+    "sentence": "Im Wald haben wir einen ___ mit großem Geweih gesehen.",
+    "translation": "In the forest we saw a deer with big antlers.",
+    "answer": "Hirsch",
+    "options": ["Hirsch", "Fisch", "Vogel"],
+    "topics": ["nature"]
+  },
+  {
+    "id": "gap.penguin-ice-cannot-fly",
+    "kind": "gap",
+    "tests": "der-pinguin.penguin",
+    "sentence": "Der ___ lebt auf dem Eis, schwimmt gut und kann nicht fliegen.",
+    "translation": "The penguin lives on the ice, swims well and cannot fly.",
+    "answer": "Pinguin",
+    "options": ["Pinguin", "Adler", "Papagei"],
+    "topics": ["nature"]
+  },
+  {
+    "id": "gap.water-falls-rocks-waterfall",
+    "kind": "gap",
+    "tests": "der-wasserfall.waterfall",
+    "sentence": "Das Wasser fällt dort von den hohen Felsen in die Tiefe: ein schöner ___.",
+    "translation": "The water falls down from the high rocks there: a beautiful waterfall.",
+    "answer": "Wasserfall",
+    "options": ["Wasserfall", "Schrank", "Löffel"],
+    "topics": ["nature", "travel"]
+  },
+  {
+    "id": "gap.halloween-pumpkin-face",
+    "kind": "gap",
+    "tests": "der-kürbis.pumpkin",
+    "sentence": "Zu Halloween schnitzen wir ein Gesicht in einen großen ___.",
+    "translation": "At Halloween we carve a face in a big pumpkin.",
+    "answer": "Kürbis",
+    "options": ["Kürbis", "Fisch", "Regen"],
+    "topics": ["food", "free-time"]
+  },
+  {
+    "id": "gap.car-tyre-flat",
+    "kind": "gap",
+    "tests": "der-reifen.tyre",
+    "sentence": "Der ___ an meinem Auto ist platt.",
+    "translation": "The tyre on my car is flat.",
+    "answer": "Reifen",
+    "options": ["Reifen", "Tisch", "Garten"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.tired-keep-yawning",
+    "kind": "gap",
+    "tests": "gähnen.to-yawn",
+    "sentence": "Ich bin müde und muss die ganze Zeit ___.",
+    "translation": "I am tired and have to yawn all the time.",
+    "answer": "gähnen",
+    "options": ["gähnen", "tanzen", "bellen"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.clean-table-wet-sponge",
+    "kind": "gap",
+    "tests": "der-schwamm.sponge",
+    "sentence": "Ich putze den Tisch mit einem nassen ___.",
+    "translation": "I clean the table with a wet sponge.",
+    "answer": "Schwamm",
+    "options": ["Schwamm", "Baum", "Hut"],
+    "topics": ["home"]
   }
 ]

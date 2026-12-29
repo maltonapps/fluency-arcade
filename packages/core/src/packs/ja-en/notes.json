@@ -1618,5 +1618,53 @@
   {
     "itemId": "焼く.to-grill",
     "note": "焼く is to grill or bake; 炒める is to stir-fry and 揚げる is to deep-fry."
+  },
+  {
+    "itemId": "市.city",
+    "note": "市 is a city as a unit of local government; 町 is a town and 村 is a village."
+  },
+  {
+    "itemId": "恥ずかしい.embarrassed",
+    "note": "恥ずかしい is embarrassed or shy; 恥 on its own is shame."
+  },
+  {
+    "itemId": "他人.stranger",
+    "note": "他人 is someone not related to you; 知らない人 is a person you don't know."
+  },
+  {
+    "itemId": "方法.method",
+    "note": "方法 is a method of doing something; やり方 is the casual way to say it."
+  },
+  {
+    "itemId": "割れる.to-crack",
+    "note": "割れる is for it to crack or smash by itself; 割る is to break it yourself."
+  },
+  {
+    "itemId": "手段.means",
+    "note": "手段 is a means to an end; 方法 is a way of doing it, and 道具 is a tool."
+  },
+  {
+    "itemId": "戻る.to-go-back",
+    "note": "戻る is to go back to where you were; 帰る is to return home."
+  },
+  {
+    "itemId": "晴れる.to-clear-up-weather",
+    "note": "晴れる is for the sky to clear; 晴れ is sunny weather as a noun."
+  },
+  {
+    "itemId": "曇る.to-get-cloudy",
+    "note": "曇る is to get cloudy; 曇り is cloudy weather as a noun."
+  },
+  {
+    "itemId": "増える.to-increase-in-number",
+    "note": "増える is to grow by itself; 増やす is to increase something yourself."
+  },
+  {
+    "itemId": "減る.to-decrease",
+    "note": "減る is to drop by itself; 減らす is to reduce something yourself."
+  },
+  {
+    "itemId": "拾う.to-pick-up-from-the-ground",
+    "note": "拾う is to pick up from the ground; 取る is to take, and 持つ is to hold."
   }
 ]

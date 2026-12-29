@@ -11885,5 +11885,230 @@
     "tier": 2,
     "topics": ["travel"],
     "wordType": "noun"
+  },
+  {
+    "id": "la-jirafa.giraffe",
+    "kind": "word",
+    "target": "la jirafa",
+    "base": ["giraffe"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-ciervo.deer",
+    "kind": "word",
+    "target": "el ciervo",
+    "base": ["deer"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-ardilla.squirrel",
+    "kind": "word",
+    "target": "la ardilla",
+    "base": ["squirrel"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-delfín.dolphin",
+    "kind": "word",
+    "target": "el delfín",
+    "base": ["dolphin"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-pingüino.penguin",
+    "kind": "word",
+    "target": "el pingüino",
+    "base": ["penguin"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-insecto.insect",
+    "kind": "word",
+    "target": "el insecto",
+    "base": ["insect"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-cascada.waterfall",
+    "kind": "word",
+    "target": "la cascada",
+    "base": ["waterfall"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-desierto.desert",
+    "kind": "word",
+    "target": "el desierto",
+    "base": ["desert (dry land)", "desert"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-inundación.flood",
+    "kind": "word",
+    "target": "la inundación",
+    "base": ["flood"],
+    "tier": 3,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-calabaza.pumpkin",
+    "kind": "word",
+    "target": "la calabaza",
+    "base": ["pumpkin"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-cereza.cherry",
+    "kind": "word",
+    "target": "la cereza",
+    "base": ["cherry (fruit)", "cherry"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-yogur.yoghurt",
+    "kind": "word",
+    "target": "el yogur",
+    "base": ["yoghurt", "yogurt"],
+    "tier": 1,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-tapa.lid",
+    "kind": "word",
+    "target": "la tapa",
+    "base": ["lid (of a pot or box)", "lid"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-lata.tin",
+    "kind": "word",
+    "target": "la lata",
+    "base": ["tin (of food)", "tin", "can"],
+    "tier": 2,
+    "topics": ["food", "shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-esponja.sponge",
+    "kind": "word",
+    "target": "la esponja",
+    "base": ["sponge"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-pegamento.glue",
+    "kind": "word",
+    "target": "el pegamento",
+    "base": ["glue"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-crema-solar.sun-cream",
+    "kind": "word",
+    "target": "la crema solar",
+    "base": ["sun cream", "sunscreen"],
+    "tier": 2,
+    "topics": ["travel", "body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-neumático.tyre",
+    "kind": "word",
+    "target": "el neumático",
+    "base": ["tyre", "tire"],
+    "tier": 2,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-cinturón-de-seguridad.seat-belt",
+    "kind": "word",
+    "target": "el cinturón de seguridad",
+    "base": ["seat belt", "seatbelt"],
+    "tier": 2,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-piloto.pilot",
+    "kind": "word",
+    "target": "el piloto",
+    "base": ["pilot"],
+    "tier": 2,
+    "topics": ["work", "travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-jardinero.gardener",
+    "kind": "word",
+    "target": "el jardinero",
+    "base": ["gardener"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "bostezar.to-yawn",
+    "kind": "word",
+    "target": "bostezar",
+    "base": ["to yawn"],
+    "tier": 2,
+    "topics": ["body"],
+    "wordType": "verb"
+  },
+  {
+    "id": "roncar.to-snore",
+    "kind": "word",
+    "target": "roncar",
+    "base": ["to snore"],
+    "tier": 3,
+    "topics": ["body"],
+    "wordType": "verb"
+  },
+  {
+    "id": "aplaudir.to-clap",
+    "kind": "word",
+    "target": "aplaudir",
+    "base": ["to clap (applaud)", "to clap"],
+    "tier": 2,
+    "topics": ["free-time"],
+    "wordType": "verb"
+  },
+  {
+    "id": "freír.to-fry",
+    "kind": "word",
+    "target": "freír",
+    "base": ["to fry"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "verb"
   }
 ]
