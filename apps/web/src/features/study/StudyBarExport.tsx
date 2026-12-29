@@ -7,7 +7,7 @@ import { AnkiExportButton } from "@fluency-arcade/web-ui/features/anki/AnkiExpor
 import { useMenuScreen } from "../../components/MenuScreen";
 import { SQL_WASM_URL } from "./sqlWasm";
 
-import a from "@fluency-arcade/web-ui/features/anki/anki.module.css";
+import s from "./study.module.css";
 
 /** Every Wordbook item, read when the export is tapped. */
 async function readEntries(packId: string) {
@@ -36,10 +36,16 @@ export function StudyBarExport({ items }: { items: number | null }) {
       empty={items === 0}
       entries={() => readEntries(packId)}
       wasmUrl={SQL_WASM_URL}
+      className={s.barExport}
+      buttonClass={s.ankiExport}
+      failedClass={s.exportFailed}
     />
   ) : (
-    <span className={a.export}>
-      <span className={`${a.button} ${a.place}`} aria-hidden="true" />
+    <span className={s.barExport}>
+      <span
+        className={`${s.ankiExport} ${s.ankiExportPlace}`}
+        aria-hidden="true"
+      />
     </span>
   );
 }

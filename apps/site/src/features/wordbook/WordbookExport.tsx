@@ -4,6 +4,8 @@ import wasmUrl from "sql.js/dist/sql-wasm-browser.wasm?url";
 
 import { AnkiExportButton } from "@fluency-arcade/web-ui/features/anki/AnkiExportButton.tsx";
 
+import s from "./export.module.css";
+
 /** The Anki export in the Wordbook's top bar: of every item the page has, whatever the search and filters show. */
 export function WordbookExport({
   packId,
@@ -22,6 +24,9 @@ export function WordbookExport({
       empty={entries.length === 0}
       entries={() => entries}
       wasmUrl={wasmUrl}
+      className={s.export}
+      buttonClass={s.button}
+      failedClass={s.failed}
     />
   );
 }

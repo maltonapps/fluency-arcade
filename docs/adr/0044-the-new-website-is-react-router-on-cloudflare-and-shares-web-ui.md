@@ -12,7 +12,7 @@ Fluency Arcade is leaving Next.js and Vercel (#1516, Matt, 2026-12-28). The publ
 
 **Sharing images are committed files**, one for each interface language (`apps/site/public/share/`), drawn once by today's image route: Cloudflare documents no equivalent of it, and the picture rarely changes (#1524).
 
-**One copy, until the switch.** The page frame and top bar styles of the legal pages (`apps/site/src/components/screen.module.css`) are copied from today's site, not shared through web-ui: sharing them made Next.js merge its CSS files differently, and today's hub load 11 KB more (#1524). The same goes for the sound button's classes, which each site passes to the shared `SoundToggle` (#1548).
+**One copy, until the switch.** The page frame and top bar styles of the legal pages (`apps/site/src/components/screen.module.css`) are copied from today's site, not shared through web-ui: sharing them made Next.js merge its CSS files differently, and today's hub load 11 KB more (#1524). The same goes for the sound button's classes, which each site passes to the shared `SoundToggle` (#1548), and the Anki export's, passed to `AnkiExportButton` (#1550).
 
 **PLAY is a link to the game app**, with the player's pick in its query: `https://play.fluencyarcade.com/?course=ko-en&game=avalanche-run&grammar=<id>`. `playUrl` writes it; the game app will read it (#1525). Both addresses are `vars` in `apps/site/wrangler.jsonc`.
 

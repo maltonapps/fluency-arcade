@@ -9,8 +9,6 @@ import { AnkiDeckIcon } from "@fluency-arcade/web-ui/features/anki/AnkiDeckIcon.
 import { RowFace } from "./BoardRows";
 import { SizeRow } from "./SizeRow";
 
-import a from "@fluency-arcade/web-ui/features/anki/anki.module.css";
-
 import g from "../duel/game.module.css";
 import b from "./board.module.css";
 import s from "./study.module.css";
@@ -89,8 +87,8 @@ export function StudySkeleton() {
 /** The Anki export's dim frame while the account is read, so the bar doesn't move when it arrives. */
 export function StudyBarSkeleton() {
   return (
-    <span className={a.export}>
-      <span className={a.button} aria-disabled="true">
+    <span className={s.barExport}>
+      <span className={s.ankiExport} aria-disabled="true">
         <AnkiDeckIcon />
       </span>
     </span>

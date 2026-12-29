@@ -1,4 +1,4 @@
-/* The Anki export, in the top bar before the corner (#1090, #1550). */
+/* The Anki export, in the top bar before the corner (#1550). A copy of today's site's styles, not shared: ADR 0044. */
 .export {
   position: relative;
   display: flex;
@@ -32,11 +32,6 @@
 
 .button[aria-busy="true"] {
   cursor: progress;
-}
-
-/* A bar that keeps the export's place while there is none, so nothing moves. */
-.place {
-  visibility: hidden;
 }
 
 /* A failed export's line, hung under the button. */

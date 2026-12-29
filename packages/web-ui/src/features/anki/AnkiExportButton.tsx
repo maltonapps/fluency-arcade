@@ -9,8 +9,6 @@ import { Tooltip } from "../../components/ui/Tooltip.tsx";
 import { AnkiDeckIcon } from "./AnkiDeckIcon.tsx";
 import type { ExportEntry } from "./ankiExport.ts";
 
-import s from "./anki.module.css";
-
 /**
  * The Anki export in a top bar, before the corner: a small icon button with
  * a tooltip, which builds the `.apkg` of every Wordbook item, in group order,
@@ -19,13 +17,16 @@ import s from "./anki.module.css";
  * load only on tap; while they load and the deck is built the button is
  * named "Exporting to Anki…", dims and ignores taps. It is aria-disabled rather than disabled so
  * keyboard focus stays on it and the tooltip still opens. A failed export's
- * line hangs under it.
+ * line hangs under it. Its look comes from the site's own bar.
  */
 export function AnkiExportButton({
   packId,
   empty,
   entries,
   wasmUrl,
+  className,
+  buttonClass,
+  failedClass,
 }: {
   packId: string;
   empty: boolean;
@@ -33,6 +34,9 @@ export function AnkiExportButton({
   entries: () => Promise<readonly ExportEntry[]> | readonly ExportEntry[];
   /** Where the website serves sql.js's wasm. */
   wasmUrl: string;
+  className: string;
+  buttonClass: string;
+  failedClass: string;
 }) {
   const t = useTranslations();
   const [state, setState] = useState<"idle" | "busy" | "failed">("idle");
@@ -68,10 +72,10 @@ export function AnkiExportButton({
       : t("study.ankiExport");
 
   return (
-    <span className={s.export}>
+    <span className={className}>
       <Tooltip text={label}>
         <Button
-          className={s.button}
+          className={buttonClass}
           onClick={() => void exportDeck()}
           aria-disabled={busy || empty}
           aria-label={label}
@@ -81,7 +85,7 @@ export function AnkiExportButton({
         </Button>
       </Tooltip>
       {state === "failed" && (
-        <span className={s.failed} role="alert">
+        <span className={failedClass} role="alert">
           {t("study.ankiExportError")}
         </span>
       )}
