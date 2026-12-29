@@ -7546,5 +7546,205 @@
     "answer": "박수를 쳤어요",
     "options": ["박수를 쳤어요", "숙제를 했어요", "비행기를 탔어요"],
     "topics": ["free-time"]
+  },
+  {
+    "id": "gap.scarf-cold-wrap-neck",
+    "kind": "gap",
+    "tests": "목.neck",
+    "sentence": "추워서 스카프를 ___에 둘렀어요.",
+    "translation": "It was cold, so I wrapped a scarf around my neck.",
+    "answer": "목",
+    "options": ["목", "책상", "신문"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.ring-put-on-finger",
+    "kind": "gap",
+    "tests": "손가락.finger",
+    "sentence": "반지를 ___에 꼈어요.",
+    "translation": "I put the ring on my finger.",
+    "answer": "손가락",
+    "options": ["손가락", "의자", "하늘"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.museum-weekend-old-paintings",
+    "kind": "gap",
+    "tests": "박물관.museum",
+    "sentence": "주말에 친구와 ___에 가서 옛날 그림을 봤어요.",
+    "translation": "On the weekend I went to a museum with a friend and saw old paintings.",
+    "answer": "박물관",
+    "options": ["박물관", "은행", "약국"],
+    "topics": ["town"]
+  },
+  {
+    "id": "gap.street-cars-careful-cross",
+    "kind": "gap",
+    "tests": "거리.street",
+    "sentence": "차가 많은 ___를 걸을 때는 조심하세요.",
+    "translation": "Be careful when you walk along a street with a lot of cars.",
+    "answer": "거리",
+    "options": ["거리", "나무", "우유"],
+    "topics": ["town"]
+  },
+  {
+    "id": "gap.letter-friend-post-office",
+    "kind": "gap",
+    "tests": "편지.letter",
+    "sentence": "친구에게 ___를 써서 우체국에서 부쳤어요.",
+    "translation": "I wrote a letter to a friend and posted it at the post office.",
+    "answer": "편지",
+    "options": ["편지", "바지", "우유"],
+    "topics": ["people"]
+  },
+  {
+    "id": "gap.photo-album-family-stick",
+    "kind": "gap",
+    "tests": "사진.photo",
+    "sentence": "앨범에 가족 ___을 붙였어요.",
+    "translation": "I stuck family photos in the album.",
+    "answer": "사진",
+    "options": ["사진", "문", "눈"],
+    "topics": ["home"]
+  },
+  {
+    "id": "gap.kitchen-mother-dinner",
+    "kind": "gap",
+    "tests": "부엌.kitchen",
+    "sentence": "엄마는 ___에서 저녁을 만들어요.",
+    "translation": "Mum makes dinner in the kitchen.",
+    "answer": "부엌",
+    "options": ["부엌", "은행", "도서관"],
+    "topics": ["home"]
+  },
+  {
+    "id": "gap.key-locked-door-look-for",
+    "kind": "gap",
+    "tests": "열쇠.key",
+    "sentence": "문이 잠겨서 ___를 찾고 있어요.",
+    "translation": "The door is locked, so I am looking for the key.",
+    "answer": "열쇠",
+    "options": ["열쇠", "바다", "나비"],
+    "topics": ["home"]
+  },
+  {
+    "id": "gap.homework-after-dinner",
+    "kind": "gap",
+    "tests": "숙제.homework",
+    "sentence": "저녁을 먹은 후에 ___를 해요.",
+    "translation": "After dinner I do my homework.",
+    "answer": "숙제",
+    "options": ["숙제", "바지", "나비"],
+    "topics": ["home"]
+  },
+  {
+    "id": "gap.milk-every-morning-glass",
+    "kind": "gap",
+    "tests": "우유.milk",
+    "sentence": "아침마다 ___를 한 잔 마셔요.",
+    "translation": "Every morning I drink a glass of milk.",
+    "answer": "우유",
+    "options": ["우유", "바지", "나무"],
+    "topics": ["food"]
+  },
+  {
+    "id": "gap.socks-feet-cold-two-pairs",
+    "kind": "gap",
+    "tests": "양말.socks",
+    "sentence": "발이 시려서 ___을 두 켤레 신었어요.",
+    "translation": "My feet were cold, so I put on two pairs of socks.",
+    "answer": "양말",
+    "options": ["양말", "장갑", "책"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.gift-birthday-friend-pretty",
+    "kind": "gap",
+    "tests": "선물.gift",
+    "sentence": "생일에 친구에게 예쁜 ___을 줬어요.",
+    "translation": "On my friend's birthday I gave a pretty gift.",
+    "answer": "선물",
+    "options": ["선물", "구름", "눈"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.crab-seaside-sideways",
+    "kind": "gap",
+    "tests": "게.crab",
+    "sentence": "바닷가에서 작은 ___가 옆으로 걸어요.",
+    "translation": "At the seaside a small crab walks sideways.",
+    "answer": "게",
+    "options": ["게", "새", "소"],
+    "topics": ["nature"]
+  },
+  {
+    "id": "gap.camel-desert-hump-luggage",
+    "kind": "gap",
+    "tests": "낙타.camel",
+    "sentence": "사막에서 등에 혹이 있는 ___가 짐을 날라요.",
+    "translation": "In the desert, a camel with a hump on its back carries the luggage.",
+    "answer": "낙타",
+    "options": ["낙타", "새", "쥐"],
+    "topics": ["nature"]
+  },
+  {
+    "id": "gap.torch-power-cut-room",
+    "kind": "gap",
+    "tests": "손전등.torch-flashlight",
+    "sentence": "정전이라서 ___으로 방을 비췄어요.",
+    "translation": "There was a power cut, so I lit the room with a torch.",
+    "answer": "손전등",
+    "options": ["손전등", "신문", "책"],
+    "topics": ["home"]
+  },
+  {
+    "id": "gap.screwdriver-tighten-screw",
+    "kind": "gap",
+    "tests": "드라이버.screwdriver",
+    "sentence": "나사를 조일 때 ___를 써요.",
+    "translation": "I use a screwdriver when I tighten a screw.",
+    "answer": "드라이버",
+    "options": ["드라이버", "바다", "나비"],
+    "topics": ["home"]
+  },
+  {
+    "id": "gap.bark-neighbour-puppy-night",
+    "kind": "gap",
+    "tests": "짖다.to-bark",
+    "sentence": "옆집 강아지가 밤에 자주 ___.",
+    "translation": "The neighbour's puppy often barks at night.",
+    "answer": "짖어요",
+    "options": ["짖어요", "날아요", "피어요"],
+    "topics": ["home"]
+  },
+  {
+    "id": "gap.whistle-good-mood-walking",
+    "kind": "gap",
+    "tests": "휘파람을-불다.to-whistle",
+    "sentence": "기분이 좋아서 걸으면서 ___.",
+    "translation": "I am in a good mood, so I whistle while I walk.",
+    "answer": "휘파람을 불어요",
+    "options": ["휘파람을 불어요", "요리를 해요", "잠을 자요"],
+    "topics": ["free-time"]
+  },
+  {
+    "id": "gap.whisper-exam-friend-ear",
+    "kind": "gap",
+    "tests": "속삭이다.to-whisper",
+    "sentence": "시험 중에 친구가 제 귀에 대고 작은 목소리로 ___.",
+    "translation": "During the exam my friend whispered in my ear in a small voice.",
+    "answer": "속삭였어요",
+    "options": ["속삭였어요", "달렸어요", "마셨어요"],
+    "topics": ["people"]
+  },
+  {
+    "id": "gap.raincoat-rainy-day-wear",
+    "kind": "gap",
+    "tests": "비옷.raincoat",
+    "sentence": "비가 오는 날에는 우산을 쓰거나 ___을 입어요.",
+    "translation": "On rainy days I use an umbrella or wear a raincoat.",
+    "answer": "비옷",
+    "options": ["비옷", "장갑", "샌들"],
+    "topics": ["shopping"]
   }
 ]

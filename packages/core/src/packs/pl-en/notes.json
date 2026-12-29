@@ -1498,5 +1498,53 @@
   {
     "itemId": "trudny.difficult",
     "note": "Trudny is difficult; ciężki is heavy, but also hard, like a hard time."
+  },
+  {
+    "itemId": "różny.various",
+    "note": "Różny is various or different in kind; inny is other, different from this one."
+  },
+  {
+    "itemId": "pasować.to-fit",
+    "note": "Pasować is to fit or suit: to mi pasuje is that suits me."
+  },
+  {
+    "itemId": "wokół.around",
+    "note": "Wokół is around, in a circle; około is around, about a number or a time."
+  },
+  {
+    "itemId": "wysyłać.to-send",
+    "note": "Wysyłać is to send again and again; wysłać is to send once."
+  },
+  {
+    "itemId": "długi.long",
+    "note": "Długi is long in length or time; wysoki is tall, and daleko is far."
+  },
+  {
+    "itemId": "spotykać.to-meet",
+    "note": "Spotykać is to meet, often by chance; poznać is to meet for the first time."
+  },
+  {
+    "itemId": "zmieniać.to-change",
+    "note": "Zmieniać is to change something, or to be changing; zmienić is to change it once."
+  },
+  {
+    "itemId": "zaczynać.to-begin",
+    "note": "Zaczynać is to be starting; zacząć is to start, once. Both mean to begin."
+  },
+  {
+    "itemId": "pokazywać.to-show",
+    "note": "Pokazywać is to be showing; pokazać is to show once, as in pokaż mi: show me."
+  },
+  {
+    "itemId": "walczyć.to-fight",
+    "note": "Walczyć is to fight for something or in a battle; bić się is to fight with fists."
+  },
+  {
+    "itemId": "pozwalać.to-let",
+    "note": "Pozwalać is to allow someone; pozwolić is the one-off form: pozwól mi, let me."
+  },
+  {
+    "itemId": "dopiero.only",
+    "note": "Dopiero is only just or not until: dopiero o piątej is not until five."
   }
 ]

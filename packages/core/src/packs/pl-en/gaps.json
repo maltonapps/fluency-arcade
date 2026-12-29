@@ -6658,5 +6658,203 @@
     "answer": "gąbką",
     "options": ["gąbką", "rzeką", "książką"],
     "topics": ["home"]
+  },
+  {
+    "id": "gap.hear-music-loud-you",
+    "kind": "gap",
+    "tests": "słyszeć.to-hear",
+    "sentence": "Nie ___ cię, bo muzyka jest bardzo głośna.",
+    "translation": "I can't hear you because the music is very loud.",
+    "answer": "słyszę",
+    "options": ["słyszę", "tańczę", "pływam"],
+    "topics": ["people"]
+  },
+  {
+    "id": "gap.feel-cold-sick",
+    "kind": "gap",
+    "tests": "czuć.to-feel",
+    "sentence": "Mam katar i ___ się chory.",
+    "translation": "I have a cold and I feel ill.",
+    "answer": "czuję",
+    "options": ["czuję", "jadę", "pływam"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.room-sleeps-upstairs",
+    "kind": "gap",
+    "tests": "pokój.room",
+    "sentence": "Moje dziecko śpi w swoim ___ na piętrze.",
+    "translation": "My child sleeps in their room upstairs.",
+    "answer": "pokoju",
+    "options": ["pokoju", "lesie", "jeziorze"],
+    "topics": ["home"]
+  },
+  {
+    "id": "gap.photo-tower-paris",
+    "kind": "gap",
+    "tests": "zdjęcie.photo",
+    "sentence": "Zrobiłem ___ wieży, kiedy byłem w Paryżu.",
+    "translation": "I took a photo of the tower when I was in Paris.",
+    "answer": "zdjęcie",
+    "options": ["zdjęcie", "okno", "mleko"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.fridge-milk-warm-put",
+    "kind": "gap",
+    "tests": "lodówka.fridge",
+    "sentence": "Włóż mleko do ___, bo jest ciepłe.",
+    "translation": "Put the milk in the fridge, because it is warm.",
+    "answer": "lodówki",
+    "options": ["lodówki", "książki", "rzeki"],
+    "topics": ["home"]
+  },
+  {
+    "id": "gap.wardrobe-clothes-hang-bedroom",
+    "kind": "gap",
+    "tests": "szafa.wardrobe",
+    "sentence": "Ubrania wiszą w ___ w sypialni.",
+    "translation": "The clothes hang in the wardrobe in the bedroom.",
+    "answer": "szafie",
+    "options": ["szafie", "rzece", "zupie"],
+    "topics": ["home"]
+  },
+  {
+    "id": "gap.week-seven-days",
+    "kind": "gap",
+    "tests": "tydzień.week",
+    "sentence": "Jeden ___ ma siedem dni.",
+    "translation": "One week has seven days.",
+    "answer": "tydzień",
+    "options": ["tydzień", "rok", "dom"]
+  },
+  {
+    "id": "gap.evening-after-day-night",
+    "kind": "gap",
+    "tests": "wieczór.evening",
+    "sentence": "Po długim dniu przychodzi spokojny ___, a potem noc.",
+    "translation": "After a long day comes a calm evening, and then night.",
+    "answer": "wieczór",
+    "options": ["wieczór", "kot", "stół"]
+  },
+  {
+    "id": "gap.sister-younger-school",
+    "kind": "gap",
+    "tests": "siostra.sister",
+    "sentence": "Moja ___ jest młodsza ode mnie i chodzi do szkoły.",
+    "translation": "My sister is younger than me and goes to school.",
+    "answer": "siostra",
+    "options": ["siostra", "kawa", "zupa"],
+    "topics": ["people"]
+  },
+  {
+    "id": "gap.chocolate-dessert-dark-nuts",
+    "kind": "gap",
+    "tests": "czekolada.chocolate",
+    "sentence": "Na deser jem gorzką ___ z orzechami.",
+    "translation": "For dessert I eat dark chocolate with nuts.",
+    "answer": "czekoladę",
+    "options": ["czekoladę", "książkę", "lampę"],
+    "topics": ["food"]
+  },
+  {
+    "id": "gap.message-boss-replied",
+    "kind": "gap",
+    "tests": "wiadomość.message",
+    "sentence": "Dostałem ___ od szefa i od razu na nią odpisałem.",
+    "translation": "I got a message from my boss and replied to it straight away.",
+    "answer": "wiadomość",
+    "options": ["wiadomość", "lampę", "rzekę"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.first-name-form-surname",
+    "kind": "gap",
+    "tests": "imię.first-name",
+    "sentence": "Wpisz swoje ___ i nazwisko w formularzu.",
+    "translation": "Write your first name and surname in the form.",
+    "answer": "imię",
+    "options": ["imię", "okno", "mleko"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.crab-beach-sideways",
+    "kind": "gap",
+    "tests": "krab.crab",
+    "sentence": "Na plaży mały ___ idzie bokiem po piasku.",
+    "translation": "On the beach a little crab walks sideways across the sand.",
+    "answer": "krab",
+    "options": ["krab", "żółw", "lis"],
+    "topics": ["nature"]
+  },
+  {
+    "id": "gap.camel-desert-hump-no-water",
+    "kind": "gap",
+    "tests": "wielbłąd.camel",
+    "sentence": "Na pustyni ___ ma na grzbiecie garb i długo żyje bez wody.",
+    "translation": "In the desert the camel has a hump on its back and lives a long time without water.",
+    "answer": "wielbłąd",
+    "options": ["wielbłąd", "krab", "lis"],
+    "topics": ["nature"]
+  },
+  {
+    "id": "gap.torch-dark-forest-light-way",
+    "kind": "gap",
+    "tests": "latarka.torch-flashlight",
+    "sentence": "W ciemnym lesie oświetlam drogę ___.",
+    "translation": "In the dark forest I light the way with a torch.",
+    "answer": "latarką",
+    "options": ["latarką", "kanapą", "rybą"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.screwdriver-tighten-screw-need",
+    "kind": "gap",
+    "tests": "śrubokręt.screwdriver",
+    "sentence": "Potrzebuję ___, żeby dokręcić tę śrubę.",
+    "translation": "I need a screwdriver to tighten this screw.",
+    "answer": "śrubokręta",
+    "options": ["śrubokręta", "chleba", "deszczu"],
+    "topics": ["home"]
+  },
+  {
+    "id": "gap.dog-neighbour-bark-doorbell",
+    "kind": "gap",
+    "tests": "szczekać.to-bark",
+    "sentence": "Pies sąsiada zaczyna ___, kiedy ktoś dzwoni do drzwi.",
+    "translation": "The neighbour's dog starts to bark when someone rings the doorbell.",
+    "answer": "szczekać",
+    "options": ["szczekać", "latać", "kwitnąć"],
+    "topics": ["home"]
+  },
+  {
+    "id": "gap.dive-sea-colourful-fish",
+    "kind": "gap",
+    "tests": "nurkować.to-dive-underwater",
+    "sentence": "Na wakacjach lubię ___ w morzu i oglądać kolorowe ryby.",
+    "translation": "On holiday I like to dive in the sea and look at the colourful fish.",
+    "answer": "nurkować",
+    "options": ["nurkować", "szczekać", "kwitnąć"],
+    "topics": ["free-time"]
+  },
+  {
+    "id": "gap.lamp-off-plug-fell-out",
+    "kind": "gap",
+    "tests": "wtyczka.plug-electrical",
+    "sentence": "Lampa nie świeci, bo ___ wypadła z gniazdka.",
+    "translation": "The lamp is not on because the plug fell out of the socket.",
+    "answer": "wtyczka",
+    "options": ["wtyczka", "książka", "chmura"],
+    "topics": ["home"]
+  },
+  {
+    "id": "gap.slippers-home-cold-floor",
+    "kind": "gap",
+    "tests": "kapcie.slippers",
+    "sentence": "W domu zakładam ___, bo podłoga jest zimna.",
+    "translation": "At home I put on slippers because the floor is cold.",
+    "answer": "kapcie",
+    "options": ["kapcie", "lampy", "krowy"],
+    "topics": ["home"]
   }
 ]

@@ -733,5 +733,34 @@
       "Is there a good restaurant around here?"
     ],
     "tier": 2
+  },
+  {
+    "id": "phrase.another-towel",
+    "kind": "phrase",
+    "target": "可以再给我一条毛巾吗？",
+    "base": [
+      "Could I have another towel, please?",
+      "Could I get another towel, please?",
+      "Could you give me another towel, please?"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "phrase.missed-my-train",
+    "kind": "phrase",
+    "target": "我没赶上火车。",
+    "base": [
+      "I've missed my train.",
+      "I missed my train.",
+      "I have missed my train."
+    ],
+    "tier": 2
+  },
+  {
+    "id": "phrase.check-out-time",
+    "kind": "phrase",
+    "target": "几点退房？",
+    "base": ["What time is check-out?", "What time is checkout?"],
+    "tier": 2
   }
 ]
