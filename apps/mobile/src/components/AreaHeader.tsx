@@ -44,6 +44,8 @@ export function BarTitle({
         large && styles.largeTitle,
         px !== null && {
           alignSelf: "center",
+          // Whole, on one line: what is beside it gives way.
+          flexShrink: 0,
           minHeight: 44 * px,
           paddingHorizontal: 14 * px,
         },

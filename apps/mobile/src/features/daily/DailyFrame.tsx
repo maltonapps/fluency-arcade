@@ -111,14 +111,15 @@ export const QuizBar = (props: ComponentProps<typeof DailyBar>) => (
 /** The website's flame in a desktop's bar: its 8 rows 21 high. */
 const WIDE_FLAME = { color: colors.accent, px: 21 / 8 };
 
-/** The most letters the streak has at its full size in a narrow window's bar: a longer one (French's) would leave the DAILY strip too little. */
-const SHORT_STREAK = 14;
+/** The streak's type, and the most letters a narrow window's bar has room for at that size, beside the longest BACK and DAILY strip: a longer one is set smaller. */
+const STREAK = { font: 17, letters: 12 };
 
 /** The streak in the bar: the flame and just its number, as on the web's phone, or N DAY STREAK on a desktop. */
 function StreakCount({ streak }: { streak: number }) {
   const t = useTranslations();
   const wide = useWide();
   const text = wide ? t("daily.learn.streak", { n: streak }) : String(streak);
+  const fit = wide?.shortBar ? Math.min(1, STREAK.letters / text.length) : 1;
 
   return (
     <View
@@ -131,7 +132,7 @@ function StreakCount({ streak }: { streak: number }) {
       <Text
         style={[
           styles.streakNumber,
-          wide?.shortBar && text.length > SHORT_STREAK && styles.longStreak,
+          fit < 1 && { fontSize: STREAK.font * fit, letterSpacing: 2 * fit },
         ]}
       >
         {text}
@@ -155,9 +156,8 @@ const styles = StyleSheet.create({
   streak: { flexDirection: "row", alignItems: "center", gap: 8 },
   streakNumber: {
     fontFamily: fonts.pixel,
-    fontSize: 17,
+    fontSize: STREAK.font,
     letterSpacing: 2,
     color: colors.board,
   },
-  longStreak: { fontSize: 14, letterSpacing: 0.5 },
 });
