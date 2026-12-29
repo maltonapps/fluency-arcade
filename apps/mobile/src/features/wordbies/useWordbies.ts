@@ -23,7 +23,7 @@ import { AppState } from "react-native";
 import { useLoadSounds } from "@/features/sound/useLoadSounds";
 import { usePlaySound } from "@/features/sound/usePlaySound";
 
-import { runPauseAction } from "./wordbiesLayout";
+import { type roomOf, runPauseAction } from "./wordbiesLayout";
 import { answerAction, beatActions, wordbiesDraw } from "./wordbiesRun";
 
 /** The run clock's beat: how often it checks whether anything drawn changes (`beatActions`). */
@@ -133,6 +133,11 @@ export function useWordbies(
       dispatch(runPauseAction(status, performance.now())),
     );
 
+    // A browser's page hidden during the countdown sends no change at GO: the run starts paused.
+    if (AppState.currentState === "background") {
+      dispatch(runPauseAction("background", performance.now()));
+    }
+
     return () => {
       clearInterval(id);
       subscription.remove();
@@ -151,8 +156,8 @@ export function useWordbies(
     send(answerAction(stateRef.current, pack, given, performance.now()));
 
   /** The scene's size changed: its walk, a Wordbie and its widest tag, in points, so they never overlap (#1115). */
-  const room = (walk: number, wordbie: number, tag: number) =>
-    dispatch({ type: "room", walk, wordbie, tag });
+  const room = (size: ReturnType<typeof roomOf>) =>
+    dispatch({ type: "room", ...size });
 
   return {
     state,

@@ -20,6 +20,7 @@ import { missedQuery } from "@/features/duel/duelReads";
 import { HurtFlash } from "@/features/duel/HurtFlash";
 import { useGameBack } from "@/features/duel/useGameBack";
 import { useSaveGame } from "@/features/duel/useSaveGame";
+import { useWide } from "@/lib/WideScreen";
 
 import { useWordbies } from "./useWordbies";
 import { WordbiesAnswer } from "./WordbiesAnswer";
@@ -32,6 +33,7 @@ import { WordbiesScene } from "./WordbiesScene";
  * A Wordbies run in the duel frame (round 53, `Wd53AApp`; round 74's
  * frame): the HUD row with BACK and sound at its ends and the wave bar, the
  * graveyard and the answer strip (EASY's picks, else the input) on the board, or game over in their place.
+ * In a browser it is laid out for a desktop, as the website's (#1541).
  * The run keeps the account's best score and word history, and its missed
  * items this way come in early (read again once a run is saved). `best` is
  * the account's best in this pack; null until it is read, or when that read
@@ -54,6 +56,7 @@ export function Wordbies({
   onBack: () => void;
 }) {
   const t = useTranslations();
+  const wide = useWide() !== null;
   const packId = pack.meta.id;
   const { data: missed } = useQuery(missedQuery(packId, [direction]));
   const { state, start, ready, answer, room, onSaveStep } = useWordbies(
@@ -86,6 +89,8 @@ export function Wordbies({
         jolt={hurtKey}
         onBack={back}
         backLabel={label ?? t("wordbies.backAria")}
+        // A desktop's window can be too low for the scene's least height.
+        scroll={wide ? (phase === "gameOver" ? "fixed" : "grow") : undefined}
       >
         <WordbiesHud state={state} />
         {phase === "gameOver" ? (
@@ -128,7 +133,7 @@ function WordbiesPlay({
   direction: Direction;
   onStart: () => void;
   onAnswer: (given: string) => void;
-  onRoom: (walk: number, wordbie: number, tag: number) => void;
+  onRoom: ReturnType<typeof useWordbies>["room"];
 }) {
   const { phase } = state;
   const lang = answerLang(
