@@ -4,6 +4,7 @@ import { useFormatter, useTranslations } from "use-intl";
 
 import { LangText } from "@/components/LangText";
 import { Zoomed } from "@/components/Zoomed";
+import { imageProps } from "@/lib/ariaProps";
 import { useAnnounce } from "@/lib/useAnnounce";
 import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 
@@ -19,8 +20,7 @@ export function SignTimeChip({ ms }: { ms: number }) {
   return (
     <Zoomed style={styles.chipRow}>
       <Text
-        role="img"
-        aria-label={t("roadSigns.signTimeAria", { seconds })}
+        {...imageProps(t("roadSigns.signTimeAria", { seconds }))}
         style={styles.chip}
       >
         {t("roadSigns.signTime", { seconds })}
