@@ -19,6 +19,8 @@ const reported = new Hono();
 
 reported.use(honoMiddleware(reported));
 reported.route("/", app);
+// Hono takes over a routed app's routes and error handler, but not its `notFound`.
+reported.notFound((c) => c.body(null, 404));
 
 /**
  * The website's own way in: its Worker reads the API for a signed-in player,
