@@ -10,6 +10,7 @@ import { useTranslations } from "use-intl";
 
 import { AreaHeader } from "@/components/AreaHeader";
 import { WideScroll } from "@/components/WideScroll";
+import { imageProps } from "@/lib/ariaProps";
 import { useWide } from "@/lib/WideScreen";
 import { colors, fonts } from "@/theme/theme";
 
@@ -127,12 +128,9 @@ function Steps({ done, total }: { done: number; total: number }) {
 
   return (
     <View
-      accessible
-      accessibilityRole="image"
-      accessibilityLabel={t("study.stepsAria", {
-        n: Math.min(done + 1, total),
-        total,
-      })}
+      {...imageProps(
+        t("study.stepsAria", { n: Math.min(done + 1, total), total }),
+      )}
       style={[styles.steps, framed && styles.framedSteps]}
     >
       {/* Index keys: the steps are fixed while shown. */}

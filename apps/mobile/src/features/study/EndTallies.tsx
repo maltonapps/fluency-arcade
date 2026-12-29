@@ -3,6 +3,7 @@ import { RATINGS } from "@fluency-arcade/core/game/fsrs/cardOf";
 import { StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
+import { imageProps } from "@/lib/ariaProps";
 import { colors, fonts } from "@/theme/theme";
 
 import { RATING_COLORS } from "./Ratings";
@@ -19,12 +20,7 @@ export function EndTallies({
 
   return (
     <>
-      <View
-        accessible
-        accessibilityRole="image"
-        accessibilityLabel={t("study.end.barAria", counts)}
-        style={styles.bar}
-      >
+      <View {...imageProps(t("study.end.barAria", counts))} style={styles.bar}>
         {RATINGS.filter((r) => counts[r] > 0).map((r) => (
           <View
             key={r}

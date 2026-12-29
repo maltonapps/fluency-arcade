@@ -5,6 +5,12 @@ export const pressedProps = (on: boolean): ViewProps => ({
   "aria-selected": on,
 });
 
+/** The name of a drawing read out as one (progress steps, a bar), as a phone's screen reader says it. */
+export const imageProps = (label: string): ViewProps => ({
+  accessible: true,
+  accessibilityLabel: label,
+});
+
 /** The name of a group of controls. */
 export const groupProps = (label: string): ViewProps => ({
   accessibilityLabel: label,
