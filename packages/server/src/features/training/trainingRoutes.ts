@@ -5,6 +5,8 @@ import type {
 } from "@fluency-arcade/core/features/training/training";
 import { isPackId } from "@fluency-arcade/core/packs/index";
 
+import { saverOf } from "../../playedAs.ts";
+
 /** The app keeps the answers with TanStack Query; no other cache may keep an account's training. */
 const PRIVATE = { "Cache-Control": "private, no-store" };
 
@@ -19,7 +21,7 @@ type Access = {
 
 type Context = { params: Promise<{ packId: string }> };
 
-/** The account and the pack a request may ask about, or its refusal: 404 while premium isn't on sale (ADR 0040) and for an unknown pack, 401 for a guest. */
+/** The account and the pack a request may ask about, or its refusal: 404 while premium isn't on sale (ADR 0040) and for an unknown pack, 401 for a guest, 412 for a START pressed as another account (`saverOf`; a read names none). */
 async function allowed(
   { currentUserId, onSale }: Access,
   request: Request,
@@ -31,9 +33,9 @@ async function allowed(
     return refuse(404);
   }
 
-  const userId = await currentUserId(request);
+  const userId = await saverOf(currentUserId, request);
 
-  return userId ? { userId, packId } : refuse(401);
+  return userId instanceof Response ? userId : { userId, packId };
 }
 
 /** A GET that answers what `read` finds for the account in the route's pack. */

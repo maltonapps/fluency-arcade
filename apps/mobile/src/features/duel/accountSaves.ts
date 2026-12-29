@@ -40,8 +40,7 @@ import {
 import { randomUUID } from "expo-crypto";
 
 import { readerOf } from "@/features/account/accountReads";
-import { api } from "@/features/account/api";
-import { isSignedInAs } from "@/features/account/isSignedInAs";
+import { api, saveAs } from "@/features/account/api";
 import { dailyQuery } from "@/features/daily/dailyStatus";
 import { storyQuery } from "@/features/story/storyQueries";
 import { studyShelfKey } from "@/features/study/studyShelfKey";
@@ -138,20 +137,18 @@ type SaveMeta = Pick<DuelMeta, "packId" | "daily" | "training"> & {
  * be one (the server keeps the higher). A daily challenge's status is read
  * again once its run is in, so its streak is the new one, and a story game's
  * cleared scenes so a cleared scene shows. Sent again after a failure, the
- * record's id keeps it to one. Never sent as an account that didn't play it. Never rejects: answers whether all of it was saved.
+ * record's id keeps it to one. `player` is the
+ * account that played it: the server refuses it for any other. Never rejects: answers whether all of it was saved.
  */
 async function sendGame(
   queryClient: QueryClient,
   meta: SaveMeta,
   game: GameSave,
+  player: string | undefined,
 ): Promise<boolean> {
   const { readFirst, offerBest, score } = game;
 
   try {
-    if (!(await isSignedInAs(readerOf(queryClient)))) {
-      return false;
-    }
-
     if (readFirst.length > 0) {
       // Game over's coach reads the misses before this game is among them.
       await queryClient.query(
@@ -160,14 +157,14 @@ async function sendGame(
     }
 
     if (game.record) {
-      await api(duelsAddress(), {
+      await saveAs(player, duelsAddress(), {
         method: "POST",
         body: JSON.stringify(game.record),
       });
     }
 
     if (offerBest) {
-      await saveBest(queryClient, meta, score);
+      await saveBest(queryClient, meta, score, player);
     }
 
     if (meta.daily) {
@@ -184,7 +181,7 @@ async function sendGame(
 
     return true;
   } catch {
-    // Offline or signed out elsewhere: game over says the game wasn't saved, with TRY AGAIN.
+    // Offline, signed out elsewhere or refused as another account has signed in: game over says the game wasn't saved, with TRY AGAIN.
     return false;
   }
 }
@@ -205,7 +202,7 @@ export async function saveGame(
   meta: SaveMeta,
   game: GameSave,
 ): Promise<boolean> {
-  const saved = await sendGame(queryClient, meta, game);
+  const saved = await sendGame(queryClient, meta, game, readerOf(queryClient));
 
   if (saved) {
     await readAgain(queryClient, meta.packId);
@@ -219,10 +216,12 @@ const toSave = (
   queryClient: QueryClient,
   meta: SaveMeta,
   game: GameSave,
+  // Read as the game ends: TRY AGAIN sends it as the same account.
+  player = readerOf(queryClient),
 ): GameToSave => ({
   startedAt: game.startedAt,
   best: game.offerBest ? game.score : null,
-  send: () => sendGame(queryClient, meta, game),
+  send: () => sendGame(queryClient, meta, game, player),
   after: async (saved) => {
     if (saved) {
       if (meta.training) {

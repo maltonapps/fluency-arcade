@@ -10,7 +10,7 @@ import { test } from "./fixtures/guest";
 import { right, seedHistory, WORDS } from "./fixtures/history";
 import { expectHydrated } from "./fixtures/hydration";
 import { test as signedIn } from "./fixtures/signedIn";
-import { t } from "./fixtures/text";
+import { escapeRegExp, t } from "./fixtures/text";
 
 /** The hub's ARCADE, to the ARCADE page. */
 async function toArcade(page: Page) {
@@ -33,10 +33,11 @@ const walkers = (page: Page) => scene(page).getByRole("listitem");
 const promptOf = async (walker: Locator) =>
   (await walker.innerText()).split("\n")[0] ?? "";
 
-/** Text matching any of `texts`. */
+/** Text with any of `texts` in it as whole words: "y" isn't found in "university". */
 const anyOf = (texts: readonly string[]) =>
   new RegExp(
-    texts.map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|"),
+    `(?<!\\p{L})(?:${texts.map(escapeRegExp).join("|")})(?!\\p{L})`,
+    "u",
   );
 
 /**

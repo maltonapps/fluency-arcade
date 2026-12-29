@@ -7,6 +7,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
+import { PLAYED_AS_HEADER } from "@fluency-arcade/core/lib/playedAsHeader";
+
 import { duelsPost } from "./duelsPost.ts";
 
 const post = (body: string) =>
@@ -69,5 +71,16 @@ describe("duelsPost", () => {
     const res = await POST(post("{}"));
 
     assert.equal(res.status, 204);
+  });
+
+  it("answers 412 for a duel played as another account and writes nothing", async () => {
+    const POST = duelsPost({
+      currentUserId: () => Promise.resolve("u2"),
+      writeDuel: () => assert.fail("not this account's duel"),
+    });
+    const request = post("{}");
+
+    request.headers.set(PLAYED_AS_HEADER, "u1");
+    assert.equal((await POST(request)).status, 412);
   });
 });
