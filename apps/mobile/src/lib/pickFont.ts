@@ -1,6 +1,6 @@
 import { graphemes } from "@fluency-arcade/core/lib/graphemes";
 
-import { ems } from "./ems.ts";
+import { ems, letterEms } from "./ems.ts";
 
 /** A line's height over its type size. */
 const LINE = 1.2;
@@ -80,6 +80,17 @@ function linesOf(text: string, room: number, setting: Setting): number | null {
   }
 
   return lines;
+}
+
+/** The lines `text` takes at a type size in a line `width` wide, a word wider than the line broken inside itself. */
+export function linesAt(text: string, font: number, width: number): number {
+  const room = width / font;
+  const total = graphemes(text).reduce((w, g) => w + letterEms(g), 0);
+
+  return (
+    linesOf(text, room, { emsOf: letterEms, whole: false }) ??
+    Math.ceil(total / room)
+  );
 }
 
 type Room = {

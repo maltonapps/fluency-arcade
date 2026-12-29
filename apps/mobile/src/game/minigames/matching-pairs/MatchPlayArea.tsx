@@ -26,45 +26,22 @@ import { LangText } from "@/components/LangText";
 import { FeedbackBand } from "@/features/duel/FeedbackBand";
 import { FuseBar } from "@/features/duel/FuseBar";
 import type { PlayAreaProps } from "@/game/controlsProps";
-import { letterEms } from "@/lib/ems";
-import { LEAST_FONT } from "@/lib/fitStep";
-import { pickFont } from "@/lib/pickFont";
 import { keyframes } from "@/lib/pixelSteps";
 import { useNarrow } from "@/lib/useNarrow";
 import { useReduceMotion } from "@/lib/useReduceMotion";
 import { useSpriteClock } from "@/lib/useSpriteClock";
 import { BORDER, colors, pixelShadow } from "@/theme/theme";
 
-/** Tiles to a row: a full board is four rows of three. */
-const COLUMNS = 3;
-
-/** The gap between tiles, and the room at the board's sides. */
-const GAP = 10;
-const SIDES = 12;
-
-/** A tile's padding, and the height its words have on the shortest screen. */
-const PAD = 6;
-const WORDS_HEIGHT = 84;
-
-/** A tile's type at its largest, and a reading's line under it. */
-const TEXT = 20;
-const READING_LINE = 22;
-
-/** The type size of a tile's words in a browser `narrow` wide, which can't shrink them itself: every one whole, wrapping between words. */
-const narrowFont = ({ text, reading }: LangTextValue, narrow: number) =>
-  pickFont(
-    [text],
-    {
-      width:
-        (narrow - 2 * SIDES - (COLUMNS - 1) * GAP) / COLUMNS -
-        2 * (PAD + BORDER),
-      height: WORDS_HEIGHT - (reading ? READING_LINE : 0),
-      fontScale: 1,
-      most: TEXT,
-      least: LEAST_FONT,
-    },
-    letterEms,
-  );
+import {
+  COLUMNS,
+  GAP,
+  LINE,
+  PAD,
+  SIDES,
+  TEXT,
+  TILE_READING,
+  tileFont,
+} from "./tileType";
 
 /**
  * Matching pairs' board: one fuse over the tiles, paired by two taps in either
@@ -213,7 +190,7 @@ function MatchTile({
     transform: [right ? { scale: value } : { translateX: value }],
   };
   const narrow = useNarrow();
-  const font = narrow && narrowFont(text, narrow);
+  const font = narrow && tileFont(text, narrow);
   // One line for a lone word, so a long one shrinks to fit rather than breaking in two.
   const lines = (text.text.includes(" ") ? 2 : 1) + (text.reading ? 1 : 0);
 
@@ -232,11 +209,12 @@ function MatchTile({
           numberOfLines={font === null ? lines : undefined}
           adjustsFontSizeToFit
           minimumFontScale={0.6}
+          readingStyle={font !== null && { fontSize: TILE_READING }}
           style={[
             styles.text,
             font !== null && [
               styles.webText,
-              { fontSize: font, lineHeight: font * 1.2 },
+              { fontSize: font, lineHeight: font * LINE },
             ],
             state === "dead" && styles.deadText,
           ]}
@@ -282,7 +260,7 @@ const styles = StyleSheet.create({
   },
   text: {
     fontSize: TEXT,
-    lineHeight: 24,
+    lineHeight: TEXT * LINE,
     color: colors.ink,
     textAlign: "center",
   },
