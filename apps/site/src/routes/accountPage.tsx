@@ -60,12 +60,23 @@ export default function AccountPage({
   const navigate = useNavigate();
   const { revalidate } = useRevalidator();
 
-  /** Makes a change to the account shown, then reads the page again, whatever came of it. */
-  const change = async <T,>(made: Promise<T>) => {
+  /**
+   * Makes a change to the account shown, null once made, else why not. Then
+   * reads the page again, also when the answer was lost, as it may have been
+   * made. A refused one leaves the page as it is, so its line can be read: a
+   * read could find another account and draw the page anew.
+   */
+  const change = async <T,>(answer: Promise<T | null>) => {
+    let refusal: T | null = null;
+
     try {
-      return await made;
+      refusal = await answer;
+
+      return refusal;
     } finally {
-      await revalidate();
+      if (!refusal) {
+        await revalidate();
+      }
     }
   };
 

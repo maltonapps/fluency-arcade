@@ -439,6 +439,37 @@ signedIn(
 );
 
 signedIn(
+  "a username that was saved but whose answer was lost is shown on the page",
+  async ({ page }) => {
+    await page.goto(ACCOUNT);
+    await expectHydrated(anyAccountChip(page));
+    await page.route("**/api/account/username", async (route) => {
+      await route.fetch();
+      await route.abort();
+    });
+    await page
+      .getByRole("button", { name: en.account.username.changeAria })
+      .click();
+
+    const name = `E2E${String(Date.now() % 1_000_000)}`;
+    const dialog = page.getByRole("dialog", {
+      name: en.account.username.title,
+    });
+
+    await dialog
+      .getByRole("textbox", { name: en.account.username.label })
+      .fill(name);
+    await dialog
+      .getByRole("button", { name: en.account.username.save })
+      .click();
+    await expect(
+      dialog.getByText(en.account.username.problems.failed),
+    ).toBeVisible();
+    await expect(page.getByText(name, { exact: true })).toBeVisible();
+  },
+);
+
+signedIn(
   "the username and UNLINK change nothing once another account is signed in",
   async ({ page, context, signedIn: player }) => {
     await addMethods(player.id);
