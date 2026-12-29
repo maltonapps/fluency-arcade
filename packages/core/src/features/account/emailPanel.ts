@@ -132,6 +132,22 @@ export function afterEmailRequest(
   };
 }
 
+/** What Better Auth's `verify-email` answers a confirm link with that no longer works: past its time, damaged, or its account gone. */
+const DEAD_LINK_CODES: readonly (string | null)[] = [
+  "TOKEN_EXPIRED",
+  "INVALID_TOKEN",
+  "USER_NOT_FOUND",
+];
+
+/**
+ * The panel for the `error` a confirm link brought the browser back with:
+ * SIGN IN, which sends a new link. Null for any other, a provider's.
+ */
+export const afterConfirmLink = (code: string | null): EmailPanel | null =>
+  DEAD_LINK_CODES.includes(code)
+    ? { mode: "signIn", notice: "linkExpired" }
+    : null;
+
 const GOOD_NEWS: readonly EmailNotice[] = [
   "checkEmail",
   "linkSent",

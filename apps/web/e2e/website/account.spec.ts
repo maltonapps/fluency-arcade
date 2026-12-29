@@ -226,6 +226,18 @@ guest(
 );
 
 guest(
+  "a confirm link that ran out opens SIGN IN, which says so and not that a provider failed",
+  async ({ page }) => {
+    await page.goto(`${PROGRESS}&error=TOKEN_EXPIRED`);
+    await expect(
+      page.getByRole("dialog", { name: en.account.panelTitle }),
+    ).toBeVisible();
+    await expect(panel(page).getByText(text.notices.linkExpired)).toBeVisible();
+    await expect(panel(page).getByText(en.account.signInFailed)).toBeHidden();
+  },
+);
+
+guest(
   "an address outside our sites is refused as the page to come back to",
   async ({ request, baseURL = "" }) => {
     const outside = "https://example.com/wordbook";

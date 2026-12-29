@@ -1,6 +1,6 @@
 import type { EmailPanel } from "@fluency-arcade/core/features/account/emailPanel";
 
-/** The reset link's return: the token a new password is saved with (null once it ran out) and the panel's first state. */
+/** An emailed link's return: the token a new password is saved with (null once it ran out, or from a confirm link) and the panel's first state. */
 export type ResetReturn = { token: string | null; panel: EmailPanel };
 
 /** The reset link's return in an address's query, or null when it isn't one. */

@@ -28,9 +28,9 @@ export function SignInDialog({
   onEmailSignIn,
 }: {
   site: SignInSite;
-  /** The reset link's return, when the panel opened from it. */
+  /** An emailed link's return, when the panel opened from one. */
   reset: ResetReturn | null;
-  /** The panel opened as a provider, or a confirm link, refused. */
+  /** The panel opened as a provider refused. */
   refused?: boolean;
   onClose: () => void;
   /** Signed in with email: shows the page as the account's, or waits while the browser loads another. */

@@ -1,3 +1,4 @@
+import { afterConfirmLink } from "@fluency-arcade/core/features/account/emailPanel";
 import { PROVIDERS } from "@fluency-arcade/core/features/account/providers";
 import { createContext, type ReactNode, use, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router";
@@ -51,13 +52,16 @@ export function SignIn({
   const inBrowser = useInBrowser();
   const [pressed, setPressed] = useState(false);
 
-  const refused = guest && params.has("error");
+  const error = guest && !reset ? params.get("error") : null;
+  const deadLink = afterConfirmLink(error);
+  // The return of the emailed link that opened the panel.
+  const emailed = reset ?? (deadLink && { token: null, panel: deadLink });
   const landing = reset ? landingPath(asked) : undefined;
 
   const close = () => {
     setPressed(false);
 
-    if (reset ?? refused) {
+    if (reset || error !== null) {
       void navigate(landing ?? signInReturn(new URL(window.location.href)), {
         replace: true,
         preventScrollReset: true,
@@ -68,15 +72,15 @@ export function SignIn({
   return (
     <OpenSignIn value={() => setPressed(true)}>
       {children}
-      {inBrowser && (pressed || reset || refused) && (
+      {inBrowser && (pressed || emailed || error !== null) && (
         <SignInDialog
           site={{
             Link: "a",
             providers: PROVIDERS,
             returns: () => siteReturns(new URL(window.location.href), landing),
           }}
-          reset={reset}
-          refused={refused && !reset}
+          reset={emailed}
+          refused={error !== null && !deadLink}
           onClose={close}
           onEmailSignIn={leaving}
         />
