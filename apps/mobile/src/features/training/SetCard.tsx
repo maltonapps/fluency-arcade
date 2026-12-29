@@ -3,7 +3,7 @@ import type { TrainingCard } from "@fluency-arcade/core/features/training/traini
 import { trainingSetName } from "@fluency-arcade/core/features/training/trainingSetName";
 import { modeName } from "@fluency-arcade/core/game/modeName";
 import type { PackShell } from "@fluency-arcade/core/packs/types";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, type TextStyle, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { LangText } from "@/components/LangText";
@@ -23,6 +23,28 @@ const BAND: Record<TrainingReason["kind"], string> = {
   new: "#ffcaa8",
 };
 
+/** The words' type on a desktop, bold as the website's: they shrink before one is broken inside itself. Null on a phone's or a tablet's layout. */
+function useWideWord(words: TrainingCard["words"]): TextStyle | null {
+  const wide = useWideTraining();
+
+  if (!wide) {
+    return null;
+  }
+
+  const fontSize = pickFont(
+    words.map((word) => word.text),
+    {
+      width: wide.card - 2 * (BORDER + WIDE_PAD),
+      height: Infinity,
+      fontScale: 1,
+      most: 21,
+      least: LEAST_FONT,
+    },
+  );
+
+  return { fontSize, fontWeight: "700", lineHeight: fontSize * 1.2 };
+}
+
 /** One set on the start screen (round 80, boards training-start-*): why it was picked on a coloured band, its first words and how many more, and the game that asks them. */
 export function SetCard({
   card: { reason, game, words, more },
@@ -34,19 +56,7 @@ export function SetCard({
   const t = useTranslations();
   const wide = useWideTraining();
   const tablet = useTablet();
-  // A desktop's words shrink before one is broken inside itself.
-  const font =
-    wide &&
-    pickFont(
-      words.map((word) => word.text),
-      {
-        width: wide.card - 2 * (BORDER + WIDE_PAD),
-        height: Infinity,
-        fontScale: 1,
-        most: 21,
-        least: LEAST_FONT,
-      },
-    );
+  const wideWord = useWideWord(words);
 
   return (
     <View style={[styles.card, !tablet && styles.phoneCard, wide?.shadow]}>
@@ -81,11 +91,7 @@ export function SetCard({
           <LangText
             key={i}
             t={word}
-            style={[
-              styles.word,
-              tablet && styles.tabletWord,
-              font !== null && { fontSize: font, lineHeight: font * 1.2 },
-            ]}
+            style={[styles.word, tablet && styles.tabletWord, wideWord]}
           />
         ))}
         {more > 0 && (
