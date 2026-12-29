@@ -7,12 +7,12 @@ import type { GallerySite } from "@fluency-arcade/web-ui/features/gallery/galler
 import { GalleryView } from "@fluency-arcade/web-ui/features/gallery/GalleryView.tsx";
 
 import { useMenuScreen } from "../../components/MenuScreen";
-import { practiceHref } from "../progress-page/practiceHref";
 
 /** This site's parts of the gallery. */
 const webGallery: GallerySite = {
   Link,
-  studyHref: (topic) => practiceHref({ topic }),
+  // Written here: `practiceHref` would bring every practice link into this page.
+  studyHref: (topic) => `/study/session?topic=${topic}`,
 };
 
 /** An account's gallery in the chosen pack (`GalleryView`). */
