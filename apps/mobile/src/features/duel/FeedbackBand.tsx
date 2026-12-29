@@ -187,7 +187,7 @@ const styles = StyleSheet.create({
     ...BAND.label,
     color: colors.ink,
   },
-  under: { position: "relative" },
+  under: { position: "relative", alignSelf: "stretch" },
   cover: {
     top: 0,
     flexDirection: "column",

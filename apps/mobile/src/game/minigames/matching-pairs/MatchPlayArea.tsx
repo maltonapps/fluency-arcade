@@ -99,7 +99,10 @@ export function MatchPlayArea({
               const id = tileId(itemId, side);
 
               return tile === "gone" || !text ? (
-                <View key={id} style={[styles.tile, styles.gone]} />
+                <View
+                  key={id}
+                  style={[styles.tile, styles.gone, wide && styles.wideGone]}
+                />
               ) : (
                 <MatchTile
                   key={id}
@@ -112,6 +115,11 @@ export function MatchPlayArea({
                 />
               );
             })}
+            {/* A practice board's short last row keeps its tiles the others' width on a desktop. */}
+            {wide &&
+              Array.from({ length: columns - tiles.length }, (_, i) => (
+                <View key={i} style={styles.tileSlot} />
+              ))}
           </View>
         ))}
       </View>
@@ -278,6 +286,7 @@ function MatchTile({
           selected && styles.selected,
           wide && selected && [styles.wideSelected, still && styles.unmoved],
           MARK[state],
+          wide && state === "dead" && styles.flat,
         ]}
       >
         <LangText
@@ -342,6 +351,14 @@ const styles = StyleSheet.create({
   wideHover: { backgroundColor: colors.strip },
   wideSelected: wideShadow(6, colors.ink),
   unmoved: { transform: [] },
+  // A browser keeps a shadow that is only left undefined.
+  flat: { boxShadow: "none" },
+  // Its edge takes no room of its own, so its row's tiles keep their width.
+  wideGone: {
+    paddingHorizontal: 0,
+    borderWidth: 0,
+    boxShadow: `inset 0 0 0 ${String(BORDER)}px ${colors.strip}`,
+  },
   // A pair that has left the board keeps its tiles' room.
   gone: {
     backgroundColor: "transparent",
