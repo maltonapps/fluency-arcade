@@ -36,26 +36,29 @@ function Duster({ width, art }: { width: number; art: number }) {
   const across = width - 14 * art;
 
   return (
-    <Animated.Image
-      source={duster}
-      fadeDuration={0}
-      style={[
-        styles.duster,
-        {
-          width: 14 * art,
-          height: 8 * art,
-          marginTop: -4 * art,
-          opacity: clock.interpolate(heldRange([1, 1, 1, 0])),
-          transform: [
-            {
-              translateX: clock.interpolate(
-                heldRange([...WIPE.parts, 1].map((part) => part * across)),
-              ),
-            },
-          ],
-        },
-      ]}
-    />
+    // The words under it take the press and the mouse.
+    <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+      <Animated.Image
+        source={duster}
+        fadeDuration={0}
+        style={[
+          styles.duster,
+          {
+            width: 14 * art,
+            height: 8 * art,
+            marginTop: -4 * art,
+            opacity: clock.interpolate(heldRange([1, 1, 1, 0])),
+            transform: [
+              {
+                translateX: clock.interpolate(
+                  heldRange([...WIPE.parts, 1].map((part) => part * across)),
+                ),
+              },
+            ],
+          },
+        ]}
+      />
+    </View>
   );
 }
 
