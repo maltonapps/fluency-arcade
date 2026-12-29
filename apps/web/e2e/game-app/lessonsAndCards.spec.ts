@@ -102,7 +102,7 @@ test("a lesson by keyboard: arrows between the topics, Enter starts and moves on
   await expect(page).toHaveURL(/n=2/);
   await expect(button(page, en.lessons.start)).toBeFocused();
   await page.keyboard.press("Escape");
-  await expect(page).toHaveURL(TOPICS);
+  await expect(page).toHaveURL(`${TOPICS}?course=${PACK}`);
   await expect(topics(page).first()).toHaveAccessibleName(/: 1 of/);
 });
 
