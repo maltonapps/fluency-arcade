@@ -183,24 +183,6 @@ export const solidByItem =
     return solid;
   };
 
-/** Each item's label at one moment, as `labelTimeline` gives it, of `items` as `labelByItem` has them. */
-export function labelsByItem(
-  items: Iterable<readonly AnswerRow[]>,
-  at: Date,
-): Map<string, Label> {
-  const labels = new Map<string, Label>();
-
-  for (const answers of items) {
-    const label = itemTimeline(answers)(at);
-
-    if (label) {
-      labels.set(answers[0].itemId, label);
-    }
-  }
-
-  return labels;
-}
-
 /** How two items of one label sort; 0 when they tie. */
 function sameLabelOrder(a: LabelledItem, b: LabelledItem): number {
   const x = a.label;

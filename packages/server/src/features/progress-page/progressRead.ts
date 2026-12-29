@@ -5,7 +5,7 @@ import {
   type ProgressWindow,
 } from "@fluency-arcade/core/features/progress-page/progressSeries";
 import {
-  labelsByItem,
+  labelByItem,
   solidByItem,
 } from "@fluency-arcade/core/features/wordbook/wordbookLabels";
 import {
@@ -39,7 +39,12 @@ async function readProgress(
 
   return {
     series: progressSeries(log.rows, solidByItem(log.items), window, now),
-    coverage: packCoverage(items, labelsByItem(log.items, now)),
+    coverage: packCoverage(
+      items,
+      new Map(
+        labelByItem(log.items, now).map((i) => [i.itemId, i.label.label]),
+      ),
+    ),
   };
 }
 

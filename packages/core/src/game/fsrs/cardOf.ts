@@ -192,33 +192,12 @@ export function comeBackTimes(
 export function cardTimeline(
   answers: readonly CardAnswer[],
 ): (now: Date) => Card | null {
-  // Each part of the steps in an array of its own: a third of the memory of a step for every answer of an account (#1563).
-  const at: number[] = [];
-  const stability: number[] = [];
-  const right: boolean[] = [];
-  const missedAt: number[] = [];
-
-  for (const step of replay(answers)) {
-    at.push(step.at);
-    stability.push(step.stability);
-    right.push(step.right);
-    missedAt.push(step.missedAt);
-  }
+  const steps = [...replay(answers)];
 
   return (now) => {
-    const i = at.findLastIndex((t) => t <= now.getTime());
+    const i = steps.findLastIndex((step) => step.at <= now.getTime());
 
-    return i < 0
-      ? null
-      : cardAfter(
-          {
-            at: at[i],
-            stability: stability[i],
-            right: right[i],
-            missedAt: missedAt[i],
-          },
-          now,
-        );
+    return i < 0 ? null : cardAfter(steps[i], now);
   };
 }
 

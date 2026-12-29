@@ -16,7 +16,6 @@ import {
   groupByLabel,
   itemRecall,
   labelItems,
-  labelsByItem,
   labelTimeline,
   solidByItem,
   solidIn,
@@ -316,7 +315,7 @@ describe("labelTimeline", () => {
   });
 });
 
-describe("solidByItem and labelsByItem", () => {
+describe("solidByItem", () => {
   const start = new Date("2026-09-01T10:00:00Z").getTime();
   const rows = Array.from({ length: 500 }, (_, i): AnswerRow => ({
     itemId: `item-${String((i * 7) % 19)}`,
@@ -329,23 +328,17 @@ describe("solidByItem and labelsByItem", () => {
     (days) => new Date(start + days * 86_400_000),
   );
 
-  it("say of every moment what the whole timeline says", () => {
-    const labelsAt = labelTimeline(rows);
+  it("says of every moment what the whole timeline says", () => {
     const solid = solidByItem(byItem(rows))(moments);
 
     assert.ok(new Set(solid).size > 2, `solid ${solid.join()}`);
-    assert.deepEqual(solid, solidIn(labelsAt)(moments));
-
-    for (const at of moments) {
-      assert.deepEqual(labelsByItem(byItem(rows), at), labelsAt(at));
-    }
+    assert.deepEqual(solid, solidIn(labelTimeline(rows))(moments));
   });
 
-  it("have nothing without answers", () => {
+  it("has nothing without answers", () => {
     assert.deepEqual(
       solidByItem([])(moments),
       moments.map(() => 0),
     );
-    assert.deepEqual(labelsByItem([], moments[0]), new Map());
   });
 });
