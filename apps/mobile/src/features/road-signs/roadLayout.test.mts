@@ -14,11 +14,13 @@ import {
   loadPack,
 } from "@fluency-arcade/core/packs/index";
 
+import { wideSize } from "../../lib/wideSize.ts";
 import {
   artSize,
   copiesFor,
   rideOf,
   riderLeft,
+  roadLook,
   roadLoopMs,
   signFont,
   signRide,
@@ -43,6 +45,31 @@ describe("artSize", () => {
       artSize({ width: 320, height: 500, scale: 3.375 }),
       10 / 3.375,
     );
+  });
+});
+
+describe("roadLook", () => {
+  it("draws a desktop's art in whole pixels, as the website, and its signs at the window's step", () => {
+    const size = { width: 1224, height: 340 };
+
+    // 230 over 54 is 4.3; 180 over 54 is 3.3.
+    assert.deepEqual(roadLook(size, wideSize(1280, 800), 2), {
+      art: 4,
+      s: 1.2,
+    });
+    assert.deepEqual(
+      roadLook({ ...size, height: 290 }, wideSize(1366, 608), 2),
+      { art: 3, s: 1 },
+    );
+  });
+
+  it("is a phone's art at its density, and its sizes as they are", () => {
+    const size = { width: 390, height: 400 };
+
+    assert.deepEqual(roadLook(size, null, 2), {
+      art: artSize({ ...size, scale: 2 }),
+      s: 1,
+    });
   });
 });
 
@@ -89,6 +116,24 @@ describe("signFont", () => {
         const font = signFont(text, { width: 320, room: 110, fontScale: 1 });
 
         assert.ok(font >= 14, `${id} ${text} ${String(font)}`);
+      }
+    }
+  });
+});
+
+describe("signFont on a desktop", () => {
+  it("sets every pack's words at 26 or more, before the step, on one line from 600 wide", async () => {
+    const scene = { width: 552, room: 88, fontScale: 1 };
+
+    assert.equal(signFont("casa", scene), 38);
+
+    for (const { id } of listPacks()) {
+      const pack = await loadPack(id);
+
+      for (const word of askableWords(pack)) {
+        const { text } = signRound(pack, word, null).prompt;
+
+        assert.ok(signFont(text, scene) >= 26, `${id} ${text}`);
       }
     }
   });

@@ -34,6 +34,7 @@ import { useKey } from "@/lib/useKey";
 import { useNarrow } from "@/lib/useNarrow";
 import { useReduceMotion } from "@/lib/useReduceMotion";
 import { useSpriteClock } from "@/lib/useSpriteClock";
+import { useTileFocus } from "@/lib/useTileFocus";
 import { useWide } from "@/lib/WideScreen";
 import { BORDER, colors, pixelShadow, wideShadow } from "@/theme/theme";
 
@@ -51,7 +52,6 @@ import {
   wideColumns,
   wideTile,
 } from "./tileType";
-import { useTileFocus } from "./useTileFocus";
 
 /**
  * Matching pairs' board: one fuse over the tiles, paired by two taps in either

@@ -17,6 +17,7 @@ import { HurtFlash } from "@/features/duel/HurtFlash";
 import { useGameBack } from "@/features/duel/useGameBack";
 import { useSaveGame } from "@/features/duel/useSaveGame";
 import { LevelNudge } from "@/features/level-check/LevelNudge";
+import { useWide } from "@/lib/WideScreen";
 
 import { RoadScene } from "./RoadScene";
 import { RoadStrip } from "./RoadStrip";
@@ -112,10 +113,11 @@ function RoadGameOver({
   const t = useTranslations();
   const format = useFormatter();
   const { fastestMs, rounds } = state;
+  const strip = useWide()?.strip ?? true;
 
   return (
     <>
-      <RoadStrip />
+      {strip && <RoadStrip />}
       <GameOverPanel
         state={state}
         from={ROAD_SIGNS_ID}

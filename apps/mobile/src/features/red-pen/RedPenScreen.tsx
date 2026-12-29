@@ -18,6 +18,7 @@ import { HurtFlash } from "@/features/duel/HurtFlash";
 import { useGameBack } from "@/features/duel/useGameBack";
 import { useSaveGame } from "@/features/duel/useSaveGame";
 import { LevelNudge } from "@/features/level-check/LevelNudge";
+import { useWide } from "@/lib/WideScreen";
 
 import { RedPenAnswer } from "./RedPenAnswer";
 import { RedPenBoard } from "./RedPenBoard";
@@ -125,10 +126,11 @@ function RedPenGameOver({
   const t = useTranslations();
   const { rounds } = state;
   const misses = missesOf(rounds);
+  const strip = useWide()?.strip ?? true;
 
   return (
     <>
-      <RedPenStrip />
+      {strip && <RedPenStrip />}
       <GameOverPanel
         state={state}
         from={RED_PEN_ID}

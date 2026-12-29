@@ -31,12 +31,12 @@ const MOB_AT = {
 
 /** Stik wincing with Wordbies at the door, over GAME OVER. */
 function Strip() {
-  const wide = useWide() !== null;
+  const wide = useWide();
   const reduceMotion = useReduceMotion();
   const size = useScreenSize();
   const { first, apart } = MOB_AT[wide ? "wide" : "phone"];
   const strip = wide
-    ? wideStrip(size)
+    ? wide.strip && wideStrip(size.width)
     : { height: 60 * ART, stikLeft: PHONE_LOOK.stikLeft };
 
   return (

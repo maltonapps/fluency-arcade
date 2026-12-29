@@ -1,5 +1,3 @@
-import type { AnimatingPair } from "@fluency-arcade/core/game/matchBoard";
-import type { MatchBoard } from "@fluency-arcade/core/game/types";
 import type { ComponentRef, RefObject } from "react";
 import type { View } from "react-native";
 
@@ -10,10 +8,10 @@ export const useTileFocus = (
     /** The board is on, on a desktop. */
     live: boolean;
     /** A new array is a new board. */
-    tiles: MatchBoard["tiles"] | undefined;
-    /** Changes when a pair leaves the board. */
-    animating: readonly AnimatingPair[];
-    /** The tiles to a row, which a resized window changes. */
-    columns: number;
+    tiles: readonly unknown[] | undefined;
+    /** Changes when a pair leaves the board, where tiles do. */
+    animating?: readonly unknown[];
+    /** The tiles to a row, or to each, which a resized window changes. */
+    columns: number | string;
   },
 ) => undefined;

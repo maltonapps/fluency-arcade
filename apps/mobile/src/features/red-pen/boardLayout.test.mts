@@ -7,6 +7,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
+import { wideSize } from "../../lib/wideSize.ts";
+import { BORDER } from "../../theme/theme.ts";
 import { boardLayout, sceneMin } from "./boardLayout.ts";
 
 const at = (width: number, height: number, screenHeight: number) =>
@@ -90,5 +92,64 @@ describe("boardLayout", () => {
     });
 
     assert.equal(art, 5 / 2.625);
+  });
+});
+
+/** A browser window's classroom, its scene `height` tall. */
+function inWindow(width: number, screenHeight: number, height: number) {
+  const wide = wideSize(width, screenHeight);
+
+  assert.ok(wide);
+
+  return boardLayout({
+    width: wide.inside * wide.s - 2 * BORDER,
+    height,
+    screenHeight,
+    scale: 1,
+    tablet: true,
+    upright: wide.upright,
+  });
+}
+
+describe("boardLayout on a desktop", () => {
+  it("gives Stik his own place left of the board, the board 860 wide at most in the middle", () => {
+    const layout = inWindow(1280, 800, 560);
+
+    assert.equal(layout.beside, true);
+    assert.equal(layout.art, 3);
+    // The scene is 1224 wide.
+    assert.equal(layout.margin, (1224 - 860) / 2);
+    assert.equal(layout.timeInset, 0);
+    // The floor's 54, less 30.
+    assert.deepEqual([layout.stikLeft, layout.stikBottom], [12, 24]);
+  });
+
+  it("keeps Stik's place clear where the board can't be 860 wide", () => {
+    const layout = inWindow(1024, 768, 520);
+
+    assert.equal(layout.beside, true);
+    assert.equal(layout.margin, 150);
+  });
+
+  it("has an upright tablet's arrangement in a tall window, and in one too narrow for the sentence beside Stik", () => {
+    for (const layout of [
+      inWindow(768, 1024, 760),
+      inWindow(620, 500, 300),
+      inWindow(860, 720, 460),
+    ]) {
+      assert.equal(layout.beside, false);
+      assert.deepEqual(
+        [layout.stikLeft, layout.stikBottom],
+        [0, 5 * layout.art],
+      );
+    }
+  });
+
+  it("leaves a phone and a tablet as they are", () => {
+    for (const layout of [at(390, 560, 780), at(712, 800, 1000)]) {
+      assert.equal(layout.beside, false);
+      assert.equal(layout.stikLeft, 0);
+      assert.equal(layout.stikBottom, 5 * layout.art);
+    }
   });
 });
