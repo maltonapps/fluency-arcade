@@ -198,7 +198,7 @@ Postgres (Neon, through the Vercel Marketplace) with Drizzle, and Better Auth fo
 
 In Vercel, `BETTER_AUTH_URL` and `BETTER_AUTH_SECRET` have different values for Production and Development. Google uses one app for both. `OPERATOR_NAME` and `OPERATOR_EMAIL` must be set for Production; they're read at build time, so a change needs a redeploy.
 
-**OAuth apps**: each provider needs the callback `<BETTER_AUTH_URL>/api/auth/callback/<google|apple>`, once for `http://localhost:3000` and once for production. Apple accepts only HTTPS return URLs, so it is set up for production only; without its keys the Apple button doesn't show.
+**OAuth apps**: each provider needs the callback `<BETTER_AUTH_URL>/api/auth/callback/<google|apple>`, once for `http://localhost:3000` and once for production. Apple accepts only HTTPS return URLs, so it is set up for production only; without its keys today's site doesn't show the Apple button. The app and the new website always do, so the API they use needs the keys before they go live.
 
 **Sign in with Apple** (needs the Apple Developer Program, $99 a year):
 
