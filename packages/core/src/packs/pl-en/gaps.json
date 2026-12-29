@@ -6458,5 +6458,205 @@
     "answer": "wystawa",
     "options": ["wystawa", "miska", "drabina"],
     "topics": ["town", "free-time"]
+  },
+  {
+    "id": "gap.father-new-job-more-money",
+    "kind": "gap",
+    "tests": "praca.work",
+    "sentence": "Mój ojciec szuka nowej ___, bo chce zarabiać więcej.",
+    "translation": "My father is looking for a new job because he wants to earn more.",
+    "answer": "pracy",
+    "options": ["pracy", "rzeki", "zupy"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.sister-must-work-office",
+    "kind": "gap",
+    "tests": "pracować.to-work",
+    "sentence": "Moja siostra musi ___ w biurze od ósmej do szesnastej.",
+    "translation": "My sister has to work in the office from eight to four.",
+    "answer": "pracować",
+    "options": ["pracować", "pływać", "tańczyć"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.boss-said-leave-early",
+    "kind": "gap",
+    "tests": "szef.boss",
+    "sentence": "Mój ___ powiedział, że jutro mogę wyjść wcześniej.",
+    "translation": "My boss said I can leave early tomorrow.",
+    "answer": "szef",
+    "options": ["szef", "kot", "stół"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.ten-oclock-meeting-boss",
+    "kind": "gap",
+    "tests": "spotkanie.meeting",
+    "sentence": "O dziesiątej mamy ważne ___ z szefem.",
+    "translation": "At ten we have an important meeting with the boss.",
+    "answer": "spotkanie",
+    "options": ["spotkanie", "okno", "jajko"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.road-accident-traffic-jam",
+    "kind": "gap",
+    "tests": "wypadek.accident",
+    "sentence": "Na drodze był ___ i samochody stały w korku.",
+    "translation": "There was an accident on the road and the cars were stuck in a traffic jam.",
+    "answer": "wypadek",
+    "options": ["wypadek", "obiad", "dom"],
+    "topics": ["town", "travel"]
+  },
+  {
+    "id": "gap.poland-nice-country-europe",
+    "kind": "gap",
+    "tests": "kraj.country",
+    "sentence": "Polska to ładny ___ w Europie.",
+    "translation": "Poland is a nice country in Europe.",
+    "answer": "kraj",
+    "options": ["kraj", "ptak", "stół"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.highest-mountain-poland-rysy",
+    "kind": "gap",
+    "tests": "góra.mountain",
+    "sentence": "Najwyższa ___ w Polsce to Rysy.",
+    "translation": "The highest mountain in Poland is Rysy.",
+    "answer": "góra",
+    "options": ["góra", "rzeka", "pogoda"],
+    "topics": ["nature", "travel"]
+  },
+  {
+    "id": "gap.crossroads-do-not-turn-straight",
+    "kind": "gap",
+    "tests": "prosto.straight",
+    "sentence": "Na skrzyżowaniu nie skręcaj, idź ___.",
+    "translation": "At the crossroads do not turn, go straight.",
+    "answer": "prosto",
+    "options": ["prosto", "smacznie", "zielono"],
+    "topics": ["town", "travel"]
+  },
+  {
+    "id": "gap.school-next-to-library",
+    "kind": "gap",
+    "tests": "obok.next-to",
+    "sentence": "Szkoła jest ___ biblioteki, są blisko siebie.",
+    "translation": "The school is next to the library, they are close to each other.",
+    "answer": "obok",
+    "options": ["obok", "bez", "podczas"],
+    "topics": ["town"]
+  },
+  {
+    "id": "gap.ill-go-to-doctor",
+    "kind": "gap",
+    "tests": "doktor.doctor",
+    "sentence": "Jestem chory, więc idę do ___, żeby mnie zbadał.",
+    "translation": "I am ill, so I am going to the doctor so that he can examine me.",
+    "answer": "doktora",
+    "options": ["doktora", "parku", "kina"],
+    "topics": ["body", "work"]
+  },
+  {
+    "id": "gap.after-accident-called-police",
+    "kind": "gap",
+    "tests": "policja.police",
+    "sentence": "Po wypadku kierowca zadzwonił na ___.",
+    "translation": "After the accident the driver called the police.",
+    "answer": "policję",
+    "options": ["policję", "zupę", "herbatę"],
+    "topics": ["town"]
+  },
+  {
+    "id": "gap.buy-milk-bread-supermarket",
+    "kind": "gap",
+    "tests": "supermarket.supermarket",
+    "sentence": "W ___ kupuję mleko, chleb i owoce.",
+    "translation": "I buy milk, bread and fruit in the supermarket.",
+    "answer": "supermarkecie",
+    "options": ["supermarkecie", "banku", "kinie"],
+    "topics": ["shopping", "town"]
+  },
+  {
+    "id": "gap.giraffe-very-long-neck",
+    "kind": "gap",
+    "tests": "żyrafa.giraffe",
+    "sentence": "___ ma bardzo długą szyję.",
+    "translation": "A giraffe has a very long neck.",
+    "answer": "Żyrafa",
+    "options": ["Żyrafa", "Krowa", "Mysz"],
+    "topics": ["nature"]
+  },
+  {
+    "id": "gap.forest-saw-big-deer",
+    "kind": "gap",
+    "tests": "jeleń.deer",
+    "sentence": "W lesie zobaczyliśmy dużego ___ z rogami.",
+    "translation": "In the forest we saw a big deer with antlers.",
+    "answer": "jelenia",
+    "options": ["jelenia", "ptaka", "psa"],
+    "topics": ["nature"]
+  },
+  {
+    "id": "gap.penguin-ice-swims-no-fly",
+    "kind": "gap",
+    "tests": "pingwin.penguin",
+    "sentence": "___ mieszka na lodzie, dobrze pływa, ale nie lata.",
+    "translation": "A penguin lives on the ice and swims well, but it does not fly.",
+    "answer": "Pingwin",
+    "options": ["Pingwin", "Orzeł", "Wróbel"],
+    "topics": ["nature"]
+  },
+  {
+    "id": "gap.water-falls-rocks-waterfall",
+    "kind": "gap",
+    "tests": "wodospad.waterfall",
+    "sentence": "Woda spada z wysokich skał. To jest piękny ___.",
+    "translation": "The water falls from high rocks. It is a beautiful waterfall.",
+    "answer": "wodospad",
+    "options": ["wodospad", "stół", "kot"],
+    "topics": ["nature", "travel"]
+  },
+  {
+    "id": "gap.halloween-pumpkin-face",
+    "kind": "gap",
+    "tests": "dynia.pumpkin",
+    "sentence": "Na Halloween robimy twarz w dużej pomarańczowej ___.",
+    "translation": "At Halloween we carve a face in a big orange pumpkin.",
+    "answer": "dyni",
+    "options": ["dyni", "gruszce", "szafie"],
+    "topics": ["food", "free-time"]
+  },
+  {
+    "id": "gap.car-tyre-punctured",
+    "kind": "gap",
+    "tests": "opona.tyre",
+    "sentence": "Mój samochód ma przebitą ___.",
+    "translation": "My car has a punctured tyre.",
+    "answer": "oponę",
+    "options": ["oponę", "książkę", "zupę"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.sleepy-keep-yawning",
+    "kind": "gap",
+    "tests": "ziewać.to-yawn",
+    "sentence": "Jestem śpiący i cały czas muszę ___.",
+    "translation": "I am sleepy and I have to yawn all the time.",
+    "answer": "ziewać",
+    "options": ["ziewać", "tańczyć", "szczekać"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.wash-table-wet-sponge",
+    "kind": "gap",
+    "tests": "gąbka.sponge",
+    "sentence": "Myję stół mokrą ___.",
+    "translation": "I wash the table with a wet sponge.",
+    "answer": "gąbką",
+    "options": ["gąbką", "rzeką", "książką"],
+    "topics": ["home"]
   }
 ]

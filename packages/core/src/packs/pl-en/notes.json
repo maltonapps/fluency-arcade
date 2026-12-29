@@ -1450,5 +1450,53 @@
   {
     "itemId": "nazwa.name-of-a-thing",
     "note": "Nazwa is the name of a thing; imię is a person's first name."
+  },
+  {
+    "itemId": "wstyd.shame",
+    "note": "Wstyd is shame; wstydzić się is to be ashamed or shy: wstydzę się."
+  },
+  {
+    "itemId": "głośno.loudly",
+    "note": "Głośno is loudly or aloud: czytać głośno is to read aloud."
+  },
+  {
+    "itemId": "kara.punishment",
+    "note": "Kara is a punishment or a penalty; mandat is a ticket for a fine."
+  },
+  {
+    "itemId": "spokojny.calm",
+    "note": "Spokojny is calm in manner; cichy is quiet in sound."
+  },
+  {
+    "itemId": "ten-sam.the-same",
+    "note": "Ten sam changes with gender: ta sama, to samo."
+  },
+  {
+    "itemId": "karta.card",
+    "note": "Karta is a card, like a credit card; kartka is a slip of paper."
+  },
+  {
+    "itemId": "siadać.to-sit-down",
+    "note": "Siadać is to sit down; siedzieć is to be sitting."
+  },
+  {
+    "itemId": "używać.to-use",
+    "note": "Używać takes the genitive: używam telefonu; korzystać z is to make use of."
+  },
+  {
+    "itemId": "oglądać.to-watch",
+    "note": "Oglądać is to watch or look at on purpose, like a film; patrzyć is to look."
+  },
+  {
+    "itemId": "dotykać.to-touch",
+    "note": "Dotykać is to touch; dotknąć is to touch once."
+  },
+  {
+    "itemId": "łatwy.easy",
+    "note": "Łatwy is easy; prosty is simple and plain."
+  },
+  {
+    "itemId": "trudny.difficult",
+    "note": "Trudny is difficult; ciężki is heavy, but also hard, like a hard time."
   }
 ]

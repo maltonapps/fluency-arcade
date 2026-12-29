@@ -11716,5 +11716,231 @@
     "tier": 2,
     "topics": ["nature"],
     "wordType": "noun"
+  },
+  {
+    "id": "la-girafe.giraffe",
+    "kind": "word",
+    "target": "la girafe",
+    "base": ["giraffe"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-cerf.deer",
+    "kind": "word",
+    "target": "le cerf",
+    "base": ["deer"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "l-écureuil.squirrel",
+    "kind": "word",
+    "target": "l'écureuil",
+    "base": ["squirrel"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-baleine.whale",
+    "kind": "word",
+    "target": "la baleine",
+    "base": ["whale"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-dauphin.dolphin",
+    "kind": "word",
+    "target": "le dauphin",
+    "base": ["dolphin"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-manchot.penguin",
+    "kind": "word",
+    "target": "le manchot",
+    "targetAlt": ["le pingouin"],
+    "base": ["penguin"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-chèvre.goat",
+    "kind": "word",
+    "target": "la chèvre",
+    "base": ["goat"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-nid.nest",
+    "kind": "word",
+    "target": "le nid",
+    "base": ["nest"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "l-insecte.insect",
+    "kind": "word",
+    "target": "l'insecte",
+    "base": ["insect"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-cascade.waterfall",
+    "kind": "word",
+    "target": "la cascade",
+    "base": ["waterfall"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-citrouille.pumpkin",
+    "kind": "word",
+    "target": "la citrouille",
+    "base": ["pumpkin"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "les-épinards.spinach",
+    "kind": "word",
+    "target": "les épinards",
+    "base": ["spinach"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-yaourt.yoghurt",
+    "kind": "word",
+    "target": "le yaourt",
+    "base": ["yoghurt", "yogurt"],
+    "tier": 1,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-couvercle.lid",
+    "kind": "word",
+    "target": "le couvercle",
+    "base": ["lid (of a pot or box)", "lid"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-boîte-de-conserve.tin",
+    "kind": "word",
+    "target": "la boîte de conserve",
+    "base": ["tin (of food)", "tin", "can"],
+    "tier": 2,
+    "topics": ["food", "shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "l-éponge.sponge",
+    "kind": "word",
+    "target": "l'éponge",
+    "base": ["sponge"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-colle.glue",
+    "kind": "word",
+    "target": "la colle",
+    "base": ["glue"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-crème-solaire.sun-cream",
+    "kind": "word",
+    "target": "la crème solaire",
+    "base": ["sun cream", "sunscreen"],
+    "tier": 2,
+    "topics": ["travel", "body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-pneu.tyre",
+    "kind": "word",
+    "target": "le pneu",
+    "base": ["tyre", "tire"],
+    "tier": 2,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-ceinture-de-sécurité.seat-belt",
+    "kind": "word",
+    "target": "la ceinture de sécurité",
+    "base": ["seat belt", "seatbelt"],
+    "tier": 2,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-casque.helmet",
+    "kind": "word",
+    "target": "le casque",
+    "base": ["helmet (protective)", "helmet"],
+    "tier": 2,
+    "topics": ["travel", "free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-pilote.pilot",
+    "kind": "word",
+    "target": "le pilote",
+    "base": ["pilot"],
+    "tier": 2,
+    "topics": ["work", "travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-jardinier.gardener",
+    "kind": "word",
+    "target": "le jardinier",
+    "base": ["gardener"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "bâiller.to-yawn",
+    "kind": "word",
+    "target": "bâiller",
+    "base": ["to yawn"],
+    "tier": 2,
+    "topics": ["body"],
+    "wordType": "verb"
+  },
+  {
+    "id": "applaudir.to-clap",
+    "kind": "word",
+    "target": "applaudir",
+    "base": ["to clap (applaud)", "to clap"],
+    "tier": 2,
+    "topics": ["free-time"],
+    "wordType": "verb"
   }
 ]

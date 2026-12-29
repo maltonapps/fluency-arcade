@@ -15632,5 +15632,257 @@
     "base": ["grey"],
     "tier": 2,
     "wordType": "noun"
+  },
+  {
+    "id": "기린.giraffe",
+    "kind": "word",
+    "target": "기린",
+    "base": ["giraffe"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "사슴.deer",
+    "kind": "word",
+    "target": "사슴",
+    "base": ["deer"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "다람쥐.squirrel",
+    "kind": "word",
+    "target": "다람쥐",
+    "base": ["squirrel"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "돌고래.dolphin",
+    "kind": "word",
+    "target": "돌고래",
+    "base": ["dolphin"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "펭귄.penguin",
+    "kind": "word",
+    "target": "펭귄",
+    "base": ["penguin"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "염소.goat",
+    "kind": "word",
+    "target": "염소",
+    "base": ["goat"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "곤충.insect",
+    "kind": "word",
+    "target": "곤충",
+    "base": ["insect"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "폭포.waterfall",
+    "kind": "word",
+    "target": "폭포",
+    "base": ["waterfall"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "사막.desert",
+    "kind": "word",
+    "target": "사막",
+    "base": ["desert (dry land)", "desert"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "홍수.flood",
+    "kind": "word",
+    "target": "홍수",
+    "base": ["flood"],
+    "tier": 3,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "호박.pumpkin",
+    "kind": "word",
+    "target": "호박",
+    "base": ["pumpkin"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "시금치.spinach",
+    "kind": "word",
+    "target": "시금치",
+    "base": ["spinach"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "요구르트.yoghurt",
+    "kind": "word",
+    "target": "요구르트",
+    "base": ["yoghurt", "yogurt"],
+    "tier": 1,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "식초.vinegar",
+    "kind": "word",
+    "target": "식초",
+    "base": ["vinegar"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "뚜껑.lid",
+    "kind": "word",
+    "target": "뚜껑",
+    "base": ["lid (of a pot or box)", "lid"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "통조림.tin",
+    "kind": "word",
+    "target": "통조림",
+    "base": ["tin (of food)", "tin", "can"],
+    "tier": 2,
+    "topics": ["food", "shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "양동이.bucket",
+    "kind": "word",
+    "target": "양동이",
+    "base": ["bucket"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "스펀지.sponge",
+    "kind": "word",
+    "target": "스펀지",
+    "base": ["sponge"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "풀.glue",
+    "kind": "word",
+    "target": "풀",
+    "base": ["glue (paste)", "glue"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "선크림.sun-cream",
+    "kind": "word",
+    "target": "선크림",
+    "base": ["sun cream", "sunscreen"],
+    "tier": 2,
+    "topics": ["travel", "body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "타이어.tyre",
+    "kind": "word",
+    "target": "타이어",
+    "base": ["tyre", "tire"],
+    "tier": 2,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "안전벨트.seat-belt",
+    "kind": "word",
+    "target": "안전벨트",
+    "base": ["seat belt", "seatbelt"],
+    "tier": 2,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "헬멧.helmet",
+    "kind": "word",
+    "target": "헬멧",
+    "base": ["helmet"],
+    "tier": 2,
+    "topics": ["travel", "free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "조종사.pilot",
+    "kind": "word",
+    "target": "조종사",
+    "base": ["pilot"],
+    "tier": 2,
+    "topics": ["work", "travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "정원사.gardener",
+    "kind": "word",
+    "target": "정원사",
+    "base": ["gardener"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "하품하다.to-yawn",
+    "kind": "word",
+    "target": "하품하다",
+    "base": ["to yawn"],
+    "tier": 2,
+    "topics": ["body"],
+    "wordType": "verb"
+  },
+  {
+    "id": "박수를-치다.to-clap",
+    "kind": "word",
+    "target": "박수를 치다",
+    "base": ["to clap (applaud)", "to clap"],
+    "tier": 2,
+    "topics": ["free-time"],
+    "wordType": "verb"
+  },
+  {
+    "id": "쏟다.to-spill",
+    "kind": "word",
+    "target": "쏟다",
+    "base": ["to spill"],
+    "tier": 2,
+    "topics": ["food", "home"],
+    "wordType": "verb"
   }
 ]
