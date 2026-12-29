@@ -10,13 +10,21 @@ import { gameWayText } from "@fluency-arcade/core/features/wordbook/wayText";
 import type { Item, PackShell } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
 
-import { LaneChart, type LaneSeries } from "./LaneChart";
-import { PlayerDay, type ServerDay } from "./PlayerDay";
+import {
+  LaneChart,
+  type LaneSeries,
+} from "@fluency-arcade/web-ui/features/wordbook/LaneChart.tsx";
+import {
+  PlayerDay,
+  type ServerDay,
+} from "@fluency-arcade/web-ui/features/wordbook/PlayerDay.tsx";
+import { StatsKey } from "@fluency-arcade/web-ui/features/wordbook/StatsKey.tsx";
+
 import type { WordStatsData } from "./server/data/wordStatsPage";
-import { StatsKey, WordStatsFrame, WordStatsHead } from "./WordStatsParts";
+import { WordStatsFrame, WordStatsHead } from "./WordStatsParts";
 import { CompareChips, RangeSwitch } from "./WordStatsSwitches";
 
-import s from "./wordStatsPage.module.css";
+import s from "@fluency-arcade/web-ui/features/wordbook/wordStatsPage.module.css";
 
 /**
  * A word stats page's card (round 72 v2, B · Speed lanes): the word and its

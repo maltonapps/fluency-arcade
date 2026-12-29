@@ -58,7 +58,11 @@ function FirstScreen() {
 
   // packId is null only on the language step; checked again for its type.
   if (screen === "language" || packId == null) {
-    return <LanguageStep />;
+    return (
+      <WideScreen frame="menu">
+        <LanguageStep />
+      </WideScreen>
+    );
   }
 
   if (screen === "loading") {
@@ -72,6 +76,8 @@ function FirstScreen() {
       </Suspense>
     </WideScreen>
   ) : (
-    <Hub packId={packId} />
+    <WideScreen frame="menu">
+      <Hub packId={packId} />
+    </WideScreen>
   );
 }

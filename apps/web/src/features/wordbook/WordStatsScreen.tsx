@@ -4,7 +4,7 @@ import { AreaScreen } from "../hub/AreaScreen";
 import { AccountGate } from "./AccountGate";
 import { WordStatsSkeleton } from "./WordStatsSkeleton";
 
-import w from "./wordbook.module.css";
+import w from "@fluency-arcade/web-ui/features/wordbook/wordbook.module.css";
 
 /**
  * `/wordbook/words/[itemId]`: a word stats page (#647) under the shared top

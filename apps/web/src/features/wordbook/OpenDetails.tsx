@@ -3,7 +3,7 @@ import type { ComponentProps } from "react";
 
 import { wordStatsQuery } from "@/features/wordbook/wordStats";
 
-import { Details } from "./Details";
+import { Details } from "@fluency-arcade/web-ui/features/wordbook/Details.tsx";
 
 /**
  * An opened row's stats: the round log's part comes from the word stats

@@ -408,7 +408,7 @@ export const ko = {
     needsSound: "소리 필요",
     best: "최고",
     bestUnit: "WPM",
-    keys: "<k>1–7</k> 게임 열기 · <k>← → ↑ ↓</k> 이동 · <k>ENTER</k> 열기.",
+    keys: "<k>1–{n}</k> 게임 열기 · <k>← → ↑ ↓</k> 이동 · <k>ENTER</k> 열기.",
   },
   readyChips: {
     label: "설정",

@@ -2,7 +2,7 @@
 
 import { type ComponentProps, useRef } from "react";
 
-import { useArrowFocus } from "@/lib/useArrowFocus";
+import { useArrowFocus } from "@fluency-arcade/web-ui/lib/useArrowFocus.ts";
 
 /** A `<nav>` whose links and buttons the arrow keys move between (`useArrowFocus`). */
 export function ArrowNav(props: ComponentProps<"nav">) {

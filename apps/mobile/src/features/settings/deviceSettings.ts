@@ -1,9 +1,5 @@
 import { SETTING_KEYS } from "@fluency-arcade/core/config/game";
 import { gameSettingKey } from "@fluency-arcade/core/features/arcade/arcadeGames";
-import {
-  type LessonsDone,
-  lessonsDoneKey,
-} from "@fluency-arcade/core/features/lessons/lessonsDone";
 import { studyTopicKey } from "@fluency-arcade/core/features/study/studyBoard";
 import type { Difficulty } from "@fluency-arcade/core/game/types";
 import { listPacks } from "@fluency-arcade/core/packs/index";
@@ -92,16 +88,15 @@ const NOTHING: StoredStrings = {
     "road-signs": null,
   },
   studyTopic: {},
-  lessonsDone: {},
 };
 
-/** Every pack's id, whose study TOPIC and word lessons done are read as the app opens. */
+/** Every pack's id, whose study TOPIC is read as the app opens. */
 const PACK_IDS = listPacks().map((p) => p.id);
 
 /** The remembered settings, read once as the app opens. */
 export async function readSettings(): Promise<StoredSettings> {
   try {
-    const [values, own, studyTopics, lessons] = await Promise.all([
+    const [values, own, studyTopics] = await Promise.all([
       Promise.all(NAMES.map((name) => AsyncStorage.getItem(KEYS[name]))),
       Promise.all(
         APP_ARCADE_GAMES.map((game) =>
@@ -111,15 +106,11 @@ export async function readSettings(): Promise<StoredSettings> {
       Promise.all(
         PACK_IDS.map((id) => AsyncStorage.getItem(studyTopicKey(id))),
       ),
-      Promise.all(
-        PACK_IDS.map((id) => AsyncStorage.getItem(lessonsDoneKey(id))),
-      ),
     ]);
     const stored = {
       ...NOTHING,
       ownDifficulty: { ...NOTHING.ownDifficulty },
       studyTopic: { ...NOTHING.studyTopic },
-      lessonsDone: { ...NOTHING.lessonsDone },
     };
 
     NAMES.forEach((name, i) => {
@@ -130,7 +121,6 @@ export async function readSettings(): Promise<StoredSettings> {
     });
     PACK_IDS.forEach((id, i) => {
       stored.studyTopic[id] = studyTopics[i] ?? null;
-      stored.lessonsDone[id] = lessons[i] ?? null;
     });
 
     return parseSettings(stored);
@@ -159,14 +149,6 @@ export async function saveStudyTopic(
   topic: Topic | "all",
 ): Promise<void> {
   await save(studyTopicKey(packId), topic);
-}
-
-/** Remembers a pack's word lessons done on the device (#1342). */
-export async function saveLessonsDone(
-  packId: string,
-  done: LessonsDone,
-): Promise<void> {
-  await save(lessonsDoneKey(packId), JSON.stringify(done));
 }
 
 async function save(key: string, value: string) {

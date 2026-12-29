@@ -1,3 +1,5 @@
+import type { ViewStyle } from "react-native";
+
 /**
  * The mobile app's theme. Every value is copied from the web app, so the two
  * look alike; change them together.
@@ -36,9 +38,12 @@ export const colors = {
   strip: "#efe6f2",
   /** A language tile that isn't picked. */
   tile: "#332c4e",
+  /** The same tile, a hub card and the bar's buttons under a browser's mouse. */
+  tileHover: "#3b335a",
   /** An ARCADE tile's edge, its chip's and its badge's, and the tile's shadow (`arcade.module.css`). */
   tileEdge: "#5a4f78",
   tileShadow: "#1b1630",
+  tileShadowHover: "#b8941b",
   /** A lesson square still to do and a script lesson tile's letter squares (`lessons.module.css`). */
   squareFaint: "rgba(214, 201, 221, 0.22)",
   /** The dark grid's lines over the screen colour. */
@@ -112,6 +117,13 @@ export const GRID_CELL = 16;
 /** An unblurred offset shadow, the pixel style's only shadow. */
 export const pixelShadow = (offset: number, color: string = colors.shadow) =>
   `${offset}px ${offset}px 0 ${color}`;
+
+/** A desktop control's `pixelShadow`, which the focus corners keep clear of (`web.css`). */
+export const wideShadow = (offset: number, color: string = colors.shadow) =>
+  ({
+    boxShadow: pixelShadow(offset, color),
+    "--focus-shadow": `${offset}px`,
+  }) as ViewStyle;
 
 /**
  * The arcade ready layer's insets from the board's edges (#881, the web's

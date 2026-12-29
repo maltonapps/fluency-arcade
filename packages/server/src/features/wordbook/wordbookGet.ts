@@ -1,6 +1,7 @@
+import { withoutTimes } from "@fluency-arcade/core/features/wordbook/withoutTimes";
 import type { AppWordbook } from "@fluency-arcade/core/features/wordbook/wordbook";
 
-import { lockBoards, withoutTimes } from "../premium/lockedStats.ts";
+import { lockBoards } from "../premium/lockedStats.ts";
 
 /** The app keeps the Wordbook with TanStack Query; no other cache may keep an account's words. */
 const PRIVATE = { "Cache-Control": "private, no-store" };

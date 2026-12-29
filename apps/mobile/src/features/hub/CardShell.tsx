@@ -8,6 +8,7 @@ import {
   type ViewStyle,
 } from "react-native";
 
+import { useWide } from "@/lib/WideScreen";
 import { colors, fonts } from "@/theme/theme";
 
 /** What a hub card is, whichever its size. */
@@ -34,13 +35,17 @@ export function CardShell({
   still = false,
   onPress,
   style,
+  hover = colors.tileHover,
   children,
 }: Pick<CardProps, "badge" | "edge" | "dim" | "still" | "onPress"> & {
   /** What the card is read out as, before its badge. */
   label: string;
   style: StyleProp<ViewStyle>;
+  /** Its colour under a browser's mouse. */
+  hover?: string;
   children: ReactNode;
 }) {
+  const wide = useWide() !== null;
   const read = badge ? `${label}. ${badge}` : label;
   const parts = (
     <>
@@ -49,6 +54,7 @@ export function CardShell({
         <Text
           style={[
             styles.badge,
+            wide && styles.wideBadge,
             { borderColor: edge, color: dim ? colors.line : colors.accent },
           ]}
         >
@@ -76,7 +82,11 @@ export function CardShell({
       accessibilityRole="button"
       accessibilityLabel={read}
       onPress={onPress}
-      style={({ pressed }) => [style, pressed && styles.pressed]}
+      style={({ pressed, hovered }) => [
+        style,
+        wide && hovered && { backgroundColor: hover },
+        pressed && styles.pressed,
+      ]}
     >
       {parts}
     </Pressable>
@@ -98,5 +108,12 @@ const styles = StyleSheet.create({
     letterSpacing: 2,
     backgroundColor: colors.night,
     borderWidth: 3,
+  },
+  wideBadge: {
+    right: -14,
+    zIndex: 1,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    fontSize: 14,
   },
 });

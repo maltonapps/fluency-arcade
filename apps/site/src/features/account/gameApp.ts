@@ -1,4 +1,5 @@
-/** Where the signed-in pages lead in the game app: its accounts, its premium screen and its rounds. */
+/** Where the signed-in pages lead in the game app: its accounts, its premium screen, its rounds and its lessons. */
+import type { practiseLink } from "@fluency-arcade/core/features/wordbook/practise";
 import type { WeakWayKind } from "@fluency-arcade/core/features/wordbook/weakWay";
 
 import type { Practice } from "@fluency-arcade/web-ui/features/progress-page/progressSite.ts";
@@ -26,6 +27,24 @@ export const accountUrl = (app: GameApp, page: "signIn" | "account") =>
   screenUrl(app, page === "signIn" ? "/sign-in" : "/account");
 
 export const premiumUrl = (app: GameApp) => screenUrl(app, "/premium");
+
+/** Its first screen, where BACK leads from a page with nothing before it. */
+export const homeUrl = (app: GameApp) => screenUrl(app, "/");
+
+export const arcadeUrl = (app: GameApp) => screenUrl(app, "/arcade");
+
+export const lessonsUrl = (app: GameApp) => screenUrl(app, "/study/lessons");
+
+/** The Wordbook's PRACTISE: study mode on the deck, with the DIRECTION it hands over (`useAskedChoices` in the game app). */
+export const practiseUrl = (
+  app: GameApp,
+  { deck, handOff }: ReturnType<typeof practiseLink>,
+) =>
+  screenUrl(app, "/study/session", {
+    deck,
+    ...(handOff && { both: handOff.both }),
+    ...(handOff?.direction && { direction: handOff.direction }),
+  });
 
 /** The game app's screen for each weak way, with the setting that practises it. */
 const WAYS: Record<WeakWayKind, [string, Record<string, string>?]> = {

@@ -1,6 +1,6 @@
 import { shownPackId } from "@fluency-arcade/core/features/language/packCookie";
+import { withoutTimes } from "@fluency-arcade/core/features/wordbook/withoutTimes";
 import { isFiltering } from "@fluency-arcade/core/features/wordbook/wordbookFilter";
-import { withoutTimes } from "@fluency-arcade/server/features/premium/lockedStats";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
@@ -9,13 +9,14 @@ import { InScreen } from "@/components/InScreen";
 import { AreaFallback } from "@/components/ScreenFallbacks";
 import { readChosenPack } from "@/features/language/server/chosenPack";
 import { Book } from "@/features/wordbook/Book";
-import { BookSkeleton } from "@/features/wordbook/BookSkeleton";
 import {
   loadWordbookBoards,
   loadWordbookGroups,
 } from "@/features/wordbook/server/wordbookPage";
 import { WordbookScreen } from "@/features/wordbook/WordbookScreen";
-import { readWordbookUrl } from "@/features/wordbook/wordbookUrl";
+import { WordbookSkeleton } from "@/features/wordbook/WordbookSkeleton";
+
+import { readWordbookUrl } from "@fluency-arcade/web-ui/features/wordbook/wordbookUrl.ts";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations();
@@ -41,7 +42,7 @@ export default function WordbookPage({
     <Suspense
       fallback={
         <AreaFallback screen="wordbook">
-          <BookSkeleton shell />
+          <WordbookSkeleton shell />
         </AreaFallback>
       }
     >

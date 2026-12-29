@@ -2,7 +2,8 @@ import { packTiers } from "@fluency-arcade/core/features/wordbook/wordbookFilter
 import { offeredTopics } from "@fluency-arcade/core/game/minigames/shared/topicWords";
 
 import { usePackContent } from "@/features/language/usePackContent";
-import { wordbookHref } from "@/features/wordbook/wordbookUrl";
+
+import { wordbookHref } from "@fluency-arcade/web-ui/features/wordbook/wordbookUrl.ts";
 
 import { useWordbookMemory } from "./useWordbookMemory";
 

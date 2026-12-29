@@ -14,11 +14,13 @@ import { InterfaceText } from "@/i18n/InterfaceText";
 import { goBack } from "@/lib/goBack";
 import { useInFlight } from "@/lib/useInFlight";
 import { useScreenSize } from "@/lib/useScreenSize";
+import { useWide } from "@/lib/WideScreen";
 import { colors, fonts } from "@/theme/theme";
 
 import { LogoRise } from "./LogoRise";
 import { LIFT, PackTile } from "./PackTile";
 import { usePlayerLang } from "./usePlayerLang";
+import { WideStep } from "./WideStep";
 
 const COLUMNS = 3;
 const GAP = 12;
@@ -32,7 +34,7 @@ const SIDES = 32;
  * tile per course for the player language, in its words whatever the
  * chosen course's language (ADR 0037); one course is one tile, centred.
  * A signed-in player changes that language here with I SPEAK, in the
- * corner opposite BACK (#1219).
+ * corner opposite BACK (#1219). On a desktop its middle is `WideStep`.
  */
 export function LanguageStep({ withBack = false }: { withBack?: boolean }) {
   const lang = usePlayerLang();
@@ -47,13 +49,100 @@ export function LanguageStep({ withBack = false }: { withBack?: boolean }) {
   );
 }
 
+/** BACK and I SPEAK: a row over a phone's step, and a desktop page's top corners. */
+function Corners({
+  withBack,
+  signedIn,
+}: {
+  withBack: boolean;
+  signedIn: boolean;
+}) {
+  const router = useRouter();
+  const wide = useWide();
+
+  return (
+    <View
+      style={[
+        styles.top,
+        wide && [
+          styles.wideTop,
+          {
+            top: wide.frame.paddingTop,
+            left: wide.frame.paddingHorizontal,
+            right: wide.frame.paddingHorizontal,
+          },
+        ],
+      ]}
+    >
+      {withBack && (
+        <PageBack onPress={() => goBack(router, "/")} style={styles.back} />
+      )}
+      {signedIn && <PlayerLangButton style={styles.playerLang} />}
+    </View>
+  );
+}
+
+/** A phone's step: its tiles scroll where it is too short for them, CONTINUE always whole under them; one centred group where it all fits. */
+function PhoneStep({
+  courses,
+  value,
+  onPick,
+  onContinue,
+}: {
+  courses: string[];
+  value: string | undefined;
+  onPick: (id: string) => void;
+  onContinue: () => void;
+}) {
+  const t = useTranslations();
+  const { width } = useScreenSize();
+  const tileWidth = Math.floor(
+    (width - SIDES - LIFT - GAP * (COLUMNS - 1)) / COLUMNS,
+  );
+
+  return (
+    <View style={styles.step}>
+      <ScrollView
+        alwaysBounceVertical={false}
+        style={styles.scroll}
+        contentContainerStyle={styles.choices}
+      >
+        <LogoRise />
+        <Text accessibilityRole="header" style={styles.title}>
+          {t("nav.languageHeading")}
+        </Text>
+        <View
+          accessibilityRole="radiogroup"
+          accessibilityLabel={t("nav.languagesLabel")}
+          style={styles.tiles}
+        >
+          {courses.map((id) => (
+            <PackTile
+              key={id}
+              id={id}
+              width={tileWidth}
+              on={id === value}
+              onPick={onPick}
+            />
+          ))}
+        </View>
+      </ScrollView>
+      <PixelButton
+        label={t("nav.continue")}
+        disabled={value == null}
+        onPress={onContinue}
+        style={styles.continue}
+      />
+    </View>
+  );
+}
+
 /**
  * The step's screen: the chosen course picked at first if it is one of
  * `courses`, else the first; CONTINUE remembers the picked pack on the
  * device and opens the hub, or sign-in for a signed-out player.
  */
 function Step({ withBack, courses }: { withBack: boolean; courses: string[] }) {
-  const t = useTranslations();
   const router = useRouter();
   const { packId, choosePack } = useSettings();
   const signedIn = authClient.useSession().data != null;
@@ -66,9 +155,8 @@ function Step({ withBack, courses }: { withBack: boolean; courses: string[] }) {
     kept ??
     (packId != null && courses.includes(packId) ? packId : courses.at(0));
   const { width } = useScreenSize();
-  const tileWidth = Math.floor(
-    (width - SIDES - LIFT - GAP * (COLUMNS - 1)) / COLUMNS,
-  );
+  const wide = useWide();
+  const corners = withBack || signedIn;
 
   // One push a press: a double tap would open sign-in twice.
   const opening = useInFlight<true>();
@@ -92,54 +180,32 @@ function Step({ withBack, courses }: { withBack: boolean; courses: string[] }) {
 
   return (
     <Screen>
-      {(withBack || signedIn) && (
-        <View style={styles.top}>
-          {withBack && (
-            <PageBack onPress={() => goBack(router, "/")} style={styles.back} />
-          )}
-          {signedIn && <PlayerLangButton style={styles.playerLang} />}
-        </View>
-      )}
-      {/* The tiles scroll on a phone too short for them, CONTINUE always whole under them; one centred group where it all fits. */}
-      <View style={styles.step}>
-        <ScrollView
-          alwaysBounceVertical={false}
-          style={styles.scroll}
-          contentContainerStyle={styles.choices}
-        >
-          <LogoRise />
-          <Text accessibilityRole="header" style={styles.title}>
-            {t("nav.languageHeading")}
-          </Text>
-          <View
-            accessibilityRole="radiogroup"
-            accessibilityLabel={t("nav.languagesLabel")}
-            style={styles.tiles}
-          >
-            {courses.map((id) => (
-              <PackTile
-                key={id}
-                id={id}
-                width={tileWidth}
-                on={id === value}
-                onPick={setPicked}
-              />
-            ))}
-          </View>
-        </ScrollView>
-        <PixelButton
-          label={t("nav.continue")}
-          disabled={value == null}
-          onPress={go}
-          style={styles.continue}
+      {corners && <Corners withBack={withBack} signedIn={signedIn} />}
+      {wide ? (
+        <WideStep
+          wide={wide}
+          courses={courses}
+          value={value}
+          underCorners={corners && width < 700}
+          onPick={setPicked}
+          onContinue={go}
         />
-      </View>
+      ) : (
+        <PhoneStep
+          courses={courses}
+          value={value}
+          onPick={setPicked}
+          onContinue={go}
+        />
+      )}
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
   top: { flexDirection: "row" },
+  // In the corners of a desktop page, over the step.
+  wideTop: { position: "absolute", zIndex: 1, pointerEvents: "box-none" },
   back: { paddingHorizontal: 12 },
   playerLang: { marginStart: "auto" },
   step: { flex: 1, alignItems: "center", justifyContent: "center" },

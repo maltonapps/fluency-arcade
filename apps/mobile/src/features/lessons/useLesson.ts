@@ -16,10 +16,11 @@ import { useQueryClient } from "@tanstack/react-query";
 import { randomUUID } from "expo-crypto";
 import { useEffect, useReducer, useRef } from "react";
 
-import { useSettings } from "@/features/settings/SettingsProvider";
+import { authClient } from "@/features/account/authClient";
 import { useDeviceVoices } from "@/game/minigames/listening/useDeviceVoices";
 import { sayLine, stopSpeech } from "@/game/minigames/listening/useSpokenWord";
 
+import { deviceLessons } from "./deviceLessons";
 import { saveLesson } from "./saveLesson";
 
 const NOTHING = () => {};
@@ -27,8 +28,8 @@ const NOTHING = () => {};
 /**
  * One word lesson's state from MEET 5 WORDS, as the web's `useLesson`
  * (#1299), and the beat after a drill pick: right or wrong shows, then the
- * next round. The pick that ends the drill counts the lesson as done on this
- * device and sends its rounds to the account's word history. On a round that
+ * next round. The pick that ends the drill counts the lesson as done and sends
+ * the account the lesson and its rounds, for its word history. On a round that
  * picks a word, the word is said once picked, where the device has a voice
  * for the language. Leaving the screen keeps nothing. Suspends until the
  * device's voices are known.
@@ -42,7 +43,7 @@ export function useLesson(
   const packId = pack.meta.id;
   const { code, voices } = pack.meta.target;
   const voice = voiceFor(useDeviceVoices(), code, voices ?? []);
-  const { finishLesson } = useSettings();
+  const account = authClient.useSession().data?.user.id;
   const queryClient = useQueryClient();
   const [state, dispatch] = useReducer(
     (s: LessonState, a: LessonAction) => wordLesson(words, s, a),
@@ -86,7 +87,9 @@ export function useLesson(
     if (isFinished(after)) {
       const record = lessonRecordOf(duelId.current, packId, after);
 
-      finishLesson(packId, topic, n);
+      if (account != null) {
+        void deviceLessons.finish(queryClient, { account, packId, topic, n });
+      }
 
       if (record) {
         void saveLesson(queryClient, record, state.startedAt);
