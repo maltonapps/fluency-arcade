@@ -71,7 +71,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-pen-tile]:not(:disabled) {
+  [data-pen-tile]:focus-visible:not(:disabled),
+  [data-pen-tile]:hover:not(:disabled) {
     transform: none;
   }
 }
