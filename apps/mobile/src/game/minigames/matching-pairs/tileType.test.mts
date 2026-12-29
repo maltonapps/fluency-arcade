@@ -44,12 +44,11 @@ describe("tileFont", () => {
     }
   });
 
-  it("leaves the height a reading's lines take", () => {
+  it("leaves the height of each line a reading takes", () => {
     const text = "to look for a word";
+    const oneLine = tileFont({ text, reading: "か" }, 320);
 
-    assert.ok(
-      tileFont({ text, reading: "ちゅうしゃじょう" }, 320) <
-        tileFont({ text }, 320),
-    );
+    assert.ok(oneLine < tileFont({ text }, 320));
+    assert.ok(tileFont({ text, reading: "ちゅうしゃじょう" }, 320) < oneLine);
   });
 });
