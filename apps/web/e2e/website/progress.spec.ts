@@ -10,6 +10,7 @@ import { test } from "../fixtures/premium";
 import { PLAYER_NAME, test as signedIn } from "../fixtures/signedIn";
 import { escapeRegExp, t } from "../fixtures/text";
 import {
+  expectHeldWhileLoading,
   expectOwnPages,
   expectSignInPanel,
   failRead,
@@ -93,7 +94,7 @@ test("a signed-in player's page switches window and breakdown in its address wit
       .first(),
   ).toBeVisible();
 
-  await windowLink(page, "3m").click();
+  await expectHeldWhileLoading(page, windowLink(page, "3m"));
   await expect(page).toHaveURL(
     `/wordbook/progress?window=3m&by=difficulty&course=${PACK}`,
   );

@@ -12,7 +12,12 @@ import { right, seedHistory, WORDS } from "../fixtures/history";
 import { expectHydrated } from "../fixtures/hydration";
 import { signInNewPlayer, test } from "../fixtures/signedIn";
 import { t } from "../fixtures/text";
-import { expectSignInPanel, failRead, GAME_APP } from "./site";
+import {
+  expectHeldWhileLoading,
+  expectSignInPanel,
+  failRead,
+  GAME_APP,
+} from "./site";
 
 /**
  * The new website's gallery (#1550): today's page, whose parts have their own
@@ -73,7 +78,7 @@ test("GALLERY draws in the pixels new since the last visit, a picture opens big,
   const link = page.getByRole("link", { name: en.gallery.title, exact: true });
 
   await expectHydrated(link);
-  await link.click();
+  await expectHeldWhileLoading(page, link);
   await expect(page).toHaveURL(PATH);
 
   const picture = page.getByRole("button", { name: await pictureName(5) });

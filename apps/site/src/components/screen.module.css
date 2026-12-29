@@ -82,6 +82,23 @@
   }
 }
 
+/* A page whose next one is still loading, in the look of the Wordbook's
+   loading list, and the line that says so to a screen reader. Both wait a
+   moment, so a fast answer shows neither. */
+.waiting {
+  opacity: 0.5;
+  transition: opacity 0s 300ms;
+}
+
+.waitingHidden {
+  visibility: hidden;
+}
+
+.waitingShown {
+  visibility: visible;
+  transition: visibility 0s 300ms;
+}
+
 /* ---------- Top bar ---------- */
 
 /* BACK and an area's title strip, or the brand, on the left; the corner
