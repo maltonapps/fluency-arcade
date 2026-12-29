@@ -18,8 +18,9 @@ import {
   trainingStep,
 } from "@/features/training/trainingSteps";
 import { useTrainingRun } from "@/features/training/useTrainingRun";
+import { useWide, WideScreen } from "@/lib/WideScreen";
 
-/** Daily training in the chosen language (#1463, round 80; the web's `/training`). */
+/** Daily training in the chosen language (#1463, round 80; the web's `/training`). In a browser it is laid out for a desktop: a menu page around its sets, each a duel. */
 export default function Training() {
   const { packId } = useSettings();
 
@@ -29,9 +30,11 @@ export default function Training() {
   }
 
   return (
-    <Suspense fallback={<TrainingWaiting />}>
-      <TrainingGate packId={packId} />
-    </Suspense>
+    <WideScreen frame="menu">
+      <Suspense fallback={<TrainingWaiting />}>
+        <TrainingGate packId={packId} />
+      </Suspense>
+    </WideScreen>
   );
 }
 
@@ -47,7 +50,7 @@ function TrainingGate({ packId }: { packId: string }) {
   return data ? <TrainingRun pack={pack} view={data} /> : <TrainingWaiting />;
 }
 
-/** The start screen, the sets one after another with no menu between them, and the end. The swipe back is off while a set is played, as in every game. */
+/** The start screen, the sets one after another with no menu between them, and the end. The swipe back is off while a set is played, as in every game. BACK from a set opens the start screen on a phone, and the hub on a desktop, as on the website. */
 function TrainingRun({
   pack,
   view,
@@ -56,16 +59,18 @@ function TrainingRun({
   view: AppTrainingView;
 }) {
   const router = useRouter();
+  const wide = useWide() !== null;
   const { run, wordLevel, busy, failed, start, finish, leave } = useTrainingRun(
     pack.meta.id,
   );
   const step = trainingStep(view, run, wordLevel);
+  const toHub = () => router.dismissTo("/");
 
   if (step.step === "set") {
     const { day, set } = step;
 
     return (
-      <>
+      <WideScreen frame="duel">
         <Stack.Screen options={{ gestureEnabled: false }} />
         <TrainingGame
           key={set.place}
@@ -73,9 +78,15 @@ function TrainingRun({
           day={day}
           set={set}
           onDone={(right) => finish(set.place, right)}
-          onLeave={leave}
+          onLeave={() => {
+            leave();
+
+            if (wide) {
+              toHub();
+            }
+          }}
         />
-      </>
+      </WideScreen>
     );
   }
 
@@ -83,11 +94,7 @@ function TrainingRun({
     <TrainingScreen>
       <Stack.Screen options={{ gestureEnabled: true }} />
       {step.step === "end" ? (
-        <TrainingEnd
-          pack={pack}
-          sets={step.sets}
-          onMenu={() => router.dismissTo("/")}
-        />
+        <TrainingEnd pack={pack} sets={step.sets} onMenu={toHub} />
       ) : (
         <TrainingStart
           pack={pack}

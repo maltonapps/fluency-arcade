@@ -1,12 +1,14 @@
-import type { ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 import { StyleSheet, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { AreaHeader } from "@/components/AreaHeader";
 import { Loading } from "@/components/Loading";
 import { Screen } from "@/components/Screen";
+import { PixelButton } from "@/components/ui/PixelButton";
 import { useScreenSize } from "@/lib/useScreenSize";
-import { colors, TABLET_WIDTH } from "@/theme/theme";
+import { useWide } from "@/lib/WideScreen";
+import { colors, pixelShadow, TABLET_WIDTH } from "@/theme/theme";
 
 /** The training's screen around its sets: BACK to the hub, the TRAINING strip and the sound button, over its start or its end. */
 export function TrainingScreen({ children }: { children: ReactNode }) {
@@ -36,6 +38,41 @@ export function useTrainingLayout(): "phone" | "tablet" | "wide" {
   return width < TABLET_WIDTH ? "phone" : width > height ? "wide" : "tablet";
 }
 
+/** The cards' and the end's shadow, one size at every step on a desktop. */
+const DROP = 8;
+
+/** The start's and the end's desktop sizes, the website's (`training.module.css`); null on a phone's or a tablet's layout. */
+export function useWideTraining() {
+  const wide = useWide();
+  const across = useTrainingLayout() === "wide" ? 4 : 2;
+
+  if (!wide) {
+    return null;
+  }
+
+  /** One card of the row. */
+  const card = (wide.inside - DROP / wide.s - (across - 1) * CARD_GAP) / across;
+
+  return {
+    /** The room for the shadow, on the right of what has one. */
+    drop: DROP / wide.s,
+    page: [widePage.page, !wide.upright && widePage.middle],
+    shadow: { boxShadow: pixelShadow(DROP / wide.s) },
+    /** A yellow button, whose height isn't multiplied by the step. */
+    go: { minHeight: 48 / wide.s, paddingVertical: 0 },
+    card,
+  };
+}
+
+/** The room between two cards on a desktop. */
+export const CARD_GAP = 18;
+
+const widePage = StyleSheet.create({
+  page: { gap: 26, paddingTop: 0 },
+  // Sideways, no taller than the boards, in the middle of the page.
+  middle: { width: "100%", maxHeight: 468, marginVertical: "auto" },
+});
+
 /** The start's and the end's shared parts: the page, and the foot with its one yellow button. */
 export const page = StyleSheet.create({
   page: { flex: 1, gap: 14, paddingTop: 16 },
@@ -59,7 +96,47 @@ export const page = StyleSheet.create({
   goLabelTablet: { fontSize: 20 },
 });
 
+/** The foot's one yellow button. */
+export function GoButton({
+  ref,
+  label,
+  disabled,
+  onPress,
+}: Pick<
+  ComponentProps<typeof PixelButton>,
+  "ref" | "label" | "disabled" | "onPress"
+>) {
+  const wide = useWideTraining();
+  const phone = useTrainingLayout() === "phone";
+
+  return (
+    <PixelButton
+      ref={ref}
+      label={label}
+      disabled={disabled}
+      onPress={onPress}
+      style={[page.go, wide?.go]}
+      labelStyle={[page.goLabel, !phone && !wide && page.goLabelTablet]}
+    />
+  );
+}
+
 /** The foot under the cards or the end's board. */
 export function Foot({ children }: { children: ReactNode }) {
-  return <View style={page.foot}>{children}</View>;
+  const wide = useWideTraining();
+
+  return (
+    <View
+      style={[
+        page.foot,
+        wide && {
+          minHeight: wide.go.minHeight,
+          paddingRight: wide.drop,
+          paddingBottom: 0,
+        },
+      ]}
+    >
+      {children}
+    </View>
+  );
 }
