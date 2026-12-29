@@ -7,15 +7,13 @@ import {
   paintedCells,
   wordStates,
 } from "@fluency-arcade/core/features/gallery/paintedCells";
-import Link from "next/link";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "use-intl";
 
-import { Dialog } from "@fluency-arcade/web-ui/components/ui/Dialog.tsx";
+import { Dialog } from "../../components/ui/Dialog.tsx";
+import type { GallerySite } from "./gallerySite.ts";
+import { Picture } from "./Picture.tsx";
 
-import { Picture } from "./Picture";
-
-import m from "@fluency-arcade/web-ui/features/wordbook/parts.module.css";
-
+import m from "../wordbook/parts.module.css";
 import g from "./gallery.module.css";
 
 /**
@@ -24,10 +22,12 @@ import g from "./gallery.module.css";
  * on the topic. Nothing draws in here: the frame behind it has shown what is new.
  */
 export function PictureDialog({
+  site,
   at,
   name,
   onClose,
 }: {
+  site: GallerySite;
   at: GalleryTopic;
   /** The topic's name, the dialog's title. */
   name: string;
@@ -55,15 +55,15 @@ export function PictureDialog({
             </li>
           ))}
         </ul>
-        <Link
-          href={`/study/session?topic=${at.topic}`}
+        <site.Link
+          href={site.studyHref(at.topic)}
           aria-label={t("wordbook.focus.weakTopicStudyAria", {
             name: name.toLowerCase(),
           })}
           className={`${m.gold} ${g.study}`}
         >
           {t("study.study")}
-        </Link>
+        </site.Link>
       </div>
     </Dialog>
   );

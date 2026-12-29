@@ -14,7 +14,7 @@ export function PageError({
   /** The document's title. */
   pageTitle: string;
   title: string;
-  area?: "stats" | "account";
+  area?: "stats" | "gallery" | "account";
   back: string;
   /** The page's `<main>`. */
   className: string;

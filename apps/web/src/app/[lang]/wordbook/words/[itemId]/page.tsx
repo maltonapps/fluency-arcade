@@ -15,12 +15,13 @@ import { InScreen } from "@/components/InScreen";
 import { AreaFallback } from "@/components/ScreenFallbacks";
 import { readChosenPack } from "@/features/language/server/chosenPack";
 import { loadStatsLock } from "@/features/premium/server/data/statsLockPage";
+import { SwitchLink } from "@/features/progress-page/SwitchLink";
 import { PageFailed } from "@/features/wordbook/PageFailed";
 import { loadWordStats } from "@/features/wordbook/server/data/wordStatsPage";
-import { WordStatsCard } from "@/features/wordbook/WordStatsCard";
 import { WordStatsScreen } from "@/features/wordbook/WordStatsScreen";
 import { WordStatsSkeleton } from "@/features/wordbook/WordStatsSkeleton";
 
+import { WordStatsCard } from "@fluency-arcade/web-ui/features/wordbook/WordStatsCard.tsx";
 import {
   listBack,
   readItemId,
@@ -124,6 +125,7 @@ async function Page({
 
   return (
     <WordStatsCard
+      site={{ t: await getTranslations(), SwitchLink }}
       pack={getPackShell(packId)}
       item={item}
       stats={stats}

@@ -276,7 +276,7 @@ It puts the version before back; name a version (`wrangler versions list --env s
 
 ### New website
 
-`apps/site` replaces the web app's public pages when the move off Next.js is done (#1516, ADR 0044). It has the Learn pages, the Privacy Policy, the Terms of Service, the Credits, sign-in, the account page and the signed-in player's Wordbook and Progress page so far.
+`apps/site` replaces the web app's public pages when the move off Next.js is done (#1516, ADR 0044). It has the Learn pages, the Privacy Policy, the Terms of Service, the Credits, sign-in, the account page and the signed-in player's Wordbook (with its word stats pages, gallery and Anki export) and Progress page so far.
 
 ```bash
 cp -n apps/site/.env.example apps/site/.env.local

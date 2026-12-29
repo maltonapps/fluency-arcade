@@ -1,21 +1,18 @@
-"use client";
-
 import {
   langText,
   mainMeaning,
   targetText,
 } from "@fluency-arcade/core/game/types";
 import type { Item, PackShell } from "@fluency-arcade/core/packs/types";
-import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
-import { LangSpan } from "@fluency-arcade/web-ui/components/LangSpan.tsx";
-import { LabelTag } from "@fluency-arcade/web-ui/features/wordbook/LabelTag.tsx";
-import { LastSeen } from "@fluency-arcade/web-ui/features/wordbook/PlayerDay.tsx";
+import { LangSpan } from "../../components/LangSpan.tsx";
+import type { Translator } from "../../i18n/translator.ts";
+import { LabelTag } from "./LabelTag.tsx";
+import { LastSeen } from "./PlayerDay.tsx";
+import type { WordPageStats } from "./wordStatsSite.ts";
 
-import type { WordStatsData } from "./server/data/wordStatsPage";
-
-import s from "@fluency-arcade/web-ui/features/wordbook/wordStatsPage.module.css";
+import s from "./wordStatsPage.module.css";
 
 /**
  * Targets this long or longer (phrases, a grammar item's forms) are set a
@@ -49,15 +46,16 @@ export function WordStatsFrame({
  * then its all-time counts and the day it was last answered.
  */
 export function WordStatsHead({
+  t,
   pack,
   item,
   stats,
 }: {
+  t: Translator;
   pack: PackShell;
   item: Item;
-  stats: WordStatsData;
+  stats: WordPageStats;
 }) {
-  const t = useTranslations();
   const meaning = mainMeaning(item);
 
   return (
@@ -75,7 +73,7 @@ export function WordStatsHead({
         <span className={s.meaning} title={meaning}>
           <LangSpan t={langText(pack.meta.base, meaning)} />
         </span>
-        <LabelTag label={stats.label} />
+        <LabelTag t={t} label={stats.label} />
       </div>
       <p className={s.score}>
         <span className={s.scorePart}>

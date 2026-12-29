@@ -3,9 +3,9 @@
 import { Tooltip as Radix } from "radix-ui";
 import type { ReactElement } from "react";
 
-import { usePortalContainer } from "@fluency-arcade/web-ui/components/ui/PortalRoot.tsx";
+import { usePortalContainer } from "./PortalRoot.tsx";
 
-import u from "@fluency-arcade/web-ui/components/ui/ui.module.css";
+import u from "./ui.module.css";
 
 /**
  * A short label shown under an icon button on hover and on keyboard focus.

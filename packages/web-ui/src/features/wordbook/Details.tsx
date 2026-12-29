@@ -201,7 +201,7 @@ function Lead({
 
   return (
     <div className={c.lead}>
-      <LabelTag label={entry.label.label} />
+      <LabelTag t={t} label={entry.label.label} />
       <span className={c.howWell}>{t("wordbook.card.howWell")}</span>
       <span className={`${c.hero} ${low ? c.low : ""}`}>
         {recall === null

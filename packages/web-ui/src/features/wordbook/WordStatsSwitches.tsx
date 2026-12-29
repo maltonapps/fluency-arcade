@@ -1,27 +1,20 @@
-"use client";
-
 import {
   SPEED_RANGES,
   type SpeedRange,
 } from "@fluency-arcade/core/features/wordbook/speedLanes";
-import Link from "next/link";
-import { useTranslations } from "next-intl";
 
-import {
-  gameClass,
-  GameMarker,
-} from "@fluency-arcade/web-ui/features/wordbook/GameMarker.tsx";
-import {
-  chipHref,
-  wordStatsHref,
-} from "@fluency-arcade/web-ui/features/wordbook/wordStatsPageUrl.ts";
+import type { Translator } from "../../i18n/translator.ts";
+import type { SiteLink } from "../progress-page/progressSite.ts";
+import { gameClass, GameMarker } from "./GameMarker.tsx";
+import { chipHref, wordStatsHref } from "./wordStatsPageUrl.ts";
+import type { WordStatsSite } from "./wordStatsSite.ts";
 
-import s from "@fluency-arcade/web-ui/features/wordbook/wordStatsPage.module.css";
-
-import d from "../duel/game.module.css";
+import u from "../../components/ui/ui.module.css";
+import s from "./wordStatsPage.module.css";
 
 /** Where the switch's links lead; left out in the skeleton, whose switch is inert. */
 type Place = {
+  Link: SiteLink;
   itemId: string;
   chosen: readonly string[];
   keys: readonly string[];
@@ -34,14 +27,14 @@ type Place = {
  * skeleton, before the URL is read, no range is on.
  */
 export function RangeSwitch({
+  t,
   range,
   place,
 }: {
+  t: Translator;
   range: SpeedRange | null;
   place?: Place;
 }) {
-  const t = useTranslations();
-
   return (
     <nav aria-label={t("wordStats.rangeLabel")} className={s.switch}>
       {SPEED_RANGES.map((r) => {
@@ -53,7 +46,7 @@ export function RangeSwitch({
             {text}
           </span>
         ) : (
-          <Link
+          <place.Link
             key={r}
             href={wordStatsHref(
               place.itemId,
@@ -62,12 +55,11 @@ export function RangeSwitch({
               place.keys,
               place.list,
             )}
-            scroll={false}
             aria-current={r === range ? "page" : undefined}
             className={className}
           >
             {text}
-          </Link>
+          </place.Link>
         );
       })}
     </nav>
@@ -80,19 +72,20 @@ export function RangeSwitch({
  * last game on has no link, so one always stays on.
  */
 export function CompareChips({
+  site: { t, SwitchLink },
   itemId,
   range,
   chosen,
   games,
   list,
 }: {
+  site: WordStatsSite;
   itemId: string;
   range: SpeedRange;
   chosen: readonly string[];
   games: { key: string; look: number; name: string }[];
   list: string;
 }) {
-  const t = useTranslations();
   const keys = games.map((g) => g.key);
 
   return (
@@ -105,7 +98,7 @@ export function CompareChips({
           <>
             <GameMarker look={g.look} className={s.chipMarker} />
             {g.name}
-            <span className={d.srOnly}>
+            <span className={u.srOnly}>
               {t(on ? "wordStats.chipOn" : "wordStats.chipOff")}
             </span>
           </>
@@ -114,9 +107,9 @@ export function CompareChips({
         return (
           <li key={g.key}>
             {href ? (
-              <Link href={href} scroll={false} className={className}>
+              <SwitchLink href={href} className={className}>
                 {inside}
-              </Link>
+              </SwitchLink>
             ) : (
               <span className={className}>{inside}</span>
             )}

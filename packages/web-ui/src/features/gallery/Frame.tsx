@@ -8,18 +8,16 @@ import {
   paintCutOffs,
   paintedCells,
 } from "@fluency-arcade/core/features/gallery/paintedCells";
-import Link from "next/link";
-import { useTranslations } from "next-intl";
 import { useState } from "react";
+import { useTranslations } from "use-intl";
 
-import { Button } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
+import { Button } from "../../components/ui/Button.tsx";
+import type { GallerySite } from "./gallerySite.ts";
+import { Picture } from "./Picture.tsx";
+import { PictureDialog } from "./PictureDialog.tsx";
 
-import { Picture } from "./Picture";
-import { PictureDialog } from "./PictureDialog";
-
-import m from "@fluency-arcade/web-ui/features/wordbook/parts.module.css";
-
-import styles from "../duel/game.module.css";
+import u from "../../components/ui/ui.module.css";
+import m from "../wordbook/parts.module.css";
 import g from "./gallery.module.css";
 
 /**
@@ -31,10 +29,12 @@ import g from "./gallery.module.css";
  * new pixels draw in when `draws`; otherwise they are only counted.
  */
 export function Frame({
+  site,
   at,
   seen,
   draws,
 }: {
+  site: GallerySite;
   at: GalleryTopic;
   seen: PaintCutOffs | null;
   draws: boolean;
@@ -79,19 +79,19 @@ export function Frame({
           : t("gallery.painted", { painted: at.painted, words: at.words })}
       </span>
       <span className={g.studyRow}>
-        <Link
-          href={`/study/session?topic=${at.topic}`}
+        <site.Link
+          href={site.studyHref(at.topic)}
           aria-label={t("wordbook.focus.weakTopicStudyAria", {
             name: name.toLowerCase(),
           })}
           className={`${m.gold} ${g.study}`}
         >
           {t("study.study")}
-        </Link>
+        </site.Link>
         {fresh > 0 && (
           <span className={g.plus}>
             <span aria-hidden="true">+{fresh}</span>
-            <span className={styles.srOnly}>
+            <span className={u.srOnly}>
               {t("gallery.freshAria", { n: fresh })}
             </span>
           </span>
@@ -99,6 +99,7 @@ export function Frame({
       </span>
       {open && (
         <PictureDialog
+          site={site}
           at={at}
           name={name}
           onClose={() => {

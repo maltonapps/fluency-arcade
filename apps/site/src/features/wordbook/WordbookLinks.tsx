@@ -9,14 +9,21 @@ import type { PractiseProps } from "@fluency-arcade/web-ui/features/wordbook/wor
 import { practiseUrl } from "../account/gameApp";
 import { useWordbookParts } from "./wordbookParts";
 
-/** A link to another page, or with a `#` to a group of this one, on this list or the other kind's. */
+export const GALLERY_PATH = "/wordbook/gallery";
+
+/**
+ * A link to another page, or with a `#` to a group of this one, on this list
+ * or the other kind's. The gallery opens without loading the document, as on
+ * today's site: only then are its pictures drawn by the browser, which draws
+ * in the pixels that are new.
+ */
 export function PageLink({
   href,
   ...props
 }: ComponentProps<"a"> & { href: string }) {
   const { search } = useLocation();
 
-  if (!href.includes("#")) {
+  if (!href.includes("#") && !href.startsWith(GALLERY_PATH)) {
     return (
       <a {...props} href={href}>
         {props.children}
