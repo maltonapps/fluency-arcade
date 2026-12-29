@@ -10,7 +10,7 @@ import { chip, chipName } from "../fixtures/chips";
 import { fastForwardTo, hearts } from "../fixtures/duel";
 import { PACK } from "../fixtures/guest";
 import { allGood, sentenceOf, tiles } from "../fixtures/redPen";
-import { answers, nextSign, readSign } from "../fixtures/roadSigns";
+import { answers, liveAnswer, nextSign, readSign } from "../fixtures/roadSigns";
 import { test } from "../fixtures/signedIn";
 import { smallestType, wordsInside } from "../fixtures/wordsInside";
 
@@ -169,6 +169,10 @@ test("Road signs by keyboard: a sign passes, the first answer has the focus, and
 
   await fastForwardTo(page, gameOver(page));
   await expect(start(page)).toBeFocused();
+  // BACK leaves game over for the ready screen, then the game.
+  await page.keyboard.press("Escape");
+  await expect(gameOver(page)).toBeHidden();
+  await expect(start(page)).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(page).toHaveURL("/arcade");
 });
@@ -248,7 +252,8 @@ for (const course of ["de-en", "pl-en", "ja-en"]) {
 
     await open(page, "road-signs", course);
     await page.keyboard.press("Enter");
-    await nextSign(page, pack, sign(page, pack));
+    await readSign(page, pack, sign(page, pack));
+    await fastForwardTo(page, liveAnswer(page));
     await expectWhole(page, answers(page));
   });
 }
