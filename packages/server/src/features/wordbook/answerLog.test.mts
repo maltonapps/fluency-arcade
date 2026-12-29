@@ -1,6 +1,6 @@
 /**
  * Unit tests for reading an account's packed round log. The database packs it
- * (`data/answerLogRead.ts`): `apps/api/tests/wordHistory.test.mts` checks the
+ * (`data/answerLogRead.ts`): `apps/api/tests/answerLogRead.test.mts` checks the
  * two against each other.
  *
  *   pnpm test
