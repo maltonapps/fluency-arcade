@@ -1,0 +1,240 @@
+import { DAILY_ITEMS } from "@fluency-arcade/core/config/game";
+import { utcDay } from "@fluency-arcade/core/features/daily/daily";
+import type { TrainingSet } from "@fluency-arcade/core/features/training/training";
+import { en } from "@fluency-arcade/core/i18n/en";
+import gaps from "@fluency-arcade/core/packs/es-en/gaps.json";
+import { loadPack } from "@fluency-arcade/core/packs/index";
+import * as schema from "@fluency-arcade/server/schema";
+import { expect, type Page } from "@playwright/test";
+import { eq } from "drizzle-orm";
+
+import { answersTo } from "../fixtures/answers";
+import { fastForwardTo } from "../fixtures/duel";
+import { PACK } from "../fixtures/guest";
+import { WORDS } from "../fixtures/history";
+import { givePremium } from "../fixtures/premium";
+import { test, testDb } from "../fixtures/signedIn";
+import { t } from "../fixtures/text";
+import { smallestType, wordsInside } from "../fixtures/wordsInside";
+
+const button = (page: Page, name: string) =>
+  page.getByRole("button", { name, exact: true });
+
+const start = (page: Page) => button(page, en.start);
+
+/** The word or phrase asked, in either language: the interface's own is around the whole page. */
+const asked = (page: Page) => page.locator("div[lang] div[lang]:not(button *)");
+
+/** The answers to pick from. */
+const options = (page: Page) =>
+  page.getByRole("button").filter({ has: page.locator("[lang]") });
+
+/** Makes `course` the browser's. */
+async function pickCourse(page: Page, course: string) {
+  await page.goto(`/?course=${course}`);
+  await expect
+    .poll(() => page.evaluate(() => localStorage.getItem("word-duel:pack")))
+    .toBe(course);
+}
+
+/** Answers the live round by an option's number, right or wrong. */
+async function answer(page: Page, right: boolean) {
+  await expect(options(page).first()).toBeFocused();
+
+  const answers = answersTo(await asked(page).innerText());
+  const texts = await options(page).locator("[lang]").allInnerTexts();
+  const at = texts.findIndex((text) => answers.includes(text) === right);
+
+  expect(at, `an option to pick in ${texts.join(", ")}`).toBeGreaterThan(-1);
+  await page.keyboard.press(String(at + 1));
+}
+
+const dailiesOf = (userId: string) =>
+  testDb.select().from(schema.duel).where(eq(schema.duel.userId, userId));
+
+test("a whole daily by keyboard: a reload and Escape in a round cost nothing, and it is saved once", async ({
+  page,
+  signedIn: player,
+}) => {
+  test.slow();
+  const count = (n: number) =>
+    page.getByRole("img", {
+      name: t("daily.askedAria", { n, total: DAILY_ITEMS }),
+    });
+
+  await pickCourse(page, PACK);
+  await page.goto("/daily");
+  await page.getByText(en.daily.learn.startQuiz).click();
+  await expect(start(page)).toBeFocused();
+  await page.keyboard.press("Enter");
+
+  // The arrows move between the options, and Escape is never BACK in a round.
+  await expect(options(page).first()).toBeFocused();
+  await page.keyboard.press("ArrowRight");
+  await expect(options(page).nth(1)).toBeFocused();
+  await page.keyboard.press("ArrowLeft");
+  await page.keyboard.press("Escape");
+  await answer(page, true);
+  await expect(count(1)).toBeVisible();
+
+  // Left halfway, it starts over on the quiz.
+  await page.reload();
+  await expect(start(page)).toBeFocused();
+  await expect(count(0)).toBeVisible();
+  expect(await dailiesOf(player.id)).toHaveLength(0);
+  await page.keyboard.press("Enter");
+
+  // The window narrowed to a phone's and back keeps the round.
+  await answer(page, true);
+  await expect(count(1)).toBeVisible();
+  await page.setViewportSize({ width: 560, height: 800 });
+  await expect(count(1)).toBeVisible();
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await expect(count(1)).toBeVisible();
+
+  await answer(page, false);
+  await expect(count(2)).toBeVisible();
+  await fastForwardTo(page, page.getByText(en.daily.done));
+
+  await expect(
+    page.getByRole("img", {
+      name: t("daily.rightAria", { n: 1, total: DAILY_ITEMS }),
+    }),
+  ).toBeVisible();
+  await expect(button(page, en.nav.backAria).last()).toBeFocused();
+  await expect.poll(() => dailiesOf(player.id)).toHaveLength(1);
+
+  await page.keyboard.press("Escape");
+  await expect(page).toHaveURL("/");
+
+  // Done for today: its address goes back to the menu.
+  await page.goto("/daily?quiz=1");
+  await expect(page).toHaveURL("/");
+  expect(await dailiesOf(player.id)).toHaveLength(1);
+});
+
+/** Words with a gap sentence of their own. */
+const IDS = (() => {
+  const inGaps = new Set(gaps.map((g) => g.tests));
+
+  return WORDS.filter((w) => inGaps.has(w.id)).map((w) => w.id);
+})();
+
+/** One set of each reason, in each game, of `size` words. */
+const trainingOf = (ids: readonly string[], size: number): TrainingSet[] =>
+  (
+    [
+      [{ kind: "due" }, "multiple-choice"],
+      [{ kind: "trouble" }, "matching-pairs"],
+      [{ kind: "topic", topic: "travel" }, "gap-guard"],
+      [{ kind: "way", way: "toTarget" }, "word-strike"],
+    ] as const
+  ).map(([reason, game], i) => ({
+    reason,
+    game,
+    direction: game === "word-strike" ? "toTarget" : null,
+    itemIds: ids.slice(i * size, (i + 1) * size),
+    ms: 60_000,
+    right: null,
+  }));
+
+/** Keeps today's training as START would have dealt it, for a PREMIUM player. */
+async function keepTraining(
+  userId: string,
+  packId: string,
+  sets: TrainingSet[],
+) {
+  await givePremium(userId);
+  await testDb
+    .insert(schema.training)
+    .values({ userId, packId, day: utcDay(new Date()), sets });
+}
+
+const playedSets = async (userId: string) => {
+  const kept = await testDb
+    .select()
+    .from(schema.training)
+    .where(eq(schema.training.userId, userId));
+
+  return kept.flatMap(({ sets }) => sets).filter((set) => set.right !== null)
+    .length;
+};
+
+test("TRAINING by keyboard: Escape in a round does nothing, BACK and a reload keep the set unplayed, and the sets run to the end", async ({
+  page,
+  signedIn: player,
+}) => {
+  test.slow();
+  await keepTraining(player.id, PACK, trainingOf(IDS, 2));
+  await pickCourse(page, PACK);
+  await page.goto("/training");
+  await start(page).press("Enter");
+  await answer(page, true);
+
+  await page.reload();
+  await start(page).press("Enter");
+  await expect(options(page).first()).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(options(page).first()).toBeFocused();
+  await button(page, en.nav.backAria).click();
+  await expect(page).toHaveURL("/");
+  expect(await playedSets(player.id)).toBe(0);
+
+  await page.goto("/training");
+  await start(page).press("Enter");
+  await answer(page, true);
+  await expect(
+    page.getByRole("img", { name: t("daily.rightAria", { n: 1, total: 2 }) }),
+  ).toBeVisible();
+
+  // The other sets follow by themselves; their fuses run out.
+  await fastForwardTo(page, page.getByText(en.study.sets.trouble));
+  await fastForwardTo(page, page.getByText(en.topics.names.travel));
+  await fastForwardTo(page, page.getByRole("textbox", { name: en.inputLabel }));
+  await fastForwardTo(page, page.getByText(en.training.done));
+  await expect.poll(() => playedSets(player.id)).toBe(4);
+  await expect(button(page, en.backToMenu)).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL("/");
+});
+
+/** A phone's layout ends at 600; a tablet held upright, one on its side, a desktop and a laptop's short window. */
+const WINDOWS = [
+  { width: 600, height: 800 },
+  { width: 768, height: 1024 },
+  { width: 1024, height: 768 },
+  { width: 1280, height: 800 },
+  { width: 1366, height: 608 },
+];
+
+for (const course of ["de-en", "pl-en", "ja-en", "zh-en"]) {
+  test(`TRAINING's longest words are whole on every desktop layout, in ${course}`, async ({
+    page,
+    signedIn: player,
+  }) => {
+    const pack = await loadPack(course);
+    const inGaps = new Set(pack.gaps.map((g) => g.tests));
+    const longest = pack.words
+      .filter((w) => inGaps.has(w.id) && !w.retired)
+      .toSorted((a, b) => b.target.length - a.target.length)
+      .map((w) => w.id);
+
+    await keepTraining(player.id, course, trainingOf(longest, 4));
+    await pickCourse(page, course);
+    await page.goto("/training");
+    await expect(start(page)).toBeVisible();
+    await start(page).press("Enter");
+
+    await expect(options(page).first()).toBeFocused();
+    await page.evaluate(() => document.fonts.ready);
+
+    for (const window of WINDOWS) {
+      await page.setViewportSize(window);
+
+      for (const pick of await options(page).all()) {
+        await expect.poll(() => wordsInside(pick)).toBe(true);
+        expect(await smallestType(pick)).toBeGreaterThanOrEqual(11);
+      }
+    }
+  });
+}
