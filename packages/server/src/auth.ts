@@ -1,7 +1,16 @@
 import { expo } from "@better-auth/expo";
 import { PROVIDERS } from "@fluency-arcade/core/features/account/providers";
+import {
+  ANOTHER_ACCOUNT,
+  PLAYED_AS_HEADER,
+} from "@fluency-arcade/core/lib/playedAsHeader";
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
+import {
+  APIError,
+  createAuthMiddleware,
+  getSessionFromCtx,
+} from "better-auth/api";
 
 import { getDb } from "./db.ts";
 import {
@@ -11,6 +20,7 @@ import {
 } from "./email.ts";
 import { nameInErrorReports } from "./errorReports.ts";
 import { giveUsername } from "./features/account/usernameStore.ts";
+import { ANOTHER_ACCOUNT_BODY, madeAsAnother } from "./playedAs.ts";
 import * as schema from "./schema.ts";
 import { socialProviders } from "./socialProviders.ts";
 
@@ -69,6 +79,31 @@ function sharedCookies() {
     }
   );
 }
+
+/** Better Auth's own changes to an account, asked for on the account page. */
+const ACCOUNT_CHANGES = ["/delete-user", "/link-social", "/unlink-account"];
+
+/**
+ * Refuses one of them made as another account than the one signed in, which
+ * can have changed in another tab since the page opened (#1566). In the
+ * request that makes the change, so nothing can change in between. The
+ * session is read past its copy in the cookie, as deleting and linking do;
+ * a request with none is left to the endpoint, which answers 401.
+ */
+const refuseAnotherAccount = createAuthMiddleware(async (ctx) => {
+  if (
+    !ACCOUNT_CHANGES.includes(ctx.path) ||
+    !ctx.headers?.has(PLAYED_AS_HEADER)
+  ) {
+    return;
+  }
+
+  const session = await getSessionFromCtx(ctx, { disableCookieCache: true });
+
+  if (session && madeAsAnother(session.user.id, ctx.headers)) {
+    throw new APIError(ANOTHER_ACCOUNT, ANOTHER_ACCOUNT_BODY);
+  }
+});
 
 function create() {
   return betterAuth({
@@ -133,6 +168,7 @@ function create() {
         allowDifferentEmails: true,
       },
     },
+    hooks: { before: refuseAnotherAccount },
     // A player deletes their own account from the account page. Its rows go
     // with it by cascade. Better Auth's fresh-session check stays on: a
     // session over a day old signs in again before deleting.

@@ -18,10 +18,23 @@ export const playedAs = (
 ): string | null => (sessionUserId === played ? sessionUserId : null);
 
 /**
+ * Whether a request names the account it was made as (`PLAYED_AS_HEADER`)
+ * and that isn't `userId`, the one signed in. An installed app from before
+ * the header names none.
+ */
+export function madeAsAnother(userId: string, headers: Headers): boolean {
+  const played = headers.get(PLAYED_AS_HEADER);
+
+  return played !== null && !playedAs(userId, played);
+}
+
+/** What a request made as another account is answered, with `ANOTHER_ACCOUNT`. */
+export const ANOTHER_ACCOUNT_BODY = { reason: "another-account" };
+
+/**
  * The account an API route's save goes to, or its refusal: 401 for a guest,
- * and 412 with the reason when the app names the account the save was made as
- * (`PLAYED_AS_HEADER`) and `playedAs` says it isn't the one signed in. An
- * installed app from before the header names none, and saves to the session's.
+ * and 412 with the reason for a save made as another account
+ * (`madeAsAnother`).
  */
 export async function saverOf(
   currentUserId: (request: Request) => Promise<string | null>,
@@ -33,13 +46,11 @@ export async function saverOf(
     return new Response(null, { status: 401, headers: PRIVATE });
   }
 
-  const played = request.headers.get(PLAYED_AS_HEADER);
-
-  if (played !== null && !playedAs(userId, played)) {
-    return Response.json(
-      { reason: "another-account" },
-      { status: ANOTHER_ACCOUNT, headers: PRIVATE },
-    );
+  if (madeAsAnother(userId, request.headers)) {
+    return Response.json(ANOTHER_ACCOUNT_BODY, {
+      status: ANOTHER_ACCOUNT,
+      headers: PRIVATE,
+    });
   }
 
   return userId;
