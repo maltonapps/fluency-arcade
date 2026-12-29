@@ -16,6 +16,7 @@ import { useSettings } from "@/features/settings/SettingsProvider";
 import { Wordbies } from "@/features/wordbies/Wordbies";
 import { askedParam } from "@/lib/askedParam";
 import { goBack } from "@/lib/goBack";
+import { WideScreen } from "@/lib/WideScreen";
 
 /** The params WEAK SPOTS opens Wordbies with: TRIPS YOU UP's `direction` (#1211), or `difficulty` for typing (#1253). */
 type Params = Partial<Record<"direction" | "difficulty", string | string[]>>;
@@ -35,9 +36,11 @@ export default function WordbiesPage() {
   }
 
   return (
-    <Suspense fallback={<Screen>{null}</Screen>}>
-      <WordbiesRun packId={packId} />
-    </Suspense>
+    <WideScreen>
+      <Suspense fallback={<Screen>{null}</Screen>}>
+        <WordbiesRun packId={packId} />
+      </Suspense>
+    </WideScreen>
   );
 }
 

@@ -29,6 +29,38 @@ const missedItems = (pack: LanguagePack, misses: ReturnType<typeof missesOf>) =>
     misses.map((m) => m.round.itemId),
   );
 
+type PanelState = Pick<
+  DuelState,
+  "startedAt" | "rounds" | "score" | "practice"
+> &
+  SavedGame & {
+    /** Null for a run Stik has no tip on (Wordbies). */
+    minigame: MinigameId | null;
+  };
+
+/** Stik's tip about the game, once it is saved. */
+const Tip = ({
+  state,
+  pack,
+  rounds = coachRounds(state),
+}: {
+  state: PanelState;
+  pack: LanguagePack;
+  rounds?: readonly { itemId: string; right: boolean }[];
+}) =>
+  state.minigame !== null &&
+  !isUnsaved(state) && (
+    <GameOverCoach
+      game={{
+        minigame: state.minigame,
+        startedAt: state.startedAt,
+        rounds,
+        newBest: toldBest(state),
+      }}
+      pack={pack}
+    />
+  );
+
 /**
  * Game over, in the board's place: the score (with NEW BEST for an account
  * that beat its best, or a practice duel's PRACTICE), the pack's game-over phrase, START with STUDY MISSED under it, the
@@ -48,9 +80,9 @@ export function GameOverPanel({
   verdict,
   detail,
   review,
+  phoneTop = styles.panel.paddingTop,
 }: {
-  state: Pick<DuelState, "startedAt" | "rounds" | "score" | "practice"> &
-    SavedGame & { minigame: MinigameId };
+  state: PanelState;
   /** The game played, as STUDY MISSED names it: a run kept as another minigame's (Road signs) is its own. */
   from: MissedFrom;
   pack: LanguagePack;
@@ -72,6 +104,8 @@ export function GameOverPanel({
     itemIds: string[];
     rounds: readonly { itemId: string; right: boolean }[];
   };
+  /** The room over GAME OVER on a phone. */
+  phoneTop?: number;
 }) {
   const t = useTranslations();
   const misses = missesOf(state.rounds);
@@ -91,7 +125,9 @@ export function GameOverPanel({
     <ScrollView
       accessibilityLiveRegion="polite"
       style={wide && styles.widePanel}
-      contentContainerStyle={wide ? styles.wideContent : styles.panel}
+      contentContainerStyle={
+        wide ? styles.wideContent : [styles.panel, { paddingTop: phoneTop }]
+      }
     >
       <Zoomed style={styles.column}>
         <GameOverHeader
@@ -107,17 +143,7 @@ export function GameOverPanel({
           <GameOverStart missed={{ itemIds, from }} onStart={onStart} />
         </GameOverHeader>
         {nudge}
-        {!isUnsaved(state) && (
-          <GameOverCoach
-            game={{
-              minigame: state.minigame,
-              startedAt: state.startedAt,
-              rounds: review?.rounds ?? coachRounds(state),
-              newBest: toldBest(state),
-            }}
-            pack={pack}
-          />
-        )}
+        <Tip state={state} pack={pack} rounds={review?.rounds} />
         {list}
       </Zoomed>
     </ScrollView>

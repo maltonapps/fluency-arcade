@@ -72,7 +72,7 @@ export function GameOverHeader({
         {/* The website shows the detail in the phrase's place. */}
         {!(wide && detail != null) && <Phrase pack={pack} />}
       </View>
-      {children}
+      <View style={inRow ? null : styles.stackedStart}>{children}</View>
     </View>
   );
 }
@@ -92,6 +92,7 @@ const styles = StyleSheet.create({
   // Centred, as the web's game over is on a phone; the review list under it stays left-aligned.
   header: { alignItems: "center", gap: 6 },
   summary: { alignSelf: "stretch", alignItems: "center", gap: 6 },
+  stackedStart: { marginTop: 10 },
   headerRow: { flexDirection: "row", gap: 20 },
   rowSummary: {
     flex: 1,

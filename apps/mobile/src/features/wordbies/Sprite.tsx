@@ -10,7 +10,7 @@ import { heldRange, stepRange } from "@/lib/pixelSteps";
 import { useSpriteClock } from "@/lib/useSpriteClock";
 
 import wordbieSheet from "../../../assets/brand/wordbies/wordbie.png";
-import { WORDBIE_SIZE } from "./wordbiesLayout";
+import { useSceneLook } from "./useSceneLook";
 
 type Size = { width: number; height: number };
 
@@ -80,10 +80,7 @@ export function Sprite({
 }
 
 /** The Wordbie sheet: 4 walk frames, then the knockout's 5 (hit flash, stagger, crumble, pages, dust). */
-const WORDBIE_SHEET = {
-  width: 9 * WORDBIE_SIZE.width,
-  height: WORDBIE_SIZE.height,
-};
+const WORDBIE_FRAMES = 9;
 
 /** A Wordbie walking, or knocked out (its knockout frames once, over `knockoutMs`). */
 export function WordbieSprite({
@@ -98,12 +95,18 @@ export function WordbieSprite({
   delayMs?: number;
   style?: StyleProp<ViewStyle>;
 }) {
+  const { wordbie } = useSceneLook();
+  const sheet = {
+    width: WORDBIE_FRAMES * wordbie.width,
+    height: wordbie.height,
+  };
+
   if (knockoutMs !== undefined) {
     return (
       <Sprite
         source={wordbieSheet}
-        frame={WORDBIE_SIZE}
-        sheet={WORDBIE_SHEET}
+        frame={wordbie}
+        sheet={sheet}
         first={4}
         frames={5}
         ms={knockoutMs}
@@ -117,8 +120,8 @@ export function WordbieSprite({
   return (
     <Sprite
       source={wordbieSheet}
-      frame={WORDBIE_SIZE}
-      sheet={WORDBIE_SHEET}
+      frame={wordbie}
+      sheet={sheet}
       frames={4}
       delayMs={delayMs}
       ms={640}
