@@ -1349,5 +1349,45 @@
   {
     "itemId": "alcanzar.to-reach",
     "note": "Alcanzar is to reach or to be enough; llegar a is to arrive at a place."
+  },
+  {
+    "itemId": "la-pierna.leg",
+    "note": "La pierna is a person's leg; la pata is the leg of an animal or a table."
+  },
+  {
+    "itemId": "la-tarea.task",
+    "note": "La tarea is a task or homework; el trabajo is a job, or work in general."
+  },
+  {
+    "itemId": "adivinar.to-guess",
+    "note": "Adivinar is to guess an answer; suponer is to assume something is true."
+  },
+  {
+    "itemId": "la-derecha.right-side",
+    "note": "La derecha is the right side; correcto is right as in correct."
+  },
+  {
+    "itemId": "sencillo.simple",
+    "note": "Sencillo is simple, not complicated; fácil is easy, not hard to do."
+  },
+  {
+    "itemId": "el-alumno.pupil",
+    "note": "El alumno is a pupil in a class; el estudiante is often a university student."
+  },
+  {
+    "itemId": "robar.to-steal",
+    "note": "Robar is to steal from someone: me robaron la cartera; it also means to rob."
+  },
+  {
+    "itemId": "fuera.outside",
+    "note": "Fuera is outside; afuera means the same, said more in Latin America."
+  },
+  {
+    "itemId": "colgar.to-hang",
+    "note": "Colgar is to hang a coat or picture; colgar el teléfono is to hang up a call."
+  },
+  {
+    "itemId": "la-firma.signature",
+    "note": "La firma is your signature; el autógrafo is a famous person's signature."
   }
 ]

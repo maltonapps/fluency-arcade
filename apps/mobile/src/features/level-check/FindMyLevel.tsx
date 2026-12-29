@@ -4,6 +4,7 @@ import { Pressable, StyleSheet, Text } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { PixelArt } from "@/components/ui/PixelArt";
+import { textLinkProps } from "@/components/ui/textLinkProps";
 import { useSettings } from "@/features/settings/SettingsProvider";
 import { colors, fonts } from "@/theme/theme";
 
@@ -26,11 +27,12 @@ export function FindMyLevel({ onOpen }: { onOpen: () => void }) {
 
   return (
     <Pressable
-      accessibilityRole="link"
-      onPress={() => {
-        onOpen();
-        router.push("/level");
-      }}
+      {...textLinkProps({
+        onPress: () => {
+          onOpen();
+          router.push("/level");
+        },
+      })}
       style={({ pressed }) => [styles.link, pressed && styles.pressed]}
     >
       <Text style={styles.label}>{t("levelCheck.findMyLevel")}</Text>

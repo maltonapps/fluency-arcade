@@ -14633,5 +14633,234 @@
       "travel"
     ],
     "wordType": "noun"
+  },
+  {
+    "id": "das-kilo.kilo",
+    "kind": "word",
+    "target": "das Kilo",
+    "base": ["kilo (1,000 grams)"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "der-liter.litre",
+    "kind": "word",
+    "target": "der Liter",
+    "base": ["litre"],
+    "tier": 2,
+    "topics": ["shopping", "food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "der-meter.metre",
+    "kind": "word",
+    "target": "der Meter",
+    "base": ["metre"],
+    "tier": 2,
+    "wordType": "noun"
+  },
+  {
+    "id": "doppelt.double",
+    "kind": "word",
+    "target": "doppelt",
+    "base": ["double"],
+    "tier": 2,
+    "wordType": "adjective"
+  },
+  {
+    "id": "der-kreis.circle",
+    "kind": "word",
+    "target": "der Kreis",
+    "base": ["circle"],
+    "tier": 2,
+    "wordType": "noun"
+  },
+  {
+    "id": "das-dreieck.triangle",
+    "kind": "word",
+    "target": "das Dreieck",
+    "base": ["triangle"],
+    "tier": 2,
+    "wordType": "noun"
+  },
+  {
+    "id": "heute-abend.tonight",
+    "kind": "word",
+    "target": "heute Abend",
+    "base": ["tonight", "this evening"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "der-wasserhahn.tap",
+    "kind": "word",
+    "target": "der Wasserhahn",
+    "base": ["tap (for water)"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "der-gefrierschrank.freezer",
+    "kind": "word",
+    "target": "der Gefrierschrank",
+    "base": ["freezer"],
+    "tier": 2,
+    "topics": ["home", "food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "der-staubsauger.vacuum-cleaner",
+    "kind": "word",
+    "target": "der Staubsauger",
+    "base": ["vacuum cleaner"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "die-spülmaschine.dishwasher",
+    "kind": "word",
+    "target": "die Spülmaschine",
+    "base": ["dishwasher (machine)"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "die-glühbirne.light-bulb",
+    "kind": "word",
+    "target": "die Glühbirne",
+    "base": ["light bulb"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "die-leiter.ladder",
+    "kind": "word",
+    "target": "die Leiter",
+    "base": ["ladder"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "die-matratze.mattress",
+    "kind": "word",
+    "target": "die Matratze",
+    "base": ["mattress"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "die-zahnpasta.toothpaste",
+    "kind": "word",
+    "target": "die Zahnpasta",
+    "base": ["toothpaste"],
+    "tier": 2,
+    "topics": ["home", "body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "das-tablett.tray",
+    "kind": "word",
+    "target": "das Tablett",
+    "base": ["tray"],
+    "tier": 2,
+    "topics": ["home", "food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "die-postkarte.postcard",
+    "kind": "word",
+    "target": "die Postkarte",
+    "base": ["postcard"],
+    "tier": 2,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "die-ausstellung.exhibition",
+    "kind": "word",
+    "target": "die Ausstellung",
+    "base": ["exhibition"],
+    "tier": 2,
+    "topics": ["free-time", "town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "das-stadion.stadium",
+    "kind": "word",
+    "target": "das Stadion",
+    "base": ["stadium"],
+    "tier": 2,
+    "topics": ["town", "free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "der-spielplatz.playground",
+    "kind": "word",
+    "target": "der Spielplatz",
+    "base": ["playground"],
+    "tier": 2,
+    "topics": ["town", "free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "der-fahrplan.timetable",
+    "kind": "word",
+    "target": "der Fahrplan",
+    "base": ["timetable (for trains and buses)"],
+    "tier": 2,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "die-marmelade.jam",
+    "kind": "word",
+    "target": "die Marmelade",
+    "base": ["jam"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "die-ente.duck",
+    "kind": "word",
+    "target": "die Ente",
+    "base": ["duck"],
+    "tier": 2,
+    "topics": ["nature", "food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "die-nichte.niece",
+    "kind": "word",
+    "target": "die Nichte",
+    "base": ["niece"],
+    "tier": 2,
+    "topics": ["people"],
+    "wordType": "noun"
+  },
+  {
+    "id": "der-stiefel.boot",
+    "kind": "word",
+    "target": "der Stiefel",
+    "base": ["boot"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "der-turm.tower",
+    "kind": "word",
+    "target": "der Turm",
+    "base": ["tower"],
+    "tier": 2,
+    "topics": ["town", "travel"],
+    "wordType": "noun"
   }
 ]

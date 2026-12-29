@@ -7196,5 +7196,155 @@
       "body",
       "travel"
     ]
+  },
+  {
+    "id": "gap.lotion-on-face-before-bed",
+    "kind": "gap",
+    "tests": "얼굴.face",
+    "sentence": "자기 전에 ___에 로션을 발라요.",
+    "translation": "Before going to bed I put lotion on my face.",
+    "answer": "얼굴",
+    "options": ["얼굴", "책상", "신발"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.wash-hands-with-soap-before-meal",
+    "kind": "gap",
+    "tests": "손.hand",
+    "sentence": "밥을 먹기 전에 비누로 ___을 씻어요.",
+    "translation": "Before eating I wash my hands with soap.",
+    "answer": "손",
+    "options": ["손", "달", "밤"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.earphones-in-ears-music",
+    "kind": "gap",
+    "tests": "귀.ear",
+    "sentence": "이어폰을 ___에 꽂고 음악을 들어요.",
+    "translation": "I put earphones in my ears and listen to music.",
+    "answer": "귀",
+    "options": ["귀", "코", "발"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.tears-came-sad-film",
+    "kind": "gap",
+    "tests": "눈물.tears",
+    "sentence": "슬픈 영화를 보고 ___이 났어요.",
+    "translation": "I watched a sad film and tears came.",
+    "answer": "눈물",
+    "options": ["눈물", "책상", "신문"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.take-bus-front-of-house",
+    "kind": "gap",
+    "tests": "버스.bus",
+    "sentence": "집 앞에서 ___를 타고 학교에 가요.",
+    "translation": "I take the bus in front of my house and go to school.",
+    "answer": "버스",
+    "options": ["버스", "나비", "바지"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.trip-abroad-take-plane",
+    "kind": "gap",
+    "tests": "비행기.airplane",
+    "sentence": "해외여행을 갈 때 ___를 타요.",
+    "translation": "When I travel abroad I take a plane.",
+    "answer": "비행기",
+    "options": ["비행기", "지우개", "아이"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.seoul-busan-train-three-hours",
+    "kind": "gap",
+    "tests": "기차.train",
+    "sentence": "서울에서 부산까지 ___를 타면 세 시간쯤 걸려요.",
+    "translation": "From Seoul to Busan, it takes about three hours by train.",
+    "answer": "기차",
+    "options": ["기차", "우유", "바지"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.bought-milk-bread-local-shop",
+    "kind": "gap",
+    "tests": "가게.shop",
+    "sentence": "동네 ___에서 우유와 빵을 샀어요.",
+    "translation": "I bought milk and bread at the shop in my neighbourhood.",
+    "answer": "가게",
+    "options": ["가게", "하늘", "구름"],
+    "topics": ["shopping", "town"]
+  },
+  {
+    "id": "gap.lunch-bibimbap-restaurant-friend",
+    "kind": "gap",
+    "tests": "식당.restaurant",
+    "sentence": "점심에 친구와 ___에서 비빔밥을 먹었어요.",
+    "translation": "At lunch I ate bibimbap with a friend at a restaurant.",
+    "answer": "식당",
+    "options": ["식당", "하늘", "화장실"],
+    "topics": ["food", "town"]
+  },
+  {
+    "id": "gap.one-kilo-of-apples-market",
+    "kind": "gap",
+    "tests": "킬로.kilo",
+    "sentence": "시장에서 사과를 한 ___ 샀어요.",
+    "translation": "I bought one kilo of apples at the market.",
+    "answer": "킬로",
+    "options": ["킬로", "리터", "미터"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.vacuum-cleaner-for-carpet",
+    "kind": "gap",
+    "tests": "청소기.vacuum-cleaner",
+    "sentence": "카펫을 깨끗하게 하려고 ___를 돌려요.",
+    "translation": "To get the carpet clean, I run the vacuum cleaner.",
+    "answer": "청소기",
+    "options": ["청소기", "사다리", "망치"],
+    "topics": ["home"]
+  },
+  {
+    "id": "gap.close-tap-after-brushing-teeth",
+    "kind": "gap",
+    "tests": "수도꼭지.tap",
+    "sentence": "양치질을 한 뒤에는 ___를 꼭 잠가요.",
+    "translation": "After brushing my teeth I always turn the tap off.",
+    "answer": "수도꼭지",
+    "options": ["수도꼭지", "사다리", "망치"],
+    "topics": ["home"]
+  },
+  {
+    "id": "gap.ice-cream-into-freezer",
+    "kind": "gap",
+    "tests": "냉동실.freezer",
+    "sentence": "아이스크림은 ___에 넣어 두세요.",
+    "translation": "Please keep the ice cream in the freezer.",
+    "answer": "냉동실",
+    "options": ["냉동실", "전구", "쟁반"],
+    "topics": ["home", "food"]
+  },
+  {
+    "id": "gap.send-friend-postcard-from-trip",
+    "kind": "gap",
+    "tests": "엽서.postcard",
+    "sentence": "여행지에서 친구에게 ___를 보냈어요.",
+    "translation": "On my trip I sent a postcard to a friend.",
+    "answer": "엽서",
+    "options": ["엽서", "수도꼭지", "사다리"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.art-museum-painter-exhibition",
+    "kind": "gap",
+    "tests": "전시회.exhibition",
+    "sentence": "미술관에서 유명한 화가의 ___를 봤어요.",
+    "translation": "At the art museum I saw an exhibition by a famous painter.",
+    "answer": "전시회",
+    "options": ["전시회", "수도꼭지", "청소기"],
+    "topics": ["town", "free-time"]
   }
 ]

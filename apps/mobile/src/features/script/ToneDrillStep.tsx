@@ -6,12 +6,19 @@ import type { ScriptTone } from "@fluency-arcade/core/packs/types";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
+import { useLevelWide } from "@/features/level-check/levelStyles";
 import { ListenIcon } from "@/game/minigames/listening/ListenIcon";
+import { groupProps } from "@/lib/ariaProps";
+import { useWide } from "@/lib/WideScreen";
 import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 
-import { lessonStyles } from "./lessonStyles";
+import { DrillPick } from "./DrillPick";
+import { WIDE_PICKS } from "./DrillStep";
+import { LessonPanel } from "./LessonParts";
+import { wideBox } from "./lessonStyles";
 import { PitchLine } from "./PitchLine";
 import { RoundSquares } from "./RoundSquares";
+import { usePickFocus } from "./usePickFocus";
 
 /** The speaker's size (round 71's Chinese boards). */
 const SPEAKER = 96;
@@ -37,6 +44,9 @@ export function ToneDrillStep({
   const t = useTranslations();
   const syllable = state.rounds.at(state.round);
   const result = pickResult(state);
+  const keyed = useWide() !== null;
+  const wide = useLevelWide();
+  const { row, first, tabIndex } = usePickFocus(result == null);
 
   if (!syllable) {
     return null;
@@ -57,7 +67,7 @@ export function ToneDrillStep({
 
   return (
     <>
-      <View style={lessonStyles.panel}>
+      <LessonPanel>
         <RoundSquares state={state} />
         <Pressable
           accessibilityRole="button"
@@ -67,34 +77,35 @@ export function ToneDrillStep({
         >
           <ListenIcon saying px={SPEAKER / 2 / 16} color={colors.ink} />
         </Pressable>
-      </View>
-      <View accessibilityLabel={t("script.tonesLabel")} style={styles.picks}>
+      </LessonPanel>
+      <View
+        ref={row}
+        tabIndex={tabIndex}
+        {...groupProps(t("script.tonesLabel"))}
+        style={[styles.picks, wide && wideBox(wide, WIDE_PICKS)]}
+      >
         {tones.map((tone, i) => {
           const option = String(i + 1);
           const mark = markOf(option);
 
           return (
-            <Pressable
+            <DrillPick
               key={`${String(state.round)}:${tone.syllable}`}
-              accessibilityRole="button"
-              accessibilityLabel={t("script.tonePick", { n: i + 1 })}
-              aria-disabled={result != null}
-              disabled={result != null}
+              ref={i === 0 ? first : undefined}
+              mark={mark}
+              label={t("script.tonePick", { n: i + 1 })}
+              keyNumber={i + 1}
               onPress={() => onAnswer(option)}
-              style={({ pressed }) => [
-                styles.pick,
-                mark && styles[mark],
-                pressed && styles.pressed,
-              ]}
+              style={[styles.pick, wide && styles.widePick]}
             >
-              <Text style={styles.number}>{option}</Text>
+              {!keyed && <Text style={styles.number}>{option}</Text>}
               <PitchLine
                 tone={i + 1}
                 pitch={tone.pitch}
                 width="60%"
                 height={24}
               />
-            </Pressable>
+            </DrillPick>
           );
         })}
       </View>
@@ -121,20 +132,8 @@ const styles = StyleSheet.create({
     gap: 12,
     marginRight: 8,
   },
-  pick: {
-    flexGrow: 1,
-    flexBasis: "40%",
-    alignItems: "center",
-    justifyContent: "center",
-    minHeight: 64,
-    backgroundColor: colors.white,
-    borderWidth: BORDER,
-    borderColor: colors.ink,
-    boxShadow: pixelShadow(4, colors.ink),
-  },
-  right: { backgroundColor: colors.playerPale, borderColor: colors.playerInk },
-  wrong: { backgroundColor: colors.wrongPale, borderColor: colors.wrongInk },
-  dim: { opacity: 0.45 },
+  pick: { paddingHorizontal: 0 },
+  widePick: { flexBasis: 0 },
   pressed: { transform: [{ translateX: 2 }, { translateY: 2 }] },
   // The tone's number in the corner, as the web's key number.
   number: {

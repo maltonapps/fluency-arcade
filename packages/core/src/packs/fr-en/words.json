@@ -11469,5 +11469,252 @@
     "tier": 2,
     "topics": ["body"],
     "wordType": "verb"
+  },
+  {
+    "id": "le-kilo.kilo",
+    "kind": "word",
+    "target": "le kilo",
+    "base": ["kilo (1,000 grams)"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-litre.litre",
+    "kind": "word",
+    "target": "le litre",
+    "base": ["litre"],
+    "tier": 2,
+    "topics": ["shopping", "food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-mètre.metre",
+    "kind": "word",
+    "target": "le mètre",
+    "base": ["metre"],
+    "tier": 2,
+    "wordType": "noun"
+  },
+  {
+    "id": "double.double",
+    "kind": "word",
+    "target": "double",
+    "base": ["double"],
+    "tier": 2,
+    "wordType": "adjective"
+  },
+  {
+    "id": "le-triangle.triangle",
+    "kind": "word",
+    "target": "le triangle",
+    "base": ["triangle"],
+    "tier": 2,
+    "wordType": "noun"
+  },
+  {
+    "id": "ce-soir.tonight",
+    "kind": "word",
+    "target": "ce soir",
+    "base": ["tonight", "this evening"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "noël.christmas",
+    "kind": "word",
+    "target": "Noël",
+    "base": ["Christmas"],
+    "tier": 2,
+    "topics": ["free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-robinet.tap",
+    "kind": "word",
+    "target": "le robinet",
+    "base": ["tap (for water)"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-congélateur.freezer",
+    "kind": "word",
+    "target": "le congélateur",
+    "base": ["freezer"],
+    "tier": 2,
+    "topics": ["home", "food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "l'aspirateur.vacuum-cleaner",
+    "kind": "word",
+    "target": "l'aspirateur",
+    "base": ["vacuum cleaner"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-lave-vaisselle.dishwasher",
+    "kind": "word",
+    "target": "le lave-vaisselle",
+    "base": ["dishwasher (machine)"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "l'ampoule.light-bulb",
+    "kind": "word",
+    "target": "l'ampoule",
+    "base": ["light bulb"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-marteau.hammer",
+    "kind": "word",
+    "target": "le marteau",
+    "base": ["hammer"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-corde.rope",
+    "kind": "word",
+    "target": "la corde",
+    "base": ["rope"],
+    "tier": 2,
+    "wordType": "noun"
+  },
+  {
+    "id": "le-matelas.mattress",
+    "kind": "word",
+    "target": "le matelas",
+    "base": ["mattress"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-balcon.balcony",
+    "kind": "word",
+    "target": "le balcon",
+    "base": ["balcony"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-dentifrice.toothpaste",
+    "kind": "word",
+    "target": "le dentifrice",
+    "base": ["toothpaste"],
+    "tier": 2,
+    "topics": ["home", "body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-sèche-cheveux.hairdryer",
+    "kind": "word",
+    "target": "le sèche-cheveux",
+    "base": ["hairdryer"],
+    "tier": 2,
+    "topics": ["home", "body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-bol.bowl",
+    "kind": "word",
+    "target": "le bol",
+    "base": ["bowl"],
+    "tier": 1,
+    "topics": ["home", "food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-carte-postale.postcard",
+    "kind": "word",
+    "target": "la carte postale",
+    "base": ["postcard"],
+    "tier": 2,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-tente.tent",
+    "kind": "word",
+    "target": "la tente",
+    "base": ["tent"],
+    "tier": 2,
+    "topics": ["travel", "nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "l'exposition.exhibition",
+    "kind": "word",
+    "target": "l'exposition",
+    "base": ["exhibition"],
+    "tier": 2,
+    "topics": ["free-time", "town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "l'éléphant.elephant",
+    "kind": "word",
+    "target": "l'éléphant",
+    "base": ["elephant"],
+    "tier": 1,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-loup.wolf",
+    "kind": "word",
+    "target": "le loup",
+    "base": ["wolf"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-balai.broom",
+    "kind": "word",
+    "target": "le balai",
+    "base": ["broom"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "l'étagère.shelf",
+    "kind": "word",
+    "target": "l'étagère",
+    "base": ["shelf"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "cru.raw",
+    "kind": "word",
+    "target": "cru",
+    "base": ["raw"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "adjective"
+  },
+  {
+    "id": "la-graine.seed",
+    "kind": "word",
+    "target": "la graine",
+    "base": ["seed"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
   }
 ]

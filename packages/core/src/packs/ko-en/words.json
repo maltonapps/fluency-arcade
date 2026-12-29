@@ -15366,5 +15366,271 @@
     "topics": [
       "town"
     ]
+  },
+  {
+    "id": "킬로.kilo",
+    "kind": "word",
+    "target": "킬로",
+    "base": ["kilo (1,000 grams)"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "리터.litre",
+    "kind": "word",
+    "target": "리터",
+    "base": ["litre"],
+    "tier": 2,
+    "topics": ["shopping", "food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "미터.metre",
+    "kind": "word",
+    "target": "미터",
+    "base": ["metre"],
+    "tier": 2,
+    "wordType": "noun"
+  },
+  {
+    "id": "삼각형.triangle",
+    "kind": "word",
+    "target": "삼각형",
+    "base": ["triangle"],
+    "tier": 2,
+    "wordType": "noun"
+  },
+  {
+    "id": "오늘-밤.tonight",
+    "kind": "word",
+    "target": "오늘 밤",
+    "base": ["tonight", "this evening"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "새해.new-year",
+    "kind": "word",
+    "target": "새해",
+    "base": ["New Year"],
+    "tier": 2,
+    "topics": ["free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "수도꼭지.tap",
+    "kind": "word",
+    "target": "수도꼭지",
+    "base": ["tap (for water)"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "냉동실.freezer",
+    "kind": "word",
+    "target": "냉동실",
+    "base": ["freezer"],
+    "tier": 2,
+    "topics": ["home", "food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "청소기.vacuum-cleaner",
+    "kind": "word",
+    "target": "청소기",
+    "base": ["vacuum cleaner"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "먼지.dust",
+    "kind": "word",
+    "target": "먼지",
+    "base": ["dust"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "건전지.battery",
+    "kind": "word",
+    "target": "건전지",
+    "base": ["battery (for a device)"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "전구.light-bulb",
+    "kind": "word",
+    "target": "전구",
+    "base": ["light bulb"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "사다리.ladder",
+    "kind": "word",
+    "target": "사다리",
+    "base": ["ladder"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "망치.hammer",
+    "kind": "word",
+    "target": "망치",
+    "base": ["hammer"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "쟁반.tray",
+    "kind": "word",
+    "target": "쟁반",
+    "base": ["tray"],
+    "tier": 2,
+    "topics": ["home", "food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "파인애플.pineapple",
+    "kind": "word",
+    "target": "파인애플",
+    "base": ["pineapple"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "생강.ginger",
+    "kind": "word",
+    "target": "생강",
+    "base": ["ginger"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "연어.salmon",
+    "kind": "word",
+    "target": "연어",
+    "base": ["salmon"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "새우.prawn",
+    "kind": "word",
+    "target": "새우",
+    "base": ["prawn", "shrimp"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "엽서.postcard",
+    "kind": "word",
+    "target": "엽서",
+    "base": ["postcard"],
+    "tier": 2,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "전시회.exhibition",
+    "kind": "word",
+    "target": "전시회",
+    "base": ["exhibition"],
+    "tier": 2,
+    "topics": ["free-time", "town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "텐트.tent",
+    "kind": "word",
+    "target": "텐트",
+    "base": ["tent"],
+    "tier": 2,
+    "topics": ["travel", "nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "캠핑하다.to-camp",
+    "kind": "word",
+    "target": "캠핑하다",
+    "base": ["to camp"],
+    "tier": 2,
+    "topics": ["travel", "nature"],
+    "wordType": "verb"
+  },
+  {
+    "id": "바이올린.violin",
+    "kind": "word",
+    "target": "바이올린",
+    "base": ["violin"],
+    "tier": 2,
+    "topics": ["free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "오리.duck",
+    "kind": "word",
+    "target": "오리",
+    "base": ["duck"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "모기.mosquito",
+    "kind": "word",
+    "target": "모기",
+    "base": ["mosquito"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "조카.nephew-or-niece",
+    "kind": "word",
+    "target": "조카",
+    "base": ["nephew or niece"],
+    "tier": 2,
+    "topics": ["people"],
+    "wordType": "noun"
+  },
+  {
+    "id": "설날.lunar-new-year",
+    "kind": "word",
+    "target": "설날",
+    "base": ["Lunar New Year"],
+    "tier": 2,
+    "topics": ["free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "이불.duvet",
+    "kind": "word",
+    "target": "이불",
+    "base": ["duvet", "blanket"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "회색.grey",
+    "kind": "word",
+    "target": "회색",
+    "base": ["grey"],
+    "tier": 2,
+    "wordType": "noun"
   }
 ]

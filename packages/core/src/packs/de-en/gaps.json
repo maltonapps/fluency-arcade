@@ -7700,5 +7700,155 @@
       "shopping",
       "food"
     ]
+  },
+  {
+    "id": "gap.wash-face-cold-water",
+    "kind": "gap",
+    "tests": "das-gesicht.face",
+    "sentence": "Ich wasche mir jeden Morgen das ___ mit kaltem Wasser.",
+    "translation": "I wash my face with cold water every morning.",
+    "answer": "Gesicht",
+    "options": ["Gesicht", "Auto", "Haus"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.right-ear-hear-badly",
+    "kind": "gap",
+    "tests": "das-ohr.ear",
+    "sentence": "Ich höre mit dem rechten ___ nicht gut.",
+    "translation": "I do not hear well with my right ear.",
+    "answer": "Ohr",
+    "options": ["Ohr", "Bett", "Buch"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.broke-leg-cannot-walk",
+    "kind": "gap",
+    "tests": "das-bein.leg",
+    "sentence": "Er hat sich das ___ gebrochen und kann nicht laufen.",
+    "translation": "He broke his leg and cannot walk.",
+    "answer": "Bein",
+    "options": ["Bein", "Auto", "Fenster"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.long-hair-on-jumper",
+    "kind": "gap",
+    "tests": "das-haar.hair",
+    "sentence": "Auf meinem Pullover liegt ein langes ___.",
+    "translation": "There is a long hair on my jumper.",
+    "answer": "Haar",
+    "options": ["Haar", "Brot", "Auto"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.grandparents-small-village",
+    "kind": "gap",
+    "tests": "das-dorf.village",
+    "sentence": "Meine Großeltern wohnen in einem kleinen ___ auf dem Land.",
+    "translation": "My grandparents live in a small village in the countryside.",
+    "answer": "Dorf",
+    "options": ["Dorf", "Messer", "Ohr"],
+    "topics": ["town"]
+  },
+  {
+    "id": "gap.ship-crosses-sea-cars",
+    "kind": "gap",
+    "tests": "das-schiff.ship",
+    "sentence": "Das ___ fährt über das Meer und bringt Autos nach England.",
+    "translation": "The ship sails across the sea and takes cars to England.",
+    "answer": "Schiff",
+    "options": ["Schiff", "Haus", "Brot"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.market-buy-fresh-fruit",
+    "kind": "gap",
+    "tests": "der-markt.market",
+    "sentence": "Auf dem ___ kaufe ich frisches Obst und Gemüse.",
+    "translation": "At the market I buy fresh fruit and vegetables.",
+    "answer": "Markt",
+    "options": ["Markt", "Mond", "Berg"],
+    "topics": ["town", "shopping"]
+  },
+  {
+    "id": "gap.foot-does-not-fit-shoe",
+    "kind": "gap",
+    "tests": "der-schuh.shoe",
+    "sentence": "Mein Fuß tut weh, weil der ___ zu eng ist.",
+    "translation": "My foot hurts because the shoe is too tight.",
+    "answer": "Schuh",
+    "options": ["Schuh", "Hund", "Mond"],
+    "topics": ["body", "shopping"]
+  },
+  {
+    "id": "gap.phone-in-bag-leave",
+    "kind": "gap",
+    "tests": "die-tasche.bag",
+    "sentence": "Ich stecke mein Handy in die ___ und gehe los.",
+    "translation": "I put my phone in my bag and set off.",
+    "answer": "Tasche",
+    "options": ["Tasche", "Nase", "Wolke"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.kilo-of-apples",
+    "kind": "gap",
+    "tests": "das-kilo.kilo",
+    "sentence": "Ich möchte ein ___ Äpfel, bitte.",
+    "translation": "I would like a kilo of apples, please.",
+    "answer": "Kilo",
+    "options": ["Kilo", "Zimmer", "Fenster"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.litre-of-milk-supermarket",
+    "kind": "gap",
+    "tests": "der-liter.litre",
+    "sentence": "Ich kaufe einen ___ Milch im Supermarkt.",
+    "translation": "I buy a litre of milk at the supermarket.",
+    "answer": "Liter",
+    "options": ["Liter", "Meter", "Tag"],
+    "topics": ["shopping", "food"]
+  },
+  {
+    "id": "gap.clean-carpet-vacuum",
+    "kind": "gap",
+    "tests": "der-staubsauger.vacuum-cleaner",
+    "sentence": "Um den Teppich zu reinigen, brauche ich einen ___.",
+    "translation": "To clean the carpet I need a vacuum cleaner.",
+    "answer": "Staubsauger",
+    "options": ["Staubsauger", "Löffel", "Hammer"],
+    "topics": ["home"]
+  },
+  {
+    "id": "gap.postcard-from-holiday-grandma",
+    "kind": "gap",
+    "tests": "die-postkarte.postcard",
+    "sentence": "Aus dem Urlaub schicke ich meiner Oma eine ___.",
+    "translation": "From my holiday I send my grandma a postcard.",
+    "answer": "Postkarte",
+    "options": ["Postkarte", "Leiter", "Wolke"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.museum-exhibition-old-pictures",
+    "kind": "gap",
+    "tests": "die-ausstellung.exhibition",
+    "sentence": "Wir sehen uns im Museum eine ___ mit alten Bildern an.",
+    "translation": "At the museum we look at an exhibition of old pictures.",
+    "answer": "Ausstellung",
+    "options": ["Ausstellung", "Zahnpasta", "Leiter"],
+    "topics": ["town", "free-time"]
+  },
+  {
+    "id": "gap.turn-off-tap-after-brushing",
+    "kind": "gap",
+    "tests": "der-wasserhahn.tap",
+    "sentence": "Nach dem Zähneputzen drehe ich den ___ zu.",
+    "translation": "After brushing my teeth I turn the tap off.",
+    "answer": "Wasserhahn",
+    "options": ["Wasserhahn", "Staubsauger", "Schuh"],
+    "topics": ["home"]
   }
 ]

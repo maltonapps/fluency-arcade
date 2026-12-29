@@ -1,4 +1,4 @@
-import { randomInt, randomUUID } from "node:crypto";
+import { randomUUID } from "node:crypto";
 
 import {
   finishedFeatures,
@@ -202,18 +202,7 @@ for (const { name, row, plan: planName, price, renews, store } of [
   });
 }
 
-/** A guest with an address of their own: Better Auth allows 3 sign-ins per 10 seconds from one IP. */
-const guestSigningIn = guest.extend({
-  // Named `provide`, not `use`: the React hooks lint would take it for React's `use`.
-  extraHTTPHeaders: async ({ extraHTTPHeaders }, provide) => {
-    await provide({
-      ...extraHTTPHeaders,
-      "x-forwarded-for": `10.${randomInt(256)}.${randomInt(256)}.${randomInt(1, 255)}`,
-    });
-  },
-});
-
-guestSigningIn(
+guest(
   "a guest sees the plans with SIGN IN, and comes back to them signed in",
   async ({ page, isMobile }) => {
     const id = randomUUID();

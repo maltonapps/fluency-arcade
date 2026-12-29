@@ -1500,5 +1500,53 @@
   {
     "itemId": "愿意.to-be-willing",
     "note": "愿意 is willing, of your own choice: 我愿意帮你. 想 is just to want."
+  },
+  {
+    "itemId": "注意.to-pay-attention",
+    "note": "注意 is to pay attention: 注意安全. 小心 is be careful, said as a warning."
+  },
+  {
+    "itemId": "安排.to-arrange",
+    "note": "安排 is to arrange a plan or a schedule; 准备 is to get something ready."
+  },
+  {
+    "itemId": "包括.to-include",
+    "note": "包括 is to include as one of the parts; 包含 is to contain inside, like a package."
+  },
+  {
+    "itemId": "不管.no-matter",
+    "note": "不管 is no matter: 不管多忙，我都去. The second part usually has 都 or 也."
+  },
+  {
+    "itemId": "掉.to-drop",
+    "note": "掉 is to drop or fall off by accident: 钱掉了. 放下 is to put down on purpose."
+  },
+  {
+    "itemId": "反对.to-oppose",
+    "note": "反对 is to oppose an idea or a plan; 同意 is to agree."
+  },
+  {
+    "itemId": "获得.to-obtain",
+    "note": "获得 is to obtain a prize or a result, formal; 得到 is the everyday word."
+  },
+  {
+    "itemId": "坚持.to-persist",
+    "note": "坚持 is to keep going: 坚持跑步. 继续 is simply to continue."
+  },
+  {
+    "itemId": "稍微.slightly",
+    "note": "稍微 is slightly: 稍微快一点. It often goes with 一点 or 一些."
+  },
+  {
+    "itemId": "却.but",
+    "note": "却 is but, placed after the subject: 他很累，却不睡. 但是 starts the clause."
+  },
+  {
+    "itemId": "口.mouth-opening",
+    "note": "口 is an opening or a counter for family members: 三口人; 嘴 is the mouth on a face."
+  },
+  {
+    "itemId": "消失.to-disappear",
+    "note": "消失 is to disappear from sight; 失去 is to lose something you had."
   }
 ]
