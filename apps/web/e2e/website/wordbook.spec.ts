@@ -18,13 +18,7 @@ import {
   wordbookReady,
   wordRow,
 } from "../fixtures/wordbook";
-import {
-  expectOwnPages,
-  expectSignInPanel,
-  failRead,
-  GAME_APP,
-  SITE_URL,
-} from "./site";
+import { expectOwnPages, expectSignInPanel, failRead, GAME_APP } from "./site";
 
 /**
  * The new website's Wordbook (#1549): today's list, whose parts have their
@@ -58,6 +52,14 @@ const card = (page: Page) => page.getByText(text.card.byGame, { exact: true });
 
 const failedLine = (page: Page) =>
   page.getByRole("alert").filter({ hasText: text.loadFailed });
+
+/** The Wordbook of a player with no words yet, whose export is off. */
+async function openWordbookEmpty(page: Page) {
+  await page.goto(PLAIN);
+  await expect(
+    page.getByRole("button", { name: en.study.ankiExportNone }),
+  ).toHaveAttribute("aria-disabled", "true");
+}
 
 const scrolled = (page: Page) => page.evaluate(() => Math.round(scrollY));
 
@@ -192,7 +194,7 @@ test("PRACTISE opens the game app's study mode on the due words, and the other l
 
   await expect(link(en.gallery.title)).toHaveAttribute(
     "href",
-    `${SITE_URL}/wordbook/gallery`,
+    `/wordbook/gallery?course=${PACK}`,
   );
   await expect(link(text.progress.allProgress)).toHaveAttribute(
     "href",
@@ -202,6 +204,32 @@ test("PRACTISE opens the game app's study mode on the due words, and the other l
     "href",
     `${GAME_APP}/?course=${PACK}`,
   );
+});
+
+test("the Anki export downloads every Wordbook item as an .apkg, and with none yet it is disabled and says why", async ({
+  page,
+  signedIn: player,
+}) => {
+  await openWordbookEmpty(page);
+  await seedHistory(player.id, history);
+  // The search changes nothing in the export.
+  await openWordbook(page, `${PLAIN}&q=${encodeURIComponent(missed.target)}`);
+
+  const button = page.getByRole("button", {
+    name: en.study.ankiExport,
+    exact: true,
+  });
+
+  await expectHydrated(button);
+
+  const download = page.waitForEvent("download");
+
+  await button.click();
+
+  expect((await download).suggestedFilename()).toMatch(
+    /-wordbook-\d{4}-\d{2}-\d{2}\.apkg$/,
+  );
+  await expect(page.getByRole("alert")).toHaveCount(0);
 });
 
 test("words that didn't load say so, and TRY AGAIN shows them where the address was, once there is a connection", async ({

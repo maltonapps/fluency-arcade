@@ -1,6 +1,6 @@
 /**
  * Road signs' scene in the app (#1452), as the web's `roadSigns.module.css`
- * draws it on a phone: its art's size, where its parts stand (in art pixels
+ * draws it: its art's size, where its parts stand (in art pixels
  * from the scene's bottom), a sign's ride and its word's size, and how Stik
  * rides. Plain values and functions with no React; loadable by `node --test`.
  */
@@ -10,6 +10,7 @@ import type { Difficulty } from "@fluency-arcade/core/game/types";
 
 import { pickFont } from "../../lib/pickFont.ts";
 import { wholePixels } from "../../lib/pixelGrid.ts";
+import type { Wide } from "../../lib/wideSize.ts";
 
 /** The web's `--sky` and `--sand`, this scene's own colours. */
 export const SKY = "#9fdcf5";
@@ -74,6 +75,16 @@ export const artSize = ({
     scale,
   );
 
+/** How a scene is drawn: one art pixel, whole pixels on a desktop as the website's, and the window's size step, which its sign, card and chip follow. */
+export const roadLook = (
+  size: { width: number; height: number },
+  wide: Wide | null,
+  scale: number,
+) => ({
+  art: artSize({ ...size, scale: wide ? 1 : scale }),
+  s: wide?.s ?? 1,
+});
+
 /** How many copies of a picture `period` points wide cover a scene with one's width to scroll by. */
 export const copiesFor = (width: number, period: number) =>
   Math.ceil(width / period) + 1;
@@ -88,6 +99,10 @@ const ROAD_MS = 640;
 export const roadLoopMs = (signMs: number, difficulty: Difficulty) =>
   Math.round((ROAD_MS * signMs) / ROAD_SIGNS.signMs[difficulty].startMs);
 
+/** How long a sign is on the road, its rides in and out counted, the same at every size of screen: HARD's first (not the `last`) leaves the road empty a moment before its second. */
+export const signUpMs = (signMs: number, last: boolean) =>
+  2 * ROAD_SIGNS.rideMs + signMs + (last ? 0 : ROAD_SIGNS.betweenMs);
+
 /**
  * A sign's ride, for an Animated clock running 0 to 1 over `ms`: in from the
  * right in two jumps, still for the sign time, then off to the left in two.
@@ -96,7 +111,7 @@ export const roadLoopMs = (signMs: number, difficulty: Difficulty) =>
  */
 export function signRide(signMs: number) {
   const { rideMs } = ROAD_SIGNS;
-  const ms = 2 * rideMs + signMs;
+  const ms = signUpMs(signMs, true);
   const jumps = [
     0,
     rideMs / 2,

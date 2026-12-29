@@ -10,6 +10,7 @@ import { PixelRatio, StyleSheet, View } from "react-native";
 
 import { useScreenSize } from "@/lib/useScreenSize";
 import { useTablet } from "@/lib/useTablet";
+import { useWide } from "@/lib/WideScreen";
 import { BORDER, colors } from "@/theme/theme";
 
 import { type BoardLayout, boardLayout, sceneMin } from "./boardLayout";
@@ -30,6 +31,7 @@ export function RedPenScene({
   children: (layout: BoardLayout) => ReactNode;
 }) {
   const tablet = useTablet();
+  const wide = useWide();
   const { height: screenHeight } = useScreenSize();
   const [size, setSize] = useState<{ width: number; height: number } | null>(
     null,
@@ -37,7 +39,13 @@ export function RedPenScene({
   const scene = useRef<ComponentRef<typeof View>>(null);
   const measured = (width: number, height: number) =>
     setSize({ width, height: height - BORDER });
-  const screen = { screenHeight, scale: PixelRatio.get(), tablet };
+  const screen = {
+    screenHeight,
+    // The website's art is whole pixels of the page, whatever the browser's zoom.
+    scale: wide ? 1 : PixelRatio.get(),
+    tablet,
+    upright: wide?.upright,
+  };
   const layout = size && boardLayout({ ...size, ...screen });
 
   // Before the first frame, so the scene never opens empty; `onLayout` keeps it right after.
@@ -48,7 +56,11 @@ export function RedPenScene({
   return (
     <View
       ref={scene}
-      style={[styles.scene, { minHeight: sceneMin(screen) + BORDER }]}
+      style={[
+        styles.scene,
+        // The website's least counts its edge, so a laptop's short window needs no scrolling.
+        { minHeight: sceneMin(screen) + (wide ? 0 : BORDER) },
+      ]}
       onLayout={(e) => {
         const { width, height } = e.nativeEvent.layout;
 
@@ -62,9 +74,10 @@ export function RedPenScene({
             art={layout.art}
             floor={layout.floor}
             wall={layout.wall}
+            beside={layout.beside}
           />
           {children(layout)}
-          {layout.stik && <Teacher state={state} art={layout.art} />}
+          {layout.stik && <Teacher state={state} layout={layout} />}
         </>
       )}
     </View>

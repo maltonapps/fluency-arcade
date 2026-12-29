@@ -175,6 +175,11 @@
     "url": "https://hono.dev"
   },
   {
+    "name": "jszip",
+    "licence": "MIT",
+    "url": "https://github.com/Stuk/jszip"
+  },
+  {
     "name": "radix-ui",
     "licence": "MIT",
     "url": "https://radix-ui.com/primitives"
@@ -223,6 +228,11 @@
     "name": "resend",
     "licence": "MIT",
     "url": "https://github.com/resend/resend-node#readme"
+  },
+  {
+    "name": "sql.js",
+    "licence": "MIT",
+    "url": "http://github.com/sql-js/sql.js"
   },
   {
     "name": "ts-fsrs",

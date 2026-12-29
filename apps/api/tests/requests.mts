@@ -82,6 +82,7 @@ export const requestsOf = (accountId: string) =>
     ],
     dailyAddress: PACKS.map((id) => ({ path: addresses.dailyAddress(id) })),
     dueAddress: PACKS.map((id) => ({ path: addresses.dueAddress(id) })),
+    galleryAddress: PACKS.map((id) => ({ path: addresses.galleryAddress(id) })),
     gameOverAddress: PACKS.map((id) => ({
       path: addresses.gameOverAddress(id, [...played, "nope"]),
     })),

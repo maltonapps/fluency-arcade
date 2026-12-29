@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 import { AreaScreen } from "../hub/AreaScreen";
 
-import g from "./gallery.module.css";
+import g from "@fluency-arcade/web-ui/features/gallery/gallery.module.css";
 
 /**
  * `/wordbook/gallery` (#1292): the gallery under the shared top bar; BACK

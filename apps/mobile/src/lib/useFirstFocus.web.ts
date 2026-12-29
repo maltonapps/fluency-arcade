@@ -1,13 +1,14 @@
 import { type ComponentRef, type RefObject, useEffect, useRef } from "react";
 import type { View } from "react-native";
 
-/** Something still on screen has the focus: a box being typed in, say. */
+/** Something still on screen has the focus: a box being typed in, say. A disabled control (a tile just picked) has let go of it. */
 const focusTaken = () => {
   const { activeElement: active } = document;
 
   return (
     active !== null &&
     active !== document.body &&
+    !active.matches(":disabled") &&
     active.getClientRects().length > 0
   );
 };

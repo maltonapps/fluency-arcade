@@ -4,9 +4,9 @@ import { STUDY } from "@fluency-arcade/core/config/game";
 import { useTranslations } from "next-intl";
 
 import { buttonClass } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
+import { AnkiDeckIcon } from "@fluency-arcade/web-ui/features/anki/AnkiDeckIcon.tsx";
 
 import { RowFace } from "./BoardRows";
-import { AnkiDeckIcon } from "./DeckIcons";
 import { SizeRow } from "./SizeRow";
 
 import g from "../duel/game.module.css";

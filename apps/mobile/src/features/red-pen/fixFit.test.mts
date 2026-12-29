@@ -11,13 +11,16 @@ import { redPenGaps } from "@fluency-arcade/core/features/red-pen/redPenRounds";
 import { listPacks, loadPack } from "@fluency-arcade/core/packs/index";
 
 import { drawnEms } from "../../theme/readWordsFont.mts";
-import { fixFit } from "./fixFit.ts";
+import { fixFit, wideFix } from "./fixFit.ts";
 
 /** A 320dp phone's answer row, inside its padding. */
 const NARROW = { row: 296, gap: 8, height: 48, fontScale: 1 };
 
 /** A button's padding and edge, both sides: 6 and 4 points each. */
 const EDGES = 20;
+
+/** A script without spaces wraps between its letters. */
+const UNSPACED = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
 
 const sum = (values: readonly number[]) => values.reduce((a, b) => a + b, 0);
 
@@ -41,8 +44,6 @@ describe("fixFit", () => {
   });
 
   it("keeps every word of every pack's options whole on narrow phones and with larger text", async () => {
-    // A script without spaces wraps between its letters.
-    const unspaced = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
     const cut = new Set<string>();
 
     for (const { id } of listPacks()) {
@@ -56,7 +57,7 @@ describe("fixFit", () => {
             });
 
             options.forEach((option, i) => {
-              for (const word of unspaced.test(option)
+              for (const word of UNSPACED.test(option)
                 ? []
                 : option.split(" ")) {
                 if (drawnEms(word) * font * fontScale > widths[i] - EDGES) {
@@ -70,5 +71,34 @@ describe("fixFit", () => {
     }
 
     assert.deepEqual([...cut], []);
+  });
+
+  it("keeps every pack's options whole and at 11 or more on a desktop's row, 640 wide at most", async () => {
+    for (const { id } of listPacks()) {
+      for (const { options } of redPenGaps(await loadPack(id))) {
+        // A 600px window's strip, and the most of a big screen's, drawn at twice the size.
+        for (const [row, s] of [
+          [512, 1],
+          [640, 1],
+          [640, 2],
+        ]) {
+          const { font, widths } = fixFit(options, {
+            ...wideFix(s),
+            row,
+          });
+
+          assert.ok(font >= 11, `${id}: ${options.join(" ")}`);
+
+          for (const [i, option] of options.entries()) {
+            for (const word of UNSPACED.test(option) ? [] : option.split(" ")) {
+              assert.ok(
+                drawnEms(word) * font <= widths[i] - 24 * s,
+                `${id}: ${word} in ${String(row)}`,
+              );
+            }
+          }
+        }
+      }
+    }
   });
 });

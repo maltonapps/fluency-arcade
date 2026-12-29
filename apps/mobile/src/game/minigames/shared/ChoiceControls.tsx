@@ -70,6 +70,7 @@ export function ChoiceControls({
     column || stacked ? 1 : twoByTwo ? 2 : options.length,
   );
   const first = useFirstFocus(live && wide);
+  const firstPick = options.find((option) => option !== barred);
 
   useArrowFocus(row);
 
@@ -85,7 +86,7 @@ export function ChoiceControls({
       {options.map((option, i) => (
         <ChoiceButton
           key={`${round.promptId}-${option}`}
-          ref={i === 0 ? first : undefined}
+          ref={option === firstPick ? first : undefined}
           keyNumber={i + 1}
           t={{
             text: waiting ? " " : option,

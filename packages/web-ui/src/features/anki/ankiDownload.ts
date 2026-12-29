@@ -1,36 +1,29 @@
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import type { SqlJsStatic } from "sql.js";
 
-import type { Translator } from "@fluency-arcade/web-ui/i18n/translator.ts";
-
+import type { Translator } from "../../i18n/translator.ts";
 import { ankiFileName, type ExportEntry } from "./ankiExport.ts";
-
-/**
- * SQLite's wasm for sql.js, a committed copy of the installed package's
- * `dist/sql-wasm-browser.wasm` named for its version (a test keeps them equal).
- */
-export const SQL_WASM_URL = "/vendor/sql.js/sql-wasm-1.17.0.wasm";
 
 /** sql.js once loaded this visit; cleared on failure so the next tap loads again. */
 let sqlLoad: Promise<SqlJsStatic> | null = null;
 
-function loadSql(): Promise<SqlJsStatic> {
+function loadSql(wasmUrl: string): Promise<SqlJsStatic> {
   if (sqlLoad) {
     return sqlLoad;
   }
 
   // The wasm is fetched here rather than by sql.js, which keeps a failed
   // load for the rest of the visit: initSqlJs only runs once the bytes are in.
-  sqlLoad = initSql();
+  sqlLoad = initSql(wasmUrl);
 
   return sqlLoad;
 }
 
-async function initSql(): Promise<SqlJsStatic> {
+async function initSql(wasmUrl: string): Promise<SqlJsStatic> {
   try {
     const [{ default: initSqlJs }, wasmBinary] = await Promise.all([
       import("sql.js"),
-      fetchWasm(),
+      fetchWasm(wasmUrl),
     ]);
 
     return await initSqlJs({ wasmBinary });
@@ -41,11 +34,11 @@ async function initSql(): Promise<SqlJsStatic> {
   }
 }
 
-async function fetchWasm(): Promise<ArrayBuffer> {
-  const response = await fetch(SQL_WASM_URL);
+async function fetchWasm(wasmUrl: string): Promise<ArrayBuffer> {
+  const response = await fetch(wasmUrl);
 
   if (!response.ok) {
-    throw new Error(`${SQL_WASM_URL}: HTTP ${response.status}`);
+    throw new Error(`${wasmUrl}: HTTP ${response.status}`);
   }
 
   return response.arrayBuffer();
@@ -61,10 +54,12 @@ export async function exportAnkiDeck(
   entries: readonly ExportEntry[],
   now: Date,
   t: Translator,
+  /** Where the website serves sql.js's `dist/sql-wasm-browser.wasm`. */
+  wasmUrl: string,
 ) {
   const [{ buildApkg }, SQL] = await Promise.all([
     import("./ankiPackage.ts"),
-    loadSql(),
+    loadSql(wasmUrl),
   ]);
   const bytes = await buildApkg(pack, entries, now, SQL, t);
   // Copied into a plain ArrayBuffer, which is what a Blob takes.

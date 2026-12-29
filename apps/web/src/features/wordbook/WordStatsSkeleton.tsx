@@ -3,9 +3,8 @@
 import { useTranslations } from "next-intl";
 
 import { StatsKey } from "@fluency-arcade/web-ui/features/wordbook/StatsKey.tsx";
-
-import { WordStatsFrame } from "./WordStatsParts";
-import { RangeSwitch } from "./WordStatsSwitches";
+import { WordStatsFrame } from "@fluency-arcade/web-ui/features/wordbook/WordStatsParts.tsx";
+import { RangeSwitch } from "@fluency-arcade/web-ui/features/wordbook/WordStatsSwitches.tsx";
 
 import w from "@fluency-arcade/web-ui/features/wordbook/wordbook.module.css";
 import c from "@fluency-arcade/web-ui/features/wordbook/wordCard.module.css";
@@ -52,7 +51,7 @@ export function WordStatsSkeleton({ shell = false }: { shell?: boolean }) {
           }
         >
           <div className={s.controls}>
-            <RangeSwitch range={null} />
+            <RangeSwitch t={t} range={null} />
             <span className={s.chipsBlock} />
           </div>
           <section className={s.section}>

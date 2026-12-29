@@ -1,19 +1,14 @@
-import {
-  type GalleryTopic,
-  galleryTopics,
-} from "@fluency-arcade/core/features/gallery/galleryTopics";
-import { isPackId, loadPack } from "@fluency-arcade/core/packs/index";
+import type { GalleryTopic } from "@fluency-arcade/core/features/gallery/galleryTopics";
 import { WORDBOOK_TAG } from "@fluency-arcade/server/cacheTags";
+import { readGallery } from "@fluency-arcade/server/features/gallery/data/gallery";
 import { cacheLife, cacheTag } from "next/cache";
 
-import { readLabelledItems } from "@/features/wordbook/server/labelledItems";
 import { signedInUserId } from "@/server/signedIn";
 
 import "server-only";
 
 /**
- * The signed-in account's gallery in one pack (#1292): each offered topic's
- * words, met and painted, from the Wordbook's labels. Kept like the
+ * The signed-in account's gallery in one pack (`readGallery`), kept like the
  * Wordbook's reads (`loadWordbookGroups`): private to this browser for a few
  * minutes, cleared by a duel recorded (`WORDBOOK_TAG`). Null for a guest or
  * a pack the server doesn't know.
@@ -27,14 +22,5 @@ export async function loadGallery(
 
   const userId = await signedInUserId();
 
-  if (!userId || !isPackId(packId)) {
-    return null;
-  }
-
-  const [pack, items] = await Promise.all([
-    loadPack(packId),
-    readLabelledItems(userId, packId),
-  ]);
-
-  return galleryTopics(pack, items);
+  return userId ? readGallery(userId, packId) : null;
 }

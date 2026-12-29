@@ -4,6 +4,7 @@ import * as breakdown from "@fluency-arcade/server/routes/breakdown";
 import * as daily from "@fluency-arcade/server/routes/daily";
 import * as due from "@fluency-arcade/server/routes/due";
 import * as duels from "@fluency-arcade/server/routes/duels";
+import * as gallery from "@fluency-arcade/server/routes/gallery";
 import * as gameOver from "@fluency-arcade/server/routes/gameOver";
 import * as lessons from "@fluency-arcade/server/routes/lessons";
 import * as missed from "@fluency-arcade/server/routes/missed";
@@ -45,6 +46,7 @@ const ROUTES: Record<string, Route> = {
   "/api/packs/:packId/bests/:minigameId": bests,
   "/api/packs/:packId/daily": daily,
   "/api/packs/:packId/due": due,
+  "/api/packs/:packId/gallery": gallery,
   "/api/packs/:packId/game-over": gameOver,
   "/api/packs/:packId/lessons": lessons,
   "/api/packs/:packId/missed": missed,

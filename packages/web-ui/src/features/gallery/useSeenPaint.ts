@@ -11,7 +11,7 @@ import {
   useSyncExternalStore,
 } from "react";
 
-import { storedSeen, writeSeen } from "./storedSeen";
+import { storedSeen, writeSeen } from "./storedSeen.ts";
 
 /** Nothing to listen for: the stored paint is read once a visit, and another tab's visit doesn't change this one. */
 const never = () => () => undefined;
@@ -70,6 +70,19 @@ export function useSeenPaint(
         }
       });
     };
+  }, []);
+
+  // The same for a page the browser kept whole and shows again on Back.
+  useEffect(() => {
+    const shownAgain = ({ persisted }: PageTransitionEvent) => {
+      if (persisted) {
+        setVisit(null);
+      }
+    };
+
+    window.addEventListener("pageshow", shownAgain);
+
+    return () => window.removeEventListener("pageshow", shownAgain);
   }, []);
 
   useEffect(() => {

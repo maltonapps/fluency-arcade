@@ -4,6 +4,7 @@ import {
   type Browser,
   type BrowserContext,
   expect,
+  type Locator,
   type Page,
 } from "@playwright/test";
 import { eq } from "drizzle-orm";
@@ -60,6 +61,43 @@ export async function failRead(
   ]);
 
   return () => context.clearCookies({ name: FAIL_COOKIE });
+}
+
+/** Presses `link` with its page's read held back: the page says it is loading and the link dims, until the read is let through. */
+export async function expectHeldWhileLoading(page: Page, link: Locator) {
+  const reads = (url: URL) => url.pathname.endsWith(".data");
+  const loading = page
+    .getByRole("status")
+    .getByText(en.nav.loading, { exact: true });
+  const dimmed = () =>
+    link.evaluate((el) => {
+      for (let at: Element | null = el; at; at = at.parentElement) {
+        if (getComputedStyle(at).opacity !== "1") {
+          return true;
+        }
+      }
+
+      return false;
+    });
+  const here = page.url();
+  let letThrough = () => {};
+  const held = new Promise<void>((resolve) => {
+    letThrough = resolve;
+  });
+
+  await page.route(reads, async (route) => {
+    await held;
+    await route.continue();
+  });
+  await expect(loading).toBeHidden();
+  expect(await dimmed()).toBe(false);
+  await link.click();
+  await expect(loading).toBeVisible();
+  expect(await dimmed()).toBe(true);
+  expect(page.url()).toBe(here);
+  letThrough();
+  await expect(page).not.toHaveURL(here);
+  await page.unroute(reads);
 }
 
 /** Two players, each missing a word of their own, ask for a page at once, five times: each answer names its own player and word, never the other's. */

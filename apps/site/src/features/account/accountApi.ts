@@ -20,6 +20,16 @@ const sessionCookies = (request: Request) =>
     .filter((c) => SESSION_COOKIE.test(c))
     .join("; ");
 
+/** The API answered, but with a status that isn't an answer to show. */
+export class ApiRefusal extends Error {
+  readonly status: number;
+
+  constructor(address: string, status: number) {
+    super(`${address} answered ${String(status)}`);
+    this.status = status;
+  }
+}
+
 /**
  * Reads the API as the visitor who made `request`: with their session's
  * cookies, and nothing else of theirs. One is made for each request and keeps nothing, so
@@ -48,7 +58,7 @@ export function accountApi(request: Request, apiUrl: string) {
     if (!response.ok) {
       await response.body?.cancel();
 
-      throw new Error(`${address} answered ${String(response.status)}`);
+      throw new ApiRefusal(address, response.status);
     }
 
     const answer = parse(await response.json());

@@ -37,6 +37,11 @@ describe("wideSize", () => {
     assert.equal(wideSize(1200, 1600)?.desktop, true);
   });
 
+  it("has room for game over's strip of the scene from 500 high, as the website", () => {
+    assert.equal(wideSize(1280, 499)?.strip, false);
+    assert.equal(wideSize(1280, 500)?.strip, true);
+  });
+
   it("gives a duel's height inside its margins, before the step, no taller than its frame", () => {
     const tall = (width: number, height: number) =>
       Math.round(wideSize(width, height, "duel")?.tall ?? 0);

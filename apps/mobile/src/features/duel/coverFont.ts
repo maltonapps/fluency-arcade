@@ -34,6 +34,14 @@ export const LOW_COVER: CoverSizes = {
   most: 30,
 };
 
+/** `sizes` over a row only as tall as its answers, `height` inside its edge (Red pen's): the least room round the words, and between them where the word needs it, so a sentence keeps its size. */
+export function overAnswers(sizes: CoverSizes, height: number): CoverSizes {
+  const padY = Math.min(2, sizes.padY);
+  const spare = height - sizes.label - 2 * padY - sizes.most * 1.2;
+
+  return { ...sizes, padY, gap: Math.max(2, Math.min(sizes.gap, spare)) };
+}
+
 /** The type size of the word in a band that covers an answer row `width` by `height`, under its label: a whole sentence takes two lines. */
 export const coverFont = (
   word: string,

@@ -6,12 +6,13 @@ import {
   paintCutOffs,
 } from "@fluency-arcade/core/features/gallery/paintedCells";
 import { seenText } from "@fluency-arcade/core/features/gallery/seenPaint";
-import { useTranslations } from "next-intl";
+import type { PackShell } from "@fluency-arcade/core/packs/types";
+import { useTranslations } from "use-intl";
 
-import { useMenuScreen } from "../../components/MenuScreen";
-import { Frame } from "./Frame";
-import { GalleryHead } from "./GalleryHead";
-import { useSeenPaint } from "./useSeenPaint";
+import { Frame } from "./Frame.tsx";
+import { GalleryHead } from "./GalleryHead.tsx";
+import type { GallerySite } from "./gallerySite.ts";
+import { useSeenPaint } from "./useSeenPaint.ts";
 
 import g from "./gallery.module.css";
 
@@ -20,12 +21,21 @@ import g from "./gallery.module.css";
  * how many pictures are finished, then a frame per offered topic, in the
  * topics' order, so no frame moves from visit to visit.
  */
-export function GalleryView({ topics }: { topics: readonly GalleryTopic[] }) {
+export function GalleryView({
+  site,
+  pack,
+  account,
+  topics,
+}: {
+  site: GallerySite;
+  pack: PackShell;
+  /** The player's id: whose last visit this browser remembers. */
+  account: string;
+  topics: readonly GalleryTopic[];
+}) {
   const t = useTranslations();
-  const { pack, account } = useMenuScreen();
   const { seen, draws } = useSeenPaint(
-    // The page gives this view to an account only.
-    account.user?.id ?? "",
+    account,
     pack.meta.id,
     seenText(
       Object.fromEntries(topics.map((at) => [at.topic, paintCutOffs(at)])),
@@ -45,6 +55,7 @@ export function GalleryView({ topics }: { topics: readonly GalleryTopic[] }) {
         {topics.map((at) => (
           <Frame
             key={at.topic}
+            site={site}
             at={at}
             seen={seen[at.topic] ?? null}
             draws={draws}
