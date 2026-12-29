@@ -7,13 +7,15 @@ import {
 
 /** Any other address gets React Router's own 404, which root.tsx draws (`ErrorBoundary`). */
 export default [
-  index("routes/home.tsx"),
   route("learn/:language", "routes/learn.tsx"),
   route("learn/:language/:game", "routes/learnGame.tsx"),
   layout("routes/account.tsx", [
+    index("routes/home.tsx"),
+    route("account", "routes/accountPage.tsx"),
     route("wordbook", "routes/wordbook.tsx"),
     route("wordbook/progress", "routes/progress.tsx"),
   ]),
+  route("account/menu", "routes/menuStats.ts"),
   route("wordbook/stats", "routes/wordStats.ts"),
   route("privacy", "routes/privacy.tsx"),
   route("terms", "routes/terms.tsx"),

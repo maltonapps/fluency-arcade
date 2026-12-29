@@ -205,62 +205,7 @@
   background: var(--line);
 }
 
-.signIn,
-.chip {
-  --focus-border: 0px;
-
-  display: flex;
-  align-items: center;
-  height: 100%;
-  min-height: 0;
-  text-decoration: none;
-  border: 0;
-}
-
-.signIn:hover,
-.chip:hover {
-  background: #3b335a;
-}
-
-.signIn {
-  font-size: calc(15px * var(--s));
-}
-
-/* SIGN IN on a phone, where its words don't fit beside a long title. */
-.person {
-  display: none;
-  width: 16px;
-  height: 18px;
-}
-
-.chip {
-  gap: calc(10px * var(--s));
-  min-width: 0;
-  max-width: calc(260px * var(--s));
-  padding: 4px calc(12px * var(--s)) 4px 4px;
-}
-
-.chipName {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.initial {
-  display: flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  width: calc(28px * var(--s));
-  height: calc(28px * var(--s));
-  font-size: calc(18px * var(--s));
-  font-weight: 700;
-  color: var(--ink);
-  background: var(--player);
-}
-
-/* The top bar on a phone: BACK shrinks to "<", the account to its initial. */
+/* The top bar on a phone: BACK shrinks to "<". */
 @media (width < 600px) {
   .back {
     padding: 0;
@@ -274,26 +219,18 @@
     height: 44px;
   }
 
-  .cornerSound,
-  .signIn,
-  .chip {
-    justify-content: center;
+  .cornerSound {
     width: 36px;
-    padding: 0;
   }
 
-  .signInText,
-  .chipName {
+  /* The account's one button is the whole corner, and SOUND is in its menu. */
+  .cornerJoined {
+    height: auto;
+    border: 0;
+  }
+
+  .cornerJoined .cornerSound,
+  .cornerJoined .cornerDivider {
     display: none;
-  }
-
-  .person {
-    display: block;
-  }
-
-  .initial {
-    width: 26px;
-    height: 26px;
-    font-size: 15px;
   }
 }

@@ -1,6 +1,11 @@
 "use client";
 
+import {
+  CONFIRMED_PATH,
+  RESET_PATH,
+} from "@fluency-arcade/core/features/account/emailPanel";
 import type { LanguagePack, PackShell } from "@fluency-arcade/core/packs/types";
+import Link from "next/link";
 import { createContext, type ReactNode, use, useState } from "react";
 
 import { type Account, useAccount } from "@/features/account/useAccount";
@@ -8,14 +13,17 @@ import { usePackContent } from "@/features/language/usePackContent";
 
 import { packVars } from "@fluency-arcade/web-ui/components/packVars.ts";
 import { PortalRoot } from "@fluency-arcade/web-ui/components/ui/PortalRoot.tsx";
+import type { SignInReturns } from "@fluency-arcade/web-ui/features/account/accountSite.ts";
+import type { ResetReturn } from "@fluency-arcade/web-ui/features/account/resetReturn.ts";
+import { SignInDialog } from "@fluency-arcade/web-ui/features/account/SignInDialog.tsx";
+import { signInReturn } from "@fluency-arcade/web-ui/features/account/signInReturn.ts";
 
-import type { ResetReturn } from "../features/account/resetReturn";
-import { SignInDialog } from "../features/account/SignInDialog";
 import {
   forgetResetReturn,
   useResetReturn,
 } from "../features/account/useResetReturn";
 import { useChosenPack } from "../features/language/ChosenPack";
+import { useScreenAccount } from "./ScreenAccount";
 
 import styles from "../features/duel/game.module.css";
 import n from "./nav.module.css";
@@ -85,9 +93,17 @@ export function useMenuScreen(): MenuScreenValue {
   return value;
 }
 
+/** A provider comes back to the page the player signed in from, query and all (a scene's deck); the emails' links lead to the hub. */
+const returns = (): SignInReturns => ({
+  provider: signInReturn(new URL(window.location.href)),
+  confirmed: CONFIRMED_PATH,
+  reset: RESET_PATH,
+});
+
 /** The sign-in dialog, while SIGN IN is open; inside the screen's `PortalRoot`, so it keeps the pack's fonts. */
 export function MenuSignIn() {
   const value = use(MenuScreenContext);
+  const { shownProviders } = useScreenAccount();
 
   if (!value?.signInOpen) {
     return null;
@@ -95,10 +111,10 @@ export function MenuSignIn() {
 
   return (
     <SignInDialog
+      site={{ Link, providers: shownProviders, returns }}
       reset={value.reset}
       onClose={value.closeSignIn}
-      onSignIn={value.account.signIn}
-      onEmailSignIn={value.account.showSignedIn}
+      onEmailSignIn={value.account.renderAgain}
     />
   );
 }

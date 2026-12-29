@@ -68,10 +68,18 @@ export default function Wordbook({
       visitor={visitor}
     >
       <main className={w.body}>
-        <NoPlayer visitor={visitor} app={app} />
+        <NoPlayer visitor={visitor} />
         {book === "failed" && <PageFailed />}
-        {book && book !== "failed" && (
-          <WordbookPage data={book} app={app} siteUrl={siteUrl} asked={asked} />
+        {book && book !== "failed" && visitor && visitor !== "failed" && (
+          <WordbookPage
+            // Another account's search and open dialog aren't this one's.
+            key={visitor.id}
+            data={book}
+            app={app}
+            siteUrl={siteUrl}
+            asked={asked}
+            account={visitor.id}
+          />
         )}
       </main>
     </AccountScreen>

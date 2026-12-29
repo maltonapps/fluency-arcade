@@ -9,6 +9,7 @@ import { describe, it } from "node:test";
 import { z } from "zod";
 
 import {
+  afterConfirmLink,
   afterEmailRequest,
   emailFormProblem,
   isEmailMode,
@@ -183,5 +184,22 @@ describe("keptPassword", () => {
     assert.equal(keptPassword("signIn", "forgot", "hunter22"), "");
     assert.equal(keptPassword("forgot", "signIn", "hunter22"), "");
     assert.equal(keptPassword("reset", "signIn", "hunter22"), "");
+  });
+});
+
+describe("afterConfirmLink", () => {
+  // Each code Better Auth's verify-email sends the browser back with.
+  for (const code of ["TOKEN_EXPIRED", "INVALID_TOKEN", "USER_NOT_FOUND"]) {
+    it(`opens SIGN IN, which sends a new link, on ${code}`, () => {
+      assert.deepEqual(afterConfirmLink(code), {
+        mode: "signIn",
+        notice: "linkExpired",
+      });
+    });
+  }
+
+  it("leaves a provider's code, and none, to the provider's line", () => {
+    assert.equal(afterConfirmLink("access_denied"), null);
+    assert.equal(afterConfirmLink(null), null);
   });
 });

@@ -6,29 +6,38 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
+import { siteBack } from "@fluency-arcade/core/features/premium/premiumBack";
+
 import {
-  accountUrl,
   arcadeUrl,
+  dailyUrl,
   homeUrl,
+  languageUrl,
   lessonsUrl,
   practiceUrl,
   practiseUrl,
   premiumUrl,
 } from "./gameApp.ts";
 
-const app = { appUrl: "https://play.example.com", packId: "ko-en" };
+const app = {
+  appUrl: "https://play.example.com",
+  siteUrl: "https://site.example.com",
+  packId: "ko-en",
+};
 const url = (path: string) => `https://play.example.com${path}`;
 
-describe("accountUrl", () => {
-  it("leads to the game app's sign-in and account page, in the course", () => {
-    assert.equal(accountUrl(app, "signIn"), url("/sign-in?course=ko-en"));
-    assert.equal(accountUrl(app, "account"), url("/account?course=ko-en"));
-  });
-});
-
 describe("premiumUrl", () => {
-  it("leads to the game app's premium screen", () => {
-    assert.equal(premiumUrl(app), url("/premium?course=ko-en"));
+  it("leads to the game app's premium screen, naming the page BACK returns to", () => {
+    const opened = new URL(
+      premiumUrl(app, "/wordbook?topic=food&course=ko-en"),
+    );
+
+    assert.equal(opened.origin + opened.pathname, url("/premium"));
+    assert.equal(opened.searchParams.get("course"), "ko-en");
+    assert.equal(
+      siteBack(opened.searchParams.get("from"), app.siteUrl),
+      "https://site.example.com/wordbook?topic=food&course=ko-en",
+    );
   });
 });
 
@@ -65,6 +74,8 @@ describe("the game app's screens", () => {
     assert.equal(homeUrl(app), url("/?course=ko-en"));
     assert.equal(arcadeUrl(app), url("/arcade?course=ko-en"));
     assert.equal(lessonsUrl(app), url("/study/lessons?course=ko-en"));
+    assert.equal(dailyUrl(app), url("/daily?course=ko-en"));
+    assert.equal(languageUrl(app), url("/language?course=ko-en"));
   });
 });
 

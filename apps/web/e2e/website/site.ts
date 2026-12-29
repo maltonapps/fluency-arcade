@@ -1,13 +1,46 @@
+import { en } from "@fluency-arcade/core/i18n/en";
 import * as schema from "@fluency-arcade/server/schema";
-import { type Browser, type BrowserContext, expect } from "@playwright/test";
+import {
+  type Browser,
+  type BrowserContext,
+  expect,
+  type Page,
+} from "@playwright/test";
 import { eq } from "drizzle-orm";
 
+import { PACK } from "../fixtures/guest";
 import { seedHistory, WORDS, wrong } from "../fixtures/history";
+import { expectHydrated } from "../fixtures/hydration";
 import { givePremium } from "../fixtures/premium";
 import { signInNewPlayer, testDb } from "../fixtures/signedIn";
 
+/** `SITE_URL` in the website's `test` settings: its own address. */
+export const SITE_URL = "http://localhost:3395";
+
 /** `PLAY_URL` in the website's `test` settings. */
 export const GAME_APP = "https://play.fluencyarcade.com";
+
+/** The game app's premium screen, whose BACK returns to the website's page at `from`. */
+export const premiumFrom = (from: string) =>
+  `${GAME_APP}/premium?${new URLSearchParams({ from, course: PACK }).toString()}`;
+
+/** SIGN IN in the page's own message opens the panel, and its × leaves the page as it was. */
+export async function expectSignInPanel(page: Page) {
+  const here = page.url();
+  const signIn = page
+    .getByRole("main")
+    .getByRole("button", { name: en.account.signIn });
+
+  await expectHydrated(signIn);
+  await signIn.click();
+
+  const panel = page.getByRole("dialog", { name: en.account.panelTitle });
+
+  await expect(panel).toBeVisible();
+  await panel.getByRole("button", { name: en.title.close }).click();
+  await expect(panel).toBeHidden();
+  await expect(page).toHaveURL(here);
+}
 
 /** Names the address `serveFailingApi.mts` answers 500 for. */
 const FAIL_COOKIE = "better-auth.session_e2e_fail";

@@ -5,7 +5,7 @@ import {
 } from "@fluency-arcade/core/features/premium/premiumFeatures";
 import { getTranslations } from "next-intl/server";
 
-import { PixelPicture } from "@/components/icons/PixelPicture";
+import { PixelPicture } from "@fluency-arcade/web-ui/components/icons/PixelPicture.tsx";
 
 import p from "./premium.module.css";
 

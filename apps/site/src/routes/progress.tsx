@@ -3,6 +3,8 @@ import { env } from "cloudflare:workers";
 import { data, redirect } from "react-router";
 import { useTranslations } from "use-intl";
 
+import { progressHref } from "@fluency-arcade/web-ui/features/progress-page/progressUrl.ts";
+
 import { AccountScreen } from "../features/account/AccountScreen";
 import { withCourse } from "../features/account/courseLink";
 import { premiumUrl } from "../features/account/gameApp";
@@ -21,10 +23,8 @@ export const handle = { scripts: true };
 
 /** The signed-in player's Progress page (`/wordbook/progress`), read from the API as them. */
 export async function loader({ request }: Route.LoaderArgs) {
-  const { packId, read, player, visitor, text, headers } = await readVisit(
-    request,
-    env.API_URL,
-  );
+  const { packId, asked, read, player, visitor, text, headers } =
+    await readVisit(request, env.API_URL);
   const page =
     player &&
     (await readProgressPage(read, {
@@ -35,7 +35,18 @@ export async function loader({ request }: Route.LoaderArgs) {
 
   if (page === "premium") {
     // eslint-disable-next-line @typescript-eslint/only-throw-error -- React Router's way to redirect from a loader.
-    throw redirect(premiumUrl({ appUrl: env.PLAY_URL, packId }), { headers });
+    throw redirect(
+      premiumUrl(
+        {
+          appUrl: env.PLAY_URL,
+          siteUrl: new URL(request.url).origin,
+          packId,
+        },
+        // Not the part asked for, which leads to the premium screen again.
+        withCourse(progressHref("4w"), asked),
+      ),
+      { headers },
+    );
   }
 
   return data(
@@ -67,8 +78,10 @@ export default function Progress({
       visitor={visitor}
     >
       <main className={p.body}>
-        <NoPlayer visitor={visitor} app={app} />
-        {page && <ProgressPage data={page} lang={lang} app={app} />}
+        <NoPlayer visitor={visitor} />
+        {page && (
+          <ProgressPage data={page} lang={lang} app={app} asked={asked} />
+        )}
       </main>
     </AccountScreen>
   );

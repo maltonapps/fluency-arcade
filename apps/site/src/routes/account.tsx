@@ -15,7 +15,11 @@ export function loader({ request }: Route.LoaderArgs) {
   return {
     lang: courseLang(packId),
     shell: getPackShell(packId),
-    app: { appUrl: env.PLAY_URL, packId },
+    app: {
+      appUrl: env.PLAY_URL,
+      siteUrl: new URL(request.url).origin,
+      packId,
+    },
     asked,
   };
 }

@@ -5,7 +5,7 @@ import { Suspense } from "react";
 
 import { CourseScreen } from "@/components/CourseScreen";
 import { AreaFallback } from "@/components/ScreenFallbacks";
-import { AccountSettings } from "@/features/account/AccountSettings";
+import { AccountContents } from "@/features/account/AccountContents";
 import { AccountSkeleton } from "@/features/account/AccountSkeleton";
 import { AreaScreen } from "@/features/hub/AreaScreen";
 import { loadScreen } from "@/server/data/screen";
@@ -46,7 +46,7 @@ async function Account() {
   return (
     <CourseScreen screen={screen}>
       <AreaScreen screen="account">
-        <AccountSettings />
+        <AccountContents />
       </AreaScreen>
     </CourseScreen>
   );

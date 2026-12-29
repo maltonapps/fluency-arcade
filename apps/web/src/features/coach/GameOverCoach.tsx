@@ -24,7 +24,8 @@ import type { Translator } from "@fluency-arcade/web-ui/i18n/translator.ts";
 import { useWordbookHref } from "../wordbook/useWordbookHref";
 import { CoachBubble } from "./CoachBubble";
 
-import a from "../account/account.module.css";
+import a from "@fluency-arcade/web-ui/features/account/account.module.css";
+
 import c from "./coach.module.css";
 
 /** The game just played, as Stik's tip reads it: a duel or a Typing race run. */

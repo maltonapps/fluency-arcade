@@ -33,5 +33,5 @@ export const siteWordbook = ({
   arcadeHref: arcadeUrl(app),
   lessonsHref: lessonsUrl(app),
   wordHref: (itemId, list) => todayUrl(siteUrl, wordStatsPath(itemId, list)),
-  premiumHref: () => premiumUrl(app),
+  premiumHref: (from) => premiumUrl(app, withCourse(from, asked)),
 });
