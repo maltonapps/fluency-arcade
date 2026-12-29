@@ -5,12 +5,16 @@ import { StyleSheet, Text, View } from "react-native";
 import { useFormatter, useTranslations } from "use-intl";
 
 import { useTablet } from "@/lib/useTablet";
+import { useWide } from "@/lib/WideScreen";
 import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 
 import { BOARD_SIZES } from "./boardArt";
 import { MenuRow } from "./BoardRows";
 import { SizeRow } from "./SizeRow";
 import type { Board } from "./useStudyBoard";
+
+/** The board's padding above and below its rows on a desktop. */
+const WIDE_PADDING = 8;
 
 /**
  * The options board (#1415, round 79 option A, as the web's): a line each
@@ -101,6 +105,18 @@ export function BoardFrame({
 }) {
   const tablet = useTablet();
 
+  if (useWide()) {
+    return (
+      <View
+        {...(label !== undefined && { role: "region", "aria-label": label })}
+        style={[styles.board, styles.boardTablet, styles.wideBoard]}
+      >
+        {/* Not cut, for a row's focus corners: `web.css` takes the last row's line off. */}
+        <View {...{ dataSet: { boardRows: true } }}>{children}</View>
+      </View>
+    );
+  }
+
   return (
     <View
       accessibilityLabel={label}
@@ -126,6 +142,11 @@ const styles = StyleSheet.create({
   boardTablet: {
     minHeight: 6 * BOARD_SIZES.row + 2 * (BOARD_SIZES.padding + BORDER),
     paddingHorizontal: 20,
+  },
+  wideBoard: {
+    flexGrow: 1,
+    minHeight: 6 * BOARD_SIZES.row + 2 * (WIDE_PADDING + BORDER),
+    paddingVertical: WIDE_PADDING,
   },
   clip: { overflow: "hidden" },
   rows: { marginBottom: -2 },

@@ -5,6 +5,8 @@ import { useTranslations } from "use-intl";
 
 import { PixelArt } from "@/components/ui/PixelArt";
 import { PixelButton } from "@/components/ui/PixelButton";
+import { onePress } from "@/lib/onePress";
+import { useWide } from "@/lib/WideScreen";
 import { colors, fonts } from "@/theme/theme";
 
 import { PLAY_ROWS } from "./boardArt";
@@ -66,18 +68,32 @@ export function GoRow({
   play: boolean;
   onStart: () => void;
 }) {
+  const wide = useWide();
+
   return (
-    <View style={styles.go}>
-      <Text style={[styles.minutes, panel && styles.minutesOnBoard]}>
+    <View
+      style={[styles.go, wide && [styles.wideGo, { minHeight: 56 / wide.s }]]}
+    >
+      <Text
+        style={[
+          styles.minutes,
+          panel && styles.minutesOnBoard,
+          wide && styles.wideMinutes,
+        ]}
+      >
         {minutes}
       </Text>
       <PixelButton
         label={label}
         icon={play && <PixelArt rows={PLAY_ROWS} px={2} color={colors.ink} />}
         disabled={off}
-        onPress={onStart}
-        style={styles.start}
-        labelStyle={styles.startLabel}
+        onPress={onePress(onStart)}
+        style={[
+          styles.start,
+          wide && [styles.wideStart, { minHeight: 48 / wide.s }],
+          wide && !play && styles.nothing,
+        ]}
+        labelStyle={[styles.startLabel, wide && !play && styles.nothingLabel]}
       />
     </View>
   );
@@ -95,4 +111,21 @@ const styles = StyleSheet.create({
   minutesOnBoard: { color: colors.softInk },
   start: { minHeight: 48, gap: 10, marginRight: 4 },
   startLabel: { fontSize: 16, letterSpacing: 2 },
+  wideGo: { gap: 16 },
+  wideMinutes: { fontSize: 13, color: colors.muted },
+  wideStart: {
+    gap: 12,
+    marginRight: 0,
+    paddingHorizontal: 20,
+    paddingVertical: 0,
+  },
+  // With nothing to deal, a switched-off card's look.
+  nothing: {
+    backgroundColor: colors.track,
+    borderColor: colors.trackEdge,
+    borderStyle: "dashed",
+    boxShadow: "none",
+    opacity: 1,
+  },
+  nothingLabel: { color: colors.muted },
 });

@@ -5,10 +5,13 @@ import { Pressable, StyleSheet, Text } from "react-native";
 import { PixelArt } from "@/components/ui/PixelArt";
 import { usePlaySound } from "@/features/sound/usePlaySound";
 import { useScreenSize } from "@/lib/useScreenSize";
+import { useWide } from "@/lib/WideScreen";
 import { colors, fonts } from "@/theme/theme";
 
-import { BOARD_SIZES, DOWN_ROWS } from "./boardArt";
+import { DOWN_ROWS } from "./boardArt";
 import { ChoiceDialog } from "./ChoiceDialog";
+import { RowSelect } from "./RowSelect";
+import { rowStyles } from "./rowStyles";
 
 /** Under this width a row's text is a step smaller, so its longest value fits. */
 const NARROW = 360;
@@ -16,9 +19,18 @@ const NARROW = 360;
 /** A row's label, on its left. */
 export function RowLabel({ label }: { label: string }) {
   const narrow = useScreenSize().width < NARROW;
+  const wide = useWide() !== null;
 
   return (
-    <Text style={[styles.label, narrow && styles.labelNarrow]}>{label}</Text>
+    <Text
+      style={[
+        styles.label,
+        narrow && styles.labelNarrow,
+        wide && styles.wideLabel,
+      ]}
+    >
+      {label}
+    </Text>
   );
 }
 
@@ -35,6 +47,7 @@ export function RowFace({
   children: ReactNode;
 }) {
   const narrow = useScreenSize().width < NARROW;
+  const wide = useWide() !== null;
 
   return (
     <>
@@ -43,6 +56,7 @@ export function RowFace({
         style={[
           styles.value,
           narrow && styles.valueNarrow,
+          wide && styles.wideValue,
           missed && styles.missed,
         ]}
       >
@@ -55,7 +69,7 @@ export function RowFace({
 
 /**
  * A row that opens its list in a pop-up (DECK, TOPIC, DIRECTION, TYPE,
- * LEVEL; #1415), pressed anywhere on it.
+ * LEVEL; #1415), pressed anywhere on it; on a desktop the browser's own menu.
  */
 export function MenuRow<T extends string>({
   label,
@@ -78,7 +92,30 @@ export function MenuRow<T extends string>({
 }) {
   const playSound = usePlaySound();
   const [open, setOpen] = useState(false);
+  const wide = useWide() !== null;
   const shown = name(value);
+  const face = (
+    <RowFace label={label} missed={missed}>
+      {shown}
+      {count !== undefined && (
+        <Text style={[styles.count, wide && styles.wideCount]}> {count}</Text>
+      )}
+    </RowFace>
+  );
+
+  if (wide) {
+    return (
+      <RowSelect
+        label={label}
+        value={value}
+        choices={choices}
+        name={name}
+        onPick={onPick}
+      >
+        {face}
+      </RowSelect>
+    );
+  }
 
   return (
     <>
@@ -95,10 +132,7 @@ export function MenuRow<T extends string>({
         }}
         style={({ pressed }) => [rowStyles.row, pressed && styles.pressed]}
       >
-        <RowFace label={label} missed={missed}>
-          {shown}
-          {count !== undefined && <Text style={styles.count}> {count}</Text>}
-        </RowFace>
+        {face}
       </Pressable>
       {open && (
         <ChoiceDialog
@@ -113,18 +147,6 @@ export function MenuRow<T extends string>({
     </>
   );
 }
-
-/** Every row's box, with a thin line under it. */
-export const rowStyles = StyleSheet.create({
-  row: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 10,
-    minHeight: BOARD_SIZES.row,
-    borderBottomWidth: 2,
-    borderColor: colors.track,
-  },
-});
 
 const styles = StyleSheet.create({
   pressed: { backgroundColor: colors.track },
@@ -145,5 +167,8 @@ const styles = StyleSheet.create({
   },
   valueNarrow: { fontSize: 14, letterSpacing: 0.5 },
   missed: { color: colors.rivalInk },
+  wideLabel: { fontSize: 13, letterSpacing: 2, color: colors.muted },
+  wideValue: { fontSize: 17, lineHeight: 18.7 },
   count: { fontFamily: fonts.words, color: colors.softInk },
+  wideCount: { fontSize: 16, letterSpacing: 0, color: colors.muted },
 });

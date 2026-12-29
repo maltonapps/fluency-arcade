@@ -104,6 +104,8 @@ export function useLesson(
       duelId.current = randomUUID();
       dispatch({ type: "start", seed: String(Math.random()), at: Date.now() });
     },
+    /** A judged round's next, before its beat is over (Enter on a desktop). */
+    goOn: () => dispatch({ type: "next", at: Date.now() }),
     again: () => dispatch({ type: "again" }),
   };
 }

@@ -7,9 +7,16 @@ import type { Topic } from "@fluency-arcade/core/packs/topics";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
+import { useWide } from "@/lib/WideScreen";
 import { colors, fonts } from "@/theme/theme";
 
-import { TILE_BOX, TILE_TEXT_SCALE, tileStyles } from "./tileStyles";
+import {
+  TILE_BOX,
+  TILE_TEXT_SCALE,
+  tileStyles,
+  WIDE_BOX,
+  wideTile,
+} from "./tileStyles";
 
 /** A lesson square at its largest, the gap between two, and how many share a row. */
 const SQUARE = 8;
@@ -28,6 +35,7 @@ export function TopicTile({
   lessons,
   done,
   width,
+  nameSize,
   onPress,
 }: {
   topic: Topic;
@@ -36,15 +44,18 @@ export function TopicTile({
   /** The topic's lessons done. */
   done: readonly number[] | undefined;
   width: number;
+  /** The name's type size on a desktop, the same on every tile. */
+  nameSize?: number;
   onPress?: () => void;
 }) {
   const t = useTranslations();
+  const wide = useWide();
   const name = t(`topics.names.${topic}`);
   const count = { done: doneIn(done, lessons ?? 0), of: lessons ?? 0 };
   const squares = lessonSquares(done, lessons ?? 0);
   const size = Math.min(
     SQUARE,
-    Math.floor((width - TILE_BOX - (ROW - 1) * GAP) / ROW),
+    Math.floor((width - (wide ? WIDE_BOX : TILE_BOX) - (ROW - 1) * GAP) / ROW),
   );
 
   return (
@@ -57,15 +68,24 @@ export function TopicTile({
       }
       disabled={onPress == null}
       onPress={onPress}
-      style={({ pressed }) => [
+      style={({ pressed, hovered }) => [
         tileStyles.tile,
+        wide && [
+          wideTile.tile,
+          wide.upright && wideTile.upright,
+          hovered && wideTile.hover,
+        ],
         { width },
         pressed && tileStyles.pressed,
       ]}
     >
       <Text
         maxFontSizeMultiplier={TILE_TEXT_SCALE}
-        style={[tileStyles.name, styles.name]}
+        style={[
+          tileStyles.name,
+          styles.name,
+          wide && [wideTile.name, styles.wideName, { fontSize: nameSize }],
+        ]}
       >
         {name}
       </Text>
@@ -82,7 +102,10 @@ export function TopicTile({
           </View>
         ))}
       </View>
-      <Text maxFontSizeMultiplier={TILE_TEXT_SCALE} style={styles.count}>
+      <Text
+        maxFontSizeMultiplier={TILE_TEXT_SCALE}
+        style={[styles.count, wide && styles.wideCount]}
+      >
         {lessons == null ? " " : t("lessons.count", count)}
       </Text>
     </Pressable>
@@ -92,6 +115,7 @@ export function TopicTile({
 const styles = StyleSheet.create({
   // Two lines' room on every tile, and a taller row's spare height, so the squares stand level.
   name: { flexGrow: 1, minHeight: 32 },
+  wideName: { minHeight: 37 },
   squares: { gap: GAP },
   row: { flexDirection: "row", gap: GAP },
   done: { backgroundColor: colors.player },
@@ -104,4 +128,5 @@ const styles = StyleSheet.create({
     letterSpacing: 1,
     color: colors.player,
   },
+  wideCount: { fontSize: 14, lineHeight: 14 },
 });
