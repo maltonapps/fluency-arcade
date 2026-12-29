@@ -27,12 +27,21 @@ import { FeedbackBand } from "@/features/duel/FeedbackBand";
 import { FuseBar } from "@/features/duel/FuseBar";
 import type { PlayAreaProps } from "@/game/controlsProps";
 import { keyframes } from "@/lib/pixelSteps";
+import { useNarrow } from "@/lib/useNarrow";
 import { useReduceMotion } from "@/lib/useReduceMotion";
 import { useSpriteClock } from "@/lib/useSpriteClock";
 import { BORDER, colors, pixelShadow } from "@/theme/theme";
 
-/** Tiles to a row: a full board is four rows of three. */
-const COLUMNS = 3;
+import {
+  COLUMNS,
+  GAP,
+  LINE,
+  PAD,
+  SIDES,
+  TEXT,
+  TILE_READING,
+  tileFont,
+} from "./tileType";
 
 /**
  * Matching pairs' board: one fuse over the tiles, paired by two taps in either
@@ -180,6 +189,8 @@ function MatchTile({
   const moving = {
     transform: [right ? { scale: value } : { translateX: value }],
   };
+  const narrow = useNarrow();
+  const font = narrow && tileFont(text, narrow);
   // One line for a lone word, so a long one shrinks to fit rather than breaking in two.
   const lines = (text.text.includes(" ") ? 2 : 1) + (text.reading ? 1 : 0);
 
@@ -195,10 +206,18 @@ function MatchTile({
       >
         <LangText
           t={text}
-          numberOfLines={lines}
+          numberOfLines={font === null ? lines : undefined}
           adjustsFontSizeToFit
           minimumFontScale={0.6}
-          style={[styles.text, state === "dead" && styles.deadText]}
+          readingStyle={font !== null && { fontSize: TILE_READING }}
+          style={[
+            styles.text,
+            font !== null && [
+              styles.webText,
+              { fontSize: font, lineHeight: font * LINE },
+            ],
+            state === "dead" && styles.deadText,
+          ]}
         />
       </Pressable>
     </Animated.View>
@@ -209,20 +228,20 @@ const styles = StyleSheet.create({
   area: {
     flex: 1,
     alignItems: "center",
-    gap: 10,
-    paddingHorizontal: 12,
+    gap: GAP,
+    paddingHorizontal: SIDES,
     paddingBottom: 12,
     overflow: "hidden",
   },
-  grid: { flex: 1, alignSelf: "stretch", gap: 10 },
-  row: { flex: 1, flexDirection: "row", gap: 10 },
+  grid: { flex: 1, alignSelf: "stretch", gap: GAP },
+  row: { flex: 1, flexDirection: "row", gap: GAP },
   tileSlot: { flex: 1 },
   tile: {
     flex: 1,
     alignItems: "center",
     justifyContent: "center",
     minHeight: 44,
-    paddingHorizontal: 6,
+    paddingHorizontal: PAD,
     backgroundColor: colors.board,
     borderWidth: BORDER,
     borderColor: colors.ink,
@@ -240,10 +259,12 @@ const styles = StyleSheet.create({
     boxShadow: undefined,
   },
   text: {
-    fontSize: 20,
-    lineHeight: 24,
+    fontSize: TEXT,
+    lineHeight: TEXT * LINE,
     color: colors.ink,
     textAlign: "center",
   },
+  // No wider than its tile, so a word too long for it breaks.
+  webText: { maxWidth: "100%" },
   deadText: { color: colors.muted },
 });

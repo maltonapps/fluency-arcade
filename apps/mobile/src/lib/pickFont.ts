@@ -1,6 +1,6 @@
 import { graphemes } from "@fluency-arcade/core/lib/graphemes";
 
-import { ems } from "./ems.ts";
+import { ems, letterEms } from "./ems.ts";
 
 /** A line's height over its type size. */
 const LINE = 1.2;
@@ -50,6 +50,15 @@ const unbreakable = (text: string, { emsOf, whole }: Setting) =>
     ),
   );
 
+/** The width in ems of the widest part of `text` a line can't break inside. */
+export const widestPart = (
+  text: string,
+  emsOf: (grapheme: string) => number,
+): number =>
+  Math.max(
+    ...unbreakable(text, { emsOf, whole: false }).map((part) => part.width),
+  );
+
 /** The lines `text` wraps to in a line `room` ems wide; none (null) when a word is wider than the line. */
 function linesOf(text: string, room: number, setting: Setting): number | null {
   let lines = 1;
@@ -71,6 +80,17 @@ function linesOf(text: string, room: number, setting: Setting): number | null {
   }
 
   return lines;
+}
+
+/** The lines `text` takes at a type size in a line `width` wide, a word wider than the line broken inside itself. */
+export function linesAt(text: string, font: number, width: number): number {
+  const room = width / font;
+  const total = graphemes(text).reduce((w, g) => w + letterEms(g), 0);
+
+  return (
+    linesOf(text, room, { emsOf: letterEms, whole: false }) ??
+    Math.ceil(total / room)
+  );
 }
 
 type Room = {
@@ -111,14 +131,15 @@ function largestFit(
  * is estimated: one size for several texts can't come from React Native's
  * layout of any one of them, and its own shrinking breaks a word that is
  * wider than the line. `emsOf` measures a letter: `letterEms` where a button
- * is narrow enough for one wide letter to matter.
+ * is narrow enough for one wide letter to matter. `whole` keeps a word whole
+ * in a script with no spaces too.
  */
 export const pickFont = (
   texts: readonly string[],
   room: Room,
   emsOf: (grapheme: string) => number = ems,
-): number =>
-  largestFit(texts, room, () => ({ emsOf, whole: false })) ?? room.least;
+  whole = false,
+): number => largestFit(texts, room, () => ({ emsOf, whole })) ?? room.least;
 
 /**
  * `pickFont` for names in the bold pixel font's capitals (the ratings, a

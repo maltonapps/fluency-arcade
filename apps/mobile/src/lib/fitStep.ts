@@ -1,11 +1,15 @@
 import { graphemes } from "@fluency-arcade/core/lib/graphemes";
 
 import { letterEms } from "./ems.ts";
+import { widestPart } from "./pickFont.ts";
 
 /** The steps a prompt and a row of options shrink by, as the website's (`useFitText.ts`), and a feedback band's word. */
 const FIT_STEPS = [1, 0.85, 0.72, 0.6, 0.5] as const;
 
 export const BAND_STEPS = [1, 0.85, 0.72, 0.6] as const;
+
+/** The smallest type a size worked out to fit goes down to: past it, a word too wide for its line breaks inside itself. */
+export const LEAST_FONT = 11;
 
 /** A text's width in ems in the words font, estimated a little wide. */
 export const textEms = (text: string) =>
@@ -27,3 +31,22 @@ export const fitStep = (
 
   return steps.find((step) => widest * step <= width) ?? Math.min(...steps);
 };
+
+/**
+ * The type size `texts` share in buttons with `width` for their words, from
+ * `font` down: by `fitStep`, and smaller still where a word is wider than its
+ * line at the smallest step, down to `LEAST_FONT`, so none is ever cut and
+ * only a word too wide at that size is broken.
+ */
+export const fitWords = (
+  texts: readonly string[],
+  font: number,
+  width: number,
+): number =>
+  Math.max(
+    LEAST_FONT,
+    Math.min(
+      font * fitStep(texts, font, width),
+      ...texts.map((text) => width / widestPart(text, letterEms)),
+    ),
+  );

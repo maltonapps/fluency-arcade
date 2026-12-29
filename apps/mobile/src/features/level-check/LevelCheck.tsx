@@ -1,7 +1,6 @@
 import { useTranslations } from "use-intl";
 
 import { Screen } from "@/components/Screen";
-import { useNoHeldEnter } from "@/lib/useNoHeldEnter";
 
 import { BandStep } from "./BandStep";
 import { LevelBar, type LevelPlace } from "./LevelBar";
@@ -38,8 +37,6 @@ export function LevelCheck({
   const t = useTranslations();
   const check = useLevelCheck(packId, onDone);
   const { pack, deck, state, dispatch, script, leaving } = check;
-
-  useNoHeldEnter();
 
   return (
     <Screen>
