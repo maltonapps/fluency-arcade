@@ -22,8 +22,9 @@ const button = (page: Page, name: string) =>
 
 const start = (page: Page) => button(page, en.start);
 
-/** The word or phrase asked, in either language: the interface's own is around the whole page. */
-const asked = (page: Page) => page.locator("div[lang] div[lang]:not(button *)");
+/** The word or phrase asked, in either language: the interface's own is around the whole page, and the learn screen stays hidden under the quiz. */
+const asked = (page: Page) =>
+  page.locator("div[lang] div[lang]:not(button *)").filter({ visible: true });
 
 /** The answers to pick from. */
 const options = (page: Page) =>
@@ -66,7 +67,13 @@ test("a whole daily by keyboard: a reload and Escape in a round cost nothing, an
   await page.goto("/daily");
   await page.getByText(en.daily.learn.startQuiz).click();
   await expect(start(page)).toBeFocused();
-  await page.keyboard.press("Enter");
+
+  // The browser's Back and Forward go through the learn screen, as pages of their own.
+  await page.goBack();
+  await expect(page.getByText(en.daily.learn.startQuiz)).toBeVisible();
+  await page.goForward();
+  await expect(start(page)).toBeVisible();
+  await start(page).press("Enter");
 
   // The arrows move between the options, and Escape is never BACK in a round.
   await expect(options(page).first()).toBeFocused();
@@ -311,4 +318,45 @@ test("the daily opens in a browser with no speech voices, and nothing moves when
   await page.evaluate(() => window.dispatchEvent(new Event("voices-come")));
   await expect(button(page, en.daily.learn.playAll)).toBeVisible();
   expect([await places(), await startQuiz.boundingBox()]).toEqual(before);
+});
+
+test("START QUIZ stops PLAY ALL, and the quiz's BACK goes to the hub", async ({
+  page,
+}) => {
+  // No saying ends by itself, so PLAY ALL is still on the first item.
+  await page.addInitScript(() => {
+    const counts = { said: 0, stopped: 0 };
+
+    Object.assign(window, { counts });
+    Object.assign(window.speechSynthesis, {
+      speak: () => {
+        counts.said += 1;
+        counts.stopped = 0;
+      },
+      cancel: () => {
+        counts.stopped += 1;
+      },
+    });
+  });
+
+  const counts = () =>
+    page.evaluate(
+      () =>
+        (window as unknown as { counts: { said: number; stopped: number } })
+          .counts,
+    );
+
+  await pickCourse(page, PACK);
+  await page.goto("/daily");
+  await button(page, en.daily.learn.playAll).click();
+  await expect.poll(async () => (await counts()).said).toBe(1);
+  await page.getByText(en.daily.learn.startQuiz).click();
+  await expect(start(page)).toBeFocused();
+  await expect.poll(async () => (await counts()).stopped).toBeGreaterThan(0);
+  // Longer than any item could take: the next one is not said.
+  await page.clock.fastForward(60_000);
+  expect((await counts()).said).toBe(1);
+
+  await button(page, en.nav.backAria).click();
+  await expect(page).toHaveURL("/");
 });

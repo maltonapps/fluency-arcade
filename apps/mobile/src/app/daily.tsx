@@ -11,6 +11,7 @@ import { DailyLearn } from "@/features/daily/DailyLearn";
 import { DailyQuiz } from "@/features/daily/DailyQuiz";
 import { dailyQuery } from "@/features/daily/dailyStatus";
 import { dailyStep } from "@/features/daily/dailySteps";
+import { leaveQuiz, openQuiz } from "@/features/daily/quizRoute";
 import { useSettings } from "@/features/settings/SettingsProvider";
 import { goBack } from "@/lib/goBack";
 import { WideScreen } from "@/lib/WideScreen";
@@ -27,7 +28,13 @@ export default function Daily() {
   const router = useRouter();
   const { packId } = useSettings();
   const quiz = useLocalSearchParams<Params>().quiz !== undefined;
-  const back = () => goBack(router, "/");
+  const back = () => {
+    if (quiz) {
+      leaveQuiz(router);
+    } else {
+      goBack(router, "/");
+    }
+  };
 
   // No language chosen yet: back to the first screen, which asks for one.
   if (packId == null) {
@@ -107,7 +114,7 @@ function DailyRun({
           day={status.day}
           streak={status.streak}
           onBack={onBack}
-          onStart={() => router.setParams({ quiz: "1" } satisfies Params)}
+          onStart={() => openQuiz(router)}
         />
       );
     case "quiz":
