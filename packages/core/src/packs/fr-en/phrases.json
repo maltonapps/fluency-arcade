@@ -733,5 +733,38 @@
       "Is there a good restaurant around here?"
     ],
     "tier": 2
+  },
+  {
+    "id": "phrase.another-towel",
+    "kind": "phrase",
+    "target": "Une autre serviette, s'il vous plaît ?",
+    "base": [
+      "Could I have another towel, please?",
+      "Could I get another towel, please?",
+      "Another towel, please?"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "phrase.missed-my-train",
+    "kind": "phrase",
+    "target": "J'ai raté mon train.",
+    "base": [
+      "I've missed my train.",
+      "I missed my train.",
+      "I have missed my train."
+    ],
+    "tier": 2
+  },
+  {
+    "id": "phrase.check-out-time",
+    "kind": "phrase",
+    "target": "À quelle heure doit-on libérer la chambre ?",
+    "base": [
+      "What time is check-out?",
+      "What time is checkout?",
+      "What time do we have to check out?"
+    ],
+    "tier": 2
   }
 ]

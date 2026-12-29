@@ -7512,5 +7512,320 @@
     "options": ["拍手しました", "泳ぎました", "開けました"],
     "topics": ["free-time"],
     "tiles": ["歌", "が", "終わって、", "みんな", "が", "拍手しました。"]
+  },
+  {
+    "id": "gap.exercise-body-strong",
+    "kind": "gap",
+    "tests": "体.body",
+    "sentence": "毎日運動すると、___が丈夫になります。",
+    "translation": "If you exercise every day, your body becomes strong.",
+    "answer": "体",
+    "options": ["体", "駅", "雨"],
+    "topics": ["body"],
+    "tiles": ["毎日", "運動すると、", "体", "が", "丈夫に", "なります。"]
+  },
+  {
+    "id": "gap.shoes-off-before-entering-house",
+    "kind": "gap",
+    "tests": "脱ぐ.to-take-off-clothes",
+    "sentence": "家に入る前に、靴を___。",
+    "translation": "Before going into the house, I take off my shoes.",
+    "answer": "脱ぎます",
+    "options": ["脱ぎます", "泳ぎます", "読みます"],
+    "topics": ["home"],
+    "tiles": ["家に", "入る", "前に、", "靴を", "脱ぎます。"]
+  },
+  {
+    "id": "gap.lend-umbrella-friend-forgot",
+    "kind": "gap",
+    "tests": "貸す.to-lend",
+    "sentence": "友達が傘を忘れたので、私の傘を___。",
+    "translation": "My friend forgot an umbrella, so I lent my umbrella.",
+    "answer": "貸しました",
+    "options": ["貸しました", "食べました", "泳ぎました"],
+    "topics": ["people"],
+    "tiles": [
+      "友達が",
+      "傘を",
+      "忘れた",
+      "ので、",
+      "私の",
+      "傘を",
+      "貸しました。"
+    ]
+  },
+  {
+    "id": "gap.photo-camera-sent-friend",
+    "kind": "gap",
+    "tests": "写真.photo",
+    "sentence": "カメラで撮った___を友達に送りました。",
+    "translation": "I sent the photo I took with my camera to a friend.",
+    "answer": "写真",
+    "options": ["写真", "机", "傘"],
+    "topics": ["travel"],
+    "tiles": [
+      "カメラ",
+      "で",
+      "撮った",
+      "写真",
+      "を",
+      "友達",
+      "に",
+      "送りました。"
+    ]
+  },
+  {
+    "id": "gap.key-lost-cannot-enter",
+    "kind": "gap",
+    "tests": "鍵.key",
+    "sentence": "家に着きましたが、___をなくしたので、入れません。",
+    "translation": "I got to the house, but I lost my key, so I cannot get in.",
+    "answer": "鍵",
+    "options": ["鍵", "空", "海"],
+    "topics": ["home"],
+    "tiles": [
+      "家に",
+      "着きましたが、",
+      "鍵",
+      "を",
+      "なくした",
+      "ので、",
+      "入れません。"
+    ]
+  },
+  {
+    "id": "gap.clock-wall-ten",
+    "kind": "gap",
+    "tests": "時計.clock",
+    "sentence": "壁の___を見ると、もう十時です。",
+    "translation": "When I look at the clock on the wall, it is already ten.",
+    "answer": "時計",
+    "options": ["時計", "靴", "魚"],
+    "topics": ["home"],
+    "tiles": ["壁の", "時計", "を", "見ると、", "もう", "十時", "です。"]
+  },
+  {
+    "id": "gap.kitchen-mother-breakfast",
+    "kind": "gap",
+    "tests": "台所.kitchen",
+    "sentence": "母は毎朝、___で朝ごはんを作ります。",
+    "translation": "My mother makes breakfast in the kitchen every morning.",
+    "answer": "台所",
+    "options": ["台所", "駅", "空"],
+    "topics": ["home"],
+    "tiles": ["母は", "毎朝、", "台所", "で", "朝ごはんを", "作ります。"]
+  },
+  {
+    "id": "gap.newspaper-father-coffee",
+    "kind": "gap",
+    "tests": "新聞.newspaper",
+    "sentence": "父は朝、コーヒーを飲みながら___を読みます。",
+    "translation": "In the morning my father reads the newspaper while drinking coffee.",
+    "answer": "新聞",
+    "options": ["新聞", "靴", "傘"],
+    "topics": ["home"],
+    "tiles": [
+      "父は",
+      "朝、",
+      "コーヒーを",
+      "飲みながら",
+      "新聞",
+      "を",
+      "読みます。"
+    ]
+  },
+  {
+    "id": "gap.homework-after-dinner",
+    "kind": "gap",
+    "tests": "宿題.homework",
+    "sentence": "晩ごはんのあとで、___をします。",
+    "translation": "After dinner, I do my homework.",
+    "answer": "宿題",
+    "options": ["宿題", "雨", "犬"],
+    "topics": ["home"],
+    "tiles": ["晩ごはん", "の", "あとで、", "宿題", "を", "します。"]
+  },
+  {
+    "id": "gap.glasses-poor-eyesight-book",
+    "kind": "gap",
+    "tests": "眼鏡.glasses",
+    "sentence": "目が悪いので、___をかけて本を読みます。",
+    "translation": "My eyesight is poor, so I wear glasses and read a book.",
+    "answer": "眼鏡",
+    "options": ["眼鏡", "靴", "魚"],
+    "topics": ["body"],
+    "tiles": [
+      "目が",
+      "悪い",
+      "ので、",
+      "眼鏡",
+      "を",
+      "かけて",
+      "本を",
+      "読みます。"
+    ]
+  },
+  {
+    "id": "gap.socks-winter-thick",
+    "kind": "gap",
+    "tests": "靴下.socks",
+    "sentence": "冬は寒いので、厚い___をはきます。",
+    "translation": "Winter is cold, so I wear thick socks.",
+    "answer": "靴下",
+    "options": ["靴下", "帽子", "時計"],
+    "topics": ["shopping"],
+    "tiles": ["冬は", "寒い", "ので、", "厚い", "靴下", "を", "はきます。"]
+  },
+  {
+    "id": "gap.rain-falling-umbrella",
+    "kind": "gap",
+    "tests": "降る.to-fall-rain-or-snow",
+    "sentence": "朝から雨が___ので、傘を持って出かけます。",
+    "translation": "It has been raining since morning, so I go out with an umbrella.",
+    "answer": "降っている",
+    "options": ["降っている", "食べている", "歩いている"],
+    "topics": ["nature"],
+    "tiles": [
+      "朝から",
+      "雨が",
+      "降っている",
+      "ので、",
+      "傘を",
+      "持って",
+      "出かけます。"
+    ]
+  },
+  {
+    "id": "gap.crab-sideways-sea",
+    "kind": "gap",
+    "tests": "カニ.crab",
+    "sentence": "海のそばで、小さい___が横に歩いていました。",
+    "translation": "By the sea, a small crab was walking sideways.",
+    "answer": "カニ",
+    "options": ["カニ", "鳥", "馬"],
+    "topics": ["nature"],
+    "tiles": [
+      "海の",
+      "そばで、",
+      "小さい",
+      "カニ",
+      "が",
+      "横に",
+      "歩いて",
+      "いました。"
+    ]
+  },
+  {
+    "id": "gap.camel-desert-luggage-hump",
+    "kind": "gap",
+    "tests": "ラクダ.camel",
+    "sentence": "砂漠では、背中にこぶがある___が荷物を運びます。",
+    "translation": "In the desert, camels, which have a hump on their back, carry luggage.",
+    "answer": "ラクダ",
+    "options": ["ラクダ", "馬", "犬"],
+    "topics": ["nature"],
+    "tiles": [
+      "砂漠では、",
+      "背中に",
+      "こぶが",
+      "ある",
+      "ラクダ",
+      "が",
+      "荷物を",
+      "運びます。"
+    ]
+  },
+  {
+    "id": "gap.torch-power-cut-room",
+    "kind": "gap",
+    "tests": "懐中電灯.torch-flashlight",
+    "sentence": "停電になったので、___で部屋を照らしました。",
+    "translation": "There was a power cut, so I lit the room with a torch.",
+    "answer": "懐中電灯",
+    "options": ["懐中電灯", "靴下", "辞書"],
+    "topics": ["home"],
+    "tiles": [
+      "停電に",
+      "なった",
+      "ので、",
+      "懐中電灯",
+      "で",
+      "部屋を",
+      "照らしました。"
+    ]
+  },
+  {
+    "id": "gap.screwdriver-turn-screw",
+    "kind": "gap",
+    "tests": "ドライバー.screwdriver",
+    "sentence": "ねじを回すために、___を使います。",
+    "translation": "To turn a screw, I use a screwdriver.",
+    "answer": "ドライバー",
+    "options": ["ドライバー", "眼鏡", "靴下"],
+    "topics": ["home"],
+    "tiles": ["ねじを", "回す", "ために、", "ドライバー", "を", "使います。"]
+  },
+  {
+    "id": "gap.bark-neighbour-dog-night",
+    "kind": "gap",
+    "tests": "吠える.to-bark",
+    "sentence": "隣の犬は、夜によく___。",
+    "translation": "The neighbour's dog often barks at night.",
+    "answer": "吠えます",
+    "options": ["吠えます", "飛びます", "咲きます"],
+    "topics": ["home"],
+    "tiles": ["隣の", "犬は、", "夜に", "よく", "吠えます。"]
+  },
+  {
+    "id": "gap.ski-snow-long-boards",
+    "kind": "gap",
+    "tests": "スキーをする.to-ski",
+    "sentence": "雪の上で、長い板をはいて___。",
+    "translation": "On the snow, wearing long boards, I ski.",
+    "answer": "スキーをします",
+    "options": ["スキーをします", "泳ぎます", "釣りをします"],
+    "topics": ["free-time"],
+    "tiles": ["雪の", "上で、", "長い", "板を", "はいて", "スキーをします。"]
+  },
+  {
+    "id": "gap.sandals-summer-hot-not-shoes",
+    "kind": "gap",
+    "tests": "サンダル.sandals",
+    "sentence": "夏は暑いので、靴ではなく___をはきます。",
+    "translation": "Summer is hot, so I wear sandals, not shoes.",
+    "answer": "サンダル",
+    "options": ["サンダル", "傘", "手袋"],
+    "topics": ["shopping"],
+    "tiles": [
+      "夏は",
+      "暑い",
+      "ので、",
+      "靴では",
+      "なく",
+      "サンダル",
+      "を",
+      "はきます。"
+    ]
+  },
+  {
+    "id": "gap.raincoat-instead-of-umbrella-bike",
+    "kind": "gap",
+    "tests": "レインコート.raincoat",
+    "sentence": "雨の日は、傘の代わりに___を着て自転車に乗ります。",
+    "translation": "On rainy days, I wear a raincoat instead of using an umbrella and ride my bike.",
+    "answer": "レインコート",
+    "options": ["レインコート", "時計", "眼鏡"],
+    "topics": ["shopping"],
+    "tiles": [
+      "雨の",
+      "日は、",
+      "傘の",
+      "代わりに",
+      "レインコート",
+      "を",
+      "着て",
+      "自転車に",
+      "乗ります。"
+    ]
   }
 ]

@@ -8050,5 +8050,204 @@
     "answer": "Schwamm",
     "options": ["Schwamm", "Baum", "Hut"],
     "topics": ["home"]
+  },
+  {
+    "id": "gap.toilet-wash-hands-where",
+    "kind": "gap",
+    "tests": "die-toilette.toilet",
+    "sentence": "Entschuldigung, wo ist die ___? Ich muss mir die Hände waschen.",
+    "translation": "Excuse me, where is the toilet? I need to wash my hands.",
+    "answer": "Toilette",
+    "options": ["Toilette", "Zeitung", "Banane"],
+    "topics": ["town"]
+  },
+  {
+    "id": "gap.arm-broken-cast",
+    "kind": "gap",
+    "tests": "der-arm.arm",
+    "sentence": "Ich habe mir den ___ gebrochen und trage jetzt einen Gips.",
+    "translation": "I have broken my arm and now wear a cast.",
+    "answer": "Arm",
+    "options": ["Arm", "Hut", "Zug"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.flat-two-rooms-balcony",
+    "kind": "gap",
+    "tests": "die-wohnung.apartment",
+    "sentence": "Meine ___ hat zwei Zimmer, eine Küche und einen Balkon.",
+    "translation": "My flat has two rooms, a kitchen and a balcony.",
+    "answer": "Wohnung",
+    "options": ["Wohnung", "Katze", "Jacke"],
+    "topics": ["home"]
+  },
+  {
+    "id": "gap.bottle-water-supermarket",
+    "kind": "gap",
+    "tests": "die-flasche.bottle",
+    "sentence": "Ich kaufe eine ___ Wasser im Supermarkt.",
+    "translation": "I buy a bottle of water at the supermarket.",
+    "answer": "Flasche",
+    "options": ["Flasche", "Wolke", "Straße"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.potato-peel-slices",
+    "kind": "gap",
+    "tests": "die-kartoffel.potato",
+    "sentence": "Ich schäle eine ___ und schneide sie in Scheiben.",
+    "translation": "I peel a potato and cut it into slices.",
+    "answer": "Kartoffel",
+    "options": ["Kartoffel", "Lampe", "Brille"],
+    "topics": ["food"]
+  },
+  {
+    "id": "gap.teacher-explains-board",
+    "kind": "gap",
+    "tests": "der-lehrer.teacher",
+    "sentence": "Der ___ erklärt den Kindern die Aufgabe an der Tafel.",
+    "translation": "The teacher explains the task to the children at the board.",
+    "answer": "Lehrer",
+    "options": ["Lehrer", "Hund", "Tisch"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.language-learn-abroad-work",
+    "kind": "gap",
+    "tests": "die-sprache.language",
+    "sentence": "Ich lerne eine neue ___, weil ich im Ausland arbeiten will.",
+    "translation": "I am learning a new language because I want to work abroad.",
+    "answer": "Sprache",
+    "options": ["Sprache", "Tasche", "Treppe"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.mistake-dictation-misspelled",
+    "kind": "gap",
+    "tests": "der-fehler.mistake",
+    "sentence": "Im Diktat habe ich nur einen ___ gemacht: ein Wort war falsch geschrieben.",
+    "translation": "In the dictation I made only one mistake: a word was misspelled.",
+    "answer": "Fehler",
+    "options": ["Fehler", "Berg", "Mond"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.song-radio-sing-along",
+    "kind": "gap",
+    "tests": "das-lied.song",
+    "sentence": "Das ___ im Radio ist sehr schön; ich singe es gern mit.",
+    "translation": "The song on the radio is very nice; I like to sing along.",
+    "answer": "Lied",
+    "options": ["Lied", "Bett", "Glas"],
+    "topics": ["free-time"]
+  },
+  {
+    "id": "gap.month-january-first",
+    "kind": "gap",
+    "tests": "der-monat.month",
+    "sentence": "Der Januar ist der erste ___ im Jahr.",
+    "translation": "January is the first month of the year.",
+    "answer": "Monat",
+    "options": ["Monat", "Hund", "Schuh"]
+  },
+  {
+    "id": "gap.sky-blue-no-cloud",
+    "kind": "gap",
+    "tests": "der-himmel.sky",
+    "sentence": "Heute ist der ___ blau und es sind keine Wolken da.",
+    "translation": "Today the sky is blue and there are no clouds.",
+    "answer": "Himmel",
+    "options": ["Himmel", "Tisch", "Hund"],
+    "topics": ["nature"]
+  },
+  {
+    "id": "gap.show-me-way-to-station",
+    "kind": "gap",
+    "tests": "zeigen.to-show",
+    "sentence": "Kannst du mir den Weg zum Bahnhof ___?",
+    "translation": "Can you show me the way to the station?",
+    "answer": "zeigen",
+    "options": ["zeigen", "essen", "schlafen"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.crab-beach-sideways",
+    "kind": "gap",
+    "tests": "die-Krabbe.crab",
+    "sentence": "Am Strand läuft eine kleine ___ seitwärts über den Sand.",
+    "translation": "On the beach a little crab runs sideways across the sand.",
+    "answer": "Krabbe",
+    "options": ["Krabbe", "Schildkröte", "Biene"],
+    "topics": ["nature"]
+  },
+  {
+    "id": "gap.camel-desert-hump",
+    "kind": "gap",
+    "tests": "das-Kamel.camel",
+    "sentence": "Das ___ in der Wüste hat einen Höcker auf dem Rücken.",
+    "translation": "The camel in the desert has a hump on its back.",
+    "answer": "Kamel",
+    "options": ["Kamel", "Schwein", "Eichhörnchen"],
+    "topics": ["nature"]
+  },
+  {
+    "id": "gap.torch-dark-cellar",
+    "kind": "gap",
+    "tests": "die-Taschenlampe.torch-flashlight",
+    "sentence": "Im dunklen Keller brauche ich eine ___, um etwas zu sehen.",
+    "translation": "In the dark cellar I need a torch to see anything.",
+    "answer": "Taschenlampe",
+    "options": ["Taschenlampe", "Gabel", "Zahnbürste"],
+    "topics": ["home"]
+  },
+  {
+    "id": "gap.iron-shirt-before-work",
+    "kind": "gap",
+    "tests": "bügeln.to-iron",
+    "sentence": "Vor der Arbeit muss ich noch mein Hemd ___.",
+    "translation": "Before work I still have to iron my shirt.",
+    "answer": "bügeln",
+    "options": ["bügeln", "backen", "gießen"],
+    "topics": ["work", "home"]
+  },
+  {
+    "id": "gap.dog-neighbour-bark-doorbell",
+    "kind": "gap",
+    "tests": "bellen.to-bark",
+    "sentence": "Der Hund des Nachbarn fängt an zu ___, wenn es klingelt.",
+    "translation": "The neighbour's dog starts to bark when the doorbell rings.",
+    "answer": "bellen",
+    "options": ["bellen", "fliegen", "schwimmen"],
+    "topics": ["home"]
+  },
+  {
+    "id": "gap.whistle-good-mood-song",
+    "kind": "gap",
+    "tests": "pfeifen.to-whistle",
+    "sentence": "Er ist gut gelaunt und fängt an, ein Lied zu ___.",
+    "translation": "He is in a good mood and starts to whistle a tune.",
+    "answer": "pfeifen",
+    "options": ["pfeifen", "kochen", "bügeln"],
+    "topics": ["free-time"]
+  },
+  {
+    "id": "gap.raincoat-heavy-rain-umbrella",
+    "kind": "gap",
+    "tests": "der-Regenmantel.raincoat",
+    "sentence": "Es regnet stark, also nehme ich meinen ___ und einen Schirm mit.",
+    "translation": "It is raining hard, so I take my raincoat and an umbrella.",
+    "answer": "Regenmantel",
+    "options": ["Regenmantel", "Fuchs", "Zaun"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.slippers-cold-floor",
+    "kind": "gap",
+    "tests": "die-Hausschuhe.slippers",
+    "sentence": "Zu Hause ziehe ich meine ___ an, weil der Boden kalt ist.",
+    "translation": "At home I put on my slippers because the floor is cold.",
+    "answer": "Hausschuhe",
+    "options": ["Hausschuhe", "Briefe", "Bücher"],
+    "topics": ["home"]
   }
 ]

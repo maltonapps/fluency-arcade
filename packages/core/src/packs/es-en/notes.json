@@ -1433,5 +1433,53 @@
   {
     "itemId": "pelear.to-fight",
     "note": "Pelear is to fight with fists or words; pelearse con is to fall out with someone."
+  },
+  {
+    "itemId": "vacío.empty",
+    "note": "Vacío is empty, with nothing inside; libre is free, as a seat or a room."
+  },
+  {
+    "itemId": "meter.to-put-in",
+    "note": "Meter is to put something inside; poner is to put or place it somewhere."
+  },
+  {
+    "itemId": "evitar.to-avoid",
+    "note": "Evitar is to avoid, with a thing or an infinitive: evitar el tráfico."
+  },
+  {
+    "itemId": "enviar.to-send",
+    "note": "Enviar is to send; mandar is the everyday near-synonym, and also to order."
+  },
+  {
+    "itemId": "conducir.to-drive",
+    "note": "Conducir is to drive a car; manejar is the same in Latin America."
+  },
+  {
+    "itemId": "cuidar.to-look-after",
+    "note": "Cuidar is to look after: cuidar a un niño; cuidarse is to take care of yourself."
+  },
+  {
+    "itemId": "mover.to-move",
+    "note": "Mover is to move something; mudarse is to move house."
+  },
+  {
+    "itemId": "quitar.to-remove",
+    "note": "Quitar is to take away or off: quitarse la chaqueta is to take off your jacket."
+  },
+  {
+    "itemId": "firmar.to-sign",
+    "note": "Firmar is to sign your name; the signature itself is la firma."
+  },
+  {
+    "itemId": "golpear.to-hit",
+    "note": "Golpear is to hit or strike; pegar is the everyday word, and also to stick."
+  },
+  {
+    "itemId": "arreglar.to-fix",
+    "note": "Arreglar is to fix or tidy up; reparar is a more formal to repair."
+  },
+  {
+    "itemId": "parar.to-stop",
+    "note": "Parar is to stop; dejar de plus an infinitive is to stop doing something."
   }
 ]

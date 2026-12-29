@@ -12110,5 +12110,230 @@
     "tier": 2,
     "topics": ["food"],
     "wordType": "verb"
+  },
+  {
+    "id": "el-cangrejo.crab",
+    "kind": "word",
+    "target": "el cangrejo",
+    "base": ["crab"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-zorro.fox",
+    "kind": "word",
+    "target": "el zorro",
+    "base": ["fox"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-cocodrilo.crocodile",
+    "kind": "word",
+    "target": "el cocodrilo",
+    "base": ["crocodile"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-camello.camel",
+    "kind": "word",
+    "target": "el camello",
+    "base": ["camel"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-berenjena.aubergine",
+    "kind": "word",
+    "target": "la berenjena",
+    "base": ["aubergine", "eggplant"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "los-guisantes.peas",
+    "kind": "word",
+    "target": "los guisantes",
+    "base": ["peas"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-coco.coconut",
+    "kind": "word",
+    "target": "el coco",
+    "base": ["coconut"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-destornillador.screwdriver",
+    "kind": "word",
+    "target": "el destornillador",
+    "base": ["screwdriver"],
+    "tier": 2,
+    "topics": ["home", "work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-linterna.torch-flashlight",
+    "kind": "word",
+    "target": "la linterna",
+    "base": ["torch (flashlight)", "torch", "flashlight"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "las-sandalias.sandals",
+    "kind": "word",
+    "target": "las sandalias",
+    "base": ["sandals"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-impermeable.raincoat",
+    "kind": "word",
+    "target": "el impermeable",
+    "base": ["raincoat"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-pulsera.bracelet",
+    "kind": "word",
+    "target": "la pulsera",
+    "base": ["bracelet"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-pintalabios.lipstick",
+    "kind": "word",
+    "target": "el pintalabios",
+    "base": ["lipstick"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "silbar.to-whistle",
+    "kind": "word",
+    "target": "silbar",
+    "base": ["to whistle"],
+    "tier": 2,
+    "topics": ["free-time"],
+    "wordType": "verb"
+  },
+  {
+    "id": "ladrar.to-bark",
+    "kind": "word",
+    "target": "ladrar",
+    "base": ["to bark"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "verb"
+  },
+  {
+    "id": "bucear.to-dive-underwater",
+    "kind": "word",
+    "target": "bucear",
+    "base": ["to dive (underwater)", "to scuba dive"],
+    "tier": 2,
+    "topics": ["free-time"],
+    "wordType": "verb"
+  },
+  {
+    "id": "esquiar.to-ski",
+    "kind": "word",
+    "target": "esquiar",
+    "base": ["to ski"],
+    "tier": 2,
+    "topics": ["free-time"],
+    "wordType": "verb"
+  },
+  {
+    "id": "el-helicóptero.helicopter",
+    "kind": "word",
+    "target": "el helicóptero",
+    "base": ["helicopter"],
+    "tier": 2,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-flauta.flute",
+    "kind": "word",
+    "target": "la flauta",
+    "base": ["flute"],
+    "tier": 2,
+    "topics": ["free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-cometa.kite-toy",
+    "kind": "word",
+    "target": "la cometa",
+    "base": ["kite (toy)"],
+    "tier": 2,
+    "topics": ["free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-calculadora.calculator",
+    "kind": "word",
+    "target": "la calculadora",
+    "base": ["calculator"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-semilla.seed",
+    "kind": "word",
+    "target": "la semilla",
+    "base": ["seed"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-hormiga.ant",
+    "kind": "word",
+    "target": "la hormiga",
+    "base": ["ant"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-salchicha.sausage",
+    "kind": "word",
+    "target": "la salchicha",
+    "base": ["sausage"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-sello.stamp-postage",
+    "kind": "word",
+    "target": "el sello",
+    "base": ["stamp (postage)", "postage stamp"],
+    "tier": 2,
+    "topics": ["town"],
+    "wordType": "noun"
   }
 ]
