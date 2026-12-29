@@ -5,17 +5,20 @@ import {
   targetText,
 } from "@fluency-arcade/core/game/types";
 import type { PackShell } from "@fluency-arcade/core/packs/types";
-import { StyleSheet, View } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
+import { useTranslations } from "use-intl";
 
 import { LangText } from "@/components/LangText";
 import { SayButton } from "@/features/sound/SayButton";
-import { colors } from "@/theme/theme";
+import { LEAST_FONT } from "@/lib/fitStep";
+import { useWide } from "@/lib/WideScreen";
+import { colors, fonts } from "@/theme/theme";
 
 /**
  * One of today's items on the learn screen (board Dl60APhone): its speaker
  * (only where a voice can say it), then the target with its main meaning
- * under it. No PHRASE or WORD tag on a phone. The row being said is lit
- * (HEARING ONE).
+ * under it, and on a desktop its PHRASE or WORD tag. The row being said is
+ * lit (HEARING ONE).
  */
 export function DailyItemRow({
   item,
@@ -32,18 +35,42 @@ export function DailyItemRow({
   /** The panel's last row: no rule under it. */
   last: boolean;
 }) {
+  const t = useTranslations();
+  const wide = useWide();
   const { target, base } = pack.meta;
 
   return (
-    <View style={[styles.row, saying && styles.rowSaying, last && styles.last]}>
+    <View
+      style={[
+        styles.row,
+        wide && [
+          styles.wideRow,
+          {
+            gap: 14 / wide.s,
+            paddingHorizontal: 18 / wide.s,
+            paddingVertical: 8 / wide.s,
+          },
+        ],
+        saying && styles.rowSaying,
+        last && styles.last,
+      ]}
+    >
       {onSay && <SayButton text={item.target} saying={saying} onSay={onSay} />}
       <View style={styles.words}>
-        <LangText t={targetText(target, item)} style={styles.target} />
+        <LangText
+          t={targetText(target, item)}
+          style={[styles.target, wide && styles.wideTarget]}
+        />
         <LangText
           t={langText(base, mainMeaning(item))}
           style={styles.meaning}
         />
       </View>
+      {wide && (
+        <Text style={[styles.tag, { fontSize: LEAST_FONT / wide.s }]}>
+          {t(`daily.kind.${item.kind}`)}
+        </Text>
+      )}
     </View>
   );
 }
@@ -63,6 +90,18 @@ const styles = StyleSheet.create({
   // HEARING ONE: the row being said, its speaker lit.
   rowSaying: { backgroundColor: colors.accentPale },
   words: { flex: 1, gap: 2, minWidth: 0 },
+  // One height for all: the list is a grid of them.
+  wideRow: { minHeight: 0 },
   target: { fontSize: 21, lineHeight: 26, color: colors.ink },
+  wideTarget: { fontSize: 26, lineHeight: 30 },
+  tag: {
+    paddingHorizontal: 6,
+    paddingVertical: 2,
+    fontFamily: fonts.pixel,
+    letterSpacing: 2,
+    color: colors.muted,
+    borderWidth: 2,
+    borderColor: colors.line,
+  },
   meaning: { fontSize: 15, lineHeight: 19, color: colors.muted },
 });

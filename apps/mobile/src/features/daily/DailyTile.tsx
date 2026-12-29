@@ -2,6 +2,7 @@ import { useState } from "react";
 import { StyleSheet, View, type ViewStyle } from "react-native";
 
 import { PixelArt } from "@/components/ui/PixelArt";
+import { useWide } from "@/lib/WideScreen";
 import { colors, pixelShadow } from "@/theme/theme";
 
 /** The web tile's pixel tick (8 × 8) and cross (7 × 7). */
@@ -33,24 +34,31 @@ const MARK = 0.55;
  * One of DAILY DONE's scoreboard tiles (round 69, Dd69FinalPhone): a teal
  * tile with a pixel tick for an item right, a red one with a cross for a
  * miss, its mark 55% of the tile as on the web, in whole points per art
- * pixel (the tiles share the row's width, so it is measured). Drawn for its
+ * pixel (the tiles share the row's width, so it is measured). On a desktop
+ * each is `side` wide. Drawn for its
  * look only; the count beside it is what's read.
  */
 export function DailyTile({
   right,
+  side,
   style,
 }: {
   right: boolean;
+  side?: number;
   style?: ViewStyle;
 }) {
-  const [px, setPx] = useState(0);
+  const wide = useWide();
+  const [measured, setMeasured] = useState(0);
   const mark = right ? TICK : CROSS;
+  const edge = EDGE / (wide?.s ?? 1);
+  const px =
+    side === undefined ? measured : ((side - 2 * edge) * MARK) / mark.length;
 
   return (
     <View
       aria-hidden
       onLayout={({ nativeEvent }) =>
-        setPx(
+        setMeasured(
           Math.max(
             1,
             Math.round(
@@ -59,7 +67,17 @@ export function DailyTile({
           ),
         )
       }
-      style={[styles.tile, right ? styles.right : styles.missed, style]}
+      style={[
+        styles.tile,
+        right ? styles.right : styles.missed,
+        side !== undefined && {
+          width: side,
+          height: side,
+          borderWidth: edge,
+          boxShadow: pixelShadow(edge, colors.ink),
+        },
+        style,
+      ]}
     >
       {px > 0 && <PixelArt rows={mark} px={px} color={colors.board} />}
     </View>

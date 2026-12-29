@@ -2,7 +2,7 @@ import type { DailyStatus } from "@fluency-arcade/core/features/daily/daily";
 import { dailyItems } from "@fluency-arcade/core/features/daily/dailySet";
 import { loadPack } from "@fluency-arcade/core/packs/index";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
-import { Redirect, useRouter } from "expo-router";
+import { Redirect, useLocalSearchParams, useRouter } from "expo-router";
 import { Suspense, use, useState } from "react";
 
 import { useArrivalRead } from "@/features/account/useArrivalRead";
@@ -13,11 +13,20 @@ import { dailyQuery } from "@/features/daily/dailyStatus";
 import { dailyStep } from "@/features/daily/dailySteps";
 import { useSettings } from "@/features/settings/SettingsProvider";
 import { goBack } from "@/lib/goBack";
+import { WideScreen } from "@/lib/WideScreen";
 
-/** The daily challenge in the chosen language. */
+type Params = { quiz?: string };
+
+/**
+ * The daily challenge in the chosen language: the learn screen, then its quiz
+ * (`quiz`, which START QUIZ adds, so a browser's reload stays on the quiz, as
+ * on the website). In a browser both are laid out for a desktop: the learn
+ * screen as a menu page, the quiz as a duel.
+ */
 export default function Daily() {
   const router = useRouter();
   const { packId } = useSettings();
+  const quiz = useLocalSearchParams<Params>().quiz !== undefined;
   const back = () => goBack(router, "/");
 
   // No language chosen yet: back to the first screen, which asks for one.
@@ -26,9 +35,11 @@ export default function Daily() {
   }
 
   return (
-    <Suspense fallback={<DailyWaiting onBack={back} />}>
-      <DailyGate packId={packId} onBack={back} />
-    </Suspense>
+    <WideScreen frame={quiz ? "duel" : "menu"}>
+      <Suspense fallback={<DailyWaiting quiz={quiz} onBack={back} />}>
+        <DailyGate packId={packId} quiz={quiz} onBack={back} />
+      </Suspense>
+    </WideScreen>
   );
 }
 
@@ -36,7 +47,15 @@ export default function Daily() {
  * Waits for the pack's words and the account's daily status, read on
  * arrival (`useArrivalRead`). BACK works while it waits.
  */
-function DailyGate({ packId, onBack }: { packId: string; onBack: () => void }) {
+function DailyGate({
+  packId,
+  quiz,
+  onBack,
+}: {
+  packId: string;
+  quiz: boolean;
+  onBack: () => void;
+}) {
   const pack = use(loadPack(packId));
   const { data, failed } = useArrivalRead(dailyQuery(packId));
 
@@ -46,10 +65,12 @@ function DailyGate({ packId, onBack }: { packId: string; onBack: () => void }) {
   }
 
   if (!data) {
-    return <DailyWaiting onBack={onBack} />;
+    return <DailyWaiting quiz={quiz} onBack={onBack} />;
   }
 
-  return <DailyRun pack={pack} arrival={data.status} onBack={onBack} />;
+  return (
+    <DailyRun pack={pack} arrival={data.status} quiz={quiz} onBack={onBack} />
+  );
 }
 
 /**
@@ -62,19 +83,20 @@ function DailyGate({ packId, onBack }: { packId: string; onBack: () => void }) {
 function DailyRun({
   pack,
   arrival,
+  quiz,
   onBack,
 }: {
   pack: LanguagePack;
   arrival: DailyStatus;
+  quiz: boolean;
   onBack: () => void;
 }) {
   const router = useRouter();
   // The status as it stood on arrival, whatever is read after.
   const [status] = useState(arrival);
-  const [started, setStarted] = useState(false);
   const items = dailyItems(pack, status.day);
 
-  switch (dailyStep(status, items.length, started)) {
+  switch (dailyStep(status, items.length, quiz)) {
     case "hub":
       return <Redirect href="/" />;
     case "learn":
@@ -82,9 +104,10 @@ function DailyRun({
         <DailyLearn
           pack={pack}
           items={items}
+          day={status.day}
           streak={status.streak}
           onBack={onBack}
-          onStart={() => setStarted(true)}
+          onStart={() => router.setParams({ quiz: "1" } satisfies Params)}
         />
       );
     case "quiz":
