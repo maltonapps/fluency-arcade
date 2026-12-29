@@ -1,5 +1,3 @@
-import { randomUUID } from "node:crypto";
-
 import {
   type ProviderId,
   PROVIDERS,
@@ -8,15 +6,17 @@ import { utcDay } from "@fluency-arcade/core/features/daily/daily";
 import { en } from "@fluency-arcade/core/i18n/en";
 import * as schema from "@fluency-arcade/server/schema";
 import { expect, type Page } from "@playwright/test";
-import { eq } from "drizzle-orm";
+import { eq, inArray } from "drizzle-orm";
 
 import { PACK } from "./fixtures/guest";
 import { seedHistory, WORDS, wrong } from "./fixtures/history";
 import { expectHydrated } from "./fixtures/hydration";
 import {
   accountChip,
+  addMethods,
   PLAYER_NAME,
   signIn,
+  signInNewPlayer,
   test,
   testDb,
 } from "./fixtures/signedIn";
@@ -241,14 +241,7 @@ test("a sign-in method unlinks, and the last one can't be", async ({
   page,
   signedIn,
 }) => {
-  await testDb.insert(schema.account).values(
-    (["google", "credential"] as const).map((providerId) => ({
-      id: randomUUID(),
-      accountId: randomUUID(),
-      providerId,
-      userId: signedIn.id,
-    })),
-  );
+  await addMethods(signedIn.id);
   await page.goto("/account");
 
   const unlink = (provider: string) =>
@@ -281,4 +274,80 @@ test("a sign-in method unlinks, and the last one can't be", async ({
       testDb.$count(schema.account, eq(schema.account.userId, signedIn.id)),
     )
     .toBe(1);
+});
+
+test("a change on the account page changes nothing once another account is signed in (#1566)", async ({
+  page,
+  context,
+  baseURL,
+  signedIn: first,
+}) => {
+  await addMethods(first.id);
+  await page.goto("/account");
+
+  const change = page.getByRole("button", {
+    name: en.account.username.changeAria,
+  });
+
+  await expectHydrated(change);
+
+  // As a sign-out and a sign-in in another tab leave it: this page isn't told.
+  await context.clearCookies();
+
+  const second = await signInNewPlayer(context, baseURL ?? "");
+  const ids = [first.id, second.id];
+
+  await addMethods(second.id);
+
+  const kept = async () => ({
+    users: await testDb
+      .select({ id: schema.user.id, username: schema.user.username })
+      .from(schema.user)
+      .where(inArray(schema.user.id, ids))
+      .orderBy(schema.user.id),
+    methods: await testDb.$count(
+      schema.account,
+      inArray(schema.account.userId, ids),
+    ),
+  });
+  const before = await kept();
+
+  await change.click();
+
+  const username = page.getByRole("dialog", {
+    name: en.account.username.title,
+  });
+
+  await username
+    .getByRole("textbox", { name: en.account.username.label })
+    .fill(`E2E${String(Date.now() % 1_000_000)}`);
+  await username
+    .getByRole("button", { name: en.account.username.save })
+    .click();
+  await expect(
+    username.getByText(en.account.username.problems.failed),
+  ).toBeVisible();
+  await username
+    .getByRole("button", { name: en.account.username.cancel })
+    .click();
+
+  const provider = en.account.providers.google;
+
+  await page
+    .getByRole("button", { name: t("account.unlinkAria", { provider }) })
+    .click();
+  await expect(
+    page.getByText(t("account.unlinkFailed", { provider })),
+  ).toBeVisible();
+
+  await page.getByRole("button", { name: en.account.delete.button }).click();
+
+  const deletion = page.getByRole("dialog", { name: en.account.delete.title });
+
+  await deletion
+    .getByRole("button", { name: en.account.delete.confirm })
+    .click();
+  await expect(deletion.getByText(en.account.delete.failed)).toBeVisible();
+
+  expect(await kept()).toEqual(before);
 });

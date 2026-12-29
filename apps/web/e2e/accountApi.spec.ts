@@ -1,12 +1,10 @@
-import { randomUUID } from "node:crypto";
-
 import { lessonsAddress } from "@fluency-arcade/core/lib/apiAddresses";
 import * as schema from "@fluency-arcade/server/schema";
 import type { APIRequestContext } from "@playwright/test";
 import { expect } from "@playwright/test";
 import { eq } from "drizzle-orm";
 
-import { signInNewPlayer, test, testDb } from "./fixtures/signedIn";
+import { addMethods, signInNewPlayer, test, testDb } from "./fixtures/signedIn";
 
 // What a client without the website's pages does with an account (#1519), asked of the API itself: no screen, so once, on desktop.
 test.skip(({ isMobile }) => isMobile, "no screen");
@@ -37,20 +35,6 @@ test("done lessons are added to their own account only, and twice changes nothin
 
   await other.close();
 });
-
-/** The account's sign-in methods, email and Google, as Better Auth's rows. */
-async function addMethods(userId: string) {
-  const rows = (["google", "credential"] as const).map((providerId) => ({
-    id: randomUUID(),
-    accountId: randomUUID(),
-    providerId,
-    userId,
-  }));
-
-  await testDb.insert(schema.account).values(rows);
-
-  return rows.map((r) => r.id);
-}
 
 test("a sign-in method is removed by its own account, but not the last one or from a session over a day old", async ({
   page,

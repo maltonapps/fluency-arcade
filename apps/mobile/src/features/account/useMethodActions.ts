@@ -6,6 +6,7 @@ import type {
   ProviderId,
   SignInMethod,
 } from "@fluency-arcade/core/features/account/providers";
+import { playedAsHeaders } from "@fluency-arcade/core/lib/playedAsHeader";
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 
@@ -30,11 +31,12 @@ function cameBackFailed(): MethodFailure | null {
 
 /**
  * LINK and UNLINK on the account page's sign-in methods, one at a time, as
- * the web's: `busy` is the method being linked or unlinked, and `failed`
- * why the last one didn't happen. Either way the linked methods are read
- * again.
+ * the web's, for `account`, the one the page shows; the server refuses them
+ * when another one is signed in: `busy` is the method being linked or
+ * unlinked, and `failed` why the last one didn't happen. Either way the
+ * linked methods are read again.
  */
-export function useMethodActions() {
+export function useMethodActions(account: string) {
   const queryClient = useQueryClient();
   // The method being linked or unlinked; one at a time.
   const { busy, start, stop } = useInFlight<SignInMethod>();
@@ -59,7 +61,7 @@ export function useMethodActions() {
       let failure: LinkFailure | null;
 
       try {
-        failure = await linkWith(provider);
+        failure = await linkWith(account, provider);
       } catch {
         // Offline, or the sheet failed: the same line as a refused link.
         failure = "failed";
@@ -75,7 +77,10 @@ export function useMethodActions() {
 
       try {
         // Better Auth refuses the last method and a stale session.
-        const { error } = await authClient.unlinkAccount({ accountId });
+        const { error } = await authClient.unlinkAccount(
+          { accountId },
+          { headers: playedAsHeaders(account) },
+        );
 
         failure = error ? freshSessionFailureOf(error.code) : null;
       } catch {

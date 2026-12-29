@@ -1,5 +1,6 @@
 import { GAME_NAME } from "@fluency-arcade/core/config/game";
 import { PROVIDERS } from "@fluency-arcade/core/features/account/providers";
+import { ANOTHER_ACCOUNT } from "@fluency-arcade/core/lib/playedAsHeader";
 import { env } from "cloudflare:workers";
 import { data, redirect, useNavigate, useRevalidator } from "react-router";
 import { useTranslations } from "use-intl";
@@ -60,12 +61,18 @@ export default function AccountPage({
   const navigate = useNavigate();
   const { revalidate } = useRevalidator();
 
-  /** Makes a change to the account shown, then reads the page again, whatever came of it. */
-  const change = async <T,>(made: Promise<T>) => {
+  /** Makes a change to the account shown, then reads the page again, whatever came of it, but when another account is signed in: that would take away the line that says it failed. */
+  const change = async <T,>(answer: Promise<T | typeof ANOTHER_ACCOUNT>) => {
+    let result: T | typeof ANOTHER_ACCOUNT | undefined;
+
     try {
-      return await made;
+      result = await answer;
+
+      return result === ANOTHER_ACCOUNT ? "failed" : result;
     } finally {
-      await revalidate();
+      if (result !== ANOTHER_ACCOUNT) {
+        await revalidate();
+      }
     }
   };
 

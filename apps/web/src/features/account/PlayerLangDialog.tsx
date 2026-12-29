@@ -32,10 +32,13 @@ const LANGUAGES = INTERFACE_LANG_CODES.map((code) => (
  * `onSaved` hears which.
  */
 export function PlayerLangDialog({
+  account,
   lang,
   onSaved,
   onClose,
 }: {
+  /** The id of the account it is for. */
+  account: string;
   lang: InterfaceLang;
   onSaved: (saved: InterfaceLang) => void;
   onClose: () => void;
@@ -47,7 +50,7 @@ export function PlayerLangDialog({
     let saved: boolean;
 
     try {
-      saved = await changePlayerLang(picked);
+      saved = await changePlayerLang(account, picked);
     } catch {
       saved = false;
     }

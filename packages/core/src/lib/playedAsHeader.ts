@@ -6,5 +6,10 @@
  */
 export const PLAYED_AS_HEADER = "X-Played-As";
 
+/** The headers of a request that may only reach `account`. */
+export const playedAsHeaders = (account: string) => ({
+  [PLAYED_AS_HEADER]: account,
+});
+
 /** 412, Precondition Failed: 409 is taken, by START's answer for a training that can't be played. */
 export const ANOTHER_ACCOUNT = 412;

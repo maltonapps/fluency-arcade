@@ -44,6 +44,8 @@ export async function signInWith(provider: ProviderId): Promise<boolean> {
   return error != null;
 }
 
-/** Links a provider to the account; null once linked or when the player closed the sheet, else why it wasn't. */
-export const linkWith = (provider: ProviderId): Promise<LinkFailure | null> =>
-  linkNatively(provider);
+/** Links a provider to `account`; null once linked or when the player closed the sheet, else why it wasn't. */
+export const linkWith = (
+  account: string,
+  provider: ProviderId,
+): Promise<LinkFailure | null> => linkNatively(account, provider);

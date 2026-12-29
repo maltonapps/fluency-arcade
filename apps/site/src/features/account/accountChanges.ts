@@ -8,37 +8,36 @@ import {
   type UsernameFailure,
 } from "@fluency-arcade/core/features/account/usernameFailure";
 import { usernameAddress } from "@fluency-arcade/core/lib/apiAddresses";
+import {
+  ANOTHER_ACCOUNT,
+  playedAsHeaders,
+} from "@fluency-arcade/core/lib/playedAsHeader";
 
-import { isSignedInAs } from "@fluency-arcade/web-ui/features/account/accountCalls.ts";
 import { authClient } from "@fluency-arcade/web-ui/features/account/authClient.ts";
 
-/** Changes the username of the account `id`; null once saved, else why not. Rejects offline. */
+/** Changes the username of the account `id`; null once saved, else why not: `ANOTHER_ACCOUNT` when another one is signed in. Rejects offline. */
 export async function changeUsername(
   id: string,
   username: unknown,
-): Promise<UsernameFailure | null> {
-  if (!(await isSignedInAs(id))) {
-    return "failed";
-  }
-
+): Promise<UsernameFailure | typeof ANOTHER_ACCOUNT | null> {
   const response = await fetch(usernameAddress(), {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", ...playedAsHeaders(id) },
     body: JSON.stringify({ username }),
   });
+
+  if (response.status === ANOTHER_ACCOUNT) {
+    return ANOTHER_ACCOUNT;
+  }
 
   return response.ok ? usernameAnswerOf(await response.json()) : "failed";
 }
 
-/** Unlinks a sign-in method from the account `id`; null once unlinked, else why not. Better Auth refuses the last one, and a session signed in over a day ago. */
+/** Unlinks a sign-in method from the account `id`; null once unlinked, else why not: `ANOTHER_ACCOUNT` when another one is signed in. The server also refuses for the last method, and for a session signed in over a day ago. */
 export async function unlink(
   id: string,
   method: SignInMethod,
-): Promise<FreshSessionFailure | null> {
-  if (!(await isSignedInAs(id))) {
-    return "failed";
-  }
-
+): Promise<FreshSessionFailure | typeof ANOTHER_ACCOUNT | null> {
   const { data } = await authClient.listAccounts();
   const row = data?.find((a) => a.providerId === method);
 
@@ -46,7 +45,14 @@ export async function unlink(
     return "failed";
   }
 
-  const { error } = await authClient.unlinkAccount({ accountId: row.id });
+  const { error } = await authClient.unlinkAccount(
+    { accountId: row.id },
+    { headers: playedAsHeaders(id) },
+  );
+
+  if (error?.status === ANOTHER_ACCOUNT) {
+    return ANOTHER_ACCOUNT;
+  }
 
   return error && freshSessionFailureOf(error.code);
 }

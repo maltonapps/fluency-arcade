@@ -23,6 +23,9 @@ import { LINKABLE } from "./providerSignIn";
 import { unanswered } from "./readLimit";
 import { useMethodActions } from "./useMethodActions";
 
+/** The account the page shows, which LINK and UNLINK are for. */
+type ShownAccount = { id: string; email: string };
+
 /**
  * The account page's SIGN-IN METHODS (the web's `SignInMethods`): one row
  * per provider, LINKED with UNLINK (left out on the last method, so the
@@ -32,7 +35,7 @@ import { useMethodActions } from "./useMethodActions";
  * methods are read, the rows show their names alone; if the read fails, a
  * line under them says so, with TRY AGAIN.
  */
-export function SignInMethods({ email }: { email: string }) {
+export function SignInMethods({ account }: { account: ShownAccount }) {
   const t = useTranslations();
   const {
     data: accounts,
@@ -40,7 +43,7 @@ export function SignInMethods({ email }: { email: string }) {
     isError,
     isPaused,
   } = useQuery(accountsQuery);
-  const { busy, failed, link, unlink } = useMethodActions();
+  const { busy, failed, link, unlink } = useMethodActions(account.id);
   const linked = accounts
     ? linkedMethods(accounts.map((a) => a.providerId))
     : [];
@@ -105,7 +108,7 @@ export function SignInMethods({ email }: { email: string }) {
           <MethodRow
             method="credential"
             name={t("account.emailMethod")}
-            detail={email}
+            detail={account.email}
             first={false}
           >
             {linkedEnd("credential")}

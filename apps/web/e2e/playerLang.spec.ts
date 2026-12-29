@@ -3,15 +3,22 @@ import { en } from "@fluency-arcade/core/i18n/en";
 import { es } from "@fluency-arcade/core/i18n/es";
 import { ko } from "@fluency-arcade/core/i18n/ko";
 import { coursesFor } from "@fluency-arcade/core/packs/index";
+import * as schema from "@fluency-arcade/server/schema";
 import {
   expect,
   type Locator,
   type Page,
   test as base,
 } from "@playwright/test";
+import { inArray } from "drizzle-orm";
 
 import { expectHydrated } from "./fixtures/hydration";
-import { PLAYER_NAME, test as signedIn } from "./fixtures/signedIn";
+import {
+  PLAYER_NAME,
+  signInNewPlayer,
+  test as signedIn,
+  testDb,
+} from "./fixtures/signedIn";
 import { t } from "./fixtures/text";
 
 /** The language step's tile for English, the one course for Korean speakers. */
@@ -238,6 +245,39 @@ signedIn(
     await expect(page).toHaveURL("/language");
     await expect(playerLangButton(page, "Español", es)).toBeVisible();
     await expect(playerLangButton(page, "Español", es)).not.toBeFocused();
+  },
+);
+
+signedIn(
+  "I SPEAK's SAVE changes nobody's language once another account is signed in (#1566)",
+  async ({ page, context, baseURL, signedIn: first }) => {
+    await page.goto("/language");
+
+    const button = playerLangButton(page, "English");
+
+    await expectHydrated(button);
+    // As a sign-out and a sign-in in another tab leave it: this page isn't told.
+    await context.clearCookies();
+
+    const second = await signInNewPlayer(context, baseURL ?? "");
+
+    await button.click();
+
+    const dialog = page.getByRole("dialog", {
+      name: en.account.playerLang.title,
+    });
+
+    await playerLangMenu(dialog).selectOption({ label: "한국어" });
+    await dialog
+      .getByRole("button", { name: en.account.playerLang.save })
+      .click();
+    await expect(dialog.getByText(en.account.playerLang.failed)).toBeVisible();
+    expect(
+      await testDb
+        .select({ playerLang: schema.user.playerLang })
+        .from(schema.user)
+        .where(inArray(schema.user.id, [first.id, second.id])),
+    ).toEqual([{ playerLang: null }, { playerLang: null }]);
   },
 );
 

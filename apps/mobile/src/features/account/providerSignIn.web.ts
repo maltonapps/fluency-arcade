@@ -2,6 +2,7 @@ import {
   type ProviderId,
   PROVIDERS,
 } from "@fluency-arcade/core/features/account/providers";
+import { playedAsHeaders } from "@fluency-arcade/core/lib/playedAsHeader";
 
 import { authClient } from "./authClient";
 import { type LinkFailure, linkFailureOf } from "./linkFailure";
@@ -42,15 +43,19 @@ export async function signInWith(provider: ProviderId): Promise<boolean> {
   return error != null;
 }
 
-/** Leaves for the provider's page to link it, and comes back to the account page. Null as it leaves, else why it couldn't. */
+/** Leaves for the provider's page to link it to `account`, and comes back to the account page. Null as it leaves, else why it couldn't. */
 export async function linkWith(
+  account: string,
   provider: ProviderId,
 ): Promise<LinkFailure | null> {
-  const { error } = await authClient.linkSocial({
-    provider,
-    callbackURL: addressOf("/account"),
-    errorCallbackURL: addressOf(`/account?link=${provider}`),
-  });
+  const { error } = await authClient.linkSocial(
+    {
+      provider,
+      callbackURL: addressOf("/account"),
+      errorCallbackURL: addressOf(`/account?link=${provider}`),
+    },
+    { headers: playedAsHeaders(account) },
+  );
 
   return error ? linkFailureOf(error.code) : null;
 }

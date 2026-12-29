@@ -39,7 +39,14 @@ export function PlayerLangFocus({ children }: { children: ReactNode }) {
  * words, opening its dialog. Signed in only: a guest goes by the browser's
  * language. The dialog hands focus back to it on closing.
  */
-export function PlayerLangButton({ lang }: { lang: InterfaceLang }) {
+export function PlayerLangButton({
+  account,
+  lang,
+}: {
+  /** The id of the account it is for. */
+  account: string;
+  lang: InterfaceLang;
+}) {
   const t = useTranslations();
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
@@ -71,6 +78,7 @@ export function PlayerLangButton({ lang }: { lang: InterfaceLang }) {
       </button>
       {open && (
         <PlayerLangDialog
+          account={account}
           lang={lang}
           onSaved={(saved) => {
             if (focusAfterSaveRef) {

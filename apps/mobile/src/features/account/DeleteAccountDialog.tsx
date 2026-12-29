@@ -1,4 +1,5 @@
 import type { FreshSessionFailure } from "@fluency-arcade/core/features/account/freshSession";
+import { playedAsHeaders } from "@fluency-arcade/core/lib/playedAsHeader";
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
@@ -29,14 +30,20 @@ import { DialogCancel } from "./DialogCancel";
  * stays in the app, and the protected routes land on sign-in. On failure it
  * stays open and says why, with the account untouched.
  */
-export function DeleteAccountDialog({ onClose }: { onClose: () => void }) {
+export function DeleteAccountDialog({
+  account,
+  onClose,
+}: {
+  /** The id of the account the page shows: the server deletes no other. */
+  account: string;
+  onClose: () => void;
+}) {
   const t = useTranslations();
   const wide = useWide();
   const { width, fontScale } = useScreenSize();
   const queryClient = useQueryClient();
   const dropReads = useDropReads();
   const { setOfflinePlay } = useSettings();
-  const accountId = authClient.useSession().data?.user.id;
   const { busy, start, stop } = useInFlight<true>();
   const [failure, setFailure] = useState<FreshSessionFailure | null>(null);
 
@@ -48,15 +55,12 @@ export function DeleteAccountDialog({ onClose }: { onClose: () => void }) {
     setFailure(null);
 
     const result = await deleteAccount(
-      () => authClient.deleteUser(),
+      () => authClient.deleteUser({}, { headers: playedAsHeaders(account) }),
       async () => {
         // As signing out does, and the phone forgets the account had OFFLINE PLAY on, and its unsent lessons.
         await dropReads();
-
-        if (accountId != null) {
-          setOfflinePlay(accountId, false);
-          await deviceLessons.forget(queryClient, accountId);
-        }
+        setOfflinePlay(account, false);
+        await deviceLessons.forget(queryClient, account);
       },
     );
 
