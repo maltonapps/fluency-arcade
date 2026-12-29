@@ -54,6 +54,13 @@ describe("progressWeeks", () => {
     assert.equal(weeksOf([row("a", 90)], NOW).length, 6);
   });
 
+  it("counts an answer exactly 7 days old in the week before", () => {
+    assert.deepEqual(
+      weeksOf([row("a", 7, "wrong"), row("b", 0)]).map((w) => w.right),
+      [0, 1],
+    );
+  });
+
   it("gives each week's share of right answers, null for a week with none, Typing race aside", () => {
     const weeks = weeksOf(
       [

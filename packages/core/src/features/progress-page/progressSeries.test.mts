@@ -179,6 +179,21 @@ describe("progressSeries: the window's figures", () => {
     });
   });
 
+  it("counts an answer exactly on a window's start in the one before, and one at its end in it", () => {
+    const { window, before, points } = seriesOf(
+      [row("a", 40), row("a", 28, "wrong"), row("b", 7, "wrong"), row("c", 0)],
+      "4w",
+    );
+
+    assert.equal(window.right, 0.5);
+    assert.equal(before?.right, 0.5);
+    // The day that ends 7 days ago, not the one that starts then.
+    assert.deepEqual(
+      points.slice(-8, -6).map((p) => p.right),
+      [0, null],
+    );
+  });
+
   it("gives the change in SOLID ITEMS over the window", () => {
     // SOLID from 30 days ago on; 0 at the window's start, 1 now.
     const solid = [60, 55, 30, 1].map((d) => row("s", d));
