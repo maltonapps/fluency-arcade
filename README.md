@@ -258,7 +258,7 @@ Its settings beyond today's site's, all empty until it goes live (#1522):
 
 ### New website
 
-`apps/site` replaces the web app's public pages when the move off Next.js is done (#1516, ADR 0044). It has the Learn pages, the Privacy Policy, the Terms of Service, the Credits and the signed-in player's Wordbook and Progress page so far.
+`apps/site` replaces the web app's public pages when the move off Next.js is done (#1516, ADR 0044). It has the Learn pages, the Privacy Policy, the Terms of Service, the Credits, sign-in, the account page and the signed-in player's Wordbook and Progress page so far.
 
 ```bash
 cp -n apps/site/.env.example apps/site/.env.local
@@ -269,11 +269,15 @@ pnpm --filter @fluency-arcade/site preview
 
 `preview` serves the last build in Cloudflare's runtime. No Cloudflare account is needed. `SITE_URL` (the live address), `PLAY_URL` (the game app's) and `API_URL` are settings in `apps/site/wrangler.jsonc`. `API_URL` is empty there: the signed-in pages read the API's Worker by the `API` binding, and only local development and tests name an address instead. `OPERATOR_NAME` and `OPERATOR_EMAIL`, which the legal pages name, are read when it is built, and every build fails without them (`apps/site/.env.local` here, the build's environment elsewhere). `pnpm --filter @fluency-arcade/site test:build` compares its pages with the web app's; build both first, with the same `OPERATOR_NAME` and `OPERATOR_EMAIL`, the web app with `VERCEL_PROJECT_PRODUCTION_URL=www.fluencyarcade.com pnpm build`. CI does this and runs its browser tests (`.github/workflows/website.yml`).
 
-To see a signed-in page locally, run the web app too (`pnpm dev`), point the website at it in `apps/site/.dev.vars` (never committed), and set the cookie `pnpm db:demo-account` prints on the website's address:
+To sign in locally, run the web app too, trusting the website's address, and point the website at it in `apps/site/.env.local` (never committed). The website passes `/api` on to it, and the emails' links are printed in the web app's log:
 
 ```bash
-printf 'API_URL=http://127.0.0.1:3000\nPLAY_URL=http://localhost:8081\n' > apps/site/.dev.vars
+printf 'API_URL=http://127.0.0.1:3000\nPLAY_URL=http://localhost:8081\n' >> apps/site/.env.local
+BETTER_AUTH_URL=http://127.0.0.1:5173 pnpm dev </dev/null >/tmp/web-3000.log 2>&1 &
+pnpm dev:site --host 127.0.0.1
 ```
+
+Then open `http://127.0.0.1:5173`. The cookie `pnpm db:demo-account` prints signs Demo Player in there too. Google and Apple need that address on their own lists, so they can't be tried locally. `preview` doesn't pass `/api` on, and a build reads `apps/site/.env.local` too, over `wrangler.jsonc`.
 
 The signed-in pages' browser tests need the test database, so they are in `apps/web/e2e/website` (`playwright.website.config.ts`), run by the same workflow.
 

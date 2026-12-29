@@ -48,3 +48,7 @@ Players can also make an account with an email and a password (Better Auth's own
 **The shared cookies have names of their own** (`better-auth.session_token_shared`, `better-auth.session_data_shared`), so turning the setting on signs everyone out once, installed phone apps included (Matt). A browser signed in before keeps the older cookie, for `www` only. Under one name it would send both, and the server can't tell which is which: `www` could be one account and `play` another, or a player could stay signed in after signing out. The older cookies are never read, and run out by themselves within a week. A server that reads sessions for the same sites needs the same setting.
 
 **Each change of the setting, on or off, comes with a new `BETTER_AUTH_SECRET` on every server.** Signing out with it on ends the shared session, not the older one, so without a new secret a server with it off would still take the older cookie, and bring back a player who had signed out. Everyone signs in once more at the change anyway, and passwords keep working. Go back by changing the settings, never by restoring an old deployment, which may bring the old secret back with it.
+
+## Update: signing in on the new website (#1547)
+
+2026-12-29: the new website has the sign-in panel, the account page and the new password's page too, asking `/api` on its own address (ADR 0044). The panel and the account page are shared by both websites (`packages/web-ui`).
