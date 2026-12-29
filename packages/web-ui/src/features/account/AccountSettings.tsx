@@ -46,7 +46,7 @@ export function AccountSettings({
   const { username, email, methods } = account;
 
   const [dialog, setDialog] = useState<AccountDialog | null>(null);
-  const { result, link } = useLink(page);
+  const { result, link } = useLink(account.id, page);
 
   return (
     <main className={p.page}>

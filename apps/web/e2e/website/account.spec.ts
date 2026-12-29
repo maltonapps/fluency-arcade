@@ -6,7 +6,7 @@ import {
 } from "@fluency-arcade/core/features/account/emailPanel";
 import { en } from "@fluency-arcade/core/i18n/en";
 import * as schema from "@fluency-arcade/server/schema";
-import { expect, type Page } from "@playwright/test";
+import { type BrowserContext, expect, type Page } from "@playwright/test";
 import { inArray } from "drizzle-orm";
 
 import { confirmLink, resetLink } from "../fixtures/email";
@@ -94,6 +94,27 @@ async function pressDelete(page: Page) {
   await dialog.getByRole("button", { name: en.account.delete.confirm }).click();
 
   return dialog;
+}
+
+/** Opens the account page, then signs another account in without the page knowing, as another tab would; gives its id. */
+async function openAccountThenSwitch(
+  page: Page,
+  context: BrowserContext,
+  baseURL: string,
+) {
+  const id = randomUUID();
+
+  await testDb.insert(schema.user).values({
+    id,
+    name: "Other Player",
+    email: `${id}@e2e.invalid`,
+    emailVerified: true,
+  });
+  await page.goto(ACCOUNT);
+  await expectHydrated(anyAccountChip(page));
+  await signIn(context, baseURL, await newSession(id));
+
+  return id;
 }
 
 guest(
@@ -366,17 +387,7 @@ signedIn(
 signedIn(
   "DELETE ACCOUNT deletes nothing once another account is signed in",
   async ({ page, context, baseURL = "", signedIn: player }) => {
-    const id = randomUUID();
-
-    await testDb.insert(schema.user).values({
-      id,
-      name: "Other Player",
-      email: `${id}@e2e.invalid`,
-      emailVerified: true,
-    });
-    await page.goto(ACCOUNT);
-    await expectHydrated(anyAccountChip(page));
-    await signIn(context, baseURL, await newSession(id));
+    const id = await openAccountThenSwitch(page, context, baseURL);
 
     const dialog = await pressDelete(page);
 
@@ -387,5 +398,29 @@ signedIn(
         inArray(schema.user.id, [player.id, id]),
       ),
     ).toBe(2);
+  },
+);
+
+signedIn(
+  "LINK links nothing once another account is signed in",
+  async ({ page, context, baseURL = "" }) => {
+    const asked: string[] = [];
+
+    // Never on to Google, whose keys a local run has.
+    await page.route("**/api/auth/link-social", (route) => {
+      asked.push(route.request().url());
+
+      return route.fulfill({ status: 500, json: {} });
+    });
+    await openAccountThenSwitch(page, context, baseURL);
+    await page
+      .getByRole("button", {
+        name: t("account.linkAria", { provider: "Google" }),
+      })
+      .click();
+    await expect(
+      page.getByText(t("account.linkFailed", { provider: "Google" })),
+    ).toBeVisible();
+    expect(asked).toEqual([]);
   },
 );

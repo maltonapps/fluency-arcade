@@ -4,6 +4,7 @@ import {
 } from "@fluency-arcade/core/features/account/providers";
 import { useEffect, useState, useSyncExternalStore } from "react";
 
+import { isSignedInAs } from "./accountCalls.ts";
 import { authClient } from "./authClient.ts";
 
 /** How a provider link went, read from the URL the link redirect returns to. */
@@ -71,11 +72,11 @@ function stripLinkParams() {
 }
 
 /**
- * Linking another provider to the signed-in account, from `page`, the
+ * Linking another provider to the account `id`, from `page`, the
  * account page's address: the browser leaves for the provider and comes back
  * there, and `result` says how it went until the next link.
  */
-export function useLink(page: string) {
+export function useLink(id: string, page: string) {
   // The server has no address bar, so the line shows once hydrated.
   const returned = useSyncExternalStore(noSubscribe, readLinkResult, noLink);
   // Undefined until a link starts here: until then the result is the URL's.
@@ -91,6 +92,13 @@ export function useLink(page: string) {
     const back = `${page}${page.includes("?") ? "&" : "?"}${LINK_PARAM}=${provider}`;
 
     try {
+      // Never to another account than the one the player was shown.
+      if (!(await isSignedInAs(id))) {
+        setResult({ provider, error: "failed" });
+
+        return false;
+      }
+
       const { error } = await authClient.linkSocial({
         provider,
         callbackURL: back,
