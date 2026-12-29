@@ -14,6 +14,9 @@ import { expectHydrated } from "../fixtures/hydration";
 import { givePremium } from "../fixtures/premium";
 import { signInNewPlayer, testDb } from "../fixtures/signedIn";
 
+/** `SITE_URL` in the website's `test` settings: its own address. */
+export const SITE_URL = "http://localhost:3395";
+
 /** `PLAY_URL` in the website's `test` settings. */
 export const GAME_APP = "https://play.fluencyarcade.com";
 

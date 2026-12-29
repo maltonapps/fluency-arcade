@@ -32,7 +32,7 @@ import {
 import { openSignIn, signInButton } from "../fixtures/signInPanel";
 import { t } from "../fixtures/text";
 import { wordbookReady, wordRow } from "../fixtures/wordbook";
-import { GAME_APP, premiumFrom } from "./site";
+import { GAME_APP, premiumFrom, SITE_URL } from "./site";
 
 /**
  * The new website's sign-in, account menu, account page and new password
@@ -86,11 +86,7 @@ async function pressDelete(page: Page) {
 }
 
 /** Opens the account page, then signs another account in without the page knowing, as another tab would; gives its id. */
-async function openAccountThenSwitch(
-  page: Page,
-  context: BrowserContext,
-  baseURL: string,
-) {
+async function openAccountThenSwitch(page: Page, context: BrowserContext) {
   const id = randomUUID();
 
   await testDb.insert(schema.user).values({
@@ -101,14 +97,14 @@ async function openAccountThenSwitch(
   });
   await page.goto(ACCOUNT);
   await expectHydrated(anyAccountChip(page));
-  await signIn(context, baseURL, await newSession(id));
+  await signIn(context, SITE_URL, await newSession(id));
 
   return id;
 }
 
 guest(
   "a visitor makes an account over Progress, confirms it and is back there signed in, then signs out and in again",
-  async ({ page, baseURL = "" }) => {
+  async ({ page }) => {
     const email = newEmail();
 
     await page.goto(PROGRESS);
@@ -121,7 +117,7 @@ guest(
       sendForm(page, text.createAccount, email, PASSWORD),
     );
 
-    expect(callbackURL).toBe(`${baseURL}${PROGRESS}`);
+    expect(callbackURL).toBe(`${SITE_URL}${PROGRESS}`);
     await expect(panel(page).getByText(text.notices.checkEmail)).toBeVisible();
 
     await page.goto(await confirmLink(email, callbackURL));
@@ -156,7 +152,7 @@ guest(
 
 guest(
   "a new password from the reset email signs in, and its link says so once it is used or has run out",
-  async ({ page, baseURL = "" }) => {
+  async ({ page }) => {
     const { email } = await newPasswordPlayer();
 
     await page.goto(PROGRESS);
@@ -169,7 +165,7 @@ guest(
       sendForm(page, text.sendLink, email, null),
     );
 
-    expect(redirectTo).toBe(`${baseURL}${RESET_PATH}`);
+    expect(redirectTo).toBe(`${SITE_URL}${RESET_PATH}`);
     await expect(panel(page).getByText(text.notices.linkSent)).toBeVisible();
 
     const link = await resetLink(email, redirectTo);
@@ -201,7 +197,7 @@ guest(
 
 guest(
   "Google is told to come back to the page the visitor is on, and one that refuses brings them there with the panel open",
-  async ({ page, baseURL = "" }) => {
+  async ({ page }) => {
     await page.route("**/api/auth/sign-in/social", (route) =>
       route.fulfill({ status: 500, json: {} }),
     );
@@ -218,8 +214,8 @@ guest(
         .click(),
     );
 
-    expect(callbackURL).toBe(`${baseURL}${PROGRESS}`);
-    expect(new URL(errorCallbackURL).origin).toBe(baseURL);
+    expect(callbackURL).toBe(`${SITE_URL}${PROGRESS}`);
+    expect(new URL(errorCallbackURL).origin).toBe(SITE_URL);
 
     await page.goto(`${errorCallbackURL}&error=access_denied`);
     await expect(panel(page).getByText(en.account.signInFailed)).toBeVisible();
@@ -243,10 +239,10 @@ guest(
 
 guest(
   "an address outside our sites is refused as the page to come back to",
-  async ({ request, baseURL = "" }) => {
+  async ({ request }) => {
     const outside = "https://example.com/wordbook";
     const email = newEmail();
-    const headers = { origin: baseURL };
+    const headers = { origin: SITE_URL };
     const answers = await Promise.all([
       request.post("/api/auth/sign-in/social", {
         headers,
@@ -298,7 +294,7 @@ guest(
 
 signedIn(
   "the account menu shows the missed count and leads where each page is, the Wordbook with the filters last used",
-  async ({ page, context, baseURL = "", signedIn: player }) => {
+  async ({ page, context, signedIn: player }) => {
     await seedHistory(player.id, [
       { daysAgo: 2, rounds: [wrong(WORDS[0]), wrong(WORDS[1])] },
     ]);
@@ -327,7 +323,7 @@ signedIn(
     );
     await expect(row(en.premium.title)).toHaveAttribute(
       "href",
-      premiumFrom(`${baseURL}${PROGRESS}`),
+      premiumFrom(`${SITE_URL}${PROGRESS}`),
     );
     await row(en.account.menu.account).click();
     await expect(page).toHaveURL(ACCOUNT);
@@ -338,7 +334,7 @@ signedIn(
     await signOut(page);
     await expect(page).toHaveURL(LANDING);
 
-    const next = await signInNewPlayer(context, baseURL);
+    const next = await signInNewPlayer(context, SITE_URL);
 
     await seedHistory(next.id, [{ daysAgo: 2, rounds: [wrong(WORDS[2])] }]);
     await page.goto(PROGRESS);
@@ -387,7 +383,7 @@ signedIn("the account page changes the username", async ({ page }) => {
 
 signedIn(
   "deleting the account removes it and leaves a signed-out page",
-  async ({ page, context, baseURL = "", signedIn: player }) => {
+  async ({ page, context, signedIn: player }) => {
     await page.goto(ACCOUNT);
     await pressDelete(page);
     await expect(page).toHaveURL(LANDING);
@@ -397,7 +393,7 @@ signedIn(
     ).toBe(0);
 
     // The deleted session's cookie no longer signs anyone in.
-    await signIn(context, baseURL, player.token);
+    await signIn(context, SITE_URL, player.token);
     await page.reload();
     await expect(guestTitle(page)).toBeVisible();
   },
@@ -405,8 +401,8 @@ signedIn(
 
 signedIn(
   "DELETE ACCOUNT deletes nothing once another account is signed in",
-  async ({ page, context, baseURL = "", signedIn: player }) => {
-    const id = await openAccountThenSwitch(page, context, baseURL);
+  async ({ page, context, signedIn: player }) => {
+    const id = await openAccountThenSwitch(page, context);
 
     const dialog = await pressDelete(page);
 
@@ -422,7 +418,7 @@ signedIn(
 
 signedIn(
   "LINK links nothing once another account is signed in",
-  async ({ page, context, baseURL = "" }) => {
+  async ({ page, context }) => {
     const asked: string[] = [];
 
     // Never on to Google, whose keys a local run has.
@@ -431,7 +427,7 @@ signedIn(
 
       return route.fulfill({ status: 500, json: {} });
     });
-    await openAccountThenSwitch(page, context, baseURL);
+    await openAccountThenSwitch(page, context);
     await page
       .getByRole("button", {
         name: t("account.linkAria", { provider: "Google" }),

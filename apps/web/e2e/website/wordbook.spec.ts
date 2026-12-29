@@ -18,7 +18,13 @@ import {
   wordbookReady,
   wordRow,
 } from "../fixtures/wordbook";
-import { expectOwnPages, expectSignInPanel, failRead, GAME_APP } from "./site";
+import {
+  expectOwnPages,
+  expectSignInPanel,
+  failRead,
+  GAME_APP,
+  SITE_URL,
+} from "./site";
 
 /**
  * The new website's Wordbook (#1549): today's list, whose parts have their
@@ -27,9 +33,6 @@ import { expectOwnPages, expectSignInPanel, failRead, GAME_APP } from "./site";
  */
 
 const text = en.wordbook;
-
-/** `SITE_URL` in the website's `test` settings, the live website's address. */
-const LIVE_SITE = "http://localhost:3395";
 
 const PLAIN = `/wordbook?course=${PACK}`;
 
@@ -189,7 +192,7 @@ test("PRACTISE opens the game app's study mode on the due words, and the other l
 
   await expect(link(en.gallery.title)).toHaveAttribute(
     "href",
-    `${LIVE_SITE}/wordbook/gallery`,
+    `${SITE_URL}/wordbook/gallery`,
   );
   await expect(link(text.progress.allProgress)).toHaveAttribute(
     "href",

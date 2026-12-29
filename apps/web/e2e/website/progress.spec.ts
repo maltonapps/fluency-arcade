@@ -14,6 +14,7 @@ import {
   expectSignInPanel,
   failRead,
   premiumFrom,
+  SITE_URL,
 } from "./site";
 
 /**
@@ -166,7 +167,7 @@ test("a window asked for with no connection says it didn't load, and TRY AGAIN s
 
 signedIn(
   "a free account that has played sees its premium parts locked, each leading to the game app's premium screen",
-  async ({ page, baseURL = "", signedIn: player }) => {
+  async ({ page, signedIn: player }) => {
     await seedHistory(player.id, history);
     await page.goto("/wordbook/progress");
 
@@ -176,7 +177,7 @@ signedIn(
 
     await expect(locks.first()).toHaveAttribute(
       "href",
-      premiumFrom(`${baseURL}/wordbook/progress`),
+      premiumFrom(`${SITE_URL}/wordbook/progress`),
     );
     await expect(
       breakdown(page).getByRole("button", { expanded: false }),
