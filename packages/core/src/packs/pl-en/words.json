@@ -11690,5 +11690,257 @@
     "tier": 2,
     "topics": ["food", "home"],
     "wordType": "verb"
+  },
+  {
+    "id": "krab.crab",
+    "kind": "word",
+    "target": "krab",
+    "base": ["crab"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "żółw.turtle",
+    "kind": "word",
+    "target": "żółw",
+    "base": ["turtle", "tortoise"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "lis.fox",
+    "kind": "word",
+    "target": "lis",
+    "base": ["fox"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "krokodyl.crocodile",
+    "kind": "word",
+    "target": "krokodyl",
+    "base": ["crocodile"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "wielbłąd.camel",
+    "kind": "word",
+    "target": "wielbłąd",
+    "base": ["camel"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "bakłażan.aubergine",
+    "kind": "word",
+    "target": "bakłażan",
+    "base": ["aubergine", "eggplant"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "groszek.peas",
+    "kind": "word",
+    "target": "groszek",
+    "base": ["peas"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "kokos.coconut",
+    "kind": "word",
+    "target": "kokos",
+    "base": ["coconut"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "świeca.candle",
+    "kind": "word",
+    "target": "świeca",
+    "base": ["candle"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "orzech.nut-food",
+    "kind": "word",
+    "target": "orzech",
+    "base": ["nut (food)", "nut", "walnut"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "śrubokręt.screwdriver",
+    "kind": "word",
+    "target": "śrubokręt",
+    "base": ["screwdriver"],
+    "tier": 2,
+    "topics": ["home", "work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "latarka.torch-flashlight",
+    "kind": "word",
+    "target": "latarka",
+    "base": ["torch (flashlight)", "torch", "flashlight"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "płot.fence",
+    "kind": "word",
+    "target": "płot",
+    "base": ["fence"],
+    "tier": 2,
+    "topics": ["home", "nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "kapcie.slippers",
+    "kind": "word",
+    "target": "kapcie",
+    "base": ["slippers"],
+    "tier": 2,
+    "topics": ["home", "shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "wtyczka.plug-electrical",
+    "kind": "word",
+    "target": "wtyczka",
+    "base": ["plug (electrical)", "plug"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "bransoletka.bracelet",
+    "kind": "word",
+    "target": "bransoletka",
+    "base": ["bracelet"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "szminka.lipstick",
+    "kind": "word",
+    "target": "szminka",
+    "base": ["lipstick"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "gwizdać.to-whistle",
+    "kind": "word",
+    "target": "gwizdać",
+    "base": ["to whistle"],
+    "tier": 2,
+    "topics": ["free-time"],
+    "wordType": "verb"
+  },
+  {
+    "id": "szczekać.to-bark",
+    "kind": "word",
+    "target": "szczekać",
+    "base": ["to bark"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "verb"
+  },
+  {
+    "id": "nurkować.to-dive-underwater",
+    "kind": "word",
+    "target": "nurkować",
+    "base": ["to dive (underwater)", "to scuba dive"],
+    "tier": 2,
+    "topics": ["free-time"],
+    "wordType": "verb"
+  },
+  {
+    "id": "kalkulator.calculator",
+    "kind": "word",
+    "target": "kalkulator",
+    "base": ["calculator"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "flet.flute",
+    "kind": "word",
+    "target": "flet",
+    "base": ["flute"],
+    "tier": 2,
+    "topics": ["free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "latawiec.kite-toy",
+    "kind": "word",
+    "target": "latawiec",
+    "base": ["kite (toy)"],
+    "tier": 2,
+    "topics": ["free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "śliwka.plum",
+    "kind": "word",
+    "target": "śliwka",
+    "base": ["plum"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "dżem.jam",
+    "kind": "word",
+    "target": "dżem",
+    "base": ["jam"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "sos.sauce",
+    "kind": "word",
+    "target": "sos",
+    "base": ["sauce"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "rolnik.farmer",
+    "kind": "word",
+    "target": "rolnik",
+    "base": ["farmer"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "żołnierz.soldier",
+    "kind": "word",
+    "target": "żołnierz",
+    "base": ["soldier"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "noun"
   }
 ]

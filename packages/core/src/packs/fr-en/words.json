@@ -11942,5 +11942,230 @@
     "tier": 2,
     "topics": ["free-time"],
     "wordType": "verb"
+  },
+  {
+    "id": "le-crabe.crab",
+    "kind": "word",
+    "target": "le crabe",
+    "base": ["crab"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-crocodile.crocodile",
+    "kind": "word",
+    "target": "le crocodile",
+    "base": ["crocodile"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-chameau.camel",
+    "kind": "word",
+    "target": "le chameau",
+    "base": ["camel"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-plume.feather",
+    "kind": "word",
+    "target": "la plume",
+    "base": ["feather"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "l'aubergine.aubergine",
+    "kind": "word",
+    "target": "l'aubergine",
+    "base": ["aubergine", "eggplant"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-chou.cabbage",
+    "kind": "word",
+    "target": "le chou",
+    "base": ["cabbage"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "les-petits-pois.peas",
+    "kind": "word",
+    "target": "les petits pois",
+    "base": ["peas"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-noix-de-coco.coconut",
+    "kind": "word",
+    "target": "la noix de coco",
+    "base": ["coconut"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-bougie.candle",
+    "kind": "word",
+    "target": "la bougie",
+    "base": ["candle"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "les-allumettes.matches-for-lighting",
+    "kind": "word",
+    "target": "les allumettes",
+    "base": ["matches (for lighting)", "matches"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-tournevis.screwdriver",
+    "kind": "word",
+    "target": "le tournevis",
+    "base": ["screwdriver"],
+    "tier": 2,
+    "topics": ["home", "work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-lampe-de-poche.torch-flashlight",
+    "kind": "word",
+    "target": "la lampe de poche",
+    "base": ["torch (flashlight)", "torch", "flashlight"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-coussin.cushion",
+    "kind": "word",
+    "target": "le coussin",
+    "base": ["cushion"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "les-pantoufles.slippers",
+    "kind": "word",
+    "target": "les pantoufles",
+    "base": ["slippers"],
+    "tier": 2,
+    "topics": ["home", "shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "les-sandales.sandals",
+    "kind": "word",
+    "target": "les sandales",
+    "base": ["sandals"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "l'imperméable.raincoat",
+    "kind": "word",
+    "target": "l'imperméable",
+    "base": ["raincoat"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-bracelet.bracelet",
+    "kind": "word",
+    "target": "le bracelet",
+    "base": ["bracelet"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-rouge-à-lèvres.lipstick",
+    "kind": "word",
+    "target": "le rouge à lèvres",
+    "base": ["lipstick"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "l'orteil.toe",
+    "kind": "word",
+    "target": "l'orteil",
+    "base": ["toe"],
+    "tier": 2,
+    "topics": ["body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "siffler.to-whistle",
+    "kind": "word",
+    "target": "siffler",
+    "base": ["to whistle"],
+    "tier": 2,
+    "topics": ["free-time"],
+    "wordType": "verb"
+  },
+  {
+    "id": "aboyer.to-bark",
+    "kind": "word",
+    "target": "aboyer",
+    "base": ["to bark"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "verb"
+  },
+  {
+    "id": "le-mouton.sheep",
+    "kind": "word",
+    "target": "le mouton",
+    "base": ["sheep"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "verser.to-pour",
+    "kind": "word",
+    "target": "verser",
+    "base": ["to pour"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "verb"
+  },
+  {
+    "id": "le-chanteur.singer-male",
+    "kind": "word",
+    "target": "le chanteur",
+    "base": ["singer (male)", "singer"],
+    "tier": 2,
+    "topics": ["free-time", "people"],
+    "wordType": "noun"
+  },
+  {
+    "id": "l'ongle.fingernail",
+    "kind": "word",
+    "target": "l'ongle",
+    "base": ["fingernail", "toenail", "nail (on a finger or toe)"],
+    "tier": 2,
+    "topics": ["body"],
+    "wordType": "noun"
   }
 ]

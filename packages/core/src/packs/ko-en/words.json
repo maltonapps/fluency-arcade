@@ -15884,5 +15884,228 @@
     "tier": 2,
     "topics": ["food", "home"],
     "wordType": "verb"
+  },
+  {
+    "id": "게.crab",
+    "kind": "word",
+    "target": "게",
+    "base": ["crab (animal)", "crab"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "거북이.turtle",
+    "kind": "word",
+    "target": "거북이",
+    "base": ["turtle", "tortoise"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "악어.crocodile",
+    "kind": "word",
+    "target": "악어",
+    "base": ["crocodile"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "낙타.camel",
+    "kind": "word",
+    "target": "낙타",
+    "base": ["camel"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "깃털.feather",
+    "kind": "word",
+    "target": "깃털",
+    "base": ["feather"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "가지.aubergine",
+    "kind": "word",
+    "target": "가지",
+    "base": ["aubergine (vegetable)", "aubergine", "eggplant"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "양배추.cabbage",
+    "kind": "word",
+    "target": "양배추",
+    "base": ["cabbage"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "완두콩.peas",
+    "kind": "word",
+    "target": "완두콩",
+    "base": ["peas", "pea"],
+    "tier": 2,
+    "wordType": "noun"
+  },
+  {
+    "id": "코코넛.coconut",
+    "kind": "word",
+    "target": "코코넛",
+    "base": ["coconut"],
+    "tier": 2,
+    "wordType": "noun"
+  },
+  {
+    "id": "초.candle",
+    "kind": "word",
+    "target": "초",
+    "base": ["candle (wax)", "candle"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "성냥.matches-for-lighting",
+    "kind": "word",
+    "target": "성냥",
+    "base": ["matches (for lighting)", "matches"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "드라이버.screwdriver",
+    "kind": "word",
+    "target": "드라이버",
+    "base": ["screwdriver"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "손전등.torch-flashlight",
+    "kind": "word",
+    "target": "손전등",
+    "base": ["torch (flashlight)", "torch", "flashlight"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "슬리퍼.slippers",
+    "kind": "word",
+    "target": "슬리퍼",
+    "base": ["slippers"],
+    "tier": 2,
+    "topics": ["home", "shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "샌들.sandals",
+    "kind": "word",
+    "target": "샌들",
+    "base": ["sandals"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "비옷.raincoat",
+    "kind": "word",
+    "target": "비옷",
+    "base": ["raincoat"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "팔찌.bracelet",
+    "kind": "word",
+    "target": "팔찌",
+    "base": ["bracelet"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "립스틱.lipstick",
+    "kind": "word",
+    "target": "립스틱",
+    "base": ["lipstick"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "짖다.to-bark",
+    "kind": "word",
+    "target": "짖다",
+    "base": ["to bark"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "verb"
+  },
+  {
+    "id": "휘파람을-불다.to-whistle",
+    "kind": "word",
+    "target": "휘파람을 불다",
+    "base": ["to whistle"],
+    "tier": 2,
+    "topics": ["free-time"],
+    "wordType": "verb"
+  },
+  {
+    "id": "속삭이다.to-whisper",
+    "kind": "word",
+    "target": "속삭이다",
+    "base": ["to whisper"],
+    "tier": 2,
+    "topics": ["people"],
+    "wordType": "verb"
+  },
+  {
+    "id": "목걸이.necklace",
+    "kind": "word",
+    "target": "목걸이",
+    "base": ["necklace"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "이어폰.earphones",
+    "kind": "word",
+    "target": "이어폰",
+    "base": ["earphones"],
+    "tier": 2,
+    "topics": ["shopping", "free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "손자.grandson",
+    "kind": "word",
+    "target": "손자",
+    "base": ["grandson"],
+    "tier": 2,
+    "topics": ["people"],
+    "wordType": "noun"
+  },
+  {
+    "id": "손녀.granddaughter",
+    "kind": "word",
+    "target": "손녀",
+    "base": ["granddaughter"],
+    "tier": 2,
+    "topics": ["people"],
+    "wordType": "noun"
   }
 ]

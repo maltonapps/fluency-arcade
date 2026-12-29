@@ -12999,5 +12999,238 @@
     "tier": 2,
     "topics": ["food", "home"],
     "wordType": "verb"
+  },
+  {
+    "id": "カニ.crab",
+    "kind": "word",
+    "target": "カニ",
+    "base": ["crab"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "亀.turtle",
+    "kind": "word",
+    "target": "亀",
+    "reading": "かめ",
+    "base": ["turtle", "tortoise"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "キツネ.fox",
+    "kind": "word",
+    "target": "キツネ",
+    "base": ["fox"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "ワニ.crocodile",
+    "kind": "word",
+    "target": "ワニ",
+    "base": ["crocodile"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "ラクダ.camel",
+    "kind": "word",
+    "target": "ラクダ",
+    "base": ["camel"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "蛇.snake",
+    "kind": "word",
+    "target": "蛇",
+    "reading": "へび",
+    "base": ["snake"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "ナス.aubergine",
+    "kind": "word",
+    "target": "ナス",
+    "base": ["aubergine", "eggplant"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "キャベツ.cabbage",
+    "kind": "word",
+    "target": "キャベツ",
+    "base": ["cabbage"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "ココナッツ.coconut",
+    "kind": "word",
+    "target": "ココナッツ",
+    "base": ["coconut"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "やかん.kettle",
+    "kind": "word",
+    "target": "やかん",
+    "base": ["kettle"],
+    "tier": 2,
+    "topics": ["home", "food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "ろうそく.candle",
+    "kind": "word",
+    "target": "ろうそく",
+    "base": ["candle"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "マッチ.matches-for-lighting",
+    "kind": "word",
+    "target": "マッチ",
+    "base": ["matches (for lighting)", "matches"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "ドライバー.screwdriver",
+    "kind": "word",
+    "target": "ドライバー",
+    "base": ["screwdriver"],
+    "tier": 2,
+    "topics": ["home", "work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "懐中電灯.torch-flashlight",
+    "kind": "word",
+    "target": "懐中電灯",
+    "reading": "かいちゅうでんとう",
+    "base": ["torch (flashlight)", "torch", "flashlight"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "スリッパ.slippers",
+    "kind": "word",
+    "target": "スリッパ",
+    "base": ["slippers"],
+    "tier": 2,
+    "topics": ["home", "shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "サンダル.sandals",
+    "kind": "word",
+    "target": "サンダル",
+    "base": ["sandals"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "レインコート.raincoat",
+    "kind": "word",
+    "target": "レインコート",
+    "base": ["raincoat"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "ブレスレット.bracelet",
+    "kind": "word",
+    "target": "ブレスレット",
+    "base": ["bracelet"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "口紅.lipstick",
+    "kind": "word",
+    "target": "口紅",
+    "reading": "くちべに",
+    "base": ["lipstick"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "口笛を吹く.to-whistle",
+    "kind": "word",
+    "target": "口笛を吹く",
+    "reading": "くちぶえをふく",
+    "base": ["to whistle"],
+    "tier": 2,
+    "topics": ["free-time"],
+    "wordType": "verb"
+  },
+  {
+    "id": "吠える.to-bark",
+    "kind": "word",
+    "target": "吠える",
+    "reading": "ほえる",
+    "base": ["to bark"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "verb"
+  },
+  {
+    "id": "スキーをする.to-ski",
+    "kind": "word",
+    "target": "スキーをする",
+    "base": ["to ski"],
+    "tier": 2,
+    "topics": ["free-time"],
+    "wordType": "verb"
+  },
+  {
+    "id": "凧.kite-toy",
+    "kind": "word",
+    "target": "凧",
+    "reading": "たこ",
+    "base": ["kite (toy)"],
+    "tier": 2,
+    "topics": ["free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "双子.twins",
+    "kind": "word",
+    "target": "双子",
+    "reading": "ふたご",
+    "base": ["twins"],
+    "tier": 2,
+    "topics": ["people"],
+    "wordType": "noun"
+  },
+  {
+    "id": "サッカー.football",
+    "kind": "word",
+    "target": "サッカー",
+    "base": ["football", "soccer"],
+    "tier": 2,
+    "topics": ["free-time"],
+    "wordType": "noun"
   }
 ]
