@@ -18,6 +18,22 @@ export const COVER: CoverSizes = {
   most: 22,
 };
 
+/** The website's over Sentence building's strip (`.bandCover` in `game.module.css`), and in a low window. */
+export const WIDE_COVER: CoverSizes = {
+  label: 22,
+  gap: 8,
+  padX: 20,
+  padY: 8,
+  most: 30,
+};
+export const LOW_COVER: CoverSizes = {
+  label: 18,
+  gap: 8,
+  padX: 12,
+  padY: 4,
+  most: 30,
+};
+
 /** The type size of the word in a band that covers an answer row `width` by `height`, under its label: a whole sentence takes two lines. */
 export const coverFont = (
   word: string,

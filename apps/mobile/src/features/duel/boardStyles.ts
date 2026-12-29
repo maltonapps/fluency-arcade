@@ -3,7 +3,7 @@ import type { TextStyle, ViewStyle } from "react-native";
 import { useWide } from "@/lib/WideScreen";
 import { colors, pixelShadow } from "@/theme/theme";
 
-import type { CoverSizes } from "./coverFont";
+import { type CoverSizes, LOW_COVER, WIDE_COVER } from "./coverFont";
 
 /** A type size that follows the window's width (`fluid`). */
 type Fluid = { least: number; vw: number; most: number };
@@ -80,7 +80,7 @@ const WIDE: BoardStyles = {
   },
   bandLabel: { fontSize: 18, letterSpacing: 2 },
   bandWord: { fontSize: 28 },
-  cover: { label: 22, gap: 8, padX: 20, padY: 8, most: 30 },
+  cover: WIDE_COVER,
   strip: { paddingTop: 14, paddingHorizontal: 20, paddingBottom: 18 },
   input: { paddingHorizontal: 14, fontSize: 24, backgroundColor: colors.white },
   placeholder: "#8a7fa6",
@@ -143,7 +143,7 @@ const LOW: BoardStyles = {
   },
   bandLabel: { fontSize: 14, letterSpacing: 2 },
   bandWord: { fontSize: 22 },
-  cover: { label: 18, gap: 8, padX: 12, padY: 4, most: 30 },
+  cover: LOW_COVER,
   strip: { paddingVertical: 8, paddingHorizontal: 12 },
   input: { ...WIDE.input, paddingHorizontal: 10, fontSize: 20 },
   placeholder: WIDE.placeholder,
