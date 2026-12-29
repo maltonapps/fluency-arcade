@@ -8,6 +8,8 @@ import { useTranslations } from "use-intl";
 
 import { colors, fonts } from "@/theme/theme";
 
+import { useLevelWide } from "./levelStyles";
+
 const BANDS: readonly Band[] = [1, 2, 3];
 
 /** A row's dot and status: passed, the band at the player's level, checked but not passed, or not checked. */
@@ -47,11 +49,20 @@ export function ResultRow({
   /** The top row, with no line above it. */
   first?: boolean;
 }) {
+  const wide = useLevelWide() !== null;
+
   return (
-    <View accessible style={[styles.row, !first && styles.below]}>
+    <View
+      accessible
+      style={[styles.row, wide && styles.wideRow, !first && styles.below]}
+    >
       <View style={[styles.dot, { backgroundColor: dot }]} />
-      <Text style={styles.name}>{name}</Text>
-      <Text style={[styles.stat, muted && styles.muted]}>{stat}</Text>
+      <Text style={[styles.name, wide && styles.wideText]}>{name}</Text>
+      <Text
+        style={[styles.stat, wide && styles.wideText, muted && styles.muted]}
+      >
+        {stat}
+      </Text>
     </View>
   );
 }
@@ -64,12 +75,16 @@ export function ResultRows({ children }: { children: ReactNode }) {
 /** The quick check's row of a result's list: its words right, of how many asked. */
 export function QuickRow({ quick }: { quick: { right: number; of: number } }) {
   const t = useTranslations();
+  const long = useLevelWide() !== null;
 
   return (
     <ResultRow
       dot={colors.player}
       name={t("levelCheck.quickHeading")}
-      stat={t("levelCheck.quickRightShort", { n: quick.right, of: quick.of })}
+      stat={t(long ? "levelCheck.quickRight" : "levelCheck.quickRightShort", {
+        n: quick.right,
+        of: quick.of,
+      })}
     />
   );
 }
@@ -77,7 +92,7 @@ export function QuickRow({ quick }: { quick: { right: number; of: number } }) {
 /**
  * The result's list (board Lv59BPhone): each band, passed, at your level or
  * not checked, with the real words tapped, and the quick check's score, in
- * the phone's short words.
+ * short words but on a desktop.
  */
 export function BandRows({
   checked,
@@ -89,16 +104,20 @@ export function BandRows({
   quick: { right: number; of: number } | null;
 }) {
   const t = useTranslations();
+  const long = useLevelWide() !== null;
 
   const statText = (status: Status, r: BandResult | undefined) => {
     const counts = { n: r?.known.length ?? 0, of: r?.real ?? 0 };
 
     switch (status) {
       case "passed":
-        return t("levelCheck.passedShort", counts);
+        return t(long ? "levelCheck.passed" : "levelCheck.passedShort", counts);
       case "here":
         return r
-          ? t("levelCheck.yourLevelShort", counts)
+          ? t(
+              long ? "levelCheck.yourLevel" : "levelCheck.yourLevelShort",
+              counts,
+            )
           : t("levelCheck.yourLevelUnchecked");
       case "failed":
         return t("levelCheck.notPassed", counts);
@@ -117,7 +136,11 @@ export function BandRows({
           <ResultRow
             key={band}
             dot={DOT[status]}
-            name={t(`levelCheck.bandsShort.${band}`)}
+            name={t(
+              long
+                ? `levelCheck.bands.${band}`
+                : `levelCheck.bandsShort.${band}`,
+            )}
             stat={statText(status, r)}
             muted={status === "unchecked"}
             first={band === 1}
@@ -142,6 +165,8 @@ const styles = StyleSheet.create({
     height: 42,
     paddingHorizontal: 12,
   },
+  wideRow: { height: 46 },
+  wideText: { fontSize: 14 },
   below: { borderTopWidth: 2, borderColor: colors.track },
   dot: { width: 14, height: 14, borderWidth: 3, borderColor: colors.ink },
   name: {

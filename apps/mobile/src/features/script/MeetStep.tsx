@@ -4,14 +4,17 @@ import type {
   ScriptLetter,
 } from "@fluency-arcade/core/packs/types";
 import { useState } from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 import { useTranslations } from "use-intl";
 
-import { PixelButton } from "@/components/ui/PixelButton";
+import { groupProps } from "@/lib/ariaProps";
 import { useScreenSize } from "@/lib/useScreenSize";
+import { useWide } from "@/lib/WideScreen";
 
-import { lessonStyles, SCREEN_SIDES } from "./lessonStyles";
+import { LessonHeading } from "./LessonParts";
+import { SCREEN_SIDES } from "./lessonStyles";
 import { LetterTile } from "./LetterTile";
+import { PractiseButton } from "./PractiseButton";
 
 /** A letter tile's width at most, and the gap between tiles (round 71's sliders). */
 const TILE = 96;
@@ -41,20 +44,17 @@ export function MeetStep({
 }) {
   const t = useTranslations();
   const { width } = useScreenSize();
+  const framed = useWide();
+  const room = framed ? framed.inside : width - SCREEN_SIDES;
   const [picked, setPicked] = useState(letters.at(0)?.letter);
   const count = letters.length;
   // The tiles and their gaps fit the screen, with room for the last one's shadow.
-  const size = Math.min(
-    TILE,
-    (width - SCREEN_SIDES - (count - 1) * TILE_GAP - 8) / count,
-  );
+  const size = Math.min(TILE, (room - (count - 1) * TILE_GAP - 8) / count);
 
   return (
     <>
-      <Text accessibilityRole="header" style={lessonStyles.heading}>
-        {t(`script.${script}.meet`, { n: count })}
-      </Text>
-      <View accessibilityLabel={t("script.meetLabel")} style={styles.tiles}>
+      <LessonHeading>{t(`script.${script}.meet`, { n: count })}</LessonHeading>
+      <View {...groupProps(t("script.meetLabel"))} style={styles.tiles}>
         {letters.map((letter) => (
           <LetterTile
             key={letter.letter}
@@ -70,12 +70,7 @@ export function MeetStep({
           />
         ))}
       </View>
-      <PixelButton
-        label={t("script.practise")}
-        onPress={onPractise}
-        style={lessonStyles.practise}
-        labelStyle={lessonStyles.practiseLabel}
-      />
+      <PractiseButton onPractise={onPractise} />
     </>
   );
 }

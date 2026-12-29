@@ -10,24 +10,32 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { LangText } from "@/components/LangText";
+import { useLevelWide } from "@/features/level-check/levelStyles";
+import { groupProps } from "@/lib/ariaProps";
 import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 
 import { DrillPick } from "./DrillPick";
-import { lessonStyles } from "./lessonStyles";
+import { LessonPanel } from "./LessonParts";
+import { wideBox } from "./lessonStyles";
 import { RoundSquares } from "./RoundSquares";
 import { SpeakerMark } from "./SpeakerMark";
+import { usePickFocus } from "./usePickFocus";
 
 export type DrillState = Extract<ScriptLessonState, { step: "drill" }>;
 
 /** The drilled letter's width (round 71's slider, not scaled). */
 const BIG = 128;
 
+/** The four answers' row at its widest on a desktop. */
+export const WIDE_PICKS = 640;
+
 /**
  * A group's drill (the web's `DrillStep`): its rounds as squares, the
  * letter big (said on tap), and four answers two by two, picked by a tap:
  * sounds, or meanings for characters (#1045), whose pinyin then shows under
  * the character once picked. Once picked, a right pick shows teal; a wrong
- * one red, with the right one teal, and the rest faded.
+ * one red, with the right one teal, and the rest faded. On a desktop the
+ * four are on a row, each with its number key.
  */
 export function DrillStep({
   state,
@@ -45,6 +53,8 @@ export function DrillStep({
   const t = useTranslations();
   const round = state.rounds.at(state.round);
   const pick = state.picks.at(state.round);
+  const wide = useLevelWide();
+  const { row, first, tabIndex } = usePickFocus(pick == null);
 
   if (!round) {
     return null;
@@ -66,7 +76,7 @@ export function DrillStep({
 
   return (
     <>
-      <View style={lessonStyles.panel}>
+      <LessonPanel>
         <RoundSquares state={state} />
         <BigLetter
           letter={round.letter}
@@ -75,18 +85,23 @@ export function DrillStep({
           canSay={canSay}
           onSay={onSay}
         />
-      </View>
+      </LessonPanel>
       <View
-        accessibilityLabel={t(characters ? "script.meanings" : "script.sounds")}
-        style={styles.picks}
+        ref={row}
+        tabIndex={tabIndex}
+        {...groupProps(t(characters ? "script.meanings" : "script.sounds"))}
+        style={[styles.picks, wide && wideBox(wide, WIDE_PICKS)]}
       >
-        {round.options.map((option) => {
+        {round.options.map((option, i) => {
           const mark = markOf(option);
 
           return (
             <DrillPick
               key={`${String(state.round)}:${option}`}
+              ref={i === 0 ? first : undefined}
               mark={mark}
+              keyNumber={i + 1}
+              style={wide && styles.widePick}
               onPress={() => onAnswer(option)}
             >
               <Text
@@ -121,11 +136,19 @@ function BigLetter({
   onSay: (text: string) => void;
 }) {
   const t = useTranslations();
+  const wide = useLevelWide();
+  // One size on every desktop: the step doesn't multiply it.
+  const size = BIG / (wide?.s ?? 1);
   const shown = (
     <>
       <LangText
         t={{ text: letter.letter, lang: language.code, dir: language.dir }}
-        style={styles.bigLetter}
+        style={[
+          styles.bigLetter,
+          { fontSize: size * 0.8 },
+          // The website's tile is no taller than its letter.
+          wide && { lineHeight: size * 0.8 },
+        ]}
       />
       {letter.meaning != null && (
         <LangText
@@ -141,13 +164,13 @@ function BigLetter({
       accessibilityRole="button"
       accessibilityLabel={t("script.sayLetter", { letter: letter.letter })}
       onPress={() => onSay(letter.say)}
-      style={styles.big}
+      style={[styles.big, { width: size }]}
     >
       <SpeakerMark size={96} />
       {shown}
     </Pressable>
   ) : (
-    <View style={styles.big}>{shown}</View>
+    <View style={[styles.big, { width: size }]}>{shown}</View>
   );
 }
 
@@ -156,14 +179,13 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     gap: 4,
-    width: BIG,
     paddingVertical: 12,
     backgroundColor: colors.board,
     borderWidth: BORDER,
     borderColor: colors.accent,
     boxShadow: pixelShadow(6, colors.accent),
   },
-  bigLetter: { fontSize: BIG * 0.8, color: colors.ink },
+  bigLetter: { color: colors.ink },
   reveal: { fontSize: 22, color: colors.muted },
   unseen: { opacity: 0 },
   // Two by two, as the web's on a phone.
@@ -174,6 +196,7 @@ const styles = StyleSheet.create({
     gap: 12,
     marginRight: 8,
   },
+  widePick: { flexBasis: 0 },
   pickText: {
     fontFamily: fonts.pixelBold,
     fontSize: 20,

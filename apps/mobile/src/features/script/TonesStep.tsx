@@ -7,19 +7,25 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { LangText } from "@/components/LangText";
-import { PixelButton } from "@/components/ui/PixelButton";
+import { useLevelWide } from "@/features/level-check/levelStyles";
+import { groupProps, pressedProps } from "@/lib/ariaProps";
 import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 
-import { lessonStyles } from "./lessonStyles";
+import { LessonHeading } from "./LessonParts";
+import { wideBox } from "./lessonStyles";
 import { PitchLine } from "./PitchLine";
+import { PractiseButton } from "./PractiseButton";
 import { SpeakerMark } from "./SpeakerMark";
+
+/** The four tiles' row at its widest on a desktop. */
+const WIDE_TONES = 780;
 
 /**
  * FOUR TONES (the web's `TonesStep`, board zh-A-tones at phone size): each
  * tone as a tile, two by two, TONE n over its pitch line, its syllable, and
  * the syllable's letter and meaning, the first picked. Tapping a tile picks
  * it and says its letter; with no voice they stay silent, with no speaker
- * mark. PRACTISE opens the tone drill.
+ * mark. PRACTISE opens the tone drill. On a desktop the four are on a row.
  */
 export function TonesStep({
   tones,
@@ -35,19 +41,23 @@ export function TonesStep({
   onPractise: () => void;
 }) {
   const t = useTranslations();
+  const wide = useLevelWide();
   const [picked, setPicked] = useState(0);
 
   return (
     <>
-      <Text accessibilityRole="header" style={lessonStyles.heading}>
+      <LessonHeading>
         {t("script.tonesHeading", { n: tones.length })}
-      </Text>
-      <View accessibilityLabel={t("script.tonesLabel")} style={styles.tones}>
+      </LessonHeading>
+      <View
+        {...groupProps(t("script.tonesLabel"))}
+        style={[styles.tones, wide && wideBox(wide, WIDE_TONES)]}
+      >
         {tones.map((tone, i) => (
           <Pressable
             key={tone.syllable}
             accessibilityRole="button"
-            aria-selected={i === picked}
+            {...pressedProps(i === picked)}
             accessibilityLabel={t("script.toneLabel", {
               n: i + 1,
               syllable: tone.syllable,
@@ -58,7 +68,11 @@ export function TonesStep({
               setPicked(i);
               onSay(tone.example);
             }}
-            style={[styles.tile, i === picked && styles.on]}
+            style={[
+              styles.tile,
+              wide && styles.wideTile,
+              i === picked && styles.on,
+            ]}
           >
             {canSay && <SpeakerMark size={96} />}
             <Text style={styles.name}>{t("script.tone", { n: i + 1 })}</Text>
@@ -74,7 +88,7 @@ export function TonesStep({
                 lang: language.code,
                 dir: language.dir,
               }}
-              style={styles.syllable}
+              style={[styles.syllable, wide && styles.wideSyllable]}
             />
             <Text style={styles.example}>
               <LangText
@@ -89,12 +103,7 @@ export function TonesStep({
           </Pressable>
         ))}
       </View>
-      <PixelButton
-        label={t("script.practise")}
-        onPress={onPractise}
-        style={lessonStyles.practise}
-        labelStyle={lessonStyles.practiseLabel}
-      />
+      <PractiseButton onPractise={onPractise} />
     </>
   );
 }
@@ -120,6 +129,7 @@ const styles = StyleSheet.create({
     borderColor: colors.ink,
     boxShadow: pixelShadow(6),
   },
+  wideTile: { flexBasis: 0 },
   on: { borderColor: colors.accent, boxShadow: pixelShadow(6, colors.accent) },
   name: {
     fontFamily: fonts.pixel,
@@ -128,6 +138,7 @@ const styles = StyleSheet.create({
     color: colors.muted,
   },
   syllable: { fontFamily: fonts.words, fontSize: 28, color: colors.ink },
+  wideSyllable: { fontWeight: "600" },
   example: {
     fontFamily: fonts.words,
     fontSize: 18,

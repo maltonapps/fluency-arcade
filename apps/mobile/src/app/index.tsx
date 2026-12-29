@@ -70,9 +70,11 @@ function FirstScreen() {
   }
 
   return screen === "check" ? (
-    <Suspense fallback={LOADING}>
-      <LevelCheck packId={packId} place="first" />
-    </Suspense>
+    <WideScreen frame="menu">
+      <Suspense fallback={LOADING}>
+        <LevelCheck packId={packId} place="first" />
+      </Suspense>
+    </WideScreen>
   ) : (
     <WideScreen frame="menu">
       <Hub packId={packId} />

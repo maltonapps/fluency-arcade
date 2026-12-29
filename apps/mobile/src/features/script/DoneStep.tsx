@@ -10,9 +10,14 @@ import { useTranslations } from "use-intl";
 
 import { LangText } from "@/components/LangText";
 import { PixelButton } from "@/components/ui/PixelButton";
+import { useLevelWide, wideGo } from "@/features/level-check/levelStyles";
+import { onePress } from "@/lib/onePress";
+import { useFirstFocus } from "@/lib/useFirstFocus";
+import { useWide } from "@/lib/WideScreen";
 import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 
 import { ChartStrip } from "./ChartStrip";
+import { LessonPanel } from "./LessonParts";
 import { lessonStyles } from "./lessonStyles";
 
 const DONE = { step: "done" } as const;
@@ -52,7 +57,7 @@ export function DoneStep({
 
   return (
     <>
-      <View style={[lessonStyles.panel, styles.panel]}>
+      <LessonPanel style={styles.panel}>
         <Text accessibilityRole="header" style={styles.heading}>
           {t(`script.${script}.done`)}
         </Text>
@@ -85,22 +90,42 @@ export function DoneStep({
             </View>
           </>
         )}
-      </View>
-      <View style={styles.foot}>
-        <PixelButton
-          variant="quiet"
-          label={t("script.again")}
-          onPress={onAgain}
-          style={styles.again}
-        />
-        <PixelButton
-          label={t(fromLessons ? "lessons.title" : "script.play")}
-          onPress={onLeave}
-          style={lessonStyles.practise}
-          labelStyle={lessonStyles.practiseLabel}
-        />
-      </View>
+      </LessonPanel>
+      <Foot fromLessons={fromLessons} onAgain={onAgain} onLeave={onLeave} />
     </>
+  );
+}
+
+/** AGAIN and PLAY, where a desktop's keys go on. */
+function Foot({
+  fromLessons,
+  onAgain,
+  onLeave,
+}: {
+  fromLessons: boolean;
+  onAgain: () => void;
+  onLeave: () => void;
+}) {
+  const t = useTranslations();
+  const wide = useLevelWide();
+  const play = useFirstFocus(useWide() !== null);
+
+  return (
+    <View style={styles.foot}>
+      <PixelButton
+        variant="quiet"
+        label={t("script.again")}
+        onPress={onePress(onAgain)}
+        style={[styles.again, wide && styles.wideAgain]}
+      />
+      <PixelButton
+        ref={play}
+        label={t(fromLessons ? "lessons.title" : "script.play")}
+        onPress={onLeave}
+        style={[lessonStyles.practise, wide && wideGo(wide)]}
+        labelStyle={lessonStyles.practiseLabel}
+      />
+    </View>
   );
 }
 
@@ -142,4 +167,5 @@ const styles = StyleSheet.create({
     gap: 14,
   },
   again: { minHeight: 52, paddingHorizontal: 18 },
+  wideAgain: { minHeight: 44, paddingHorizontal: 14 },
 });

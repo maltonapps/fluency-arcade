@@ -10,6 +10,7 @@ import { ScriptLesson } from "@/features/script/ScriptLesson";
 import { useSettings } from "@/features/settings/SettingsProvider";
 import { goBack } from "@/lib/goBack";
 import { useInFlight } from "@/lib/useInFlight";
+import { WideScreen } from "@/lib/WideScreen";
 
 /**
  * The script lesson (#1046), opened by NOT YET on the level check, on the
@@ -33,17 +34,19 @@ export default function ReadPage() {
   }
 
   return (
-    <Suspense fallback={<Screen>{null}</Screen>}>
-      <ScriptLesson
-        pack={pack}
-        script={script}
-        fromLessons={fromLessons}
-        onLeave={() => {
-          if (leaving.start("leave")) {
-            goBack(router, fromLessons ? "/study/lessons" : "/");
-          }
-        }}
-      />
-    </Suspense>
+    <WideScreen frame="menu">
+      <Suspense fallback={<Screen>{null}</Screen>}>
+        <ScriptLesson
+          pack={pack}
+          script={script}
+          fromLessons={fromLessons}
+          onLeave={() => {
+            if (leaving.start("leave")) {
+              goBack(router, fromLessons ? "/study/lessons" : "/");
+            }
+          }}
+        />
+      </Suspense>
+    </WideScreen>
   );
 }

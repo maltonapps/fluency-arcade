@@ -1,14 +1,14 @@
-import { ScrollView } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { Screen } from "@/components/Screen";
+import { useNoHeldEnter } from "@/lib/useNoHeldEnter";
 
 import { BandStep } from "./BandStep";
 import { LevelBar, type LevelPlace } from "./LevelBar";
-import { levelStyles } from "./levelStyles";
 import { QuickStep } from "./QuickStep";
 import { ResultStep } from "./ResultStep";
 import { ScriptStep } from "./ScriptStep";
+import { StepScroll } from "./StepScroll";
 import { TopicCheck } from "./TopicCheck";
 import { useLevelCheck } from "./useLevelCheck";
 import { WhereStep } from "./WhereStep";
@@ -39,6 +39,8 @@ export function LevelCheck({
   const check = useLevelCheck(packId, onDone);
   const { pack, deck, state, dispatch, script, leaving } = check;
 
+  useNoHeldEnter();
+
   return (
     <Screen>
       <LevelBar
@@ -59,10 +61,7 @@ export function LevelCheck({
           onBack={() => dispatch("back")}
         />
       ) : (
-        <ScrollView
-          key={state.step === "band" ? state.band : state.step}
-          contentContainerStyle={levelStyles.main}
-        >
+        <StepScroll key={state.step === "band" ? state.band : state.step}>
           {state.step === "script" && script !== null && (
             <ScriptStep
               pack={pack}
@@ -74,6 +73,7 @@ export function LevelCheck({
             <WhereStep
               pack={pack}
               where={check.where}
+              asked={script !== null}
               onPick={check.setWhere}
               onContinue={check.begin}
             />
@@ -81,7 +81,7 @@ export function LevelCheck({
           {state.step === "band" && (
             <BandStep
               pack={pack}
-              heading={t("levelCheck.bandHeading")}
+              name={t(`levelCheck.bands.${state.band}`)}
               wordsLabel={t("levelCheck.bandWords", { n: state.band })}
               tiles={state.tiles}
               tapped={state.tapped}
@@ -103,7 +103,7 @@ export function LevelCheck({
               onStart={check.start}
             />
           )}
-        </ScrollView>
+        </StepScroll>
       )}
     </Screen>
   );

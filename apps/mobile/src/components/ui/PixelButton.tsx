@@ -1,5 +1,6 @@
 import type { ComponentRef, ReactNode, Ref } from "react";
 import {
+  type GestureResponderEvent,
   Pressable,
   type StyleProp,
   StyleSheet,
@@ -42,7 +43,8 @@ export function PixelButton({
   /** A small second line under the label (a rating's come-back time). */
   detail?: string;
   icon?: ReactNode;
-  onPress: () => void;
+  /** Given the press itself, which `onePress` reads. */
+  onPress: (press: GestureResponderEvent) => void;
   variant?: "primary" | "quiet";
   disabled?: boolean;
   /** An answer control (GO): the answer's own duel sound plays, not a click. */
@@ -69,12 +71,12 @@ export function PixelButton({
       aria-expanded={expanded}
       disabled={disabled}
       hitSlop={hitSlop}
-      onPress={() => {
+      onPress={(press) => {
         if (!silent) {
           playSound("click");
         }
 
-        onPress();
+        onPress(press);
       }}
       style={({ pressed, hovered }) => [
         styles.button,
