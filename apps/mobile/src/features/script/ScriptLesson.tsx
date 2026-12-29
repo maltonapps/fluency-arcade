@@ -13,7 +13,6 @@ import { StyleSheet } from "react-native";
 
 import { Screen } from "@/components/Screen";
 import { StepScroll } from "@/features/level-check/StepScroll";
-import { useNoHeldEnter } from "@/lib/useNoHeldEnter";
 
 import { ChartStrip } from "./ChartStrip";
 import { DoneStep } from "./DoneStep";
@@ -56,8 +55,6 @@ export function ScriptLesson({
     language,
   );
   const { state, groups } = lesson;
-
-  useNoHeldEnter();
 
   return (
     <Screen>
