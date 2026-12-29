@@ -25,10 +25,18 @@ export function useOpenSignIn() {
   return open;
 }
 
-/** Signed in, the browser loads the page again: the panel stays busy until it leaves. */
-const leaving = () =>
+/**
+ * Signed in, the browser loads the page again, or `landing` in place of the
+ * reset link's, so BACK doesn't open that again: the panel stays busy until
+ * it leaves.
+ */
+const leaving = (landing: string | undefined) =>
   new Promise<void>((resolve) => {
     window.addEventListener("pagehide", () => resolve(), { once: true });
+
+    if (landing) {
+      window.location.replace(landing);
+    }
   });
 
 /**
@@ -82,7 +90,7 @@ export function SignIn({
           reset={emailed}
           refused={error !== null && !deadLink}
           onClose={close}
-          onEmailSignIn={leaving}
+          onEmailSignIn={() => leaving(landing)}
         />
       )}
     </OpenSignIn>

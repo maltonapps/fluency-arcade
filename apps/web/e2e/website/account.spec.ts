@@ -187,6 +187,10 @@ guest(
     await expect(page).toHaveURL("/wordbook");
     await expect(anyAccountChip(page)).toBeVisible();
 
+    // The reset link's address isn't behind it.
+    await page.goBack();
+    await expect(page).toHaveURL(PROGRESS);
+
     await page.goto(link);
     await expect(panel(page).getByText(text.notices.linkExpired)).toBeVisible();
     await expect(
