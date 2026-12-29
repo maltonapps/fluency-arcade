@@ -3,14 +3,17 @@ const PATH = "/premium";
 /** Where BACK goes with no page named, or one that isn't ours. */
 const HUB = "/";
 
-/** A path as the browser reads it, so "//example.com" and "/\example.com" are seen as another site; null for one it can't read. */
-function readPath(path: string) {
+/** An address as the browser reads it; null for one it can't read. */
+function readAddress(address: string, base?: string) {
   try {
-    return new URL(path, "http://site.invalid");
+    return new URL(address, base);
   } catch {
     return null;
   }
 }
+
+/** A path as the browser reads it, so "//example.com" and "/\example.com" are seen as another site. */
+const readPath = (path: string) => readAddress(path, "http://site.invalid");
 
 /**
  * Where the premium screen's BACK goes: the page its link named (`?from=`),
@@ -41,4 +44,23 @@ export function premiumHref(page: string) {
     url?.pathname === PATH ? premiumBack(url.searchParams.get("from")) : page;
 
   return `${PATH}?${new URLSearchParams({ from }).toString()}`;
+}
+
+/**
+ * The website's page (`site` is its address) that a link on it named for the
+ * game app's premium screen to go back to; null when `from` is no address of
+ * that website. Anyone can write it, so it is the one given only when its
+ * scheme, host and port are the website's.
+ */
+export function siteBack(
+  from: string | string[] | null | undefined,
+  site: string,
+): string | null {
+  const url = typeof from === "string" ? readAddress(from) : null;
+
+  // An address without a host has the origin "null".
+  return url?.protocol.startsWith("http") &&
+    url.origin === readAddress(site)?.origin
+    ? url.href
+    : null;
 }

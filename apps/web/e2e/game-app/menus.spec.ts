@@ -9,6 +9,9 @@ import { test as guest } from "../fixtures/guest";
 import { PLAYER_NAME, test as signedIn, testDb } from "../fixtures/signedIn";
 import { t } from "../fixtures/text";
 
+/** The website of these tests (`EXPO_PUBLIC_SITE_URL`). */
+const WEBSITE_URL = "http://localhost:3387";
+
 const button = (page: Page, name: string) =>
   page.getByRole("button", { name, exact: true });
 
@@ -168,6 +171,26 @@ signedIn(
 
     await page.goto(
       `/premium?${new URLSearchParams({ from: "//example.com" })}`,
+    );
+    await button(page, en.nav.backAria).click();
+    await expect(page).toHaveURL("/");
+  },
+);
+
+signedIn(
+  "premium: BACK returns to the website's page the address names, and to no other site's",
+  async ({ page }) => {
+    const from = `${WEBSITE_URL}/wordbook?topic=food`;
+
+    await page.route(`${WEBSITE_URL}/wordbook**`, (route) =>
+      route.fulfill({ body: "" }),
+    );
+    await page.goto(`/premium?${new URLSearchParams({ from })}`);
+    await button(page, en.nav.backAria).click();
+    await expect(page).toHaveURL(from);
+
+    await page.goto(
+      `/premium?${new URLSearchParams({ from: "https://example.com/" })}`,
     );
     await button(page, en.nav.backAria).click();
     await expect(page).toHaveURL("/");
