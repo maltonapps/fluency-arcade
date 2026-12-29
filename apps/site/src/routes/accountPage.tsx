@@ -1,5 +1,6 @@
 import { GAME_NAME } from "@fluency-arcade/core/config/game";
 import { PROVIDERS } from "@fluency-arcade/core/features/account/providers";
+import { ANOTHER_ACCOUNT } from "@fluency-arcade/core/lib/playedAsHeader";
 import { env } from "cloudflare:workers";
 import { data, redirect, useNavigate, useRevalidator } from "react-router";
 import { useTranslations } from "use-intl";
@@ -60,21 +61,16 @@ export default function AccountPage({
   const navigate = useNavigate();
   const { revalidate } = useRevalidator();
 
-  /**
-   * Makes a change to the account shown, null once made, else why not. Then
-   * reads the page again, also when the answer was lost, as it may have been
-   * made. A refused one leaves the page as it is, so its line can be read: a
-   * read could find another account and draw the page anew.
-   */
-  const change = async <T,>(answer: Promise<T | null>) => {
-    let refusal: T | null = null;
+  /** Makes a change to the account shown, then reads the page again, whatever came of it, but when another account is signed in: that would take away the line that says it failed. */
+  const change = async <T,>(answer: Promise<T | typeof ANOTHER_ACCOUNT>) => {
+    let result: T | typeof ANOTHER_ACCOUNT | undefined;
 
     try {
-      refusal = await answer;
+      result = await answer;
 
-      return refusal;
+      return result === ANOTHER_ACCOUNT ? "failed" : result;
     } finally {
-      if (!refusal) {
+      if (result !== ANOTHER_ACCOUNT) {
         await revalidate();
       }
     }

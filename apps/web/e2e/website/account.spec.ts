@@ -470,6 +470,23 @@ signedIn(
 );
 
 signedIn(
+  "a change after the session ended elsewhere leads to the landing page",
+  async ({ page, context }) => {
+    await page.goto(ACCOUNT);
+    await expectHydrated(anyAccountChip(page));
+    await context.clearCookies();
+    await page
+      .getByRole("button", { name: en.account.username.changeAria })
+      .click();
+    await page
+      .getByRole("dialog", { name: en.account.username.title })
+      .getByRole("button", { name: en.account.username.save })
+      .click();
+    await expect(page).toHaveURL(LANDING);
+  },
+);
+
+signedIn(
   "the username and UNLINK change nothing once another account is signed in",
   async ({ page, context, signedIn: player }) => {
     await addMethods(player.id);
