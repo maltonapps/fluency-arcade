@@ -150,11 +150,11 @@ guest(
 
 guest(
   "two players reading at once each see only their own pictures",
-  async ({ browser, baseURL = "" }) => {
+  async ({ browser, baseURL }) => {
     const players = await Promise.all(
       [2, 4].map(async (met) => {
         const context = await browser.newContext({ baseURL });
-        const { id } = await signInNewPlayer(context, baseURL);
+        const { id } = await signInNewPlayer(context, baseURL ?? "");
 
         await meet(id, met);
 
