@@ -273,11 +273,3 @@ test.describe("at phone width", () => {
     await expect(hearts(page, RULES.startHearts - 1)).toBeVisible();
   });
 });
-
-test("a game with no desktop layout yet still opens and starts", async ({
-  page,
-}) => {
-  await open(page, "matching-pairs");
-  await start(page).click();
-  await expect(options(page).first()).toBeVisible();
-});

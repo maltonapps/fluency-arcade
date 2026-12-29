@@ -12,6 +12,8 @@ export interface Wide {
   s: number;
   /** A tablet held upright, too narrow for the widest rows. */
   upright: boolean;
+  /** Wide enough for a desktop's widest rows, not a tablet's. */
+  desktop: boolean;
   /** `Screen` draws the whole page at the step, so its parts have the website's `--s: 1` sizes. A game multiplies its own. */
   zoomed: boolean;
   /** One percent of the window's width, before the step. */
@@ -29,6 +31,8 @@ export interface Wide {
   };
   /** The page's room inside its margins, before the step. */
   inside: number;
+  /** Its height inside its margins, before the step. */
+  tall: number;
   /** Too narrow for a page's bar at its full size: its title is a phone's. */
   shortBar: boolean;
 }
@@ -120,14 +124,19 @@ export function wideSize(
   const inside =
     Math.min(width / s, frame.maxWidth) - 2 * frame.paddingHorizontal;
 
+  const tallest = kind === "duel" ? DUEL.maxHeight : Infinity;
+
   return {
     s,
     upright,
+    desktop: width >= DESKTOP_WIDTH,
     zoomed: menu || kind === "message",
     vw: width / 100 / s,
     low: height <= LOW,
     frame,
     inside,
+    tall:
+      Math.min(height / s, tallest) - frame.paddingTop - frame.paddingBottom,
     shortBar: inside * s < FULL_BAR,
   };
 }

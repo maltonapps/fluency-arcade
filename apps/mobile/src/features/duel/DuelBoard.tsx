@@ -71,7 +71,7 @@ export function DuelBoard({
 
   if (PlayArea && (!waiting || scene)) {
     return (
-      <>
+      <Zoomed style={styles.zoomed}>
         <PlayArea
           state={state}
           pack={pack}
@@ -82,7 +82,7 @@ export function DuelBoard({
         {state.phase === "idle" && (
           <ReadyLayer onStart={onStart} settings={ready} />
         )}
-      </>
+      </Zoomed>
     );
   }
 
@@ -93,6 +93,7 @@ export function DuelBoard({
         pack={pack}
         fuseLit={fuseLit}
         onStart={ready ? undefined : onStart}
+        alone={!Controls}
       />
       {Controls && (
         <View style={[styles.strip, board?.strip]}>

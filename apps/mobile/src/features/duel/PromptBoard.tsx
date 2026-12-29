@@ -1,3 +1,4 @@
+import { FUSE_SEGMENTS } from "@fluency-arcade/core/config/game";
 import type { DuelState } from "@fluency-arcade/core/game/duel";
 import type { LangText as LangTextValue } from "@fluency-arcade/core/game/types";
 import type { PackShell } from "@fluency-arcade/core/packs/types";
@@ -12,7 +13,7 @@ import { fluid } from "@/lib/wideSize";
 import { wordBreak } from "@/lib/wordBreak";
 import { colors, fonts } from "@/theme/theme";
 
-import { useBoardStyles } from "./boardStyles";
+import { EDGE_FUSE, useBoardStyles } from "./boardStyles";
 import { Countdown } from "./Countdown";
 import { FeedbackBand } from "./FeedbackBand";
 import { FuseBar } from "./FuseBar";
@@ -25,7 +26,9 @@ import { PROMPT_SIZE, SENTENCE_SIZE, usePromptType } from "./usePromptType";
  * game's: that is in `ReadyLayer`, so it gives no `onStart`), then the
  * countdown, then the prompt, its fuse and the feedback band over it. A
  * daily challenge's round has its PHRASE or WORD tag over the prompt, and
- * `beside` next to it (the daily quiz's speaker).
+ * `beside` next to it (the daily quiz's speaker). `alone`, with no strip
+ * under it, a desktop's START sits in its middle; Matching pairs' has its
+ * fuse along the top already, unlit.
  */
 export function PromptBoard({
   state,
@@ -33,19 +36,30 @@ export function PromptBoard({
   fuseLit,
   onStart,
   beside,
+  alone = false,
 }: {
   state: DuelState;
   pack: PackShell;
   fuseLit: number;
   onStart?: () => void;
   beside?: ReactNode;
+  alone?: boolean;
 }) {
   const board = useBoardStyles();
-  const { phase, count } = state;
+  const { phase, count, round } = state;
   const fuseActive = phase === "playing" || phase === "resolving";
 
   return (
-    <View style={[styles.area, board?.area]}>
+    <View
+      style={[
+        styles.area,
+        board?.area,
+        board && alone && { paddingBottom: board.area.paddingTop },
+      ]}
+    >
+      {board && round.board && (
+        <FuseBar lit={FUSE_SEGMENTS} style={[EDGE_FUSE, styles.unlit]} />
+      )}
       {phase === "idle" && onStart && <StartButton hinted onPress={onStart} />}
       {phase === "countdown" && <Countdown count={count} />}
       {fuseActive && (
@@ -163,6 +177,8 @@ const styles = StyleSheet.create({
     paddingBottom: 60,
     overflow: "hidden",
   },
+  // The website's `.fuseIdle`.
+  unlit: { position: "absolute", top: 0, opacity: 0.45 },
   prompt: {
     alignSelf: "stretch",
     fontSize: PROMPT_SIZE,
