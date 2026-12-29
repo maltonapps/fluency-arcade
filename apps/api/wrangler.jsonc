@@ -1,6 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "fluency-arcade-api",
+  // Never deployed: a command that names no environment can't reach staging or the live one.
+  "name": "fluency-arcade-api-local",
   "main": "./src/index.ts",
   // From August 2026 on, a Worker has Node's modules and reads its settings from process.env, as the server code does.
   "compatibility_date": "2026-12-01",
@@ -26,5 +27,82 @@
   "vars": {
     // A deploy fills this in only where code names it in full; Better Auth looks it up as it runs.
     "NODE_ENV": "production",
+  },
+  // The settings above run it on your own machine. Each deployed copy names all of its own: Wrangler hands few down. Their secrets are in GitHub (README: API).
+  "env": {
+    "staging": {
+      "name": "fluency-arcade-api-staging",
+      "workers_dev": true,
+      "preview_urls": false,
+      "vars": {
+        "NODE_ENV": "production",
+        "SITE_URL": "https://fluency-arcade-api-staging.fluencyarcade.workers.dev",
+        "BETTER_AUTH_URL": "https://fluency-arcade-api-staging.fluencyarcade.workers.dev",
+        "SENTRY_ENVIRONMENT": "staging",
+        // Staging emails only these: ours, and Resend's own test address.
+        "EMAIL_ALLOW_LIST": "hello@fluencyarcade.com,delivered@resend.dev",
+      },
+      "secrets": { "required": ["DATABASE_URL", "BETTER_AUTH_SECRET"] },
+      "ratelimits": [
+        {
+          "name": "LIMIT_3_IN_10S",
+          "namespace_id": "2001",
+          "simple": { "limit": 3, "period": 10 },
+        },
+        {
+          "name": "LIMIT_3_IN_60S",
+          "namespace_id": "2002",
+          "simple": { "limit": 3, "period": 60 },
+        },
+        {
+          "name": "LIMIT_100_IN_10S",
+          "namespace_id": "2003",
+          "simple": { "limit": 100, "period": 10 },
+        },
+      ],
+    },
+    // Has no address of its own until the switch gives it one. The website's Worker names it.
+    "live": {
+      "name": "fluency-arcade-api",
+      "workers_dev": false,
+      "preview_urls": false,
+      "vars": {
+        "NODE_ENV": "production",
+        "LIVE_SITE": "true",
+        "SITE_URL": "https://www.fluencyarcade.com",
+        "BETTER_AUTH_URL": "https://www.fluencyarcade.com",
+        "BETTER_AUTH_TRUSTED_ORIGINS": "https://play.fluencyarcade.com",
+        "SENTRY_ENVIRONMENT": "production",
+      },
+      "secrets": {
+        "required": [
+          "DATABASE_URL",
+          "BETTER_AUTH_SECRET",
+          "GOOGLE_CLIENT_ID",
+          "GOOGLE_CLIENT_SECRET",
+          "APPLE_CLIENT_ID",
+          "APPLE_CLIENT_SECRET",
+          "RESEND_API_KEY",
+          "SENTRY_DSN",
+        ],
+      },
+      "ratelimits": [
+        {
+          "name": "LIMIT_3_IN_10S",
+          "namespace_id": "3001",
+          "simple": { "limit": 3, "period": 10 },
+        },
+        {
+          "name": "LIMIT_3_IN_60S",
+          "namespace_id": "3002",
+          "simple": { "limit": 3, "period": 60 },
+        },
+        {
+          "name": "LIMIT_100_IN_10S",
+          "namespace_id": "3003",
+          "simple": { "limit": 100, "period": 10 },
+        },
+      ],
+    },
   },
 }
