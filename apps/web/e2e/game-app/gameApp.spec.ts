@@ -3,6 +3,7 @@ import {
   bestAddress,
   duelsAddress,
 } from "@fluency-arcade/core/lib/apiAddresses";
+import { ANOTHER_ACCOUNT } from "@fluency-arcade/core/lib/playedAsHeader";
 import * as schema from "@fluency-arcade/server/schema";
 import { expect, type Page } from "@playwright/test";
 import { eq } from "drizzle-orm";
@@ -90,6 +91,14 @@ const loadedFonts = (page: Page) =>
       .map((font) => font.family.replaceAll('"', "")),
   );
 
+/** The server's answer to the next game sent to word history. */
+const savedDuel = (page: Page) =>
+  page.waitForResponse(
+    (answer) =>
+      answer.url().endsWith(duelsAddress()) &&
+      answer.request().method() === "POST",
+  );
+
 const wrongSeen = (page: Page) =>
   page.evaluate(() => (window as unknown as { e2eWrong: string[] }).e2eWrong);
 
@@ -171,11 +180,7 @@ signedIn.describe("signed in", () => {
       }
 
       // Nothing more typed: the snow catches Stik.
-      const history = page.waitForResponse(
-        (answer) =>
-          answer.url().endsWith(duelsAddress()) &&
-          answer.request().method() === "POST",
-      );
+      const history = savedDuel(page);
       const best = page.waitForResponse(
         (answer) =>
           answer.url().endsWith(bestAddress("ko-en", "typing-race")) &&
@@ -245,40 +250,62 @@ signedIn.describe("signed in", () => {
         await box(page).pressSequentially(`${word} `);
       }
 
-      const sent: string[] = [];
-
-      page.on("request", (request) => {
-        if (
-          request.method() === "POST" &&
-          request.url().endsWith(duelsAddress())
-        ) {
-          sent.push(request.postData() ?? "");
-        }
-      });
-
       // As a sign-out and a sign-in on the website leave it: another session, and no message to this page.
       await context.clearCookies();
 
       const second = await signInNewPlayer(context, baseURL ?? "");
 
-      // Before the game left part way is sent, the page asks whose session it would go with.
-      const asked = page.waitForResponse(/disableCookieCache=true/);
+      // The game left part way is sent as the first account's, and refused.
+      const refused = savedDuel(page);
 
       await page.evaluate(() =>
         document.dispatchEvent(new Event("visibilitychange")),
       );
       await expect(page.getByText(t("race.best", { n: 77 }))).toBeHidden();
-      await asked;
+      expect((await refused).status()).toBe(ANOTHER_ACCOUNT);
 
       await page.goto(PLAY_LINK);
       await expect(page.getByText(t("race.best", { n: 0 }))).toBeVisible();
-      expect(sent).toEqual([]);
       expect(
         await testDb
           .select()
           .from(schema.duel)
           .where(eq(schema.duel.userId, second.id)),
       ).toEqual([]);
+    },
+  );
+
+  signedIn(
+    "a game finished after another tab changed the account isn't saved, and says so",
+    async ({ page, context, baseURL, signedIn: first }) => {
+      await play(page);
+
+      // A run goes to word history only once a whole gap sentence is typed, and a few hold two sentences.
+      for (const word of await sentences(page, 2)) {
+        await box(page).pressSequentially(`${word} `);
+      }
+
+      // This page stays in front, so it isn't told.
+      await context.clearCookies();
+
+      const second = await signInNewPlayer(context, baseURL ?? "");
+      const refused = savedDuel(page);
+
+      await fastForwardTo(page, page.getByText(en.gameOver));
+      expect((await refused).status()).toBe(ANOTHER_ACCOUNT);
+      await expect(page.getByText(en.gameNotSaved)).toBeVisible();
+
+      for (const { id } of [first, second]) {
+        expect(
+          await testDb.$count(schema.duel, eq(schema.duel.userId, id)),
+        ).toBe(0);
+        expect(
+          await testDb.$count(
+            schema.bestScore,
+            eq(schema.bestScore.userId, id),
+          ),
+        ).toBe(0);
+      }
     },
   );
 
