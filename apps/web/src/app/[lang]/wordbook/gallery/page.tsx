@@ -7,13 +7,17 @@ import { Suspense } from "react";
 
 import { InScreen } from "@/components/InScreen";
 import { AreaFallback } from "@/components/ScreenFallbacks";
+import { Gallery } from "@/features/gallery/Gallery";
 import { GalleryScreen } from "@/features/gallery/GalleryScreen";
-import { GallerySkeleton } from "@/features/gallery/GallerySkeleton";
-import { GalleryView } from "@/features/gallery/GalleryView";
-import { GuestGallery } from "@/features/gallery/GuestGallery";
 import { loadGallery } from "@/features/gallery/server/data/galleryPage";
 import { readChosenPack } from "@/features/language/server/chosenPack";
+import { AccountGate } from "@/features/wordbook/AccountGate";
 import { PageFailed } from "@/features/wordbook/PageFailed";
+
+import { GallerySkeleton } from "@fluency-arcade/web-ui/features/gallery/GallerySkeleton.tsx";
+import { GuestGallery } from "@fluency-arcade/web-ui/features/gallery/GuestGallery.tsx";
+
+import g from "@fluency-arcade/web-ui/features/gallery/gallery.module.css";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations();
@@ -31,12 +35,16 @@ export async function generateMetadata(): Promise<Metadata> {
  * read (ADR 0018), and the frames behind it, in their own hole, once the
  * account's labels are.
  */
-export default function GalleryPage() {
+export default async function GalleryPage() {
+  const t = await getTranslations();
+
   return (
     <Suspense
       fallback={
         <AreaFallback screen="gallery">
-          <GallerySkeleton shell />
+          <main className={g.body}>
+            <GallerySkeleton t={t} />
+          </main>
         </AreaFallback>
       }
     >
@@ -50,6 +58,7 @@ export default function GalleryPage() {
 }
 
 async function Page() {
+  const t = await getTranslations();
   // Before a language is chosen the page, like the Wordbook, shows the default pack.
   const packId = shownPackId(await readChosenPack());
   const language = getPackShell(packId).meta.target.name;
@@ -58,10 +67,15 @@ async function Page() {
 
   return (
     <Suspense
-      fallback={<GallerySkeleton language={language} frames={blank.length} />}
+      fallback={
+        <GallerySkeleton t={t} language={language} frames={blank.length} />
+      }
     >
       <Frames packId={packId}>
-        <GuestGallery language={language} topics={blank} />
+        <GuestGallery t={t} language={language} topics={blank}>
+          {/* Nothing behind the gate: an account's frames come from the read instead. */}
+          <AccountGate>{null}</AccountGate>
+        </GuestGallery>
       </Frames>
     </Suspense>
   );
@@ -86,5 +100,5 @@ async function Frames({
     return <PageFailed />;
   }
 
-  return topics ? <GalleryView topics={topics} /> : children;
+  return topics ? <Gallery topics={topics} /> : children;
 }

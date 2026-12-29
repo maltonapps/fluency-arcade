@@ -3,7 +3,7 @@ import { CROWN_ART } from "@fluency-arcade/core/features/premium/premiumArt";
 import { planPrices } from "@fluency-arcade/core/features/premium/premiumOffer";
 import { getLocale, getTranslations } from "next-intl/server";
 
-import { PixelPicture } from "@/components/icons/PixelPicture";
+import { PixelPicture } from "@fluency-arcade/web-ui/components/icons/PixelPicture.tsx";
 
 import { PlanDate } from "./PlanDate";
 import { ManageButton } from "./PremiumButtons";

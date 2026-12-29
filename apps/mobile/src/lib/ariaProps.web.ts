@@ -9,7 +9,9 @@ export const groupProps = (label: string): ViewProps => ({
   "aria-label": label,
 });
 
-export const imageProps = (label: string): ViewProps => ({
+export const imageProps = (
+  label: string,
+): Pick<ViewProps, "role" | "aria-label"> => ({
   role: "img",
   "aria-label": label,
 });

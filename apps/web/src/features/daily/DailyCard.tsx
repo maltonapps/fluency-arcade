@@ -8,9 +8,9 @@ import { useEffect } from "react";
 
 import { useUtcDay } from "@/lib/useUtcDay";
 
+import { FlameIcon } from "@fluency-arcade/web-ui/components/icons/FlameIcon.tsx";
 import type { Translator } from "@fluency-arcade/web-ui/i18n/translator.ts";
 
-import { FlameIcon } from "../../components/icons/FlameIcon";
 import { CardChevron, LockedHubCard } from "../hub/HubCard";
 
 import n from "../../components/nav.module.css";

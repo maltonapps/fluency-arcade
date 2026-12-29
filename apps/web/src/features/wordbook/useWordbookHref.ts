@@ -3,9 +3,8 @@ import { offeredTopics } from "@fluency-arcade/core/game/minigames/shared/topicW
 
 import { usePackContent } from "@/features/language/usePackContent";
 
+import { useWordbookMemory } from "@fluency-arcade/web-ui/features/wordbook/useWordbookMemory.ts";
 import { wordbookHref } from "@fluency-arcade/web-ui/features/wordbook/wordbookUrl.ts";
-
-import { useWordbookMemory } from "./useWordbookMemory";
 
 /**
  * Where a link into the Wordbook goes: in the search and filters this

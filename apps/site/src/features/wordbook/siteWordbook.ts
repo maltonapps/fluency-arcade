@@ -9,18 +9,20 @@ import {
   lessonsUrl,
   premiumUrl,
 } from "../account/gameApp";
-import { todayUrl } from "../account/todaySite";
 import { Row } from "./Row";
-import { PageLink, PlaceLink, PractiseLink } from "./WordbookLinks";
+import {
+  GALLERY_PATH,
+  PageLink,
+  PlaceLink,
+  PractiseLink,
+} from "./WordbookLinks";
 
-/** This site's parts of the Wordbook, for a page of `app`'s course; `siteUrl` is today's site. */
+/** This site's parts of the Wordbook, for a page of `app`'s course. */
 export const siteWordbook = ({
   app,
-  siteUrl,
   asked,
 }: {
   app: GameApp;
-  siteUrl: string;
   /** The course the page's address names. */
   asked: string | null;
 }): WordbookSite => ({
@@ -28,10 +30,10 @@ export const siteWordbook = ({
   PlaceLink,
   Row,
   PractiseLink,
-  galleryHref: todayUrl(siteUrl, "/wordbook/gallery"),
+  galleryHref: withCourse(GALLERY_PATH, asked),
   progressHref: withCourse(progressHref("4w"), asked),
   arcadeHref: arcadeUrl(app),
   lessonsHref: lessonsUrl(app),
-  wordHref: (itemId, list) => todayUrl(siteUrl, wordStatsPath(itemId, list)),
-  premiumHref: () => premiumUrl(app),
+  wordHref: (itemId, list) => withCourse(wordStatsPath(itemId, list), asked),
+  premiumHref: (from) => premiumUrl(app, withCourse(from, asked)),
 });

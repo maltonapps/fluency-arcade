@@ -17,6 +17,8 @@ import { graphemes } from "@fluency-arcade/core/lib/graphemes";
 import { listPacks, loadPack } from "@fluency-arcade/core/packs/index";
 
 import { ems } from "../../lib/ems.ts";
+import { wideSize } from "../../lib/wideSize.ts";
+import { BORDER } from "../../theme/theme.ts";
 import { boardLayout } from "./boardLayout.ts";
 import { formShift, noteFont, tileRows } from "./tileRows.ts";
 
@@ -30,6 +32,35 @@ const BOARDS = {
   tall: board(411, 640, 890),
   tablet: board(712, 800, 1000),
   smallTablet: board(552, 760, 960),
+};
+
+/** A browser window's board, at the least height its scene can have. */
+function desktop(width: number, screenHeight: number) {
+  const wide = wideSize(width, screenHeight);
+
+  assert.ok(wide);
+
+  return boardLayout({
+    width: wide.inside * wide.s - 2 * BORDER,
+    height: 300,
+    screenHeight,
+    scale: 1,
+    tablet: true,
+    upright: wide.upright,
+  });
+}
+
+/** The narrowest boards a desktop has: just over a phone's width, and either side of Stik having his own place beside it. */
+const DESKTOPS = {
+  low600: desktop(600, 500),
+  tall600: desktop(600, 900),
+  low620: desktop(620, 500),
+  tall620: desktop(620, 900),
+  low780: desktop(780, 500),
+  low800: desktop(800, 500),
+  low900: desktop(900, 720),
+  low920: desktop(920, 720),
+  wide1024: desktop(1024, 768),
 };
 const texts = (rows: ReturnType<typeof tileRows>["rows"]) =>
   rows.map((row) => row.map((tile) => tile.text));
@@ -105,7 +136,7 @@ describe("tileRows", () => {
 
       for (const gap of redPenGaps(pack)) {
         for (const filling of [gap.answer, ...wrongFillings(gap)]) {
-          for (const [name, at] of Object.entries(BOARDS)) {
+          for (const [name, at] of Object.entries({ ...BOARDS, ...DESKTOPS })) {
             const { tiles } = chalked(gap, filling);
             const { rows } = tileRows(tiles, at, 1);
             const what = `${id} ${name}: ${tiles.join("|")}`;
@@ -116,7 +147,8 @@ describe("tileRows", () => {
                 (row) =>
                   row.reduce((w, tile) => w + tile.width, 0) +
                     8 * (row.length - 1) <=
-                  at.roomWidth,
+                  // A sum of many widths, so rounded.
+                  at.roomWidth + 0.01,
               ),
               what,
             );
@@ -195,6 +227,18 @@ describe("noteFont", () => {
           font >= 9 && linesAt(translation, font) <= 2,
           `${id}: ${translation} at ${String(font)}`,
         );
+      }
+    }
+  });
+
+  it("keeps every pack's meaning readable on every desktop's note", async () => {
+    for (const { id } of listPacks()) {
+      for (const { translation } of redPenGaps(await loadPack(id))) {
+        for (const [name, at] of Object.entries(DESKTOPS)) {
+          const font = noteFont(translation, at, 1);
+
+          assert.ok(font >= 11, `${id} ${name}: ${translation}`);
+        }
       }
     }
   });

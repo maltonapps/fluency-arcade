@@ -18,7 +18,7 @@ import {
   wordbookReady,
   wordRow,
 } from "../fixtures/wordbook";
-import { expectOwnPages, failRead, GAME_APP } from "./site";
+import { expectOwnPages, expectSignInPanel, failRead, GAME_APP } from "./site";
 
 /**
  * The new website's Wordbook (#1549): today's list, whose parts have their
@@ -27,9 +27,6 @@ import { expectOwnPages, failRead, GAME_APP } from "./site";
  */
 
 const text = en.wordbook;
-
-/** `SITE_URL` in the website's `test` settings, the live website's address. */
-const LIVE_SITE = "http://localhost:3395";
 
 const PLAIN = `/wordbook?course=${PACK}`;
 
@@ -55,6 +52,14 @@ const card = (page: Page) => page.getByText(text.card.byGame, { exact: true });
 
 const failedLine = (page: Page) =>
   page.getByRole("alert").filter({ hasText: text.loadFailed });
+
+/** The Wordbook of a player with no words yet, whose export is off. */
+async function openWordbookEmpty(page: Page) {
+  await page.goto(PLAIN);
+  await expect(
+    page.getByRole("button", { name: en.study.ankiExportNone }),
+  ).toHaveAttribute("aria-disabled", "true");
+}
 
 const scrolled = (page: Page) => page.evaluate(() => Math.round(scrollY));
 
@@ -189,7 +194,7 @@ test("PRACTISE opens the game app's study mode on the due words, and the other l
 
   await expect(link(en.gallery.title)).toHaveAttribute(
     "href",
-    `${LIVE_SITE}/wordbook/gallery`,
+    `/wordbook/gallery?course=${PACK}`,
   );
   await expect(link(text.progress.allProgress)).toHaveAttribute(
     "href",
@@ -199,6 +204,32 @@ test("PRACTISE opens the game app's study mode on the due words, and the other l
     "href",
     `${GAME_APP}/?course=${PACK}`,
   );
+});
+
+test("the Anki export downloads every Wordbook item as an .apkg, and with none yet it is disabled and says why", async ({
+  page,
+  signedIn: player,
+}) => {
+  await openWordbookEmpty(page);
+  await seedHistory(player.id, history);
+  // The search changes nothing in the export.
+  await openWordbook(page, `${PLAIN}&q=${encodeURIComponent(missed.target)}`);
+
+  const button = page.getByRole("button", {
+    name: en.study.ankiExport,
+    exact: true,
+  });
+
+  await expectHydrated(button);
+
+  const download = page.waitForEvent("download");
+
+  await button.click();
+
+  expect((await download).suggestedFilename()).toMatch(
+    /-wordbook-\d{4}-\d{2}-\d{2}\.apkg$/,
+  );
+  await expect(page.getByRole("alert")).toHaveCount(0);
 });
 
 test("words that didn't load say so, and TRY AGAIN shows them where the address was, once there is a connection", async ({
@@ -291,23 +322,13 @@ signedIn(
 );
 
 guest(
-  "a visitor who isn't signed in sees the sign-in message, whose button opens the game app's sign-in",
+  "a visitor who isn't signed in sees the sign-in message, whose button opens the sign-in panel over the page",
   async ({ page }) => {
-    const signInUrl = `${GAME_APP}/sign-in?course=${PACK}`;
-
-    await page.route(`${GAME_APP}/**`, (route) => route.fulfill({ body: "" }));
     await page.goto(PLAIN);
     await expect(
       page.getByRole("heading", { name: text.guestTitle }),
     ).toBeVisible();
-
-    const signIn = page
-      .getByRole("main")
-      .getByRole("button", { name: en.account.signIn });
-
-    await expectHydrated(signIn);
-    await signIn.click();
-    await expect(page).toHaveURL(signInUrl);
+    await expectSignInPanel(page);
   },
 );
 

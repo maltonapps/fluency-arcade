@@ -98,7 +98,14 @@ function PremiumBoards({ premium }: { premium: Premium }) {
  * has and its two plans, or the plan of an account that has it. While premium
  * isn't on sale, or it can't be read, there is no such screen: back to the hub.
  */
-export function PremiumPage({ back }: { back: Href }) {
+export function PremiumPage({
+  back,
+  onBack,
+}: {
+  back: Href;
+  /** BACK to a page of the website, in place of `back`. */
+  onBack?: () => void;
+}) {
   const t = useTranslations("premium");
   const { data: premium, isError, isPaused } = usePremium();
 
@@ -108,7 +115,12 @@ export function PremiumPage({ back }: { back: Href }) {
 
   return (
     <Screen>
-      <AreaHeader title={t("title")} strip={colors.accent} back={back} />
+      <AreaHeader
+        title={t("title")}
+        strip={colors.accent}
+        back={back}
+        onBack={onBack}
+      />
       {premium && <PremiumBoards premium={premium} />}
     </Screen>
   );

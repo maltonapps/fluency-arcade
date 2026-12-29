@@ -20,6 +20,16 @@ const sessionCookies = (request: Request) =>
     .filter((c) => SESSION_COOKIE.test(c))
     .join("; ");
 
+/** The API answered, but with a status that isn't an answer to show. */
+export class ApiRefusal extends Error {
+  readonly status: number;
+
+  constructor(address: string, status: number) {
+    super(`${address} answered ${String(status)}`);
+    this.status = status;
+  }
+}
+
 /**
  * Reads the API as the visitor who made `request`: with their session's
  * cookies, and nothing else of theirs. One is made for each request and keeps nothing, so
@@ -48,7 +58,7 @@ export function accountApi(request: Request, apiUrl: string) {
     if (!response.ok) {
       await response.body?.cancel();
 
-      throw new Error(`${address} answered ${String(response.status)}`);
+      throw new ApiRefusal(address, response.status);
     }
 
     const answer = parse(await response.json());
@@ -75,21 +85,34 @@ export async function orFailed<T>(read: Promise<T>): Promise<T | "failed"> {
 }
 
 /** Who is signed in, wrapped, as no session is an answer too: Better Auth answers `null`. */
-function sessionFromJson(json: unknown): { name: string | null } | null {
+function sessionFromJson(
+  json: unknown,
+): { user: { id: string; name: string } | null } | null {
   if (json === null) {
-    return { name: null };
+    return { user: null };
   }
 
   return isRecord(json) &&
     isRecord(json.user) &&
+    typeof json.user.id === "string" &&
     typeof json.user.name === "string"
-    ? { name: json.user.name }
+    ? { user: { id: json.user.id, name: json.user.name } }
     : null;
 }
 
-/** The signed-in player. */
-export interface Player {
+/** The signed-in player, as every page's top bar shows them. */
+export interface Visitor {
+  id: string;
   name: string;
+  /** Premium is on sale: the account menu has its row (ADR 0040). */
+  premiumShown: boolean;
+}
+
+/** Who a page is for: the player, null for a visitor who isn't signed in, "failed" when that couldn't be read. */
+export type VisitorRead = Visitor | null | "failed";
+
+/** The signed-in player. */
+export interface Player extends Visitor {
   /** A free account while premium is on sale: its premium stats are locked where it has played (#1435). */
   free: boolean;
 }
@@ -105,10 +128,10 @@ export async function readPlayer(read: AccountRead): Promise<Player | null> {
     throw session.reason;
   }
 
-  const { name } = session.value;
+  const { user } = session.value;
 
   // Premium is refused to a visitor who isn't signed in.
-  if (name === null) {
+  if (user === null) {
     return null;
   }
 
@@ -116,5 +139,7 @@ export async function readPlayer(read: AccountRead): Promise<Player | null> {
     throw premium.reason;
   }
 
-  return { name, free: premium.value.onSale && !premium.value.premium };
+  const { onSale, premium: has } = premium.value;
+
+  return { ...user, premiumShown: onSale, free: onSale && !has };
 }

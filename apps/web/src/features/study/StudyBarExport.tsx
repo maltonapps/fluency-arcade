@@ -1,44 +1,51 @@
 "use client";
 
-import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { loadWordbookAll } from "@/server/reads";
+
+import { AnkiExportButton } from "@fluency-arcade/web-ui/features/anki/AnkiExportButton.tsx";
 
 import { useMenuScreen } from "../../components/MenuScreen";
-import { AnkiExportButton } from "./AnkiExportButton";
+import { SQL_WASM_URL } from "./sqlWasm";
 
 import s from "./study.module.css";
+
+/** Every Wordbook item, read when the export is tapped. */
+async function readEntries(packId: string) {
+  const entries = await loadWordbookAll(packId);
+
+  if (!entries) {
+    throw new Error("The Wordbook list didn't load for the Anki export.");
+  }
+
+  return entries;
+}
 
 /**
  * The Anki export, in the study screen's top bar (#1090): the
  * export of every Wordbook item for an account, disabled while its
  * Wordbook is empty (`items`; null when the shelf didn't load), and for a
- * guest its empty place, so the bar matches the skeleton's. A failed
- * export's line hangs under it.
+ * guest its empty place, so the bar matches the skeleton's.
  */
 export function StudyBarExport({ items }: { items: number | null }) {
-  const t = useTranslations();
   const { pack, account } = useMenuScreen();
-  const [exportFailed, setExportFailed] = useState(false);
+  const packId = pack.meta.id;
 
-  return (
+  return account.user != null ? (
+    <AnkiExportButton
+      packId={packId}
+      empty={items === 0}
+      entries={() => readEntries(packId)}
+      wasmUrl={SQL_WASM_URL}
+      className={s.barExport}
+      buttonClass={s.ankiExport}
+      failedClass={s.exportFailed}
+    />
+  ) : (
     <span className={s.barExport}>
-      {account.user != null ? (
-        <AnkiExportButton
-          pack={pack}
-          empty={items === 0}
-          onFail={setExportFailed}
-        />
-      ) : (
-        <span
-          className={`${s.ankiExport} ${s.ankiExportPlace}`}
-          aria-hidden="true"
-        />
-      )}
-      {exportFailed && (
-        <span className={s.exportFailed} role="alert">
-          {t("study.ankiExportError")}
-        </span>
-      )}
+      <span
+        className={`${s.ankiExport} ${s.ankiExportPlace}`}
+        aria-hidden="true"
+      />
     </span>
   );
 }

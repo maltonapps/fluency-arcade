@@ -15,11 +15,14 @@ export function Classroom({
   art,
   floor,
   wall,
+  beside = false,
 }: {
   width: number;
   art: number;
   floor: number;
   wall: boolean;
+  /** Stik stands left of the board (a desktop's): the clock is over him, and the window has the board's other side. */
+  beside?: boolean;
 }) {
   return (
     <View aria-hidden pointerEvents="none" style={StyleSheet.absoluteFill}>
@@ -31,8 +34,8 @@ export function Classroom({
             style={[
               styles.part,
               {
-                top: 5 * art,
-                left: 14 * art,
+                top: (beside ? 8 : 5) * art,
+                left: (beside ? 17 : 14) * art,
                 width: 16 * art,
                 height: 16 * art,
               },
@@ -45,7 +48,7 @@ export function Classroom({
               styles.part,
               {
                 top: 4 * art,
-                right: 8 * art,
+                right: (beside ? 5 : 8) * art,
                 width: 40 * art,
                 height: 32 * art,
               },

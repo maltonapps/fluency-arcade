@@ -2,6 +2,8 @@ import { WORDBOOK_TAG } from "@fluency-arcade/server/cacheTags";
 import { readWordbookItem } from "@fluency-arcade/server/features/wordbook/data/wordbookDetail";
 import { cacheLife, cacheTag } from "next/cache";
 
+import type { WordPageStats } from "@fluency-arcade/web-ui/features/wordbook/wordStatsSite.ts";
+
 import { signedInUserId } from "../../../../server/signedIn";
 
 import "server-only";
@@ -16,7 +18,10 @@ import "server-only";
  * Kept like the Wordbook's page reads: the range and chosen games are cut
  * from it on each render, so switching them reads nothing again.
  */
-export async function loadWordStats(packId: string, itemId: string) {
+export async function loadWordStats(
+  packId: string,
+  itemId: string,
+): Promise<WordPageStats | "unknown" | null> {
   "use cache: private";
   cacheLife("minutes");
   cacheTag(WORDBOOK_TAG);
@@ -32,7 +37,7 @@ export async function loadWordStats(packId: string, itemId: string) {
   const label = read?.detail.label;
 
   if (!read || !last || !label) {
-    return "unknown" as const;
+    return "unknown";
   }
 
   return {
@@ -44,9 +49,3 @@ export async function loadWordStats(packId: string, itemId: string) {
     at: read.detail.lanes.at,
   };
 }
-
-/** A word stats page's data for an account, as `loadWordStats` reads it. */
-export type WordStatsData = Exclude<
-  Awaited<ReturnType<typeof loadWordStats>>,
-  null | "unknown"
->;

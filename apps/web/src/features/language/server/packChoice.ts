@@ -8,7 +8,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 
-import { hubPath } from "@/features/account/resetReturn";
+import { hubPath } from "@fluency-arcade/web-ui/features/account/resetReturn.ts";
 
 import { grammarEntry } from "./grammarEntry";
 

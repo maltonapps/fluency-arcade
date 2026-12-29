@@ -200,7 +200,7 @@ Postgres (Neon, through the Vercel Marketplace) with Drizzle, and Better Auth fo
 
 In Vercel, `BETTER_AUTH_URL` and `BETTER_AUTH_SECRET` have different values for Production and Development. Google uses one app for both. `OPERATOR_NAME` and `OPERATOR_EMAIL` must be set for Production; they're read at build time, so a change needs a redeploy.
 
-**OAuth apps**: each provider needs the callback `<BETTER_AUTH_URL>/api/auth/callback/<google|apple>`, once for `http://localhost:3000` and once for production. Apple accepts only HTTPS return URLs, so it is set up for production only; without its keys the Apple button doesn't show.
+**OAuth apps**: each provider needs the callback `<BETTER_AUTH_URL>/api/auth/callback/<google|apple>`, once for `http://localhost:3000` and once for production. Apple accepts only HTTPS return URLs, so it is set up for production only; without its keys today's site doesn't show the Apple button. The app and the new website always do, so the API they use needs the keys before they go live.
 
 **Sign in with Apple** (needs the Apple Developer Program, $99 a year):
 
@@ -276,7 +276,7 @@ It puts the version before back; name a version (`wrangler versions list --env s
 
 ### New website
 
-`apps/site` replaces the web app's public pages when the move off Next.js is done (#1516, ADR 0044). It has the Learn pages, the Privacy Policy, the Terms of Service, the Credits and the signed-in player's Wordbook and Progress page so far.
+`apps/site` replaces the web app's public pages when the move off Next.js is done (#1516, ADR 0044). It has the Learn pages, the Privacy Policy, the Terms of Service, the Credits, sign-in, the account page and the signed-in player's Wordbook (with its word stats pages, gallery and Anki export) and Progress page so far.
 
 ```bash
 cp -n apps/site/.env.example apps/site/.env.local
@@ -287,11 +287,15 @@ pnpm --filter @fluency-arcade/site preview
 
 `preview` serves the last build in Cloudflare's runtime. No Cloudflare account is needed. `SITE_URL` (the live address), `PLAY_URL` (the game app's) and `API_URL` are settings in `apps/site/wrangler.jsonc`. `API_URL` is empty there: the signed-in pages read the API's Worker by the `API` binding, and only local development and tests name an address instead. `OPERATOR_NAME` and `OPERATOR_EMAIL`, which the legal pages name, are read when it is built, and every build fails without them (`apps/site/.env.local` here, the build's environment elsewhere). `pnpm --filter @fluency-arcade/site test:build` compares its pages with the web app's; build both first, with the same `OPERATOR_NAME` and `OPERATOR_EMAIL`, the web app with `VERCEL_PROJECT_PRODUCTION_URL=www.fluencyarcade.com pnpm build`. CI does this and runs its browser tests (`.github/workflows/website.yml`).
 
-To see a signed-in page locally, run the web app too (`pnpm dev`), point the website at it in `apps/site/.dev.vars` (never committed), and set the cookie `pnpm db:demo-account` prints on the website's address:
+To sign in locally, run the web app too, trusting the website's address, and point the website at it in `apps/site/.env.local` (never committed). The website passes `/api` on to it, and the emails' links are printed in the web app's log:
 
 ```bash
-printf 'API_URL=http://127.0.0.1:3000\nPLAY_URL=http://localhost:8081\n' > apps/site/.dev.vars
+printf 'API_URL=http://127.0.0.1:3000\nPLAY_URL=http://localhost:8081\n' >> apps/site/.env.local
+BETTER_AUTH_URL=http://127.0.0.1:5173 pnpm dev </dev/null >/tmp/web-3000.log 2>&1 &
+pnpm dev:site --host 127.0.0.1
 ```
+
+Then open `http://127.0.0.1:5173`. The cookie `pnpm db:demo-account` prints signs Demo Player in there too. Google and Apple need that address on their own lists, so they can't be tried locally. `preview` doesn't pass `/api` on, and a build reads `apps/site/.env.local` too, over `wrangler.jsonc`.
 
 The signed-in pages' browser tests need the test database, so they are in `apps/web/e2e/website` (`playwright.website.config.ts`), run by the same workflow.
 
@@ -354,7 +358,7 @@ EXPO_PUBLIC_API_URL=http://localhost:$API EXPO_PUBLIC_SITE_URL=http://localhost:
 - `EXPO_PUBLIC_SITE_URL` is the website the Wordbook, Progress and legal links go to; without it, the live site.
 - `pnpm --filter @fluency-arcade/mobile build:web` writes the release build to `apps/mobile/dist/`: plain files, where every address that isn't a file answers with `index.html` and `/api` must reach the web app.
 - A PLAY link opens a game: `/?course=ko-en&game=avalanche-run`, with `&grammar=<id>` for one grammar point. `?course=` on any other screen opens it in that course. A signed-out player signs in first, then gets the page they asked for.
-- A page gets the website's desktop layout with `<WideScreen frame="menu">` (`"wordbook"` for the Wordbook's narrower page) around it in its route: `Screen` then draws it all at the window's step, so its `wide &&` styles (`useWide()`) are the website's `--s: 1` sizes. `AreaHeader` brings the sound and account buttons (`PageCorner`; the sound button alone with `account={false}`, inside a lesson), and with `PageBack` BACK and Escape (`escape={false}` where Escape must not leave); `WideScroll` is what scrolls under the bar, to the window's edges; `useArrowFocus(ref)` the arrow keys between the controls inside `ref`, `useFirstFocus()` the control the keys start on, `useGroupEnter()` Enter for a screen's next step while an answer has the focus, `hoverStyle` a button's hover on the light board, and `PixelDialog`'s `wideWidth` the website's width for a dialog.
+- A page gets the website's desktop layout with `<WideScreen frame="menu">` (`"wordbook"` for the Wordbook's narrower page) around it in its route: `Screen` then draws it all at the window's step, so its `wide &&` styles (`useWide()`) are the website's `--s: 1` sizes. `AreaHeader` brings the sound and account buttons (`PageCorner`; the sound button alone with `account={false}`, inside a lesson), and with `PageBack` BACK and Escape (`escape={false}` where Escape must not leave); `WideScroll` is what scrolls under the bar, to the window's edges; `useArrowFocus(ref)` the arrow keys between the controls inside `ref`, `useTileFocus` the focus on a board's first tile at each new board and after a resize, `useFirstFocus()` the control the keys start on, `useGroupEnter()` Enter for a screen's next step while an answer has the focus, `hoverStyle` a button's hover on the light board, and `PixelDialog`'s `wideWidth` the website's width for a dialog.
 - A game on the shared board (`Duel`) gets the website's desktop layout once its id is in `WIDE` in `apps/mobile/src/features/duel/Duel.tsx`, which puts `<WideScreen frame="duel">` around it. The score row, name plate, question, band, fuse, countdown, START and game over then need nothing more; the game's own controls take their desktop sizes from `useBoardStyles()` (null at phone width) and type that must fit from `fitStep`. `ChoiceControls` brings the number keys, arrows and first focus. A game's own play area is drawn at the window's step too, so its sizes are the website's `--s: 1`; `WordBank` has the desktop's word bank, with the number keys once it is given `tileRefs`. A game not in the list stays at phone width. The daily's quiz and a TRAINING set use the board without `Duel`: their routes put the frame around it, and `DuelFrame`'s `bar` takes the row over the board.
 - Wordbies has a scene of its own: `wideLook` in `apps/mobile/src/features/wordbies/wordbiesLayout.ts` gives a desktop's sizes for it (art, tags, where Stik stands) and `useSceneLook()` hands them to its parts. A Wordbie sets off once the last has walked clear, so a size that changes how far that is can change the game's pace: `wordbiesPace.test.mts` fails if any window does.
 - What differs in a browser is in `.web.ts` and `.web.tsx` files beside the phone's. TypeScript reads the phone's file, so both export the same names.

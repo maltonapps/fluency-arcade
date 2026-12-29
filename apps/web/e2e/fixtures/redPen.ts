@@ -36,9 +36,19 @@ export async function onBoard(
   page: Page,
   gaps: readonly GapPrompt[],
 ): Promise<{ gap: GapPrompt; wrong: number | null; filling: string }> {
-  const shown = (await tiles(page).allInnerTexts()).map(ownText);
-  const board = await page.getByRole("main").innerText();
+  return sentenceOf(
+    gaps,
+    (await tiles(page).allInnerTexts()).map(ownText),
+    await page.getByRole("main").innerText(),
+  );
+}
 
+/** `onBoard` from the tiles' words and the text round them, however an app draws them. */
+export function sentenceOf(
+  gaps: readonly GapPrompt[],
+  shown: readonly string[],
+  board: string,
+): { gap: GapPrompt; wrong: number | null; filling: string } {
   for (const gap of gaps) {
     if (!board.includes(gap.translation)) {
       continue;

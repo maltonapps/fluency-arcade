@@ -76,6 +76,7 @@ export function ChoiceControls({
     pairs ? PAIRS_GAP - gap : 0,
   );
   const first = useFirstFocus(live && wide);
+  const firstPick = options.find((option) => option !== barred);
 
   useArrowFocus(row);
 
@@ -92,7 +93,7 @@ export function ChoiceControls({
       {options.map((option, i) => (
         <ChoiceButton
           key={`${round.promptId}-${option}`}
-          ref={i === 0 ? first : undefined}
+          ref={option === firstPick ? first : undefined}
           keyNumber={i + 1}
           t={{
             text: waiting ? " " : option,

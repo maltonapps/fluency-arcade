@@ -58,6 +58,13 @@ describe("readsAgain", () => {
     );
   });
 
+  it("keeps a word's answers through another range or game, and reads another word's", () => {
+    const word = "/wordbook/words/a?course=es-en";
+
+    assert.equal(again(word, `${word}&range=7d&games=word-strike`), false);
+    assert.equal(again(word, "/wordbook/words/b?course=es-en"), true);
+  });
+
   it("reads again for another course, and for RETRY, which stays where it is", () => {
     assert.equal(
       again("/wordbook?course=es-en", "/wordbook?course=fr-en"),

@@ -15,7 +15,7 @@ import { Button } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
 import { Dialog } from "@fluency-arcade/web-ui/components/ui/Dialog.tsx";
 import { Select } from "@fluency-arcade/web-ui/components/ui/Select.tsx";
 
-import a from "./account.module.css";
+import a from "@fluency-arcade/web-ui/features/account/account.module.css";
 
 /** Every player language, in its own words. */
 const LANGUAGES = INTERFACE_LANG_CODES.map((code) => (

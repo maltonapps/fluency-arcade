@@ -6,6 +6,7 @@ import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { startTransition, useOptimistic, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router";
 
+import { writeMemory } from "@fluency-arcade/web-ui/features/wordbook/wordbookMemory.ts";
 import type { WordbookNav } from "@fluency-arcade/web-ui/features/wordbook/wordbookNav.ts";
 import {
   placeLinks,
@@ -29,7 +30,11 @@ const listAt = (place: WordbookPlace) =>
  * types or presses shows at once, before the router has moved. A new search,
  * filter or kind closes the open row; SHOW 20 MORE keeps it.
  */
-export function useWordbookNav(pack: LanguagePack): WordbookNav {
+export function useWordbookNav(
+  pack: LanguagePack,
+  /** Whose search and filters the browser remembers. */
+  account: string,
+): WordbookNav {
   const [params] = useSearchParams();
   const navigate = useNavigate();
   const tiers = packTiers(pack);
@@ -70,8 +75,13 @@ export function useWordbookNav(pack: LanguagePack): WordbookNav {
         { shown: FIRST_SHOWN, kind: kindWith(asked.kind, filters), filters },
         null,
       );
+      writeMemory(pack.meta.id, filters, account);
     },
     ...placeLinks(asked, hrefOf),
+    /** Following CLEAR FILTERS forgets the search and filters. */
+    onClear: () => {
+      writeMemory(pack.meta.id, null, account);
+    },
     open,
     pressed: open === pressed,
     list: listOf(params.toString()),

@@ -3,9 +3,11 @@ import type { ReactNode } from "react";
 import { Animated, StyleSheet, View } from "react-native";
 
 import { LangText } from "@/components/LangText";
+import { Zoomed } from "@/components/Zoomed";
 import { useReduceMotion } from "@/lib/useReduceMotion";
 import { useScreenSize } from "@/lib/useScreenSize";
 import { useSpriteClock } from "@/lib/useSpriteClock";
+import { useWide } from "@/lib/WideScreen";
 import { colors, pixelShadow } from "@/theme/theme";
 
 import { FROM_BOTTOM, SIGN, signFont, signRide } from "./roadLayout";
@@ -28,20 +30,30 @@ const POST = [
 /** A sign's board on its post: white, with a gold edge inside its ink one for HARD's `second`. */
 function Board({
   art,
+  s,
   second = false,
   children,
 }: {
   art: number;
+  /** The window's size step, which the board is drawn at. */
+  s: number;
   second?: boolean;
   children?: ReactNode;
 }) {
   return (
     <>
-      <View style={[styles.board, { minWidth: 30 * art }]}>
-        {second && <View style={styles.second} />}
-        {children}
-      </View>
-      <View style={[styles.post, { width: 3 * art, borderWidth: art }]}>
+      <Zoomed>
+        <View style={[styles.board, { minWidth: (30 * art) / s }]}>
+          {second && <View style={styles.second} />}
+          {children}
+        </View>
+      </Zoomed>
+      <View
+        style={[
+          styles.post,
+          { width: 3 * art, borderLeftWidth: art, borderRightWidth: art },
+        ]}
+      >
         {/* Index keys: the bands never change. */}
         {POST.map(({ color, height }, i) => (
           <View
@@ -55,12 +67,12 @@ function Board({
 }
 
 /** Before GO: a blank sign waits at the scene's right edge. */
-export function BlankSign({ art }: { art: number }) {
+export function BlankSign({ art, s }: { art: number; s: number }) {
   return (
     <View
       style={[styles.sign, { right: 6 * art, bottom: FROM_BOTTOM.sign * art }]}
     >
-      <Board art={art} />
+      <Board art={art} s={s} />
     </View>
   );
 }
@@ -79,6 +91,7 @@ export function PassingSign({
   width,
   height,
   art,
+  s,
 }: {
   word: LangTextValue;
   /** HARD's second sign. */
@@ -88,7 +101,9 @@ export function PassingSign({
   width: number;
   height: number;
   art: number;
+  s: number;
 }) {
+  const wide = useWide() !== null;
   const reduceMotion = useReduceMotion();
   const { fontScale } = useScreenSize();
   const { ms, inputRange, across, shown } = signRide(signMs);
@@ -97,8 +112,8 @@ export function PassingSign({
   const reading =
     word.reading == null ? 0 : Math.ceil(READING * LINE * fontScale);
   const font = signFont(word.text, {
-    width,
-    room: height - FROM_BOTTOM.board * art - reading,
+    width: width / s,
+    room: (height - FROM_BOTTOM.board * art) / s - reading,
     fontScale,
   });
   const translateX = clock.interpolate({
@@ -122,10 +137,11 @@ export function PassingSign({
         },
       ]}
     >
-      <Board art={art} second={second}>
+      <Board art={art} s={s} second={second}>
         <LangText
           t={word}
-          numberOfLines={word.reading == null ? 1 : 2}
+          // A browser would only cut a word short; its size already fits.
+          numberOfLines={wide ? undefined : word.reading == null ? 1 : 2}
           style={[styles.word, { fontSize: font, lineHeight: font * LINE }]}
           readingStyle={styles.reading}
         />
@@ -156,5 +172,5 @@ const styles = StyleSheet.create({
   },
   word: { color: colors.ink, textAlign: "center" },
   reading: { fontSize: READING, lineHeight: READING * LINE },
-  post: { borderTopWidth: 0, borderBottomWidth: 0, borderColor: colors.ink },
+  post: { borderColor: colors.ink },
 });

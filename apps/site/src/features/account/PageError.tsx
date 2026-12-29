@@ -7,18 +7,20 @@ import { PageFailed } from "./PageFailed";
 export function PageError({
   pageTitle,
   title,
+  area,
   back,
   className,
 }: {
   /** The document's title. */
   pageTitle: string;
   title: string;
+  area?: "stats" | "gallery" | "account";
   back: string;
   /** The page's `<main>`. */
   className: string;
 }) {
   return (
-    <AccountScreen title={title} back={back} visitor="failed">
+    <AccountScreen title={title} area={area} back={back} visitor="failed">
       <title>{`${pageTitle} · ${GAME_NAME}`}</title>
       <main className={className}>
         <PageFailed />

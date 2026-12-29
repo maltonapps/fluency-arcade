@@ -322,7 +322,8 @@ describe("the built Learn pages", () => {
 
   it("sends no JavaScript", () => {
     for (const path of [...legalPaths, ...paths]) {
-      assert.doesNotMatch(newPage(path), /<script|\.js"/, path);
+      // Its own files only: the Credits link to a library named sql.js.
+      assert.doesNotMatch(newPage(path), /<script|"\/[^"]*\.js"/, path);
     }
   });
 

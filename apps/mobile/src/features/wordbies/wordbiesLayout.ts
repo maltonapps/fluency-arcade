@@ -112,9 +112,8 @@ const TABLET = {
 const wideSizes = (windowWidth: number) =>
   windowWidth < 1200 ? TABLET : DESKTOP;
 
-/** Game over's strip of the scene in a desktop window: its height and Stik's left edge, at a phone's art size. None in one too low for it, as on the website. */
-export const wideStrip = ({ width, height }: SceneSize) =>
-  height < 500 ? null : wideSizes(width).strip;
+/** Game over's strip of the scene in a desktop window: its height and Stik's left edge, at a phone's art size. */
+export const wideStrip = (windowWidth: number) => wideSizes(windowWidth).strip;
 
 /** The art pixels that stay in view: the graveyard's height, and Stik with room for a walk. */
 const SPAN = { width: 240, height: 120 };

@@ -2,7 +2,7 @@ import { en } from "@fluency-arcade/core/i18n/en";
 import { withoutClarifier } from "@fluency-arcade/core/lib/matching";
 import { askableWords } from "@fluency-arcade/core/packs/index";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
-import { expect, type Page } from "@playwright/test";
+import { expect, type Locator, type Page } from "@playwright/test";
 
 import { fastForwardTo } from "./duel";
 
@@ -29,14 +29,16 @@ export const liveAnswer = (page: Page) =>
     .first();
 
 /** Moves the clock on in short steps until the next sign is up, and returns its word. */
-export async function readSign(page: Page, pack: LanguagePack) {
+export async function readSign(
+  page: Page,
+  pack: LanguagePack,
+  sign: Locator = signWord(page, pack.meta.target.code),
+) {
   let word = "";
 
   await expect(async () => {
     await page.clock.fastForward(200);
-    word = (
-      await signWord(page, pack.meta.target.code).innerText({ timeout: 100 })
-    ).trim();
+    word = (await sign.innerText({ timeout: 100 })).trim();
     expect(word).not.toBe("");
   }).toPass({ intervals: [0], timeout: 20_000 });
 
@@ -44,8 +46,8 @@ export async function readSign(page: Page, pack: LanguagePack) {
 }
 
 /** A dealt sign: its word, and where its right answer sits among the four once they fill. */
-export async function nextSign(page: Page, pack: LanguagePack) {
-  const word = await readSign(page, pack);
+export async function nextSign(page: Page, pack: LanguagePack, sign?: Locator) {
+  const word = await readSign(page, pack, sign);
 
   await fastForwardTo(page, liveAnswer(page));
 

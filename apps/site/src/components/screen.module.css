@@ -82,6 +82,23 @@
   }
 }
 
+/* A page whose next one is still loading, in the look of the Wordbook's
+   loading list, and the line that says so to a screen reader. Both wait a
+   moment, so a fast answer shows neither. */
+.waiting {
+  opacity: 0.5;
+  transition: opacity 0s 300ms;
+}
+
+.waitingHidden {
+  visibility: hidden;
+}
+
+.waitingShown {
+  visibility: visible;
+  transition: visibility 0s 300ms;
+}
+
 /* ---------- Top bar ---------- */
 
 /* BACK and an area's title strip, or the brand, on the left; the corner
@@ -157,6 +174,29 @@
   }
 }
 
+/* The exception: a title too long for the bar (a word's stats in Spanish or
+   French) drops to a full-width row under it, onto two lines when the row is
+   too short for it. */
+@container bar (width < 720px) {
+  .titleOwnRow {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    justify-content: center;
+    height: auto;
+    min-height: calc(40px * var(--s));
+    padding: 4px 0;
+
+    /* Room for its shadow, so it lines up with the panels under it. */
+    margin-inline-end: 6px;
+    font-size: calc(18px * var(--s));
+    line-height: 1.1;
+    text-align: center;
+    letter-spacing: calc(4px * var(--s));
+    white-space: normal;
+    box-shadow: calc(6px * var(--s)) calc(6px * var(--s)) 0 #000;
+  }
+}
+
 .areaStudy {
   background: var(--player);
 }
@@ -166,15 +206,24 @@
   background: var(--line);
 }
 
+/* The Wordbook's Anki export, and the corner. Takes what the left leaves; a
+   long account name shortens to fit. */
+.barEnd {
+  display: flex;
+  grid-row: 1;
+  grid-column: 3;
+  gap: calc(8px * var(--s));
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
 /* The corner (round 54, option B, R54BHub): the sound button and the account, or
    SIGN IN, as cells of one 4px frame, split by a 4px line. */
 .barCorner {
   box-sizing: border-box;
   display: flex;
-  grid-row: 1;
-  grid-column: 3;
   align-items: stretch;
-  justify-self: end;
   min-width: 0;
   max-width: 100%;
   height: calc(44px * var(--s));
@@ -205,62 +254,7 @@
   background: var(--line);
 }
 
-.signIn,
-.chip {
-  --focus-border: 0px;
-
-  display: flex;
-  align-items: center;
-  height: 100%;
-  min-height: 0;
-  text-decoration: none;
-  border: 0;
-}
-
-.signIn:hover,
-.chip:hover {
-  background: #3b335a;
-}
-
-.signIn {
-  font-size: calc(15px * var(--s));
-}
-
-/* SIGN IN on a phone, where its words don't fit beside a long title. */
-.person {
-  display: none;
-  width: 16px;
-  height: 18px;
-}
-
-.chip {
-  gap: calc(10px * var(--s));
-  min-width: 0;
-  max-width: calc(260px * var(--s));
-  padding: 4px calc(12px * var(--s)) 4px 4px;
-}
-
-.chipName {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.initial {
-  display: flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  width: calc(28px * var(--s));
-  height: calc(28px * var(--s));
-  font-size: calc(18px * var(--s));
-  font-weight: 700;
-  color: var(--ink);
-  background: var(--player);
-}
-
-/* The top bar on a phone: BACK shrinks to "<", the account to its initial. */
+/* The top bar on a phone: BACK shrinks to "<". */
 @media (width < 600px) {
   .back {
     padding: 0;
@@ -274,26 +268,18 @@
     height: 44px;
   }
 
-  .cornerSound,
-  .signIn,
-  .chip {
-    justify-content: center;
+  .cornerSound {
     width: 36px;
-    padding: 0;
   }
 
-  .signInText,
-  .chipName {
+  /* The account's one button is the whole corner, and SOUND is in its menu. */
+  .cornerJoined {
+    height: auto;
+    border: 0;
+  }
+
+  .cornerJoined .cornerSound,
+  .cornerJoined .cornerDivider {
     display: none;
-  }
-
-  .person {
-    display: block;
-  }
-
-  .initial {
-    width: 26px;
-    height: 26px;
-    font-size: 15px;
   }
 }

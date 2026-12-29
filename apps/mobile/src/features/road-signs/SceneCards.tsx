@@ -3,6 +3,8 @@ import { StyleSheet, Text, View } from "react-native";
 import { useFormatter, useTranslations } from "use-intl";
 
 import { LangText } from "@/components/LangText";
+import { Zoomed } from "@/components/Zoomed";
+import { imageProps } from "@/lib/ariaProps";
 import { useAnnounce } from "@/lib/useAnnounce";
 import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 
@@ -16,12 +18,14 @@ export function SignTimeChip({ ms }: { ms: number }) {
   });
 
   return (
-    <Text
-      accessibilityLabel={t("roadSigns.signTimeAria", { seconds })}
-      style={styles.chip}
-    >
-      {t("roadSigns.signTime", { seconds })}
-    </Text>
+    <Zoomed style={styles.chipRow}>
+      <Text
+        {...imageProps(t("roadSigns.signTimeAria", { seconds }))}
+        style={styles.chip}
+      >
+        {t("roadSigns.signTime", { seconds })}
+      </Text>
+    </Zoomed>
   );
 }
 
@@ -44,16 +48,20 @@ export function OutcomeCard({
       style={[styles.cardSlot, { bottom }]}
     >
       {shown && (
-        <View style={styles.card}>
-          <LangText t={round.prompt} style={styles.cardWord} />
-          <LangText t={round.reveal} style={styles.cardMeaning} />
-        </View>
+        <Zoomed>
+          <View style={styles.card}>
+            <LangText t={round.prompt} style={styles.cardWord} />
+            <LangText t={round.reveal} style={styles.cardMeaning} />
+          </View>
+        </Zoomed>
       )}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
+  // On a desktop, the scene's top edge: the chip is placed from it.
+  chipRow: { position: "absolute", top: 0, right: 0, left: 0, height: 0 },
   chip: {
     position: "absolute",
     top: 10,

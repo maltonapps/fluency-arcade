@@ -7,7 +7,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { premiumBack, premiumHref } from "./premiumBack.ts";
+import { premiumBack, premiumHref, siteBack } from "./premiumBack.ts";
 
 /** Where BACK goes from the screen a link on `page` opens. */
 const roundTrip = (page: string) =>
@@ -48,5 +48,42 @@ describe("premiumBack", () => {
     ]) {
       assert.equal(premiumBack(from), "/");
     }
+  });
+});
+
+describe("siteBack", () => {
+  const site = "https://www.example.com";
+
+  it("is the website's page the link was on, query and all", () => {
+    assert.equal(
+      siteBack(`${site}/wordbook?topic=food&open=word.dog`, site),
+      `${site}/wordbook?topic=food&open=word.dog`,
+    );
+  });
+
+  it("is null for any address but the website's, so BACK stays in the app", () => {
+    for (const from of [
+      null,
+      undefined,
+      [`${site}/wordbook`, `${site}/account`],
+      "",
+      "/wordbook",
+      "//www.example.com/wordbook",
+      "https://evil.example/",
+      "https://www.example.com.evil.example/",
+      "https://www.example.com@evil.example/",
+      "https://example.com/",
+      "http://www.example.com/",
+      "https://www.example.com:8443/",
+      "javascript:alert(1)//https://www.example.com",
+      "data:text/html,https://www.example.com",
+      "https://",
+    ]) {
+      assert.equal(siteBack(from, site), null, String(from));
+    }
+  });
+
+  it("is null when the website's own address can't be read", () => {
+    assert.equal(siteBack("https://www.example.com/", ""), null);
   });
 });

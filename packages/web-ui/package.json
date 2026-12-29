@@ -15,12 +15,18 @@
   },
   "dependencies": {
     "@fluency-arcade/core": "workspace:*",
+    "better-auth": "^1.7.29",
+    "jszip": "3.10.2",
     "radix-ui": "^1.8.1",
     "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "sql.js": "1.17.0",
     "use-intl": "^4.15.1"
   },
   "devDependencies": {
     "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/sql.js": "1.4.11",
     "eslint-plugin-jsx-a11y": "^6.10.2",
     "zod": "^4.6.7"
   }

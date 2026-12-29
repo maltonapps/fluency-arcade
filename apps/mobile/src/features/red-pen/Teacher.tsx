@@ -8,6 +8,7 @@ import { useReduceMotion } from "@/lib/useReduceMotion";
 import { useSpriteClock } from "@/lib/useSpriteClock";
 
 import pen from "../../../assets/brand/red-pen/pen.png";
+import type { BoardLayout } from "./boardLayout";
 
 /** The web's `penUp`: 480 ms, up with each of his two cheers. */
 const PEN_UP = { ms: 480, ...keyframes([0, 0.25, 0.5, 0.75, 1]) };
@@ -28,16 +29,16 @@ const poseOf = ({
 /** Stik with a red pen as tall as he is, standing on the floor: he cheers at a right answer, lifting it, and winces at a miss. A picture here, not the tap toy he is elsewhere. */
 export function Teacher({
   state,
-  art,
+  layout: { art, stikLeft, stikBottom },
 }: {
   state: Pick<RedPenState, "phase" | "outcome" | "fxKey">;
-  art: number;
+  layout: BoardLayout;
 }) {
   return (
     <View
       aria-hidden
       pointerEvents="none"
-      style={[styles.part, { bottom: 5 * art, left: 0 }]}
+      style={[styles.part, { bottom: stikBottom, left: stikLeft }]}
     >
       {/* Keyed by the outcome so the same reaction twice plays twice. */}
       <StikAndPen key={state.fxKey} pose={poseOf(state)} art={art} />

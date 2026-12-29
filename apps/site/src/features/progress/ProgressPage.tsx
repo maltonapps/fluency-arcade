@@ -1,6 +1,5 @@
 import type { InterfaceLang } from "@fluency-arcade/core/i18n/interfaceLangs";
-import { type ComponentProps, use } from "react";
-import { Link, useSearchParams } from "react-router";
+import { use } from "react";
 import { useTranslations } from "use-intl";
 
 import { BreakdownCards } from "@fluency-arcade/web-ui/features/progress-page/BreakdownCards.tsx";
@@ -12,26 +11,11 @@ import {
   type ProgressView,
 } from "@fluency-arcade/web-ui/features/progress-page/ProgressParts.tsx";
 
-import { COURSE_PARAM, withCourse } from "../account/courseLink";
+import { withCourse } from "../account/courseLink";
 import { type GameApp, practiceUrl, premiumUrl } from "../account/gameApp";
 import { PageFailed } from "../account/PageFailed";
+import { SwitchLink } from "../account/SwitchLink";
 import type { ProgressPageData } from "./progressReads";
-
-/** A window's or a breakdown's link, in the course this page's address names. One component for good: a new one each render would drop the pressed link's focus. */
-function SwitchLink({
-  href,
-  ...props
-}: ComponentProps<"a"> & { href: string }) {
-  const [params] = useSearchParams();
-
-  return (
-    <Link
-      {...props}
-      to={withCourse(href, params.get(COURSE_PARAM))}
-      preventScrollReset
-    />
-  );
-}
 
 /** The figures; the load-failed line in their place. */
 function Figures({ view, reading }: PartProps<"progress">) {
@@ -87,10 +71,13 @@ export function ProgressPage({
   data: { progress, found, rows, ...data },
   lang,
   app,
+  asked,
 }: {
   data: ProgressPageData;
   lang: InterfaceLang;
   app: GameApp;
+  /** The course the page's address names. */
+  asked: string | null;
 }) {
   const view: ProgressView = {
     ...data,
@@ -100,7 +87,7 @@ export function ProgressPage({
       Link: "a",
       SwitchLink,
       practiceHref: (practice) => practiceUrl(app, practice),
-      premiumHref: () => premiumUrl(app),
+      premiumHref: (from) => premiumUrl(app, withCourse(from, asked)),
     },
   };
 

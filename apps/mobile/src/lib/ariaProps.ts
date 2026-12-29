@@ -6,7 +6,9 @@ export const pressedProps = (on: boolean): ViewProps => ({
 });
 
 /** The name of a drawing read out as one (progress steps, a bar), as a phone's screen reader says it. */
-export const imageProps = (label: string): ViewProps => ({
+export const imageProps = (
+  label: string,
+): Pick<ViewProps, "accessible" | "accessibilityLabel"> => ({
   accessible: true,
   accessibilityLabel: label,
 });
