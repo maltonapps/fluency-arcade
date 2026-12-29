@@ -6258,5 +6258,205 @@
     "answer": "rachunek",
     "options": ["rachunek", "śniadanie", "kartkę"],
     "topics": ["food", "town"]
+  },
+  {
+    "id": "gap.one-eye-blue-other-green",
+    "kind": "gap",
+    "tests": "oko.eye",
+    "sentence": "Jedno moje ___ jest niebieskie, a drugie zielone.",
+    "translation": "One of my eyes is blue and the other is green.",
+    "answer": "oko",
+    "options": ["oko", "mleko", "pole"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.nose-mouth-eyes-on-face",
+    "kind": "gap",
+    "tests": "twarz.face",
+    "sentence": "Mam nos, usta i oczy na ___.",
+    "translation": "I have a nose, a mouth and eyes on my face.",
+    "answer": "twarzy",
+    "options": ["twarzy", "nodze", "ścianie"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.whole-body-hurts-after-run",
+    "kind": "gap",
+    "tests": "ciało.body",
+    "sentence": "Po długim biegu całe ___ mnie boli.",
+    "translation": "After a long run my whole body hurts.",
+    "answer": "ciało",
+    "options": ["ciało", "mleko", "zdjęcie"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.doctor-takes-blood-test",
+    "kind": "gap",
+    "tests": "krew.blood",
+    "sentence": "Lekarz pobiera mi ___ do badania.",
+    "translation": "The doctor takes my blood for a test.",
+    "answer": "krew",
+    "options": ["krew", "mapę", "noc"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.warsaw-big-city-shops-cinemas",
+    "kind": "gap",
+    "tests": "miasto.city",
+    "sentence": "Warszawa to duże ___ z wieloma sklepami i kinami.",
+    "translation": "Warsaw is a big city with many shops and cinemas.",
+    "answer": "miasto",
+    "options": ["miasto", "jajko", "okno"],
+    "topics": ["town"]
+  },
+  {
+    "id": "gap.road-leads-straight-station",
+    "kind": "gap",
+    "tests": "droga.road",
+    "sentence": "Ta ___ prowadzi prosto do dworca.",
+    "translation": "This road leads straight to the station.",
+    "answer": "droga",
+    "options": ["droga", "woda", "noc"],
+    "topics": ["town", "travel"]
+  },
+  {
+    "id": "gap.museum-entrance-other-side",
+    "kind": "gap",
+    "tests": "wejście.entrance",
+    "sentence": "___ do muzeum jest z drugiej strony.",
+    "translation": "The entrance to the museum is on the other side.",
+    "answer": "Wejście",
+    "options": ["Wejście", "Mleko", "Ciasto"],
+    "topics": ["town"]
+  },
+  {
+    "id": "gap.school-far-take-bus",
+    "kind": "gap",
+    "tests": "daleko.far",
+    "sentence": "Moja szkoła jest ___ stąd, więc jadę autobusem.",
+    "translation": "My school is far from here, so I go by bus.",
+    "answer": "daleko",
+    "options": ["daleko", "ciepło", "głośno"],
+    "topics": ["town", "travel"]
+  },
+  {
+    "id": "gap.live-close-to-school-walk",
+    "kind": "gap",
+    "tests": "blisko.close",
+    "sentence": "Mieszkam ___ szkoły, więc idę tam pieszo.",
+    "translation": "I live close to school, so I walk there.",
+    "answer": "blisko",
+    "options": ["blisko", "szybko", "pięknie"],
+    "topics": ["town"]
+  },
+  {
+    "id": "gap.tomorrow-drive-to-grandma-car",
+    "kind": "gap",
+    "tests": "jechać.to-drive",
+    "sentence": "Jutro chcę ___ do babci samochodem.",
+    "translation": "Tomorrow I want to drive to my grandmother's.",
+    "answer": "jechać",
+    "options": ["jechać", "jeść", "spać"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.after-work-walk-home",
+    "kind": "gap",
+    "tests": "wracać.to-return",
+    "sentence": "Po pracy lubię ___ do domu pieszo.",
+    "translation": "After work I like to go back home on foot.",
+    "answer": "wracać",
+    "options": ["wracać", "pływać", "spać"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.like-buy-fresh-vegetables-market",
+    "kind": "gap",
+    "tests": "kupować.to-buy",
+    "sentence": "Lubię ___ świeże warzywa na targu.",
+    "translation": "I like to buy fresh vegetables at the market.",
+    "answer": "kupować",
+    "options": ["kupować", "pływać", "spać"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.take-money-from-cash-machine",
+    "kind": "gap",
+    "tests": "pieniądze.money",
+    "sentence": "Muszę wypłacić ___ z bankomatu.",
+    "translation": "I need to withdraw money from the cash machine.",
+    "answer": "pieniądze",
+    "options": ["pieniądze", "okna", "koty"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.rain-take-umbrella",
+    "kind": "gap",
+    "tests": "parasol.umbrella",
+    "sentence": "Pada deszcz, więc biorę ___.",
+    "translation": "It is raining, so I take an umbrella.",
+    "answer": "parasol",
+    "options": ["parasol", "chleb", "stół"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.one-litre-of-milk-shop",
+    "kind": "gap",
+    "tests": "litr.litre",
+    "sentence": "Kupuję jeden ___ mleka w sklepie.",
+    "translation": "I buy one litre of milk at the shop.",
+    "answer": "litr",
+    "options": ["litr", "metr", "dzień"],
+    "topics": ["shopping", "food"]
+  },
+  {
+    "id": "gap.ice-cream-in-freezer",
+    "kind": "gap",
+    "tests": "zamrażarka.freezer",
+    "sentence": "Lody trzymam w ___, żeby się nie rozpuściły.",
+    "translation": "I keep ice cream in the freezer so that it does not melt.",
+    "answer": "zamrażarce",
+    "options": ["zamrażarce", "żarówce", "drabinie"],
+    "topics": ["home", "food"]
+  },
+  {
+    "id": "gap.clean-carpet-need-vacuum",
+    "kind": "gap",
+    "tests": "odkurzacz.vacuum-cleaner",
+    "sentence": "Do czyszczenia dywanu potrzebuję ___.",
+    "translation": "To clean the carpet I need a vacuum cleaner.",
+    "answer": "odkurzacza",
+    "options": ["odkurzacza", "kranu", "materaca"],
+    "topics": ["home"]
+  },
+  {
+    "id": "gap.dark-bulb-burnt-out",
+    "kind": "gap",
+    "tests": "żarówka.light-bulb",
+    "sentence": "W pokoju jest ciemno, bo przepaliła się ___.",
+    "translation": "It is dark in the room because the light bulb has burnt out.",
+    "answer": "żarówka",
+    "options": ["żarówka", "drabina", "miska"],
+    "topics": ["home"]
+  },
+  {
+    "id": "gap.postcard-to-grandma-holiday",
+    "kind": "gap",
+    "tests": "pocztówka.postcard",
+    "sentence": "Z wakacji wysyłam babci ___.",
+    "translation": "From my holiday I send my grandmother a postcard.",
+    "answer": "pocztówkę",
+    "options": ["pocztówkę", "miskę", "drabinę"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.new-exhibition-old-paintings",
+    "kind": "gap",
+    "tests": "wystawa.exhibition",
+    "sentence": "W muzeum jest nowa ___ starych obrazów.",
+    "translation": "At the museum there is a new exhibition of old paintings.",
+    "answer": "wystawa",
+    "options": ["wystawa", "miska", "drabina"],
+    "topics": ["town", "free-time"]
   }
 ]

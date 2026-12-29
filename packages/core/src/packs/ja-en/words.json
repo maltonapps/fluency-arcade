@@ -12521,5 +12521,247 @@
     "tier": 2,
     "topics": ["people"],
     "wordType": "noun"
+  },
+  {
+    "id": "キロ.kilo",
+    "kind": "word",
+    "target": "キロ",
+    "base": ["kilo (1,000 grams)"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "リットル.litre",
+    "kind": "word",
+    "target": "リットル",
+    "base": ["litre"],
+    "tier": 2,
+    "topics": ["shopping", "food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "メートル.metre",
+    "kind": "word",
+    "target": "メートル",
+    "base": ["metre"],
+    "tier": 2,
+    "wordType": "noun"
+  },
+  {
+    "id": "三角形.triangle",
+    "kind": "word",
+    "target": "三角形",
+    "reading": "さんかくけい",
+    "base": ["triangle"],
+    "tier": 2,
+    "wordType": "noun"
+  },
+  {
+    "id": "クリスマス.christmas",
+    "kind": "word",
+    "target": "クリスマス",
+    "base": ["Christmas"],
+    "tier": 2,
+    "topics": ["free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "蛇口.tap",
+    "kind": "word",
+    "target": "蛇口",
+    "reading": "じゃぐち",
+    "base": ["tap (for water)"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "冷凍庫.freezer",
+    "kind": "word",
+    "target": "冷凍庫",
+    "reading": "れいとうこ",
+    "base": ["freezer"],
+    "tier": 2,
+    "topics": ["home", "food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "電球.light-bulb",
+    "kind": "word",
+    "target": "電球",
+    "reading": "でんきゅう",
+    "base": ["light bulb"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "はしご.ladder",
+    "kind": "word",
+    "target": "はしご",
+    "base": ["ladder"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "ロープ.rope",
+    "kind": "word",
+    "target": "ロープ",
+    "base": ["rope"],
+    "tier": 2,
+    "wordType": "noun"
+  },
+  {
+    "id": "ベランダ.balcony",
+    "kind": "word",
+    "target": "ベランダ",
+    "base": ["balcony"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "歯磨き粉.toothpaste",
+    "kind": "word",
+    "target": "歯磨き粉",
+    "reading": "はみがきこ",
+    "base": ["toothpaste"],
+    "tier": 2,
+    "topics": ["home", "body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "ドライヤー.hairdryer",
+    "kind": "word",
+    "target": "ドライヤー",
+    "base": ["hairdryer"],
+    "tier": 2,
+    "topics": ["home", "body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "絵葉書.postcard",
+    "kind": "word",
+    "target": "絵葉書",
+    "reading": "えはがき",
+    "base": ["postcard"],
+    "tier": 2,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "展覧会.exhibition",
+    "kind": "word",
+    "target": "展覧会",
+    "reading": "てんらんかい",
+    "base": ["exhibition"],
+    "tier": 2,
+    "topics": ["free-time", "town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "テント.tent",
+    "kind": "word",
+    "target": "テント",
+    "base": ["tent"],
+    "tier": 2,
+    "topics": ["travel", "nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "キャンプする.to-camp",
+    "kind": "word",
+    "target": "キャンプする",
+    "base": ["to camp"],
+    "tier": 2,
+    "topics": ["travel", "nature"],
+    "wordType": "verb"
+  },
+  {
+    "id": "バイオリン.violin",
+    "kind": "word",
+    "target": "バイオリン",
+    "base": ["violin"],
+    "tier": 2,
+    "topics": ["free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "観光客.tourist",
+    "kind": "word",
+    "target": "観光客",
+    "reading": "かんこうきゃく",
+    "base": ["tourist"],
+    "tier": 2,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "スタジアム.stadium",
+    "kind": "word",
+    "target": "スタジアム",
+    "base": ["stadium"],
+    "tier": 2,
+    "topics": ["town", "free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "遊び場.playground",
+    "kind": "word",
+    "target": "遊び場",
+    "reading": "あそびば",
+    "base": ["playground"],
+    "tier": 2,
+    "topics": ["town", "free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "カーペット.carpet",
+    "kind": "word",
+    "target": "カーペット",
+    "base": ["carpet"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "羊.sheep",
+    "kind": "word",
+    "target": "羊",
+    "reading": "ひつじ",
+    "base": ["sheep"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "蚊.mosquito",
+    "kind": "word",
+    "target": "蚊",
+    "reading": "か",
+    "base": ["mosquito"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "灰色.grey",
+    "kind": "word",
+    "target": "灰色",
+    "reading": "はいいろ",
+    "base": ["grey"],
+    "tier": 2,
+    "wordType": "noun"
+  },
+  {
+    "id": "ピアノ.piano",
+    "kind": "word",
+    "target": "ピアノ",
+    "base": ["piano"],
+    "tier": 2,
+    "topics": ["free-time"],
+    "wordType": "noun"
   }
 ]

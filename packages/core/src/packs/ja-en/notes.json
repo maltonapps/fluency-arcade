@@ -1570,5 +1570,53 @@
   {
     "itemId": "特に.especially",
     "note": "特に picks one thing out: 特に好き is especially like; 特別 is special: 特別な日."
+  },
+  {
+    "itemId": "皆.everyone",
+    "note": "皆 is everyone in a group: 皆で行く. 全部 is all of a thing."
+  },
+  {
+    "itemId": "触る.to-touch",
+    "note": "触る is to touch with your hand; 触れる is to touch lightly, or come into contact."
+  },
+  {
+    "itemId": "細い.thin-slender",
+    "note": "細い is thin for long things like legs or roads; 薄い is thin for flat things."
+  },
+  {
+    "itemId": "凄い.amazing",
+    "note": "凄い is amazing, for good or bad; 素晴らしい is wonderful, always good."
+  },
+  {
+    "itemId": "料金.fee",
+    "note": "料金 is a fee for a service; 値段 is the price of a thing."
+  },
+  {
+    "itemId": "受ける.to-take-an-exam",
+    "note": "受ける is to take an exam or receive: 試験を受ける; 取る is to take, as in 塩を取る."
+  },
+  {
+    "itemId": "実は.actually",
+    "note": "実は introduces a surprise: 実は、結婚します. 本当に is really, truly."
+  },
+  {
+    "itemId": "全く.not-at-all",
+    "note": "全く with a negative is not at all: 全く分かりません. 全部 is all of something."
+  },
+  {
+    "itemId": "途中.on-the-way",
+    "note": "途中 is on the way: 途中で降りる. 中 is inside, or during."
+  },
+  {
+    "itemId": "しばらく.for-a-while",
+    "note": "しばらく is a while: しばらく待つ; 長い間 is a long time."
+  },
+  {
+    "itemId": "ほとんど.almost",
+    "note": "ほとんど is almost all; with a negative it is hardly: ほとんど食べない."
+  },
+  {
+    "itemId": "焼く.to-grill",
+    "note": "焼く is to grill or bake; 炒める is to stir-fry and 揚げる is to deep-fry."
   }
 ]

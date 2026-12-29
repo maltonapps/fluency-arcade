@@ -1072,5 +1072,26 @@
       "What time is breakfast served?"
     ],
     "tier": 2
+  },
+  {
+    "id": "phrase.is-breakfast-included",
+    "kind": "phrase",
+    "target": "Ist das Frühstück inbegriffen?",
+    "base": ["Is breakfast included?", "Is breakfast included in the price?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.can-we-sit-outside",
+    "kind": "phrase",
+    "target": "Können wir draußen sitzen?",
+    "base": ["Can we sit outside?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.ive-lost-my-wallet",
+    "kind": "phrase",
+    "target": "Ich habe mein Portemonnaie verloren.",
+    "base": ["I've lost my wallet.", "I have lost my wallet."],
+    "tier": 2
   }
 ]

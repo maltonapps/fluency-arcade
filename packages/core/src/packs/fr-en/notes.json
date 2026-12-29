@@ -1480,5 +1480,45 @@
   {
     "itemId": "la-promotion.promotion",
     "note": "En promotion means on sale: ce pull est en promotion."
+  },
+  {
+    "itemId": "le-client.customer",
+    "note": "Le client is a customer in a shop or business; le consommateur is a consumer."
+  },
+  {
+    "itemId": "conduire.to-drive",
+    "note": "Conduire is to drive a car; piloter is to fly a plane or drive a racing car."
+  },
+  {
+    "itemId": "le-milieu.middle",
+    "note": "Le milieu is the middle, loosely; le centre is the exact centre of something."
+  },
+  {
+    "itemId": "raconter.to-tell",
+    "note": "Raconter is to tell a story; dire is to say something, and parler is to speak."
+  },
+  {
+    "itemId": "l'occasion.opportunity",
+    "note": "L'occasion is a chance, or a bargain; d'occasion means second-hand."
+  },
+  {
+    "itemId": "la-matière.material",
+    "note": "La matière is material or a school subject; le tissu is cloth."
+  },
+  {
+    "itemId": "le-champ.field",
+    "note": "Le champ is a field of crops or farmland; le pré is a meadow for animals."
+  },
+  {
+    "itemId": "la-droite.right-side",
+    "note": "La droite is the right side; le droit is a right, a legal entitlement."
+  },
+  {
+    "itemId": "le-loyer.rent",
+    "note": "Le loyer is rent you pay each month; louer is to rent, or to rent out."
+  },
+  {
+    "itemId": "l'étudiant.university-student",
+    "note": "L'étudiant studies at university; a school pupil is un élève."
   }
 ]

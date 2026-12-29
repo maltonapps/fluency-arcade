@@ -11207,5 +11207,226 @@
     "tier": 3,
     "topics": ["travel"],
     "wordType": "noun"
+  },
+  {
+    "id": "litr.litre",
+    "kind": "word",
+    "target": "litr",
+    "base": ["litre"],
+    "tier": 2,
+    "topics": ["shopping", "food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "metr.metre",
+    "kind": "word",
+    "target": "metr",
+    "base": ["metre"],
+    "tier": 2,
+    "wordType": "noun"
+  },
+  {
+    "id": "trójkąt.triangle",
+    "kind": "word",
+    "target": "trójkąt",
+    "base": ["triangle"],
+    "tier": 2,
+    "wordType": "noun"
+  },
+  {
+    "id": "dziś-wieczorem.tonight",
+    "kind": "word",
+    "target": "dziś wieczorem",
+    "base": ["tonight", "this evening"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "kran.tap",
+    "kind": "word",
+    "target": "kran",
+    "base": ["tap (for water)"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "zamrażarka.freezer",
+    "kind": "word",
+    "target": "zamrażarka",
+    "base": ["freezer"],
+    "tier": 2,
+    "topics": ["home", "food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "odkurzacz.vacuum-cleaner",
+    "kind": "word",
+    "target": "odkurzacz",
+    "base": ["vacuum cleaner"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "zmywarka.dishwasher",
+    "kind": "word",
+    "target": "zmywarka",
+    "base": ["dishwasher (machine)"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "żarówka.light-bulb",
+    "kind": "word",
+    "target": "żarówka",
+    "base": ["light bulb"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "drabina.ladder",
+    "kind": "word",
+    "target": "drabina",
+    "base": ["ladder"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "materac.mattress",
+    "kind": "word",
+    "target": "materac",
+    "base": ["mattress"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "balkon.balcony",
+    "kind": "word",
+    "target": "balkon",
+    "base": ["balcony"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "pasta-do-zębów.toothpaste",
+    "kind": "word",
+    "target": "pasta do zębów",
+    "base": ["toothpaste"],
+    "tier": 2,
+    "topics": ["home", "body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "miska.bowl",
+    "kind": "word",
+    "target": "miska",
+    "base": ["bowl"],
+    "tier": 2,
+    "topics": ["home", "food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "pocztówka.postcard",
+    "kind": "word",
+    "target": "pocztówka",
+    "base": ["postcard"],
+    "tier": 2,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "wystawa.exhibition",
+    "kind": "word",
+    "target": "wystawa",
+    "base": ["exhibition"],
+    "tier": 2,
+    "topics": ["free-time", "town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "namiot.tent",
+    "kind": "word",
+    "target": "namiot",
+    "base": ["tent"],
+    "tier": 2,
+    "topics": ["travel", "nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "skrzypce.violin",
+    "kind": "word",
+    "target": "skrzypce",
+    "base": ["violin"],
+    "tier": 2,
+    "topics": ["free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "stadion.stadium",
+    "kind": "word",
+    "target": "stadion",
+    "base": ["stadium"],
+    "tier": 2,
+    "topics": ["town", "free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "turysta.tourist",
+    "kind": "word",
+    "target": "turysta",
+    "base": ["tourist"],
+    "tier": 2,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "królik.rabbit",
+    "kind": "word",
+    "target": "królik",
+    "base": ["rabbit"],
+    "tier": 1,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "owca.sheep",
+    "kind": "word",
+    "target": "owca",
+    "base": ["sheep"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "słoń.elephant",
+    "kind": "word",
+    "target": "słoń",
+    "base": ["elephant"],
+    "tier": 1,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "szary.grey",
+    "kind": "word",
+    "target": "szary",
+    "base": ["grey"],
+    "tier": 2,
+    "wordType": "adjective"
+  },
+  {
+    "id": "moneta.coin",
+    "kind": "word",
+    "target": "moneta",
+    "base": ["coin"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "noun"
   }
 ]

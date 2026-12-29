@@ -733,5 +733,26 @@
       "What time is breakfast?"
     ],
     "tier": 2
+  },
+  {
+    "id": "phrase.is-breakfast-included",
+    "kind": "phrase",
+    "target": "아침 식사가 포함되어 있나요?",
+    "base": ["Is breakfast included?", "Is breakfast included in the price?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.can-we-sit-outside",
+    "kind": "phrase",
+    "target": "밖에 앉아도 돼요?",
+    "base": ["Can we sit outside?", "May we sit outside?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.ive-lost-my-wallet",
+    "kind": "phrase",
+    "target": "지갑을 잃어버렸어요.",
+    "base": ["I've lost my wallet.", "I have lost my wallet."],
+    "tier": 2
   }
 ]
