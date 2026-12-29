@@ -277,3 +277,38 @@ for (const course of ["de-en", "pl-en", "ja-en", "zh-en"]) {
     }
   });
 }
+
+test("the daily opens in a browser with no speech voices, and nothing moves when they come late", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    const speech = window.speechSynthesis;
+    const late = speech.getVoices();
+
+    Object.assign(speech, { getVoices: () => [] });
+    window.addEventListener("voices-come", () => {
+      Object.assign(speech, { getVoices: () => late });
+      speech.dispatchEvent(new Event("voiceschanged"));
+    });
+  });
+  await pickCourse(page, PACK);
+  await page.goto("/daily");
+
+  const startQuiz = page.getByText(en.daily.learn.startQuiz);
+  const places = () =>
+    page
+      .locator("div[lang] div[lang]")
+      .evaluateAll((all) =>
+        all.map((el) => el.getBoundingClientRect().toJSON() as unknown),
+      );
+
+  await expect(startQuiz).toBeVisible();
+  await expect(button(page, en.daily.learn.playAll)).toBeHidden();
+  await page.evaluate(() => document.fonts.ready);
+
+  const before = [await places(), await startQuiz.boundingBox()];
+
+  await page.evaluate(() => window.dispatchEvent(new Event("voices-come")));
+  await expect(button(page, en.daily.learn.playAll)).toBeVisible();
+  expect([await places(), await startQuiz.boundingBox()]).toEqual(before);
+});

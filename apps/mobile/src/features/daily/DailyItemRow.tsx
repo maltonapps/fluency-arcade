@@ -10,6 +10,7 @@ import { useTranslations } from "use-intl";
 
 import { LangText } from "@/components/LangText";
 import { SayButton } from "@/features/sound/SayButton";
+import { VoicePlace } from "@/features/sound/VoicePlace";
 import { LEAST_FONT } from "@/lib/fitStep";
 import { useWide } from "@/lib/WideScreen";
 import { colors, fonts } from "@/theme/theme";
@@ -24,14 +25,16 @@ export function DailyItemRow({
   item,
   pack,
   saying,
+  canSay,
   onSay,
   last,
 }: {
   item: DailyItem;
   pack: PackShell;
   saying: boolean;
-  /** Says the item; absent when no voice on the device speaks the language. */
-  onSay?: () => void;
+  /** Whether a voice on the device speaks the language. */
+  canSay: boolean;
+  onSay: () => void;
   /** The panel's last row: no rule under it. */
   last: boolean;
 }) {
@@ -55,7 +58,9 @@ export function DailyItemRow({
         last && styles.last,
       ]}
     >
-      {onSay && <SayButton text={item.target} saying={saying} onSay={onSay} />}
+      <VoicePlace canSay={canSay}>
+        <SayButton text={item.target} saying={saying} onSay={onSay} />
+      </VoicePlace>
       <View style={styles.words}>
         <LangText
           t={targetText(target, item)}

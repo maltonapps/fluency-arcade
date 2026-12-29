@@ -16,6 +16,9 @@ async function readVoices(): Promise<DeviceVoice[]> {
 /** The device's own Apple or Google voices, asked once as the app opens. */
 const voices = readVoices();
 
+/** The device's voices are known before anything that needs one shows; a browser's may come later. */
+export const VOICES_COME_LATE = false;
+
 /** The device's voices; suspends until they are known. */
 export function useDeviceVoices(): readonly DeviceVoice[] {
   return use(voices);

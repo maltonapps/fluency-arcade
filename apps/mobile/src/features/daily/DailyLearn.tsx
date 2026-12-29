@@ -13,6 +13,7 @@ import { useTranslations } from "use-intl";
 import { PixelButton } from "@/components/ui/PixelButton";
 import { WideScroll } from "@/components/WideScroll";
 import { Speaker } from "@/features/sound/Speaker";
+import { VoicePlace } from "@/features/sound/VoicePlace";
 import { PlayMark } from "@/features/story/StoryGlyphs";
 import { groupProps } from "@/lib/ariaProps";
 import { useWide } from "@/lib/WideScreen";
@@ -56,6 +57,12 @@ export function DailyLearn({
     pack.meta.target,
   );
 
+  const playAll = (
+    <VoicePlace canSay={canSay}>
+      <PlayAll onPress={sayAll} />
+    </VoicePlace>
+  );
+
   return (
     <DailyFrame onBack={onBack} streak={streak}>
       <Page>
@@ -69,9 +76,9 @@ export function DailyLearn({
             {t("daily.learn.title", { n: items.length })}
           </Text>
           <DailyCounts items={items} day={day} />
-          {wide && canSay && <PlayAll onPress={sayAll} />}
+          {wide && playAll}
         </View>
-        {!wide && canSay && <PlayAll onPress={sayAll} />}
+        {!wide && playAll}
         <View
           {...groupProps(t("daily.learn.listAria"))}
           style={[
@@ -91,7 +98,8 @@ export function DailyLearn({
               item={item}
               pack={pack}
               saying={saying === item.id}
-              onSay={canSay ? () => sayOne(item.id) : undefined}
+              canSay={canSay}
+              onSay={() => sayOne(item.id)}
               last={i === items.length - 1}
             />
           ))}
