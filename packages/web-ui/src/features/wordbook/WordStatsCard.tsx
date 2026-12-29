@@ -8,23 +8,16 @@ import {
 import { readChosen } from "@fluency-arcade/core/features/wordbook/speedParams";
 import { gameWayText } from "@fluency-arcade/core/features/wordbook/wayText";
 import type { Item, PackShell } from "@fluency-arcade/core/packs/types";
-import { useTranslations } from "next-intl";
 
-import {
-  LaneChart,
-  type LaneSeries,
-} from "@fluency-arcade/web-ui/features/wordbook/LaneChart.tsx";
-import {
-  PlayerDay,
-  type ServerDay,
-} from "@fluency-arcade/web-ui/features/wordbook/PlayerDay.tsx";
-import { StatsKey } from "@fluency-arcade/web-ui/features/wordbook/StatsKey.tsx";
+import type { Translator } from "../../i18n/translator.ts";
+import { LaneChart, type LaneSeries } from "./LaneChart.tsx";
+import { PlayerDay, type ServerDay } from "./PlayerDay.tsx";
+import { StatsKey } from "./StatsKey.tsx";
+import { WordStatsFrame, WordStatsHead } from "./WordStatsParts.tsx";
+import type { WordPageStats, WordStatsSite } from "./wordStatsSite.ts";
+import { CompareChips, RangeSwitch } from "./WordStatsSwitches.tsx";
 
-import type { WordStatsData } from "./server/data/wordStatsPage";
-import { WordStatsFrame, WordStatsHead } from "./WordStatsParts";
-import { CompareChips, RangeSwitch } from "./WordStatsSwitches";
-
-import s from "@fluency-arcade/web-ui/features/wordbook/wordStatsPage.module.css";
+import s from "./wordStatsPage.module.css";
 
 /**
  * A word stats page's card (round 72 v2, B · Speed lanes): the word and its
@@ -33,6 +26,7 @@ import s from "@fluency-arcade/web-ui/features/wordbook/wordStatsPage.module.css
  * chart, then the key.
  */
 export function WordStatsCard({
+  site,
   pack,
   item,
   stats,
@@ -40,16 +34,17 @@ export function WordStatsCard({
   games: named,
   list,
 }: {
+  site: WordStatsSite;
   pack: PackShell;
   item: Item;
-  stats: WordStatsData;
+  stats: WordPageStats;
   range: SpeedRange;
   /** The URL's `?games=`. */
   games: string | string[] | undefined;
   /** The Wordbook list the page was opened from (`readList`), which its links keep. */
   list: string;
 }) {
-  const t = useTranslations();
+  const { t } = site;
   const itemId = item.id;
   const { slots, games } = wordSpeed(stats.rounds, range, stats.at);
   const keys = games.map(gameKey);
@@ -64,12 +59,17 @@ export function WordStatsCard({
 
   return (
     <WordStatsFrame
-      head={<WordStatsHead pack={pack} item={item} stats={stats} />}
+      head={<WordStatsHead t={t} pack={pack} item={item} stats={stats} />}
     >
       <div className={s.controls}>
-        <RangeSwitch range={range} place={{ itemId, chosen, keys, list }} />
+        <RangeSwitch
+          t={t}
+          range={range}
+          place={{ Link: site.SwitchLink, itemId, chosen, keys, list }}
+        />
         {/* One game keeps its one chip, the chart line's key, so the row is always there. */}
         <CompareChips
+          site={site}
           itemId={itemId}
           range={range}
           chosen={chosen}
@@ -92,7 +92,7 @@ export function WordStatsCard({
       </section>
       <section className={s.section}>
         <h3 className={s.sectionHead}>{t("wordbook.card.byGame")}</h3>
-        <GameLanes rows={rows} from={from} />
+        <GameLanes t={t} rows={rows} from={from} />
       </section>
       <StatsKey />
     </WordStatsFrame>
@@ -101,14 +101,14 @@ export function WordStatsCard({
 
 /** BY GAME: one row per game and direction, its count, its own chart and its typical speed. */
 function GameLanes({
+  t,
   rows,
   from,
 }: {
+  t: Translator;
   rows: (SpeedGame & LaneSeries & { key: string })[];
   from: ServerDay;
 }) {
-  const t = useTranslations();
-
   return (
     <ul className={s.games}>
       {rows.map((g) => (
