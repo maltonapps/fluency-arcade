@@ -1,3 +1,4 @@
+import { nextTile } from "@fluency-arcade/core/game/minigames/sentence-building/nextTile";
 import { builtSentence } from "@fluency-arcade/core/game/minigames/sentence-building/sentenceBuildingRounds";
 import type { Round } from "@fluency-arcade/core/game/types";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
@@ -35,9 +36,8 @@ export function useSentenceTiles(
     }
 
     const next = [...placed, i];
-    const free = [...tiles.keys()].filter((j) => !next.includes(j));
 
-    move(next, free.find((j) => j > i) ?? free[0]);
+    move(next, nextTile(tiles.length, next, i));
   };
   const takeBack = (i: number) => {
     if (live) {

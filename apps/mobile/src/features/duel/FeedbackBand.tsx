@@ -34,9 +34,12 @@ export function FeedbackBand({
   state,
   pack,
   cover,
+  under = false,
 }: {
   state: DuelState;
   pack: PackShell;
+  /** Takes its own room under the board's tiles, not over them (Matching pairs on a desktop). */
+  under?: boolean;
   /** The size of the answer row the band covers whole, its label over a word that may be a whole sentence (Red pen). */
   cover?: { width: number; height: number };
 }) {
@@ -65,10 +68,15 @@ export function FeedbackBand({
       key={`${state.phase}-${state.fxKey}`}
       color={TONE[band.tone]}
       cover={cover}
+      under={under}
     >
       <Text
         allowFontScaling={!cover}
-        style={[styles.label, board?.bandLabel, cover && styles.coverLabel]}
+        style={[
+          styles.label,
+          board?.bandLabel,
+          cover && { lineHeight: (board?.cover ?? COVER).label },
+        ]}
       >
         {band.label}
       </Text>
@@ -90,7 +98,8 @@ function CoverWord({
   t: ComponentProps<typeof LangText>["t"];
   cover: { width: number; height: number };
 }) {
-  const font = coverFont(t.text, cover);
+  const board = useBoardStyles();
+  const font = coverFont(t.text, cover, board?.cover);
 
   return (
     <LangText
@@ -108,14 +117,17 @@ const BAND_IN = { ms: 160, ...keyframes([0, 1], 2) };
 function SlideIn({
   color,
   cover,
+  under,
   children,
 }: {
   color: string;
   cover: { height: number } | undefined;
+  under: boolean;
   children: ReactNode;
 }) {
   const still = useReduceMotion();
   const board = useBoardStyles();
+  const { gap, padX, padY } = board?.cover ?? COVER;
   // Its own height once laid out; the band's least until then.
   const [height, setHeight] = useState(cover?.height ?? styles.band.minHeight);
   const clock = useSpriteClock({
@@ -138,7 +150,11 @@ function SlideIn({
       style={[
         styles.band,
         board?.band,
-        cover && styles.cover,
+        under && styles.under,
+        cover && [
+          styles.cover,
+          { rowGap: gap, paddingHorizontal: padX, paddingVertical: padY },
+        ],
         { backgroundColor: color },
         { transform: [{ translateY }] },
       ]}
@@ -171,15 +187,12 @@ const styles = StyleSheet.create({
     ...BAND.label,
     color: colors.ink,
   },
+  under: { position: "relative", alignSelf: "stretch" },
   cover: {
     top: 0,
     flexDirection: "column",
     flexWrap: "nowrap",
-    rowGap: COVER.gap,
-    paddingHorizontal: COVER.padX,
-    paddingVertical: COVER.padY,
     borderTopWidth: 0,
   },
-  coverLabel: { lineHeight: COVER.label },
   coverWord: { color: colors.ink, textAlign: "center" },
 });

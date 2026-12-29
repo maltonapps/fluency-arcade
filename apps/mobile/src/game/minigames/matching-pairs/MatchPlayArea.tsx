@@ -12,7 +12,7 @@ import type {
   LangText as LangTextValue,
   MatchBoard,
 } from "@fluency-arcade/core/game/types";
-import { useState } from "react";
+import { type ComponentRef, useRef, useState } from "react";
 import {
   Animated,
   Pressable,
@@ -23,29 +23,41 @@ import {
 import { useTranslations } from "use-intl";
 
 import { LangText } from "@/components/LangText";
+import { EDGE_FUSE } from "@/features/duel/boardStyles";
 import { FeedbackBand } from "@/features/duel/FeedbackBand";
 import { FuseBar } from "@/features/duel/FuseBar";
 import type { PlayAreaProps } from "@/game/controlsProps";
+import { groupProps, pressedProps } from "@/lib/ariaProps";
 import { keyframes } from "@/lib/pixelSteps";
+import { useArrowFocus } from "@/lib/useArrowFocus";
+import { useKey } from "@/lib/useKey";
 import { useNarrow } from "@/lib/useNarrow";
 import { useReduceMotion } from "@/lib/useReduceMotion";
 import { useSpriteClock } from "@/lib/useSpriteClock";
-import { BORDER, colors, pixelShadow } from "@/theme/theme";
+import { useWide } from "@/lib/WideScreen";
+import { BORDER, colors, pixelShadow, wideShadow } from "@/theme/theme";
 
 import {
   COLUMNS,
   GAP,
   LINE,
+  narrowTile,
   PAD,
   SIDES,
   TEXT,
   TILE_READING,
   tileFont,
+  WIDE,
+  wideColumns,
+  wideTile,
 } from "./tileType";
+import { useTileFocus } from "./useTileFocus";
 
 /**
  * Matching pairs' board: one fuse over the tiles, paired by two taps in either
  * order. A pair's result shows on its tiles; the band only when the board ends.
+ * On a desktop it is the website's: the arrows move between the tiles, and
+ * Escape lets go of the one picked.
  */
 export function MatchPlayArea({
   state,
@@ -54,26 +66,116 @@ export function MatchPlayArea({
   onSubmit,
 }: PlayAreaProps) {
   const t = useTranslations();
-  const { round, phase, outcome, animating } = state;
+  const { board } = state.round;
+  const { grid, columns, selectedId, tileOf, pick } = useMatchTiles(
+    state,
+    onSubmit,
+  );
+  const wide = useWide();
   const still = useReduceMotion();
-  const board = round.board;
-  // The tile picked first, kept while its board is on: a new board has new tiles.
-  const [picked, setPicked] = useState<
-    (PickedTile & { tiles: MatchBoard["tiles"] }) | null
-  >(null);
 
   if (!board) {
     return null;
   }
 
-  const selected = picked?.tiles === board.tiles ? picked : null;
-  const selectedId = selected && tileId(selected.itemId, selected.side);
+  const rows = Array.from(
+    { length: Math.ceil(board.tiles.length / columns) },
+    (_, row) => board.tiles.slice(row * columns, (row + 1) * columns),
+  );
+
+  return (
+    <View style={[styles.area, wide && styles.wideArea]}>
+      <FuseBar lit={fuseLit} style={wide && EDGE_FUSE} />
+      <View
+        ref={grid}
+        {...groupProps(t("matchBoardLabel"))}
+        style={[styles.grid, wide && styles.wideGrid]}
+      >
+        {/* Index keys: a board's rows are fixed while it is shown. */}
+        {rows.map((tiles, row) => (
+          <View key={row} style={[styles.row, wide && styles.wideRow]}>
+            {tiles.map(({ itemId, side }) => {
+              const { state: tile, text } = tileOf(itemId, side);
+              const id = tileId(itemId, side);
+
+              return tile === "gone" || !text ? (
+                <View
+                  key={id}
+                  style={[styles.tile, styles.gone, wide && styles.wideGone]}
+                />
+              ) : (
+                <MatchTile
+                  key={id}
+                  text={text}
+                  state={tile}
+                  selected={selectedId === id}
+                  pickable={state.phase === "playing" && tile === "free"}
+                  still={still}
+                  onPick={() => pick(itemId, side)}
+                />
+              );
+            })}
+            {/* A practice board's short last row keeps its tiles the others' width on a desktop. */}
+            {wide &&
+              Array.from({ length: columns - tiles.length }, (_, i) => (
+                <View key={i} style={styles.tileSlot} />
+              ))}
+          </View>
+        ))}
+      </View>
+      <FeedbackBand state={state} pack={pack} under={wide !== null} />
+    </View>
+  );
+}
+
+/** The board's picking: the tile picked first, by a press or by key on a desktop, and what a second one makes of it. */
+function useMatchTiles(
+  state: PlayAreaProps["state"],
+  onSubmit: PlayAreaProps["onSubmit"],
+) {
+  const { round, phase, outcome, animating } = state;
+  const board = round.board;
+  // The tile picked first, kept while its board is on: a new board has new tiles.
+  const [picked, setPicked] = useState<
+    (PickedTile & { tiles: MatchBoard["tiles"] }) | null
+  >(null);
+  const wide = useWide();
+  const columns = wide ? wideColumns(wide) : COLUMNS;
+  const grid = useRef<ComponentRef<typeof View>>(null);
+  const live = phase === "playing";
+  const selected = picked && picked.tiles === board?.tiles ? picked : null;
+
+  useArrowFocus(grid);
+  useTileFocus(grid, {
+    live: live && wide !== null,
+    tiles: board?.tiles,
+    animating,
+    columns,
+  });
+  // Before BACK's own Escape.
+  useKey(
+    "Escape",
+    () => setPicked(null),
+    live && wide !== null && selected !== null,
+    true,
+  );
+
   const pairOf = (itemId: string) =>
-    board.pairs.find((p) => p.itemId === itemId);
-  const stateOf = (itemId: string, side: TileSide) =>
-    tileState(board, animating, outcome?.reason === "timeout", itemId, side);
+    board?.pairs.find((p) => p.itemId === itemId);
+  /** How a tile stands, and its words; none once its pair is gone. */
+  const tileOf = (itemId: string, side: TileSide) => ({
+    state: board
+      ? tileState(board, animating, outcome?.reason === "timeout", itemId, side)
+      : "gone",
+    text: pairOf(itemId)?.[side],
+  });
 
   const pick = (itemId: string, side: TileSide) => {
+    // A desktop's tile keeps the focus while it can't be picked.
+    if (!board || !live || tileOf(itemId, side).state !== "free") {
+      return;
+    }
+
     const result = pickTile(selected, itemId, side);
 
     if (result.kind === "pick") {
@@ -91,43 +193,13 @@ export function MatchPlayArea({
     }
   };
 
-  const rows = Array.from(
-    { length: Math.ceil(board.tiles.length / COLUMNS) },
-    (_, row) => board.tiles.slice(row * COLUMNS, (row + 1) * COLUMNS),
-  );
-
-  return (
-    <View style={styles.area}>
-      <FuseBar lit={fuseLit} />
-      <View accessibilityLabel={t("matchBoardLabel")} style={styles.grid}>
-        {/* Index keys: a board's rows are fixed while it is shown. */}
-        {rows.map((tiles, row) => (
-          <View key={row} style={styles.row}>
-            {tiles.map(({ itemId, side }) => {
-              const tile = stateOf(itemId, side);
-              const text = pairOf(itemId)?.[side];
-              const id = tileId(itemId, side);
-
-              return tile === "gone" || !text ? (
-                <View key={id} style={[styles.tile, styles.gone]} />
-              ) : (
-                <MatchTile
-                  key={id}
-                  text={text}
-                  state={tile}
-                  selected={selectedId === id}
-                  pickable={phase === "playing" && tile === "free"}
-                  still={still}
-                  onPick={() => pick(itemId, side)}
-                />
-              );
-            })}
-          </View>
-        ))}
-      </View>
-      <FeedbackBand state={state} pack={pack} />
-    </View>
-  );
+  return {
+    grid,
+    columns,
+    selectedId: selected && tileId(selected.itemId, selected.side),
+    tileOf,
+    pick,
+  };
 }
 
 const MARK: Partial<Record<TileState, ViewStyle>> = {
@@ -190,7 +262,12 @@ function MatchTile({
     transform: [right ? { scale: value } : { translateX: value }],
   };
   const narrow = useNarrow();
-  const font = narrow && tileFont(text, narrow);
+  const wide = useWide();
+  const room = wide ? wideTile(wide) : narrow && narrowTile(narrow);
+  const font = room && tileFont(text, room);
+  const line = wide ? WIDE.line : LINE;
+  // A disabled button drops the focus: a desktop's tiles are until the board is over.
+  const disabled = wide ? state === "dead" : !pickable;
   // One line for a lone word, so a long one shrinks to fit rather than breaking in two.
   const lines = (text.text.includes(" ") ? 2 : 1) + (text.reading ? 1 : 0);
 
@@ -198,11 +275,19 @@ function MatchTile({
     <Animated.View style={[styles.tileSlot, moving]}>
       <Pressable
         accessibilityRole="button"
-        aria-selected={selected}
-        aria-disabled={!pickable}
-        disabled={!pickable}
+        {...pressedProps(selected)}
+        aria-disabled={disabled}
+        disabled={disabled}
         onPress={onPick}
-        style={[styles.tile, selected && styles.selected, MARK[state]]}
+        style={({ hovered }) => [
+          styles.tile,
+          wide && styles.wideTile,
+          wide && hovered && pickable && styles.wideHover,
+          selected && styles.selected,
+          wide && selected && [styles.wideSelected, still && styles.unmoved],
+          MARK[state],
+          wide && state === "dead" && styles.flat,
+        ]}
       >
         <LangText
           t={text}
@@ -214,7 +299,7 @@ function MatchTile({
             styles.text,
             font !== null && [
               styles.webText,
-              { fontSize: font, lineHeight: font * LINE },
+              { fontSize: font, lineHeight: font * line },
             ],
             state === "dead" && styles.deadText,
           ]}
@@ -235,6 +320,16 @@ const styles = StyleSheet.create({
   },
   grid: { flex: 1, alignSelf: "stretch", gap: GAP },
   row: { flex: 1, flexDirection: "row", gap: GAP },
+  // The website's desktop board: its fuse along the top edge, then the tiles, clear of their shadows.
+  wideArea: { gap: 0, paddingHorizontal: 0, paddingBottom: 0 },
+  wideGrid: {
+    gap: WIDE.gap,
+    paddingTop: WIDE.area.top,
+    paddingRight: WIDE.area.right,
+    paddingBottom: WIDE.area.bottom,
+    paddingLeft: WIDE.area.left,
+  },
+  wideRow: { gap: WIDE.gap },
   tileSlot: { flex: 1 },
   tile: {
     flex: 1,
@@ -251,6 +346,18 @@ const styles = StyleSheet.create({
     backgroundColor: colors.accent,
     boxShadow: pixelShadow(6, colors.ink),
     transform: [{ translateX: -2 }, { translateY: -2 }],
+  },
+  wideTile: { paddingHorizontal: WIDE.padX, paddingVertical: WIDE.padY },
+  wideHover: { backgroundColor: colors.strip },
+  wideSelected: wideShadow(6, colors.ink),
+  unmoved: { transform: [] },
+  // A browser keeps a shadow that is only left undefined.
+  flat: { boxShadow: "none" },
+  // Its edge takes no room of its own, so its row's tiles keep their width.
+  wideGone: {
+    paddingHorizontal: 0,
+    borderWidth: 0,
+    boxShadow: `inset 0 0 0 ${String(BORDER)}px ${colors.strip}`,
   },
   // A pair that has left the board keeps its tiles' room.
   gone: {

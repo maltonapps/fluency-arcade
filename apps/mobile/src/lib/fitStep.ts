@@ -4,7 +4,7 @@ import { letterEms } from "./ems.ts";
 import { widestPart } from "./pickFont.ts";
 
 /** The steps a prompt and a row of options shrink by, as the website's (`useFitText.ts`), and a feedback band's word. */
-const FIT_STEPS = [1, 0.85, 0.72, 0.6, 0.5] as const;
+export const FIT_STEPS = [1, 0.85, 0.72, 0.6, 0.5] as const;
 
 export const BAND_STEPS = [1, 0.85, 0.72, 0.6] as const;
 
