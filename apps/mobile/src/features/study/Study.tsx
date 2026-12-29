@@ -13,6 +13,7 @@ import { useTranslations } from "use-intl";
 import { Screen } from "@/components/Screen";
 import { unanswered } from "@/features/account/readLimit";
 import { useScreenSize } from "@/lib/useScreenSize";
+import { useWide } from "@/lib/WideScreen";
 import { TABLET_WIDTH } from "@/theme/theme";
 
 import { BoardScreen } from "./BoardScreen";
@@ -78,12 +79,22 @@ export function Study({
   );
 }
 
+/** From these widths a browser's panel is beside the board, as the website's: in any window, and in a landscape one. */
+const DESKTOP_WIDTH = 1200;
+const BESIDE_WIDTH = 900;
+
 /** The screen's layout: a tablet's (YOUR SESSION a panel) and, in landscape, the panel beside the board. */
 function useLayout() {
   const { width, height } = useScreenSize();
+  const inBrowser = useWide() !== null;
   const wide = width >= TABLET_WIDTH;
 
-  return { wide, beside: wide && width > height };
+  return {
+    wide,
+    beside: inBrowser
+      ? width >= DESKTOP_WIDTH || (width >= BESIDE_WIDTH && width > height)
+      : wide && width > height,
+  };
 }
 
 /** The board and a session once the shelf is read (null when it couldn't be): the board's choices outlast a session. */

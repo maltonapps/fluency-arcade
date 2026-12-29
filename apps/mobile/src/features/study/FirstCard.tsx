@@ -10,6 +10,7 @@ import { type ReactNode, useState } from "react";
 import { StyleSheet, View } from "react-native";
 
 import { LangText } from "@/components/LangText";
+import { useWide } from "@/lib/WideScreen";
 import { BORDER, colors, pixelShadow } from "@/theme/theme";
 
 /** The least height the card is drawn in: a long phrase over its meaning, on a narrow phone. */
@@ -39,7 +40,9 @@ export function FirstCard({
   const { direction } = choice;
   const shown = item?.kind === "word" || item?.kind === "phrase";
   const [meaning = ""] = shown ? item.base : [];
+  const wide = useWide() !== null;
   const front = shown && direction !== "toTarget" ? item.target : meaning;
+  const size = wide ? wideFrontSize(front) : frontSize(front);
 
   return (
     <CardRoom panel={panel}>
@@ -48,7 +51,7 @@ export function FirstCard({
           {direction !== "toTarget" && (
             <LangText
               t={targetText(target, item)}
-              style={[styles.front, { fontSize: frontSize(front) }]}
+              style={[styles.front, { fontSize: size }]}
             />
           )}
           {direction !== "toBase" && (
@@ -56,8 +59,8 @@ export function FirstCard({
               t={langText(base, meaning)}
               style={
                 direction === "both"
-                  ? styles.meaning
-                  : [styles.front, { fontSize: frontSize(front) }]
+                  ? [styles.meaning, wide && { fontSize: wideMeaning(size) }]
+                  : [styles.front, { fontSize: size }]
               }
             />
           )}
@@ -80,6 +83,7 @@ export function CardRoom({
   children: ReactNode;
 }) {
   const [room, setRoom] = useState(0);
+  const wide = useWide() !== null;
 
   return (
     <View
@@ -87,7 +91,7 @@ export function CardRoom({
       onLayout={(e) => setRoom(e.nativeEvent.layout.height)}
     >
       {children && (panel || room >= LEAST_ROOM) && (
-        <View style={styles.card}>{children}</View>
+        <View style={[styles.card, wide && styles.wideCard]}>{children}</View>
       )}
     </View>
   );
@@ -96,6 +100,19 @@ export function CardRoom({
 /** The front's text size, smaller for a long one, so no word breaks and a phrase takes two or three lines. */
 const frontSize = ({ length }: string) =>
   length <= 8 ? 40 : length <= 14 ? 30 : 22;
+
+/** A desktop front longer than this is set smaller: it takes several lines. */
+const LONG_FRONT = 20;
+
+/** The website's size for a front in the panel's 300 wide card, held to its longest word, so none breaks. */
+const wideFrontSize = (text: string) =>
+  Math.min(
+    text.length > LONG_FRONT ? 27 : 46,
+    420 / Math.max(1, ...text.split(" ").map((word) => word.length)),
+  );
+
+/** The meaning under a front of `size`, under BOTH. */
+const wideMeaning = (size: number) => Math.max(14, Math.min(20, 0.6 * size));
 
 const styles = StyleSheet.create({
   room: { flex: 1 },
@@ -113,6 +130,7 @@ const styles = StyleSheet.create({
     borderColor: colors.ink,
     boxShadow: pixelShadow(6, colors.line),
   },
+  wideCard: { padding: 8, marginRight: 6 },
   front: { color: colors.ink, textAlign: "center" },
   meaning: { fontSize: 16, color: colors.ink, textAlign: "center" },
 });

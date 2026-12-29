@@ -9,10 +9,13 @@ import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { AreaHeader } from "@/components/AreaHeader";
+import { WideScroll } from "@/components/WideScroll";
+import { useWide } from "@/lib/WideScreen";
 import { colors, fonts } from "@/theme/theme";
 
 import { Flashcard } from "./Flashcard";
 import { SessionEnd } from "./SessionEnd";
+import { useSessionWide } from "./useSessionWide";
 
 /**
  * A flashcard session (board St58APhone, card front, flipped, session
@@ -42,6 +45,7 @@ export function FlashcardSession({
   onBack: () => void;
 }) {
   const t = useTranslations();
+  const wide = useSessionWide();
   const total = cards.length;
   const done = new Set(
     session.ratings.filter((r) => r.rating !== "again").map((r) => r.itemId),
@@ -50,6 +54,16 @@ export function FlashcardSession({
   const itemId = session.queue.at(0);
   const card = cards.find((c) => c.itemId === itemId);
   const item = itemId === undefined ? undefined : findItem(pack, itemId);
+  const end = (
+    <SessionEnd
+      session={session}
+      setName={setName}
+      tomorrow={tomorrow}
+      busy={busy}
+      onMore={onMore}
+      onBack={onBack}
+    />
+  );
 
   return (
     <>
@@ -57,21 +71,19 @@ export function FlashcardSession({
         title={t("study.sessionTitle", { set: setName })}
         strip={colors.player}
         ownRow
+        account={false}
         onBack={onBack}
         backLabel={t("study.backAria")}
         status={item && <CardCount {...count} />}
       />
       {itemId === undefined ? (
-        <ScrollView contentContainerStyle={styles.end}>
-          <SessionEnd
-            session={session}
-            setName={setName}
-            tomorrow={tomorrow}
-            busy={busy}
-            onMore={onMore}
-            onBack={onBack}
-          />
-        </ScrollView>
+        wide ? (
+          <WideScroll wide={wide} style={styles.wideEnd}>
+            {end}
+          </WideScroll>
+        ) : (
+          <ScrollView contentContainerStyle={styles.end}>{end}</ScrollView>
+        )
       ) : (
         <>
           <Steps done={done} total={total} />
@@ -95,11 +107,12 @@ export function FlashcardSession({
 /** The shown card's number of all, in the top bar. */
 function CardCount({ n, total }: { n: number; total: number }) {
   const t = useTranslations();
+  const wide = useWide() !== null;
 
   return (
     <Text
       accessibilityLabel={t("study.countAria", { n, total })}
-      style={styles.count}
+      style={[styles.count, wide && styles.wideCount]}
     >
       {t("study.count", { n, total })}
     </Text>
@@ -109,15 +122,18 @@ function CardCount({ n, total }: { n: number; total: number }) {
 /** The progress steps: one per card, done ones teal, the shown one gold. */
 function Steps({ done, total }: { done: number; total: number }) {
   const t = useTranslations();
+  const framed = useWide() !== null;
+  const wide = useSessionWide() !== null;
 
   return (
     <View
       accessible
+      accessibilityRole="image"
       accessibilityLabel={t("study.stepsAria", {
         n: Math.min(done + 1, total),
         total,
       })}
-      style={styles.steps}
+      style={[styles.steps, framed && styles.framedSteps]}
     >
       {/* Index keys: the steps are fixed while shown. */}
       {Array.from({ length: total }, (_, i) => (
@@ -125,6 +141,7 @@ function Steps({ done, total }: { done: number; total: number }) {
           key={i}
           style={[
             styles.step,
+            wide && styles.wideStep,
             i < done && styles.stepDone,
             i === done && styles.stepNow,
           ]}
@@ -141,9 +158,14 @@ const styles = StyleSheet.create({
     letterSpacing: 2,
     color: colors.board,
   },
+  wideCount: { fontSize: 21 },
   steps: { flexDirection: "row", gap: 4, marginTop: 16, marginBottom: 20 },
+  // The page keeps its own space round them.
+  framedSteps: { marginTop: 0, marginBottom: 0 },
   step: { flex: 1, height: 8, backgroundColor: colors.muted },
+  wideStep: { height: 10, backgroundColor: "#4e4670" },
   stepDone: { backgroundColor: colors.player },
   stepNow: { backgroundColor: colors.accent },
+  wideEnd: { alignItems: "center", justifyContent: "center" },
   end: { paddingTop: 20, paddingRight: 8, paddingBottom: 16 },
 });
