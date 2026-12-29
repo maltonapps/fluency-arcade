@@ -65,7 +65,8 @@ export function ChoiceButton({
 }: ChoiceButtonProps) {
   const { height } = useAnswerSizes();
   const wide = useWide();
-  const inBrowser = useNarrow() !== null || wide !== null;
+  const narrow = useNarrow() !== null;
+  const inBrowser = narrow || wide !== null;
   const keyed = wide !== null && keyNumber !== undefined;
 
   useKey(String(keyNumber), onPress, keyed && !disabled);
@@ -83,6 +84,7 @@ export function ChoiceButton({
         wide && styles.wide,
         wide && hovered && !disabled && styles.wideHover,
         style,
+        narrow && !fitted && t.reading != null && styles.withReading,
         barred && styles.barred,
         mark && { backgroundColor: MARK_COLOR[mark] },
         pressed && styles.pressed,
@@ -143,6 +145,8 @@ const styles = StyleSheet.create({
     borderColor: colors.ink,
     boxShadow: pixelShadow(4, colors.ink),
   },
+  // As tall as a word and its reading at full size, so a long one, set smaller, moves nothing.
+  withReading: { minHeight: 74 },
   // The website's desktop look.
   wide: {
     paddingHorizontal: 8,
