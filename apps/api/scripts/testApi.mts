@@ -242,6 +242,8 @@ async function check() {
       ...SETTINGS,
       AUTH_COOKIE_DOMAIN: "localtest.me",
       BETTER_AUTH_TRUSTED_ORIGINS: SHARED_PLAY_URL,
+      // A copy of the site emails nobody off its list (`packages/server/src/email.ts`).
+      LIVE_SITE: "true",
       RESEND_API_KEY: "placeholder",
       RESEND_BASE_URL: STAND_INS_URL,
       SENTRY_DSN,

@@ -1,5 +1,5 @@
 /**
- * Shared by `pnpm db:migrate` (dev, and the Migration test's throwaway branch), the deploy-time
+ * Shared by `pnpm db:migrate` (dev, and in CI the Migration test's throwaway branch and staging's), the deploy-time
  * migration in `pnpm build`, and `pnpm db:migrate:prod`: says which database a run reaches, holds
  * the migration lock, lists the pending migrations and applies them with drizzle-kit (ADR 0014).
  */
@@ -35,19 +35,19 @@ export function hostOf(url: string) {
 export const BAD_URL = "the database URL isn't a valid postgresql:// URL";
 
 /**
- * Which database a run reaches, as its log names it: `pnpm db:migrate` reaches dev or (in CI) the
- * throwaway branch, the production build and `pnpm db:migrate:prod` reach prod.
+ * Which database a run reaches, as its log names it: `pnpm db:migrate` reaches dev or (in CI) a
+ * Neon branch, the production build and `pnpm db:migrate:prod` reach prod.
  */
 export type MigrationLabel =
-  "dev" | "throwaway branch" | "production" | "PRODUCTION";
+  "dev" | "Neon branch" | "production" | "PRODUCTION";
 
 /**
- * Dev and throwaway-branch runs name the host, so a worker can check it reached the dev database;
+ * Dev and Neon-branch runs name the host, so a worker can check it reached the dev database;
  * production runs don't, since on Vercel the host is part of a sensitive env value and the build
  * log would show it redacted.
  */
 const namesHost = (label: MigrationLabel) =>
-  label === "dev" || label === "throwaway branch";
+  label === "dev" || label === "Neon branch";
 
 /** The line a run opens with. */
 export function migratingLine(label: MigrationLabel, host: string) {
@@ -65,7 +65,7 @@ export function pooledHostError(label: MigrationLabel, host: string) {
 
 /**
  * Why `pnpm db:migrate` must not run against `host` from CI, or null when it may. In CI it only
- * reaches this run's throwaway branch (`CI_DB_HOST`), and never prod (`NEON_PROD_HOST`), so a
+ * reaches the Neon branch this run is for (`CI_DB_HOST`), the Migration test's or staging's, and never prod (`NEON_PROD_HOST`), so a
  * mistake in the workflow can't migrate prod from GitHub. Outside CI it always may.
  */
 export function ciRefusal(host: string, env: NodeJS.Dict<string>) {
@@ -77,7 +77,7 @@ export function ciRefusal(host: string, env: NodeJS.Dict<string>) {
     return null;
   }
 
-  return `Refusing to migrate ${host} from CI: it isn't this run's throwaway branch`;
+  return `Refusing to migrate ${host} from CI: it isn't this run's Neon branch`;
 }
 
 /**

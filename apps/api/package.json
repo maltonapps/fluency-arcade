@@ -7,8 +7,8 @@
     "node": "26.x"
   },
   "scripts": {
-    "dev": "wrangler dev --env-file ../web/.env.local --port 8787 --var BETTER_AUTH_URL:http://localhost:8787 LOCAL_API:true",
-    "build": "wrangler deploy --dry-run --minify --outdir dist",
+    "dev": "wrangler dev --name fluency-arcade-api --env-file ../web/.env.local --port 8787 --var BETTER_AUTH_URL:http://localhost:8787 LOCAL_API:true",
+    "build": "wrangler deploy --dry-run --env= --minify --outdir dist",
     "typegen": "wrangler types",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
@@ -22,6 +22,7 @@
   },
   "devDependencies": {
     "@fluency-arcade/core": "workspace:*",
+    "@sentry/cli": "^3.8.0",
     "drizzle-orm": "^0.45.4",
     "wrangler": "^4.177.0"
   }

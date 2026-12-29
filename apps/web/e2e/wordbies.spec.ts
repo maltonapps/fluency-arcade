@@ -1,9 +1,9 @@
-import { WORDBIES } from "@fluency-arcade/core/config/game";
+import { MEANINGS_JOIN, WORDBIES } from "@fluency-arcade/core/config/game";
 import { en } from "@fluency-arcade/core/i18n/en";
 import { withoutClarifier } from "@fluency-arcade/core/lib/matching";
 import { expect, type Locator, type Page } from "@playwright/test";
 
-import { answersTo, targetFor } from "./fixtures/answers";
+import { answersTo, LANGS, targetFor } from "./fixtures/answers";
 import { setChip } from "./fixtures/chips";
 import { fastForwardTo, gameOver, hearts } from "./fixtures/duel";
 import { test } from "./fixtures/guest";
@@ -38,6 +38,20 @@ const anyOf = (texts: readonly string[]) =>
   new RegExp(
     texts.map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|"),
   );
+
+/**
+ * The tag showing an answer to `prompt`: the answer whole, alone or in a list
+ * of several ("a / b"), in the language learned. "y" is in "girl (young
+ * woman)", another Wordbie's prompt.
+ */
+const answerTag = (page: Page, prompt: string) =>
+  scene(page)
+    .locator(`[lang="${LANGS.target}"]`)
+    .filter({
+      hasText: new RegExp(
+        `(^|${MEANINGS_JOIN})(${anyOf(answersTo(prompt)).source})($|${MEANINGS_JOIN}| \\()`,
+      ),
+    });
 
 /** The game's name is the page's heading, with no plate drawn over the top bar (#1346). */
 async function expectNoPlate(page: Page) {
@@ -145,7 +159,7 @@ test("Wordbies: letters fill in from half the walk, a knockout then scores 0, an
   // The next one reaches Stik: a heart breaks and its answer shows on its tag, then goes.
   const next = walkers(page).first();
   // Its tag shows the round's answer, which may be any word the meaning accepts (a synonym), not only the first.
-  const missed = scene(page).getByText(anyOf(answersTo(await promptOf(next))));
+  const missed = answerTag(page, await promptOf(next));
 
   // Up to the heart breaking, which comes with the miss tag: fast-forwarding a second at a time to the tag itself can step over its 1.5 s.
   await fastForwardTo(page, hearts(page, WORDBIES.hearts - 1));
@@ -178,7 +192,7 @@ test("Wordbies on HARD: no letters ever, so a late knockout scores 1, and one th
 
   // The next one reaches Stik: a heart breaks and its answer shows on its red tag.
   const next = walkers(page).first();
-  const missed = scene(page).getByText(anyOf(answersTo(await promptOf(next))));
+  const missed = answerTag(page, await promptOf(next));
 
   await fastForwardTo(page, hearts(page, WORDBIES.hearts - 1));
   await expect(missed).toBeVisible();
