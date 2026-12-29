@@ -15,7 +15,7 @@ import {
 import { listPacks, loadPack } from "@fluency-arcade/core/packs/index";
 import { GAP_MARKER } from "@fluency-arcade/core/packs/types";
 
-import { coverFont, LOW_COVER, WIDE_COVER } from "./coverFont.ts";
+import { coverFont, LOW_COVER, overAnswers, WIDE_COVER } from "./coverFont.ts";
 
 describe("coverFont", () => {
   it("draws a short word full size", () => {
@@ -50,6 +50,27 @@ describe("coverFont", () => {
           const font = coverFont(fullSentence(gap), row, sizes);
 
           assert.ok(font >= 14, `${id}: ${gap.id} at ${String(font)}`);
+        }
+      }
+    }
+  });
+
+  it("keeps every pack's right sentence at 15 or more over Red pen's low desktop row", async () => {
+    // Its row at each step, before it: 52 and 24 more on screen, less its edge.
+    for (const [width, s] of [
+      [552, 1],
+      [1156, 1.65],
+    ]) {
+      const row = { width, height: 52 + 24 / s - 4 };
+
+      for (const sizes of [WIDE_COVER, LOW_COVER]) {
+        for (const { id } of listPacks()) {
+          for (const { sentence, answer } of redPenGaps(await loadPack(id))) {
+            const text = sentence.replace(GAP_MARKER, answer);
+            const font = coverFont(text, row, overAnswers(sizes, row.height));
+
+            assert.ok(font >= 15, `${id}: ${text} at ${String(font)}`);
+          }
         }
       }
     }

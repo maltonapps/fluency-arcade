@@ -13,14 +13,11 @@ import type { WordbookData } from "./wordbookReads";
 export function WordbookPage({
   data: { book, boards, opened },
   app,
-  siteUrl,
   asked,
   account,
 }: {
   data: WordbookData;
   app: GameApp;
-  /** Today's site, which still has the gallery and the word stats pages. */
-  siteUrl: string;
   /** The course the page's address names. */
   asked: string | null;
   /** The player's id. */
@@ -34,7 +31,7 @@ export function WordbookPage({
       <BookView
         // Another course's folded groups and open dialog aren't this one's.
         key={app.packId}
-        site={siteWordbook({ app, siteUrl, asked })}
+        site={siteWordbook({ app, asked })}
         nav={nav}
         pack={pack}
         book={book}

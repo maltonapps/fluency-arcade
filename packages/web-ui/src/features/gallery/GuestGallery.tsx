@@ -1,9 +1,9 @@
 import type { GalleryTopic } from "@fluency-arcade/core/features/gallery/galleryTopics";
-import { getTranslations } from "next-intl/server";
+import type { ReactNode } from "react";
 
-import { AccountGate } from "../wordbook/AccountGate";
-import { GalleryHead } from "./GalleryHead";
-import { Picture } from "./Picture";
+import type { Translator } from "../../i18n/translator.ts";
+import { GalleryHead } from "./GalleryHead.tsx";
+import { Picture } from "./Picture.tsx";
 
 import g from "./gallery.module.css";
 
@@ -14,16 +14,19 @@ import g from "./gallery.module.css";
  * two across, so a phone still shows a row of frames. No STUDY: its row
  * keeps its room, so the frames stay where the skeleton drew them.
  */
-export async function GuestGallery({
+export function GuestGallery({
+  t,
   language,
   topics,
+  children,
 }: {
+  t: Translator;
   language: string;
   /** The pack's offered topics, nothing met. */
   topics: readonly GalleryTopic[];
+  /** The sign-in ask (`GuestPrompt` in its panel). */
+  children: ReactNode;
 }) {
-  const t = await getTranslations();
-
   return (
     <>
       <div className={g.dimmed} inert>
@@ -45,10 +48,7 @@ export async function GuestGallery({
             <span className={g.studyRow} />
           </li>
         ))}
-        <li className={g.ask}>
-          {/* Nothing behind the gate: an account's frames come from the server instead. */}
-          <AccountGate>{null}</AccountGate>
-        </li>
+        <li className={g.ask}>{children}</li>
       </ul>
     </>
   );

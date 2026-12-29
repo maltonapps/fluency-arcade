@@ -11,6 +11,7 @@ import { StartHeld } from "@/features/duel/StartButton";
 import { RedPenScreen } from "@/features/red-pen/RedPenScreen";
 import { useSettings } from "@/features/settings/SettingsProvider";
 import { goBack } from "@/lib/goBack";
+import { WideScreen } from "@/lib/WideScreen";
 
 /** A Red pen run (#1453) in the chosen language, at its own difficulty, from the arcade's word mix (#1247). */
 export default function RedPenPage() {
@@ -22,9 +23,11 @@ export default function RedPenPage() {
   }
 
   return (
-    <Suspense fallback={<Screen>{null}</Screen>}>
-      <RedPenRun packId={packId} />
-    </Suspense>
+    <WideScreen>
+      <Suspense fallback={<Screen game>{null}</Screen>}>
+        <RedPenRun packId={packId} />
+      </Suspense>
+    </WideScreen>
   );
 }
 

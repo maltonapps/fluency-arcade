@@ -1,8 +1,9 @@
 import { graphemes } from "@fluency-arcade/core/lib/graphemes";
 
 import { letterEms } from "../../lib/ems.ts";
+import { LEAST_FONT } from "../../lib/fitStep.ts";
 import { pickFont } from "../../lib/pickFont.ts";
-import { BORDER } from "../../theme/theme.ts";
+import { ANSWER_SIZES, BORDER } from "../../theme/theme.ts";
 
 /** The options' type size at its largest and its smallest, in points. */
 const FONT = { most: 20, least: 9 } as const;
@@ -12,6 +13,15 @@ const READABLE = 12;
 
 /** An option's padding and edge, both sides (`ChoiceButton`). */
 const EDGES = 2 * (6 + BORDER);
+
+/** A desktop's row at the window's step `s`, in pixels on screen: the website's options are 20 at most and 640 across at every step, their height, gap, padding and edge at the step. */
+export const wideFix = (s: number) => ({
+  gap: ANSWER_SIZES.tablet.gap * s,
+  height: ANSWER_SIZES.tablet.height * s,
+  edges: 2 * (8 + BORDER) * s,
+  least: LEAST_FONT,
+  fontScale: 1,
+});
 
 /** The least part of the row an option takes, in ems, so a short one keeps its tap size. */
 const LEAST_PART = 4;
@@ -39,7 +49,16 @@ export function fixFit(
     gap,
     height,
     fontScale,
-  }: { row: number; gap: number; height: number; fontScale: number },
+    edges = EDGES,
+    least = FONT.least,
+  }: {
+    row: number;
+    gap: number;
+    height: number;
+    fontScale: number;
+    edges?: number;
+    least?: number;
+  },
 ): { height: number; font: number; widths: number[] } {
   const room = row - (options.length - 1) * gap;
   const at = (widths: number[]) => ({
@@ -50,11 +69,11 @@ export function fixFit(
         pickFont(
           [option],
           {
-            width: widths[i] - EDGES,
+            width: widths[i] - edges,
             height: height - 2 * BORDER,
             fontScale,
             most: FONT.most,
-            least: FONT.least / fontScale,
+            least: least / fontScale,
           },
           letterEms,
         ),
@@ -69,8 +88,26 @@ export function fixFit(
 
   const parts = options.map(longestWord);
   const total = parts.reduce((sum, part) => sum + part, 0);
-  const words = room - options.length * EDGES;
-  const uneven = at(parts.map((part) => EDGES + (words * part) / total));
+  const words = room - options.length * edges;
+  const uneven = at(parts.map((part) => edges + (words * part) / total));
 
   return uneven.font > even.font ? uneven : even;
+}
+
+/** `fixFit` for a desktop's row, `row` wide before the window's step `s`, in the sizes to draw at before it. */
+export function wideFixFit(
+  options: readonly string[],
+  row: number,
+  s: number,
+): ReturnType<typeof fixFit> {
+  const { height, font, widths } = fixFit(options, {
+    row: row * s,
+    ...wideFix(s),
+  });
+
+  return {
+    height: height / s,
+    font: font / s,
+    widths: widths.map((width) => width / s),
+  };
 }

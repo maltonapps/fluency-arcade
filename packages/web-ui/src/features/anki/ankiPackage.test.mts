@@ -12,12 +12,12 @@ import { en, type InterfaceText } from "@fluency-arcade/core/i18n/en";
 import { getPackShell } from "@fluency-arcade/core/packs/index";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import JSZip from "jszip";
-import { createTranslator } from "next-intl";
 import initSqlJs, {
   type Database,
   type SqlJsStatic,
   type SqlValue,
 } from "sql.js";
+import { createTranslator } from "use-intl";
 import { z } from "zod";
 
 import type { ExportEntry } from "./ankiExport.ts";

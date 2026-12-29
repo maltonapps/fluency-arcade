@@ -10,6 +10,7 @@ import { PageError } from "../features/account/PageError";
 import { PageFailed } from "../features/account/PageFailed";
 import { useFrame } from "../features/account/useFrame";
 import { readVisit } from "../features/account/visit";
+import { WordbookExport } from "../features/wordbook/WordbookExport";
 import { WordbookPage } from "../features/wordbook/WordbookPage";
 import { openedIn, readsAgain } from "../features/wordbook/wordbookPlaces";
 import { readWordbook } from "../features/wordbook/wordbookReads";
@@ -37,7 +38,6 @@ export async function loader({ request }: Route.LoaderArgs) {
     {
       visitor,
       title: `${text.wordbook.pageTitle} · ${GAME_NAME}`,
-      siteUrl: env.SITE_URL,
       book: await page,
     },
     { headers },
@@ -56,7 +56,7 @@ export const meta: Route.MetaFunction = ({ loaderData }) => [
 ];
 
 export default function Wordbook({
-  loaderData: { visitor, siteUrl, book },
+  loaderData: { visitor, book },
 }: Route.ComponentProps) {
   const t = useTranslations();
   const { app, asked } = useFrame();
@@ -66,6 +66,12 @@ export default function Wordbook({
       title={t("wordbook.title")}
       back={homeUrl(app)}
       visitor={visitor}
+      tool={
+        book &&
+        book !== "failed" && (
+          <WordbookExport packId={app.packId} book={book.book} />
+        )
+      }
     >
       <main className={w.body}>
         <NoPlayer visitor={visitor} />
@@ -76,7 +82,6 @@ export default function Wordbook({
             key={visitor.id}
             data={book}
             app={app}
-            siteUrl={siteUrl}
             asked={asked}
             account={visitor.id}
           />

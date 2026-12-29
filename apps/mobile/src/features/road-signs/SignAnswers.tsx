@@ -5,12 +5,16 @@ import { useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
+import { Zoomed } from "@/components/Zoomed";
 import { FuseBar } from "@/features/duel/FuseBar";
 import { ChoiceControls } from "@/game/minigames/shared/ChoiceControls";
-import { choiceFit } from "@/game/minigames/shared/choiceFit";
+import { choiceFit, WIDE_PICK } from "@/game/minigames/shared/choiceFit";
+import { groupProps } from "@/lib/ariaProps";
 import { useAnswerSizes } from "@/lib/useAnswerSizes";
 import { useScreenSize } from "@/lib/useScreenSize";
 import { useTablet } from "@/lib/useTablet";
+import { useWide } from "@/lib/WideScreen";
+import { boardRoom } from "@/lib/wideSize";
 import { BORDER, colors, fonts } from "@/theme/theme";
 
 /**
@@ -30,52 +34,58 @@ export function SignAnswers({
 }) {
   const t = useTranslations();
   const tablet = useTablet();
+  const wide = useWide();
   const { height, gap } = useAnswerSizes();
   const { fontScale } = useScreenSize();
   // The row's width once laid out: the answers are blank until long after.
-  const [row, setRow] = useState(0);
+  const [measured, setRow] = useState(0);
   const { phase, step, turn, outcome, round, difficulty } = state;
   const signUp = phase === "playing" && step === "sign";
   const answering = phase === "playing" && step === "answer";
   // Which sign the answers are for: shown from when they fill until the next sign rides in.
   const tagged = answering || phase === "resolving";
   const across = tablet ? 4 : 2;
+  const side = wide?.low ? 12 : 20;
+  const row = wide ? boardRoom(wide) - 2 * side : measured;
 
   return (
-    <View style={[styles.answers, tablet && styles.answersTablet]}>
-      <View style={styles.clock}>
-        {ROAD_SIGNS.signs[difficulty] > 1 && (
-          <Text
-            aria-hidden={!tagged}
-            style={[styles.tag, !tagged && styles.tagOff]}
-          >
-            {turn === 0 ? t("roadSigns.first") : t("roadSigns.second")}
-          </Text>
-        )}
-        <FuseBar
-          lit={answering ? fuseLit : FUSE_SEGMENTS}
-          style={[styles.fuse, !answering && styles.fuseIdle]}
-        />
+    <Zoomed>
+      <View style={[styles.answers, tablet && { paddingHorizontal: side }]}>
+        <View style={styles.clock}>
+          {ROAD_SIGNS.signs[difficulty] > 1 && (
+            <Text
+              aria-hidden={!tagged}
+              style={[styles.tag, !tagged && styles.tagOff]}
+            >
+              {turn === 0 ? t("roadSigns.first") : t("roadSigns.second")}
+            </Text>
+          )}
+          <FuseBar
+            lit={answering ? fuseLit : FUSE_SEGMENTS}
+            style={[styles.fuse, !answering && styles.fuseIdle]}
+          />
+        </View>
+        <View
+          {...groupProps(t("roadSigns.answersAria"))}
+          onLayout={(e) => setRow(e.nativeEvent.layout.width)}
+        >
+          <ChoiceControls
+            round={round}
+            // While a sign is up the row is as before the first round: blank and disabled.
+            phase={signUp ? "countdown" : phase}
+            outcome={outcome}
+            onSubmit={onPick}
+            across={tablet}
+            fit={choiceFit(round.options, {
+              width: (row - (across - 1) * gap) / across,
+              height,
+              fontScale,
+              look: wide ? WIDE_PICK : undefined,
+            })}
+          />
+        </View>
       </View>
-      <View
-        accessibilityLabel={t("roadSigns.answersAria")}
-        onLayout={(e) => setRow(e.nativeEvent.layout.width)}
-      >
-        <ChoiceControls
-          round={round}
-          // While a sign is up the row is as before the first round: blank and disabled.
-          phase={signUp ? "countdown" : phase}
-          outcome={outcome}
-          onSubmit={onPick}
-          across={tablet}
-          fit={choiceFit(round.options, {
-            width: (row - (across - 1) * gap) / across,
-            height,
-            fontScale,
-          })}
-        />
-      </View>
-    </View>
+    </Zoomed>
   );
 }
 
@@ -89,7 +99,6 @@ const styles = StyleSheet.create({
     borderTopWidth: BORDER,
     borderColor: colors.ink,
   },
-  answersTablet: { paddingHorizontal: 20 },
   clock: {
     flexDirection: "row",
     alignItems: "center",

@@ -12,8 +12,7 @@ import {
 import JSZip from "jszip";
 import type { SqlJsStatic } from "sql.js";
 
-import type { Translator } from "@fluency-arcade/web-ui/i18n/translator.ts";
-
+import type { Translator } from "../../i18n/translator.ts";
 import {
   COLLECTION_CONF,
   DECK_OPTIONS,

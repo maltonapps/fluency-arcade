@@ -32,6 +32,9 @@ export const dailyAddress = (packId: string) => `${packAddress(packId)}/daily`;
 
 export const dueAddress = (packId: string) => `${packAddress(packId)}/due`;
 
+export const galleryAddress = (packId: string) =>
+  `${packAddress(packId)}/gallery`;
+
 /** What game over's coach reads about the items a game missed. */
 export const gameOverAddress = (packId: string, missed: readonly string[]) =>
   `${packAddress(packId)}/game-over?${listQuery("item", missed)}`;

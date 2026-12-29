@@ -15,7 +15,25 @@ import { BORDER, colors, fonts } from "@/theme/theme";
 
 import { BAND, BandWord } from "./BandWord";
 import { useBoardStyles } from "./boardStyles";
-import { COVER, coverFont } from "./coverFont";
+import { COVER, coverFont, overAnswers } from "./coverFont";
+
+/** The row a band covers; one no taller than its answers (`low`, Red pen's) leaves less room round the words on a desktop. */
+interface Cover {
+  width: number;
+  height: number;
+  low?: boolean;
+}
+
+/** A covering band's sizes on this screen. */
+function useCoverSizes(cover: Cover | undefined) {
+  const board = useBoardStyles();
+
+  if (!board) {
+    return COVER;
+  }
+
+  return cover?.low ? overAnswers(board.cover, cover.height) : board.cover;
+}
 
 const TONE = {
   right: colors.player,
@@ -41,7 +59,7 @@ export function FeedbackBand({
   /** Takes its own room under the board's tiles, not over them (Matching pairs on a desktop). */
   under?: boolean;
   /** The size of the answer row the band covers whole, its label over a word that may be a whole sentence (Red pen). */
-  cover?: { width: number; height: number };
+  cover?: Cover;
 }) {
   const t = useTranslations();
   const board = useBoardStyles();
@@ -96,10 +114,9 @@ function CoverWord({
   cover,
 }: {
   t: ComponentProps<typeof LangText>["t"];
-  cover: { width: number; height: number };
+  cover: Cover;
 }) {
-  const board = useBoardStyles();
-  const font = coverFont(t.text, cover, board?.cover);
+  const font = coverFont(t.text, cover, useCoverSizes(cover));
 
   return (
     <LangText
@@ -121,13 +138,13 @@ function SlideIn({
   children,
 }: {
   color: string;
-  cover: { height: number } | undefined;
+  cover: Cover | undefined;
   under: boolean;
   children: ReactNode;
 }) {
   const still = useReduceMotion();
   const board = useBoardStyles();
-  const { gap, padX, padY } = board?.cover ?? COVER;
+  const { gap, padX, padY } = useCoverSizes(cover);
   // Its own height once laid out; the band's least until then.
   const [height, setHeight] = useState(cover?.height ?? styles.band.minHeight);
   const clock = useSpriteClock({

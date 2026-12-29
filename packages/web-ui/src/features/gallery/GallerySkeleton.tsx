@@ -1,35 +1,33 @@
 import { TOPICS } from "@fluency-arcade/core/packs/topics";
-import { getTranslations } from "next-intl/server";
 
-import { GalleryHead } from "./GalleryHead";
-import { Picture } from "./Picture";
+import type { Translator } from "../../i18n/translator.ts";
+import { GalleryHead } from "./GalleryHead.tsx";
+import { Picture } from "./Picture.tsx";
 
-import styles from "../duel/game.module.css";
+import u from "../../components/ui/ui.module.css";
 import g from "./gallery.module.css";
 
 /**
  * The gallery while it loads (#1292): its frames with blank canvases, and
  * flat blocks where each name, line and STUDY will be, built from the
  * loaded frame's own parts so nothing moves when the numbers arrive.
- * `shell` is the static page's, before the pack is read: it stands in its
- * own `<main>`, with a frame per topic, as every pack offers them all today.
+ * Before the pack is read it has a frame per topic, as every pack offers
+ * them all today.
  */
-export async function GallerySkeleton({
+export function GallerySkeleton({
+  t,
   language = null,
   frames = TOPICS.length,
-  shell = false,
 }: {
-  /** The pack's target language; null in the page's shell. */
+  t: Translator;
+  /** The pack's target language; null before the pack is read. */
   language?: string | null;
   /** How many topics the pack offers. */
   frames?: number;
-  shell?: boolean;
 }) {
-  const t = await getTranslations();
-
-  const skeleton = (
+  return (
     <>
-      <p className={styles.srOnly} role="status">
+      <p className={u.srOnly} role="status">
         {t("gallery.loading")}
       </p>
       <div className={g.skeleton} inert>
@@ -53,6 +51,4 @@ export async function GallerySkeleton({
       </div>
     </>
   );
-
-  return shell ? <main className={g.body}>{skeleton}</main> : skeleton;
 }

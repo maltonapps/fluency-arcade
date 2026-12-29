@@ -20,6 +20,8 @@ export interface Wide {
   vw: number;
   /** Too low for a board's full sizes: its parts take the website's short ones (`useBoardStyles`). */
   low: boolean;
+  /** Tall enough for game over's strip of the scene (the website's `.overStrip`): a phone held sideways isn't. */
+  strip: boolean;
   /** The page's widest, a duel's tallest and its margins, before the step. */
   frame: {
     maxWidth: number;
@@ -74,6 +76,9 @@ const FRAMES = { game: GAME, duel: DUEL };
 
 /** The website's short layout starts at a duel 472 high inside its margins (`@container duel` in `game.module.css`). */
 const LOW = 472 + GAME.paddingTop + GAME.paddingBottom;
+
+/** From this height game over has its strip of the scene. */
+const STRIP_HEIGHT = 500;
 
 /** A board's edges, both sides. */
 const EDGES = 8;
@@ -133,6 +138,7 @@ export function wideSize(
     zoomed: menu || kind === "message",
     vw: width / 100 / s,
     low: height <= LOW,
+    strip: height >= STRIP_HEIGHT,
     frame,
     inside,
     tall:
