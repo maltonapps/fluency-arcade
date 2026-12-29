@@ -11632,7 +11632,7 @@
     "kind": "word",
     "target": "le bol",
     "base": ["bowl"],
-    "tier": 2,
+    "tier": 1,
     "topics": ["home", "food"],
     "wordType": "noun"
   },
