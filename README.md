@@ -339,7 +339,9 @@ EXPO_PUBLIC_API_URL=http://localhost:$API EXPO_PUBLIC_SITE_URL=http://localhost:
 - A page gets the website's desktop layout with `<WideScreen frame="menu">` (`"wordbook"` for the Wordbook's narrower page) around it in its route: `Screen` then draws it all at the window's step, so its `wide &&` styles (`useWide()`) are the website's `--s: 1` sizes. `AreaHeader` brings the sound and account buttons (`PageCorner`), and with `PageBack` BACK and Escape; `WideScroll` is what scrolls under the bar, to the window's edges; `useArrowFocus(ref)` the arrow keys between the controls inside `ref`, `useFirstFocus()` the control the keys start on, `hoverStyle` a button's hover on the light board, and `PixelDialog`'s `wideWidth` the website's width for a dialog.
 - A game on the shared board (`Duel`) gets the website's desktop layout once its id is in `WIDE` in `apps/mobile/src/features/duel/Duel.tsx`, which puts `<WideScreen frame="duel">` around it. The score row, name plate, question, band, fuse, countdown, START and game over then need nothing more; the game's own controls take their desktop sizes from `useBoardStyles()` (null at phone width) and type that must fit from `fitStep`. `ChoiceControls` brings the number keys, arrows and first focus. A game not in the list stays at phone width.
 - What differs in a browser is in `.web.ts` and `.web.tsx` files beside the phone's. TypeScript reads the phone's file, so both export the same names.
-- `onePress` keeps a double-click's second click, and `useNoHeldEnter()` a held Enter, from pressing what the first press brought up.
+- `onePress` keeps a double-click's second click from pressing what the first press brought up; `Screen` does the same for a held Enter (`useNoHeldEnter`).
+- A browser ignores `adjustsFontSizeToFit` and cuts a text at `numberOfLines`. At phone width a text that must be whole gets its size from `useNarrow()` (null in the phone app) with `fitWords` or `pickFont`; the shared answer buttons' is `useChoiceFonts`.
+- Letters the two fonts lack (Japanese's, Chinese's) are drawn in the course's `fonts.system`, which `PackFonts` puts in `--pack-fonts`.
 
 #### Install on your iPhone
 

@@ -10,6 +10,7 @@ import { StatusBar } from "expo-status-bar";
 import { type ReactNode, Suspense, useEffect, useState } from "react";
 import { AppState } from "react-native";
 
+import { PackFonts } from "@/components/PackFonts";
 import { useAskedPage } from "@/features/account/askedPage";
 import { authClient } from "@/features/account/authClient";
 import { sessionKnown } from "@/features/account/sessionKnown";
@@ -156,11 +157,16 @@ function Screens() {
   );
 }
 
-/** The interface text in the chosen course's base language (ADR 0037); English before one is chosen. */
+/** The interface text in the chosen course's base language (ADR 0037), English before one is chosen, and in a browser the course's own fonts. */
 function CourseText({ children }: { children: ReactNode }) {
   const { packId } = useSettings();
 
-  return <InterfaceText lang={courseLang(packId)}>{children}</InterfaceText>;
+  return (
+    <InterfaceText lang={courseLang(packId)}>
+      <PackFonts packId={packId} />
+      {children}
+    </InterfaceText>
+  );
 }
 
 /**

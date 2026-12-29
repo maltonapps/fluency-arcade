@@ -71,18 +71,22 @@ export const colors = {
   goldDark: "#c99a12",
 } as const;
 
+/** What a browser draws a letter with that the two fonts lack. Expo sets `EXPO_OS` at build time; React Native's `Platform` can't load in the unit tests, which read this file. */
+const PACK_FONTS =
+  process.env.EXPO_OS === "web" ? ", var(--pack-fonts, sans-serif)" : "";
+
 /**
  * Two fonts: Pixelify Sans for short game text, Jua for every target- or
  * base-language word and anything read as sentences. The words font's file
  * is Jua joined with the letters it lacks (accents, ¿ ¡), from the website's
  * fill font at its size (`scripts/joinWordsFont.py`, ADR 0003); a letter
  * neither has (kana, kanji, Chinese characters) is drawn by the device's own
- * font.
+ * font, in a browser the one the course's pack names (`PackFonts.web.tsx`).
  */
 export const fonts = {
-  pixel: "PixelifySans_400Regular",
-  pixelBold: "PixelifySans_700Bold",
-  words: "FluencyWords",
+  pixel: `PixelifySans_400Regular${PACK_FONTS}`,
+  pixelBold: `PixelifySans_700Bold${PACK_FONTS}`,
+  words: `FluencyWords${PACK_FONTS}`,
 } as const;
 
 /** `--border`: every panel and control has a 4px edge. */

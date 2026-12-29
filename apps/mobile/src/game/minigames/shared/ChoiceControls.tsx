@@ -2,37 +2,25 @@ import { choiceMark } from "@fluency-arcade/core/game/minigames/shared/choiceMar
 import { type ComponentRef, useRef } from "react";
 import { StyleSheet, View } from "react-native";
 
-import { useBoardStyles } from "@/features/duel/boardStyles";
 import type { ControlsProps } from "@/game/controlsProps";
-import { fitStep } from "@/lib/fitStep";
 import { useAnswerSizes } from "@/lib/useAnswerSizes";
 import { useArrowFocus } from "@/lib/useArrowFocus";
 import { useFirstFocus } from "@/lib/useFirstFocus";
+import { useNarrow } from "@/lib/useNarrow";
 import { useWide } from "@/lib/WideScreen";
-import { boardRoom } from "@/lib/wideSize";
-import { BORDER, fonts } from "@/theme/theme";
+import { fonts } from "@/theme/theme";
 
 import { ChoiceButton } from "./ChoiceButton";
+import { useChoiceFonts } from "./useChoiceFonts";
 
-/** A desktop option's largest type, and what it takes beside its words: its padding and edges. */
-const WIDE_FONT = 26;
-const WIDE_SIDES = 2 * (8 + BORDER);
-
-/** The type size a desktop's options share, side by side in the board's strip with `gap` between them: a long one shrinks them all, by the website's steps. Null on a phone, which shrinks each itself. */
-function useRowFont(options: readonly string[], gap: number): number | null {
-  const wide = useWide();
-  const board = useBoardStyles();
-
-  if (!wide || !board) {
-    return null;
-  }
-
-  const { paddingHorizontal } = board.strip;
-  const row = boardRoom(wide) - 2 * Number(paddingHorizontal);
-  const each = (row + gap) / Math.max(1, options.length) - gap;
-
-  return WIDE_FONT * fitStep(options, WIDE_FONT, each - WIDE_SIDES);
-}
+type ChoiceControlsProps = ControlsProps & {
+  column?: boolean;
+  compact?: boolean;
+  oneRow?: boolean;
+  fit?: { height: number; font: number; widths?: readonly number[] };
+  across?: boolean;
+  barred?: string;
+};
 
 /**
  * The picking layout the choice minigames share: the round's options side by
@@ -49,6 +37,8 @@ function useRowFont(options: readonly string[], gap: number): number | null {
  * (Red pen's fix, where one is already ringed as wrong, #1453). On a desktop
  * they are always side by side, each picked by its number key too, the
  * arrows move between them, and each round starts with focus on the first.
+ * At a phone's width in a browser three are one above the other, as on the
+ * website: side by side they are too narrow for a long word.
  */
 export function ChoiceControls({
   round,
@@ -61,15 +51,8 @@ export function ChoiceControls({
   fit,
   across = false,
   barred,
-}: ControlsProps & {
-  column?: boolean;
-  compact?: boolean;
-  oneRow?: boolean;
-  fit?: { height: number; font: number; widths?: readonly number[] };
-  across?: boolean;
-  barred?: string;
-}) {
-  const { gap } = useAnswerSizes();
+}: ChoiceControlsProps) {
+  const { gap, tap } = useAnswerSizes();
   const ticket = compact || oneRow;
   const live = phase === "playing";
   // Before the first round the choices stay blank so they don't give the sample away.
@@ -77,8 +60,15 @@ export function ChoiceControls({
   const { code, dir, wordBreak } = round.answerLang;
   const options = round.options ?? [];
   const row = useRef<ComponentRef<typeof View>>(null);
-  const rowFont = useRowFont(options, gap);
-  const wide = rowFont !== null;
+  const wide = useWide() !== null;
+  const stacked =
+    useNarrow() !== null && options.length === 3 && !ticket && !fit;
+  const twoByTwo = options.length === 4 && !across && !wide;
+  const type = useChoiceFonts(
+    options,
+    round.readings,
+    column || stacked ? 1 : twoByTwo ? 2 : options.length,
+  );
   const first = useFirstFocus(live && wide);
 
   useArrowFocus(row);
@@ -110,15 +100,17 @@ export function ChoiceControls({
           onPress={() => onSubmit(option)}
           fitted={fit != null}
           style={[
-            options.length === 4 && !across && !wide && styles.oneOfFour,
+            twoByTwo && styles.oneOfFour,
             column && styles.oneRow,
+            stacked && [styles.oneRow, { minHeight: tap }],
             compact && styles.compact,
             oneRow && styles.fourInRow,
             fit && { minHeight: fit.height },
             fit?.widths && { flexGrow: 0, flexBasis: fit.widths[i] },
           ]}
+          readingStyle={type && { fontSize: type.reading }}
           textStyle={[
-            wide && { fontSize: rowFont },
+            type && { fontSize: type.option },
             compact && styles.compactText,
             fit && { fontSize: fit.font, lineHeight: fit.font * 1.2 },
           ]}
