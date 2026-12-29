@@ -9,6 +9,7 @@ import { Screen } from "@/components/Screen";
 import { RaceChips } from "@/features/arcade/GameChips";
 import { ReadyLayer } from "@/features/arcade/ReadyLayer";
 import { DuelFrame } from "@/features/duel/DuelFrame";
+import { SceneCountdown } from "@/features/duel/SceneCountdown";
 import { useGameBack } from "@/features/duel/useGameBack";
 import { useWide, WideScreen } from "@/lib/WideScreen";
 
@@ -17,7 +18,6 @@ import { RaceBoard } from "./RaceBoard";
 import { RaceGameOver } from "./RaceGameOver";
 import { RaceHud } from "./RaceHud";
 import { RaceGhost } from "./RacePage";
-import { SceneCountdown } from "./SceneCountdown";
 import { useRace } from "./useRace";
 import { useRaceSounds } from "./useRaceSounds";
 

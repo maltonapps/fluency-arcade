@@ -1,11 +1,14 @@
 import { WORDBIES } from "@fluency-arcade/core/config/game";
 import { type ComponentProps, useEffect, useState } from "react";
-import { Animated, StyleSheet, Text, View } from "react-native";
+import { Animated, StyleSheet, Text, View, type ViewStyle } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { LangText } from "@/components/LangText";
+import { useBoardStyles } from "@/features/duel/boardStyles";
+import { pixelWidth } from "@/lib/pickFont";
 import { stepRange } from "@/lib/pixelSteps";
 import { useAnnounce } from "@/lib/useAnnounce";
+import { useWide } from "@/lib/WideScreen";
 import { BORDER, colors, fonts } from "@/theme/theme";
 
 /** The shake after a wrong answer, a jump every 60 ms: the web's (`wordbies.module.css`). */
@@ -43,13 +46,15 @@ export function useShake(wrongKey: number, still: boolean) {
 export function StruckAnswer({
   t,
 }: Pick<ComponentProps<typeof LangText>, "t">) {
+  const board = useBoardStyles();
+
   return (
     <View pointerEvents="none" aria-hidden style={styles.struckBox}>
       <LangText
         t={t}
         numberOfLines={1}
         adjustsFontSizeToFit
-        style={styles.struck}
+        style={[styles.struck, board && { fontSize: board.input.fontSize }]}
       />
     </View>
   );
@@ -89,13 +94,29 @@ export function LockBar({ still }: { still: boolean }) {
   );
 }
 
+/** LOCKED beside a desktop's answer row, and the gap between them. */
+const BESIDE = { fontSize: 16, letterSpacing: 2, gap: 12 };
+
+/** A desktop's answer row with LOCKED beside it. */
+export const besideLocked: ViewStyle = {
+  flexDirection: "row",
+  alignItems: "center",
+  gap: BESIDE.gap,
+};
+
+/** The width `locked`, the word, takes of that row. */
+export const lockedRoom = (locked: string) =>
+  pixelWidth(locked, BESIDE.fontSize, BESIDE.letterSpacing) + BESIDE.gap;
+
 /**
  * LOCKED as a tag over the answer row's top edge while a wrong answer's stun
  * lasts, so it never takes the box's width (round 66, `Ar66AModesPhone`, as
- * the web's under 600px); mounted for each.
+ * the web's under 600px); on a desktop it is beside the row. Mounted for
+ * each.
  */
 export function Locked() {
   const t = useTranslations();
+  const wide = useWide() !== null;
   const [over, setOver] = useState(false);
 
   useAnnounce(t("wordbies.locked"));
@@ -105,6 +126,15 @@ export function Locked() {
 
     return () => clearTimeout(id);
   }, []);
+
+  // Its room is kept once it has shown, so the answers beside it don't move back.
+  if (wide) {
+    return (
+      <Text aria-hidden={over} style={[styles.beside, over && styles.unseen]}>
+        {t("wordbies.locked")}
+      </Text>
+    );
+  }
 
   return over ? null : (
     <View style={styles.lockedRow} pointerEvents="none">
@@ -146,6 +176,13 @@ const styles = StyleSheet.create({
     zIndex: 3,
     alignItems: "center",
   },
+  beside: {
+    fontFamily: fonts.pixelBold,
+    fontSize: BESIDE.fontSize,
+    letterSpacing: BESIDE.letterSpacing,
+    color: colors.wrongInk,
+  },
+  unseen: { opacity: 0 },
   locked: {
     paddingHorizontal: 10,
     paddingVertical: 2,

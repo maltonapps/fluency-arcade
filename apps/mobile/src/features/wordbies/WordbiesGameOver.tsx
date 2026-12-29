@@ -1,38 +1,65 @@
 import { WORDBIES_ID } from "@fluency-arcade/core/config/game";
-import {
-  isUnsaved,
-  toldBest,
-} from "@fluency-arcade/core/features/duel/gameSave";
 import { missedStudyIds } from "@fluency-arcade/core/features/study/studySets";
 import type { WordbiesState } from "@fluency-arcade/core/features/wordbies/wordbies";
 import { missesOf, padScore } from "@fluency-arcade/core/game/duel";
-import { langText } from "@fluency-arcade/core/game/types";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
-import { Image, ScrollView, StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 import { useTranslations } from "use-intl";
 
-import { LangText } from "@/components/LangText";
 import { Stik } from "@/features/coach/Stik";
-import { GameOverStart } from "@/features/duel/GameOverStart";
-import { NotSaved } from "@/features/duel/NotSaved";
-import { ScoreRow } from "@/features/duel/ScoreRow";
+import { GameOverPanel } from "@/features/duel/GameOverPanel";
 import { LevelNudge } from "@/features/level-check/LevelNudge";
 import { ART } from "@/lib/pixelSteps";
-import { useAnnounce } from "@/lib/useAnnounce";
 import { useReduceMotion } from "@/lib/useReduceMotion";
-import { colors, fonts } from "@/theme/theme";
+import { useScreenSize } from "@/lib/useScreenSize";
+import { useWide } from "@/lib/WideScreen";
+import { colors } from "@/theme/theme";
 
-import graveyard from "../../../assets/brand/wordbies/graveyard.png";
+import { Graveyard } from "./Graveyard";
 import { WordbieSprite } from "./Sprite";
-import { GROUND, STIK_LEFT } from "./wordbiesLayout";
+import { PHONE_LOOK, wideStrip } from "./wordbiesLayout";
 import { WordbiesReview } from "./WordbiesReview";
 
 /** The Wordbies at the top of game over, at Stik, who winces. */
 const MOB = 3;
 
+/** Where they stand, in art pixels: the first one's left edge, and each one's from the last. */
+const MOB_AT = {
+  phone: { first: 43, apart: 25 },
+  wide: { first: 60, apart: 29 },
+} as const;
+
+/** Stik wincing with Wordbies at the door, over GAME OVER. */
+function Strip() {
+  const wide = useWide();
+  const reduceMotion = useReduceMotion();
+  const size = useScreenSize();
+  const { first, apart } = MOB_AT[wide ? "wide" : "phone"];
+  const strip = wide
+    ? wide.strip && wideStrip(size.width)
+    : { height: 60 * ART, stikLeft: PHONE_LOOK.stikLeft };
+
+  return (
+    strip && (
+      <View style={[styles.strip, { height: strip.height }]}>
+        <Graveyard width={size.width} />
+        <Stik pose="miss" style={[styles.stik, { left: strip.stikLeft }]} />
+        {Array.from({ length: MOB }, (_, i) => (
+          <WordbieSprite
+            key={i}
+            still={reduceMotion}
+            delayMs={i * 200}
+            style={[styles.mob, { left: (first + i * apart) * ART }]}
+          />
+        ))}
+      </View>
+    )
+  );
+}
+
 /**
  * A Wordbies run's game over (`Wd53AApp`): Stik wincing with Wordbies at
- * the door, then the solo game over with the wave reached, the pack's
+ * the door, then the shared game over with the wave reached, the pack's
  * phrase, START to play again with STUDY MISSED under it, the level check's nudge, GOT THROUGH and
  * KNOCKED OUT.
  */
@@ -49,96 +76,51 @@ export function WordbiesGameOver({
   onRetrySave: () => void;
 }) {
   const t = useTranslations();
-  const reduceMotion = useReduceMotion();
-  const misses = missesOf(state.rounds);
-  const phrase = pack.feedback.gameOver;
-  const score = t("wordbies.result", {
-    score: padScore(state.score),
-    wave: state.wave,
-  });
-
-  useAnnounce(
-    `${t("gameOver")}. ${score}${state.newBest ? `. ${t("newBest")}` : ""}${isUnsaved(state) ? `. ${t("gameNotSaved")}` : ""}`,
-  );
+  const { rounds } = state;
+  const misses = missesOf(rounds);
 
   return (
     <>
-      <View style={styles.strip}>
-        <Image source={graveyard} style={styles.graveyard} />
-        <Stik pose="miss" style={styles.stik} />
-        {Array.from({ length: MOB }, (_, i) => (
-          <WordbieSprite
-            key={i}
-            still={reduceMotion}
-            delayMs={i * 200}
-            style={[styles.mob, { left: (43 + i * 25) * ART }]}
+      <Strip />
+      <GameOverPanel
+        state={{ ...state, minigame: null, practice: false }}
+        from={WORDBIES_ID}
+        pack={pack}
+        onStart={onStart}
+        onRetrySave={onRetrySave}
+        phoneTop={20}
+        result={t("wordbies.result", {
+          score: padScore(state.score),
+          wave: state.wave,
+        })}
+        nudge={
+          <LevelNudge
+            game="wordbies"
+            rounds={rounds.length}
+            right={rounds.length - misses.length}
           />
-        ))}
-      </View>
-      <ScrollView
-        accessibilityLiveRegion="polite"
-        contentContainerStyle={styles.panel}
-      >
-        <View style={styles.header}>
-          <Text accessibilityRole="header" style={styles.title}>
-            {t("gameOver")}
-          </Text>
-          <ScoreRow score={score} newBest={toldBest(state)} />
-          <NotSaved save={state.save} onRetry={onRetrySave} />
-          {phrase != null && (
-            <LangText
-              t={langText(pack.meta.target, phrase)}
-              style={styles.phrase}
-            />
-          )}
-          <GameOverStart
-            missed={{
-              itemIds: missedStudyIds(
-                pack,
-                misses.map((m) => m.round.itemId),
-              ),
-              from: WORDBIES_ID,
-            }}
-            onStart={onStart}
-          />
-        </View>
-        <LevelNudge
-          game="wordbies"
-          rounds={state.rounds.length}
-          right={state.rounds.length - misses.length}
-        />
-        {state.rounds.length > 0 && <WordbiesReview state={state} />}
-      </ScrollView>
+        }
+        review={{
+          list: rounds.length > 0 && <WordbiesReview state={state} />,
+          itemIds: missedStudyIds(
+            pack,
+            misses.map((m) => m.round.itemId),
+          ),
+          rounds: [],
+        }}
+      />
     </>
   );
 }
 
 const styles = StyleSheet.create({
   strip: {
-    height: 60 * ART,
     overflow: "hidden",
     backgroundColor: colors.night,
     borderTopWidth: 4,
     borderBottomWidth: 4,
     borderColor: colors.ink,
   },
-  graveyard: {
-    position: "absolute",
-    bottom: 0,
-    left: 0,
-    width: 768,
-    height: 240,
-  },
-  stik: { position: "absolute", bottom: GROUND, left: STIK_LEFT },
-  mob: { position: "absolute", bottom: GROUND },
-  panel: { gap: 22, paddingHorizontal: 20, paddingTop: 20, paddingBottom: 20 },
-  header: { alignItems: "center", gap: 6 },
-  title: {
-    fontFamily: fonts.pixelBold,
-    fontSize: 40,
-    letterSpacing: 3,
-    color: colors.ink,
-    textAlign: "center",
-  },
-  phrase: { fontSize: 18, color: colors.muted, textAlign: "center" },
+  stik: { position: "absolute", bottom: PHONE_LOOK.ground },
+  mob: { position: "absolute", bottom: PHONE_LOOK.ground },
 });

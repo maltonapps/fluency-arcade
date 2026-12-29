@@ -5,7 +5,7 @@ import { PixelRatio, StyleSheet, View } from "react-native";
 import { Zoomed } from "@/components/Zoomed";
 import { Countdown } from "@/features/duel/Countdown";
 import { FeedbackBand } from "@/features/duel/FeedbackBand";
-import { SceneCountdown } from "@/game/minigames/typing-race/SceneCountdown";
+import { SceneCountdown } from "@/features/duel/SceneCountdown";
 import { useWide } from "@/lib/WideScreen";
 
 import { Rider } from "./Rider";

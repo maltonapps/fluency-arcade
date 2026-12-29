@@ -1,18 +1,22 @@
-import { WORDBIES } from "@fluency-arcade/core/config/game";
 import { type WordbiesState } from "@fluency-arcade/core/features/wordbies/wordbies";
-import { inDanger } from "@fluency-arcade/core/features/wordbies/wordbiesDanger";
-import { waveSize } from "@fluency-arcade/core/features/wordbies/wordbiesWaves";
 import { padScore } from "@fluency-arcade/core/game/duel";
 import { StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { CappedText } from "@/components/ui/CappedText";
-import { HeartRow } from "@/components/ui/HeartRow";
 import { HUD_FIXED, HudRow } from "@/features/duel/DuelFrame";
 import { textScaleIn } from "@/lib/narrowText";
 import { useScreenSize } from "@/lib/useScreenSize";
 import { useTablet } from "@/lib/useTablet";
+import { useWide } from "@/lib/WideScreen";
 import { colors, fonts, PHONE_HEART_PX } from "@/theme/theme";
+
+import { WaveBar, WordbiesHearts } from "./HudParts";
+import { WideWordbiesHud } from "./WideWordbiesHud";
+
+/** The run's HUD, a desktop's or a phone's. */
+export const WordbiesHud = (props: { state: WordbiesState }) =>
+  useWide() ? <WideWordbiesHud {...props} /> : <PhoneHud {...props} />;
 
 /**
  * Top of the Wordbies board (`Wd53AApp`), in the frame's HUD row between
@@ -21,29 +25,19 @@ import { colors, fonts, PHONE_HEART_PX } from "@/theme/theme";
  * hearts and score, the wave over the best beside the score, wrapping
  * between words on a narrow phone, so the sound button stays on screen.
  */
-export function WordbiesHud({ state }: { state: WordbiesState }) {
+function PhoneHud({ state }: { state: WordbiesState }) {
   const t = useTranslations();
   const tablet = useTablet();
   const maxScale = textScaleIn(useScreenSize().width, HUD_FIXED);
-  const { hearts, wave, knocked, best, score, hurtKey } = state;
-  const size = waveSize(wave);
+  const { wave, best, score } = state;
 
   return (
     <>
       <HudRow>
         {tablet && <Text style={styles.you}>{t("you")}</Text>}
-        <HeartRow
-          count={hearts}
-          max={WORDBIES.hearts}
+        <WordbiesHearts
+          state={state}
           px={tablet ? undefined : PHONE_HEART_PX}
-          breakingIndex={hurtKey ? hearts : null}
-          fxKey={hurtKey}
-          pulseIndex={inDanger(state) ? hearts - 1 : null}
-          label={t("heartsAria", {
-            who: t("you"),
-            n: hearts,
-            max: WORDBIES.hearts,
-          })}
         />
         <View style={[styles.scoreBox, !tablet && styles.phoneScoreBox]}>
           <View style={tablet ? styles.waveLine : styles.phoneWaveLine}>
@@ -74,21 +68,7 @@ export function WordbiesHud({ state }: { state: WordbiesState }) {
           </CappedText>
         </View>
       </HudRow>
-      <View
-        accessible
-        accessibilityRole="progressbar"
-        accessibilityLabel={t("wordbies.waveBarAria", {
-          n: knocked,
-          max: size,
-        })}
-        accessibilityValue={{ min: 0, max: size, now: knocked }}
-        style={[styles.bar, !tablet && styles.phoneBar]}
-      >
-        {/* Index keys: the chunks are fixed while a wave is on. */}
-        {Array.from({ length: size }, (_, i) => (
-          <View key={i} style={[styles.chunk, i < knocked && styles.chunkOn]} />
-        ))}
-      </View>
+      <WaveBar state={state} style={!tablet && styles.phoneBar} />
     </>
   );
 }
@@ -129,9 +109,6 @@ const styles = StyleSheet.create({
   },
   // A phone's score (round 74's slider).
   phoneScore: { fontSize: 26, lineHeight: 28 },
-  bar: { flexDirection: "row", gap: 4, height: 6 },
   // Under the row's hearts and score, clear of BACK and sound.
   phoneBar: { marginHorizontal: 10, marginBottom: 6 },
-  chunk: { flex: 1, backgroundColor: colors.track },
-  chunkOn: { backgroundColor: colors.accent },
 });

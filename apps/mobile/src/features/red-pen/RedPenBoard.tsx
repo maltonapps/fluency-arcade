@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { Animated, StyleSheet, View } from "react-native";
 
 import { Countdown } from "@/features/duel/Countdown";
-import { SceneCountdown } from "@/game/minigames/typing-race/SceneCountdown";
+import { SceneCountdown } from "@/features/duel/SceneCountdown";
 import { keyframes } from "@/lib/pixelSteps";
 import { useReduceMotion } from "@/lib/useReduceMotion";
 import { useSpriteClock } from "@/lib/useSpriteClock";
