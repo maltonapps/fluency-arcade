@@ -145,23 +145,32 @@ test("Red pen on HARD by keyboard: the arrows move between the words, a number p
   await expect(hearts(page, FULL)).toBeVisible();
 });
 
-test("a word of Red pen lifts under the focus and the mouse, and stays put with reduced motion", async ({
-  page,
-}) => {
-  const pack = await open(page, "red-pen");
+for (const { reducedMotion, transform } of [
+  {
+    reducedMotion: "no-preference",
+    transform: "matrix(1, 0, 0, 1, 0, -4)",
+  },
+  { reducedMotion: "reduce", transform: "none" },
+] as const) {
+  test(`a word of Red pen under the focus or the mouse lifts, but not with reduced motion: ${reducedMotion}`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion });
 
-  await page.keyboard.press("Enter");
-  await sentence(page, pack);
-  await tiles(page).nth(1).hover();
+    const pack = await open(page, "red-pen");
 
-  // The first has the focus, the second the mouse.
-  for (const tile of [tiles(page).first(), tiles(page).nth(1)]) {
-    await page.emulateMedia({ reducedMotion: "no-preference" });
-    await expect(tile).toHaveCSS("transform", "matrix(1, 0, 0, 1, 0, -4)");
-    await page.emulateMedia({ reducedMotion: "reduce" });
-    await expect(tile).toHaveCSS("transform", "none");
-  }
-});
+    await page.keyboard.press("Enter");
+    await sentence(page, pack);
+    await expect(tiles(page).first()).toHaveCSS("transform", transform);
+
+    const second = tiles(page).nth(1);
+
+    await second.hover();
+    // The lift's own shadow: the mouse is on it.
+    await expect(second).toHaveCSS("box-shadow", /0px 8px 0px/);
+    await expect(second).toHaveCSS("transform", transform);
+  });
+}
 
 test("Road signs by keyboard: a sign passes, the first answer has the focus, and a number or Enter picks one, up to game over and BACK", async ({
   page,
