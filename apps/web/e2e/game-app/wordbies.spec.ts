@@ -243,3 +243,22 @@ test("Wordbies follows the window: EASY's answers stay whole and readable, and t
     }
   }
 });
+
+test("Wordbies keeps what is typed when the window is resized across phone width", async ({
+  page,
+}) => {
+  await open(page);
+  await page.setViewportSize({ width: 800, height: 900 });
+  await page.keyboard.press("Enter");
+  await fastForwardTo(page, walkers(page).first());
+  await page.keyboard.type("abc");
+
+  for (const width of [560, 800]) {
+    await page.setViewportSize({ width, height: 900 });
+    // ENTER is a desktop's.
+    await expect(
+      page.getByRole("button", { name: en.wordbies.enterAria }),
+    ).toBeVisible({ visible: width === 800 });
+    await expect(box(page)).toHaveValue("abc");
+  }
+});

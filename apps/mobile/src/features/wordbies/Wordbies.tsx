@@ -89,8 +89,8 @@ export function Wordbies({
         jolt={hurtKey}
         onBack={back}
         backLabel={label ?? t("wordbies.backAria")}
-        // A desktop's window can be too low for the scene's least height.
-        scroll={wide ? (phase === "gameOver" ? "fixed" : "grow") : undefined}
+        // A desktop's window can be too low for the scene's least height. A phone's is held to the screen, never without a scroll: a window resized across 600 keeps what is typed.
+        scroll={wide && phase !== "gameOver" ? "grow" : "fixed"}
       >
         <WordbiesHud state={state} />
         {phase === "gameOver" ? (
