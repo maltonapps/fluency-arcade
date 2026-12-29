@@ -22,6 +22,7 @@ import { PACK } from "../fixtures/guest";
 import { seedHistory, WORDS, wrong } from "../fixtures/history";
 import { expectHydrated } from "../fixtures/hydration";
 import {
+  newPasswordPlayer,
   newSession,
   signIn,
   test as signedIn,
@@ -62,19 +63,6 @@ async function askedReturn(page: Page, path: string, press: Promise<void>) {
   ]);
 
   return request.postDataJSON() as Record<string, string>;
-}
-
-/** A confirmed account with a password. */
-async function accountWithPassword(page: Page, email: string) {
-  const answer = await page.request.post("/api/auth/sign-up/email", {
-    data: { email, password: PASSWORD, name: EMAIL_ACCOUNT_NAME },
-  });
-
-  expect(answer.ok()).toBe(true);
-  await testDb
-    .update(schema.user)
-    .set({ emailVerified: true })
-    .where(inArray(schema.user.email, [email]));
 }
 
 async function openMenu(page: Page) {
@@ -168,9 +156,8 @@ guest(
 guest(
   "a new password from the reset email signs in, and its link says so once it is used or has run out",
   async ({ page, baseURL = "" }) => {
-    const email = newEmail();
+    const { email } = await newPasswordPlayer();
 
-    await accountWithPassword(page, email);
     await page.goto(PROGRESS);
     await openSignIn(page, false);
     await switchTo(page, text.forgot, text.titles.forgot);
