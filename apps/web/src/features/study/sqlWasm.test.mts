@@ -12,7 +12,7 @@ import { describe, it } from "node:test";
 
 import { z } from "zod";
 
-import { SQL_WASM_URL } from "./ankiDownload.ts";
+import { SQL_WASM_URL } from "./sqlWasm.ts";
 
 const require = createRequire(import.meta.url);
 // The package's exports hide package.json, so find its folder through dist/.

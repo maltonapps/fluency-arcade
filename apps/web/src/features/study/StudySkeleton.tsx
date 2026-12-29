@@ -4,10 +4,12 @@ import { STUDY } from "@fluency-arcade/core/config/game";
 import { useTranslations } from "next-intl";
 
 import { buttonClass } from "@fluency-arcade/web-ui/components/ui/Button.tsx";
+import { AnkiDeckIcon } from "@fluency-arcade/web-ui/features/anki/AnkiDeckIcon.tsx";
 
 import { RowFace } from "./BoardRows";
-import { AnkiDeckIcon } from "./DeckIcons";
 import { SizeRow } from "./SizeRow";
+
+import a from "@fluency-arcade/web-ui/features/anki/anki.module.css";
 
 import g from "../duel/game.module.css";
 import b from "./board.module.css";
@@ -87,8 +89,8 @@ export function StudySkeleton() {
 /** The Anki export's dim frame while the account is read, so the bar doesn't move when it arrives. */
 export function StudyBarSkeleton() {
   return (
-    <span className={s.barExport}>
-      <span className={s.ankiExport} aria-disabled="true">
+    <span className={a.export}>
+      <span className={a.button} aria-disabled="true">
         <AnkiDeckIcon />
       </span>
     </span>

@@ -1,0 +1,57 @@
+/* The Anki export, in the top bar before the corner (#1090, #1550). */
+.export {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* The Anki export: a square icon button. */
+.button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: calc(36px * var(--s));
+  height: calc(36px * var(--s));
+  color: var(--board);
+  border: 3px solid var(--line);
+}
+
+.button svg {
+  width: calc(20px * var(--s));
+  height: calc(20px * var(--s));
+}
+
+.button:hover:not([aria-disabled="true"]) {
+  border-color: var(--accent);
+}
+
+.button[aria-disabled="true"] {
+  color: var(--muted);
+  cursor: default;
+}
+
+.button[aria-busy="true"] {
+  cursor: progress;
+}
+
+/* A bar that keeps the export's place while there is none, so nothing moves. */
+.place {
+  visibility: hidden;
+}
+
+/* A failed export's line, hung under the button. */
+.failed {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 2;
+  width: max-content;
+  max-width: calc(280px * var(--s));
+  padding: 8px 10px;
+  margin: 0;
+  font-family: var(--font-words);
+  font-size: calc(15px * var(--s));
+  color: var(--board);
+  background: var(--wrong-ink);
+  border: 3px solid var(--ink);
+}

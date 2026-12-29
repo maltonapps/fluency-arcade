@@ -232,6 +232,9 @@ importers:
       react-router:
         specifier: ^8.5.5
         version: 8.5.5(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+      sql.js:
+        specifier: 1.17.0
+        version: 1.17.0
       use-intl:
         specifier: ^4.15.1
         version: 4.15.1(@types/react@19.3.0)(react@19.3.0)
@@ -293,9 +296,6 @@ importers:
       drizzle-orm:
         specifier: ^0.45.4
         version: 0.45.4(@cloudflare/workers-types@5.20261217.1)(@neondatabase/serverless@1.2.1)(@opentelemetry/api@1.10.0)(@types/sql.js@1.4.11)(expo-sqlite@58.0.20(expo@58.1.1)(react-native@0.88.1(@babel/core@7.29.13)(@react-native/metro-config@0.88.1(@babel/core@7.29.13))(@types/react@19.3.0)(react@19.3.0))(react@19.3.0))(kysely@0.29.9)(sql.js@1.17.0)
-      jszip:
-        specifier: 3.10.2
-        version: 3.10.2
       next:
         specifier: 16.5.3
         version: 16.5.3(@babel/core@7.29.13)(@opentelemetry/api@1.10.0)(@playwright/test@1.65.2)(@types/node@20.19.43)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
@@ -314,9 +314,6 @@ importers:
       server-only:
         specifier: ^0.0.1
         version: 0.0.1
-      sql.js:
-        specifier: 1.17.0
-        version: 1.17.0
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -333,9 +330,6 @@ importers:
       '@types/react-dom':
         specifier: ^19
         version: 19.3.0(@types/react@19.3.0)
-      '@types/sql.js':
-        specifier: 1.4.11
-        version: 1.4.11
       babel-plugin-react-compiler:
         specifier: ^1.0.0
         version: 1.0.0
@@ -348,6 +342,9 @@ importers:
       eslint-plugin-jsx-a11y:
         specifier: ^6.10.2
         version: 6.10.2(eslint@9.39.5(jiti@2.7.0))
+      sql.js:
+        specifier: 1.17.0
+        version: 1.17.0
 
   packages/core:
     dependencies:
@@ -393,6 +390,9 @@ importers:
       better-auth:
         specifier: ^1.7.29
         version: 1.7.29(@opentelemetry/api@1.10.0)(drizzle-kit@0.31.11)(drizzle-orm@0.45.4(@cloudflare/workers-types@5.20261217.1)(@neondatabase/serverless@1.2.1)(@opentelemetry/api@1.10.0)(@types/sql.js@1.4.11)(expo-sqlite@58.0.20(expo@58.1.1)(react-native@0.88.1(@babel/core@7.29.13)(@react-native/metro-config@0.88.1(@babel/core@7.29.13))(@types/react@19.3.0)(react@19.3.0))(react@19.3.0))(kysely@0.29.9)(sql.js@1.17.0))(next@16.5.3(@babel/core@7.29.13)(@opentelemetry/api@1.10.0)(@playwright/test@1.65.2)(@types/node@20.19.43)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+      jszip:
+        specifier: 3.10.2
+        version: 3.10.2
       radix-ui:
         specifier: ^1.8.1
         version: 1.8.1(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
@@ -402,6 +402,9 @@ importers:
       react-dom:
         specifier: 19.3.0
         version: 19.3.0(react@19.3.0)
+      sql.js:
+        specifier: 1.17.0
+        version: 1.17.0
       use-intl:
         specifier: ^4.15.1
         version: 4.15.1(@types/react@19.3.0)(react@19.3.0)
@@ -412,6 +415,9 @@ importers:
       '@types/react-dom':
         specifier: ^19
         version: 19.3.0(@types/react@19.3.0)
+      '@types/sql.js':
+        specifier: 1.4.11
+        version: 1.4.11
       eslint-plugin-jsx-a11y:
         specifier: ^6.10.2
         version: 6.10.2(eslint@9.39.5(jiti@2.7.0))
