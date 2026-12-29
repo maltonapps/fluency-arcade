@@ -11,6 +11,8 @@ import { useTranslations } from "use-intl";
 import { LangText } from "@/components/LangText";
 import { PixelArt } from "@/components/ui/PixelArt";
 import { wideLesson } from "@/features/script/lessonStyles";
+import { letterEms } from "@/lib/ems";
+import { LEAST_FONT } from "@/lib/fitStep";
 import { pickFont } from "@/lib/pickFont";
 import { useWide } from "@/lib/WideScreen";
 import { BORDER, colors, pixelShadow } from "@/theme/theme";
@@ -22,8 +24,8 @@ export const DONE_GAP = 10;
 /** The room its shadow takes at the row's end. */
 export const DONE_SHADOW = 4;
 /** The type sizes of a word and its meaning in the tile: smaller for a long one, which past the smallest breaks inside itself. */
-const WORD = { most: 22, least: 11, height: 2 * 22 * 1.2 } as const;
-const MEANING = { most: 14, least: 11, height: 3 * 14 * 1.2 } as const;
+const WORD = { most: 22, least: LEAST_FONT, height: 2 * 22 * 1.2 } as const;
+const MEANING = { most: 14, least: LEAST_FONT, height: 3 * 14 * 1.2 } as const;
 
 /** A desktop tile's type sizes, so the longest part of the word and of its meaning keeps one line in a fifth of the board where it can. */
 function useWideFonts(word: string, meaning: string) {
@@ -40,9 +42,16 @@ function useWideFonts(word: string, meaning: string) {
   const width =
     (row - 4 * DONE_GAP) / 5 - 2 * (BORDER + wideStyles.row.paddingHorizontal);
 
+  // Measured letter by letter, as the tile is narrow; the meaning is never larger than its word.
+  const font = pickFont([word], { ...WORD, width, fontScale: 1 }, letterEms);
+
   return {
-    word: pickFont([word], { ...WORD, width, fontScale: 1 }),
-    meaning: pickFont([meaning], { ...MEANING, width, fontScale: 1 }),
+    word: font,
+    meaning: pickFont(
+      [meaning],
+      { ...MEANING, most: Math.min(MEANING.most, font), width, fontScale: 1 },
+      letterEms,
+    ),
   };
 }
 
