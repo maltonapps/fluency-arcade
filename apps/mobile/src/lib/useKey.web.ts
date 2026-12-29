@@ -5,8 +5,9 @@ import { useEffectEvent, useLayoutEffect } from "react";
 const OWNS_KEYS = "input, textarea, select";
 /** An open dialog or menu, which has the keys wherever the focus is: a click on its text leaves it on the page. */
 const OPEN = '[role="dialog"], [role="menu"]';
-/** Enter also belongs to the control that has focus. */
-const OWNS_ENTER = `${OWNS_KEYS}, button, a, [role="button"], [role="link"]`;
+/** The keys that press the control that has focus, which has them too. */
+const PRESSES = ["Enter", " "];
+const OWNS_PRESS = `${OWNS_KEYS}, button, a, [role="button"], [role="link"]`;
 
 function ownedElsewhere(e: KeyboardEvent) {
   return (
@@ -17,7 +18,8 @@ function ownedElsewhere(e: KeyboardEvent) {
     e.defaultPrevented ||
     document.querySelector(OPEN) !== null ||
     (e.target instanceof Element &&
-      e.target.closest(e.key === "Enter" ? OWNS_ENTER : OWNS_KEYS) !== null)
+      e.target.closest(PRESSES.includes(e.key) ? OWNS_PRESS : OWNS_KEYS) !==
+        null)
   );
 }
 
