@@ -4,14 +4,18 @@ import {
   progressSeries,
   type ProgressWindow,
 } from "@fluency-arcade/core/features/progress-page/progressSeries";
-import { labelTimeline } from "@fluency-arcade/core/features/wordbook/wordbookLabels";
+import {
+  labelsByItem,
+  solidByItem,
+} from "@fluency-arcade/core/features/wordbook/wordbookLabels";
 import {
   isPackId,
   loadPack,
   packItems,
 } from "@fluency-arcade/core/packs/index";
 
-import { readAnswerRows } from "../study/data/due.ts";
+import { answerLog } from "../wordbook/answerLog.ts";
+import { readAnswerLog } from "../wordbook/data/answerLogRead.ts";
 
 /**
  * The Progress page for an account in one pack (#596), worked out on read
@@ -24,19 +28,18 @@ async function readProgress(
   packId: string,
   window: ProgressWindow,
 ): Promise<Progress> {
-  const [pack, all] = await Promise.all([
+  const [pack, packed] = await Promise.all([
     loadPack(packId),
-    readAnswerRows(userId, packId),
+    readAnswerLog(userId, packId),
   ]);
   const items = packItems(pack);
   const known = new Set(items.map((i) => i.id));
-  const rows = all.filter((r) => known.has(r.itemId));
+  const log = answerLog(packed, known);
   const now = new Date();
-  const labelsAt = labelTimeline(rows);
 
   return {
-    series: progressSeries(rows, labelsAt, window, now),
-    coverage: packCoverage(items, labelsAt(now)),
+    series: progressSeries(log.rows, solidByItem(log.items), window, now),
+    coverage: packCoverage(items, labelsByItem(log.items, now)),
   };
 }
 

@@ -24,16 +24,30 @@ export type WeakTopic = { topic: Topic; solid: number; total: number };
  */
 export function weakestTopic(
   pack: LanguagePack,
-  rows: readonly AnswerRow[],
+  rows: Iterable<AnswerRow>,
   items: readonly Pick<LabelledItem, "itemId" | "label">[],
 ): WeakTopic | null {
   const solid = new Set(
     items.filter((i) => i.label.label === "solid").map((i) => i.itemId),
   );
-  const played = rows.filter((r) => r.promptKind !== "typing");
+  const played = new Map<string, { right: number; total: number }>();
+
+  for (const r of rows) {
+    if (r.promptKind !== "typing") {
+      const word = played.get(r.itemId) ?? { right: 0, total: 0 };
+
+      word.right += r.outcome === "correct" ? 1 : 0;
+      word.total += 1;
+      played.set(r.itemId, word);
+    }
+  }
 
   const answered = [...breakdownTopics(pack)].flatMap(([topic, words]) => {
-    const answers = played.filter((r) => words.has(r.itemId));
+    const answers = [...words].flatMap((id) => {
+      const word = played.get(id);
+
+      return word ? [{ id, ...word }] : [];
+    });
 
     return answers.length > 0 ? [{ topic, words, answers }] : [];
   });
@@ -42,7 +56,7 @@ export function weakestTopic(
   // answers words of others too, so "two topics played" is read from the
   // words, not from how many topics have one.
   const answeredWords = new Set(
-    answered.flatMap(({ answers }) => answers.map((r) => r.itemId)),
+    answered.flatMap(({ answers }) => answers.map((word) => word.id)),
   );
 
   if (
@@ -60,7 +74,8 @@ export function weakestTopic(
       return [];
     }
 
-    const right = answers.filter((r) => r.outcome === "correct").length;
+    const right = answers.reduce((n, word) => n + word.right, 0);
+    const total = answers.reduce((n, word) => n + word.total, 0);
 
     return [
       {
@@ -68,7 +83,7 @@ export function weakestTopic(
         solid: solidWords,
         total: words.size,
         share: solidWords / words.size,
-        right: right / answers.length,
+        right: right / total,
       },
     ];
   });

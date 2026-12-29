@@ -33,32 +33,45 @@ const itemCards = (answers: readonly ItemAnswer[], now: Date): Card[] =>
     ).values(),
   ].map((kind) => cardOf(kind.map(cardAnswerOf), now));
 
-/**
- * The items answered in `rows`, each labelled by `itemLabel` from one card
- * per prompt kind, as of `now`. Typing race answers never count, so an item
- * only typed is left out. In first-answered order.
- */
-export function labelItems(
-  rows: readonly AnswerRow[],
-  now: Date,
-): LabelledItem[] {
-  const byItem = Map.groupBy(
+/** Each item's answers together, Typing race's left out: what the `ByItem` functions read, an item at a time. */
+export const byItem = <R extends AnswerRow>(
+  rows: readonly R[],
+): Iterable<readonly R[]> =>
+  Map.groupBy(
     rows.filter((r) => r.promptKind !== "typing"),
     (r) => r.itemId,
-  );
+  ).values();
 
-  return [...byItem].map(([itemId, answers]) => {
+/**
+ * Each item labelled by `itemLabel` from one card per prompt kind, as of
+ * `now`, in the order given. `items` has each item's answers together (at
+ * least one, none of Typing race), and only one item's are kept at a time.
+ */
+export const labelByItem = (
+  items: Iterable<readonly AnswerRow[]>,
+  now: Date,
+): LabelledItem[] =>
+  Array.from(items, (answers) => {
     const cards = itemCards(answers, now);
 
     return {
-      itemId,
+      itemId: answers[0].itemId,
       label: itemLabel(cards, answers.length),
       lastAt: new Date(Math.max(...answers.map((a) => a.at.getTime()))),
       nextDue: new Date(Math.min(...cards.map((c) => c.due.getTime()))),
       studied: answers.some((a) => a.rating != null),
     };
   });
-}
+
+/**
+ * The items answered in `rows`, labelled as `labelByItem` does. Typing race
+ * answers never count, so an item only typed is left out. In first-answered
+ * order.
+ */
+export const labelItems = (
+  rows: readonly AnswerRow[],
+  now: Date,
+): LabelledItem[] => labelByItem(byItem(rows), now);
 
 /**
  * An item's chance of being answered right now, 0 to 1: the lowest recall
@@ -85,43 +98,107 @@ export function itemRecall(
 }
 
 /**
- * Every item's label at any moment, from the answers up to it: each card
- * goes through FSRS once (`cardTimeline`), so the Progress page (#596)
- * reads the labels at every point of a chart in one pass over the round
- * log. Typing race answers never count; an item not yet answered then has
+ * An item's label at any moment, from the answers up to it (null before the
+ * first): each card goes through FSRS once (`cardTimeline`). `answers` are
+ * one item's, none of Typing race.
+ */
+function itemTimeline(
+  answers: readonly AnswerRow[],
+): (at: Date) => Label | null {
+  const times = answers.map((a) => a.at.getTime());
+  const cards = [...Map.groupBy(answers, (a) => a.promptKind).values()].map(
+    (kind) => cardTimeline(kind.map(cardAnswerOf)),
+  );
+
+  return (at) => {
+    const answered = times.filter((t) => t <= at.getTime()).length;
+
+    return answered > 0
+      ? itemLabel(
+          cards.map((cardAt) => cardAt(at)).filter((card) => card !== null),
+          answered,
+        ).label
+      : null;
+  };
+}
+
+/**
+ * Every item's label at any moment, so the Progress page's breakdown reads
+ * the labels at every point of its charts in one pass over the round log.
+ * Typing race answers never count; an item not yet answered then has
  * no label.
  */
 export function labelTimeline(
   rows: readonly AnswerRow[],
 ): (at: Date) => Map<string, Label> {
-  const byItem = [
-    ...Map.groupBy(
-      rows.filter((r) => r.promptKind !== "typing"),
-      (r) => r.itemId,
-    ),
-  ].map(([itemId, answers]) => ({
-    itemId,
-    times: answers.map((a) => a.at.getTime()),
-    cards: [...Map.groupBy(answers, (a) => a.promptKind).values()].map((kind) =>
-      cardTimeline(kind.map(cardAnswerOf)),
-    ),
-  }));
+  const timelines = Array.from(
+    byItem(rows),
+    (answers) => [answers[0].itemId, itemTimeline(answers)] as const,
+  );
 
-  return (at) =>
-    new Map(
-      byItem.flatMap(({ itemId, times, cards }) => {
-        const answers = times.filter((t) => t <= at.getTime()).length;
-        const now = cards.flatMap((cardAt): Card[] => {
-          const card = cardAt(at);
+  return (at) => {
+    const labels = new Map<string, Label>();
 
-          return card ? [card] : [];
-        });
+    for (const [itemId, labelAt] of timelines) {
+      const label = labelAt(at);
 
-        return answers > 0
-          ? [[itemId, itemLabel(now, answers).label] as const]
-          : [];
-      }),
+      if (label) {
+        labels.set(itemId, label);
+      }
+    }
+
+    return labels;
+  };
+}
+
+/** How many items were SOLID at each of some moments. */
+export type SolidAt = (moments: readonly Date[]) => number[];
+
+/** How many of the items `labelsAt` labels are SOLID at each moment. */
+export const solidIn =
+  (labelsAt: (at: Date) => ReadonlyMap<string, Label>): SolidAt =>
+  (moments) =>
+    moments.map(
+      (at) => [...labelsAt(at).values()].filter((l) => l === "solid").length,
     );
+
+/**
+ * `solidIn` for `items` as `labelByItem` has them: every moment is counted
+ * for one item before the next, so an account's timelines are never kept
+ * together (#1563).
+ */
+export const solidByItem =
+  (items: Iterable<readonly AnswerRow[]>): SolidAt =>
+  (moments) => {
+    const solid = moments.map(() => 0);
+
+    for (const answers of items) {
+      const labelAt = itemTimeline(answers);
+
+      for (const [i, at] of moments.entries()) {
+        solid[i] += labelAt(at) === "solid" ? 1 : 0;
+      }
+    }
+
+    return solid;
+  };
+
+/** Each item's label at one moment, as `labelTimeline` gives it, of `items` as `labelByItem` has them. */
+export function labelsByItem(
+  items: Iterable<readonly AnswerRow[]>,
+  at: Date,
+): Map<string, Label> {
+  const labels = new Map<string, Label>();
+
+  for (const answers of items) {
+    const label = itemTimeline(answers)(at);
+
+    if (label) {
+      labels.set(answers[0].itemId, label);
+    }
+  }
+
+  return labels;
 }
 
 /** How two items of one label sort; 0 when they tie. */

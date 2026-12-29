@@ -12,10 +12,14 @@ import type { AnswerRow } from "../../game/fsrs/dueCards.ts";
 import type { PromptKind, Reason } from "../../game/types.ts";
 import type { ItemLabel } from "./itemLabel.ts";
 import {
+  byItem,
   groupByLabel,
   itemRecall,
   labelItems,
+  labelsByItem,
   labelTimeline,
+  solidByItem,
+  solidIn,
 } from "./wordbookLabels.ts";
 
 const at = (iso: string) => new Date(iso);
@@ -309,5 +313,39 @@ describe("labelTimeline", () => {
         ),
       );
     }
+  });
+});
+
+describe("solidByItem and labelsByItem", () => {
+  const start = new Date("2026-09-01T10:00:00Z").getTime();
+  const rows = Array.from({ length: 500 }, (_, i): AnswerRow => ({
+    itemId: `item-${String((i * 7) % 19)}`,
+    promptKind: i % 11 === 0 ? "typing" : i % 3 === 0 ? "toBase" : "toTarget",
+    outcome: i % 9 === 4 ? "wrong" : "correct",
+    at: new Date(start + i * 5 * 3_600_000),
+    answerBy: i % 2 === 0 ? "pick" : null,
+  }));
+  const moments = [-1, 0, 20, 40, 70, 104, 200].map(
+    (days) => new Date(start + days * 86_400_000),
+  );
+
+  it("say of every moment what the whole timeline says", () => {
+    const labelsAt = labelTimeline(rows);
+    const solid = solidByItem(byItem(rows))(moments);
+
+    assert.ok(new Set(solid).size > 2, `solid ${solid.join()}`);
+    assert.deepEqual(solid, solidIn(labelsAt)(moments));
+
+    for (const at of moments) {
+      assert.deepEqual(labelsByItem(byItem(rows), at), labelsAt(at));
+    }
+  });
+
+  it("have nothing without answers", () => {
+    assert.deepEqual(
+      solidByItem([])(moments),
+      moments.map(() => 0),
+    );
+    assert.deepEqual(labelsByItem([], moments[0]), new Map());
   });
 });
