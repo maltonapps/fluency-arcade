@@ -1,3 +1,5 @@
+import { PLAYED_AS_HEADER } from "@fluency-arcade/core/lib/playedAsHeader";
+
 import { API_URL } from "@/config/addresses";
 
 import { withSession } from "./withSession";
@@ -24,4 +26,27 @@ export async function api(
   }
 
   return response;
+}
+
+/**
+ * `api` for a save: it names the account it was made as, and the server
+ * refuses it for any other, as another page can have changed the browser's
+ * session. Rejects with no account too, rather than save to whoever is signed in.
+ */
+export async function saveAs(
+  account: string | undefined,
+  path: string,
+  init: { method: "POST" | "PUT"; body: string },
+): Promise<Response> {
+  if (account === undefined) {
+    throw new Error("No account to save to");
+  }
+
+  return api(path, {
+    ...init,
+    headers: {
+      "Content-Type": "application/json",
+      [PLAYED_AS_HEADER]: account,
+    },
+  });
 }

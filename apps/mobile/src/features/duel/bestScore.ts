@@ -2,7 +2,7 @@ import { bestAddress } from "@fluency-arcade/core/lib/apiAddresses";
 import { type QueryClient, queryOptions } from "@tanstack/react-query";
 
 import { readerOf } from "@/features/account/accountReads";
-import { api } from "@/features/account/api";
+import { api, saveAs } from "@/features/account/api";
 
 /**
  * The account's best score in one minigame of a pack, 0 with none yet, as
@@ -33,15 +33,14 @@ export const bestQuery = (packId: string, minigameId: string) =>
     staleTime: Infinity,
   });
 
-/** Saves a score as the account's best, which the server keeps only when it is higher, and shows it. */
+/** Saves a score as the best of `player`, the account that made it, which the server keeps only when it is higher, and shows it. */
 export async function saveBest(
   queryClient: QueryClient,
   { packId, minigameId }: { packId: string; minigameId: string },
   score: number,
+  player: string | undefined,
 ) {
-  const player = readerOf(queryClient);
-
-  await api(bestAddress(packId, minigameId), {
+  await saveAs(player, bestAddress(packId, minigameId), {
     method: "PUT",
     body: JSON.stringify({ score }),
   });

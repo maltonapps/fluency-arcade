@@ -29,6 +29,14 @@ const NOT_JSON = "{not json";
 const sent = (method: string, path: string, bodies: unknown[]): Asked[] =>
   bodies.map((body) => ({ method, path, body }));
 
+/** The one save `body`, made as another account: refused. */
+const asAnother = (method: string, path: string, body: unknown): Asked => ({
+  method,
+  path,
+  body,
+  playedAs: "another account",
+});
+
 /** The requests, for the account `accountId`. A duel that is kept is `saves.test.mts`: each server would keep only the first. */
 export const requestsOf = (accountId: string) =>
   ({
@@ -39,24 +47,34 @@ export const requestsOf = (accountId: string) =>
         { nonsense: true },
         { ...wordStrike({ rounds: 1 }), packId: "nope" },
       ]),
+      asAnother("POST", addresses.duelsAddress(), wordStrike({ rounds: 1 })),
     ],
     premiumAddress: [{ path: addresses.premiumAddress() }],
-    playerLangAddress: sent("POST", addresses.playerLangAddress(), [
-      { playerLang: "ko" },
-      { playerLang: "xx" },
-      NOT_JSON,
-    ]),
-    usernameAddress: sent("POST", addresses.usernameAddress(), [
-      { username: `p${accountId.replace(/\W/g, "").slice(0, 12)}` },
-      { username: "a" },
-      NOT_JSON,
-    ]),
+    playerLangAddress: [
+      ...sent("POST", addresses.playerLangAddress(), [
+        { playerLang: "ko" },
+        { playerLang: "xx" },
+        NOT_JSON,
+      ]),
+      asAnother("POST", addresses.playerLangAddress(), { lang: "ko" }),
+    ],
+    usernameAddress: [
+      ...sent("POST", addresses.usernameAddress(), [
+        { username: `p${accountId.replace(/\W/g, "").slice(0, 12)}` },
+        { username: "a" },
+        NOT_JSON,
+      ]),
+      asAnother("POST", addresses.usernameAddress(), { username: "Free" }),
+    ],
     bestAddress: [
       ...sent("PUT", addresses.bestAddress(PACK_ID, "word-strike"), [
         { score: 300 },
         { score: "x" },
         NOT_JSON,
       ]),
+      asAnother("PUT", addresses.bestAddress(PACK_ID, "word-strike"), {
+        score: 900,
+      }),
       ...["word-strike", "wordbies", "nope"].map((game) => ({
         path: addresses.bestAddress(PACK_ID, game),
       })),
@@ -110,6 +128,7 @@ export const requestsOf = (accountId: string) =>
         { level: 9 },
         NOT_JSON,
       ]),
+      asAnother("POST", addresses.trainingAddress(PACK_ID), { level: 1 }),
       ...PACKS.map((id) => ({ path: addresses.trainingAddress(id) })),
     ],
     trainingTodayAddress: PACKS.map((id) => ({

@@ -7,6 +7,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
+import { PLAYED_AS_HEADER } from "@fluency-arcade/core/lib/playedAsHeader";
+
 import { usernamePost } from "./usernameRoute.ts";
 
 const URL = "http://localhost/api/account/username";
@@ -78,5 +80,16 @@ describe("usernamePost", () => {
 
     assert.deepEqual(await res.json(), { failure: "short" });
     assert.deepEqual(tried, [undefined]);
+  });
+
+  it("refuses a change made as another account with 412, changing nothing", async () => {
+    const POST = usernamePost({
+      currentUserId: () => Promise.resolve("u2"),
+      changeUsername: () => assert.fail("not this account's username"),
+    });
+    const request = post(JSON.stringify({ username: "Free" }));
+
+    request.headers.set(PLAYED_AS_HEADER, "u1");
+    assert.equal((await POST(request)).status, 412);
   });
 });

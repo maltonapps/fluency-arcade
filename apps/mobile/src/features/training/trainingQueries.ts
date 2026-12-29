@@ -12,7 +12,7 @@ import {
 } from "@fluency-arcade/core/lib/apiAddresses";
 import { queryOptions } from "@tanstack/react-query";
 
-import { api, ApiError } from "@/features/account/api";
+import { api, ApiError, saveAs } from "@/features/account/api";
 import { readSignal } from "@/features/account/readLimit";
 
 import type { AppTraining, AppTrainingView } from "./trainingSteps";
@@ -64,16 +64,17 @@ export const trainingQuery = (packId: string) =>
 /**
  * START: today's training, dealt by the server or as it was started before.
  * Null when it can't be played after all (the free one was used up
- * elsewhere). Rejects when offline.
+ * elsewhere). Rejects when offline, or when `player`, who pressed it, is no
+ * longer the account signed in.
  */
 export async function startTraining(
   packId: string,
   level: WordLevel,
+  player: string | undefined,
 ): Promise<AppTraining | null> {
   try {
-    const response = await api(trainingAddress(packId), {
+    const response = await saveAs(player, trainingAddress(packId), {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ level }),
     });
     const training = trainingFromJson(await response.json());

@@ -1,3 +1,4 @@
+import { saverOf } from "../../playedAs.ts";
 import { bodyField } from "./bodyField.ts";
 
 /**
@@ -5,8 +6,8 @@ import { bodyField } from "./bodyField.ts";
  * action: changes the signed-in account's player language to `{ lang }` and
  * answers `{ saved }`, false for a value that isn't a player language. The
  * session and the change are passed in so it can be tested without a
- * database (`src/routes/` passes the real ones). 401 for a guest, 400 for a
- * body that isn't JSON. The session cookie is SameSite=Lax, so another
+ * database (`src/routes/` passes the real ones). 401 for a guest or 412
+ * for a change made as another account (`saverOf`), 400 for a body that isn't JSON. The session cookie is SameSite=Lax, so another
  * site's page can't send it with a POST; the app sends it by hand.
  */
 export function playerLangPost(deps: {
@@ -14,10 +15,10 @@ export function playerLangPost(deps: {
   changePlayerLang: (userId: string, input: unknown) => Promise<boolean>;
 }) {
   return async function POST(request: Request) {
-    const userId = await deps.currentUserId(request);
+    const userId = await saverOf(deps.currentUserId, request);
 
-    if (!userId) {
-      return new Response(null, { status: 401 });
+    if (userId instanceof Response) {
+      return userId;
     }
 
     const lang = await bodyField(request, "lang");

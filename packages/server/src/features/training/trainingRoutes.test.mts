@@ -8,6 +8,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import type { TrainingView } from "@fluency-arcade/core/features/training/training";
+import { PLAYED_AS_HEADER } from "@fluency-arcade/core/lib/playedAsHeader";
 
 import {
   trainingGet,
@@ -125,5 +126,15 @@ describe("the training routes", () => {
       answers.map((a) => a.status),
       [401, 401, 401],
     );
+  });
+
+  it("answer 412 to START pressed as another account, dealing nothing", async () => {
+    const request = post('{"level":1}');
+
+    request.headers.set(PLAYED_AS_HEADER, "u2");
+
+    const res = await trainingPost({ ...on, start: never })(request, ctx());
+
+    assert.equal(res.status, 412);
   });
 });

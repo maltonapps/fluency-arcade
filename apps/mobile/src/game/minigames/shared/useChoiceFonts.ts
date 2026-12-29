@@ -22,12 +22,14 @@ const READING = 16;
  * The type sizes a browser's options share, `columns` to a row of the strip:
  * a long one shrinks them all, by the website's steps, and wraps between its
  * words after that. A reading of its own line has its own size; a desktop's
- * is the browser's ruby. Null on a phone, which shrinks each itself.
+ * is the browser's ruby. `beside` is the width something else takes of a
+ * desktop's row (Wordbies' LOCKED). Null on a phone, which shrinks each itself.
  */
 export function useChoiceFonts(
   options: readonly string[],
   readings: Round["readings"],
   columns: number,
+  beside = 0,
 ): { option: number; reading: number } | null {
   const wide = useWide();
   const board = useBoardStyles();
@@ -38,7 +40,8 @@ export function useChoiceFonts(
     (row + gap) / columns - gap - 2 * (pad + BORDER);
 
   if (wide && board) {
-    const row = boardRoom(wide) - 2 * Number(board.strip.paddingHorizontal);
+    const row =
+      boardRoom(wide) - 2 * Number(board.strip.paddingHorizontal) - beside;
 
     return {
       option: fitWords(options, WIDE.font, roomIn(row, WIDE.pad)),

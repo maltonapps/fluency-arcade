@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 
+import { readerOf } from "@/features/account/accountReads";
 import { useSettings } from "@/features/settings/SettingsProvider";
 import { useInFlight } from "@/lib/useInFlight";
 
@@ -19,7 +20,7 @@ export function useTrainingRun(packId: string) {
   const [run, setRun] = useState<AppTraining | null>(null);
   const inFlight = useInFlight<true>();
   const dealing = useMutation({
-    mutationFn: () => startTraining(packId, wordLevel),
+    mutationFn: () => startTraining(packId, wordLevel, readerOf(queryClient)),
     // With no connection it fails at once, not once there is one.
     networkMode: "always",
   });

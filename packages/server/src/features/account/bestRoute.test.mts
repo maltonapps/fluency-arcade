@@ -8,6 +8,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
+import { PLAYED_AS_HEADER } from "@fluency-arcade/core/lib/playedAsHeader";
+
 import { bestGet, bestPut } from "./bestRoute.ts";
 
 const URL = "http://localhost/api/packs/es-en/bests/word-strike";
@@ -101,5 +103,16 @@ describe("bestPut", () => {
 
       assert.equal(res.status, 400);
     }
+  });
+
+  it("answers 412 for a score made as another account and writes nothing", async () => {
+    const PUT = bestPut({
+      currentUserId: () => Promise.resolve("u2"),
+      writeBest: () => assert.fail("not this account's best"),
+    });
+    const request = put('{"score":430}');
+
+    request.headers.set(PLAYED_AS_HEADER, "u1");
+    assert.equal((await PUT(request, ctx("es-en", "word-strike"))).status, 412);
   });
 });
