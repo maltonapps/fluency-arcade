@@ -32,9 +32,9 @@ function cameBackFailed(): MethodFailure | null {
 /**
  * LINK and UNLINK on the account page's sign-in methods, one at a time, as
  * the web's, for `account`, the one the page shows; the server refuses them
- * when another one is signed in: `busy` is the method being linked or unlinked, and `failed`
- * why the last one didn't happen. Either way the linked methods are read
- * again.
+ * when another one is signed in: `busy` is the method being linked or
+ * unlinked, and `failed` why the last one didn't happen. Either way the
+ * linked methods are read again.
  */
 export function useMethodActions(account: string) {
   const queryClient = useQueryClient();
