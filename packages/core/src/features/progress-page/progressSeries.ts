@@ -1,11 +1,11 @@
 /**
  * The Progress page's charts (#596): SOLID ITEMS, RIGHT ANSWERS and SPEED
- * over one window, worked out on read from the round log by reading the
- * Wordbook's labels (#590) at each point from one `labelTimeline`; nothing
+ * over one window, worked out on read from the round log, with the items
+ * the Wordbook labels SOLID (#590) counted at each point (`SolidAt`); nothing
  * is stored.
  */
 import type { TimedAnswerRow } from "../../game/fsrs/dueCards.ts";
-import type { Label } from "../wordbook/itemLabel.ts";
+import type { SolidAt } from "../wordbook/wordbookLabels.ts";
 
 /** The window switch: 4 WEEKS by day, 3 MONTHS by week, ALL TIME by month. */
 export const WINDOWS = ["4w", "3m", "all"] as const;
@@ -90,51 +90,59 @@ function periods(window: ProgressWindow, first: number, now: Date) {
   })).filter((p) => p.end > first);
 }
 
-const average = (values: readonly number[]) =>
-  values.length > 0
-    ? values.reduce((sum, v) => sum + v, 0) / values.length
-    : null;
+/** A stretch of time: after `start`, up to `end`. */
+type Span = { start: number; end: number };
 
-/** Share right, speed and share too slow of `rows`. */
-function figures(rows: readonly TimedAnswerRow[]): ProgressFigures {
-  const right = rows.filter((r) => r.outcome === "correct");
+/** Share right, speed and share too slow of the `rows` in each of `spans`, from one pass over them; Typing race's never count. */
+function figuresIn(
+  rows: Iterable<TimedAnswerRow>,
+  spans: readonly Span[],
+): ProgressFigures[] {
+  const tallies = spans.map(({ start, end }) => ({
+    start,
+    end,
+    total: 0,
+    right: 0,
+    tooSlow: 0,
+    timed: 0,
+    ms: 0,
+  }));
 
-  return {
-    right: rows.length > 0 ? right.length / rows.length : null,
-    speedMs: average(
-      right.flatMap((r) => (r.answerMs === null ? [] : [r.answerMs])),
-    ),
-    tooSlow:
-      rows.length > 0
-        ? rows.filter((r) => r.outcome === "timeout").length / rows.length
-        : null,
-  };
+  for (const { at, promptKind, outcome, answerMs } of rows) {
+    const time = at.getTime();
+
+    for (const t of promptKind === "typing" ? [] : tallies) {
+      if (time > t.start && time <= t.end) {
+        t.total += 1;
+        t.tooSlow += outcome === "timeout" ? 1 : 0;
+
+        if (outcome === "correct") {
+          t.right += 1;
+          t.timed += answerMs === null ? 0 : 1;
+          t.ms += answerMs ?? 0;
+        }
+      }
+    }
+  }
+
+  return tallies.map(({ total, right, tooSlow, timed, ms }) => ({
+    right: total > 0 ? right / total : null,
+    speedMs: timed > 0 ? ms / timed : null,
+    tooSlow: total > 0 ? tooSlow / total : null,
+  }));
 }
 
-const between = (rows: readonly TimedAnswerRow[], start: number, end: number) =>
-  rows.filter((r) => r.at.getTime() > start && r.at.getTime() <= end);
-
-/** Every item's label at a moment: `labelTimeline` over the same rows. */
-type LabelsAt = (at: Date) => ReadonlyMap<string, Label>;
-
-const solidAt = (labelsAt: LabelsAt, at: number) =>
-  [...labelsAt(new Date(at)).values()].filter((l) => l === "solid").length;
-
-/** A rolling window's figures, the ones before it and its change in SOLID items. */
-function windowed(
-  rows: readonly TimedAnswerRow[],
-  labelsAt: LabelsAt,
+/** A rolling window and the one before it, up to `end`. */
+function windowSpans(
   { points, ms }: { points: number; ms: number },
   end: number,
-  solid: number,
-) {
+): [window: Span, before: Span] {
   const start = end - points * ms;
 
-  return {
-    solidChange: solid - solidAt(labelsAt, start),
-    window: figures(between(rows, start, end)),
-    before: figures(between(rows, start - points * ms, start)),
-  };
+  return [
+    { start, end },
+    { start: start - points * ms, end: start },
+  ];
 }
 
 /**
@@ -143,20 +151,19 @@ function windowed(
  * Each share is null with no answers; Typing race answers never count.
  */
 export function weekChange(
-  rows: readonly TimedAnswerRow[],
-  labelsAt: LabelsAt,
+  rows: Iterable<TimedAnswerRow>,
+  solidAt: SolidAt,
   now: Date,
 ) {
-  const end = now.getTime();
-  const { solidChange, window, before } = windowed(
-    rows.filter((r) => r.promptKind !== "typing"),
-    labelsAt,
-    { points: 7, ms: DAY_MS },
-    end,
-    solidAt(labelsAt, end),
-  );
+  const spans = windowSpans({ points: 7, ms: DAY_MS }, now.getTime());
+  const [window, before] = figuresIn(rows, spans);
+  const [solid, solidBefore] = solidAt([now, new Date(spans[0].start)]);
 
-  return { solidChange, right: window.right, before: before.right };
+  return {
+    solidChange: solid - solidBefore,
+    right: window.right,
+    before: before.right,
+  };
 }
 
 /** RIGHT's change this week (`weekChange`), in whole points as each week's share reads; null without both weeks' answers, or no week yet. */
@@ -168,48 +175,66 @@ export function rightChange(week: ReturnType<typeof weekChange> | null) {
 
 /**
  * The charts for `window` as of `now`, from an account's rounds in one pack
- * and their labels at any moment (`labelTimeline(rows)`):
- * before its first round, the first week with nothing drawn. Typing race
+ * (gone through more than once) and `solidAt`, which counts the SOLID items
+ * of the same rounds: before its first round, the first week with nothing
+ * drawn. Typing race
  * answers never count.
  */
 export function progressSeries(
-  rows: readonly TimedAnswerRow[],
-  labelsAt: LabelsAt,
+  rows: Iterable<TimedAnswerRow>,
+  solidAt: SolidAt,
   window: ProgressWindow,
   now: Date,
 ): ProgressSeries {
-  const counted = rows
-    .filter((r) => r.promptKind !== "typing" && r.at <= now)
-    .sort((a, b) => a.at.getTime() - b.at.getTime());
-  const first = counted.at(0)?.at.getTime();
+  const end = now.getTime();
+  let first = Infinity;
 
-  if (first === undefined) {
+  for (const { promptKind, at } of rows) {
+    if (promptKind !== "typing" && at.getTime() <= end) {
+      first = Math.min(first, at.getTime());
+    }
+  }
+
+  if (first === Infinity) {
     return {
       since: null,
       firstWeek: true,
       points: [],
       solid: 0,
       solidChange: null,
-      window: figures([]),
+      window: { right: null, speedMs: null, tooSlow: null },
       before: null,
     };
   }
 
-  const points = periods(window, first, now).map(({ start, end }) => ({
-    end: new Date(end),
-    solid: solidAt(labelsAt, end),
-    ...figures(between(counted, start, end)),
-  }));
-  const solid = solidAt(labelsAt, now.getTime());
-  const end = now.getTime();
+  const spans = periods(window, first, now);
+  // ALL TIME has nothing before it to compare with.
+  const [whole, before] =
+    window === "all"
+      ? [{ start: -Infinity, end }]
+      : windowSpans(ROLLING[window], end);
+  const [wholeFigures, beforeFigures, ...figures] = figuresIn(rows, [
+    whole,
+    before ?? whole,
+    ...spans,
+  ]);
+  const [solid, solidBefore, ...solids] = solidAt(
+    [end, before?.end ?? end, ...spans.map((span) => span.end)].map(
+      (at) => new Date(at),
+    ),
+  );
 
   return {
     since: new Date(first),
-    firstWeek: now.getTime() - first < FIRST_WEEK_MS,
-    points,
+    firstWeek: end - first < FIRST_WEEK_MS,
+    points: spans.map((span, i) => ({
+      end: new Date(span.end),
+      solid: solids[i],
+      ...figures[i],
+    })),
     solid,
-    ...(window === "all"
-      ? { solidChange: null, window: figures(counted), before: null }
-      : windowed(counted, labelsAt, ROLLING[window], end, solid)),
+    solidChange: before ? solid - solidBefore : null,
+    window: wholeFigures,
+    before: before ? beforeFigures : null,
   };
 }

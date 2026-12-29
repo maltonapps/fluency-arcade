@@ -50,7 +50,7 @@ For each product decision you take, pick the option you'd recommend and write it
 
 ## Never
 
-- Write to the production database, or run `pnpm db:migrate:prod`. The local `DATABASE_URL` is the development database in Docker, shared by all worktrees (`pnpm db:up` starts it, README: Accounts; the Neon project `fluency-arcade-dev`, separate from prod's, is the fallback): there you may run `pnpm db:migrate` and write test data. A PR's migrations reach prod automatically when Matt merges it: the Migration test tries them on a throwaway branch of prod, and the production build applies them (ADR 0014). They must work with the code that is live now (`docs/standards/architecture-and-data.md` §7).
+- Write to the production database, or run `pnpm db:migrate:prod`. The local `DATABASE_URL` is the development database in Docker, shared by all worktrees (`pnpm db:up` starts it, README: Accounts): there you may run `pnpm db:migrate` and write test data. A PR's migrations reach prod automatically when Matt merges it: the Migration test tries them on a throwaway branch of prod, and the production build applies them (ADR 0014). They must work with the code that is live now (`docs/standards/architecture-and-data.md` §7).
 - Merge a PR, push to `main`, or force-push.
 - Build an issue that isn't `ready-for-agent`.
 - Open an issue for a new feature. You only open issues for bugs, small polish and pack content, labelled `found-by-bot`, with at most 2 of them open at once. Feature ideas go to Matt as suggestions (see Ideas).

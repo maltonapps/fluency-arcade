@@ -44,7 +44,7 @@ export function askableIn(
 }
 
 /** Each item's kind of its latest miss (Typing race aside); items never missed are absent. */
-function lastMissKinds(rows: readonly AnswerRow[]): Map<string, FocusKind> {
+function lastMissKinds(rows: Iterable<AnswerRow>): Map<string, FocusKind> {
   const latest = new Map<string, { at: Date; kind: FocusKind }>();
 
   for (const row of rows) {
@@ -92,7 +92,7 @@ function pickWay(
 /** The DUE items among `items` (labelled from `rows`), lowest recall chance first, ties by item id. */
 export function dueItems(
   items: readonly LabelledItem[],
-  rows: readonly AnswerRow[],
+  rows: Iterable<AnswerRow>,
 ): DueItem[] {
   const missKinds = lastMissKinds(rows);
 
@@ -135,23 +135,27 @@ export const duePractice = (
  * with none.
  */
 export function answerTimeMs(
-  rows: readonly TimedAnswerRow[],
+  rows: Iterable<TimedAnswerRow>,
   now: Date,
 ): number {
   const from = now.getTime() - WORDBOOK.answerTimeDays * 86_400_000;
-  const times = rows.flatMap((r) =>
-    r.outcome === "correct" &&
-    r.promptKind !== "typing" &&
-    r.answerMs !== null &&
-    r.at.getTime() > from &&
-    r.at <= now
-      ? [r.answerMs]
-      : [],
-  );
+  let sum = 0;
+  let count = 0;
 
-  return times.length === 0
-    ? WORDBOOK.answerTimeMs
-    : times.reduce((sum, ms) => sum + ms, 0) / times.length;
+  for (const r of rows) {
+    if (
+      r.outcome === "correct" &&
+      r.promptKind !== "typing" &&
+      r.answerMs !== null &&
+      r.at.getTime() > from &&
+      r.at <= now
+    ) {
+      sum += r.answerMs;
+      count += 1;
+    }
+  }
+
+  return count === 0 ? WORDBOOK.answerTimeMs : sum / count;
 }
 
 /** ABOUT N MIN: `items` rounds at `answerMs` each, rounded up to whole minutes, at least 1. */

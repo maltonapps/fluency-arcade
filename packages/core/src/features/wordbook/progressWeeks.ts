@@ -1,12 +1,12 @@
 /**
  * PROGRESS's weeks (#599): rolling weeks of `WORDBOOK.weekDays` days ending
  * now, as many as the account has played in (at most
- * `WORDBOOK.chartWeeks`). Worked out on read by replaying the label function
- * over the round log up to each week's end; nothing is stored.
+ * `WORDBOOK.chartWeeks`). Worked out on read from the round log's labels at
+ * each week's end; nothing is stored.
  */
 import { WORDBOOK } from "../../config/game.ts";
 import type { AnswerRow } from "../../game/fsrs/dueCards.ts";
-import { labelItems } from "./wordbookLabels.ts";
+import type { SolidAt } from "./wordbookLabels.ts";
 
 /** One week: the items SOLID at its end, and its share of right answers (0 to 1; null with no answers). */
 export type ProgressWeek = { solid: number; right: number | null };
@@ -16,39 +16,50 @@ const WEEK_MS = WORDBOOK.weekDays * 86_400_000;
 /**
  * The weeks since the first round in `rows`, oldest first, this week (ending
  * at `now`) last: one only in the account's first week, none before any
- * round. Typing race answers never count.
+ * round. `solidAt` counts the SOLID items of the same rounds.
+ * Typing race answers never count.
  */
 export function progressWeeks(
-  rows: readonly AnswerRow[],
+  rows: Iterable<AnswerRow>,
+  solidAt: SolidAt,
   now: Date,
 ): ProgressWeek[] {
-  const counted = rows.filter((r) => r.promptKind !== "typing");
+  /** The answers of each of the last weeks, this one first. */
+  const recent = Array.from({ length: WORDBOOK.chartWeeks }, () => ({
+    right: 0,
+    total: 0,
+  }));
+  let first = Infinity;
 
-  if (counted.length === 0) {
+  for (const row of rows) {
+    if (row.promptKind !== "typing") {
+      const at = row.at.getTime();
+      const ago = Math.floor((now.getTime() - at) / WEEK_MS);
+      const week = ago < 0 ? undefined : recent.at(ago);
+
+      first = Math.min(first, at);
+
+      if (week) {
+        week.total += 1;
+        week.right += row.outcome === "correct" ? 1 : 0;
+      }
+    }
+  }
+
+  if (first === Infinity) {
     return [];
   }
 
-  // A loop, not Math.min(...rows): a long round log is too many arguments.
-  const first = counted.reduce(
-    (low, r) => Math.min(low, r.at.getTime()),
-    Infinity,
-  );
-  const weeks = Math.min(
-    WORDBOOK.chartWeeks,
-    Math.floor((now.getTime() - first) / WEEK_MS) + 1,
+  const weeks = Math.max(0, Math.floor((now.getTime() - first) / WEEK_MS) + 1);
+  const played = recent.slice(0, weeks);
+  const solid = solidAt(
+    played.map((_, ago) => new Date(now.getTime() - ago * WEEK_MS)),
   );
 
-  return Array.from({ length: weeks }, (_, i) => {
-    const end = now.getTime() - (weeks - 1 - i) * WEEK_MS;
-    const upToEnd = counted.filter((r) => r.at.getTime() <= end);
-    const inWeek = upToEnd.filter((r) => r.at.getTime() > end - WEEK_MS);
-    const right = inWeek.filter((r) => r.outcome === "correct").length;
-
-    return {
-      solid: labelItems(upToEnd, new Date(end)).filter(
-        (item) => item.label.label === "solid",
-      ).length,
-      right: inWeek.length > 0 ? right / inWeek.length : null,
-    };
-  });
+  return played
+    .map(({ right, total }, ago) => ({
+      solid: solid[ago],
+      right: total > 0 ? right / total : null,
+    }))
+    .reverse();
 }

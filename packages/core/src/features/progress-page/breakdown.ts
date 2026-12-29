@@ -27,7 +27,7 @@ import {
   focusKindOf,
 } from "../wordbook/focusKinds.ts";
 import type { Label } from "../wordbook/itemLabel.ts";
-import { labelTimeline } from "../wordbook/wordbookLabels.ts";
+import { labelTimeline, solidIn } from "../wordbook/wordbookLabels.ts";
 import {
   type ProgressSeries,
   progressSeries,
@@ -176,8 +176,9 @@ function rowOf(
   now: Date,
   words: number | null,
 ): BreakdownRow {
-  const series = progressSeries(rows, labelsAt, window, now);
-  const week = series.firstWeek ? null : weekChange(rows, labelsAt, now);
+  const solidAt = solidIn(labelsAt);
+  const series = progressSeries(rows, solidAt, window, now);
+  const week = series.firstWeek ? null : weekChange(rows, solidAt, now);
 
   return {
     ...key,

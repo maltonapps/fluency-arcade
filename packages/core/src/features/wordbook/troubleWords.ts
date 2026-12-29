@@ -37,46 +37,63 @@ function tally(itemId: string, answers: readonly AnswerRow[]): Ranked {
 
 /**
  * Up to `max` items (the Progress page's `WORDBOOK.troubleWords`; every one for
- * study mode's TROUBLE WORDS) among `rows` answered
- * `WORDBOOK.troubleAnswers` times or more (Typing race aside) with
+ * study mode's TROUBLE WORDS) answered
+ * `WORDBOOK.troubleAnswers` times or more with
  * `WORDBOOK.troubleRight` of them or fewer right: the worst share right
- * first, then the latest miss, then item id.
+ * first, then the latest miss, then item id. `items` has each item's answers
+ * together, none of Typing race.
  */
-export function troubleWords(
-  rows: readonly AnswerRow[],
+export function troubleByItem(
+  items: Iterable<readonly AnswerRow[]>,
   max: number = WORDBOOK.troubleWords,
 ): TroubleWord[] {
-  const byItem = new Map<string, AnswerRow[]>();
+  const ranked: Ranked[] = [];
 
-  for (const row of rows) {
-    if (row.promptKind !== "typing") {
-      const answers = byItem.get(row.itemId);
+  for (const answers of items) {
+    const t = tally(answers[0].itemId, answers);
 
-      if (answers) {
-        answers.push(row);
-      } else {
-        byItem.set(row.itemId, [row]);
-      }
+    if (
+      t.total >= WORDBOOK.troubleAnswers &&
+      t.share <= WORDBOOK.troubleRight
+    ) {
+      ranked.push(t);
     }
   }
 
-  const ranked = [...byItem]
-    .map(([itemId, answers]) => tally(itemId, answers))
-    .filter(
-      (t) =>
-        t.total >= WORDBOOK.troubleAnswers && t.share <= WORDBOOK.troubleRight,
-    )
+  return ranked
     .sort(
       (a, b) =>
         a.share - b.share ||
         b.lastMiss - a.lastMiss ||
         a.itemId.localeCompare(b.itemId),
-    );
+    )
+    .slice(0, max)
+    .map(({ itemId, right, total, missedLast }) => ({
+      itemId,
+      right,
+      total,
+      missedLast,
+    }));
+}
 
-  return ranked.slice(0, max).map(({ itemId, right, total, missedLast }) => ({
-    itemId,
-    right,
-    total,
-    missedLast,
-  }));
+/** `troubleByItem` among `rows`; Typing race answers never count. */
+export function troubleWords(
+  rows: readonly AnswerRow[],
+  max?: number,
+): TroubleWord[] {
+  const items = new Map<string, AnswerRow[]>();
+
+  for (const row of rows) {
+    if (row.promptKind !== "typing") {
+      const answers = items.get(row.itemId);
+
+      if (answers) {
+        answers.push(row);
+      } else {
+        items.set(row.itemId, [row]);
+      }
+    }
+  }
+
+  return troubleByItem(items.values(), max);
 }

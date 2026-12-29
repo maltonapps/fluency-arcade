@@ -6,6 +6,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
+import { createEmptyCard, fsrs, Rating } from "ts-fsrs";
+
 import { cardOf, cardTimeline, comeBackTimes, isDue } from "./cardOf.ts";
 
 const at = (iso: string) => new Date(iso);
@@ -94,6 +96,45 @@ describe("cardOf", () => {
 
     assert.deepEqual(cardOf(answers.toReversed(), now), cardOf(answers, now));
     assert.equal(cardOf(answers.toReversed(), now).lastRight, true);
+  });
+});
+
+describe("cardTimeline and FSRS", () => {
+  it("give the recall chance and stability FSRS gives its own card, at every age and after every kind of answer", () => {
+    const scheduler = fsrs({ request_retention: 0.9 });
+    const start = at("2026-10-01T10:00:00Z").getTime();
+    // Same-day answers, long gaps, misses in a row.
+    const answers = [0, 0.01, 1, 1.2, 9, 40, 41, 41.5, 80].map((days, i) => ({
+      at: new Date(start + days * 86_400_000),
+      right: i % 4 !== 2 && i !== 7,
+    }));
+    const cardAt = cardTimeline(answers);
+    let card = createEmptyCard(answers[0].at);
+
+    for (const [i, answer] of answers.entries()) {
+      card = scheduler.next(
+        card,
+        answer.at,
+        answer.right ? Rating.Good : Rating.Again,
+      ).card;
+
+      const next = answers.at(i + 1)?.at.getTime() ?? Infinity;
+
+      for (const days of [0, 0.5, 1, 7.9, 30, 400]) {
+        const now = new Date(answer.at.getTime() + days * 86_400_000);
+
+        if (now.getTime() < next) {
+          const mine = cardAt(now);
+
+          assert.equal(
+            mine?.recall,
+            scheduler.get_retrievability(card, now, false),
+          );
+          assert.equal(mine.stability, card.stability);
+          assert.deepEqual(mine, cardOf(answers.slice(0, i + 1), now));
+        }
+      }
+    }
   });
 });
 

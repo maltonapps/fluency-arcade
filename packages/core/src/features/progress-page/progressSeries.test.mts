@@ -10,7 +10,7 @@ import { describe, it } from "node:test";
 
 import type { TimedAnswerRow } from "../../game/fsrs/dueCards.ts";
 import type { PromptKind, Reason } from "../../game/types.ts";
-import { labelTimeline } from "../wordbook/wordbookLabels.ts";
+import { byItem, solidByItem } from "../wordbook/wordbookLabels.ts";
 import {
   progressSeries,
   type ProgressWindow,
@@ -36,7 +36,7 @@ const row = (
 });
 
 const seriesOf = (rows: TimedAnswerRow[], window: ProgressWindow) =>
-  progressSeries(rows, labelTimeline(rows), window, NOW);
+  progressSeries(rows, solidByItem(byItem(rows)), window, NOW);
 
 describe("progressSeries: points", () => {
   it("is the first week, with nothing drawn, before the first round, Typing race aside", () => {
@@ -50,7 +50,7 @@ describe("progressSeries: points", () => {
       before: null,
     };
 
-    assert.deepEqual(progressSeries([], labelTimeline([]), "4w", NOW), none);
+    assert.deepEqual(progressSeries([], solidByItem([]), "4w", NOW), none);
     assert.deepEqual(seriesOf([row("a", 1, "correct", "typing")], "4w"), none);
   });
 
@@ -177,6 +177,21 @@ describe("progressSeries: the window's figures", () => {
       speedMs: 4000,
       tooSlow: 0,
     });
+  });
+
+  it("counts an answer exactly on a window's start in the one before, and one at its end in it", () => {
+    const { window, before, points } = seriesOf(
+      [row("a", 40), row("a", 28, "wrong"), row("b", 7, "wrong"), row("c", 0)],
+      "4w",
+    );
+
+    assert.equal(window.right, 0.5);
+    assert.equal(before?.right, 0.5);
+    // The day that ends 7 days ago, not the one that starts then.
+    assert.deepEqual(
+      points.slice(-8, -6).map((p) => p.right),
+      [0, null],
+    );
   });
 
   it("gives the change in SOLID ITEMS over the window", () => {

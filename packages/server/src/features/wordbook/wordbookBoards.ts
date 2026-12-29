@@ -5,68 +5,49 @@ import {
 import { mixedUpPairs } from "@fluency-arcade/core/features/wordbook/mixedUp";
 import { progressWeeks } from "@fluency-arcade/core/features/wordbook/progressWeeks";
 import { slowWords } from "@fluency-arcade/core/features/wordbook/slowWords";
-import { troubleWords } from "@fluency-arcade/core/features/wordbook/troubleWords";
+import { troubleByItem } from "@fluency-arcade/core/features/wordbook/troubleWords";
 import { weakestTopic } from "@fluency-arcade/core/features/wordbook/weakestTopic";
 import { weakWay } from "@fluency-arcade/core/features/wordbook/weakWay";
 import type { WordbookBoards } from "@fluency-arcade/core/features/wordbook/wordbook";
-import { labelItems } from "@fluency-arcade/core/features/wordbook/wordbookLabels";
-import type { TimedAnswerRow } from "@fluency-arcade/core/game/fsrs/dueCards";
 import {
-  askableGaps,
-  loadPack,
-  packItems,
-} from "@fluency-arcade/core/packs/index";
+  labelByItem,
+  type LabelledItem,
+  solidByItem,
+} from "@fluency-arcade/core/features/wordbook/wordbookLabels";
+import { askableGaps, loadPack } from "@fluency-arcade/core/packs/index";
+import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 
-import { readAnswerRows } from "../study/data/due.ts";
-import { readRecentRows } from "./data/recentRows.ts";
+import { answerLog } from "./answerLog.ts";
+import { readAnswerLog } from "./data/answerLogRead.ts";
+import { readRecentRows, type RecentRow } from "./data/recentRows.ts";
+import { loadItemIds } from "./data/wordbookItems.ts";
 
 /**
- * The account's round log in one pack and its labels: rounds of
- * items the pack doesn't know are left out, as the list leaves them out.
- * `answers` is the log when the caller has already started that read.
+ * PROGRESS and the findings as of `now` (#599, #661, #1033, #592, #1212),
+ * from an account's round log in the pack, its labels then (`items`) and its
+ * last days' rounds (`recent`). `recent` may still hold items the pack
+ * doesn't know; the log and the labels hold only `known` ones.
  */
-async function readLabelled(
-  userId: string,
-  packId: string,
+export function wordbookBoardsOf(
+  pack: LanguagePack,
+  known: ReadonlySet<string>,
+  { items: byItem, rows }: ReturnType<typeof answerLog>,
+  items: readonly LabelledItem[],
+  recent: readonly RecentRow[],
   now: Date,
-  answers: Promise<TimedAnswerRow[]> = readAnswerRows(userId, packId),
-) {
-  const [pack, all] = await Promise.all([loadPack(packId), answers]);
-  const known = new Set(packItems(pack).map((i) => i.id));
-  const rows = all.filter((r) => known.has(r.itemId));
-
-  return { pack, known, rows, items: labelItems(rows, now) };
-}
-
-/**
- * PROGRESS and the findings for an account in one pack (#599, #661, #1033, #592, #1212), for the
- * `/wordbook` page and the mobile app's Wordbook route (#691), worked out
- * from its round log on read with the Wordbook's labels: nothing is stored.
- * `answers` is the log when the caller has already started that read. The
- * caller has read the session and checked the pack.
- */
-export async function readWordbookBoards(
-  userId: string,
-  packId: string,
-  answers?: Promise<TimedAnswerRow[]>,
-): Promise<WordbookBoards> {
-  const now = new Date();
-  const [{ pack, known, rows, items }, recent] = await Promise.all([
-    readLabelled(userId, packId, now, answers),
-    readRecentRows(userId, packId, now),
-  ]);
+): WordbookBoards {
   const slow = slowWords(pack, recent, now);
   const slowest = slow.at(0);
 
   return {
-    weeks: progressWeeks(rows, now),
+    weeks: progressWeeks(rows, solidByItem(byItem), now),
     today:
       items.length === 0
         ? null
         : {
             due: dueItems(items, rows),
             answerMs: answerTimeMs(rows, now),
-            trouble: troubleWords(rows),
+            trouble: troubleByItem(byItem),
             weakTopic: weakestTopic(pack, rows, items),
             weakWay: weakWay(
               recent.filter((r) => known.has(r.itemId)),
@@ -77,4 +58,34 @@ export async function readWordbookBoards(
             slow: slowest ? { count: slow.length, slowest } : null,
           },
   };
+}
+
+/**
+ * PROGRESS and the findings for an account in one pack, for the
+ * `/wordbook` page, worked out from its round log on read with the
+ * Wordbook's labels: nothing is stored. Rounds of items the pack doesn't
+ * know are left out, as the list leaves them out. The caller has read the
+ * session and checked the pack.
+ */
+export async function readWordbookBoards(
+  userId: string,
+  packId: string,
+): Promise<WordbookBoards> {
+  const now = new Date();
+  const [pack, known, packed, recent] = await Promise.all([
+    loadPack(packId),
+    loadItemIds(packId),
+    readAnswerLog(userId, packId),
+    readRecentRows(userId, packId, now),
+  ]);
+  const log = answerLog(packed, known);
+
+  return wordbookBoardsOf(
+    pack,
+    known,
+    log,
+    labelByItem(log.items, now),
+    recent,
+    now,
+  );
 }
