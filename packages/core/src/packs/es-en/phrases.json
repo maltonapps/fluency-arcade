@@ -734,7 +734,7 @@
   {
     "id": "phrase.good-restaurant-near-here",
     "kind": "phrase",
-    "target": "¿Hay algún buen restaurante por aquí cerca?",
+    "target": "¿Hay un buen restaurante por aquí?",
     "base": [
       "Is there a good restaurant near here?",
       "Is there a good restaurant around here?"
