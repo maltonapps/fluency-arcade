@@ -51,7 +51,8 @@ const FrameNavContext = createContext<FrameNav | null>(null);
  * to the screen's height, for a game over that scrolls its own panel. A tap
  * anywhere leaves the keyboard up, as without the scroll: the answer box
  * keeps it between rounds. On a desktop layout the board fills the frame,
- * with BACK and sound in a bar above it (`ModeBar`), as on the website.
+ * with BACK and sound in a bar above it (`ModeBar`, or the screen's own
+ * `bar`), as on the website.
  */
 export function DuelFrame({
   onBack,
@@ -59,10 +60,13 @@ export function DuelFrame({
   status,
   jolt = 0,
   scroll,
+  bar,
   children,
 }: FrameNav & {
   jolt?: number;
   scroll?: "grow" | "fixed";
+  /** A desktop's, in `ModeBar`'s place: the daily quiz's. */
+  bar?: ReactNode;
   children: ReactNode;
 }) {
   const tablet = useTablet();
@@ -100,7 +104,8 @@ export function DuelFrame({
       behavior="padding"
       style={[styles.fill, wide && { gap: 14 * wide.s }]}
     >
-      {wide && <ModeBar s={wide.s} onBack={onBack} backLabel={backLabel} />}
+      {wide &&
+        (bar ?? <ModeBar s={wide.s} onBack={onBack} backLabel={backLabel} />)}
       {scroll === undefined ? (
         content
       ) : (

@@ -17,7 +17,8 @@ import { useBoardStyles } from "./boardStyles";
 import { PointsTag } from "./PointsTag";
 
 /**
- * The HUD's right end: a daily's, training's or practice's tag, the best line, and the
+ * The HUD's right end: a daily's, training's or practice's tag (a desktop has
+ * the first two in the hearts' place, `Hud`), the best line, and the
  * score with the points just scored (or an arcade `combo`) beside it.
  * On a phone the lines sit beside the score, smaller (round 74's score, 26),
  * with the points or combo on a small row under them, so the HUD stays one
@@ -39,9 +40,9 @@ export function HudScore({
   const { outcome, phase, score, fxKey } = state;
   const kind =
     state.dailyTotal != null
-      ? t("daily.tag")
+      ? !board && t("daily.tag")
       : state.training != null
-        ? t("training.title")
+        ? !board && t("training.title")
         : state.practice && t("practice.tag");
   // The points just scored, shown by the score while the outcome holds.
   const scored =
