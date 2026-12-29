@@ -2,6 +2,7 @@ import { Redirect } from "expo-router";
 
 import { ArcadeList } from "@/features/arcade/ArcadeList";
 import { useSettings } from "@/features/settings/SettingsProvider";
+import { WideScreen } from "@/lib/WideScreen";
 
 /** The ARCADE list (#823), in the chosen language. */
 export default function ArcadePage() {
@@ -12,5 +13,9 @@ export default function ArcadePage() {
     return <Redirect href="/" />;
   }
 
-  return <ArcadeList packId={packId} />;
+  return (
+    <WideScreen frame="menu">
+      <ArcadeList packId={packId} />
+    </WideScreen>
+  );
 }

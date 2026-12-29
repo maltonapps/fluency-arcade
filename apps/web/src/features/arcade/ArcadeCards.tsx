@@ -82,7 +82,10 @@ export async function ArcadeCards({
         ))}
       </ArcadeNav>
       <p className={a.keys}>
-        {t.rich("arcadePage.keys", { k: (chunks) => <b>{chunks}</b> })}
+        {t.rich("arcadePage.keys", {
+          n: ARCADE_GAMES.length,
+          k: (chunks) => <b>{chunks}</b>,
+        })}
       </p>
     </main>
   );

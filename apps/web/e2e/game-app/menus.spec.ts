@@ -1,12 +1,8 @@
-import { randomUUID } from "node:crypto";
-
 import { en } from "@fluency-arcade/core/i18n/en";
-import * as schema from "@fluency-arcade/server/schema";
 import { expect, type Page } from "@playwright/test";
-import { hashPassword } from "better-auth/crypto";
 
 import { test as guest } from "../fixtures/guest";
-import { PLAYER_NAME, test as signedIn, testDb } from "../fixtures/signedIn";
+import { newPasswordPlayer, test as signedIn } from "../fixtures/signedIn";
 import { t } from "../fixtures/text";
 
 /** The website of these tests (`EXPO_PUBLIC_SITE_URL`). */
@@ -21,20 +17,7 @@ const signInWith = (provider: "google" | "apple") =>
 guest(
   "sign-in by keyboard: arrows between the choices, Escape is BACK, and Enter in a field sends the form",
   async ({ page }) => {
-    const id = randomUUID();
-    const email = `${id}@e2e.invalid`;
-    const password = "first-pass-1";
-
-    await testDb
-      .insert(schema.user)
-      .values({ id, name: PLAYER_NAME, email, emailVerified: true });
-    await testDb.insert(schema.account).values({
-      id: randomUUID(),
-      accountId: id,
-      providerId: "credential",
-      userId: id,
-      password: await hashPassword(password),
-    });
+    const { email, password } = await newPasswordPlayer();
 
     await page.goto("/sign-in");
     await expect(button(page, signInWith("google"))).toBeFocused();

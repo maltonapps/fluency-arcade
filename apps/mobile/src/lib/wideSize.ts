@@ -27,6 +27,8 @@ export interface Wide {
     paddingBottom: number;
     gap?: number;
   };
+  /** The page's room inside its margins, before the step. */
+  inside: number;
   /** Too narrow for a page's bar at its full size: its title is a phone's. */
   shortBar: boolean;
 }
@@ -115,8 +117,8 @@ export function wideSize(
     : kind === "message"
       ? MESSAGE
       : FRAMES[kind];
-  const bar =
-    Math.min(width, frame.maxWidth * s) - 2 * frame.paddingHorizontal * s;
+  const inside =
+    Math.min(width / s, frame.maxWidth) - 2 * frame.paddingHorizontal;
 
   return {
     s,
@@ -125,7 +127,8 @@ export function wideSize(
     vw: width / 100 / s,
     low: height <= LOW,
     frame,
-    shortBar: bar < FULL_BAR,
+    inside,
+    shortBar: inside * s < FULL_BAR,
   };
 }
 
@@ -136,5 +139,4 @@ export const fluid = (
 ) => Math.max(least, Math.min(vw * wide.vw, most));
 
 /** The width inside a board's edges, before the step. */
-export const boardRoom = ({ vw, frame }: Wide) =>
-  Math.min(100 * vw, frame.maxWidth) - 2 * frame.paddingHorizontal - EDGES;
+export const boardRoom = ({ inside }: Wide) => inside - EDGES;

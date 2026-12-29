@@ -403,7 +403,7 @@ export const de = {
     needsSound: "Braucht Ton",
     best: "BESTWERT",
     bestUnit: "WPM",
-    keys: "<k>1–7</k> öffnen ein Spiel · <k>← → ↑ ↓</k> bewegen · <k>ENTER</k> öffnet es.",
+    keys: "<k>1–{n}</k> öffnen ein Spiel · <k>← → ↑ ↓</k> bewegen · <k>ENTER</k> öffnet es.",
   },
   readyChips: {
     label: "Einstellungen",

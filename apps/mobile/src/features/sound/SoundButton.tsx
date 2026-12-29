@@ -19,10 +19,13 @@ import { useSoundToggle } from "./useSoundToggle";
 export function SoundButton({
   frameless = false,
   onBoard = false,
+  inFrame = false,
   px,
 }: {
   frameless?: boolean;
   onBoard?: boolean;
+  /** A cell of a desktop bar's corner, whose frame is its edge. */
+  inFrame?: boolean;
   /** One pixel of the glyph, where it grows with a desktop's bar. */
   px?: number;
 }) {
@@ -42,7 +45,7 @@ export function SoundButton({
       {...KEEPS_FOCUS}
       style={({ pressed, hovered }) => [
         styles.button,
-        !frameless && styles.framed,
+        inFrame ? styles.cell : !frameless && styles.framed,
         hovered && !frameless && styles.hovered,
         pressed && !frameless && styles.pressed,
       ]}
@@ -73,7 +76,8 @@ const styles = StyleSheet.create({
     minHeight: 44,
   },
   framed: { borderWidth: BORDER, borderColor: colors.line },
+  cell: { width: 36, minWidth: 36, minHeight: 36 },
   // The website's, under a mouse (`.cornerSound`).
-  hovered: { backgroundColor: "#3b335a" },
+  hovered: { backgroundColor: colors.tileHover },
   pressed: { transform: [{ translateX: 2 }, { translateY: 2 }] },
 });

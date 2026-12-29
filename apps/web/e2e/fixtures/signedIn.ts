@@ -9,7 +9,7 @@ import { neon } from "@neondatabase/serverless";
 import { loadEnvConfig } from "@next/env";
 import type { BrowserContext, Page } from "@playwright/test";
 import { getCookies } from "better-auth/cookies";
-import { makeSignature } from "better-auth/crypto";
+import { hashPassword, makeSignature } from "better-auth/crypto";
 import { drizzle } from "drizzle-orm/neon-http";
 
 import { test as guest } from "./guest";
@@ -83,6 +83,26 @@ export async function signIn(
   await context.addCookies([
     { name, value: encodeURIComponent(value), url: baseURL, httpOnly: true },
   ]);
+}
+
+/** A fresh account with a password, to sign in with on the page: made straight in the test database, its email confirmed. */
+export async function newPasswordPlayer() {
+  const id = randomUUID();
+  const email = `${id}@e2e.invalid`;
+  const password = "first-pass-1";
+
+  await testDb
+    .insert(schema.user)
+    .values({ id, name: PLAYER_NAME, email, emailVerified: true });
+  await testDb.insert(schema.account).values({
+    id: randomUUID(),
+    accountId: id,
+    providerId: "credential",
+    userId: id,
+    password: await hashPassword(password),
+  });
+
+  return { email, password };
 }
 
 /** A fresh test player, made straight in the test database, and `context` signed in as them. */

@@ -403,7 +403,7 @@ export const zh = {
     needsSound: "需要声音",
     best: "最高分",
     bestUnit: "词/分",
-    keys: "<k>1–7</k> 打开游戏 · <k>← → ↑ ↓</k> 移动 · <k>ENTER</k> 打开。",
+    keys: "<k>1–{n}</k> 打开游戏 · <k>← → ↑ ↓</k> 移动 · <k>ENTER</k> 打开。",
   },
   readyChips: {
     label: "设置",

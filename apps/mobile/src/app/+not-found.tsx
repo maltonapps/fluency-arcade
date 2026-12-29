@@ -1,9 +1,11 @@
 import { useRouter } from "expo-router";
+import { useEffect } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { Screen } from "@/components/Screen";
 import { PixelButton } from "@/components/ui/PixelButton";
+import { forgetAskedPage } from "@/features/account/askedPage";
 import { Stik } from "@/features/coach/Stik";
 import { ModeBar } from "@/features/duel/FrameBars";
 import { useKey } from "@/lib/useKey";
@@ -12,6 +14,8 @@ import { colors, fonts } from "@/theme/theme";
 
 /** An address that isn't one of the app's screens, as the website's 404 page: Stik dizzy above the message and BACK TO MENU, which goes to the first screen the player may see. */
 export default function NotFound() {
+  useEffect(forgetAskedPage, []);
+
   return (
     <WideScreen frame="message">
       <Message />

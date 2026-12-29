@@ -398,7 +398,7 @@ export const es = {
     needsSound: "Necesita sonido",
     best: "MEJOR",
     bestUnit: "PPM",
-    keys: "<k>1–7</k> abren un juego · <k>← → ↑ ↓</k> mover · <k>ENTER</k> lo abre.",
+    keys: "<k>1–{n}</k> abren un juego · <k>← → ↑ ↓</k> mover · <k>ENTER</k> lo abre.",
   },
   readyChips: {
     label: "Ajustes",

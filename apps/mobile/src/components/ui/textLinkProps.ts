@@ -6,7 +6,7 @@ import { SITE_URL } from "@/config/addresses";
 /** What a `TextLink` does: something in the app, or one of the website's legal pages opened. */
 export type LinkTarget =
   | { onPress: () => void; path?: undefined }
-  | { path: "/terms" | "/privacy"; onPress?: undefined };
+  | { path: "/terms" | "/privacy" | "/credits"; onPress?: undefined };
 
 /** What makes a `Pressable` or a `Text` that link. */
 export interface LinkProps {
