@@ -1,15 +1,23 @@
 import type { PackShell, WordItem } from "@fluency-arcade/core/packs/types";
-import { ScrollView, StyleSheet, Text, View } from "react-native";
+import {
+  type GestureResponderEvent,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native";
 import { useTranslations } from "use-intl";
 
 import { PixelButton } from "@/components/ui/PixelButton";
 import { useSayItems } from "@/features/daily/useSayItems";
-import { lessonStyles } from "@/features/script/lessonStyles";
 import { Speaker } from "@/features/sound/Speaker";
+import { groupProps } from "@/lib/ariaProps";
 import { useAnswerSizes } from "@/lib/useAnswerSizes";
+import { useWide } from "@/lib/WideScreen";
 import { colors } from "@/theme/theme";
 
-import { lessonLayout } from "./lessonLayout";
+import { lessonLayout, wideLayout } from "./lessonLayout";
+import { LessonStep } from "./LessonStep";
+import { StartButton } from "./StartButton";
 import { WordRow } from "./WordRow";
 
 /**
@@ -29,9 +37,10 @@ export function MeetWords({
   words: readonly WordItem[];
   /** The pack's notes, by word id. */
   notes: ReadonlyMap<string, string>;
-  onStart: () => void;
+  onStart: (press: GestureResponderEvent) => void;
 }) {
   const t = useTranslations();
+  const wide = useWide();
   const { slop } = useAnswerSizes();
   const { saying, canSay, sayOne, sayAll } = useSayItems(
     words,
@@ -39,60 +48,59 @@ export function MeetWords({
   );
 
   return (
-    <>
-      <ScrollView
-        style={lessonLayout.scroll}
-        contentContainerStyle={lessonLayout.body}
-      >
-        <View style={lessonLayout.head}>
-          <Text accessibilityRole="header" style={lessonLayout.heading}>
-            {t("lessons.meet", { n: words.length })}
-          </Text>
-          {canSay && (
-            <PixelButton
-              variant="quiet"
-              label={t("daily.learn.playAll")}
-              icon={
-                <Speaker on color={colors.board} waveColor={colors.accent} />
-              }
-              hitSlop={slop}
-              onPress={sayAll}
-              style={styles.playAll}
-              labelStyle={styles.playAllLabel}
-            />
-          )}
-        </View>
-        <View
-          accessibilityLabel={t("lessons.wordsLabel")}
-          style={lessonLayout.list}
+    <LessonStep foot={<StartButton onStart={onStart} />}>
+      <View style={[lessonLayout.head, wide && wideLayout.head]}>
+        <Text
+          accessibilityRole="header"
+          style={[lessonLayout.heading, wide && wideLayout.heading]}
         >
-          {words.map((word, i) => (
-            <WordRow
-              key={word.id}
-              pack={pack}
-              word={word}
-              note={notes.get(word.id)}
-              saying={saying === word.id}
-              onSay={canSay ? () => sayOne(word.id) : undefined}
-              last={i === words.length - 1}
-            />
-          ))}
-        </View>
-      </ScrollView>
-      <View style={lessonLayout.foot}>
-        <PixelButton
-          label={t("lessons.start")}
-          onPress={onStart}
-          style={[lessonStyles.practise, styles.start]}
-          labelStyle={lessonStyles.practiseLabel}
-        />
+          {t("lessons.meet", { n: words.length })}
+        </Text>
+        {canSay && (
+          <PixelButton
+            variant="quiet"
+            label={t("daily.learn.playAll")}
+            icon={
+              <Speaker
+                on
+                color={colors.board}
+                waveColor={colors.accent}
+                px={wide ? 2 : undefined}
+              />
+            }
+            hitSlop={slop}
+            onPress={sayAll}
+            style={[
+              styles.playAll,
+              wide && [styles.widePlayAll, { minHeight: 44 / wide.s }],
+            ]}
+            labelStyle={[styles.playAllLabel, wide && styles.widePlayAllLabel]}
+          />
+        )}
       </View>
-    </>
+      <View
+        {...groupProps(t("lessons.wordsLabel"))}
+        style={[lessonLayout.list, wide && wideLayout.list]}
+      >
+        {words.map((word, i) => (
+          <WordRow
+            key={word.id}
+            pack={pack}
+            word={word}
+            note={notes.get(word.id)}
+            saying={saying === word.id}
+            onSay={canSay ? () => sayOne(word.id) : undefined}
+            last={i === words.length - 1}
+          />
+        ))}
+      </View>
+    </LessonStep>
   );
 }
 
 const styles = StyleSheet.create({
   playAll: { maxWidth: "56%", paddingHorizontal: 10 },
   playAllLabel: { flexShrink: 1, fontSize: 13, letterSpacing: 1 },
-  start: { minWidth: 150 },
+  widePlayAll: { maxWidth: "none", paddingHorizontal: 14, paddingVertical: 4 },
+  widePlayAllLabel: { fontSize: 16, letterSpacing: 2 },
 });
