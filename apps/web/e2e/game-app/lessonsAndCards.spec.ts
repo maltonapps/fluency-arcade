@@ -88,6 +88,12 @@ test("a lesson by keyboard: arrows between the topics, Enter starts and moves on
     );
   }
 
+  // The missed round comes back once, after the last.
+  await expect(drillRound(page, 1)).toBeVisible();
+  await page.keyboard.press(
+    await keyOf(page, await drillAnswer(page, words, 1), true),
+  );
+
   await expect(
     page.getByRole("heading", { name: en.lessons.done }),
   ).toBeVisible();
