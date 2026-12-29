@@ -11416,6 +11416,7 @@
     "id": "szary.grey",
     "kind": "word",
     "target": "szary",
+    "targetAlt": ["szara"],
     "base": ["grey"],
     "tier": 2,
     "wordType": "adjective"
