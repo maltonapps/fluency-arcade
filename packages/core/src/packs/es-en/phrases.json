@@ -687,5 +687,26 @@
     "target": "¿A qué hora es el desayuno?",
     "base": ["What time is breakfast?", "What time is breakfast served?"],
     "tier": 2
+  },
+  {
+    "id": "phrase.is-breakfast-included",
+    "kind": "phrase",
+    "target": "¿Está incluido el desayuno?",
+    "base": ["Is breakfast included?", "Is breakfast included in the price?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.can-we-sit-outside",
+    "kind": "phrase",
+    "target": "¿Podemos sentarnos fuera?",
+    "base": ["Can we sit outside?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.ive-lost-my-wallet",
+    "kind": "phrase",
+    "target": "He perdido la cartera.",
+    "base": ["I've lost my wallet.", "I have lost my wallet.", "I've lost my purse."],
+    "tier": 2
   }
 ]

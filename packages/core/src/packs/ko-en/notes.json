@@ -1541,5 +1541,65 @@
   {
     "itemId": "진짜.real",
     "note": "진짜 is real or genuine; 가짜 is its opposite, fake."
+  },
+  {
+    "itemId": "음료.drink",
+    "note": "음료 is any drink, like juice or soda; 술 is alcohol, and 물 is water."
+  },
+  {
+    "itemId": "외치다.shout",
+    "note": "외치다 is to shout out loud; 소리치다 is to yell, often in anger."
+  },
+  {
+    "itemId": "어둡다.dark",
+    "note": "어둡다 is dark, with little light; 검다 is black in colour."
+  },
+  {
+    "itemId": "결정하다.decide",
+    "note": "결정하다 is to decide; 정하다 is to set or pick, like a date."
+  },
+  {
+    "itemId": "부드럽다.soft",
+    "note": "부드럽다 is soft and smooth to touch; 푹신하다 is soft and springy, like a cushion."
+  },
+  {
+    "itemId": "편하다.comfortable",
+    "note": "편하다 is comfortable or easy; 편리하다 is convenient, handy."
+  },
+  {
+    "itemId": "틀리다.wrong",
+    "note": "틀리다 is to be wrong or to make a mistake; 다르다 is to be different."
+  },
+  {
+    "itemId": "사라지다.to-disappear",
+    "note": "사라지다 is to disappear on its own; 없애다 is to get rid of something."
+  },
+  {
+    "itemId": "마지막.last-one",
+    "note": "마지막 is the last one in a series; 지난 is last, as in last week."
+  },
+  {
+    "itemId": "실수.mistake",
+    "note": "실수 is a mistake made by accident; 잘못 is a wrong, a fault."
+  },
+  {
+    "itemId": "위치.location",
+    "note": "위치 is the location of something; 장소 is a place where something happens."
+  },
+  {
+    "itemId": "기계.machine",
+    "note": "기계 is a machine with moving parts; 기기 is a device, like a phone."
+  },
+  {
+    "itemId": "초대하다.invite",
+    "note": "초대하다 is to invite someone to your home or party; 부르다 is to call over."
+  },
+  {
+    "itemId": "섞다.mix",
+    "note": "섞다 is to mix things together; 젓다 is to stir."
+  },
+  {
+    "itemId": "특히.especially",
+    "note": "특히 is especially: 특히 좋아요; 특별히 is specially, on purpose."
   }
 ]

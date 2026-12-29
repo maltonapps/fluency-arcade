@@ -2,15 +2,19 @@ import type { AskedScript } from "@fluency-arcade/core/features/level-check/leve
 import { StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
+import { BarTitle } from "@/components/AreaHeader";
 import { PageBack } from "@/components/PageBack";
 import { PixelButton } from "@/components/ui/PixelButton";
+import { useLevelWide } from "@/features/level-check/levelStyles";
+import { useWide } from "@/lib/WideScreen";
 import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 
 /**
  * The script lesson's top bar (board ko-D at phone size, the web's
  * `ScriptBar`): BACK, the LEARN … strip, n/m (as wide as its last value, so
  * the strip never moves; TONES while the tones are taught, `group` null,
- * #1053) and SKIP, which leaves as BACK does. `group` is 0-based.
+ * #1053) and SKIP, which leaves as BACK does. `group` is 0-based. A desktop
+ * has room for GROUP n OF m.
  */
 export function ScriptBar({
   script,
@@ -24,34 +28,45 @@ export function ScriptBar({
   onLeave: () => void;
 }) {
   const t = useTranslations();
+  const wide = useWide();
+  const long = useLevelWide() !== null;
+  const counter = (n: number) =>
+    t(long ? "script.group" : "script.groupShort", { n, of });
+  const step = [styles.step, long && styles.wideStep];
 
   return (
-    <View style={styles.bar}>
+    <View style={[styles.bar, wide && styles.wideBar]}>
       <PageBack onPress={onLeave} style={styles.back} />
-      <Text accessibilityRole="header" style={styles.strip}>
-        {t(`script.${script}.title`)}
-      </Text>
+      {wide ? (
+        <BarTitle
+          title={t(`script.${script}.title`)}
+          strip={colors.player}
+          large={!wide.shortBar}
+        />
+      ) : (
+        <Text accessibilityRole="header" style={styles.strip}>
+          {t(`script.${script}.title`)}
+        </Text>
+      )}
       <View style={styles.corner}>
         {group == null ? (
-          <Text style={styles.step}>{t("script.tones")}</Text>
+          <Text style={step}>{t("script.tones")}</Text>
         ) : (
           <View
             accessible
             accessibilityLabel={t("script.group", { n: group + 1, of })}
           >
-            <Text style={[styles.step, styles.widest]}>
-              {t("script.groupShort", { n: of, of })}
+            <Text aria-hidden style={[step, styles.widest]}>
+              {counter(of)}
             </Text>
-            <Text style={[styles.step, styles.shown]}>
-              {t("script.groupShort", { n: group + 1, of })}
-            </Text>
+            <Text style={[step, styles.shown]}>{counter(group + 1)}</Text>
           </View>
         )}
         <PixelButton
           variant="quiet"
           label={t("script.skip")}
           onPress={onLeave}
-          style={styles.skip}
+          style={[styles.skip, wide && styles.wideSkip]}
           labelStyle={styles.skipLabel}
         />
       </View>
@@ -61,6 +76,7 @@ export function ScriptBar({
 
 const styles = StyleSheet.create({
   bar: { flexDirection: "row", alignItems: "center", minHeight: 44, gap: 8 },
+  wideBar: { gap: 10 },
   back: { minWidth: 44, paddingHorizontal: 12 },
   // Gives way to n/m and SKIP: on a 320dp phone it wraps onto two lines between its words (#1044).
   strip: {
@@ -90,6 +106,7 @@ const styles = StyleSheet.create({
     letterSpacing: 2,
     color: colors.line,
   },
+  wideStep: { fontSize: 17 },
   /*
    * Holds the room of m/m with no height; the value shown sits under it in
    * the flow, on the right, so the column is as wide as either. Laid over it
@@ -98,5 +115,6 @@ const styles = StyleSheet.create({
   widest: { height: 0, opacity: 0 },
   shown: { textAlign: "right" },
   skip: { paddingHorizontal: 10 },
+  wideSkip: { paddingHorizontal: 14 },
   skipLabel: { letterSpacing: 1 },
 });

@@ -1,26 +1,8 @@
-import { randomInt } from "node:crypto";
-
 import { en } from "@fluency-arcade/core/i18n/en";
 import { expect, type Page } from "@playwright/test";
 
-import { test as guest } from "./guest";
 import { expectHydrated } from "./hydration";
 import { escapeRegExp, t } from "./text";
-
-/**
- * Each test signs in from its own address, as two players would: Better Auth
- * allows 3 sign-ins per 10 seconds from one IP, and the tests run in
- * parallel on one machine.
- */
-export const test = guest.extend({
-  // Named `provide`, not `use`: the React hooks lint would take it for React's `use`.
-  extraHTTPHeaders: async ({ extraHTTPHeaders }, provide) => {
-    await provide({
-      ...extraHTTPHeaders,
-      "x-forwarded-for": `10.${randomInt(256)}.${randomInt(256)}.${randomInt(1, 255)}`,
-    });
-  },
-});
 
 const text = en.account.email;
 

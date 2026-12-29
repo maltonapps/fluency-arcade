@@ -16,9 +16,8 @@ import {
   sendForm,
   signOut,
   switchTo,
-  test as guest,
 } from "../fixtures/emailPanel";
-import { PACK } from "../fixtures/guest";
+import { PACK, test as guest } from "../fixtures/guest";
 import { seedHistory, WORDS, wrong } from "../fixtures/history";
 import { expectHydrated } from "../fixtures/hydration";
 import {

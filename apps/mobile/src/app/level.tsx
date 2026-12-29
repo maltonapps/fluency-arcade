@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { Screen } from "@/components/Screen";
 import { LevelCheck } from "@/features/level-check/LevelCheck";
 import { useSettings } from "@/features/settings/SettingsProvider";
+import { WideScreen } from "@/lib/WideScreen";
 
 /**
  * The level check taken again, from FIND MY LEVEL in a game's HOW TO PLAY
@@ -21,12 +22,14 @@ export default function LevelPage() {
   }
 
   return (
-    <Suspense fallback={<Screen>{null}</Screen>}>
-      <LevelCheck
-        packId={packId}
-        place="retake"
-        onDone={() => router.dismissTo("/arcade")}
-      />
-    </Suspense>
+    <WideScreen frame="menu">
+      <Suspense fallback={<Screen>{null}</Screen>}>
+        <LevelCheck
+          packId={packId}
+          place="retake"
+          onDone={() => router.dismissTo("/arcade")}
+        />
+      </Suspense>
+    </WideScreen>
   );
 }

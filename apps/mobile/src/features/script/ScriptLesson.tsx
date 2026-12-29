@@ -9,9 +9,11 @@ import type {
   ScriptTone,
 } from "@fluency-arcade/core/packs/types";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { ScrollView, StyleSheet } from "react-native";
+import { StyleSheet } from "react-native";
 
 import { Screen } from "@/components/Screen";
+import { StepScroll } from "@/features/level-check/StepScroll";
+import { useNoHeldEnter } from "@/lib/useNoHeldEnter";
 
 import { ChartStrip } from "./ChartStrip";
 import { DoneStep } from "./DoneStep";
@@ -55,6 +57,8 @@ export function ScriptLesson({
   );
   const { state, groups } = lesson;
 
+  useNoHeldEnter();
+
   return (
     <Screen>
       <ScriptBar
@@ -63,7 +67,7 @@ export function ScriptLesson({
         of={groups.length}
         onLeave={onLeave}
       />
-      <ScrollView contentContainerStyle={styles.main}>
+      <StepScroll style={styles.main}>
         {(state.step === "meet" || state.step === "drill") &&
           hasChart(letters) && (
             <ChartStrip letters={letters} state={state} language={language} />
@@ -100,7 +104,7 @@ export function ScriptLesson({
             onLeave={onLeave}
           />
         )}
-      </ScrollView>
+      </StepScroll>
     </Screen>
   );
 }

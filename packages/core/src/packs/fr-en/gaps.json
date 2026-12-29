@@ -5354,5 +5354,205 @@
     "answer": "lunettes de soleil",
     "options": ["lunettes de soleil", "gants", "bottes"],
     "topics": ["shopping", "body"]
+  },
+  {
+    "id": "gap.hat-on-head",
+    "kind": "gap",
+    "tests": "la-tête.head",
+    "sentence": "Je mets mon chapeau sur la ___.",
+    "translation": "I put my hat on my head.",
+    "answer": "tête",
+    "options": ["tête", "jambe", "main"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.baby-in-her-arms",
+    "kind": "gap",
+    "tests": "le-bras.arm",
+    "sentence": "Elle porte son bébé dans ses ___.",
+    "translation": "She carries her baby in her arms.",
+    "answer": "bras",
+    "options": ["bras", "oreilles", "dents"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.back-hurts-heavy-suitcase",
+    "kind": "gap",
+    "tests": "le-dos.back",
+    "sentence": "J'ai mal au ___ parce que j'ai porté une lourde valise.",
+    "translation": "My back hurts because I carried a heavy suitcase.",
+    "answer": "dos",
+    "options": ["dos", "nez", "menton"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.sock-on-each-foot",
+    "kind": "gap",
+    "tests": "le-pied.foot",
+    "sentence": "Je mets une chaussette sur chaque ___.",
+    "translation": "I put a sock on each foot.",
+    "answer": "pied",
+    "options": ["pied", "main", "oreille"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.hairdresser-to-cut-hair-short",
+    "kind": "gap",
+    "tests": "les-cheveux.hair",
+    "sentence": "Elle va chez le coiffeur pour couper ses ___.",
+    "translation": "She goes to the hairdresser to have her hair cut.",
+    "answer": "cheveux",
+    "options": ["cheveux", "genoux", "dents"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.cars-in-street-front-house",
+    "kind": "gap",
+    "tests": "la-rue.street",
+    "sentence": "Il y a beaucoup de voitures dans la ___ devant chez moi.",
+    "translation": "There are lots of cars in the street in front of my house.",
+    "answer": "rue",
+    "options": ["rue", "cuisine", "plage"],
+    "topics": ["town"]
+  },
+  {
+    "id": "gap.train-leaves-station-eight",
+    "kind": "gap",
+    "tests": "le-train.train",
+    "sentence": "Le ___ part de la gare à huit heures.",
+    "translation": "The train leaves the station at eight o'clock.",
+    "answer": "train",
+    "options": ["train", "stylo", "arbre"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.plane-takes-off-runway",
+    "kind": "gap",
+    "tests": "l'avion.plane",
+    "sentence": "Un ___ décolle de la piste de l'aéroport.",
+    "translation": "A plane takes off from the airport runway.",
+    "answer": "avion",
+    "options": ["avion", "bateau", "vélo"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.show-train-ticket-inspector",
+    "kind": "gap",
+    "tests": "le-billet.ticket",
+    "sentence": "Je montre mon ___ de train au contrôleur.",
+    "translation": "I show my train ticket to the ticket inspector.",
+    "answer": "billet",
+    "options": ["billet", "manteau", "bol"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.restaurant-pay-by-card",
+    "kind": "gap",
+    "tests": "payer.to-pay",
+    "sentence": "Au restaurant, je demande l'addition pour ___ avec ma carte.",
+    "translation": "At the restaurant I ask for the bill to pay with my card.",
+    "answer": "payer",
+    "options": ["payer", "chanter", "courir"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.snows-coat-scarf",
+    "kind": "gap",
+    "tests": "le-manteau.coat",
+    "sentence": "Il neige, alors je mets mon ___ et mon écharpe.",
+    "translation": "It is snowing, so I put on my coat and my scarf.",
+    "answer": "manteau",
+    "options": ["manteau", "bol", "stylo"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.kilo-of-apples",
+    "kind": "gap",
+    "tests": "le-kilo.kilo",
+    "sentence": "Je voudrais un ___ de pommes, s'il vous plaît.",
+    "translation": "I would like a kilo of apples, please.",
+    "answer": "kilo",
+    "options": ["kilo", "litre", "mètre"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.litre-of-milk-supermarket",
+    "kind": "gap",
+    "tests": "le-litre.litre",
+    "sentence": "J'achète un ___ de lait au supermarché.",
+    "translation": "I buy a litre of milk at the supermarket.",
+    "answer": "litre",
+    "options": ["litre", "mètre", "jour"],
+    "topics": ["shopping", "food"]
+  },
+  {
+    "id": "gap.clean-carpet-vacuum",
+    "kind": "gap",
+    "tests": "l'aspirateur.vacuum-cleaner",
+    "sentence": "Pour nettoyer le tapis, il faut un ___.",
+    "translation": "To clean the carpet, you need a vacuum cleaner.",
+    "answer": "aspirateur",
+    "options": ["aspirateur", "bol", "marteau"],
+    "topics": ["home"]
+  },
+  {
+    "id": "gap.frozen-veg-freezer",
+    "kind": "gap",
+    "tests": "le-congélateur.freezer",
+    "sentence": "Je mets les glaçons et les légumes surgelés dans le ___.",
+    "translation": "I put the ice cubes and the frozen vegetables in the freezer.",
+    "answer": "congélateur",
+    "options": ["congélateur", "balcon", "matelas"],
+    "topics": ["home", "food"]
+  },
+  {
+    "id": "gap.dinner-on-balcony",
+    "kind": "gap",
+    "tests": "le-balcon.balcony",
+    "sentence": "Le soir, nous dînons sur le ___ de notre appartement.",
+    "translation": "In the evening we have dinner on the balcony of our flat.",
+    "answer": "balcon",
+    "options": ["balcon", "matelas", "marteau"],
+    "topics": ["home"]
+  },
+  {
+    "id": "gap.postcard-from-beach",
+    "kind": "gap",
+    "tests": "la-carte-postale.postcard",
+    "sentence": "De la plage, j'envoie une ___ à ma grand-mère.",
+    "translation": "From the beach I send a postcard to my grandmother.",
+    "answer": "carte postale",
+    "options": ["carte postale", "corde", "tente"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.sleep-in-tent-campsite",
+    "kind": "gap",
+    "tests": "la-tente.tent",
+    "sentence": "En été, nous dormons dans une ___ au camping.",
+    "translation": "In summer we sleep in a tent at the campsite.",
+    "answer": "tente",
+    "options": ["tente", "corde", "valise"],
+    "topics": ["travel", "nature"]
+  },
+  {
+    "id": "gap.painting-exhibition-museum",
+    "kind": "gap",
+    "tests": "l'exposition.exhibition",
+    "sentence": "Nous visitons une ___ de peinture au musée.",
+    "translation": "We visit a painting exhibition at the museum.",
+    "answer": "exposition",
+    "options": ["exposition", "ampoule", "tente"],
+    "topics": ["town", "free-time"]
+  },
+  {
+    "id": "gap.tonight-cinema-friends",
+    "kind": "gap",
+    "tests": "ce-soir.tonight",
+    "sentence": "___, nous allons au cinéma avec nos amis quand il fait déjà nuit.",
+    "translation": "Tonight we are going to the cinema with our friends, when it is already dark.",
+    "answer": "Ce soir",
+    "options": ["Ce soir", "Ce matin", "Ce midi"],
+    "topics": ["free-time"]
   }
 ]

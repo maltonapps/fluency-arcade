@@ -21,15 +21,15 @@ const BAR_TITLE_MAX = 16;
 const NARROW_WIDTH = 360;
 
 /** The title on its strip, in the bar; `large` at the website's desktop size. */
-function BarTitle({
+export function BarTitle({
   title,
   strip,
-  shadow,
+  shadow = colors.shadow,
   large,
 }: {
   title: string;
   strip: string;
-  shadow: string;
+  shadow?: string;
   large: boolean;
 }) {
   const wide = useWide() !== null;

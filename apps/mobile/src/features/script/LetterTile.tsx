@@ -6,6 +6,8 @@ import { Pressable, StyleSheet, Text } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { LangText } from "@/components/LangText";
+import { useLevelWide } from "@/features/level-check/levelStyles";
+import { pressedProps } from "@/lib/ariaProps";
 import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 
 import { SpeakerMark } from "./SpeakerMark";
@@ -32,11 +34,12 @@ export function LetterTile({
   onPress: () => void;
 }) {
   const t = useTranslations();
+  const wide = useLevelWide() !== null;
 
   return (
     <Pressable
       accessibilityRole="button"
-      aria-selected={on}
+      {...pressedProps(on)}
       accessibilityLabel={
         letter.meaning == null
           ? t("script.letter", { letter: letter.letter, sound: letter.sound })
@@ -59,7 +62,11 @@ export function LetterTile({
       {canSay && <SpeakerMark size={size} />}
       <LangText
         t={{ text: letter.letter, lang: language.code, dir: language.dir }}
-        style={[styles.letter, { fontSize: size * 0.5 }]}
+        style={[
+          styles.letter,
+          { fontSize: size * 0.5 },
+          wide && { lineHeight: size * 0.5 },
+        ]}
       />
       <Text
         numberOfLines={1}

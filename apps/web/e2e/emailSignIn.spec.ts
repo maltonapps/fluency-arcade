@@ -12,8 +12,8 @@ import {
   sendForm,
   signOut,
   switchTo,
-  test,
 } from "./fixtures/emailPanel";
+import { test } from "./fixtures/guest";
 import { testDb } from "./fixtures/signedIn";
 import { openSignIn } from "./fixtures/signInPanel";
 import { t } from "./fixtures/text";

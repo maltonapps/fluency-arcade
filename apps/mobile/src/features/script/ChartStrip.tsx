@@ -11,14 +11,18 @@ import { StyleSheet, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { LangText } from "@/components/LangText";
+import { useLevelWide } from "@/features/level-check/levelStyles";
 import { colors, pixelShadow } from "@/theme/theme";
+
+import { WIDE_PANEL } from "./lessonStyles";
 
 /** The end's chart: ten letters to a row, at the web's phone sizes. */
 const FULL_COLUMNS = 10;
 const FULL_GAP = 6;
 const FULL_BORDER = 3;
-/** The end's letter size, the web's phone size, at most. */
+/** The end's letter size, the web's phone size, at most, and its desktop size. */
 const FULL_LETTER = 16;
+const WIDE_LETTER = 22;
 
 /**
  * The whole chart over the lesson (option D, the web's `ChartStrip`):
@@ -38,6 +42,8 @@ export function ChartStrip({
   full?: boolean;
 }) {
   const t = useTranslations();
+  const level = useLevelWide();
+  const wide = level !== null;
   // The full chart's width, measured, so ten cells and their gaps fill it.
   const [width, setWidth] = useState(0);
   // Rounded down: a cell a fraction too wide would wrap the tenth onto the next row.
@@ -51,7 +57,10 @@ export function ChartStrip({
    * first layout, when the width is still 0.
    */
   const fullInside = Math.max(1, fullCell - 2 * FULL_BORDER);
-  const fullLetter = Math.max(1, Math.min(FULL_LETTER, fullInside - 2));
+  const fullLetter = Math.max(
+    1,
+    Math.min(wide ? WIDE_LETTER : FULL_LETTER, fullInside - 2),
+  );
   const done = letters.filter((l) => chartMark(state, l.group) === "done");
 
   return (
@@ -63,7 +72,15 @@ export function ChartStrip({
         total: letters.length,
       })}
       onLayout={full ? (e) => setWidth(e.nativeEvent.layout.width) : undefined}
-      style={full ? styles.chart : styles.strip}
+      style={
+        full
+          ? styles.chart
+          : [
+              styles.strip,
+              // The step doesn't multiply the website's gap.
+              level && { maxWidth: WIDE_PANEL, gap: 4 / level.s },
+            ]
+      }
     >
       {letters.map((l) => {
         const mark = chartMark(state, l.group);

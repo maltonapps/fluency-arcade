@@ -1402,5 +1402,53 @@
   {
     "itemId": "pasek.belt",
     "note": "Pasek is a belt, a strap or a stripe: pasek od zegarka is a watch strap."
+  },
+  {
+    "itemId": "wybór.choice",
+    "note": "Wybór is a choice among options; wybierać is to choose, and wybory are elections."
+  },
+  {
+    "itemId": "własny.own",
+    "note": "Własny is your own: mój własny dom; sam is alone, by yourself."
+  },
+  {
+    "itemId": "różnica.difference",
+    "note": "Różnica is a difference; różny is various, or different from each other."
+  },
+  {
+    "itemId": "samotny.lonely",
+    "note": "Samotny is lonely, alone in life; sam is alone or by yourself, even by choice."
+  },
+  {
+    "itemId": "świeży.fresh",
+    "note": "Świeży is fresh, of food or air; nowy is new, as in a new thing."
+  },
+  {
+    "itemId": "przestrzeń.space",
+    "note": "Przestrzeń is open space or area; miejsce is a place or room for something."
+  },
+  {
+    "itemId": "studiować.to-study-at-university",
+    "note": "Studiować is to study at university; uczyć się is to study or learn in general."
+  },
+  {
+    "itemId": "kraść.to-steal",
+    "note": "Kraść is to steal (ongoing or repeated); ukraść is once: ukradł mi telefon."
+  },
+  {
+    "itemId": "uciekać.to-run-away",
+    "note": "Uciekać is to run away or flee; biec is just to run."
+  },
+  {
+    "itemId": "ćwiczyć.to-practise",
+    "note": "Ćwiczyć is to practise or exercise; trenować is to train for a sport."
+  },
+  {
+    "itemId": "zapach.smell",
+    "note": "Zapach is a smell, often a nice one; smród is a stink; wąchać is to sniff."
+  },
+  {
+    "itemId": "nazwa.name-of-a-thing",
+    "note": "Nazwa is the name of a thing; imię is a person's first name."
   }
 ]

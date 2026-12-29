@@ -5694,5 +5694,205 @@
     "answer": "cartera",
     "options": ["cartera", "rodilla", "escalera"],
     "topics": ["shopping"]
+  },
+  {
+    "id": "gap.hand-hurts-wrote-a-lot",
+    "kind": "gap",
+    "tests": "la-mano.hand",
+    "sentence": "Me duele la ___ derecha porque he escrito mucho.",
+    "translation": "My right hand hurts because I have written a lot.",
+    "answer": "mano",
+    "options": ["mano", "nariz", "oreja"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.eyes-nose-mouth-on-face",
+    "kind": "gap",
+    "tests": "la-cara.face",
+    "sentence": "Los ojos, la nariz y la boca están en la ___.",
+    "translation": "The eyes, the nose and the mouth are on the face.",
+    "answer": "cara",
+    "options": ["cara", "mano", "rodilla"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.one-shoe-on-each-foot",
+    "kind": "gap",
+    "tests": "el-pie.foot",
+    "sentence": "Llevo un zapato en cada ___.",
+    "translation": "I wear one shoe on each foot.",
+    "answer": "pie",
+    "options": ["pie", "mano", "ojo"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.doctor-listens-heart",
+    "kind": "gap",
+    "tests": "el-corazón.heart",
+    "sentence": "El médico escucha mi ___ para oír cómo late.",
+    "translation": "The doctor listens to my heart to hear how it beats.",
+    "answer": "corazón",
+    "options": ["corazón", "pelo", "dedo"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.traffic-in-street-front-house",
+    "kind": "gap",
+    "tests": "la-calle.street",
+    "sentence": "Hay mucho tráfico en la ___ delante de mi casa.",
+    "translation": "There is a lot of traffic on the street in front of my house.",
+    "answer": "calle",
+    "options": ["calle", "cocina", "nube"],
+    "topics": ["town"]
+  },
+  {
+    "id": "gap.train-leaves-station-eight",
+    "kind": "gap",
+    "tests": "el-tren.train",
+    "sentence": "El ___ sale de la estación a las ocho.",
+    "translation": "The train leaves the station at eight.",
+    "answer": "tren",
+    "options": ["tren", "plato", "árbol"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.plane-takes-off-clouds",
+    "kind": "gap",
+    "tests": "el-avión.plane",
+    "sentence": "El ___ despega del aeropuerto y vuela sobre las nubes.",
+    "translation": "The plane takes off from the airport and flies over the clouds.",
+    "answer": "avión",
+    "options": ["avión", "zapato", "queso"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.dirty-clothes-washing-machine",
+    "kind": "gap",
+    "tests": "la-ropa.clothes",
+    "sentence": "Pongo la ___ sucia en la lavadora.",
+    "translation": "I put the dirty clothes in the washing machine.",
+    "answer": "ropa",
+    "options": ["ropa", "leche", "calle"],
+    "topics": ["home", "shopping"]
+  },
+  {
+    "id": "gap.market-to-buy-fruit",
+    "kind": "gap",
+    "tests": "comprar.to-buy",
+    "sentence": "Voy al mercado para ___ frutas y verduras.",
+    "translation": "I go to the market to buy fruit and vegetables.",
+    "answer": "comprar",
+    "options": ["comprar", "dormir", "nadar"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.pay-bill-card-restaurant",
+    "kind": "gap",
+    "tests": "pagar.to-pay",
+    "sentence": "En el restaurante voy a ___ la cuenta con tarjeta.",
+    "translation": "At the restaurant I am going to pay the bill by card.",
+    "answer": "pagar",
+    "options": ["pagar", "cantar", "correr"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.wedding-church-bells",
+    "kind": "gap",
+    "tests": "la-iglesia.church",
+    "sentence": "La boda es en la ___ del pueblo y suenan las campanas.",
+    "translation": "The wedding is in the village church and the bells ring.",
+    "answer": "iglesia",
+    "options": ["iglesia", "nevera", "bicicleta"],
+    "topics": ["town"]
+  },
+  {
+    "id": "gap.kilo-of-apples",
+    "kind": "gap",
+    "tests": "el-kilo.kilo",
+    "sentence": "Quiero un ___ de manzanas, por favor.",
+    "translation": "I would like a kilo of apples, please.",
+    "answer": "kilo",
+    "options": ["kilo", "metro", "minuto"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.litre-of-milk-supermarket",
+    "kind": "gap",
+    "tests": "el-litro.litre",
+    "sentence": "Compro un ___ de leche en el supermercado.",
+    "translation": "I buy a litre of milk at the supermarket.",
+    "answer": "litro",
+    "options": ["litro", "metro", "minuto"],
+    "topics": ["shopping", "food"]
+  },
+  {
+    "id": "gap.vacuum-living-room-floor",
+    "kind": "gap",
+    "tests": "la-aspiradora.vacuum-cleaner",
+    "sentence": "Paso la ___ por el salón para limpiar el suelo.",
+    "translation": "I run the vacuum cleaner over the living room to clean the floor.",
+    "answer": "aspiradora",
+    "options": ["aspiradora", "cuerda", "bandeja"],
+    "topics": ["home"]
+  },
+  {
+    "id": "gap.ice-cream-freezer-melt",
+    "kind": "gap",
+    "tests": "el-congelador.freezer",
+    "sentence": "Guardo el helado en el ___ para que no se derrita.",
+    "translation": "I keep the ice cream in the freezer so that it does not melt.",
+    "answer": "congelador",
+    "options": ["congelador", "balcón", "colchón"],
+    "topics": ["home", "food"]
+  },
+  {
+    "id": "gap.balcony-flat-see-street",
+    "kind": "gap",
+    "tests": "el-balcón.balcony",
+    "sentence": "Desde el ___ de mi piso veo la calle y los coches.",
+    "translation": "From the balcony of my flat I can see the street and the cars.",
+    "answer": "balcón",
+    "options": ["balcón", "colchón", "violín"],
+    "topics": ["home"]
+  },
+  {
+    "id": "gap.tonight-cinema-friends",
+    "kind": "gap",
+    "tests": "esta-noche.tonight",
+    "sentence": "___ voy al cine con mis amigos, cuando ya está oscuro.",
+    "translation": "Tonight I am going to the cinema with my friends, when it is already dark.",
+    "answer": "Esta noche",
+    "options": ["Esta noche", "Esta mañana", "Este mediodía"],
+    "topics": ["free-time"]
+  },
+  {
+    "id": "gap.postcard-from-beach-grandma",
+    "kind": "gap",
+    "tests": "la-postal.postcard",
+    "sentence": "Desde la playa envío una ___ a mi abuela.",
+    "translation": "From the beach I send a postcard to my grandmother.",
+    "answer": "postal",
+    "options": ["postal", "cuerda", "bandeja"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.stadium-football-match",
+    "kind": "gap",
+    "tests": "el-estadio.stadium",
+    "sentence": "Vamos al ___ a ver el partido de fútbol.",
+    "translation": "We are going to the stadium to watch the football match.",
+    "answer": "estadio",
+    "options": ["estadio", "hospital", "museo"],
+    "topics": ["town", "free-time"]
+  },
+  {
+    "id": "gap.camp-forest-tent",
+    "kind": "gap",
+    "tests": "acampar.to-camp",
+    "sentence": "En verano nos gusta ___ en el bosque con una tienda.",
+    "translation": "In summer we like to camp in the forest with a tent.",
+    "answer": "acampar",
+    "options": ["acampar", "estudiar", "cantar"],
+    "topics": ["travel", "nature"]
   }
 ]

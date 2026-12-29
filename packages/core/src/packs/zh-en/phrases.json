@@ -680,5 +680,26 @@
     "target": "早餐是几点？",
     "base": ["What time is breakfast?", "What time is breakfast served?"],
     "tier": 2
+  },
+  {
+    "id": "phrase.is-breakfast-included",
+    "kind": "phrase",
+    "target": "含早餐吗？",
+    "base": ["Is breakfast included?", "Is breakfast included in the price?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.can-we-sit-outside",
+    "kind": "phrase",
+    "target": "我们可以坐在外面吗？",
+    "base": ["Can we sit outside?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.ive-lost-my-wallet",
+    "kind": "phrase",
+    "target": "我的钱包丢了。",
+    "base": ["I've lost my wallet.", "I have lost my wallet."],
+    "tier": 2
   }
 ]
