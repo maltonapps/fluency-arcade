@@ -1,10 +1,24 @@
-import { StyleSheet, Text, View } from "react-native";
+import {
+  type StyleProp,
+  StyleSheet,
+  Text,
+  View,
+  type ViewStyle,
+} from "react-native";
 
 import { useKeysShown } from "@/lib/useKeysShown";
 import { colors, fonts } from "@/theme/theme";
 
-/** A control's key on a small ink tag, `offset` past the top left of the box it is in, where keys are shown (`useKeysShown`). */
-export function KeyTag({ name, offset }: { name: string; offset: number }) {
+/** A control's key on a small ink tag, `offset` past the top left of the box it is in (or where its `style` puts it), where keys are shown (`useKeysShown`). */
+export function KeyTag({
+  name,
+  offset,
+  style,
+}: {
+  name: string;
+  offset: number;
+  style?: StyleProp<ViewStyle>;
+}) {
   const keysShown = useKeysShown();
 
   if (!keysShown) {
@@ -17,6 +31,7 @@ export function KeyTag({ name, offset }: { name: string; offset: number }) {
       style={[
         styles.tag,
         { top: -offset, left: -offset, pointerEvents: "none" },
+        style,
       ]}
     >
       <Text style={styles.name}>{name}</Text>
