@@ -28,7 +28,7 @@
       "vars": {
         "SITE_URL": "http://localhost:3395",
         "PLAY_URL": "https://play.fluencyarcade.com",
-        "API_URL": "http://localhost:3394",
+        "API_URL": "http://localhost:3395",
       },
     },
   },

@@ -1,10 +1,11 @@
 import { readShownProviders } from "@fluency-arcade/server/socialProviders";
 import { getTranslations } from "next-intl/server";
 
-import { ProviderMark } from "../../components/icons/ProviderMark";
+import { ProviderMark } from "@fluency-arcade/web-ui/components/icons/ProviderMark.tsx";
+
 import { Bar, Skeleton } from "../../components/Skeleton";
 
-import p from "./accountPage.module.css";
+import p from "@fluency-arcade/web-ui/features/account/accountPage.module.css";
 
 import "server-only";
 

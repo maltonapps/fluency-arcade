@@ -14,6 +14,7 @@ import {
   Scripts,
   ScrollRestoration,
   useMatches,
+  useRouteError,
 } from "react-router";
 
 import type { Route } from "./+types/root";
@@ -61,12 +62,17 @@ function usePageLang(): InterfaceLang {
   return DEFAULT_INTERFACE_LANG;
 }
 
-/** Whether the shown page runs in the browser: its route's `handle` says `scripts`. */
-const useScripts = () =>
-  useMatches().some(
-    ({ handle }) =>
-      typeof handle === "object" && handle !== null && "scripts" in handle,
+/** Whether the shown page runs in the browser: its route's `handle` says `scripts`, and it isn't the plain error page below in its place. */
+function useScripts() {
+  const failed = useRouteError() != null;
+
+  return (
+    useMatches().some(
+      ({ handle }) =>
+        typeof handle === "object" && handle !== null && "scripts" in handle,
+    ) && !failed
   );
+}
 
 /**
  * Every page's document. A public page leaves out React Router's

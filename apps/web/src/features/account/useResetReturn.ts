@@ -4,7 +4,7 @@ import {
   parseResetReturn,
   RESET_PARAMS,
   type ResetReturn,
-} from "./resetReturn";
+} from "@fluency-arcade/web-ui/features/account/resetReturn.ts";
 
 let readSearch: string | undefined;
 let read: ResetReturn | null = null;
