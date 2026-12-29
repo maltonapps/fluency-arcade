@@ -4,6 +4,11 @@ import { BORDER, colors, fonts, pixelShadow, wideShadow } from "@/theme/theme";
 
 import { CARD_SHADOW, WIDE_CARD } from "./Ratings";
 
+/** A desktop card's padding at each side, and the width it leaves its words. */
+const WIDE_SIDE = 24;
+
+export const CARD_ROOM = WIDE_CARD - 2 * (WIDE_SIDE + BORDER);
+
 /** A flashcard's front and back, on a phone. */
 export const cardStyles = StyleSheet.create({
   stage: { flex: 1, gap: 22, paddingRight: CARD_SHADOW, paddingBottom: 8 },
@@ -59,7 +64,7 @@ export const wideCardStyles = StyleSheet.create({
     flexBasis: "auto",
     width: WIDE_CARD,
     paddingVertical: 48,
-    paddingHorizontal: 24,
+    paddingHorizontal: WIDE_SIDE,
     borderWidth: BORDER,
     borderColor: colors.ink,
   },
@@ -71,7 +76,6 @@ export const wideCardStyles = StyleSheet.create({
   middle: { flexGrow: 1, gap: 14 },
   prompt: { fontSize: 104, lineHeight: 114.4 },
   promptLong: { fontSize: 56, lineHeight: 61.6 },
-  answer: { fontSize: 64, lineHeight: 70.4 },
   rule: {
     width: "60%",
     borderTopWidth: 3,

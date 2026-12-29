@@ -15,12 +15,16 @@ import { useTranslations } from "use-intl";
 
 import { LangText } from "@/components/LangText";
 import { DottedRule } from "@/features/wordbook/DottedRule";
+import { fitStep } from "@/lib/fitStep";
 import { colors } from "@/theme/theme";
 
 import { CardFront } from "./CardFront";
 import { CardStage, useWideCard } from "./CardStage";
-import { cardStyles, wideCardStyles } from "./cardStyles";
+import { CARD_ROOM, cardStyles, wideCardStyles } from "./cardStyles";
 import { Ratings } from "./Ratings";
+
+/** The answer's type size on a desktop. */
+const WIDE_ANSWER = 64;
 
 /**
  * One flashcard (board St58APhone, card front and flipped): the prompt on
@@ -87,11 +91,18 @@ function Back({
   const { target, base } = pack.meta;
   const size = useWideCard();
   const wide = size !== null;
+  const word = targetText(target, item);
+  // Each of its words on one line: German's longest is wider than the card.
+  const font =
+    WIDE_ANSWER * fitStep(word.text.split(" "), WIDE_ANSWER, CARD_ROOM);
   const answer = (
     <>
       <LangText
-        t={targetText(target, item)}
-        style={[cardStyles.answer, wide && wideCardStyles.answer]}
+        t={word}
+        style={[
+          cardStyles.answer,
+          wide && { fontSize: font, lineHeight: 1.1 * font },
+        ]}
       />
       {wide ? (
         <View style={wideCardStyles.rule} />
