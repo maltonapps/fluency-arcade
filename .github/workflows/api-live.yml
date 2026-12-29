@@ -1,0 +1,58 @@
+# Deploys the live API (ADR 0046), only when someone starts it by hand: Actions → API live → Run workflow, on
+# main. It never migrates: until the switch, today's site's production build does (ADR 0014). It stops while the
+# `live` environment lacks a setting (README: API).
+name: API live
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: api-live
+  queue: max
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Deploy the live API
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # Holds the live API's own secrets; only main may use it.
+    environment: live
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/setup
+
+      - name: Write the Worker's secrets to a file
+        shell: bash
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          BETTER_AUTH_SECRET: ${{ secrets.BETTER_AUTH_SECRET }}
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          APPLE_CLIENT_ID: ${{ secrets.APPLE_CLIENT_ID }}
+          APPLE_CLIENT_SECRET: ${{ secrets.APPLE_CLIENT_SECRET }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
+          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+          SENTRY_ORG: ${{ vars.SENTRY_ORG }}
+          SENTRY_PROJECT: ${{ vars.SENTRY_PROJECT }}
+        run: |
+          jq -n '$ENV | {DATABASE_URL, BETTER_AUTH_SECRET, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, APPLE_CLIENT_ID, APPLE_CLIENT_SECRET, RESEND_API_KEY, SENTRY_DSN}' > "$RUNNER_TEMP/settings.json"
+          missing=$(jq -r '. + ($ENV | {SENTRY_AUTH_TOKEN, SENTRY_ORG, SENTRY_PROJECT}) | to_entries | map(select(.value // "" | . == "") | .key) | join(", ")' "$RUNNER_TEMP/settings.json")
+          if [ -n "$missing" ]; then
+            echo "::error::The live environment has no $missing"
+            exit 1
+          fi
+
+      - uses: ./.github/actions/deploy-api
+        with:
+          environment: live
+          settings: ${{ runner.temp }}/settings.json
+          cloudflare-api-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          cloudflare-account-id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          sentry-auth-token: ${{ secrets.SENTRY_AUTH_TOKEN }}
+          sentry-org: ${{ vars.SENTRY_ORG }}
+          sentry-project: ${{ vars.SENTRY_PROJECT }}

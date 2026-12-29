@@ -3,6 +3,8 @@ import type { TextStyle, ViewStyle } from "react-native";
 import { useWide } from "@/lib/WideScreen";
 import { colors, pixelShadow } from "@/theme/theme";
 
+import { type CoverSizes, LOW_COVER, WIDE_COVER } from "./coverFont";
+
 /** A type size that follows the window's width (`fluid`). */
 type Fluid = { least: number; vw: number; most: number };
 
@@ -29,6 +31,8 @@ interface BoardStyles {
   band: ViewStyle;
   bandLabel: { fontSize: number; letterSpacing: number };
   bandWord: { fontSize: number };
+  /** A band that covers its strip whole (Sentence building's). */
+  cover: CoverSizes;
   strip: ViewStyle;
   input: TextStyle;
   placeholder: string;
@@ -76,6 +80,7 @@ const WIDE: BoardStyles = {
   },
   bandLabel: { fontSize: 18, letterSpacing: 2 },
   bandWord: { fontSize: 28 },
+  cover: WIDE_COVER,
   strip: { paddingTop: 14, paddingHorizontal: 20, paddingBottom: 18 },
   input: { paddingHorizontal: 14, fontSize: 24, backgroundColor: colors.white },
   placeholder: "#8a7fa6",
@@ -85,6 +90,15 @@ const WIDE: BoardStyles = {
     boxShadow: pixelShadow(4, colors.ink),
   },
   sendLabel: { fontSize: 22 },
+};
+
+/** Matching pairs' fuse on a desktop, along the top of its board. */
+export const EDGE_FUSE: ViewStyle = {
+  gap: 4,
+  width: "100%",
+  maxWidth: "100%",
+  height: 12,
+  marginTop: 0,
 };
 
 const same = (size: number): Fluid => ({ least: size, vw: 0, most: size });
@@ -129,6 +143,7 @@ const LOW: BoardStyles = {
   },
   bandLabel: { fontSize: 14, letterSpacing: 2 },
   bandWord: { fontSize: 22 },
+  cover: LOW_COVER,
   strip: { paddingVertical: 8, paddingHorizontal: 12 },
   input: { ...WIDE.input, paddingHorizontal: 10, fontSize: 20 },
   placeholder: WIDE.placeholder,

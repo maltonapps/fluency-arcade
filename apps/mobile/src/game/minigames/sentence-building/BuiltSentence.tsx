@@ -7,9 +7,20 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { ComebackSparks } from "@/features/duel/ComebackSparks";
+import { groupProps } from "@/lib/ariaProps";
 import { langProps } from "@/lib/langProps";
 import { useReduceMotion } from "@/lib/useReduceMotion";
+import { useWide } from "@/lib/WideScreen";
 import { colors, fonts } from "@/theme/theme";
+
+import {
+  builtFont,
+  CURSOR,
+  JOINED_GAP,
+  sentenceSizes,
+  WORD_LINE,
+  WORD_PAD,
+} from "./sentenceType";
 
 /**
  * The sentence as built so far, in a box of fixed height; a word taps back
@@ -18,6 +29,7 @@ import { colors, fonts } from "@/theme/theme";
  * placed first shows a capital, as core's `builtSentence` checks it. The
  * cursor and the final punctuation share the last word's slot, so they
  * wrap with it, never alone.
+ * On a desktop the words shrink as they fill the box, as the website's.
  * Sparks burst off it on a comeback, as off a prompt.
  */
 export function BuiltSentence({
@@ -48,12 +60,22 @@ export function BuiltSentence({
       : styles.wrong
     : null;
 
-  const joined = round.joined && styles.joined;
+  const words = boardWords(round, placed);
+  const look = useWideLook(round, words);
+  const joined = round.joined && (look?.joined ?? styles.joined);
   const tail = (
     <>
-      {!outcome && !complete && <View style={styles.cursor} />}
+      {!outcome && !complete && <View style={[styles.cursor, look?.cursor]} />}
       {end !== "" && (
-        <Text style={[styles.text, mark, !complete && styles.waiting]}>
+        <Text
+          style={[
+            styles.text,
+            look?.text,
+            mark,
+            !complete && styles.waiting,
+            look?.final,
+          ]}
+        >
           {end}
         </Text>
       )}
@@ -62,31 +84,60 @@ export function BuiltSentence({
 
   return (
     <View
-      accessibilityLabel={t("sentence.answerRow")}
-      style={[styles.built, { direction: dir }, joined]}
+      {...groupProps(t("sentence.answerRow"))}
+      style={[styles.built, { direction: dir }, look?.built, joined]}
     >
-      {start !== "" && <Text style={[styles.text, mark]}>{start}</Text>}
-      {boardWords(round, placed).map((word, k) => (
-        <View key={placed[k]} style={[styles.slot, joined]}>
+      {start !== "" && (
+        <Text style={[styles.text, look?.text, mark, look?.opening]}>
+          {start}
+        </Text>
+      )}
+      {words.map((word, k) => (
+        <View key={placed[k]} style={[styles.slot, look?.slot, joined]}>
           <Pressable
             accessibilityRole="button"
             {...langProps(code)}
             aria-disabled={!live}
             disabled={!live}
             onPress={() => onTakeBack(placed[k])}
-            style={[styles.word, mark && styles.settled]}
+            style={[styles.word, look?.word, mark && styles.settled]}
           >
-            <Text style={[styles.text, mark]}>{word}</Text>
+            <Text style={[styles.text, look?.text, mark]}>{word}</Text>
           </Pressable>
           {k === placed.length - 1 && tail}
         </View>
       ))}
       {placed.length === 0 && tail}
       {outcome?.comeback && !reduceMotion && (
-        <ComebackSparks em={styles.text.fontSize} />
+        <ComebackSparks em={look?.text.fontSize ?? styles.text.fontSize} />
       )}
     </View>
   );
+}
+
+/** The website's desktop look at the size these `words` fit at; null on a phone's layout. */
+function useWideLook(round: Round, words: readonly string[]) {
+  const wide = useWide();
+
+  if (!wide) {
+    return null;
+  }
+
+  const { builtHeight, wordGap, rowGap } = sentenceSizes(wide);
+  const font = builtFont(words, round, wide);
+  // Its punctuation hugs the word beside it, across most of the gap.
+  const hug = round.joined ? 0 : WORD_PAD + 2 - wordGap;
+
+  return {
+    built: { columnGap: wordGap, rowGap, height: builtHeight },
+    joined: { columnGap: JOINED_GAP },
+    slot: { columnGap: wordGap },
+    word: { minHeight: 0, paddingHorizontal: round.joined ? 0 : WORD_PAD },
+    text: { fontSize: font, lineHeight: font * WORD_LINE },
+    cursor: { width: CURSOR * font, height: 1.05 * font },
+    opening: { marginEnd: hug },
+    final: { marginStart: hug },
+  };
 }
 
 const styles = StyleSheet.create({

@@ -1,8 +1,15 @@
 import { getPackShell } from "@fluency-arcade/core/packs/index";
 import type { LanguageInfo } from "@fluency-arcade/core/packs/types";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import {
+  Pressable,
+  StyleSheet,
+  Text,
+  type TextStyle,
+  View,
+} from "react-native";
 
 import { langProps } from "@/lib/langProps";
+import { nativeFont } from "@/theme/nativeFont";
 import { BORDER, colors, fonts, pixelShadow, wideShadow } from "@/theme/theme";
 
 import { type LanguageTiles, WIDE_LIFT } from "./languageTiles";
@@ -14,10 +21,12 @@ export const LIFT = 6;
 /** The names under a tile's flag: the language's own, and its name in English. */
 function Names({
   target,
+  font,
   wide,
   on,
 }: {
   target: LanguageInfo;
+  font: TextStyle | null;
   wide: LanguageTiles | null;
   on: boolean;
 }) {
@@ -29,6 +38,7 @@ function Names({
         adjustsFontSizeToFit
         style={[
           styles.native,
+          font,
           { writingDirection: target.dir },
           wide && { fontSize: wide.native, lineHeight: wide.native },
           on && styles.inkText,
@@ -74,7 +84,8 @@ export function PackTile({
   on: boolean;
   onPick: (id: string) => void;
 }) {
-  const { target, flag } = getPackShell(id).meta;
+  const { target, flag, fonts: own } = getPackShell(id).meta;
+  const font = nativeFont(own?.system);
 
   return (
     <Pressable
@@ -109,10 +120,10 @@ export function PackTile({
             <View
               style={[styles.plate, { height: wide.plate, gap: wide.plateGap }]}
             >
-              <Names target={target} wide={wide} on={on} />
+              <Names target={target} font={font} wide={wide} on={on} />
             </View>
           ) : (
-            <Names target={target} wide={null} on={on} />
+            <Names target={target} font={font} wide={null} on={on} />
           )}
         </>
       )}

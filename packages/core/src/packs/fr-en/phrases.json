@@ -701,5 +701,70 @@
     "target": "J'ai perdu mon portefeuille.",
     "base": ["I've lost my wallet.", "I have lost my wallet."],
     "tier": 2
+  },
+  {
+    "id": "phrase.cancel-my-booking",
+    "kind": "phrase",
+    "target": "Je voudrais annuler ma réservation.",
+    "base": [
+      "I'd like to cancel my booking.",
+      "I would like to cancel my booking.",
+      "I'd like to cancel my reservation."
+    ],
+    "tier": 2
+  },
+  {
+    "id": "phrase.air-conditioning-not-working",
+    "kind": "phrase",
+    "target": "La climatisation ne marche pas.",
+    "base": [
+      "The air conditioning isn't working.",
+      "The air conditioning is not working.",
+      "The air conditioning doesn't work."
+    ],
+    "tier": 2
+  },
+  {
+    "id": "phrase.good-restaurant-near-here",
+    "kind": "phrase",
+    "target": "Y a-t-il un bon restaurant près d'ici ?",
+    "base": [
+      "Is there a good restaurant near here?",
+      "Is there a good restaurant around here?"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "phrase.another-towel",
+    "kind": "phrase",
+    "target": "Une autre serviette, s'il vous plaît ?",
+    "base": [
+      "Could I have another towel, please?",
+      "Could I get another towel, please?",
+      "Another towel, please?"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "phrase.missed-my-train",
+    "kind": "phrase",
+    "target": "J'ai raté mon train.",
+    "base": [
+      "I've missed my train.",
+      "I missed my train.",
+      "I have missed my train."
+    ],
+    "tier": 2
+  },
+  {
+    "id": "phrase.check-out-time",
+    "kind": "phrase",
+    "target": "À quelle heure doit-on libérer la chambre ?",
+    "base": [
+      "What time is check-out?",
+      "What time is checkout?",
+      "What time do we have to check out?"
+    ],
+    "tier": 2
   }
 ]

@@ -1,12 +1,14 @@
 import { RULES } from "@fluency-arcade/core/config/game";
 import { en } from "@fluency-arcade/core/i18n/en";
 import { duelsAddress } from "@fluency-arcade/core/lib/apiAddresses";
+import { getPackShell } from "@fluency-arcade/core/packs/index";
 import { expect, type Page } from "@playwright/test";
 
 import { answersTo, gapAnswers, targetFor } from "../fixtures/answers";
 import { fastForwardTo, hearts } from "../fixtures/duel";
 import { PACK } from "../fixtures/guest";
 import { test } from "../fixtures/signedIn";
+import { smallestType, wordsInside } from "../fixtures/wordsInside";
 
 const start = (page: Page) =>
   page.getByRole("button", { name: en.start, exact: true });
@@ -89,6 +91,112 @@ test("Gap Guard by keyboard: from START to game over, saved, and START again", a
   await expect(options(page).first()).toBeFocused();
 });
 
+test("Enter held down from the last answer to game over starts no new game until it is let go", async ({
+  page,
+}) => {
+  await open(page, "gap-guard");
+  await page.keyboard.press("Enter");
+  await expect(options(page).first()).toBeFocused();
+  await page.keyboard.down("Enter");
+  await fastForwardTo(page, gameOver(page));
+  await expect(start(page)).toBeFocused();
+
+  // The browser's repeats of the key still down.
+  await page.keyboard.down("Enter");
+  await page.keyboard.down("Enter");
+  await expect(gameOver(page)).toBeVisible();
+  await expect(start(page)).toBeFocused();
+
+  await page.keyboard.up("Enter");
+  await page.keyboard.press("Enter");
+  await expect(gameOver(page)).toBeHidden();
+  await expect(hearts(page, RULES.startHearts)).toBeVisible();
+});
+
+/** A practice duel of items whose answers are long, or have long readings, in their course. */
+const LONG_ANSWERS = [
+  { game: "gap-guard", course: "ko-en", item: "grammar.want-to" },
+  {
+    game: "gap-guard",
+    course: "de-en",
+    item: "das-vorstellungsgespräch.job-interview",
+  },
+  { game: "multiple-choice", course: "ko-en", item: "환승하다.transfer" },
+  { game: "multiple-choice", course: "zh-en", item: "公共汽车.bus" },
+  { game: "matching-pairs", course: "ko-en", item: "환승하다.transfer" },
+  {
+    game: "matching-pairs",
+    course: "zh-en",
+    item: "公交车站.bus-stop 电影院.cinema 停车场.car-park 公共汽车.bus 工程师.engineer 火车站.train-station",
+  },
+  {
+    game: "matching-pairs",
+    course: "pl-en",
+    item: "niebezpieczeństwo.danger prawdopodobnie.probably",
+  },
+];
+
+for (const { game, course, item } of LONG_ANSWERS) {
+  test(`${game}'s long answers are whole and readable at phone width, in ${course}: ${item}`, async ({
+    page,
+  }) => {
+    // Multiple choice asks for the meaning, but for Chinese's, with its readings.
+    await page.addInitScript(
+      (random) => {
+        Math.random = () => random;
+      },
+      course === "zh-en" ? 0.3 : 0.6,
+    );
+    await page.setViewportSize({ width: 375, height: 667 });
+    await page.goto(`/?course=${course}`);
+    await expect
+      .poll(() => page.evaluate(() => localStorage.getItem("word-duel:pack")))
+      .toBe(course);
+    await page.goto(`/play/${game}?practice=${encodeURIComponent(item)}`);
+    await start(page).click();
+
+    const answers = page.getByRole("button").filter({
+      has: page.locator("[lang]"),
+      hasNotText: /^\s*$/,
+    });
+
+    await expect(answers.first()).toBeEnabled();
+    await page.evaluate(() => document.fonts.ready);
+
+    for (const width of [375, 320]) {
+      await page.setViewportSize({ width, height: 667 });
+
+      for (const answer of await answers.all()) {
+        await expect.poll(() => wordsInside(answer)).toBe(true);
+        expect(await smallestType(answer)).toBeGreaterThanOrEqual(11);
+      }
+    }
+  });
+}
+
+test("Japanese and Chinese are drawn in their pack's fonts, changing with the course", async ({
+  page,
+}) => {
+  const font = () =>
+    page
+      .locator("button [lang]")
+      .first()
+      .evaluate((el) => getComputedStyle(el).fontFamily);
+
+  for (const course of ["ja-en", "zh-en"]) {
+    const [named = ""] = getPackShell(course).meta.fonts?.system ?? [];
+
+    expect(named).not.toBe("");
+    await page.goto(`/?course=${course}`);
+    await expect
+      .poll(() => page.evaluate(() => localStorage.getItem("word-duel:pack")))
+      .toBe(course);
+    await page.goto("/play/multiple-choice");
+    await expect(start(page)).toBeVisible();
+    await expect.poll(font).toContain(named);
+  }
+});
+
 test("Multiple choice: Escape is BACK on the ready screen but never in a round, and Enter picks the option with the focus", async ({
   page,
 }) => {
@@ -164,12 +272,4 @@ test.describe("at phone width", () => {
     await options(page).nth(wrong).click();
     await expect(hearts(page, RULES.startHearts - 1)).toBeVisible();
   });
-});
-
-test("a game with no desktop layout yet still opens and starts", async ({
-  page,
-}) => {
-  await open(page, "matching-pairs");
-  await start(page).click();
-  await expect(options(page).first()).toBeVisible();
 });

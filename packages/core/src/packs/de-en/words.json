@@ -14862,5 +14862,456 @@
     "tier": 2,
     "topics": ["town", "travel"],
     "wordType": "noun"
+  },
+  {
+    "id": "die-giraffe.giraffe",
+    "kind": "word",
+    "target": "die Giraffe",
+    "base": ["giraffe"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "der-hirsch.deer",
+    "kind": "word",
+    "target": "der Hirsch",
+    "base": ["deer"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "das-eichhörnchen.squirrel",
+    "kind": "word",
+    "target": "das Eichhörnchen",
+    "base": ["squirrel"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "der-wal.whale",
+    "kind": "word",
+    "target": "der Wal",
+    "base": ["whale"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "der-delfin.dolphin",
+    "kind": "word",
+    "target": "der Delfin",
+    "targetAlt": ["der Delphin"],
+    "base": ["dolphin"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "der-pinguin.penguin",
+    "kind": "word",
+    "target": "der Pinguin",
+    "base": ["penguin"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "der-wasserfall.waterfall",
+    "kind": "word",
+    "target": "der Wasserfall",
+    "base": ["waterfall"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "die-wüste.desert",
+    "kind": "word",
+    "target": "die Wüste",
+    "base": ["desert (dry land)", "desert"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "der-kürbis.pumpkin",
+    "kind": "word",
+    "target": "der Kürbis",
+    "base": ["pumpkin"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "der-joghurt.yoghurt",
+    "kind": "word",
+    "target": "der Joghurt",
+    "targetAlt": ["der Jogurt"],
+    "base": ["yoghurt", "yogurt"],
+    "tier": 1,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "der-deckel.lid",
+    "kind": "word",
+    "target": "der Deckel",
+    "base": ["lid (of a pot or box)", "lid"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "die-dose.tin",
+    "kind": "word",
+    "target": "die Dose",
+    "base": ["tin (of food)", "tin", "can"],
+    "tier": 2,
+    "topics": ["food", "shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "die-serviette.napkin",
+    "kind": "word",
+    "target": "die Serviette",
+    "base": ["napkin"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "der-eimer.bucket",
+    "kind": "word",
+    "target": "der Eimer",
+    "base": ["bucket"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "der-schwamm.sponge",
+    "kind": "word",
+    "target": "der Schwamm",
+    "base": ["sponge"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "der-klebstoff.glue",
+    "kind": "word",
+    "target": "der Klebstoff",
+    "base": ["glue"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "die-sonnencreme.sun-cream",
+    "kind": "word",
+    "target": "die Sonnencreme",
+    "base": ["sun cream", "sunscreen"],
+    "tier": 2,
+    "topics": ["travel", "body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "der-reifen.tyre",
+    "kind": "word",
+    "target": "der Reifen",
+    "base": ["tyre", "tire"],
+    "tier": 2,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "der-sicherheitsgurt.seat-belt",
+    "kind": "word",
+    "target": "der Sicherheitsgurt",
+    "base": ["seat belt", "seatbelt"],
+    "tier": 2,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "der-helm.helmet",
+    "kind": "word",
+    "target": "der Helm",
+    "base": ["helmet"],
+    "tier": 2,
+    "topics": ["travel", "free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "der-pilot.pilot",
+    "kind": "word",
+    "target": "der Pilot",
+    "base": ["pilot"],
+    "tier": 2,
+    "topics": ["work", "travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "der-gärtner.gardener",
+    "kind": "word",
+    "target": "der Gärtner",
+    "base": ["gardener"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "gähnen.to-yawn",
+    "kind": "word",
+    "target": "gähnen",
+    "base": ["to yawn"],
+    "tier": 2,
+    "topics": ["body"],
+    "wordType": "verb"
+  },
+  {
+    "id": "klatschen.to-clap",
+    "kind": "word",
+    "target": "klatschen",
+    "base": ["to clap (applaud)", "to clap"],
+    "tier": 2,
+    "topics": ["free-time"],
+    "wordType": "verb"
+  },
+  {
+    "id": "verschütten.to-spill",
+    "kind": "word",
+    "target": "verschütten",
+    "base": ["to spill"],
+    "tier": 2,
+    "topics": ["food", "home"],
+    "wordType": "verb"
+  },
+  {
+    "id": "die-Krabbe.crab",
+    "kind": "word",
+    "target": "die Krabbe",
+    "base": ["crab"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "die-Schildkröte.turtle",
+    "kind": "word",
+    "target": "die Schildkröte",
+    "base": ["turtle", "tortoise"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "der-Fuchs.fox",
+    "kind": "word",
+    "target": "der Fuchs",
+    "base": ["fox"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "das-Krokodil.crocodile",
+    "kind": "word",
+    "target": "das Krokodil",
+    "base": ["crocodile"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "das-Kamel.camel",
+    "kind": "word",
+    "target": "das Kamel",
+    "base": ["camel"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "die-Aubergine.aubergine",
+    "kind": "word",
+    "target": "die Aubergine",
+    "base": ["aubergine", "eggplant"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "der-Kohl.cabbage",
+    "kind": "word",
+    "target": "der Kohl",
+    "base": ["cabbage"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "die-Erbsen.peas",
+    "kind": "word",
+    "target": "die Erbsen",
+    "base": ["peas"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "die-Kokosnuss.coconut",
+    "kind": "word",
+    "target": "die Kokosnuss",
+    "base": ["coconut"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "bügeln.to-iron",
+    "kind": "word",
+    "target": "bügeln",
+    "base": ["to iron"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "verb"
+  },
+  {
+    "id": "die-Streichhölzer.matches-for-lighting",
+    "kind": "word",
+    "target": "die Streichhölzer",
+    "base": ["matches (for lighting)", "matches"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "die-Taschenlampe.torch-flashlight",
+    "kind": "word",
+    "target": "die Taschenlampe",
+    "base": ["torch (flashlight)", "torch", "flashlight"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "der-Zaun.fence",
+    "kind": "word",
+    "target": "der Zaun",
+    "base": ["fence"],
+    "tier": 2,
+    "topics": ["home", "nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "der-Reißverschluss.zip",
+    "kind": "word",
+    "target": "der Reißverschluss",
+    "base": ["zip", "zipper"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "die-Hausschuhe.slippers",
+    "kind": "word",
+    "target": "die Hausschuhe",
+    "base": ["slippers"],
+    "tier": 2,
+    "topics": ["home", "shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "die-Sandalen.sandals",
+    "kind": "word",
+    "target": "die Sandalen",
+    "base": ["sandals"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "der-Regenmantel.raincoat",
+    "kind": "word",
+    "target": "der Regenmantel",
+    "base": ["raincoat"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "das-Armband.bracelet",
+    "kind": "word",
+    "target": "das Armband",
+    "base": ["bracelet"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "pfeifen.to-whistle",
+    "kind": "word",
+    "target": "pfeifen",
+    "base": ["to whistle"],
+    "tier": 2,
+    "topics": ["free-time"],
+    "wordType": "verb"
+  },
+  {
+    "id": "bellen.to-bark",
+    "kind": "word",
+    "target": "bellen",
+    "base": ["to bark"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "verb"
+  },
+  {
+    "id": "braten.to-fry",
+    "kind": "word",
+    "target": "braten",
+    "base": ["to fry", "to roast"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "verb"
+  },
+  {
+    "id": "der-Donner.thunder",
+    "kind": "word",
+    "target": "der Donner",
+    "base": ["thunder"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "der-Blitz.lightning",
+    "kind": "word",
+    "target": "der Blitz",
+    "base": ["lightning"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "trocken.dry",
+    "kind": "word",
+    "target": "trocken",
+    "base": ["dry"],
+    "tier": 2,
+    "wordType": "adjective"
+  },
+  {
+    "id": "die-Münze.coin",
+    "kind": "word",
+    "target": "die Münze",
+    "base": ["coin"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "noun"
   }
 ]

@@ -12,6 +12,9 @@ export const RATING_PAD = 4;
 /** A rating's name, and the smallest it shrinks to so the longest stays whole. */
 const NAME = { most: 14, least: 12 } as const;
 
+/** The website's desktop sizes: the largest name, and the gap between the ratings. */
+export const WIDE_RATINGS = { most: 18, gap: 16 } as const;
+
 export const NAME_SPACING = 1;
 
 /**
@@ -23,12 +26,17 @@ export function ratingsLayout(
   names: readonly string[],
   width: number,
   fontScale: number,
+  { most, gap }: { most: number; gap: number } = {
+    most: NAME.most,
+    gap: RATINGS_GAP,
+  },
 ): { fontSize: number; twoRows: boolean } {
-  const rating = (width - (names.length - 1) * RATINGS_GAP) / names.length;
+  const rating = (width - (names.length - 1) * gap) / names.length;
   const fontSize = pickPixelFont(
     names,
     {
-      ...NAME,
+      most,
+      least: NAME.least,
       width: rating - 2 * (BORDER + RATING_PAD),
       // A name of several words may take more lines.
       height: Infinity,
@@ -37,5 +45,5 @@ export function ratingsLayout(
     () => NAME_SPACING,
   );
 
-  return { fontSize: fontSize ?? NAME.most, twoRows: fontSize === null };
+  return { fontSize: fontSize ?? most, twoRows: fontSize === null };
 }

@@ -1520,5 +1520,101 @@
   {
     "itemId": "l'étudiant.university-student",
     "note": "L'étudiant studies at university; a school pupil is un élève."
+  },
+  {
+    "itemId": "l'entreprise.business",
+    "note": "L'entreprise is a business as an organisation; l'affaire is a deal or a matter."
+  },
+  {
+    "itemId": "le-quartier.neighbourhood",
+    "note": "Le quartier is a district of a town; la banlieue is the suburbs."
+  },
+  {
+    "itemId": "la-règle.rule",
+    "note": "La règle is a rule or a ruler; le règlement is the full set of rules."
+  },
+  {
+    "itemId": "mince.slim",
+    "note": "Mince is slim or thin; maigre is thin in a bad way; fin is thin like paper."
+  },
+  {
+    "itemId": "épouser.to-marry",
+    "note": "Épouser takes no preposition: il épouse Anne; se marier avec is the same idea."
+  },
+  {
+    "itemId": "asseoir.to-sit-down",
+    "note": "Asseoir is to sit someone down; s'asseoir is to sit down yourself."
+  },
+  {
+    "itemId": "attraper.to-catch",
+    "note": "Attraper is to catch a ball or a cold; for a train or bus use prendre."
+  },
+  {
+    "itemId": "empêcher.to-prevent",
+    "note": "Empêcher de + infinitive is to prevent: ça m'empêche de dormir."
+  },
+  {
+    "itemId": "remarquer.to-notice",
+    "note": "Remarquer is to notice; faire remarquer is to point something out."
+  },
+  {
+    "itemId": "obtenir.to-get",
+    "note": "Obtenir is to get with some effort, like a visa; recevoir is to be given or sent."
+  },
+  {
+    "itemId": "déranger.to-disturb",
+    "note": "Déranger is to disturb; ça vous dérange ? is a polite 'do you mind?'"
+  },
+  {
+    "itemId": "casser.to-break",
+    "note": "Casser is to break something; se casser la jambe is to break your leg."
+  },
+  {
+    "itemId": "le-distributeur.cash-machine",
+    "note": "Le distributeur is the cash machine; in full, a distributeur de billets."
+  },
+  {
+    "itemId": "préférer.to-prefer",
+    "note": "Préférer is to prefer, and the accent moves: je préfère, nous préférons."
+  },
+  {
+    "itemId": "jeter.to-throw",
+    "note": "Jeter is to throw or throw away; lancer is to hurl or launch, like a ball."
+  },
+  {
+    "itemId": "battre.to-beat",
+    "note": "Battre is to beat: battre un record; se battre is to fight."
+  },
+  {
+    "itemId": "porter.to-carry",
+    "note": "Porter is to carry and to wear: il porte un manteau is he wears a coat."
+  },
+  {
+    "itemId": "rendre.to-give-back",
+    "note": "Rendre is to give back; rendre visite à is to visit a person."
+  },
+  {
+    "itemId": "gagner.to-win",
+    "note": "Gagner is to win or to earn money; gagner du temps is to save time."
+  },
+  {
+    "itemId": "sentir.to-feel",
+    "note": "Sentir is to feel or smell: ça sent bon is it smells good."
+  },
+  {
+    "itemId": "gros.big",
+    "note": "Gros is big or fat, and can sound rude about a person; grand is big or tall."
+  },
+  {
+    "itemId": "drôle.funny",
+    "note": "Drôle is funny, and before a noun odd: un drôle de bruit is a strange noise."
+  },
+  {
+    "itemId": "refuser.to-refuse",
+    "note": "Refuser is to refuse; refuser de plus an infinitive is to refuse to do it."
+  },
+  {
+    "itemId": "frapper.to-hit",
+    "note": "Frapper is to hit or knock: frapper à la porte is to knock on the door."
   }
 ]
