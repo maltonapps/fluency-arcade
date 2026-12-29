@@ -40,6 +40,8 @@ const WIDE: readonly MobileRoundMinigameId[] = [
   "word-strike",
   "gap-guard",
   "multiple-choice",
+  "matching-pairs",
+  "sentence-building",
 ];
 
 interface DuelProps {
