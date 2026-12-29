@@ -5,8 +5,10 @@ import {
 import { Animated, StyleSheet, Text, View } from "react-native";
 import { useFormatter } from "use-intl";
 
+import { LEAST_FONT } from "@/lib/fitStep";
 import { useReduceMotion } from "@/lib/useReduceMotion";
 import { useSpriteClock } from "@/lib/useSpriteClock";
+import { useWide } from "@/lib/WideScreen";
 import { colors, fonts } from "@/theme/theme";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -32,6 +34,10 @@ export function WeekStrip({
 }) {
   const format = useFormatter();
   const reduce = useReduceMotion();
+  const wide = useWide();
+  // The website's edges keep one size at every step.
+  const edge = EDGE / (wide?.s ?? 1);
+  const out = -2 * edge;
   // ms 1: the web's `1ms step-start`, a jump after the delay.
   const lights = useSpriteClock({
     ms: 1,
@@ -49,10 +55,11 @@ export function WeekStrip({
     <View aria-hidden style={styles.week}>
       {/* Index keys: the strip is fixed while shown, Monday to Sunday. */}
       {strip.map((day, i) => (
-        <View key={i} style={styles.weekDay}>
+        <View key={i} style={[styles.weekDay, wide && wideStyles.weekDay]}>
           <View
             style={[
               styles.square,
+              { borderWidth: edge },
               day === "lit" && styles.lit,
               day === "later" && styles.later,
               day === "now" && styles.now,
@@ -60,15 +67,30 @@ export function WeekStrip({
           >
             {day === "now" && (
               <>
-                <Animated.View style={[styles.ring, { opacity: lights }]}>
-                  <View style={[styles.fill, styles.lit]} />
+                <Animated.View
+                  style={[
+                    styles.ring,
+                    { top: out, right: out, bottom: out, left: out },
+                    { padding: edge, opacity: lights },
+                  ]}
+                >
+                  <View
+                    style={[styles.fill, { borderWidth: edge }, styles.lit]}
+                  />
                 </Animated.View>
                 {/* The core shows from the start; only the fill and ring light (the web's `todayLights`). */}
                 <View style={styles.core} />
               </>
             )}
           </View>
-          <Text style={[styles.letter, day === "later" && styles.laterInk]}>
+          <Text
+            style={[
+              styles.letter,
+              // The website's 10, never under the least size.
+              wide && { fontSize: Math.max(10, LEAST_FONT / wide.s) },
+              day === "later" && styles.laterInk,
+            ]}
+          >
             {format.dateTime(new Date(monday + i * DAY_MS), {
               weekday: "narrow",
               timeZone: "UTC",
@@ -81,8 +103,8 @@ export function WeekStrip({
 }
 
 const SQUARE = 22;
+/** Its edge, and today's white ring outside it. */
 const EDGE = 3;
-const RING = 3;
 
 const styles = StyleSheet.create({
   week: { flexDirection: "row", gap: 6 },
@@ -92,7 +114,6 @@ const styles = StyleSheet.create({
     width: "100%",
     aspectRatio: 1,
     backgroundColor: colors.accentPale,
-    borderWidth: EDGE,
     borderColor: colors.ink,
   },
   lit: { backgroundColor: colors.flame },
@@ -100,14 +121,9 @@ const styles = StyleSheet.create({
   // Today lit, over its pale square: ringed in white outside the ink edge (the web's box-shadow), with a white core.
   ring: {
     position: "absolute",
-    top: -EDGE - RING,
-    right: -EDGE - RING,
-    bottom: -EDGE - RING,
-    left: -EDGE - RING,
-    padding: RING,
     backgroundColor: colors.board,
   },
-  fill: { flex: 1, borderWidth: EDGE, borderColor: colors.ink },
+  fill: { flex: 1, borderColor: colors.ink },
   now: { alignItems: "center", justifyContent: "center" },
   core: { width: 5, height: 5, backgroundColor: colors.board },
   letter: {
@@ -116,4 +132,9 @@ const styles = StyleSheet.create({
     color: colors.ink,
   },
   laterInk: { color: LATER.ink },
+});
+
+/** The desktop sizes over `styles`. */
+const wideStyles = StyleSheet.create({
+  weekDay: { flex: 0, flexBasis: 18, width: 18 },
 });

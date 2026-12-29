@@ -5,8 +5,11 @@ import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { PixelButton } from "@/components/ui/PixelButton";
+import { Zoomed } from "@/components/Zoomed";
 import { StudyMissedButton } from "@/features/study/StudyMissedButton";
 import { useAnnounce } from "@/lib/useAnnounce";
+import { useFirstFocus } from "@/lib/useFirstFocus";
+import { useWide } from "@/lib/WideScreen";
 import { BORDER, colors, fonts } from "@/theme/theme";
 
 import { type DailyLoad, DailyResult } from "./DailyResult";
@@ -20,7 +23,8 @@ import { DailyTile } from "./DailyTile";
  * same row (under it where the row is too narrow) and STUDY MISSED beside
  * it after a run with misses (round 70 option A, board Sm70A-DdPhone), the
  * scoreboard and the streak card, then TO REVIEW (round 46), or a line
- * saying all were right. No answer strip and no Stik coach row.
+ * saying all were right. No answer strip and no Stik coach row. On a desktop
+ * the scoreboard and the streak card share a row, and the keys start on BACK.
  */
 export function DailyDone({
   state,
@@ -35,6 +39,8 @@ export function DailyDone({
   onBack: () => void;
 }) {
   const t = useTranslations();
+  const wide = useWide();
+  const first = useFirstFocus(wide !== null);
   const misses = missesOf(state.rounds);
   const right = state.rounds.length - misses.length;
 
@@ -43,52 +49,69 @@ export function DailyDone({
   );
 
   return (
-    <ScrollView
-      accessibilityLiveRegion="polite"
-      style={styles.rule}
-      contentContainerStyle={styles.panel}
-    >
-      <View style={styles.header}>
-        <Text accessibilityRole="header" style={styles.title}>
-          {t("daily.done")}
-        </Text>
-        <View style={styles.actions}>
-          <PixelButton
-            variant="quiet"
-            label={`< ${t("nav.back")}`}
-            accessibilityLabel={t("menuAria")}
-            onPress={onBack}
-            style={styles.back}
-            labelStyle={styles.backLabel}
-          />
-          <StudyMissedButton
-            missed={{
-              itemIds: missedStudyIds(
-                pack,
-                misses.map((m) => m.round.itemId),
-              ),
-              from: "daily",
-            }}
-            style={styles.studyMissed}
-          />
-        </View>
-      </View>
-      <DailyResult state={state} load={load} />
-      {misses.length > 0 ? (
-        <DailyReview misses={misses} />
-      ) : (
-        <View style={styles.perfect}>
-          <DailyTile right style={styles.perfectTile} />
-          <Text style={styles.perfectText}>
-            {t("daily.allRight", { n: state.rounds.length })}
+    <Zoomed style={styles.fill}>
+      <ScrollView
+        accessibilityLiveRegion="polite"
+        style={[styles.rule, wide && { borderTopWidth: BORDER / wide.s }]}
+        contentContainerStyle={[styles.panel, wide && wideStyles.panel]}
+      >
+        <View style={[styles.header, wide && wideStyles.header]}>
+          <Text
+            accessibilityRole="header"
+            style={[styles.title, wide && wideStyles.title]}
+          >
+            {t("daily.done")}
           </Text>
+          <View style={styles.actions}>
+            <PixelButton
+              ref={first}
+              variant="quiet"
+              label={`< ${t("nav.back")}`}
+              accessibilityLabel={t(wide ? "nav.backAria" : "menuAria")}
+              onPress={onBack}
+              hoverStyle={styles.backHover}
+              style={[styles.back, wide && wideStyles.back]}
+              labelStyle={styles.backLabel}
+            />
+            <StudyMissedButton
+              missed={{
+                itemIds: missedStudyIds(
+                  pack,
+                  misses.map((m) => m.round.itemId),
+                ),
+                from: "daily",
+              }}
+              style={[styles.studyMissed, wide && wideStyles.studyMissed]}
+            />
+          </View>
         </View>
-      )}
-    </ScrollView>
+        <DailyResult state={state} load={load} />
+        {misses.length > 0 ? (
+          <DailyReview misses={misses} />
+        ) : (
+          <View
+            style={[
+              styles.perfect,
+              wide && [wideStyles.perfect, { borderWidth: 3 / wide.s }],
+            ]}
+          >
+            <DailyTile
+              right
+              side={wide ? 28 : undefined}
+              style={styles.perfectTile}
+            />
+            <Text style={styles.perfectText}>
+              {t("daily.allRight", { n: state.rounds.length })}
+            </Text>
+          </View>
+        )}
+      </ScrollView>
+    </Zoomed>
   );
 }
 
 const styles = StyleSheet.create({
+  fill: { flex: 1 },
   rule: { borderTopWidth: BORDER, borderColor: colors.strip },
   panel: { gap: 20, paddingHorizontal: 16, paddingVertical: 18 },
   header: {
@@ -108,6 +131,7 @@ const styles = StyleSheet.create({
   },
   // Outlined in ink on the white board.
   back: { minHeight: 48, borderColor: colors.ink },
+  backHover: { backgroundColor: colors.track },
   backLabel: { color: colors.ink },
   // At BACK's height.
   studyMissed: { minHeight: 48 },
@@ -130,4 +154,14 @@ const styles = StyleSheet.create({
     letterSpacing: 1,
     color: colors.ink,
   },
+});
+
+/** The desktop sizes over `styles`. */
+const wideStyles = StyleSheet.create({
+  panel: { gap: 23, paddingHorizontal: 40, paddingVertical: 26 },
+  header: { gap: 17 },
+  title: { fontSize: 37, lineHeight: 37 },
+  back: { minHeight: 40, paddingHorizontal: 17, paddingVertical: 0 },
+  studyMissed: { minHeight: 40, paddingVertical: 0 },
+  perfect: { gap: 12, paddingHorizontal: 16, paddingVertical: 14 },
 });

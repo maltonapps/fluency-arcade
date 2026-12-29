@@ -3,6 +3,7 @@ import type { StyleProp, ViewStyle } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { LineSquares } from "@/features/story/LineSquares";
+import { useWide } from "@/lib/WideScreen";
 
 /** A set's words as one bar (the web's), a part for each: right, missed, being asked or still to come. Many words leave less room between them. */
 export function TrainingBar({
@@ -13,6 +14,7 @@ export function TrainingBar({
   style?: StyleProp<ViewStyle>;
 }) {
   const t = useTranslations();
+  const wide = useWide();
 
   return (
     <LineSquares
@@ -21,7 +23,11 @@ export function TrainingBar({
         n: parts.filter((p) => p === "right").length,
         total: parts.length,
       })}
-      style={[{ gap: Math.min(3, 120 / parts.length) }, style]}
+      style={[
+        // The website's keeps one size at every step.
+        { gap: Math.min(3, 120 / parts.length) / (wide?.s ?? 1) },
+        style,
+      ]}
     />
   );
 }

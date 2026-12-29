@@ -6,6 +6,7 @@ import { StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { PixelButton } from "@/components/ui/PixelButton";
+import { useWide } from "@/lib/WideScreen";
 import { colors, fonts } from "@/theme/theme";
 
 /** Under a game over's result when the game wasn't saved: says so, with TRY AGAIN (#1396). */
@@ -20,17 +21,21 @@ export function NotSaved({
   start?: boolean;
 }) {
   const t = useTranslations();
+  const wide = useWide();
 
   return (
     isUnsaved({ save }) && (
       <View style={[styles.row, start && styles.start]}>
-        <Text style={styles.text}>{t("gameNotSaved")}</Text>
+        <Text style={[styles.text, wide && styles.wideText]}>
+          {t("gameNotSaved")}
+        </Text>
         <PixelButton
           variant="quiet"
           label={t("wordbook.retry")}
           disabled={save === "retrying"}
           onPress={onRetry}
-          style={styles.retry}
+          // One height at every step, as the website's.
+          style={[styles.retry, wide && { minHeight: 44 / wide.s }]}
           labelStyle={styles.retryLabel}
         />
       </View>
@@ -59,6 +64,7 @@ const styles = StyleSheet.create({
     color: colors.wrongInk,
     textAlign: "center",
   },
+  wideText: { fontSize: 18 },
   retry: { minHeight: 48, borderColor: colors.ink },
   retryLabel: { color: colors.ink },
 });

@@ -19,7 +19,12 @@ import { FeedbackBand } from "./FeedbackBand";
 import { FuseBar } from "./FuseBar";
 import { PromptFx } from "./PromptFx";
 import { StartButton } from "./StartButton";
-import { PROMPT_SIZE, SENTENCE_SIZE, usePromptType } from "./usePromptType";
+import {
+  PROMPT_SIZE,
+  SAY_GAP,
+  SENTENCE_SIZE,
+  usePromptType,
+} from "./usePromptType";
 
 /**
  * The middle of the board: START on the ready screen (not an arcade
@@ -86,6 +91,7 @@ function RoundPrompt({
   beside?: ReactNode;
 }) {
   const t = useTranslations();
+  const wide = useWide();
   const { round, outcome } = state;
   const hit = outcome?.loser === "rival";
   const lost = outcome?.loser === "you";
@@ -124,7 +130,9 @@ function RoundPrompt({
       ) : (
         <>
           {round.itemKind && (
-            <Text style={styles.kind}>{t(`daily.kind.${round.itemKind}`)}</Text>
+            <Text style={[styles.kind, wide && { fontSize: 12 / wide.s }]}>
+              {t(`daily.kind.${round.itemKind}`)}
+            </Text>
           )}
           {beside == null ? (
             <PromptFx key={fxKey} state={state} em={em}>
@@ -132,7 +140,12 @@ function RoundPrompt({
             </PromptFx>
           ) : (
             // Only the prompt animates; the speaker, keyed by the round, stays put.
-            <View style={styles.promptRow}>
+            <View
+              style={[
+                styles.promptRow,
+                wide && [styles.widePromptRow, { gap: SAY_GAP / wide.s }],
+              ]}
+            >
               <PromptFx key={fxKey} state={state} em={em} besideIt>
                 {prompt}
               </PromptFx>
@@ -191,6 +204,8 @@ const styles = StyleSheet.create({
     alignSelf: "stretch",
     gap: 12,
   },
+  // In the middle of the board together.
+  widePromptRow: { justifyContent: "center" },
   kind: {
     fontFamily: fonts.pixel,
     fontSize: 12,

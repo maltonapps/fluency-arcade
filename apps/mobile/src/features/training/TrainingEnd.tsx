@@ -5,17 +5,64 @@ import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
-import { PixelButton } from "@/components/ui/PixelButton";
 import { useAnnounce } from "@/lib/useAnnounce";
+import { useFirstFocus } from "@/lib/useFirstFocus";
+import { useWide } from "@/lib/WideScreen";
 import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 
 import { RightAtLast } from "./RightAtLast";
 import { SetResult } from "./SetResult";
-import { Foot, page, useTrainingLayout } from "./TrainingScreen";
+import {
+  Foot,
+  GoButton,
+  page,
+  useTrainingLayout,
+  useWideTraining,
+} from "./TrainingScreen";
 
 const sum = (counts: number[]) => counts.reduce((a, b) => a + b, 0);
 
-/** Today's training done (round 80, boards training-end-*): the total right, a line for each set, RIGHT AT LAST and the way back to the menu. */
+/** The title and the total right. */
+function Head({ right, total }: { right: number; total: number }) {
+  const t = useTranslations();
+  const wide = useWide() !== null;
+  const tablet = useTrainingLayout() !== "phone";
+
+  return (
+    <View
+      style={[
+        styles.head,
+        tablet && styles.tabletHead,
+        wide && wideStyles.head,
+      ]}
+    >
+      <Text
+        accessibilityRole="header"
+        style={[
+          styles.title,
+          tablet && styles.tabletTitle,
+          wide && wideStyles.title,
+        ]}
+      >
+        {t("training.done")}
+      </Text>
+      <Text style={[styles.total, tablet && !wide && styles.tabletTotal]}>
+        <Text
+          style={[
+            styles.number,
+            tablet && !wide && styles.tabletNumber,
+            wide && wideStyles.number,
+          ]}
+        >
+          {right}
+        </Text>
+        {`  ${t("training.ofRight", { n: total })}`}
+      </Text>
+    </View>
+  );
+}
+
+/** Today's training done (round 80, boards training-end-*): the total right, a line for each set, RIGHT AT LAST and the way back to the menu, where a desktop's keys start. */
 export function TrainingEnd({
   pack,
   sets,
@@ -28,6 +75,8 @@ export function TrainingEnd({
   const t = useTranslations();
   const layout = useTrainingLayout();
   const tablet = layout !== "phone";
+  const wide = useWideTraining();
+  const first = useFirstFocus(wide !== null);
   const right = sum(sets.map((set) => set.right?.length ?? 0));
   const total = sum(sets.map((set) => set.itemIds.length));
   const atLast = rightAtLastWords(pack, sets);
@@ -42,27 +91,25 @@ export function TrainingEnd({
         page.page,
         layout === "wide" && page.wide,
         layout === "tablet" && styles.tall,
+        wide?.page,
+        wide && layout === "tablet" && wideStyles.tall,
       ]}
     >
-      <ScrollView contentContainerStyle={styles.scroll}>
+      <ScrollView
+        contentContainerStyle={[
+          styles.scroll,
+          wide && { paddingRight: wide.drop, paddingBottom: wide.drop },
+        ]}
+      >
         <View
           accessibilityLiveRegion="polite"
-          style={[styles.board, tablet && styles.tabletBoard]}
+          style={[
+            styles.board,
+            tablet && styles.tabletBoard,
+            wide && [wideStyles.board, wide.shadow],
+          ]}
         >
-          <View style={[styles.head, tablet && styles.tabletHead]}>
-            <Text
-              accessibilityRole="header"
-              style={[styles.title, tablet && styles.tabletTitle]}
-            >
-              {t("training.done")}
-            </Text>
-            <Text style={[styles.total, tablet && styles.tabletTotal]}>
-              <Text style={[styles.number, tablet && styles.tabletNumber]}>
-                {right}
-              </Text>
-              {`  ${t("training.ofRight", { n: total })}`}
-            </Text>
-          </View>
+          <Head right={right} total={total} />
           {/* Index keys: the sets are fixed once the training is done. */}
           {sets.map((set, i) => (
             <SetResult
@@ -77,12 +124,7 @@ export function TrainingEnd({
         </View>
       </ScrollView>
       <Foot>
-        <PixelButton
-          label={t("backToMenu")}
-          onPress={onMenu}
-          style={page.go}
-          labelStyle={[page.goLabel, tablet && page.goLabelTablet]}
-        />
+        <GoButton ref={first} label={t("backToMenu")} onPress={onMenu} />
       </Foot>
     </View>
   );
@@ -137,4 +179,14 @@ const styles = StyleSheet.create({
   tabletTotal: { fontSize: 16 },
   number: { fontSize: 36, color: colors.ink },
   tabletNumber: { fontSize: 45 },
+});
+
+/** The desktop sizes over a tablet's. */
+const wideStyles = StyleSheet.create({
+  tall: { maxHeight: 780 },
+  board: { paddingHorizontal: 20, paddingTop: 18, paddingBottom: 14 },
+  head: { paddingBottom: 14 },
+  title: { fontSize: 26 },
+  // The number's own height, not the font's taller line.
+  number: { lineHeight: 36 },
 });
