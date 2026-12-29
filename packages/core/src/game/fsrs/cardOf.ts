@@ -4,7 +4,14 @@
  * The only place that calls `ts-fsrs`; the draw order, the Wordbook's labels
  * and the due forecast all build on `cardOf`.
  */
-import { type Card as FsrsCard, createEmptyCard, fsrs, Rating } from "ts-fsrs";
+import {
+  type Card as FsrsCard,
+  createEmptyCard,
+  dateDiffInDays,
+  fsrs,
+  type FSRSState,
+  Rating,
+} from "ts-fsrs";
 
 /** The recall chance FSRS schedules for: a card below it is due. */
 const DESIRED_RECALL = 0.9;
@@ -71,59 +78,71 @@ const DAY_MS = 86_400_000;
  * `DESIRED_RECALL` on the first whole day past its interval (its stability
  * at 90%), as FSRS counts recall in whole days elapsed (ADR 0039).
  */
-const dueAfter = (at: number, card: FsrsCard): Date =>
-  new Date(at + (Math.floor(card.stability * INTERVAL_MODIFIER) + 1) * DAY_MS);
+const dueAfter = (at: number, stability: number): Date =>
+  new Date(at + (Math.floor(stability * INTERVAL_MODIFIER) + 1) * DAY_MS);
 
-/** The card just after one answer, with what `Card` reads from the answers up to it. */
+/** What `Card` reads from the card just after one answer, times in ms. */
 type Step = {
   at: number;
-  card: FsrsCard;
+  stability: number;
   right: boolean;
-  lastMissedAt: Date | null;
+  /** The last miss; `-Infinity` before the first. */
+  missedAt: number;
 };
+
+/** The answers oldest first: a copy sorted in place, as React Native's Hermes has no `toSorted`. */
+const inOrder = (answers: readonly CardAnswer[]) =>
+  [...answers].sort((a, b) => a.at.getTime() - b.at.getTime());
 
 /**
  * Each answer as a review at its own time, oldest first, same-day ones
  * included; a rating as itself, else right is Good and a miss is Again. One
- * step per answer.
+ * step per answer. It asks FSRS for the memory alone (`next_state`), the same
+ * as its scheduler's card has: the scheduler makes every rating's card, date
+ * and log, 3 KB for each of an account's answers (#1563).
  */
-function replay(answers: readonly CardAnswer[]): Step[] {
-  // A copy sorted in place: the mobile app's flashcards replay answers too,
-  // and React Native's Hermes has no `toSorted`.
-  const sorted = [...answers].sort((a, b) => a.at.getTime() - b.at.getTime());
-  const first = sorted.at(0);
+function* replay(answers: readonly CardAnswer[]): Generator<Step> {
+  let memory: FSRSState | null = null;
+  let last: Date | null = null;
+  let missedAt = -Infinity;
 
-  if (!first) {
-    return [];
-  }
+  for (const answer of inOrder(answers)) {
+    memory = scheduler.next_state(
+      memory,
+      last ? dateDiffInDays(last, answer.at) : 0,
+      fsrsRating(answer),
+    );
+    last = answer.at;
+    missedAt = answer.right ? missedAt : answer.at.getTime();
 
-  let card = createEmptyCard(first.at);
-  let lastMissedAt: Date | null = null;
-
-  return sorted.map((answer) => {
-    card = scheduler.next(card, answer.at, fsrsRating(answer)).card;
-    lastMissedAt = answer.right ? lastMissedAt : answer.at;
-
-    return {
+    yield {
       at: answer.at.getTime(),
-      card,
+      stability: memory.stability,
       right: answer.right,
-      lastMissedAt,
+      missedAt,
     };
-  });
+  }
 }
 
 const cardAfter = (step: Step, now: Date): Card => ({
-  recall: scheduler.get_retrievability(step.card, now, false),
-  stability: step.card.stability,
-  due: dueAfter(step.at, step.card),
+  // FSRS's `get_retrievability` of an answered card, which counts whole days.
+  recall: scheduler.forgetting_curve(
+    Math.max(Math.floor((now.getTime() - step.at) / DAY_MS), 0),
+    step.stability,
+  ),
+  stability: step.stability,
+  due: dueAfter(step.at, step.stability),
   lastRight: step.right,
-  lastMissedAt: step.lastMissedAt,
+  lastMissedAt: step.missedAt === -Infinity ? null : new Date(step.missedAt),
 });
 
 /** The card after `answers` (at least one), as of `now`. */
 export function cardOf(answers: readonly CardAnswer[], now: Date): Card {
-  const last = replay(answers).at(-1);
+  let last: Step | null = null;
+
+  for (const step of replay(answers)) {
+    last = step;
+  }
 
   if (!last) {
     throw new Error("cardOf needs at least one answer");
@@ -143,19 +162,25 @@ export function comeBackTimes(
   answers: readonly CardAnswer[],
   now: Date,
 ): Record<CardRating, Date> {
-  const last = replay(answers).at(-1);
-  const preview = scheduler.repeat(
-    last ? last.card : createEmptyCard(now),
-    now,
+  // FSRS's own card, as AGAIN's learning step depends on more than the memory.
+  const card = inOrder(answers).reduce<FsrsCard | null>(
+    (before, answer) =>
+      scheduler.next(
+        before ?? createEmptyCard(answer.at),
+        answer.at,
+        fsrsRating(answer),
+      ).card,
+    null,
   );
+  const preview = scheduler.repeat(card ?? createEmptyCard(now), now);
 
   const at = now.getTime();
 
   return {
     again: preview[Rating.Again].card.due,
-    hard: dueAfter(at, preview[Rating.Hard].card),
-    good: dueAfter(at, preview[Rating.Good].card),
-    easy: dueAfter(at, preview[Rating.Easy].card),
+    hard: dueAfter(at, preview[Rating.Hard].card.stability),
+    good: dueAfter(at, preview[Rating.Good].card.stability),
+    easy: dueAfter(at, preview[Rating.Easy].card.stability),
   };
 }
 
@@ -167,12 +192,33 @@ export function comeBackTimes(
 export function cardTimeline(
   answers: readonly CardAnswer[],
 ): (now: Date) => Card | null {
-  const steps = replay(answers);
+  // Each part of the steps in an array of its own: a third of the memory of a step for every answer of an account (#1563).
+  const at: number[] = [];
+  const stability: number[] = [];
+  const right: boolean[] = [];
+  const missedAt: number[] = [];
+
+  for (const step of replay(answers)) {
+    at.push(step.at);
+    stability.push(step.stability);
+    right.push(step.right);
+    missedAt.push(step.missedAt);
+  }
 
   return (now) => {
-    const step = steps.findLast((s) => s.at <= now.getTime());
+    const i = at.findLastIndex((t) => t <= now.getTime());
 
-    return step ? cardAfter(step, now) : null;
+    return i < 0
+      ? null
+      : cardAfter(
+          {
+            at: at[i],
+            stability: stability[i],
+            right: right[i],
+            missedAt: missedAt[i],
+          },
+          now,
+        );
   };
 }
 
