@@ -11,7 +11,10 @@ import { useArcadeBook } from "@/features/arcade/arcadeBook";
 import { Duel } from "@/features/duel/Duel";
 import { StartHeld } from "@/features/duel/StartButton";
 import { useSettings } from "@/features/settings/SettingsProvider";
-import { useSpeaks } from "@/game/minigames/listening/useDeviceVoices";
+import {
+  useSpeaks,
+  VOICES_COME_LATE,
+} from "@/game/minigames/listening/useDeviceVoices";
 import {
   isMinigameId,
   minigamesFor,
@@ -90,8 +93,9 @@ function PlayDuel({
       : undefined;
 
   // A pack with nothing for this minigame to ask never deals a round, and
-  // Listening and Ticket office need a voice.
-  if (!minigamesFor(pack, speaks).includes(minigameId)) {
+  // Listening and Ticket office need a voice; one a browser lists later is
+  // used then, and until then they show what they would say.
+  if (!minigamesFor(pack, speaks || VOICES_COME_LATE).includes(minigameId)) {
     return <Redirect href="/arcade" />;
   }
 

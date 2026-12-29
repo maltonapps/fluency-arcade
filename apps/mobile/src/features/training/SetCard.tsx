@@ -3,12 +3,16 @@ import type { TrainingCard } from "@fluency-arcade/core/features/training/traini
 import { trainingSetName } from "@fluency-arcade/core/features/training/trainingSetName";
 import { modeName } from "@fluency-arcade/core/game/modeName";
 import type { PackShell } from "@fluency-arcade/core/packs/types";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, type TextStyle, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { LangText } from "@/components/LangText";
+import { LEAST_FONT } from "@/lib/fitStep";
+import { pickFont } from "@/lib/pickFont";
 import { useTablet } from "@/lib/useTablet";
 import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
+
+import { useWideTraining } from "./TrainingScreen";
 
 /** Each reason's band, the web's (`training.module.css`): its colour mixed with white. */
 const BAND: Record<TrainingReason["kind"], string> = {
@@ -19,6 +23,28 @@ const BAND: Record<TrainingReason["kind"], string> = {
   new: "#ffcaa8",
 };
 
+/** The words' type on a desktop, bold as the website's: they shrink before one is broken inside itself. Null on a phone's or a tablet's layout. */
+function useWideWord(words: TrainingCard["words"]): TextStyle | null {
+  const wide = useWideTraining();
+
+  if (!wide) {
+    return null;
+  }
+
+  const fontSize = pickFont(
+    words.map((word) => word.text),
+    {
+      width: wide.card - 2 * (BORDER + WIDE_PAD),
+      height: Infinity,
+      fontScale: 1,
+      most: 21,
+      least: LEAST_FONT,
+    },
+  );
+
+  return { fontSize, fontWeight: "700", lineHeight: fontSize * 1.2 };
+}
+
 /** One set on the start screen (round 80, boards training-start-*): why it was picked on a coloured band, its first words and how many more, and the game that asks them. */
 export function SetCard({
   card: { reason, game, words, more },
@@ -28,40 +54,59 @@ export function SetCard({
   pack: Pick<PackShell, "meta">;
 }) {
   const t = useTranslations();
+  const wide = useWideTraining();
   const tablet = useTablet();
+  const wideWord = useWideWord(words);
 
   return (
-    <View style={[styles.card, !tablet && styles.phoneCard]}>
+    <View style={[styles.card, !tablet && styles.phoneCard, wide?.shadow]}>
       <View
         style={[
           styles.band,
           tablet && styles.tabletBand,
+          wide && wideStyles.band,
           { backgroundColor: BAND[reason.kind] },
         ]}
       >
         <Text
           accessibilityRole="header"
-          style={[styles.name, tablet && styles.tabletName]}
+          style={[
+            styles.name,
+            tablet && styles.tabletName,
+            wide && wideStyles.name,
+          ]}
         >
           {trainingSetName(reason, pack, t)}
         </Text>
       </View>
-      <View style={[styles.words, tablet && styles.tabletWords]}>
+      <View
+        style={[
+          styles.words,
+          tablet && styles.tabletWords,
+          wide && wideStyles.words,
+        ]}
+      >
         {/* Index keys: the card's words are fixed. */}
         {words.map((word, i) => (
           <LangText
             key={i}
             t={word}
-            style={[styles.word, tablet && styles.tabletWord]}
+            style={[styles.word, tablet && styles.tabletWord, wideWord]}
           />
         ))}
         {more > 0 && (
-          <Text style={[styles.more, tablet && styles.tabletMore]}>
+          <Text style={[styles.more, tablet && !wide && styles.tabletMore]}>
             +{more}
           </Text>
         )}
       </View>
-      <Text style={[styles.game, tablet && styles.tabletGame]}>
+      <Text
+        style={[
+          styles.game,
+          tablet && styles.tabletGame,
+          wide && wideStyles.game,
+        ]}
+      >
         {modeName(t, game)}
       </Text>
     </View>
@@ -141,4 +186,20 @@ const styles = StyleSheet.create({
     borderColor: colors.track,
   },
   tabletGame: { paddingHorizontal: 17, paddingVertical: 11, fontSize: 15 },
+});
+
+/** The room at each side of a desktop card's words. */
+const WIDE_PAD = 14;
+
+/** The desktop sizes over a tablet's. */
+const wideStyles = StyleSheet.create({
+  band: { minHeight: 44, paddingHorizontal: 14 },
+  name: { fontSize: 12, lineHeight: 14.4 },
+  words: { rowGap: 8, paddingHorizontal: WIDE_PAD, paddingVertical: 10 },
+  game: {
+    paddingHorizontal: 14,
+    paddingVertical: 9,
+    fontSize: 12.5,
+    lineHeight: 17.5,
+  },
 });

@@ -19,6 +19,10 @@ export const SENTENCE_SIZE = 30;
 const SIDES = 2 * 16;
 const SPEAKER = 64;
 
+/** The daily quiz's speaker on a desktop, one size at every step, and its gap from the prompt. */
+export const SAY_SIDE = 44;
+export const SAY_GAP = 16;
+
 /** An empty gap's width on a desktop, its margins included, in letters. */
 const BLANK = "0".repeat(3);
 
@@ -92,7 +96,10 @@ export function usePromptType(
   }
 
   const most = fluid(round.gap ? board.sentence : board.prompt, wide);
-  const room = boardRoom(wide) - 2 * board.areaPad;
+  const room =
+    boardRoom(wide) -
+    2 * board.areaPad -
+    (round.itemKind ? (SAY_SIDE + SAY_GAP) / wide.s : 0);
   const em = most * fitStep([lineOf(round, filled)], most, room);
 
   return {

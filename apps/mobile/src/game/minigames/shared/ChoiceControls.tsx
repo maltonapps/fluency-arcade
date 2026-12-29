@@ -13,6 +13,9 @@ import { fonts } from "@/theme/theme";
 import { ChoiceButton } from "./ChoiceButton";
 import { useChoiceFonts } from "./useChoiceFonts";
 
+/** The room between a desktop's two rows of two (`dailyQuiz.module.css`). */
+const PAIRS_GAP = 16;
+
 type ChoiceControlsProps = ControlsProps & {
   column?: boolean;
   compact?: boolean;
@@ -35,8 +38,9 @@ type ChoiceControlsProps = ControlsProps & {
  * answer controls' (#1306). `fit`'s `widths` are the options' own, where a
  * long word needs more of the row; `barred` is an option greyed in its place
  * (Red pen's fix, where one is already ringed as wrong, #1453). On a desktop
- * they are always side by side, each picked by its number key too, the
- * arrows move between them, and each round starts with focus on the first.
+ * they are side by side, the daily quiz's two by two, each picked by its
+ * number key too, the arrows move between them, and each round starts with
+ * focus on the first.
  * At a phone's width in a browser three are one above the other, as on the
  * website: side by side they are too narrow for a long word.
  */
@@ -63,11 +67,13 @@ export function ChoiceControls({
   const wide = useWide() !== null;
   const stacked =
     useNarrow() !== null && options.length === 3 && !ticket && !fit;
-  const twoByTwo = options.length === 4 && !across && !wide;
+  const pairs = wide && column;
+  const twoByTwo = pairs || (options.length === 4 && !across && !wide);
   const type = useChoiceFonts(
     options,
     round.readings,
-    column || stacked ? 1 : twoByTwo ? 2 : options.length,
+    pairs ? 2 : column || stacked ? 1 : twoByTwo ? 2 : options.length,
+    pairs ? PAIRS_GAP - gap : 0,
   );
   const first = useFirstFocus(live && wide);
   const firstPick = options.find((option) => option !== barred);
@@ -80,7 +86,8 @@ export function ChoiceControls({
       style={[
         styles.row,
         !ticket && { gap },
-        (oneRow || wide) && styles.noWrap,
+        (oneRow || (wide && !pairs)) && styles.noWrap,
+        pairs && { gap: PAIRS_GAP },
       ]}
     >
       {options.map((option, i) => (
@@ -102,7 +109,7 @@ export function ChoiceControls({
           fitted={fit != null}
           style={[
             twoByTwo && styles.oneOfFour,
-            column && styles.oneRow,
+            column && !pairs && styles.oneRow,
             stacked && [styles.oneRow, { minHeight: tap }],
             compact && styles.compact,
             oneRow && styles.fourInRow,

@@ -10,6 +10,7 @@ import { useTranslations } from "use-intl";
 import { PixelButton } from "@/components/ui/PixelButton";
 import { useSayItems } from "@/features/daily/useSayItems";
 import { Speaker } from "@/features/sound/Speaker";
+import { VoicePlace } from "@/features/sound/VoicePlace";
 import { groupProps } from "@/lib/ariaProps";
 import { useAnswerSizes } from "@/lib/useAnswerSizes";
 import { useWide } from "@/lib/WideScreen";
@@ -56,7 +57,7 @@ export function MeetWords({
         >
           {t("lessons.meet", { n: words.length })}
         </Text>
-        {canSay && (
+        <VoicePlace canSay={canSay}>
           <PixelButton
             variant="quiet"
             label={t("daily.learn.playAll")}
@@ -76,7 +77,7 @@ export function MeetWords({
             ]}
             labelStyle={[styles.playAllLabel, wide && styles.widePlayAllLabel]}
           />
-        )}
+        </VoicePlace>
       </View>
       <View
         {...groupProps(t("lessons.wordsLabel"))}
@@ -89,7 +90,8 @@ export function MeetWords({
             word={word}
             note={notes.get(word.id)}
             saying={saying === word.id}
-            onSay={canSay ? () => sayOne(word.id) : undefined}
+            canSay={canSay}
+            onSay={() => sayOne(word.id)}
             last={i === words.length - 1}
           />
         ))}

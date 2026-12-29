@@ -6,6 +6,8 @@ import { StyleSheet, View } from "react-native";
 import { LangText } from "@/components/LangText";
 import { SCREEN_SIDES } from "@/features/script/lessonStyles";
 import { SayButton } from "@/features/sound/SayButton";
+import { VoicePlace } from "@/features/sound/VoicePlace";
+import { VOICES_COME_LATE } from "@/game/minigames/listening/useDeviceVoices";
 import { pickFont } from "@/lib/pickFont";
 import { useScreenSize } from "@/lib/useScreenSize";
 import { useWide } from "@/lib/WideScreen";
@@ -29,6 +31,7 @@ export function WordRow({
   word,
   note,
   saying,
+  canSay,
   onSay,
   last,
 }: {
@@ -36,25 +39,28 @@ export function WordRow({
   word: WordItem;
   note: string | undefined;
   saying: boolean;
-  /** Says the word; absent when no voice on the device speaks the language. */
-  onSay?: () => void;
+  /** Whether a voice on the device speaks the language. */
+  canSay: boolean;
+  onSay: () => void;
   /** The panel's last row: no rule under it. */
   last: boolean;
 }) {
   const { width, fontScale } = useScreenSize();
   const wide = useWide();
   const { target, base } = pack.meta;
+  // Its room is kept where a voice may still come.
+  const speaker = canSay || VOICES_COME_LATE;
   const fontSize = pickFont([word.target], {
     ...(wide ? WIDE_WORD : WORD),
     width: wide
       ? wideColumn(wide).width -
         2 * (BORDER + WIDE_ROW.padding) -
-        (onSay ? WIDE_SPEAKER : 0)
+        (speaker ? WIDE_SPEAKER : 0)
       : width -
         SCREEN_SIDES -
         SHADOW -
         2 * (BORDER + ROW_PAD) -
-        (onSay ? SPEAKER : 0),
+        (speaker ? SPEAKER : 0),
     fontScale,
   });
 
@@ -83,7 +89,9 @@ export function WordRow({
           />
         )}
       </View>
-      {onSay && <SayButton text={word.target} saying={saying} onSay={onSay} />}
+      <VoicePlace canSay={canSay}>
+        <SayButton text={word.target} saying={saying} onSay={onSay} />
+      </VoicePlace>
     </View>
   );
 }
