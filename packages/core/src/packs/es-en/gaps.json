@@ -5894,5 +5894,205 @@
     "answer": "acampar",
     "options": ["acampar", "estudiar", "cantar"],
     "topics": ["travel", "nature"]
+  },
+  {
+    "id": "gap.eye-soap-itches",
+    "kind": "gap",
+    "tests": "el-ojo.eye",
+    "sentence": "Me ha entrado jabón en el ___ y me pica.",
+    "translation": "I got soap in my eye and it itches.",
+    "answer": "ojo",
+    "options": ["ojo", "zapato", "libro"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.dry-hair-towel",
+    "kind": "gap",
+    "tests": "el-pelo.hair",
+    "sentence": "Después de la ducha me seco el ___ con una toalla.",
+    "translation": "After the shower I dry my hair with a towel.",
+    "answer": "pelo",
+    "options": ["pelo", "queso", "techo"],
+    "topics": ["body", "home"]
+  },
+  {
+    "id": "gap.bit-lip-blood",
+    "kind": "gap",
+    "tests": "el-labio.lip",
+    "sentence": "Me he mordido el ___ y me sale sangre.",
+    "translation": "I have bitten my lip and it is bleeding.",
+    "answer": "labio",
+    "options": ["labio", "mapa", "reloj"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.mother-works-office-centre",
+    "kind": "gap",
+    "tests": "la-oficina.office",
+    "sentence": "Mi madre trabaja en una ___ en el centro de la ciudad.",
+    "translation": "My mother works in an office in the city centre.",
+    "answer": "oficina",
+    "options": ["oficina", "montaña", "fruta"],
+    "topics": ["work", "town"]
+  },
+  {
+    "id": "gap.father-new-job-money",
+    "kind": "gap",
+    "tests": "el-trabajo.work",
+    "sentence": "Mi padre busca un nuevo ___ porque quiere ganar más dinero.",
+    "translation": "My father is looking for a new job because he wants to earn more money.",
+    "answer": "trabajo",
+    "options": ["trabajo", "zapato", "cielo"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.meeting-boss-ten",
+    "kind": "gap",
+    "tests": "la-reunión.meeting",
+    "sentence": "Tenemos una ___ con el jefe a las diez.",
+    "translation": "We have a meeting with the boss at ten.",
+    "answer": "reunión",
+    "options": ["reunión", "ventana", "ensalada"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.train-trip-madrid",
+    "kind": "gap",
+    "tests": "el-viaje.trip",
+    "sentence": "El ___ en tren a Madrid dura tres horas.",
+    "translation": "The trip by train to Madrid takes three hours.",
+    "answer": "viaje",
+    "options": ["viaje", "cuchillo", "pelo"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.ship-island-port",
+    "kind": "gap",
+    "tests": "el-barco.ship",
+    "sentence": "Para ir a la isla tomamos un ___ en el puerto.",
+    "translation": "To get to the island we take a ship from the port.",
+    "answer": "barco",
+    "options": ["barco", "árbol", "cuaderno"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.waiter-bring-bill",
+    "kind": "gap",
+    "tests": "la-cuenta.bill",
+    "sentence": "Camarero, ¿nos trae la ___, por favor?",
+    "translation": "Waiter, could you bring us the bill, please?",
+    "answer": "cuenta",
+    "options": ["cuenta", "maleta", "camisa"],
+    "topics": ["shopping", "food"]
+  },
+  {
+    "id": "gap.need-medicine-pharmacy",
+    "kind": "gap",
+    "tests": "la-farmacia.pharmacy",
+    "sentence": "Necesito una medicina, así que voy a la ___.",
+    "translation": "I need some medicine, so I am going to the pharmacy.",
+    "answer": "farmacia",
+    "options": ["farmacia", "biblioteca", "piscina"],
+    "topics": ["town", "shopping"]
+  },
+  {
+    "id": "gap.milk-bread-supermarket",
+    "kind": "gap",
+    "tests": "el-supermercado.supermarket",
+    "sentence": "Compramos leche, pan y fruta en el ___ del barrio.",
+    "translation": "We buy milk, bread and fruit at the neighbourhood supermarket.",
+    "answer": "supermercado",
+    "options": ["supermercado", "museo", "teatro"],
+    "topics": ["shopping", "town"]
+  },
+  {
+    "id": "gap.grandparents-small-village",
+    "kind": "gap",
+    "tests": "el-pueblo.town",
+    "sentence": "Mis abuelos viven en un ___ pequeño, con pocas casas.",
+    "translation": "My grandparents live in a small town, with few houses.",
+    "answer": "pueblo",
+    "options": ["pueblo", "río", "coche"],
+    "topics": ["town"]
+  },
+  {
+    "id": "gap.shirt-bigger-size",
+    "kind": "gap",
+    "tests": "la-talla.clothes-size",
+    "sentence": "¿Tiene esta camisa en una ___ más grande?",
+    "translation": "Do you have this shirt in a bigger size?",
+    "answer": "talla",
+    "options": ["talla", "cocina", "llave"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.giraffe-long-neck-leaves",
+    "kind": "gap",
+    "tests": "la-jirafa.giraffe",
+    "sentence": "La ___ tiene el cuello muy largo y come hojas de los árboles altos.",
+    "translation": "The giraffe has a very long neck and eats leaves from tall trees.",
+    "answer": "jirafa",
+    "options": ["jirafa", "rana", "foca"],
+    "topics": ["nature"]
+  },
+  {
+    "id": "gap.saw-deer-big-antlers",
+    "kind": "gap",
+    "tests": "el-ciervo.deer",
+    "sentence": "En el bosque vimos un ___ con una gran cornamenta.",
+    "translation": "In the forest we saw a deer with big antlers.",
+    "answer": "ciervo",
+    "options": ["ciervo", "pez", "pájaro"],
+    "topics": ["nature"]
+  },
+  {
+    "id": "gap.penguin-cold-cannot-fly",
+    "kind": "gap",
+    "tests": "el-pingüino.penguin",
+    "sentence": "El ___ vive en lugares muy fríos y no puede volar.",
+    "translation": "The penguin lives in the cold and cannot fly.",
+    "answer": "pingüino",
+    "options": ["pingüino", "águila", "loro"],
+    "topics": ["nature"]
+  },
+  {
+    "id": "gap.water-falls-waterfall",
+    "kind": "gap",
+    "tests": "la-cascada.waterfall",
+    "sentence": "El agua cae desde muy alto en la ___.",
+    "translation": "The water falls from very high up in the waterfall.",
+    "answer": "cascada",
+    "options": ["cascada", "cocina", "silla"],
+    "topics": ["nature", "travel"]
+  },
+  {
+    "id": "gap.halloween-pumpkin-face",
+    "kind": "gap",
+    "tests": "la-calabaza.pumpkin",
+    "sentence": "Para Halloween hacemos una cara en una ___ naranja.",
+    "translation": "For Halloween we carve a face in an orange pumpkin.",
+    "answer": "calabaza",
+    "options": ["calabaza", "cereza", "cuchara"],
+    "topics": ["food", "free-time"]
+  },
+  {
+    "id": "gap.car-flat-tyre-stop",
+    "kind": "gap",
+    "tests": "el-neumático.tyre",
+    "sentence": "El coche tiene un ___ pinchado y no podemos seguir.",
+    "translation": "The car has a flat tyre and we cannot go on.",
+    "answer": "neumático",
+    "options": ["neumático", "cuaderno", "vaso"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.sleepy-keep-yawning",
+    "kind": "gap",
+    "tests": "bostezar.to-yawn",
+    "sentence": "Tengo mucho sueño y no paro de ___.",
+    "translation": "I am very sleepy and I keep yawning.",
+    "answer": "bostezar",
+    "options": ["bostezar", "nadar", "cocinar"],
+    "topics": ["body"]
   }
 ]

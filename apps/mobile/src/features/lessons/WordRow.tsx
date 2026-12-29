@@ -8,15 +8,20 @@ import { SCREEN_SIDES } from "@/features/script/lessonStyles";
 import { SayButton } from "@/features/sound/SayButton";
 import { pickFont } from "@/lib/pickFont";
 import { useScreenSize } from "@/lib/useScreenSize";
+import { useWide } from "@/lib/WideScreen";
 import { BORDER, colors } from "@/theme/theme";
 
-import { ROW_HEIGHT, SHADOW } from "./lessonLayout";
+import { ROW_HEIGHT, SHADOW, WIDE_ROW, wideColumn } from "./lessonLayout";
 
 /** A row's padding at the sides, and its speaker with the gap before it. */
 const ROW_PAD = 12;
 const SPEAKER = 44 + 10;
 /** A word's type sizes: smaller only where a long one would break inside. */
 const WORD = { most: 21, least: 14, height: 3 * 21 * 1.2 } as const;
+
+/** The same on a desktop. */
+const WIDE_SPEAKER = 44 + 14;
+const WIDE_WORD = { most: 26, least: 14, height: 3 * 26 * 1.2 } as const;
 
 /** One word's row: the word (its reading under it), its meanings, its note where it has one, and its speaker at the end. The row being said is lit. */
 export function WordRow({
@@ -37,31 +42,45 @@ export function WordRow({
   last: boolean;
 }) {
   const { width, fontScale } = useScreenSize();
+  const wide = useWide();
   const { target, base } = pack.meta;
   const fontSize = pickFont([word.target], {
-    ...WORD,
-    width:
-      width -
-      SCREEN_SIDES -
-      SHADOW -
-      2 * (BORDER + ROW_PAD) -
-      (onSay ? SPEAKER : 0),
+    ...(wide ? WIDE_WORD : WORD),
+    width: wide
+      ? wideColumn(wide).width -
+        2 * (BORDER + WIDE_ROW.padding) -
+        (onSay ? WIDE_SPEAKER : 0)
+      : width -
+        SCREEN_SIDES -
+        SHADOW -
+        2 * (BORDER + ROW_PAD) -
+        (onSay ? SPEAKER : 0),
     fontScale,
   });
 
   return (
-    <View style={[styles.row, saying && styles.rowSaying, last && styles.last]}>
+    <View
+      style={[
+        styles.row,
+        wide && styles.wideRow,
+        saying && styles.rowSaying,
+        last && styles.last,
+      ]}
+    >
       <View style={styles.words}>
         <LangText
           t={targetText(target, word)}
-          style={[styles.word, { fontSize }]}
+          style={[styles.word, wide && styles.wideWord, { fontSize }]}
         />
         <LangText
           t={langText(base, lessonMeanings(word).join(", "))}
-          style={styles.meaning}
+          style={[styles.meaning, wide && styles.wideMeaning]}
         />
         {note != null && (
-          <LangText t={langText(base, note)} style={styles.note} />
+          <LangText
+            t={langText(base, note)}
+            style={[styles.note, wide && styles.wideNote]}
+          />
         )}
       </View>
       {onSay && <SayButton text={word.target} saying={saying} onSay={onSay} />}
@@ -80,11 +99,19 @@ const styles = StyleSheet.create({
     borderBottomWidth: 3,
     borderColor: colors.track,
   },
+  wideRow: {
+    gap: 14,
+    minHeight: WIDE_ROW.height,
+    paddingHorizontal: WIDE_ROW.padding,
+    paddingVertical: 4,
+  },
   last: { borderBottomWidth: 0 },
   rowSaying: { backgroundColor: colors.accentPale },
   words: { flex: 1, gap: 2, minWidth: 0 },
   word: { lineHeight: 26, color: colors.ink },
   meaning: { fontSize: 15, lineHeight: 19, color: colors.muted },
+  wideWord: { lineHeight: 30 },
+  wideMeaning: { lineHeight: 18 },
   // Marked off in the study area's teal.
   note: {
     marginTop: 2,
@@ -95,4 +122,5 @@ const styles = StyleSheet.create({
     borderLeftWidth: 3,
     borderColor: colors.player,
   },
+  wideNote: { fontSize: 12, lineHeight: 15 },
 });

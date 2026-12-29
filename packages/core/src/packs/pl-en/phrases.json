@@ -687,5 +687,37 @@
     "target": "Zgubiłem portfel.",
     "base": ["I've lost my wallet.", "I have lost my wallet."],
     "tier": 2
+  },
+  {
+    "id": "phrase.cancel-my-booking",
+    "kind": "phrase",
+    "target": "Chciałbym anulować rezerwację.",
+    "base": [
+      "I'd like to cancel my booking.",
+      "I would like to cancel my booking.",
+      "I'd like to cancel my reservation."
+    ],
+    "tier": 2
+  },
+  {
+    "id": "phrase.air-conditioning-not-working",
+    "kind": "phrase",
+    "target": "Klimatyzacja nie działa.",
+    "base": [
+      "The air conditioning isn't working.",
+      "The air conditioning is not working.",
+      "The air conditioning doesn't work."
+    ],
+    "tier": 2
+  },
+  {
+    "id": "phrase.good-restaurant-near-here",
+    "kind": "phrase",
+    "target": "Czy jest tu w pobliżu dobra restauracja?",
+    "base": [
+      "Is there a good restaurant near here?",
+      "Is there a good restaurant around here?"
+    ],
+    "tier": 2
   }
 ]

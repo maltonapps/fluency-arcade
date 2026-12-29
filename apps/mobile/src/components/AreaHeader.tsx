@@ -32,14 +32,12 @@ export function BarTitle({
   shadow?: string;
   large: boolean;
 }) {
-  const wide = useWide() !== null;
   const narrow = useScreenSize().width < NARROW_WIDTH;
 
   return (
     <View
       style={[
         styles.barTitle,
-        wide && styles.wideTitle,
         large && styles.largeTitle,
         {
           backgroundColor: strip,
@@ -74,7 +72,8 @@ export function BarTitle({
  * the shelf). `backLabel` is what BACK is read out as. `status` sits beside
  * the sound button (the session's card count). The Wordbook's screens have
  * no sound button (`sound`). On a desktop layout it is the website's top bar,
- * with the sound button and the account button in its corner.
+ * with the sound button and the account button in its corner; a lesson's and
+ * a flashcard session's have the sound button alone (`account`).
  */
 export function AreaHeader({
   title,
@@ -86,6 +85,7 @@ export function AreaHeader({
   backLabel,
   status,
   sound = true,
+  account = true,
 }: {
   title: string;
   strip: string;
@@ -96,6 +96,7 @@ export function AreaHeader({
   backLabel?: string;
   status?: ReactNode;
   sound?: boolean;
+  account?: boolean;
 }) {
   const router = useRouter();
   const wide = useWide();
@@ -114,9 +115,9 @@ export function AreaHeader({
         {inBar && (
           <BarTitle title={title} strip={strip} shadow={shadow} large={large} />
         )}
-        <View style={[styles.side, wide && styles.wideSide]}>
+        <View style={[styles.side, wide && account && styles.wideSide]}>
           {status}
-          {wide ? <PageCorner /> : sound && <SoundButton />}
+          {wide && account ? <PageCorner /> : sound && <SoundButton />}
         </View>
       </View>
       {!inBar && (
@@ -154,7 +155,7 @@ const styles = StyleSheet.create({
     gap: 14,
     marginLeft: "auto",
   },
-  // A long account name is cut short before the title is.
+  // A long account name is cut short before the title is; a bar without one leaves the title what the rest doesn't take.
   wideSide: { flex: 1, justifyContent: "flex-end", minWidth: 0 },
   barTitle: {
     flexShrink: 1,
@@ -169,7 +170,6 @@ const styles = StyleSheet.create({
     color: colors.ink,
   },
   barTitleNarrow: { fontSize: 14, letterSpacing: 1 },
-  wideTitle: { flexShrink: 0 },
   largeTitle: { paddingHorizontal: 22 },
   largeTitleText: { fontSize: 20, letterSpacing: 4 },
   title: {

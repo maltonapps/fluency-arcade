@@ -1601,5 +1601,69 @@
   {
     "itemId": "특히.especially",
     "note": "특히 is especially: 특히 좋아요; 특별히 is specially, on purpose."
+  },
+  {
+    "itemId": "가정.home",
+    "note": "가정 is a home as a family or household; 집 is the house you live in."
+  },
+  {
+    "itemId": "방문하다.visit",
+    "note": "방문하다 is a formal visit to a place or person; 놀러 가다 is a casual one."
+  },
+  {
+    "itemId": "지원하다.apply",
+    "note": "지원하다 is to apply for a job or a school; 신청하다 is to apply for a service."
+  },
+  {
+    "itemId": "규모.scale",
+    "note": "규모 is the scale of a thing, like a company or an event; 크기 is plain size."
+  },
+  {
+    "itemId": "의무.duty",
+    "note": "의무 is a duty you must do; 권리 is a right."
+  },
+  {
+    "itemId": "당기다.pull",
+    "note": "당기다 is to pull toward you; 밀다 is to push, and 끌다 is to drag."
+  },
+  {
+    "itemId": "넘어지다.fall-over",
+    "note": "넘어지다 is to fall over from standing; 떨어지다 is to fall from a height."
+  },
+  {
+    "itemId": "그만두다.quit",
+    "note": "그만두다 is to quit a job or a habit; 그만하다 is to stop doing something."
+  },
+  {
+    "itemId": "젊다.young",
+    "note": "젊다 is young and lively, for adults; 어리다 is young as a child."
+  },
+  {
+    "itemId": "얇다.thin",
+    "note": "얇다 is thin like paper or a shirt; 가늘다 is thin like a thread."
+  },
+  {
+    "itemId": "두껍다.thick",
+    "note": "두껍다 is thick like a book or a coat; 굵다 is thick like a rope or a finger."
+  },
+  {
+    "itemId": "낮다.low",
+    "note": "낮다 is low, like a price or a wall; 낮 is daytime, so keep them apart."
+  },
+  {
+    "itemId": "늦다.to-be-late",
+    "note": "늦다 is to be late; 느리다 is to be slow."
+  },
+  {
+    "itemId": "놓치다.miss-bus",
+    "note": "놓치다 is to miss a bus, a ball or a chance; 보고 싶다 is to miss a person."
+  },
+  {
+    "itemId": "거의.almost",
+    "note": "거의 is almost; with a negative it means hardly: 거의 없어요."
+  },
+  {
+    "itemId": "풀.glue",
+    "note": "풀 here is paste glue; the same 풀 also means grass."
   }
 ]
