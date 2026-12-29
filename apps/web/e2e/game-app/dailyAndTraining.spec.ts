@@ -285,10 +285,9 @@ for (const course of ["de-en", "pl-en", "ja-en", "zh-en"]) {
   });
 }
 
-test("the daily opens in a browser with no speech voices, and nothing moves when they come late", async ({
-  page,
-}) => {
-  await page.addInitScript(() => {
+/** The browser lists no voices until the page hears "voices-come". */
+const voicesComeLate = (page: Page) =>
+  page.addInitScript(() => {
     const speech = window.speechSynthesis;
     const late = speech.getVoices();
 
@@ -298,6 +297,35 @@ test("the daily opens in a browser with no speech voices, and nothing moves when
       speech.dispatchEvent(new Event("voiceschanged"));
     });
   });
+
+/** Counts what is said, and the stops since; no saying ends by itself. */
+const countSayings = (page: Page) =>
+  page.addInitScript(() => {
+    const counts = { said: 0, stopped: 0 };
+
+    Object.assign(window, { counts });
+    Object.assign(window.speechSynthesis, {
+      speak: () => {
+        counts.said += 1;
+        counts.stopped = 0;
+      },
+      cancel: () => {
+        counts.stopped += 1;
+      },
+    });
+  });
+
+const sayings = (page: Page) =>
+  page.evaluate(
+    () =>
+      (window as unknown as { counts: { said: number; stopped: number } })
+        .counts,
+  );
+
+test("the daily opens in a browser with no speech voices, and nothing moves when they come late", async ({
+  page,
+}) => {
+  await voicesComeLate(page);
   await pickCourse(page, PACK);
   await page.goto("/daily");
 
@@ -323,40 +351,38 @@ test("the daily opens in a browser with no speech voices, and nothing moves when
 test("START QUIZ stops PLAY ALL, and the quiz's BACK goes to the hub", async ({
   page,
 }) => {
-  // No saying ends by itself, so PLAY ALL is still on the first item.
-  await page.addInitScript(() => {
-    const counts = { said: 0, stopped: 0 };
-
-    Object.assign(window, { counts });
-    Object.assign(window.speechSynthesis, {
-      speak: () => {
-        counts.said += 1;
-        counts.stopped = 0;
-      },
-      cancel: () => {
-        counts.stopped += 1;
-      },
-    });
-  });
-
-  const counts = () =>
-    page.evaluate(
-      () =>
-        (window as unknown as { counts: { said: number; stopped: number } })
-          .counts,
-    );
-
+  await countSayings(page);
   await pickCourse(page, PACK);
   await page.goto("/daily");
   await button(page, en.daily.learn.playAll).click();
-  await expect.poll(async () => (await counts()).said).toBe(1);
+  await expect.poll(async () => (await sayings(page)).said).toBe(1);
   await page.getByText(en.daily.learn.startQuiz).click();
   await expect(start(page)).toBeFocused();
-  await expect.poll(async () => (await counts()).stopped).toBeGreaterThan(0);
+  await expect
+    .poll(async () => (await sayings(page)).stopped)
+    .toBeGreaterThan(0);
   // Longer than any item could take: the next one is not said.
   await page.clock.fastForward(60_000);
-  expect((await counts()).said).toBe(1);
+  expect((await sayings(page)).said).toBe(1);
 
   await button(page, en.nav.backAria).click();
   await expect(page).toHaveURL("/");
+});
+
+test("a paused story scene stays quiet when the voices come late", async ({
+  page,
+}) => {
+  await voicesComeLate(page);
+  await countSayings(page);
+  await pickCourse(page, PACK);
+  await page.goto("/story/cafe/listen");
+  await expect.poll(async () => (await sayings(page)).said).toBe(1);
+
+  await button(page, en.story.pause).click();
+  await page.evaluate(() => window.dispatchEvent(new Event("voices-come")));
+  await page.clock.fastForward(1000);
+  expect((await sayings(page)).said).toBe(1);
+
+  await button(page, en.story.resume).click();
+  await expect.poll(async () => (await sayings(page)).said).toBe(2);
 });
