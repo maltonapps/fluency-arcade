@@ -18,7 +18,12 @@ export function MessagePage({ message }: { message: "notFound" | "error" }) {
     message === "notFound" ? t("notFound.pageTitle") : t("error.title");
 
   return (
-    <div className={l.page} style={packVars(getPackShell(DEFAULT_PACK_ID))}>
+    <div
+      className={l.page}
+      // Inside a course's page the document is in that course's language.
+      lang={DEFAULT_INTERFACE_LANG}
+      style={packVars(getPackShell(DEFAULT_PACK_ID))}
+    >
       <title>{`${name} · ${GAME_NAME}`}</title>
       <meta name="robots" content="noindex" />
       <header className={l.bar}>

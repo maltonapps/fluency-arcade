@@ -14,6 +14,8 @@ export default [
     route("account", "routes/accountPage.tsx"),
     route("wordbook", "routes/wordbook.tsx"),
     route("wordbook/progress", "routes/progress.tsx"),
+    route("wordbook/gallery", "routes/gallery.tsx"),
+    route("wordbook/words/:itemId", "routes/wordPage.tsx"),
   ]),
   route("account/menu", "routes/menuStats.ts"),
   route("wordbook/stats", "routes/wordStats.ts"),
