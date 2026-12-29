@@ -1,7 +1,7 @@
 import type { LangText } from "@fluency-arcade/core/game/types";
 
 import { letterEms } from "../../../lib/ems.ts";
-import { LEAST_FONT } from "../../../lib/fitStep.ts";
+import { LEAST_FONT, textEms } from "../../../lib/fitStep.ts";
 import { linesAt, pickFont } from "../../../lib/pickFont.ts";
 import { BORDER } from "../../../theme/theme.ts";
 
@@ -26,7 +26,8 @@ export const TILE_READING = 11;
 /**
  * The type size of a tile's words in a browser `narrow` wide, which can't
  * shrink them itself: they wrap between words, over the lines their reading
- * takes. A word too wide at that size breaks inside itself.
+ * takes, and a lone word of a script with no spaces keeps one line where
+ * `LEAST_FONT` allows it. A word too wide at that size breaks inside itself.
  */
 export function tileFont(
   { text, reading }: Pick<LangText, "text" | "reading">,
@@ -46,5 +47,6 @@ export function tileFont(
       least: LEAST_FONT,
     },
     letterEms,
+    textEms(text) * LEAST_FONT <= width,
   );
 }

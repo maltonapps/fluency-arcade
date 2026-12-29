@@ -12,6 +12,7 @@ import {
   loadPack,
 } from "@fluency-arcade/core/packs/index";
 
+import { textEms } from "../../../lib/fitStep.ts";
 import { tileFont } from "./tileType.ts";
 
 describe("tileFont", () => {
@@ -22,6 +23,12 @@ describe("tileFont", () => {
 
   it("wraps between words before it shrinks", () => {
     assert.ok(tileFont({ text: "older sister (said by a woman)" }, 375) >= 16);
+  });
+
+  it("keeps a lone Japanese word on one line", () => {
+    const font = tileFont({ text: "電子レンジ", reading: "でんしレンジ" }, 320);
+
+    assert.ok(textEms("電子レンジ") * font <= 72);
   });
 
   it("never goes under 11px, in any pack", async () => {

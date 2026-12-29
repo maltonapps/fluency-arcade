@@ -131,14 +131,15 @@ function largestFit(
  * is estimated: one size for several texts can't come from React Native's
  * layout of any one of them, and its own shrinking breaks a word that is
  * wider than the line. `emsOf` measures a letter: `letterEms` where a button
- * is narrow enough for one wide letter to matter.
+ * is narrow enough for one wide letter to matter. `whole` keeps a word whole
+ * in a script with no spaces too.
  */
 export const pickFont = (
   texts: readonly string[],
   room: Room,
   emsOf: (grapheme: string) => number = ems,
-): number =>
-  largestFit(texts, room, () => ({ emsOf, whole: false })) ?? room.least;
+  whole = false,
+): number => largestFit(texts, room, () => ({ emsOf, whole })) ?? room.least;
 
 /**
  * `pickFont` for names in the bold pixel font's capitals (the ratings, a
