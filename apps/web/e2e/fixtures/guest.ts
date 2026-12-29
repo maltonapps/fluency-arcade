@@ -1,3 +1,5 @@
+import { randomInt } from "node:crypto";
+
 import { PACK_COOKIE } from "@fluency-arcade/core/features/language/packCookie";
 import { test as base } from "@playwright/test";
 
@@ -76,7 +78,9 @@ export function fakeSpeech(lang: string) {
  * `voiceLang`), so `/` is the hub, with speech faked and Playwright's clock
  * installed: time runs as usual until a test fast forwards it to run a fuse
  * down. The browser has seen the level check, so a test that signs in gets the
- * hub at `/`; `seenLevelCheck: false` leaves the check to show.
+ * hub at `/`; `seenLevelCheck: false` leaves the check to show. Each test has
+ * its own address, as players do: Better Auth counts requests by IP (100
+ * session reads or 3 sign-ins in a row), and the tests run on one machine.
  */
 export const test = base.extend<{
   guest: undefined;
@@ -87,6 +91,13 @@ export const test = base.extend<{
   guestPack: [PACK, { option: true }],
   voiceLang: [VOICE_LANG, { option: true }],
   seenLevelCheck: [true, { option: true }],
+  // Named `provide`, not `use`: the React hooks lint would take it for React's `use`.
+  extraHTTPHeaders: async ({ extraHTTPHeaders }, provide) => {
+    await provide({
+      ...extraHTTPHeaders,
+      "x-forwarded-for": `10.${randomInt(256)}.${randomInt(256)}.${randomInt(1, 255)}`,
+    });
+  },
   guest: [
     async (
       { context, page, baseURL, guestPack, voiceLang, seenLevelCheck },
