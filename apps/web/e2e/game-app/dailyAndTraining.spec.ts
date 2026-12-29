@@ -198,6 +198,45 @@ test("TRAINING by keyboard: Escape in a round does nothing, BACK and a reload ke
   await expect(page).toHaveURL("/");
 });
 
+/** A monitor turned upright: one row of cards, as on any desktop. */
+const UPRIGHT_MONITOR = { width: 1200, height: 1600 };
+
+test("TRAINING on a monitor turned upright has its cards in one row, and its end no taller than on a desktop", async ({
+  page,
+  signedIn: player,
+}) => {
+  await page.setViewportSize(UPRIGHT_MONITOR);
+  await keepTraining(player.id, PACK, trainingOf(IDS, 2));
+  await pickCourse(page, PACK);
+  await page.goto("/training");
+  await expect(start(page)).toBeVisible();
+
+  const cards = [
+    en.study.sets.due,
+    en.study.sets.trouble,
+    en.topics.names.travel,
+    "ENGLISH TO SPANISH",
+  ].map((name) => page.getByRole("heading", { name, exact: true }));
+  const boxes = await Promise.all(cards.map((card) => card.boundingBox()));
+
+  expect(new Set(boxes.map((box) => box?.y)).size).toBe(1);
+
+  await testDb
+    .update(schema.training)
+    .set({
+      sets: trainingOf(IDS, 2).map((set) => ({ ...set, right: set.itemIds })),
+    })
+    .where(eq(schema.training.userId, player.id));
+  await page.reload();
+  await expect(button(page, en.backToMenu)).toBeFocused();
+
+  const top = await page.getByText(en.training.done).boundingBox();
+  const foot = await button(page, en.backToMenu).boundingBox();
+
+  // The website's board is 497 tall here; an upright tablet's would be 887.
+  expect((foot?.y ?? 0) - (top?.y ?? 0)).toBeLessThan(600);
+});
+
 /** A phone's layout ends at 600; a tablet held upright, one on its side, a desktop and a laptop's short window. */
 const WINDOWS = [
   { width: 600, height: 800 },

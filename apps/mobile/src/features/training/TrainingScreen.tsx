@@ -31,11 +31,13 @@ export function TrainingWaiting() {
   );
 }
 
-/** The training's layout: a phone's column, an upright tablet's two columns, or one row, in the middle, on a tablet on its side. */
+/** The training's layout: a phone's column, an upright tablet's two columns, or one row, in the middle, on a tablet on its side and on every desktop, a monitor turned upright too. */
 export function useTrainingLayout(): "phone" | "tablet" | "wide" {
   const { width, height } = useScreenSize();
+  const wide = useWide();
+  const upright = wide ? wide.upright : height >= width;
 
-  return width < TABLET_WIDTH ? "phone" : width > height ? "wide" : "tablet";
+  return width < TABLET_WIDTH ? "phone" : upright ? "tablet" : "wide";
 }
 
 /** The cards' and the end's shadow, one size at every step on a desktop. */
