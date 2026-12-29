@@ -1568,5 +1568,53 @@
   {
     "itemId": "casser.to-break",
     "note": "Casser is to break something; se casser la jambe is to break your leg."
+  },
+  {
+    "itemId": "le-distributeur.cash-machine",
+    "note": "Le distributeur is the cash machine; in full, a distributeur de billets."
+  },
+  {
+    "itemId": "préférer.to-prefer",
+    "note": "Préférer is to prefer, and the accent moves: je préfère, nous préférons."
+  },
+  {
+    "itemId": "jeter.to-throw",
+    "note": "Jeter is to throw or throw away; lancer is to hurl or launch, like a ball."
+  },
+  {
+    "itemId": "battre.to-beat",
+    "note": "Battre is to beat: battre un record; se battre is to fight."
+  },
+  {
+    "itemId": "porter.to-carry",
+    "note": "Porter is to carry and to wear: il porte un manteau is he wears a coat."
+  },
+  {
+    "itemId": "rendre.to-give-back",
+    "note": "Rendre is to give back; rendre visite à is to visit a person."
+  },
+  {
+    "itemId": "gagner.to-win",
+    "note": "Gagner is to win or to earn money; gagner du temps is to save time."
+  },
+  {
+    "itemId": "sentir.to-feel",
+    "note": "Sentir is to feel or smell: ça sent bon is it smells good."
+  },
+  {
+    "itemId": "gros.big",
+    "note": "Gros is big or fat, and can sound rude about a person; grand is big or tall."
+  },
+  {
+    "itemId": "drôle.funny",
+    "note": "Drôle is funny, and before a noun odd: un drôle de bruit is a strange noise."
+  },
+  {
+    "itemId": "refuser.to-refuse",
+    "note": "Refuser is to refuse; refuser de plus an infinitive is to refuse to do it."
+  },
+  {
+    "itemId": "frapper.to-hit",
+    "note": "Frapper is to hit or knock: frapper à la porte is to knock on the door."
   }
 ]

@@ -728,5 +728,34 @@
       "Is there a good restaurant around here?"
     ],
     "tier": 2
+  },
+  {
+    "id": "phrase.another-towel",
+    "kind": "phrase",
+    "target": "タオルをもう一枚いただけますか。",
+    "base": [
+      "Could I have another towel, please?",
+      "Could I get another towel, please?",
+      "Could I have one more towel, please?"
+    ],
+    "tier": 2
+  },
+  {
+    "id": "phrase.missed-my-train",
+    "kind": "phrase",
+    "target": "電車に乗り遅れました。",
+    "base": [
+      "I've missed my train.",
+      "I missed my train.",
+      "I have missed my train."
+    ],
+    "tier": 2
+  },
+  {
+    "id": "phrase.check-out-time",
+    "kind": "phrase",
+    "target": "チェックアウトは何時ですか。",
+    "base": ["What time is check-out?", "What time is checkout?"],
+    "tier": 2
   }
 ]

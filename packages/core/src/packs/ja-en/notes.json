@@ -1666,5 +1666,53 @@
   {
     "itemId": "拾う.to-pick-up-from-the-ground",
     "note": "拾う is to pick up from the ground; 取る is to take, and 持つ is to hold."
+  },
+  {
+    "itemId": "決める.to-decide",
+    "note": "決める is to decide something yourself; 決まる is for it to be decided."
+  },
+  {
+    "itemId": "選ぶ.to-choose",
+    "note": "選ぶ is to choose from several options; 決める is to settle on one."
+  },
+  {
+    "itemId": "運ぶ.to-carry",
+    "note": "運ぶ is to carry something to another place; 持つ is to hold it."
+  },
+  {
+    "itemId": "捨てる.to-throw-away",
+    "note": "捨てる is to throw away; 投げる is to throw, like a ball."
+  },
+  {
+    "itemId": "倒れる.to-fall-over",
+    "note": "倒れる is to fall over by itself; 倒す is to knock something down."
+  },
+  {
+    "itemId": "断る.to-refuse",
+    "note": "断る is to refuse politely; 拒む is a harder, stronger refusal."
+  },
+  {
+    "itemId": "感じる.to-feel",
+    "note": "感じる is to feel a sensation or impression: 痛みを感じる; 思う is to think."
+  },
+  {
+    "itemId": "育てる.to-raise-a-child",
+    "note": "育てる is to raise a child, pet or plant; 育つ is to grow up by itself."
+  },
+  {
+    "itemId": "打つ.to-hit",
+    "note": "打つ is to hit or strike; 殴る is to punch, and 叩く is to tap or beat."
+  },
+  {
+    "itemId": "登る.to-climb",
+    "note": "登る is to climb up, like a mountain or tree; 上がる is to go up, like stairs."
+  },
+  {
+    "itemId": "滑る.to-slip",
+    "note": "滑る is to slip or slide; 転ぶ is to fall down."
+  },
+  {
+    "itemId": "間違える.to-make-a-mistake",
+    "note": "間違える is to make a mistake; 間違い is the mistake, the noun."
   }
 ]

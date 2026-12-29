@@ -1596,5 +1596,53 @@
   {
     "itemId": "照顾.to-look-after",
     "note": "照顾 is to look after a person or pet; 看 is to look at or watch."
+  },
+  {
+    "itemId": "打算.to-plan",
+    "note": "打算 is to plan or intend, with a verb: 我打算去; 计划 is a formal plan."
+  },
+  {
+    "itemId": "跟.with",
+    "note": "跟 is the casual with or and: 我跟你去 is I go with you; 和 is the neutral and."
+  },
+  {
+    "itemId": "换.to-change",
+    "note": "换 is to swap one thing for another; 变 is to become different."
+  },
+  {
+    "itemId": "遇到.to-come-across",
+    "note": "遇到 is to run into or come across, a person or a problem, by chance."
+  },
+  {
+    "itemId": "疼.painful",
+    "note": "疼 is for pain you feel: 头疼; 痛 is the written word for pain."
+  },
+  {
+    "itemId": "刷.to-brush",
+    "note": "刷 is to brush or scrub: 刷牙 is to brush your teeth; 洗 is to wash."
+  },
+  {
+    "itemId": "放.to-put",
+    "note": "放 is to put or let go: 放在桌子上 is to put on the table; 放假 is a holiday."
+  },
+  {
+    "itemId": "关.to-close",
+    "note": "关 is to close or switch off: 关门, 关灯; 开 is its opposite."
+  },
+  {
+    "itemId": "离开.to-leave",
+    "note": "离开 is to leave a place or person; 走 is the everyday go or walk away."
+  },
+  {
+    "itemId": "决定.to-decide",
+    "note": "决定 is to decide, and the decision itself: 我决定去; 选择 is to choose."
+  },
+  {
+    "itemId": "解决.to-solve",
+    "note": "解决 is to solve a problem; 回答 is to answer a question."
+  },
+  {
+    "itemId": "检查.to-check",
+    "note": "检查 is to check or inspect; 看 is the casual look, and 查 is to look up."
   }
 ]
