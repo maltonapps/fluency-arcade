@@ -1710,5 +1710,65 @@
   {
     "itemId": "gemeinsam.shared",
     "note": "Gemeinsam is shared or joint; zusammen is simply together: wir gehen zusammen."
+  },
+  {
+    "itemId": "inzwischen.meanwhile",
+    "note": "Inzwischen is meanwhile or by now; währenddessen is during that same time."
+  },
+  {
+    "itemId": "die-ruhe.quiet",
+    "note": "Die Ruhe is quiet and calm; die Stille is silence, with no sound at all."
+  },
+  {
+    "itemId": "das-gespräch.conversation",
+    "note": "Das Gespräch is a conversation between people; die Rede is a speech."
+  },
+  {
+    "itemId": "aufräumen.to-tidy-up",
+    "note": "Aufräumen is to tidy up a room; putzen is to clean with water or a cloth."
+  },
+  {
+    "itemId": "schützen.to-protect",
+    "note": "Schützen is to protect from harm: vor Regen schützen; beschützen is to guard a person."
+  },
+  {
+    "itemId": "verdienen.to-earn",
+    "note": "Verdienen is to earn money or to deserve something; gewinnen is to win."
+  },
+  {
+    "itemId": "die-erfahrung.experience",
+    "note": "Die Erfahrung is experience you gain; das Erlebnis is one event you live through."
+  },
+  {
+    "itemId": "raten.to-advise",
+    "note": "Raten is to advise (ich rate dir) or to guess (Rate mal!); der Rat is advice."
+  },
+  {
+    "itemId": "der-verein.club",
+    "note": "Der Verein is a club or society, like a sports club; der Club is a nightclub."
+  },
+  {
+    "itemId": "beliebt.popular",
+    "note": "Beliebt is popular, liked by many people; bekannt is well known."
+  },
+  {
+    "itemId": "erfahren.to-find-out",
+    "note": "Erfahren is to learn a fact or news; kennenlernen is to get to know someone."
+  },
+  {
+    "itemId": "echt.real",
+    "note": "Echt is real, not fake; wirklich is really, in fact."
+  },
+  {
+    "itemId": "abholen.to-pick-up",
+    "note": "Abholen is to collect someone or something; holen is just to fetch."
+  },
+  {
+    "itemId": "aufhören.to-stop",
+    "note": "Aufhören is to stop doing something: aufhören zu rauchen; anhalten is to stop moving."
+  },
+  {
+    "itemId": "genießen.to-enjoy",
+    "note": "Genießen is to enjoy a taste or a moment; Spaß haben is to have fun."
   }
 ]

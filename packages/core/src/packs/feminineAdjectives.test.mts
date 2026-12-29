@@ -145,7 +145,7 @@ const PL: Record<string, string> = Object.fromEntries(
   młodszy nudny gruby ostry głęboki angielski rozczarowany mrożony miły drogi tani
   gorzki wesoły szczupły inteligentny możliwy krewny leniwy
   wąski kwaśny smaczny żółty brudny pyszny ciepły szeroki miękki cienki uczciwy nieśmiały
-  słony surowy mokry odważny fioletowy różowy brązowy bezrobotny odpowiedzialny`
+  słony surowy mokry odważny fioletowy różowy brązowy bezrobotny odpowiedzialny szary`
     .split(/\s+/)
     .map((m) => [m, m.replace(/(y|(?<=[kg])i)$/, "a").replace(/i$/, "ia")]),
 );

@@ -11656,5 +11656,234 @@
     "tier": 2,
     "topics": ["work", "town"],
     "wordType": "noun"
+  },
+  {
+    "id": "el-kilo.kilo",
+    "kind": "word",
+    "target": "el kilo",
+    "base": ["kilo (1,000 grams)"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-litro.litre",
+    "kind": "word",
+    "target": "el litro",
+    "base": ["litre"],
+    "tier": 2,
+    "topics": ["shopping", "food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "doble.double",
+    "kind": "word",
+    "target": "doble",
+    "base": ["double"],
+    "tier": 2,
+    "wordType": "adjective"
+  },
+  {
+    "id": "el-círculo.circle",
+    "kind": "word",
+    "target": "el círculo",
+    "base": ["circle"],
+    "tier": 2,
+    "wordType": "noun"
+  },
+  {
+    "id": "esta-noche.tonight",
+    "kind": "word",
+    "target": "esta noche",
+    "base": ["tonight", "this evening"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "la-navidad.christmas",
+    "kind": "word",
+    "target": "la Navidad",
+    "base": ["Christmas"],
+    "tier": 2,
+    "topics": ["free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-congelador.freezer",
+    "kind": "word",
+    "target": "el congelador",
+    "base": ["freezer"],
+    "tier": 2,
+    "topics": ["home", "food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-aspiradora.vacuum-cleaner",
+    "kind": "word",
+    "target": "la aspiradora",
+    "base": ["vacuum cleaner"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-lavavajillas.dishwasher",
+    "kind": "word",
+    "target": "el lavavajillas",
+    "base": ["dishwasher (machine)"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-cuerda.rope",
+    "kind": "word",
+    "target": "la cuerda",
+    "base": ["rope"],
+    "tier": 2,
+    "wordType": "noun"
+  },
+  {
+    "id": "el-colchón.mattress",
+    "kind": "word",
+    "target": "el colchón",
+    "base": ["mattress"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-balcón.balcony",
+    "kind": "word",
+    "target": "el balcón",
+    "base": ["balcony"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-pasta-de-dientes.toothpaste",
+    "kind": "word",
+    "target": "la pasta de dientes",
+    "base": ["toothpaste"],
+    "tier": 2,
+    "topics": ["home", "body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-bandeja.tray",
+    "kind": "word",
+    "target": "la bandeja",
+    "base": ["tray"],
+    "tier": 2,
+    "topics": ["home", "food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-postal.postcard",
+    "kind": "word",
+    "target": "la postal",
+    "base": ["postcard"],
+    "tier": 2,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-estadio.stadium",
+    "kind": "word",
+    "target": "el estadio",
+    "base": ["stadium"],
+    "tier": 2,
+    "topics": ["town", "free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-concierto.concert",
+    "kind": "word",
+    "target": "el concierto",
+    "base": ["concert"],
+    "tier": 2,
+    "topics": ["free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-exposición.exhibition",
+    "kind": "word",
+    "target": "la exposición",
+    "base": ["exhibition"],
+    "tier": 2,
+    "topics": ["free-time", "town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "acampar.to-camp",
+    "kind": "word",
+    "target": "acampar",
+    "base": ["to camp"],
+    "tier": 2,
+    "topics": ["travel", "nature"],
+    "wordType": "verb"
+  },
+  {
+    "id": "el-violín.violin",
+    "kind": "word",
+    "target": "el violín",
+    "base": ["violin"],
+    "tier": 2,
+    "topics": ["free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "hasta.until",
+    "kind": "word",
+    "target": "hasta",
+    "base": ["until", "as far as"],
+    "tier": 2,
+    "wordType": "other"
+  },
+  {
+    "id": "la-pera.pear",
+    "kind": "word",
+    "target": "la pera",
+    "base": ["pear"],
+    "tier": 1,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-jamón.ham",
+    "kind": "word",
+    "target": "el jamón",
+    "base": ["ham"],
+    "tier": 1,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-peine.comb",
+    "kind": "word",
+    "target": "el peine",
+    "base": ["comb"],
+    "tier": 2,
+    "topics": ["body", "home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-armario.wardrobe",
+    "kind": "word",
+    "target": "el armario",
+    "base": ["wardrobe", "cupboard"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-pasajero.passenger",
+    "kind": "word",
+    "target": "el pasajero",
+    "base": ["passenger"],
+    "tier": 2,
+    "topics": ["travel"],
+    "wordType": "noun"
   }
 ]

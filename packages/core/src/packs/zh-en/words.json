@@ -13267,5 +13267,252 @@
     "tier": 3,
     "topics": ["travel", "town"],
     "wordType": "noun"
+  },
+  {
+    "id": "升.litre",
+    "kind": "word",
+    "target": "升",
+    "reading": "shēng",
+    "base": ["litre"],
+    "tier": 3,
+    "topics": ["shopping", "food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "双倍.double",
+    "kind": "word",
+    "target": "双倍",
+    "reading": "shuāngbèi",
+    "base": ["double (twice as much)"],
+    "tier": 3,
+    "wordType": "noun"
+  },
+  {
+    "id": "三角形.triangle",
+    "kind": "word",
+    "target": "三角形",
+    "reading": "sānjiǎoxíng",
+    "base": ["triangle"],
+    "tier": 3,
+    "wordType": "noun"
+  },
+  {
+    "id": "今晚.tonight",
+    "kind": "word",
+    "target": "今晚",
+    "reading": "jīnwǎn",
+    "base": ["tonight", "this evening"],
+    "tier": 3,
+    "wordType": "other"
+  },
+  {
+    "id": "圣诞节.christmas",
+    "kind": "word",
+    "target": "圣诞节",
+    "reading": "shèngdànjié",
+    "base": ["Christmas"],
+    "tier": 3,
+    "topics": ["free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "新年.new-year",
+    "kind": "word",
+    "target": "新年",
+    "reading": "xīnnián",
+    "base": ["New Year"],
+    "tier": 3,
+    "topics": ["free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "冷冻室.freezer",
+    "kind": "word",
+    "target": "冷冻室",
+    "reading": "lěngdòngshì",
+    "base": ["freezer (compartment of a fridge)"],
+    "tier": 3,
+    "topics": ["home", "food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "吸尘器.vacuum-cleaner",
+    "kind": "word",
+    "target": "吸尘器",
+    "reading": "xīchénqì",
+    "base": ["vacuum cleaner"],
+    "tier": 3,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "洗碗机.dishwasher",
+    "kind": "word",
+    "target": "洗碗机",
+    "reading": "xǐwǎnjī",
+    "base": ["dishwasher (machine)"],
+    "tier": 3,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "灰尘.dust",
+    "kind": "word",
+    "target": "灰尘",
+    "reading": "huīchén",
+    "base": ["dust"],
+    "tier": 3,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "电池.battery",
+    "kind": "word",
+    "target": "电池",
+    "reading": "diànchí",
+    "base": ["battery (for a device)"],
+    "tier": 3,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "灯泡.light-bulb",
+    "kind": "word",
+    "target": "灯泡",
+    "reading": "dēngpào",
+    "base": ["light bulb"],
+    "tier": 3,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "梯子.ladder",
+    "kind": "word",
+    "target": "梯子",
+    "reading": "tīzi",
+    "base": ["ladder"],
+    "tier": 3,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "锤子.hammer",
+    "kind": "word",
+    "target": "锤子",
+    "reading": "chuízi",
+    "base": ["hammer"],
+    "tier": 3,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "床垫.mattress",
+    "kind": "word",
+    "target": "床垫",
+    "reading": "chuángdiàn",
+    "base": ["mattress"],
+    "tier": 3,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "吹风机.hairdryer",
+    "kind": "word",
+    "target": "吹风机",
+    "reading": "chuīfēngjī",
+    "base": ["hairdryer"],
+    "tier": 3,
+    "topics": ["home", "body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "明信片.postcard",
+    "kind": "word",
+    "target": "明信片",
+    "reading": "míngxìnpiàn",
+    "base": ["postcard"],
+    "tier": 3,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "游客.tourist",
+    "kind": "word",
+    "target": "游客",
+    "reading": "yóukè",
+    "base": ["tourist"],
+    "tier": 3,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "展览.exhibition",
+    "kind": "word",
+    "target": "展览",
+    "reading": "zhǎnlǎn",
+    "base": ["exhibition"],
+    "tier": 3,
+    "topics": ["free-time", "town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "帐篷.tent",
+    "kind": "word",
+    "target": "帐篷",
+    "reading": "zhàngpeng",
+    "base": ["tent"],
+    "tier": 3,
+    "topics": ["travel", "nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "沙拉.salad",
+    "kind": "word",
+    "target": "沙拉",
+    "reading": "shālā",
+    "base": ["salad"],
+    "tier": 3,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "三明治.sandwich",
+    "kind": "word",
+    "target": "三明治",
+    "reading": "sānmíngzhì",
+    "base": ["sandwich"],
+    "tier": 3,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "微波炉.microwave-oven",
+    "kind": "word",
+    "target": "微波炉",
+    "reading": "wēibōlú",
+    "base": ["microwave oven"],
+    "tier": 3,
+    "topics": ["home", "food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "熊.bear",
+    "kind": "word",
+    "target": "熊",
+    "reading": "xióng",
+    "base": ["bear"],
+    "tier": 3,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "睡衣.pyjamas",
+    "kind": "word",
+    "target": "睡衣",
+    "reading": "shuìyī",
+    "base": ["pyjamas"],
+    "tier": 3,
+    "topics": ["home"],
+    "wordType": "noun"
   }
 ]
