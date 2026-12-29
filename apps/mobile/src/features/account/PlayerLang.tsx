@@ -4,6 +4,7 @@ import {
   interfaceLangInfo,
 } from "@fluency-arcade/core/i18n/interfaceLangs";
 import { playerLangAddress } from "@fluency-arcade/core/lib/apiAddresses";
+import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import {
   type StyleProp,
@@ -23,8 +24,9 @@ import { unlessBusy } from "@/lib/unlessBusy";
 import { useInFlight } from "@/lib/useInFlight";
 import { colors, fonts } from "@/theme/theme";
 
+import { readerOf } from "./accountReads";
 import { accountStyles } from "./accountStyles";
-import { api } from "./api";
+import { saveAs } from "./api";
 import { authClient } from "./authClient";
 import { DialogCancel } from "./DialogCancel";
 
@@ -48,11 +50,13 @@ const SPEECH_ROWS = [
 ] as const;
 
 /** Saves the account's player language through the server's I SPEAK route: whether it was saved. */
-async function changePlayerLang(lang: InterfaceLang): Promise<boolean> {
+async function changePlayerLang(
+  player: string | undefined,
+  lang: InterfaceLang,
+): Promise<boolean> {
   try {
-    const response = await api(playerLangAddress(), {
+    const response = await saveAs(player, playerLangAddress(), {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ lang }),
     });
     const answer: unknown = await response.json();
@@ -64,7 +68,7 @@ async function changePlayerLang(lang: InterfaceLang): Promise<boolean> {
       answer.saved === true
     );
   } catch {
-    // Offline, or signed out.
+    // Offline, signed out, or another account has signed in.
     return false;
   }
 }
@@ -89,12 +93,14 @@ function PlayerLangDialog({
   const [failed, setFailed] = useState(false);
   const { refetch } = authClient.useSession();
 
+  const queryClient = useQueryClient();
+
   const save = async () => {
     if (!start(true)) {
       return;
     }
 
-    if (!(await changePlayerLang(picked))) {
+    if (!(await changePlayerLang(readerOf(queryClient), picked))) {
       setFailed(true);
       stop();
 

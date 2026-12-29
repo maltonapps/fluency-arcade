@@ -4,6 +4,7 @@ import {
   type UsernameFailure,
 } from "@fluency-arcade/core/features/account/usernameFailure";
 import { usernameAddress } from "@fluency-arcade/core/lib/apiAddresses";
+import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { StyleSheet, Text, TextInput, View } from "react-native";
 import { useTranslations } from "use-intl";
@@ -14,24 +15,25 @@ import { useInFlight } from "@/lib/useInFlight";
 import { useWide } from "@/lib/WideScreen";
 import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 
+import { readerOf } from "./accountReads";
 import { accountStyles } from "./accountStyles";
-import { api } from "./api";
+import { saveAs } from "./api";
 import { DialogCancel } from "./DialogCancel";
 
 /** Saves the account's username through the server's username route: null once saved, else why not. */
 async function changeUsername(
+  player: string | undefined,
   username: string,
 ): Promise<UsernameFailure | null> {
   try {
-    const response = await api(usernameAddress(), {
+    const response = await saveAs(player, usernameAddress(), {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ username }),
     });
 
     return usernameAnswerOf(await response.json());
   } catch {
-    // Offline, or signed out.
+    // Offline, signed out, or another account has signed in.
     return "failed";
   }
 }
@@ -58,12 +60,14 @@ export function UsernameDialog({
   const { busy: saving, start, stop } = useInFlight<true>();
   const [failure, setFailure] = useState<UsernameFailure | null>(null);
 
+  const queryClient = useQueryClient();
+
   const save = async () => {
     if (!start(true)) {
       return;
     }
 
-    const result = await changeUsername(typed);
+    const result = await changeUsername(readerOf(queryClient), typed);
 
     if (result) {
       setFailure(result);
